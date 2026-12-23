@@ -9,10 +9,13 @@ import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 import {
+    LANGUAGES,
+    VERSION_KEYS,
     affected,
     changedFiles,
     installOrder,
     loadRepo,
+    parsePom,
     parsePyproject,
     parseRuntimes,
     specOf,
@@ -44,6 +47,10 @@ describe('the repository model', () => {
         assert.deepEqual(repo.languages.js.deps.feriados, []);
         assert.deepEqual(repo.languages.python.deps.pix, ['cnpj', 'core', 'cpf']);
         assert.deepEqual(repo.languages.python.deps.core, []);
+        assert.deepEqual(repo.languages.java.deps.pix, ['cnpj', 'core', 'cpf']);
+        assert.deepEqual(repo.languages.java.deps['dias-uteis'], ['feriados']);
+        assert.deepEqual(repo.languages.java.deps.core, []);
+        assert.deepEqual(repo.languages.java.deps.gerador, repo.languages.js.deps.gerador);
     });
 
     it('finds every package directory', () => {
@@ -53,6 +60,9 @@ describe('the repository model', () => {
         assert.ok(all('js').includes('faker') && all('php').includes('faker-provider'));
         assert.ok(all('python').includes('cep'));
         assert.ok(!all('python').includes('scripts'), 'packages/python/scripts has no manifest');
+        // Java and Python have every document package, and neither faker nor cli.
+        assert.deepEqual(all('java'), all('python'));
+        assert.ok(!all('java').includes('scripts'), 'packages/java/scripts has no pom.xml');
     });
 
     it('reads the schema each spec names', () => {
@@ -65,7 +75,7 @@ describe('the repository model', () => {
             .filter((file) => file.endsWith('.json'))
             .map((file) => file.slice(0, -'.json'.length));
         for (const doc of docs) {
-            for (const language of ['js', 'php']) {
+            for (const language of ['js', 'php', ...(doc === 'faker' ? [] : ['python', 'java'])]) {
                 const readers = all(language).filter((pkg) => specOf(language, pkg) === doc);
                 assert.equal(readers.length, 1, `${language} reads spec/${doc}.json`);
             }
@@ -117,12 +127,79 @@ dependencies = ["not-this-one"]
     });
 });
 
+describe('parsePom', () => {
+    it('reads the artifactId and every dependency, not the parent, plugins or profiles', () => {
+        const parsed = parsePom(`<?xml version="1.0"?>
+<!-- <artifactId>not-a-comment</artifactId> -->
+<project>
+    <parent>
+        <groupId>io.github.capibr</groupId>
+        <artifactId>capibr-java-parent</artifactId>
+        <version>0</version>
+    </parent>
+    <artifactId>capibr-pix</artifactId>
+    <dependencies>
+        <dependency>
+            <groupId>io.github.capibr</groupId>
+            <artifactId>capibr-core</artifactId>
+            <version>\${capibr.range}</version>
+        </dependency>
+        <dependency>
+            <groupId>io.github.capibr</groupId>
+            <artifactId>capibr-cpf</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+    <build>
+        <plugins>
+            <plugin>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <dependencies>
+                    <dependency><artifactId>plugin-only</artifactId></dependency>
+                </dependencies>
+            </plugin>
+        </plugins>
+    </build>
+    <profiles>
+        <profile>
+            <dependencies>
+                <dependency><artifactId>profile-only</artifactId></dependency>
+            </dependencies>
+        </profile>
+    </profiles>
+</project>
+`);
+        assert.equal(parsed.name, 'capibr-pix');
+        assert.deepEqual(parsed.requirements, ['capibr-core', 'capibr-cpf']);
+    });
+
+    it('gives no name to a POM without an artifactId of its own', () => {
+        assert.equal(
+            parsePom('<project><parent><artifactId>p</artifactId></parent></project>').name,
+            null,
+        );
+    });
+});
+
 describe('selection on a pull request', () => {
     it('a core change selects every package of that language built on core', () => {
         const { packages } = affected(['packages/js/core/src/support/random.ts'], repo);
         assert.deepEqual(sorted(packages.js), allBut('js', 'dias-uteis', 'extenso', 'feriados'));
         assert.deepEqual(sorted(packages.php), []);
         assert.deepEqual(sorted(packages.python), []);
+        assert.deepEqual(sorted(packages.java), []);
+    });
+
+    it('a Java core change selects every Java package built on core, in Java only', () => {
+        const { packages } = affected(
+            ['packages/java/core/src/main/java/io/github/capibr/core/RandomSource.java'],
+            repo,
+        );
+        assert.deepEqual(
+            sorted(packages.java),
+            allBut('java', 'dias-uteis', 'extenso', 'feriados'),
+        );
+        assert.equal(packages.js.size + packages.php.size + packages.python.size, 0);
     });
 
     it('a cpf change selects cpf and everything built on it, in that language only', () => {
@@ -145,13 +222,14 @@ describe('selection on a pull request', () => {
         assert.deepEqual(sorted(packages.js), [...expected, 'cli', 'faker'].sort());
         assert.deepEqual(sorted(packages.php), [...expected, 'faker-provider'].sort());
         assert.deepEqual(sorted(packages.python), expected);
+        assert.deepEqual(sorted(packages.java), expected);
     });
 
     it('spec/faker.json selects faker and faker-provider, nothing in Python', () => {
         const { packages } = affected(['spec/faker.json'], repo);
         assert.deepEqual(sorted(packages.js), ['faker']);
         assert.deepEqual(sorted(packages.php), ['faker-provider']);
-        assert.equal(packages.python.size, 0);
+        assert.equal(packages.python.size + packages.java.size, 0);
         const schema = affected(['spec/schema/faker.schema.json'], repo).packages;
         assert.deepEqual(sorted(schema.php), ['faker-provider']);
     });
@@ -179,7 +257,7 @@ describe('selection on a pull request', () => {
             'commitlint.config.js',
             '.prettierrc.json',
         ]);
-        for (const language of ['js', 'php', 'python']) {
+        for (const language of LANGUAGES) {
             assert.deepEqual(result.matrices[language].include, [], language);
         }
     });
@@ -192,10 +270,33 @@ describe('selection on a pull request', () => {
         }
     });
 
+    it('the parent POM, the Maven config and the Java scripts select every Java package', () => {
+        for (const file of [
+            'packages/java/pom.xml',
+            'packages/java/.mvn/jvm.config',
+            'packages/java/scripts/GenerateTables.java',
+        ]) {
+            const { packages } = affected([file], repo);
+            assert.deepEqual(sorted(packages.java), [...all('java')].sort(), file);
+            assert.equal(packages.js.size + packages.php.size + packages.python.size, 0, file);
+        }
+    });
+
+    it('the data tables of a JS package select that package in every language', () => {
+        const { packages } = affected(['packages/js/ddd/scripts/codigos-nacionais.json'], repo);
+        for (const language of ['python', 'java']) {
+            assert.deepEqual(sorted(packages[language]), ['ddd', 'gerador', 'telefone'], language);
+        }
+        assert.ok(packages.php.has('ddd') && packages.js.has('cli'));
+        // The generator script itself is JS only.
+        const script = affected(['packages/js/ddd/scripts/generate.mjs'], repo).packages;
+        assert.equal(script.java.size + script.python.size + script.php.size, 0);
+    });
+
     it('the shared Python scripts select every Python package', () => {
         const { packages } = affected(['packages/python/scripts/mutation.sh'], repo);
         assert.deepEqual(sorted(packages.python), [...all('python')].sort());
-        assert.equal(packages.js.size + packages.php.size, 0);
+        assert.equal(packages.js.size + packages.php.size + packages.java.size, 0);
     });
 
     it('the CI itself, reasons.json and unknown files select everything', () => {
@@ -206,7 +307,7 @@ describe('selection on a pull request', () => {
             'some-new-root-file.txt',
         ]) {
             const { packages } = affected([file], repo);
-            for (const language of ['js', 'php', 'python']) {
+            for (const language of LANGUAGES) {
                 assert.equal(packages[language].size, all(language).length, `${file} ${language}`);
             }
         }
@@ -240,8 +341,46 @@ describe('selection on a pull request', () => {
             assert.equal(entry.style, entry.php === runtimes.php.style);
         }
         assert.deepEqual(packagesOf(matrices.python), ['cep', 'gerador']);
+        assert.equal(matrices.java.include.length, 0);
         const cep = matrices.python.include.find((entry) => entry.package === 'cep');
         assert.equal(cep.deps, 'core');
+    });
+});
+
+describe('the Java matrix', () => {
+    it('runs 17, 21 and 25 on a pull request, the gates and PIT on 21 only', () => {
+        const { matrices } = pr(['packages/java/cnh/src/main/java/io/github/capibr/cnh/Cnh.java']);
+        assert.deepEqual(packagesOf(matrices.java), ['cnh', 'gerador']);
+        assert.deepEqual(runtimes.java.versions, ['17', '21', '25']);
+        assert.equal(runtimes.java.primary, '21');
+        assert.equal(matrices.java.include.length, 2 * 3);
+        for (const entry of matrices.java.include) {
+            assert.deepEqual(Object.keys(entry).sort(), ['checks', 'java', 'mutation', 'package']);
+            assert.equal(entry.checks, entry.java === '21');
+            assert.equal(entry.mutation, entry.java === '21');
+        }
+    });
+
+    it('runs every Java package on 21 only on a push to main', () => {
+        const { matrices } = plan({
+            mode: 'push',
+            files: [],
+            mutationFiles: [
+                'packages/java/feriados/src/main/java/io/github/capibr/feriados/Feriados.java',
+            ],
+            repo,
+            runtimes,
+        });
+        assert.equal(matrices.java.include.length, all('java').length);
+        assert.ok(matrices.java.include.every((entry) => entry.java === '21' && entry.checks));
+        assert.deepEqual(
+            matrices.java.include
+                .filter((entry) => entry.mutation)
+                .map((entry) => entry.package)
+                .sort(),
+            ['dias-uteis', 'feriados'],
+        );
+        assert.equal(matrices.java.include[0].package, 'core');
     });
 });
 
@@ -254,8 +393,8 @@ describe('selection on a push to main', () => {
             repo,
             runtimes,
         });
-        for (const language of ['js', 'php', 'python']) {
-            const key = { js: 'node', php: 'php', python: 'python' }[language];
+        for (const language of LANGUAGES) {
+            const key = VERSION_KEYS[language];
             assert.equal(matrices[language].include.length, all(language).length);
             for (const entry of matrices[language].include) {
                 assert.equal(entry[key], runtimes[language].primary);

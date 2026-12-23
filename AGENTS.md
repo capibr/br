@@ -165,7 +165,7 @@ enforces it.
    it depends on every JS package but `faker` (`core`, the documents, `feriados`, `dias-uteis`,
    `extenso`, `ddd` and `gerador`), each with `^0.1.0`, and on nothing from outside the
    repository (its argument parsing is `node:util` `parseArgs`); it comes after `gerador` and
-   `faker`, last in the `workspaces` list and in the publish order. It has no PHP or Python counterpart and no
+   `faker`, last in the `workspaces` list and in the publish order. It has no PHP, Python or Java counterpart and no
    `spec/cli.json`: its `tests/parity.test.ts` runs the CLI over the cases of the document specs. Tooling goes in `devDependencies` / `require-dev`. In development
    the PHP packages load their siblings through Composer `path` repositories (`../core`,
    symlinked, with a pinned `versions` entry); npm workspaces link the JS ones. (no check)
@@ -261,7 +261,8 @@ enforces it.
     test in each package compares the class with that JSON. `gerador` replaces the source with
     `RandomSource.withSource` and `fromUnitInterval` over Mulberry32 (`Seed.java`), and its
     `Tables.java` is compared with the tables of `spec/gerador.json`.
-    Check: `mvn install` on JDK 21 (CI).
+    Check: `mvn -pl <name> -am install` (CI: Java 17, 21 and 25; the `static-analysis` profile
+    and PIT on 21, the primary version).
 
 ## Never
 
@@ -403,30 +404,39 @@ enforces it.
 
 `ci.yml` starts with a `select` job that runs `scripts/ci-select.js` (tests:
 `node --test scripts/*.test.js`, run by the same job first) and hands JSON matrices to the JS,
-PHP and Python jobs. The selection exists to save Actions minutes; keep it fail-safe.
+PHP, Python and Java jobs. The selection exists to save Actions minutes; keep it fail-safe.
 
 - **Pull request**: only the affected packages, on every runtime version in `CI_RUNTIMES` (the
   `env` block of `ci.yml`). A package is affected when a file in its directory changes, when its
   `spec/<name>.json` changes, when the schema that spec names in `$schema` changes, or when a
-  package it depends on (from `package.json`, `composer.json` or `pyproject.toml`, transitively)
-  is affected: a `core` change selects every package of that language built on `core`; a `cpf`
-  change selects `cpf`, `pix`, `pix-copia-e-cola`, `chave-nfe`, `rg` and `gerador`. A spec file
-  selects the document in every language.
+  package it depends on (from `package.json`, `composer.json`, `pyproject.toml` or `pom.xml`,
+  test scope included, transitively) is affected: a `core` change selects every package of that
+  language built on `core`; a `cpf` change selects `cpf`, `pix`, `pix-copia-e-cola`,
+  `chave-nfe`, `rg` and `gerador` (plus `faker` and `cli` in TypeScript, `faker-provider` in
+  PHP). A spec file selects the packages that read it in every language (`spec/faker.json`:
+  `faker` and `faker-provider`, through `SPEC_ALIASES`). The JSON tables in
+  `packages/js/<name>/scripts/` (`feriados`, `ddd`, `telefone`) select `<name>` in every
+  language, since the Python and Java tests compare their generated tables with them.
 - **Shared files**: `ci.yml`, `scripts/`, `.github/actions/` and `spec/schema/reasons.json`
   select every package; the root `package.json`, `package-lock.json`, `eslint.config.js`,
   `.nvmrc` and root TypeScript, Vitest or Stryker configs select every JS package;
   `packages/python/scripts/` and root Python configs every Python package; root Composer or PHP
-  tool configs every PHP package. Any path the script does not know selects everything.
+  tool configs every PHP package; `packages/java/pom.xml` (the parent and aggregator),
+  `packages/java/.mvn/` and `packages/java/scripts/` every Java package. Any path the script does not know selects everything.
 - **Nothing selected**: Markdown anywhere, `LICENSE` files, `.mnema/`, `.claude/`, issue
   templates, `CODEOWNERS`, `FUNDING.yml`, `dependabot.yml`, the other workflows, the Release
   Please files, `commitlint.config.js` and the Prettier and editor configs. The `Prettier` job
   (format and em dash) and the commitlint workflow run on every pull request anyway.
 - **Push to main**: every package, on the `primary` version of each language only (Node 24, PHP
-  8.4, Python 3.13); the mutation tests run only for the packages the push affected.
+  8.4, Python 3.13, Java 21); the mutation tests run only for the packages the push affected.
   **Manual run** (`workflow_dispatch`): every package, mutation included, on the primary
   version, or on every version with the `all-versions` input.
-- **Per entry**: static checks (typecheck, lint, parity, PHPStan, ruff, mypy) and mutation tests
-  run on the primary version only; php-cs-fixer on PHP 8.3, the lowest supported.
+- **Per entry**: static checks (typecheck, lint, parity, PHPStan, ruff, mypy, Error Prone and
+  google-java-format) and mutation tests (Stryker, Infection, mutmut, PIT) run on the primary
+  version only; php-cs-fixer on PHP 8.3, the lowest supported. A Java entry builds its package
+  with `mvn -pl <name> -am install` (the siblings from the checkout, core first); off the
+  primary version it passes `-P '!static-analysis'`, since that profile turns itself on from
+  JDK 21.
 - **`CI result`** is the one check to require: it passes when every selected job passed or was
   skipped, and fails when `select` or `Prettier` did not pass or any job failed or was
   cancelled. Job names in the matrices change with the selection, so do not require them.

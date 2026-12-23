@@ -356,30 +356,37 @@ O CPF é o modelo. Para um documento `<doc>`:
 
 Para economizar minutos do GitHub Actions, o CI roda só o que uma mudança pode quebrar. O job
 `select` do `.github/workflows/ci.yml` roda o `scripts/ci-select.js` (testado pelo
-`scripts/ci-select.test.js`, que o mesmo job roda antes) e monta as matrizes de JS, PHP e Python.
+`scripts/ci-select.test.js`, que o mesmo job roda antes) e monta as matrizes de JS, PHP, Python
+e Java.
 
 - **Pull request**: só os pacotes afetados, em todas as versões de cada linguagem (Node 22, 24
-  e 26; PHP 8.3, 8.4 e 8.5; Python 3.10 a 3.13). Um pacote é afetado quando muda um arquivo da
-  pasta dele, o `spec/<pacote>.json`, o schema que esse arquivo cita em `$schema` ou um pacote
-  de que ele depende, direta ou indiretamente, segundo o `package.json`, o `composer.json` ou o
-  `pyproject.toml`. Uma mudança no `core` roda todos os pacotes daquela linguagem que dependem
-  dele; uma no `cpf` roda `cpf`, `pix`, `pix-copia-e-cola`, `chave-nfe`, `rg` e `gerador`. Um
-  arquivo da spec vale para as três linguagens.
+  e 26; PHP 8.3, 8.4 e 8.5; Python 3.10 a 3.13; Java 17, 21 e 25). Um pacote é afetado quando
+  muda um arquivo da pasta dele, o `spec/<pacote>.json`, o schema que esse arquivo cita em
+  `$schema` ou um pacote de que ele depende, direta ou indiretamente, segundo o `package.json`, o
+  `composer.json`, o `pyproject.toml` ou o `pom.xml`. Uma mudança no `core` roda todos os pacotes
+  daquela linguagem que dependem dele; uma no `cpf` roda `cpf`, `pix`, `pix-copia-e-cola`,
+  `chave-nfe`, `rg` e `gerador` (e também `faker` e `cli` em TypeScript e `faker-provider` em
+  PHP). Um arquivo da spec vale para todas as linguagens que o leem (o `spec/faker.json` roda o
+  `faker` e o `faker-provider`), e as tabelas JSON de `packages/js/<pacote>/scripts/`
+  (`feriados`, `ddd` e `telefone`) rodam o pacote em todas as linguagens, porque os testes de
+  Python e de Java comparam as tabelas geradas com elas.
 - **Arquivos compartilhados**: o próprio `ci.yml`, a pasta `scripts/` e o
   `spec/schema/reasons.json` rodam tudo; o `package.json` e o `package-lock.json` da raiz, o
   `eslint.config.js`, o `.nvmrc` e as configurações de TypeScript, Vitest ou Stryker da raiz
-  rodam todos os pacotes JS; o `packages/python/scripts/`, todos os de Python. Um arquivo que o
-  script não conhece roda tudo, por segurança.
+  rodam todos os pacotes JS; o `packages/python/scripts/`, todos os de Python; o
+  `packages/java/pom.xml` (o POM pai), o `packages/java/.mvn/` e o `packages/java/scripts/`,
+  todos os de Java. Um arquivo que o script não conhece roda tudo, por segurança.
 - **Só documentação**: Markdown (em qualquer pasta), `LICENSE`, `.mnema/`, os modelos de issue,
   os outros workflows, os arquivos do Release Please, o `commitlint.config.js` e as
   configurações do Prettier não rodam nenhum pacote. O Prettier (com a checagem de travessão) e
   o commitlint rodam em todo pull request.
 - **Push na `main`**: todos os pacotes, numa versão só por linguagem (Node 24, PHP 8.4, Python
-  3.13), e os testes de mutação só dos pacotes que o push afetou. Uma execução manual (**Run
+  3.13, Java 21), e os testes de mutação só dos pacotes que o push afetou. Uma execução manual (**Run
   workflow**) roda todos os pacotes, com mutação, numa versão só ou em todas (opção
   `all-versions`).
-- Typecheck, lint, paridade, PHPStan, mypy, ruff e os testes de mutação rodam só na versão
-  principal; o php-cs-fixer roda no PHP 8.3, a menor versão suportada.
+- Typecheck, lint, paridade, PHPStan, mypy, ruff, Error Prone, google-java-format e os testes de
+  mutação (Stryker, Infection, mutmut e PIT) rodam só na versão principal; o php-cs-fixer roda no
+  PHP 8.3, a menor versão suportada.
 - O check **CI result** resume tudo: passa quando cada job escolhido passou ou não precisou
   rodar. É ele que a proteção da `main` deve exigir, não os jobs de cada pacote, cujos nomes
   mudam conforme a seleção.

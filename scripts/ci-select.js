@@ -2,14 +2,16 @@
 /**
  * Picks the CI jobs a change needs: which packages to test, on which runtime versions, and
  * which of them run the mutation tests. Read by the `select` job of .github/workflows/ci.yml,
- * which feeds the JSON matrices it writes to the JS, PHP and Python jobs.
+ * which feeds the JSON matrices it writes to the JS, PHP, Python and Java jobs.
  *
  * A package is affected when a file under its own directory changed, when its
  * spec/<name>.json or the schema that file names in `$schema` changed, or when a package it
  * depends on is affected (transitively). The dependency graph comes from each package's own
- * manifest (package.json, composer.json, pyproject.toml), so a new package needs no CI edit.
- * Shared files select every package of their language (the root lockfile, the root ESLint
- * config) or of every language (this script, ci.yml, spec/schema/reasons.json); Markdown,
+ * manifest (package.json, composer.json, pyproject.toml, pom.xml), so a new package needs no CI
+ * edit. The JSON tables in packages/js/<name>/scripts/ are the data source that the other
+ * languages' tests compare with too, so they select <name> in every language. Shared files
+ * select every package of their language (the root lockfile, the root ESLint config, the Java
+ * parent POM) or of every language (this script, ci.yml, spec/schema/reasons.json); Markdown,
  * .mnema/ and the files that no CI job reads select nothing; any other file selects
  * everything, so an unknown file can never skip a test.
  *
@@ -30,12 +32,17 @@ import { appendFileSync, existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const LANGUAGES = ['js', 'php', 'python'];
+export const LANGUAGES = ['js', 'php', 'python', 'java'];
 
-const MANIFESTS = { js: 'package.json', php: 'composer.json', python: 'pyproject.toml' };
+const MANIFESTS = {
+    js: 'package.json',
+    php: 'composer.json',
+    python: 'pyproject.toml',
+    java: 'pom.xml',
+};
 
 /** The matrix key that holds the runtime version, as the job names in ci.yml use it. */
-export const VERSION_KEYS = { js: 'node', php: 'php', python: 'python' };
+export const VERSION_KEYS = { js: 'node', php: 'php', python: 'python', java: 'java' };
 
 /** Files that no CI job reads, or that only the always-on jobs (Prettier, em dash) read. */
 const IGNORED = [
@@ -76,7 +83,13 @@ const LANGUAGE_WIDE = {
         /^\.python-version$/,
         /^requirements[^/]*$/,
     ],
+    // The parent and aggregator POM (plugins, gates, modules), the Maven config of the build
+    // and the table generator.
+    java: [/^packages\/java\/pom\.xml$/, /^packages\/java\/\.mvn\//, /^packages\/java\/scripts\//],
 };
+
+/** The data tables of a JS package, which the tests of every language compare with. */
+const SHARED_SOURCES = /^packages\/js\/([^/]+)\/scripts\/[^/]+\.json$/;
 
 /**
  * Packages whose directory is not the name of the spec file they read: the PHP side of `faker`
@@ -183,9 +196,40 @@ export function parsePyproject(text) {
     return { name, requirements: names };
 }
 
+/** The text of every `<tag>...</tag>` element of an XML fragment, in order (no nesting). */
+function xmlElements(text, tag) {
+    const pattern = new RegExp(`<${tag}(?:\\s[^>]*)?>([\\s\\S]*?)</${tag}>`, 'g');
+    return [...text.matchAll(pattern)].map((match) => match[1]);
+}
+
+/**
+ * Reads the artifactId of a module's pom.xml and the artifactId of every dependency it
+ * declares, whatever the scope. The `<parent>` block, the plugins and the profiles are left
+ * out, so the parent POM and the build tools never count as a dependency. Only what the CI
+ * needs, not an XML parser.
+ */
+export function parsePom(text) {
+    const body = text
+        .replace(/<!--[\s\S]*?-->/g, '')
+        .replace(/<parent>[\s\S]*?<\/parent>/g, '')
+        .replace(/<build>[\s\S]*?<\/build>/g, '')
+        .replace(/<profiles>[\s\S]*?<\/profiles>/g, '')
+        .replace(/<reporting>[\s\S]*?<\/reporting>/g, '');
+    const requirements = xmlElements(body, 'dependency')
+        .map((dependency) => /<artifactId>\s*([^<\s]+)\s*<\/artifactId>/.exec(dependency))
+        .filter((match) => match !== null)
+        .map((match) => match[1]);
+    const own = body
+        .replace(/<dependencyManagement>[\s\S]*?<\/dependencyManagement>/g, '')
+        .replace(/<dependencies>[\s\S]*?<\/dependencies>/g, '');
+    const name = /<artifactId>\s*([^<\s]+)\s*<\/artifactId>/.exec(own);
+    return { name: name ? name[1] : null, requirements };
+}
+
 /** Name and dependency names of one manifest, by language. */
 export function parseManifest(language, text) {
     if (language === 'python') return parsePyproject(text);
+    if (language === 'java') return parsePom(text);
     const manifest = JSON.parse(text);
     const fields =
         language === 'js'
@@ -272,7 +316,18 @@ export function classify(files, repo) {
             selectAll([wide], file, `every ${wide} package`);
             continue;
         }
-        const pkg = /^packages\/(js|php|python)\/([^/]+)\//.exec(file);
+        const source = SHARED_SOURCES.exec(file);
+        if (source) {
+            const touched = [];
+            for (const language of LANGUAGES) {
+                const readers = readersOf(repo, language, source[1]);
+                for (const reader of readers) hits[language].add(reader);
+                if (readers.length) touched.push(language);
+            }
+            reasons.push({ file, why: `${source[1]} data (${touched.join(', ')})` });
+            continue;
+        }
+        const pkg = /^packages\/(js|php|python|java)\/([^/]+)\//.exec(file);
         if (pkg) {
             const [, language, dir] = pkg;
             if (repo.languages[language].packages.includes(dir)) {
