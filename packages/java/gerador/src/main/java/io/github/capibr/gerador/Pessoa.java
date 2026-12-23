@@ -6,27 +6,28 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * A fake person whose documents agree with each other and with the state. Every document passes its
- * own package's validation; {@link #toMap()} gives the keys and values the other languages (and
- * {@code spec/}) use.
+ * Uma pessoa fictícia cujos documentos combinam entre si e com o estado. Todo documento passa na
+ * validação do seu próprio pacote; {@link #toMap()} dá as chaves e os valores que as outras
+ * linguagens (e o {@code spec/}) usam.
  *
- * @param name first name and two surnames
- * @param sex the sex
- * @param birthDate the date of birth
- * @param age age in whole years on the reference date
- * @param cpf the CPF
- * @param rg the shape of an RG only: no state publishes a check digit that could be confirmed
- * @param cnh the CNH
- * @param tituloEleitor the título de eleitor, with the code of {@code uf} in positions 9 and 10
- * @param pis the PIS
- * @param cns the CNS
- * @param uf the state of residence
- * @param cep a CEP inside the ranges of {@code uf}
- * @param phone a landline with an area code of {@code uf}
- * @param mobile a mobile with the same area code
- * @param email built from the name, on a domain reserved for tests ({@code example.com}, {@code
- *     .net}, {@code .org})
- * @param pix a PIX key built from the same data, or {@code null} when none was asked for
+ * @param name nome e dois sobrenomes
+ * @param sex o sexo
+ * @param birthDate a data de nascimento
+ * @param age idade em anos completos na data de referência
+ * @param cpf o CPF
+ * @param rg só o formato de um RG: nenhum estado publica um dígito verificador que se possa
+ *     confirmar
+ * @param cnh a CNH
+ * @param tituloEleitor o título de eleitor, com o código de {@code uf} nas posições 9 e 10
+ * @param pis o PIS
+ * @param cns o CNS
+ * @param uf o estado de residência
+ * @param cep um CEP dentro das faixas de {@code uf}
+ * @param phone um telefone fixo com um código de área de {@code uf}
+ * @param mobile um celular com o mesmo código de área
+ * @param email montado a partir do nome, num domínio reservado para testes ({@code example.com},
+ *     {@code .net}, {@code .org})
+ * @param pix uma chave PIX montada com os mesmos dados, ou {@code null} quando nenhuma foi pedida
  */
 public record Pessoa(
         String name,
@@ -47,11 +48,11 @@ public record Pessoa(
         PixKey pix) {
 
     /**
-     * Every component, under the camelCase key the TypeScript object and {@code spec/} use, in
-     * declaration order: the sex as its code, the birth date as {@code YYYY-MM-DD} and the PIX key
-     * as its own map (or {@code null}).
+     * Todos os componentes, sob a chave em camelCase que o objeto de TypeScript e o {@code spec/}
+     * usam, na ordem de declaração: o sexo como o seu código, a data de nascimento como {@code
+     * YYYY-MM-DD} e a chave PIX como o seu próprio mapa (ou {@code null}).
      *
-     * @return an unmodifiable map
+     * @return um mapa imutável
      */
     public Map<String, Object> toMap() {
         Map<String, Object> map = new LinkedHashMap<>();

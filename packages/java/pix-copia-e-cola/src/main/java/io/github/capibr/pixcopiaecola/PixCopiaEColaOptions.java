@@ -3,23 +3,24 @@ package io.github.capibr.pixcopiaecola;
 import java.util.Objects;
 
 /**
- * The fields {@link PixCopiaECola#build(PixCopiaEColaOptions)} writes into a static BR Code: the
- * options object of TypeScript, the named arguments of PHP and the keyword arguments of Python.
- * Start with {@link #of(String, String, String)} and add the optional fields with the {@code with}
- * methods, each of which returns a new record.
+ * Os campos que {@link PixCopiaECola#build(PixCopiaEColaOptions)} escreve num BR Code estático: o
+ * objeto de opções de TypeScript, os argumentos nomeados de PHP e os argumentos nomeados de Python.
+ * Comece com {@link #of(String, String, String)} e acrescente os campos opcionais com os métodos
+ * {@code with}, cada um devolvendo um novo record.
  *
- * @param key the PIX key (CPF, CNPJ, e-mail, phone in E.164 or random key), as the DICT has it
- * @param merchantName the payee's name, 1 to 25 characters
- * @param merchantCity the payee's city, 1 to 15 characters
- * @param amountInCents the amount in cents (a positive integer); {@code null} lets the payer type
- *     the amount
- * @param txid the transaction id: 1 to 25 letters and digits, or {@code ***} (no id); {@code null}
- *     is {@code ***}
- * @param infoAdicional free text shown to the payer (field 26-02), or {@code null}
- * @param postalCode the payee's postal code (field 61), or {@code null}
- * @param merchantCategoryCode Merchant Category Code, 4 digits; {@code null} is {@code 0000} (not
- *     informed)
- * @param unique whether to write field 01 as {@code 12}: the code pays only once
+ * @param key a chave PIX (CPF, CNPJ, e-mail, telefone em E.164 ou chave aleatória), como o DICT a
+ *     guarda
+ * @param merchantName o nome do recebedor, de 1 a 25 caracteres
+ * @param merchantCity a cidade do recebedor, de 1 a 15 caracteres
+ * @param amountInCents o valor em centavos (um inteiro positivo); {@code null} deixa o pagador
+ *     digitar o valor
+ * @param txid o identificador da transação: de 1 a 25 letras e dígitos, ou {@code ***} (sem
+ *     identificador); {@code null} vale {@code ***}
+ * @param infoAdicional texto livre mostrado ao pagador (campo 26-02), ou {@code null}
+ * @param postalCode o CEP do recebedor (campo 61), ou {@code null}
+ * @param merchantCategoryCode Merchant Category Code, 4 dígitos; {@code null} vale {@code 0000}
+ *     (não informado)
+ * @param unique se escreve o campo 01 como {@code 12}: o código paga uma só vez
  */
 public record PixCopiaEColaOptions(
         String key,
@@ -33,10 +34,10 @@ public record PixCopiaEColaOptions(
         boolean unique) {
 
     /**
-     * Checks that the three required fields are there.
+     * Confere que os três campos obrigatórios estão presentes.
      *
-     * @throws NullPointerException when {@code key}, {@code merchantName} or {@code merchantCity}
-     *     is {@code null}
+     * @throws NullPointerException quando {@code key}, {@code merchantName} ou {@code merchantCity}
+     *     é {@code null}
      */
     public PixCopiaEColaOptions {
         Objects.requireNonNull(key, "key");
@@ -45,13 +46,13 @@ public record PixCopiaEColaOptions(
     }
 
     /**
-     * The required fields, with every optional one left out: no amount, no txid ({@code ***}), no
-     * additional information or postal code, category {@code 0000}, reusable code.
+     * Os campos obrigatórios, com todos os opcionais de fora: sem valor, sem txid ({@code ***}),
+     * sem informação adicional nem CEP, categoria {@code 0000}, código reutilizável.
      *
-     * @param key the PIX key
-     * @param merchantName the payee's name
-     * @param merchantCity the payee's city
-     * @return the options
+     * @param key a chave PIX
+     * @param merchantName o nome do recebedor
+     * @param merchantCity a cidade do recebedor
+     * @return as opções
      */
     public static PixCopiaEColaOptions of(String key, String merchantName, String merchantCity) {
         return new PixCopiaEColaOptions(
@@ -59,10 +60,10 @@ public record PixCopiaEColaOptions(
     }
 
     /**
-     * A copy with another PIX key.
+     * Uma cópia com outra chave PIX.
      *
-     * @param key the key
-     * @return the new options
+     * @param key a chave
+     * @return as novas opções
      */
     public PixCopiaEColaOptions withKey(String key) {
         return new PixCopiaEColaOptions(
@@ -78,10 +79,10 @@ public record PixCopiaEColaOptions(
     }
 
     /**
-     * A copy with another payee name.
+     * Uma cópia com outro nome de recebedor.
      *
-     * @param merchantName the name, 1 to 25 characters
-     * @return the new options
+     * @param merchantName o nome, de 1 a 25 caracteres
+     * @return as novas opções
      */
     public PixCopiaEColaOptions withMerchantName(String merchantName) {
         return new PixCopiaEColaOptions(
@@ -97,10 +98,10 @@ public record PixCopiaEColaOptions(
     }
 
     /**
-     * A copy with another payee city.
+     * Uma cópia com outra cidade de recebedor.
      *
-     * @param merchantCity the city, 1 to 15 characters
-     * @return the new options
+     * @param merchantCity a cidade, de 1 a 15 caracteres
+     * @return as novas opções
      */
     public PixCopiaEColaOptions withMerchantCity(String merchantCity) {
         return new PixCopiaEColaOptions(
@@ -116,10 +117,10 @@ public record PixCopiaEColaOptions(
     }
 
     /**
-     * A copy with the amount in cents.
+     * Uma cópia com o valor em centavos.
      *
-     * @param amountInCents a positive integer, or {@code null} for none
-     * @return the new options
+     * @param amountInCents um inteiro positivo, ou {@code null} para nenhum
+     * @return as novas opções
      */
     public PixCopiaEColaOptions withAmountInCents(Long amountInCents) {
         return new PixCopiaEColaOptions(
@@ -135,10 +136,10 @@ public record PixCopiaEColaOptions(
     }
 
     /**
-     * A copy with the transaction id.
+     * Uma cópia com o identificador da transação.
      *
-     * @param txid 1 to 25 letters and digits, or {@code ***}
-     * @return the new options
+     * @param txid de 1 a 25 letras e dígitos, ou {@code ***}
+     * @return as novas opções
      */
     public PixCopiaEColaOptions withTxid(String txid) {
         return new PixCopiaEColaOptions(
@@ -154,10 +155,10 @@ public record PixCopiaEColaOptions(
     }
 
     /**
-     * A copy with the free text for the payer.
+     * Uma cópia com o texto livre para o pagador.
      *
-     * @param infoAdicional the text, or {@code null} for none
-     * @return the new options
+     * @param infoAdicional o texto, ou {@code null} para nenhum
+     * @return as novas opções
      */
     public PixCopiaEColaOptions withInfoAdicional(String infoAdicional) {
         return new PixCopiaEColaOptions(
@@ -173,10 +174,10 @@ public record PixCopiaEColaOptions(
     }
 
     /**
-     * A copy with the payee's postal code.
+     * Uma cópia com o CEP do recebedor.
      *
-     * @param postalCode the postal code, or {@code null} for none
-     * @return the new options
+     * @param postalCode o CEP, ou {@code null} para nenhum
+     * @return as novas opções
      */
     public PixCopiaEColaOptions withPostalCode(String postalCode) {
         return new PixCopiaEColaOptions(
@@ -192,10 +193,10 @@ public record PixCopiaEColaOptions(
     }
 
     /**
-     * A copy with the Merchant Category Code.
+     * Uma cópia com o Merchant Category Code.
      *
-     * @param merchantCategoryCode 4 digits
-     * @return the new options
+     * @param merchantCategoryCode 4 dígitos
+     * @return as novas opções
      */
     public PixCopiaEColaOptions withMerchantCategoryCode(String merchantCategoryCode) {
         return new PixCopiaEColaOptions(
@@ -211,10 +212,10 @@ public record PixCopiaEColaOptions(
     }
 
     /**
-     * A copy that pays only once ({@code true}) or can be reused ({@code false}).
+     * Uma cópia que paga uma só vez ({@code true}) ou pode ser reutilizada ({@code false}).
      *
-     * @param unique whether to write field 01 as {@code 12}
-     * @return the new options
+     * @param unique se escreve o campo 01 como {@code 12}
+     * @return as novas opções
      */
     public PixCopiaEColaOptions withUnique(boolean unique) {
         return new PixCopiaEColaOptions(

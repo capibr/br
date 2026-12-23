@@ -6,24 +6,25 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * One Código Nacional (DDD) of Anatel's numbering plan.
+ * Um Código Nacional (DDD) do plano de numeração da Anatel.
  *
- * <p>Mirrors the TypeScript {@code DddInfo} interface, the PHP {@code DddInfo} class and the Python
- * dataclass; {@link #toMap()} gives the keys the other languages (and {@code spec/}) use. The lists
- * are unmodifiable.
+ * <p>Espelha a interface {@code DddInfo} de TypeScript, a classe {@code DddInfo} de PHP e a
+ * dataclass de Python; {@link #toMap()} dá as chaves que as outras linguagens (e o {@code spec/})
+ * usam. As listas são imutáveis.
  *
- * @param ddd the two-digit code, e.g. {@code "11"}
- * @param uf the state (UF) the code belongs to, e.g. {@code "SP"}
- * @param ufs every state with a municipality under the code in Anatel's table: usually just {@code
- *     uf}; {@code "61"} also covers municipalities of Goiás around Brasília
- * @param cities municipalities under the code, as read in Anatel's tables: the state capital first
- *     when the code covers it, then other large or regional seats (not a full list)
+ * @param ddd o código de dois dígitos, por exemplo {@code "11"}
+ * @param uf o estado (UF) a que o código pertence, por exemplo {@code "SP"}
+ * @param ufs todo estado com um município sob o código na tabela da Anatel: em geral só {@code uf};
+ *     o {@code "61"} cobre também municípios de Goiás em volta de Brasília
+ * @param cities municípios sob o código, como lidos nas tabelas da Anatel: a capital do estado
+ *     primeiro, quando o código a cobre, e depois outras sedes grandes ou regionais (não é uma
+ *     lista completa)
  */
 public record DddInfo(String ddd, String uf, List<String> ufs, List<String> cities) {
     /**
-     * Copies the lists, so that the record cannot change.
+     * Copia as listas, para que o record não mude.
      *
-     * @throws NullPointerException when a list or one of its items is {@code null}
+     * @throws NullPointerException quando uma lista ou um dos seus itens é {@code null}
      */
     public DddInfo {
         ufs = List.copyOf(ufs);
@@ -31,10 +32,10 @@ public record DddInfo(String ddd, String uf, List<String> ufs, List<String> citi
     }
 
     /**
-     * The components as plain data, shaped like the TypeScript object: {@code ddd}, {@code uf},
-     * {@code ufs} and {@code cities}.
+     * Os componentes como dados simples, no formato do objeto de TypeScript: {@code ddd}, {@code
+     * uf}, {@code ufs} e {@code cities}.
      *
-     * @return an unmodifiable map
+     * @return um mapa imutável
      */
     public Map<String, Object> toMap() {
         Map<String, Object> map = new LinkedHashMap<>();

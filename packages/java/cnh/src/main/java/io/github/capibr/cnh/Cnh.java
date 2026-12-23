@@ -7,25 +7,25 @@ import io.github.capibr.core.ValidationResult;
 import java.util.Optional;
 
 /**
- * Validates the registration number of the CNH (Carteira Nacional de Habilitação).
+ * Valida o número de registro da CNH (Carteira Nacional de Habilitação).
  *
- * <p>The number has 9 base digits and 2 check digits, both over the 9 base digits:
+ * <p>O número tem 9 dígitos base e 2 dígitos verificadores, os dois calculados sobre os 9 dígitos
+ * base:
  *
  * <ol>
- *   <li>DV1: weighted sum with weights 9 down to 1, modulo 11. A remainder of 10 gives 0 and marks
- *       DV1 as overflowed.
- *   <li>DV2: weighted sum with weights 1 up to 9, modulo 11. When DV1 overflowed, 2 is subtracted,
- *       wrapping a negative result by adding 9 (so 0 becomes 9 and 1 becomes 10). A result of 10
- *       gives 0.
+ *   <li>DV1: soma ponderada com pesos de 9 a 1, módulo 11. Resto 10 dá 0 e marca o DV1 como
+ *       estourado.
+ *   <li>DV2: soma ponderada com pesos de 1 a 9, módulo 11. Quando o DV1 estourou, subtrai-se 2,
+ *       somando 11 a um resultado negativo (então 0 vira 9 e 1 vira 10). Resultado 10 dá 0.
  * </ol>
  *
- * <p>The CNH has no canonical mask: {@link #format(String)} returns the digits.
+ * <p>A CNH não tem máscara canônica: {@link #format(String)} devolve os dígitos.
  */
 public final class Cnh extends AbstractValidatableDocument {
     /**
-     * Wraps a value to validate, with or without separators.
+     * Recebe um valor a validar, com ou sem separadores.
      *
-     * @param value the CNH registration number as typed; {@code null} is reported as {@code
+     * @param value o número de registro da CNH como digitado; {@code null} é informado como {@code
      *     invalid_format}
      */
     public Cnh(String value) {
@@ -33,55 +33,56 @@ public final class Cnh extends AbstractValidatableDocument {
     }
 
     /**
-     * True when {@code value} is a valid CNH registration number, with or without separators.
+     * Verdadeiro quando {@code value} é um número de registro de CNH válido, com ou sem
+     * separadores.
      *
-     * @param value the number as typed
-     * @return whether it is valid
+     * @param value o número como digitado
+     * @return se é válido
      */
     public static boolean isValid(String value) {
         return new Cnh(value).isValid();
     }
 
     /**
-     * Validates {@code value} and returns the rich result (valid, reason, normalized, meta).
+     * Valida {@code value} e devolve o resultado completo (valid, reason, normalized, meta).
      *
-     * @param value the number as typed
-     * @return the result
+     * @param value o número como digitado
+     * @return o resultado
      */
     public static ValidationResult validate(String value) {
         return new Cnh(value).validate();
     }
 
     /**
-     * The CNH has no mask: returns the digits of {@code value}.
+     * A CNH não tem máscara: devolve os dígitos de {@code value}.
      *
-     * @param value the number as typed
-     * @return the digits
+     * @param value o número como digitado
+     * @return os dígitos
      */
     public static String format(String value) {
         return new Cnh(value).format();
     }
 
     /**
-     * Removes every character that is not an ASCII digit.
+     * Remove todo caractere que não seja dígito ASCII.
      *
-     * @param value the number as typed
-     * @return the digits
+     * @param value o número como digitado
+     * @return os dígitos
      */
     public static String strip(String value) {
         return new Cnh(value).strip();
     }
 
     /**
-     * Generates a valid CNH registration number (11 digits, no mask), for test data: nine digits
-     * drawn with {@link RandomSource#randomInt(int, int)} (again while they are one digit
-     * repeated), then the check digits.
+     * Gera um número de registro de CNH válido (11 dígitos, sem máscara), para dados de teste: nove
+     * dígitos sorteados com {@link RandomSource#randomInt(int, int)} (de novo enquanto forem um só
+     * dígito repetido) e depois os dígitos verificadores.
      *
-     * @return a number that passes {@link #validate(String)}
+     * @return um número que passa em {@link #validate(String)}
      */
     public static String generate() {
-        // A base of one digit repeated nine times gives that digit eleven times, which
-        // validation rejects as known_invalid, so it is drawn again.
+        // Uma base de um dígito repetido nove vezes dá esse dígito onze vezes, que a validação
+        // rejeita como known_invalid, então ela é sorteada de novo.
         String base = RandomSource.randomDigits(9);
         while (isRepeated(base)) {
             base = RandomSource.randomDigits(9);
@@ -122,12 +123,11 @@ public final class Cnh extends AbstractValidatableDocument {
     protected Optional<ReasonCode> doValidate() {
         String digits = strip();
 
-        // A CNH registration number has exactly 11 digits.
         if (digits.length() != 11) {
             return Optional.of(ReasonCode.WRONG_LENGTH);
         }
 
-        // The issuing authority does not use a number made of one digit repeated.
+        // O órgão emissor não usa um número feito de um só dígito repetido.
         if (isRepeated(digits)) {
             return Optional.of(ReasonCode.KNOWN_INVALID);
         }
@@ -137,7 +137,10 @@ public final class Cnh extends AbstractValidatableDocument {
                 : Optional.of(ReasonCode.BAD_CHECK_DIGIT);
     }
 
-    /** The two check digits of the first 9 digits of {@code digits} (the base), as a string. */
+    /**
+     * Os dois dígitos verificadores dos 9 primeiros dígitos de {@code digits} (a base), como
+     * string.
+     */
     private static String checkDigits(String digits) {
         int sum1 = 0;
         int sum2 = 0;
@@ -151,8 +154,8 @@ public final class Cnh extends AbstractValidatableDocument {
         int dv2 = sum2 % 11;
         if (dv1 == 10) {
             dv1 = 0;
-            // Subtract 2, adding 9 when the result is negative: the same as (dv2 + 9) % 11 for a
-            // remainder from 0 to 10.
+            // Subtrai 2, somando 11 quando o resultado é negativo: o mesmo que (dv2 + 9) % 11 para
+            // um resto de 0 a 10.
             dv2 = (dv2 + 9) % 11;
         }
         if (dv2 == 10) {
@@ -162,7 +165,10 @@ public final class Cnh extends AbstractValidatableDocument {
         return "" + dv1 + dv2;
     }
 
-    /** True when every character of {@code digits} is the same (000..., 111..., and so on). */
+    /**
+     * Verdadeiro quando todo caractere de {@code digits} é o mesmo (000..., 111... e assim por
+     * diante).
+     */
     private static boolean isRepeated(String digits) {
         return digits.chars().distinct().count() == 1;
     }

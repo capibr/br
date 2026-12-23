@@ -1,6 +1,6 @@
-// GENERATED FILE, do not edit: run `java scripts/GenerateTables.java` from packages/java.
-// Source: packages/js/telefone/scripts/codigos-utilidade-publica.json (Anatel, Serviços de
-// Utilidade Pública e de Emergência), read on 2026-12-23 at:
+// ARQUIVO GERADO, não edite: rode `java scripts/GenerateTables.java` em packages/java.
+// Fonte: packages/js/telefone/scripts/codigos-utilidade-publica.json (Anatel, Serviços de
+// Utilidade Pública e de Emergência), lido em 2026-12-23 de:
 //
 // https://www.gov.br/anatel/pt-br/regulado/numeracao/codigos-nacionais/servicos-de-utilidade-publica-e-de-emergencia
 
@@ -10,7 +10,7 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/** Every designated short code and its kind, in ascending order (internal). */
+/** Todos os códigos curtos designados e o tipo de cada um, em ordem crescente (interno). */
 final class ShortCodes {
     static final Map<String, TelefoneType> SHORT_CODES = codes();
 

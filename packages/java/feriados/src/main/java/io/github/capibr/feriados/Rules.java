@@ -1,5 +1,5 @@
-// GENERATED FILE, do not edit: run `java scripts/GenerateTables.java` from packages/java.
-// Source: packages/js/feriados/scripts/regras.json, read from these official pages on 2026-12-23:
+// ARQUIVO GERADO, não edite: rode `java scripts/GenerateTables.java` em packages/java.
+// Fonte: packages/js/feriados/scripts/regras.json, lido destas páginas oficiais em 2026-12-23:
 // - https://legis.senado.leg.br/norma/542212/publicacao/34620063
 // -
 // https://agenciagov.ebc.com.br/noticias/202512/confira-o-calendario-oficial-de-feriados-nacionais-e-pontos-facultativos-em-2026
@@ -52,9 +52,9 @@ package io.github.capibr.feriados;
 
 import java.util.List;
 
-/** The holiday rules (internal), in the order of regras.json. */
+/** As regras de feriado (internas), na ordem de regras.json. */
 final class Rules {
-    /** Every rule: a fixed day of the year, or a day counted from Easter Sunday. */
+    /** Todas as regras: um dia fixo do ano, ou um dia contado a partir do domingo de Páscoa. */
     static final List<Rule> RULES =
             List.of(
                     new Rule(

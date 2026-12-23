@@ -7,30 +7,30 @@ import java.util.function.BiFunction;
 import java.util.function.Function;
 
 /**
- * The check-digit rule of each supported bank (internal): {@link ContaBancaria} reads it.
+ * A regra de dígito verificador de cada banco suportado (interna): {@link ContaBancaria} a lê.
  *
- * <p>Every rule below comes from a document published by the bank itself; see the README for the
- * documents and their dates. A bank goes in only when its rule is written down there.
+ * <p>Toda regra abaixo vem de um documento publicado pelo próprio banco; veja o README para os
+ * documentos e as suas datas. Um banco só entra quando a sua regra está escrita ali.
  */
 final class Rules {
-    /** Santander's weights for agency (4) + {@code 00} + account (8), in order. */
+    /** Os pesos do Santander para agência (4) + {@code 00} + conta (8), em ordem. */
     private static final int[] SANTANDER_WEIGHTS = {9, 7, 3, 1, 0, 0, 9, 7, 1, 3, 1, 9, 7, 3};
 
-    /** The supported banks, by COMPE code, in ascending order. */
+    /** Os bancos suportados, por código COMPE, em ordem crescente. */
     static final Map<String, BankRule> RULES = rules();
 
     private Rules() {}
 
     /**
-     * One bank's layout and check digits.
+     * O layout e os dígitos verificadores de um banco.
      *
-     * @param accountLength digits of the account number, without its check digit (shorter numbers
-     *     are zero-padded)
-     * @param letter the letter the bank uses as a check digit besides 0 to 9, or {@code ""}
-     * @param agencyDv the accepted check digits of a 4-digit agency, or {@code null} when the
-     *     bank's agency has none
-     * @param accountDv the accepted check digits of an account, given the agency and the
-     *     zero-padded account
+     * @param accountLength dígitos do número da conta, sem o dígito verificador (números mais
+     *     curtos são completados com zeros)
+     * @param letter a letra que o banco usa como dígito verificador além de 0 a 9, ou {@code ""}
+     * @param agencyDv os dígitos verificadores aceitos de uma agência de 4 dígitos, ou {@code null}
+     *     quando a agência do banco não tem
+     * @param accountDv os dígitos verificadores aceitos de uma conta, dada a agência e a conta
+     *     completada com zeros
      */
     record BankRule(
             int accountLength,
@@ -50,7 +50,7 @@ final class Rules {
         rules.put(
                 "033",
                 new BankRule(
-                        8, null, null, (agency, account) -> List.of(santander(agency, account))));
+                        8, "", null, (agency, account) -> List.of(santander(agency, account))));
         rules.put(
                 "237",
                 new BankRule(
@@ -61,19 +61,19 @@ final class Rules {
         rules.put(
                 "341",
                 new BankRule(
-                        5, null, null, (agency, account) -> List.of(mod10Itau(agency + account))));
+                        5, "", null, (agency, account) -> List.of(mod10Itau(agency + account))));
         return rules;
     }
 
-    /** The value of the ASCII digit at {@code index} of {@code digits}. */
+    /** O valor do dígito ASCII no {@code index} de {@code digits}. */
     private static int digit(String digits, int index) {
         return digits.charAt(index) - '0';
     }
 
     /**
-     * Banco do Brasil's módulo 11: weights 9 down to 2 from the rightmost digit (starting over at 9
-     * after 2), the check digit is the remainder of the sum by 11, and a remainder of 10 is {@code
-     * X}. Used for the agency prefix and the account ("código do cedente").
+     * Módulo 11 do Banco do Brasil: pesos de 9 a 2 a partir do dígito mais à direita (recomeçando
+     * em 9 depois de 2), o dígito verificador é o resto da soma por 11, e resto 10 é {@code X}.
+     * Usado no prefixo da agência e na conta ("código do cedente").
      */
     static String mod11BancoDoBrasil(String digits) {
         int sum = 0;
@@ -87,9 +87,9 @@ final class Rules {
     }
 
     /**
-     * Bradesco's módulo 11: weights 2 to 7 from the rightmost digit (starting over at 2 after 7),
-     * the check digit is 11 minus the remainder of the sum by 11; a remainder of 0 gives {@code 0},
-     * and a remainder of 1 gives {@code 0} or {@code P} (the manual allows both).
+     * Módulo 11 do Bradesco: pesos de 2 a 7 a partir do dígito mais à direita (recomeçando em 2
+     * depois de 7), o dígito verificador é 11 menos o resto da soma por 11; resto 0 dá {@code 0}, e
+     * resto 1 dá {@code 0} ou {@code P} (o manual aceita os dois).
      */
     static List<String> mod11Bradesco(String digits) {
         int sum = 0;
@@ -106,9 +106,9 @@ final class Rules {
     }
 
     /**
-     * Itaú's módulo 10: weights 2 and 1 alternating from the rightmost digit, the digits of each
-     * product are summed, and the check digit is 10 minus the remainder of the sum by 10 (0 when
-     * the remainder is 0).
+     * Módulo 10 do Itaú: pesos 2 e 1 alternados a partir do dígito mais à direita, os algarismos de
+     * cada produto são somados, e o dígito verificador é 10 menos o resto da soma por 10 (0 quando
+     * o resto é 0).
      */
     static String mod10Itau(String digits) {
         int sum = 0;
@@ -122,9 +122,9 @@ final class Rules {
     }
 
     /**
-     * Santander's account check digit: agency, {@code 00} and the 8-digit account multiplied by
-     * 9,7,3,1,0,0,9,7,1,3,1,9,7,3, keeping the units of each product; the check digit is 10 minus
-     * the units of the total (0 when they are 0).
+     * Dígito verificador da conta do Santander: agência, {@code 00} e a conta de 8 dígitos
+     * multiplicados por 9,7,3,1,0,0,9,7,1,3,1,9,7,3, guardando a unidade de cada produto; o dígito
+     * verificador é 10 menos a unidade do total (0 quando ela é 0).
      */
     static String santander(String agency, String account) {
         String digits = agency + "00" + account;

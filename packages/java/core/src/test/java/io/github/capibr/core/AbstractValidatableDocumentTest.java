@@ -13,7 +13,10 @@ import java.util.Optional;
 import org.junit.jupiter.api.Test;
 
 class AbstractValidatableDocumentTest {
-    /** A document whose own check always answers {@code reason}; sanitize is the identity. */
+    /**
+     * Um documento cuja verificação própria sempre responde {@code reason}; sanitize é a
+     * identidade.
+     */
     static final class FixedDoc extends AbstractValidatableDocument {
         private final ReasonCode reason;
         int checked;
@@ -40,7 +43,7 @@ class AbstractValidatableDocumentTest {
         }
     }
 
-    /** Keeps the default sanitize, mask and extractMeta. */
+    /** Mantém o sanitize, o mask e o extractMeta padrão. */
     static class DigitsDoc extends AbstractValidatableDocument {
         private final ReasonCode reason;
 
@@ -239,7 +242,7 @@ class AbstractValidatableDocumentTest {
 
     @Test
     void defaultSanitizeRemovesOtherUnicodeDigits() {
-        // Arabic-Indic and full-width digits: Character.isDigit() would keep them.
+        // Dígitos arábico-índicos e de largura total: Character.isDigit() os manteria.
         assertEquals("12", new DigitsDoc("1\u0663\uff122").strip());
     }
 }

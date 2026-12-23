@@ -1,5 +1,5 @@
 /**
- * Brazilian area codes (Códigos Nacionais) of Anatel's numbering plan: {@link
+ * Códigos de área brasileiros (Códigos Nacionais) do plano de numeração da Anatel: {@link
  * io.github.capibr.ddd.Ddd}.
  */
 module io.github.capibr.ddd {

@@ -36,11 +36,11 @@ class CnhTest {
 
     @Test
     void handlesTheOverflowOfBothCheckDigits() {
-        assertNull(reason("10005500000")); // DV1 overflows (sum1 % 11 == 10)
-        assertNull(reason("00000000994")); // DV1 overflows and DV2 wraps to 9
+        assertNull(reason("10005500000")); // DV1 estoura (sum1 % 11 == 10)
+        assertNull(reason("00000000994")); // DV1 estoura e DV2 volta para 9
         assertNull(reason("90000000049"));
         assertNull(reason("00000001460"));
-        assertNull(reason("73000000000")); // DV2 of 10 gives 0
+        assertNull(reason("73000000000")); // DV2 igual a 10 dá 0
         assertSame(ReasonCode.BAD_CHECK_DIGIT, reason("10005500009"));
     }
 

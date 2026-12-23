@@ -1,6 +1,6 @@
-// GENERATED FILE, do not edit: run `java scripts/GenerateTables.java` from packages/java.
-// Source: packages/js/ddd/scripts/codigos-nacionais.json (Anatel, Plano Geral de Códigos
-// Nacionais and Áreas Locais), read on 2026-12-23 at:
+// ARQUIVO GERADO, não edite: rode `java scripts/GenerateTables.java` em packages/java.
+// Fonte: packages/js/ddd/scripts/codigos-nacionais.json (Anatel, Plano Geral de Códigos
+// Nacionais e Áreas Locais), lido em 2026-12-23 de:
 //   https://informacoes.anatel.gov.br/legislacao/resolucoes/2022/1641-resolucao-749
 //   https://informacoes.anatel.gov.br/legislacao/resolucoes/2022/1745-resolucao-755
 //
@@ -10,7 +10,7 @@ package io.github.capibr.ddd;
 
 import java.util.List;
 
-/** Every Código Nacional in force, in ascending order (internal). */
+/** Todos os Códigos Nacionais em vigor, em ordem crescente (interno). */
 final class Codes {
     static final List<DddInfo> CODES =
             List.of(

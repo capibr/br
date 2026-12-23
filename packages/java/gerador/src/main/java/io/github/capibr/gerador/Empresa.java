@@ -6,18 +6,18 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * A fake company whose documents agree with each other and with the state; {@link #toMap()} gives
- * the keys and values the other languages (and {@code spec/}) use.
+ * Uma empresa fictícia cujos documentos combinam entre si e com o estado; {@link #toMap()} dá as
+ * chaves e os valores que as outras linguagens (e o {@code spec/}) usam.
  *
- * @param legalName the razão social
- * @param tradeName the nome fantasia
- * @param cnpj the CNPJ, numeric or alphanumeric
- * @param ie an Inscrição Estadual valid for {@code uf}, unmasked
- * @param uf the state of the head office
- * @param openingDate from 30 days to about 40 years before the reference date
- * @param cep a CEP inside the ranges of {@code uf}
- * @param phone a landline with an area code of {@code uf}
- * @param email on a subdomain of {@code example.com}, reserved for tests
+ * @param legalName a razão social
+ * @param tradeName o nome fantasia
+ * @param cnpj o CNPJ, numérico ou alfanumérico
+ * @param ie uma Inscrição Estadual válida para {@code uf}, sem máscara
+ * @param uf o estado da sede
+ * @param openingDate de 30 dias a cerca de 40 anos antes da data de referência
+ * @param cep um CEP dentro das faixas de {@code uf}
+ * @param phone um telefone fixo com um código de área de {@code uf}
+ * @param email num subdomínio de {@code example.com}, reservado para testes
  */
 public record Empresa(
         String legalName,
@@ -31,10 +31,10 @@ public record Empresa(
         String email) {
 
     /**
-     * Every component, under the camelCase key the TypeScript object and {@code spec/} use, in
-     * declaration order, with the opening date as {@code YYYY-MM-DD}.
+     * Todos os componentes, sob a chave em camelCase que o objeto de TypeScript e o {@code spec/}
+     * usam, na ordem de declaração, com a data de abertura como {@code YYYY-MM-DD}.
      *
-     * @return an unmodifiable map
+     * @return um mapa imutável
      */
     public Map<String, Object> toMap() {
         Map<String, Object> map = new LinkedHashMap<>();

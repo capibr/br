@@ -149,7 +149,8 @@ class PixTest {
             assertSame(ReasonCode.INVALID_FORMAT, reason("p" + space + "x@bcb.gov.br"), space);
             assertSame(ReasonCode.INVALID_FORMAT, reason("pix@b" + space + "b.gov.br"), space);
         }
-        // Only ASCII whitespace is refused, \\v's other vertical spaces included.
+        // Só os espaços em branco ASCII são recusados; os outros espaços verticais do \v de Java
+        // são aceitos.
         for (String space : List.of("\u00a0", "\u0085", "\u2028", "\u2029")) {
             assertNull(reason("pix@bcb.gov" + space + "br"), space);
             assertNull(reason("p" + space + "x@bcb.gov.br"), space);
@@ -182,13 +183,13 @@ class PixTest {
         assertEquals(2, Pix.utf8Length("\u07ff"));
         assertEquals(3, Pix.utf8Length("\u0800"));
         assertEquals(3, Pix.utf8Length("\uffff"));
-        assertEquals(4, Pix.utf8Length("\ud83d\ude00")); // a pair: one 4-byte code point
-        assertEquals(3, Pix.utf8Length("\ud83d")); // lone high surrogate at the end
-        assertEquals(4, Pix.utf8Length("\ud83dA")); // lone high surrogate, then 'A'
-        assertEquals(6, Pix.utf8Length("\ud83d\u0800")); // lone high surrogate, then U+0800
-        assertEquals(6, Pix.utf8Length("\u0800\ude00")); // U+0800, then a lone low surrogate
-        assertEquals(3, Pix.utf8Length("\ude00")); // lone low surrogate
-        assertEquals(6, Pix.utf8Length("\ude00\ud83d")); // low then high: two lone ones
+        assertEquals(4, Pix.utf8Length("\ud83d\ude00")); // um par: um code point de 4 bytes
+        assertEquals(3, Pix.utf8Length("\ud83d")); // high surrogate sozinho no fim
+        assertEquals(4, Pix.utf8Length("\ud83dA")); // high surrogate sozinho, depois 'A'
+        assertEquals(6, Pix.utf8Length("\ud83d\u0800")); // high surrogate sozinho, depois U+0800
+        assertEquals(6, Pix.utf8Length("\u0800\ude00")); // U+0800, depois um low surrogate sozinho
+        assertEquals(3, Pix.utf8Length("\ude00")); // low surrogate sozinho
+        assertEquals(6, Pix.utf8Length("\ude00\ud83d")); // low e depois high: dois sozinhos
         assertEquals(5, Pix.utf8Length("A\ud83d\ude00"));
     }
 

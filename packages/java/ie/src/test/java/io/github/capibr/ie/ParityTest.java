@@ -28,7 +28,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-/** Parity: spec/ie.json, read by every language. Add or change cases only in that JSON. */
+/** Paridade: spec/ie.json, lido por toda linguagem. Inclua ou altere casos só nesse JSON. */
 class ParityTest {
     private static final List<String> META_KEYS =
             List.of("uf", "type", "brand", "keyType", "isMatriz", "isAlphanumeric", "pattern");
@@ -56,7 +56,7 @@ class ParityTest {
         return list("stateCases");
     }
 
-    /** The spec's meta with every field it leaves out as null, as DocumentMeta.toMap() gives. */
+    /** O meta do spec com todo campo que ele omite como null, como DocumentMeta.toMap() dá. */
     private static Map<String, Object> expectedMeta(JsonObject meta) {
         Map<String, Object> map = new LinkedHashMap<>();
         for (String key : META_KEYS) {
@@ -73,8 +73,8 @@ class ParityTest {
     }
 
     /**
-     * validate() as the spec reads it: an unknown state throws InvalidStateRuleException from the
-     * constructor, and its reason and normalized value stand in for the result.
+     * validate() como o spec o lê: um estado desconhecido lança InvalidStateRuleException no
+     * construtor, e o motivo e o valor normalizado dela fazem as vezes do resultado.
      */
     private static ValidationResult outcome(String value, String state) {
         try {
@@ -84,7 +84,7 @@ class ParityTest {
         }
     }
 
-    /** A new Ie with the state as the spec writes it: the IBGE code or a string. */
+    /** Um novo Ie com o estado como o spec o escreve: o código do IBGE ou uma string. */
     private static Ie ie(String value, JsonPrimitive state) {
         return state.isNumber()
                 ? new Ie(value, state.getAsInt())
@@ -128,7 +128,7 @@ class ParityTest {
         if (!result.valid()) {
             assertNull(result.meta(), "meta");
         } else if (c.has("meta")) {
-            // A field the spec leaves out is expected to be null.
+            // Um campo que o spec omite deve ser null.
             JsonElement meta = c.get("meta");
             assertEquals(
                     meta.isJsonNull() ? null : expectedMeta(meta.getAsJsonObject()),

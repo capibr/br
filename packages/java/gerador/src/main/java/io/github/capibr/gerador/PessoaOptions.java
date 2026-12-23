@@ -3,22 +3,24 @@ package io.github.capibr.gerador;
 import java.time.LocalDate;
 
 /**
- * Options of {@link Gerador#pessoa(PessoaOptions)}: the options object of TypeScript, the named
- * arguments of PHP and the keyword arguments of Python. Start with {@link #defaults()} and change a
- * field with the {@code with} methods, each of which returns a new record; the values are checked
- * when {@code Gerador.pessoa()} runs.
+ * Opções de {@link Gerador#pessoa(PessoaOptions)}: o objeto de opções de TypeScript, os argumentos
+ * nomeados de PHP e os argumentos nomeados de Python. Comece com {@link #defaults()} e mude um
+ * campo com os métodos {@code with}, cada um devolvendo um novo record; os valores são conferidos
+ * quando {@code Gerador.pessoa()} roda.
  *
- * @param seed the seed: same seed, same data, in every language; any integer within ±(2^53 - 1), or
- *     {@code null} for new data on each call
- * @param formatted whether documents with a mask come masked (CPF, CNPJ, CEP, phones and others)
- * @param referenceDate the day dates and ages are counted from, as {@code YYYY-MM-DD} (year 1900
- *     on), or {@code null} for today (UTC); give it with a seed for data that does not change over
- *     time
- * @param uf the state of residence (UF, any case of the ASCII letters), or {@code null} to draw one
- * @param sex the sex, or {@code null} to draw one
- * @param minAge the youngest age, 18 to 100 (18 by default)
- * @param maxAge the oldest age, 18 to 100 and not below {@code minAge} (80 by default)
- * @param pix the kind of PIX key to add, built from the person's own data, or {@code null} for none
+ * @param seed a semente: mesma semente, mesmos dados, em toda linguagem; qualquer inteiro dentro de
+ *     ±(2^53 - 1), ou {@code null} para dados novos a cada chamada
+ * @param formatted se os documentos com máscara vêm com ela (CPF, PIS, CNS, CEP e telefones)
+ * @param referenceDate o dia a partir do qual as datas e as idades são contadas, como {@code
+ *     YYYY-MM-DD} (do ano 1900 em diante), ou {@code null} para hoje (UTC); informe-o junto com uma
+ *     semente para dados que não mudam com o tempo
+ * @param uf o estado de residência (UF, com as letras ASCII em maiúsculas ou minúsculas), ou {@code
+ *     null} para sortear um
+ * @param sex o sexo, ou {@code null} para sortear um
+ * @param minAge a menor idade, de 18 a 100 (18 por padrão)
+ * @param maxAge a maior idade, de 18 a 100 e não menor que {@code minAge} (80 por padrão)
+ * @param pix o tipo de chave PIX a acrescentar, montada com os próprios dados da pessoa, ou {@code
+ *     null} para nenhuma
  */
 public record PessoaOptions(
         Long seed,
@@ -33,109 +35,109 @@ public record PessoaOptions(
             new PessoaOptions(null, false, null, null, null, 18, 80, null);
 
     /**
-     * No seed, unmasked, today, and the defaults of each field.
+     * Sem semente, sem máscara, hoje e o padrão de cada campo.
      *
-     * @return the options
+     * @return as opções
      */
     public static PessoaOptions defaults() {
         return DEFAULTS;
     }
 
     /**
-     * A copy with another {@code seed}.
+     * Uma cópia com outra {@code seed}.
      *
-     * @param seed the seed, or {@code null} for new data on each call
-     * @return the new options
+     * @param seed a semente, ou {@code null} para dados novos a cada chamada
+     * @return as novas opções
      */
     public PessoaOptions withSeed(Long seed) {
         return new PessoaOptions(seed, formatted, referenceDate, uf, sex, minAge, maxAge, pix);
     }
 
     /**
-     * A copy with the seed.
+     * Uma cópia com a semente.
      *
-     * @param seed the seed
-     * @return the new options
+     * @param seed a semente
+     * @return as novas opções
      */
     public PessoaOptions withSeed(long seed) {
         return withSeed(Long.valueOf(seed));
     }
 
     /**
-     * A copy with another {@code formatted}.
+     * Uma cópia com outro {@code formatted}.
      *
-     * @param formatted whether to mask the documents
-     * @return the new options
+     * @param formatted se aplica a máscara aos documentos
+     * @return as novas opções
      */
     public PessoaOptions withFormatted(boolean formatted) {
         return new PessoaOptions(seed, formatted, referenceDate, uf, sex, minAge, maxAge, pix);
     }
 
     /**
-     * A copy with another {@code referenceDate}.
+     * Uma cópia com outra {@code referenceDate}.
      *
-     * @param referenceDate the date as {@code YYYY-MM-DD}, or {@code null} for today (UTC)
-     * @return the new options
+     * @param referenceDate a data como {@code YYYY-MM-DD}, ou {@code null} para hoje (UTC)
+     * @return as novas opções
      */
     public PessoaOptions withReferenceDate(String referenceDate) {
         return new PessoaOptions(seed, formatted, referenceDate, uf, sex, minAge, maxAge, pix);
     }
 
     /**
-     * A copy whose reference date is {@code referenceDate}.
+     * Uma cópia cuja data de referência é {@code referenceDate}.
      *
-     * @param referenceDate the date, from 1900 on
-     * @return the new options
+     * @param referenceDate a data, do ano 1900 em diante
+     * @return as novas opções
      */
     public PessoaOptions withReferenceDate(LocalDate referenceDate) {
         return withReferenceDate(referenceDate.toString());
     }
 
     /**
-     * A copy with another {@code uf}.
+     * Uma cópia com outro {@code uf}.
      *
-     * @param uf the state, or {@code null} to draw one
-     * @return the new options
+     * @param uf o estado, ou {@code null} para sortear um
+     * @return as novas opções
      */
     public PessoaOptions withUf(String uf) {
         return new PessoaOptions(seed, formatted, referenceDate, uf, sex, minAge, maxAge, pix);
     }
 
     /**
-     * A copy with another {@code sex}.
+     * Uma cópia com outro {@code sex}.
      *
-     * @param sex the sex, or {@code null} to draw one
-     * @return the new options
+     * @param sex o sexo, ou {@code null} para sortear um
+     * @return as novas opções
      */
     public PessoaOptions withSex(Sex sex) {
         return new PessoaOptions(seed, formatted, referenceDate, uf, sex, minAge, maxAge, pix);
     }
 
     /**
-     * A copy with another {@code minAge}.
+     * Uma cópia com outra {@code minAge}.
      *
-     * @param minAge the youngest age
-     * @return the new options
+     * @param minAge a menor idade
+     * @return as novas opções
      */
     public PessoaOptions withMinAge(int minAge) {
         return new PessoaOptions(seed, formatted, referenceDate, uf, sex, minAge, maxAge, pix);
     }
 
     /**
-     * A copy with another {@code maxAge}.
+     * Uma cópia com outra {@code maxAge}.
      *
-     * @param maxAge the oldest age
-     * @return the new options
+     * @param maxAge a maior idade
+     * @return as novas opções
      */
     public PessoaOptions withMaxAge(int maxAge) {
         return new PessoaOptions(seed, formatted, referenceDate, uf, sex, minAge, maxAge, pix);
     }
 
     /**
-     * A copy with another {@code pix}.
+     * Uma cópia com outro {@code pix}.
      *
-     * @param pix the kind of key, or {@code null} for none
-     * @return the new options
+     * @param pix o tipo de chave, ou {@code null} para nenhuma
+     * @return as novas opções
      */
     public PessoaOptions withPix(PessoaPixType pix) {
         return new PessoaOptions(seed, formatted, referenceDate, uf, sex, minAge, maxAge, pix);

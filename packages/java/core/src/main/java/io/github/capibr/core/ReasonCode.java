@@ -1,43 +1,47 @@
 package io.github.capibr.core;
 
 /**
- * Machine-readable reason a validation failed.
+ * Motivo, legível por máquina, de uma validação ter falhado.
  *
- * <p>Stable, language-independent snake_case codes intended for programmatic handling and as i18n
- * message keys; never localize the code itself. {@link #code()} returns the same string as the
- * TypeScript, PHP and Python {@code ReasonCode}, asserted by the cross-language parity suite
- * ({@code spec/} at the repository root), and so does {@link #toString()}.
+ * <p>Códigos estáveis em snake_case, os mesmos em toda linguagem, feitos para tratamento no código
+ * e para servir de chave de mensagens traduzidas; nunca traduza o próprio código. {@link #code()}
+ * devolve a mesma string que o {@code ReasonCode} de TypeScript, PHP e Python, conferida pela suíte
+ * de paridade entre linguagens ({@code spec/} na raiz do repositório), e {@link #toString()}
+ * também.
  *
- * <p>The constants are declared in the order of {@code spec/schema/reasons.json}. When more than
- * one could apply, the result is deterministic and identical in every language:
+ * <p>As constantes seguem a ordem de {@code spec/schema/reasons.json}. Quando mais de um motivo se
+ * aplica, o resultado é determinístico e igual em toda linguagem:
  *
  * <ol>
- *   <li>A {@code null} value is {@code invalid_format}, before the lists (the "not a string" of the
- *       other languages).
- *   <li>The caller's lists come next: an allow-listed value is valid and a deny-listed one is
- *       {@code denied}, whatever the checks below would say.
- *   <li>Then each validator runs its own checks and reports the first that fails. A document may
- *       order them as its rule needs (CPF checks {@code known_invalid} before the check digits,
- *       which every all-same-digit CPF happens to satisfy).
+ *   <li>Um valor {@code null} é {@code invalid_format}, antes das listas (o "não é string" das
+ *       outras linguagens).
+ *   <li>Em seguida vêm as listas de quem chamou: um valor na lista de permissão é válido e um na
+ *       lista de bloqueio é {@code denied}, digam o que disserem as verificações abaixo.
+ *   <li>Depois cada validador roda as próprias verificações e informa a primeira que falha. Um
+ *       documento pode ordená-las como sua regra pede (o CPF verifica {@code known_invalid} antes
+ *       dos dígitos verificadores, que todo CPF de dígitos repetidos acaba satisfazendo).
  * </ol>
  */
 public enum ReasonCode {
-    /** Characters or shape are wrong (non-digits, bad separators, wrong charset). */
+    /**
+     * Caracteres ou formato errados (não dígitos, separadores errados, conjunto de caracteres
+     * errado).
+     */
     INVALID_FORMAT("invalid_format"),
 
-    /** Right character class, wrong number of characters. */
+    /** Classe de caracteres certa, quantidade de caracteres errada. */
     WRONG_LENGTH("wrong_length"),
 
-    /** Shape and length are fine, but the check digit(s) do not verify. */
+    /** Formato e tamanho corretos, mas os dígitos verificadores não conferem. */
     BAD_CHECK_DIGIT("bad_check_digit"),
 
-    /** The referenced UF (state) is not a valid Brazilian federative unit. */
+    /** A UF (estado) informada não é uma unidade federativa brasileira válida. */
     UNKNOWN_UF("unknown_uf"),
 
-    /** A reserved sequence that is never issued (e.g., 111.111.111-11). */
+    /** Uma sequência reservada que nunca é emitida (por exemplo, 111.111.111-11). */
     KNOWN_INVALID("known_invalid"),
 
-    /** The value matched a user-provided deny list. */
+    /** O valor está na lista de bloqueio informada por quem chamou. */
     DENIED("denied");
 
     private final String code;
@@ -47,15 +51,16 @@ public enum ReasonCode {
     }
 
     /**
-     * The code shared by every language and by {@code spec/}, e.g. {@code "bad_check_digit"}.
+     * O código compartilhado por toda linguagem e pelo {@code spec/}, por exemplo {@code
+     * "bad_check_digit"}.
      *
-     * @return the snake_case code
+     * @return o código em snake_case
      */
     public String code() {
         return code;
     }
 
-    /** Returns {@link #code()}, so a reason prints the same as in the other languages. */
+    /** Devolve {@link #code()}, para que um motivo seja impresso como nas outras linguagens. */
     @Override
     public String toString() {
         return code;

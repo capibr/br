@@ -17,137 +17,146 @@ import java.util.Optional;
 import java.util.regex.Pattern;
 
 /**
- * Reads, validates and builds the PIX copia e cola: the BR Code text (EMV QRCPS Merchant-Presented
- * Mode, as the Banco Central adopts it for PIX) that a payer pastes into the bank app.
+ * Lê, valida e monta o PIX copia e cola: o texto do BR Code (EMV QRCPS Merchant-Presented Mode,
+ * como o Banco Central o adota para o PIX) que o pagador cola no app do banco.
  *
- * <p>Validation checks the structure (ID, length and value objects, 00 first and 63 last, no
- * repeated object), the mandatory objects, the PIX Merchant Account Information (GUI {@code
- * br.gov.bcb.pix} with a key or a URL), the length and the content of each known object, the PIX
- * key (through {@code capibr-pix}) and the CRC16. It works offline: it does not fetch the payload
- * of a dynamic code or look the key up in the DICT. Lengths count characters (Unicode code points),
- * as the other languages do.
+ * <p>A validação confere a estrutura (objetos de ID, tamanho e valor, 00 primeiro e 63 por último,
+ * nenhum objeto repetido), os objetos obrigatórios, o Merchant Account Information do PIX (GUI
+ * {@code br.gov.bcb.pix} com uma chave ou uma URL), o tamanho e o conteúdo de cada objeto
+ * conhecido, a chave PIX (por {@code capibr-pix}) e o CRC16. Funciona offline: não busca o payload
+ * de um código dinâmico nem consulta a chave no DICT. Os tamanhos contam caracteres (code points
+ * Unicode), como as outras linguagens fazem.
  */
 public final class PixCopiaECola extends AbstractValidatableDocument {
-    /** The GUI of the PIX arrangement in a Merchant Account Information template. */
+    /** O GUI do arranjo PIX num template de Merchant Account Information. */
     private static final String GUI = "br.gov.bcb.pix";
 
     /**
-     * The GUI in any case of the ASCII letters: without {@code UNICODE_CASE}, a Java pattern folds
-     * A to Z only, as the other languages do (the dotted I does not read as an i).
+     * O GUI com as letras ASCII em maiúsculas ou minúsculas: sem {@code UNICODE_CASE}, um padrão de
+     * Java compara sem caixa só de A a Z, como as outras linguagens fazem (o I com ponto não vale
+     * como i).
      */
     private static final Pattern GUI_ANY_CASE =
             Pattern.compile(Pattern.quote(GUI), Pattern.CASE_INSENSITIVE);
 
-    /** What PHP's trim() removes: space, tab, line feed, carriage return, NUL and vertical tab. */
+    /**
+     * O que o trim() de PHP remove: espaço, tabulação, quebra de linha, retorno de carro, NUL e
+     * tabulação vertical.
+     */
     private static final String TRIMMED = " \t\n\r\0\u000B";
 
-    /** Root objects every PIX BR Code carries besides 00 (first), 63 (last) and the PIX MAI. */
+    /**
+     * Objetos raiz que todo BR Code do PIX traz além de 00 (primeiro), 63 (último) e do MAI do PIX.
+     */
     private static final List<String> MANDATORY = List.of("52", "53", "58", "59", "60", "62");
 
-    /** Maximum length of each root object (EMV QRCPS and Manual do BR Code tables). */
+    /** Tamanho máximo de cada objeto raiz (tabelas do EMV QRCPS e do Manual do BR Code). */
     private static final Map<String, Integer> ROOT_MAX = Map.of("54", 13, "59", 25, "60", 15);
 
-    /** Fixed length of each root object that has one. */
+    /** Tamanho fixo de cada objeto raiz que tem um. */
     private static final Map<String, Integer> ROOT_FIXED =
             Map.of("00", 2, "01", 2, "52", 4, "53", 3, "58", 2, "63", 4);
 
-    /** Fixed length of the fss (26-03) in the PIX template. */
+    /** Tamanho fixo do fss (26-03) no template do PIX. */
     private static final Map<String, Integer> MAI_FIXED = Map.of("03", 8);
 
-    /** Maximum length of the txid (62-05) in the additional data template. */
+    /** Tamanho máximo do txid (62-05) no template de dados adicionais. */
     private static final Map<String, Integer> ADDITIONAL_MAX = Map.of("05", 25);
 
-    /** An ID and a length: four ASCII digits. */
+    /** Um ID e um tamanho: quatro dígitos ASCII. */
     private static final Pattern HEAD = Pattern.compile("[0-9]{4}");
 
-    /** A character that is not an ASCII digit. */
+    /** Um caractere que não é dígito ASCII. */
     private static final Pattern NON_DIGIT = Pattern.compile("[^0-9]");
 
-    /** An amount as field 54 writes it: digits with an optional decimal point. */
+    /** Um valor como o campo 54 o escreve: dígitos com um ponto decimal opcional. */
     private static final Pattern AMOUNT = Pattern.compile("[0-9]+\\.?[0-9]*|\\.[0-9]+");
 
-    /** A digit from 1 to 9: an amount above zero. */
+    /** Um dígito de 1 a 9: um valor acima de zero. */
     private static final Pattern NONZERO = Pattern.compile("[1-9]");
 
-    /** A character that is not an ASCII hexadecimal digit. */
+    /** Um caractere que não é dígito hexadecimal ASCII. */
     private static final Pattern NON_HEX = Pattern.compile("[^0-9A-Fa-f]");
 
-    /** The protocol a payload URL must not carry, in any case of the ASCII letters. */
+    /**
+     * O protocolo que a URL do payload não pode trazer, com as letras ASCII em maiúsculas ou
+     * minúsculas.
+     */
     private static final Pattern URL_PROTOCOL =
             Pattern.compile("https?://", Pattern.CASE_INSENSITIVE);
 
-    /** A transaction id: letters and digits, or {@code ***} (no id). */
+    /** Um identificador de transação: letras e dígitos, ou {@code ***} (sem identificador). */
     private static final Pattern TXID = Pattern.compile("\\*\\*\\*|[A-Za-z0-9]+");
 
     /**
-     * Wraps a BR Code to validate.
+     * Recebe um BR Code a validar.
      *
-     * @param value the code as pasted; {@code null} is reported as {@code invalid_format}
+     * @param value o código como colado; {@code null} é informado como {@code invalid_format}
      */
     public PixCopiaECola(String value) {
         super(value);
     }
 
     /**
-     * True when {@code value} is a valid PIX copia e cola (BR Code).
+     * Verdadeiro quando {@code value} é um PIX copia e cola (BR Code) válido.
      *
-     * @param value the code as pasted
-     * @return whether it is valid
+     * @param value o código como colado
+     * @return se é válido
      */
     public static boolean isValid(String value) {
         return new PixCopiaECola(value).isValid();
     }
 
     /**
-     * Validates {@code value} and returns the rich result; {@code meta().type()} is {@code
-     * "static"} or {@code "dynamic"} and {@code meta().keyType()} the type of the PIX key.
+     * Valida {@code value} e devolve o resultado completo; {@code meta().type()} é {@code "static"}
+     * ou {@code "dynamic"} e {@code meta().keyType()} é o tipo da chave PIX.
      *
-     * @param value the code as pasted
-     * @return the result
+     * @param value o código como colado
+     * @return o resultado
      */
     public static ValidationResult validate(String value) {
         return new PixCopiaECola(value).validate();
     }
 
     /**
-     * The BR Code has no mask: returns the code without the surrounding whitespace.
+     * O BR Code não tem máscara: devolve o código sem os espaços em branco das pontas.
      *
-     * @param value the code as pasted
-     * @return the trimmed code
+     * @param value o código como colado
+     * @return o código aparado
      */
     public static String format(String value) {
         return new PixCopiaECola(value).format();
     }
 
     /**
-     * Removes the surrounding whitespace; the code itself is kept as typed.
+     * Remove os espaços em branco das pontas; o código em si é mantido como digitado.
      *
-     * @param value the code as pasted
-     * @return the trimmed code
+     * @param value o código como colado
+     * @return o código aparado
      */
     public static String strip(String value) {
         return new PixCopiaECola(value).strip();
     }
 
     /**
-     * The fields of a valid BR Code (key, amount, payee, txid and the others).
+     * Os campos de um BR Code válido (chave, valor, recebedor, txid e os demais).
      *
-     * @param value the code as pasted
-     * @return the fields, or empty when the value is not a valid BR Code
+     * @param value o código como colado
+     * @return os campos, ou vazio quando o valor não é um BR Code válido
      */
     public static Optional<PixCopiaEColaInfo> parse(String value) {
         return new PixCopiaECola(value).parse();
     }
 
     /**
-     * Builds a static BR Code (PIX copia e cola) from its fields.
+     * Monta um BR Code estático (PIX copia e cola) a partir dos seus campos.
      *
-     * @param options the fields of the code
-     * @return a code that passes {@link #validate(String)}
-     * @throws IllegalArgumentException when a field does not fit the BR Code: an amount that is not
-     *     a positive integer of cents, a value longer than 99 characters, or a code that would not
-     *     validate (an invalid key, a name over 25 characters, a city over 15, a txid with other
-     *     characters than letters and digits, and so on)
+     * @param options os campos do código
+     * @return um código que passa em {@link #validate(String)}
+     * @throws IllegalArgumentException quando um campo não cabe no BR Code: um valor que não é
+     *     inteiro positivo de centavos, um campo com mais de 99 caracteres ou um código que não
+     *     validaria (uma chave inválida, um nome com mais de 25 caracteres, uma cidade com mais de
+     *     15, um txid com caracteres que não sejam letras e dígitos e assim por diante)
      */
     public static String build(PixCopiaEColaOptions options) {
         Long amount = options.amountInCents();
@@ -187,21 +196,22 @@ public final class PixCopiaECola extends AbstractValidatableDocument {
     }
 
     /**
-     * Generates a valid static BR Code for test data, with a random key (EVP).
+     * Gera um BR Code estático válido para dados de teste, com uma chave aleatória (EVP).
      *
-     * @return a code that passes {@link #validate(String)}
+     * @return um código que passa em {@link #validate(String)}
      */
     public static String generate() {
         return generate(PixKeyType.EVP);
     }
 
     /**
-     * Generates a valid static BR Code for test data: a generated key of the given type, a
-     * fictitious payee, a random amount and a random txid, drawn as the other languages do.
+     * Gera um BR Code estático válido para dados de teste: uma chave gerada do tipo pedido, um
+     * recebedor fictício, um valor sorteado e um txid sorteado, nos mesmos sorteios das outras
+     * linguagens.
      *
-     * @param keyType the type of the key
-     * @return a code that passes {@link #validate(String)}
-     * @throws IllegalArgumentException when {@code keyType} is {@code null}
+     * @param keyType o tipo da chave
+     * @return um código que passa em {@link #validate(String)}
+     * @throws IllegalArgumentException quando {@code keyType} é {@code null}
      */
     public static String generate(PixKeyType keyType) {
         return build(
@@ -211,9 +221,10 @@ public final class PixCopiaECola extends AbstractValidatableDocument {
     }
 
     /**
-     * The parsed fields of a valid code. The allow and deny lists are not consulted.
+     * Os campos lidos de um código válido. As listas de permissão e de bloqueio não são
+     * consultadas.
      *
-     * @return the fields, or empty when the value is not a valid BR Code
+     * @return os campos, ou vazio quando o valor não é um BR Code válido
      */
     public Optional<PixCopiaEColaInfo> parse() {
         if (doValidate().isPresent()) {
@@ -275,8 +286,8 @@ public final class PixCopiaECola extends AbstractValidatableDocument {
     }
 
     /**
-     * Removes the surrounding characters that PHP's trim() removes, nothing else. The BR Code is
-     * text: the value is kept as typed, so that every language trims the same way.
+     * Remove das pontas os caracteres que o trim() de PHP remove, e nada mais. O BR Code é texto: o
+     * valor é mantido como digitado, para que toda linguagem apare do mesmo jeito.
      */
     @Override
     protected String sanitize(String value) {
@@ -302,16 +313,18 @@ public final class PixCopiaECola extends AbstractValidatableDocument {
         Map<String, String> mai = parsed.mai();
         Map<String, String> additional = parsed.additional();
 
-        // The key (77), infoAdicional (72) and URL (77) limits of the manual need no check of
-        // their own: they are what the 99-character template leaves next to the 14-character GUI.
+        // Os limites de chave (77), infoAdicional (72) e URL (77) do manual não precisam de
+        // verificação própria: são o que o template de 99 caracteres deixa ao lado do GUI de 14
+        // caracteres.
         if (badLength(root, ROOT_FIXED, ROOT_MAX)
                 || badLength(mai, MAI_FIXED, Map.of())
                 || badLength(additional, Map.of(), ADDITIONAL_MAX)) {
             return Optional.of(ReasonCode.WRONG_LENGTH);
         }
 
-        // An absent URL reads as "" (a present one has at least 1 character), an absent fss as ""
-        // and an absent txid as "***" (no id), so that each check below reads one value.
+        // Uma URL ausente vale "" (uma presente tem ao menos 1 caractere), um fss ausente vale "" e
+        // um txid ausente vale "***" (sem identificador), para que cada verificação abaixo leia um
+        // só valor.
         String key = mai.get("01");
         String url = mai.getOrDefault("25", "");
         String amount = root.get("54");
@@ -346,7 +359,7 @@ public final class PixCopiaECola extends AbstractValidatableDocument {
                 : Optional.of(ReasonCode.BAD_CHECK_DIGIT);
     }
 
-    /** Whether the code is static or dynamic, and the type of its PIX key. */
+    /** Se o código é estático ou dinâmico, e o tipo da sua chave PIX. */
     @Override
     protected DocumentMeta extractMeta(String normalized) {
         PixCopiaEColaInfo info = parse().orElseThrow();
@@ -356,21 +369,22 @@ public final class PixCopiaECola extends AbstractValidatableDocument {
                 .build();
     }
 
-    /** The parsed objects of a well-formed BR Code. */
+    /** Os objetos lidos de um BR Code bem formado. */
     private record Parsed(
             Map<String, String> root, Map<String, String> mai, Map<String, String> additional) {}
 
-    /** One data object: its two-digit ID and its value. */
+    /** Um objeto de dados: o seu ID de dois dígitos e o seu valor. */
     private record DataObject(String id, String value) {}
 
     /**
-     * Splits the code into its objects and finds the PIX template. {@code null} when the text is
-     * not Unicode, does not split into objects, repeats a root object, does not start with 00 or
-     * end with 63, lacks a mandatory object, has a template that does not split, or has no PIX
-     * template.
+     * Divide o código nos seus objetos e acha o template do PIX. {@code null} quando o texto não é
+     * Unicode, não se divide em objetos, repete um objeto raiz, não começa com 00 ou não termina
+     * com 63, falta um objeto obrigatório, tem um template que não se divide ou não tem template do
+     * PIX.
      */
     private static Parsed structure(String value) {
-        // A lone surrogate is a Java string that is not Unicode text (invalid UTF-8 in PHP).
+        // Um surrogate sozinho é uma string de Java que não é texto Unicode (UTF-8 inválido em
+        // PHP).
         if (hasLoneSurrogate(value)) {
             return null;
         }
@@ -407,16 +421,16 @@ public final class PixCopiaECola extends AbstractValidatableDocument {
     }
 
     /**
-     * Splits {@code value} into ID, length and value objects (EMV TLV): a two-digit ID, a two-digit
-     * length from 01 to 99 counted in characters, then the value. {@code null} when it does not
-     * split.
+     * Divide {@code value} em objetos de ID, tamanho e valor (TLV do EMV): um ID de dois dígitos,
+     * um tamanho de dois dígitos de 01 a 99 contado em caracteres e depois o valor. {@code null}
+     * quando não se divide.
      */
     private static List<DataObject> parseTlv(String value) {
         int[] chars = value.codePoints().toArray();
         List<DataObject> objects = new ArrayList<>();
         int i = 0;
         while (i < chars.length) {
-            // The ID and the length (4 digits), then at least 1 character of value.
+            // O ID e o tamanho (4 dígitos), depois ao menos 1 caractere de valor.
             if (i + 5 > chars.length) {
                 return null;
             }
@@ -434,7 +448,7 @@ public final class PixCopiaECola extends AbstractValidatableDocument {
         return objects;
     }
 
-    /** The objects by ID; a repeated ID keeps its last value, as a JavaScript Map does. */
+    /** Os objetos por ID; um ID repetido fica com o último valor, como num Map de JavaScript. */
     private static Map<String, String> toMap(List<DataObject> objects) {
         Map<String, String> map = new LinkedHashMap<>();
         for (DataObject object : objects) {
@@ -444,8 +458,8 @@ public final class PixCopiaECola extends AbstractValidatableDocument {
     }
 
     /**
-     * True when an object present in {@code objects} breaks its length in {@code fixed} or {@code
-     * max}.
+     * Verdadeiro quando um objeto presente em {@code objects} desrespeita o seu tamanho em {@code
+     * fixed} ou {@code max}.
      */
     private static boolean badLength(
             Map<String, String> objects, Map<String, Integer> fixed, Map<String, Integer> max) {
@@ -460,18 +474,18 @@ public final class PixCopiaECola extends AbstractValidatableDocument {
         return false;
     }
 
-    /** Number of characters (Unicode code points) of {@code value}. */
+    /** Quantidade de caracteres (code points Unicode) de {@code value}. */
     private static int charLength(String value) {
         return value.codePointCount(0, value.length());
     }
 
-    /** True when {@code value} holds a surrogate that is not part of a pair. */
+    /** Verdadeiro quando {@code value} tem um surrogate que não faz parte de um par. */
     private static boolean hasLoneSurrogate(String value) {
         return value.codePoints()
                 .anyMatch(c -> c >= Character.MIN_SURROGATE && c <= Character.MAX_SURROGATE);
     }
 
-    /** One data object written as ID, two-digit length and value. */
+    /** Um objeto de dados escrito como ID, tamanho de dois dígitos e valor. */
     private static String tlv(String id, String value) {
         int length = charLength(value);
         if (length < 1 || length > 99) {
@@ -480,14 +494,14 @@ public final class PixCopiaECola extends AbstractValidatableDocument {
         return id + twoDigits(length) + value;
     }
 
-    /** {@code value} (0 to 99) with two digits. */
+    /** {@code value} (0 a 99) com dois dígitos. */
     private static String twoDigits(long value) {
         return value < 10 ? "0" + value : String.valueOf(value);
     }
 
     /**
-     * CRC16-CCITT-FALSE (polynomial 0x1021, initial value 0xFFFF) over the UTF-8 bytes of {@code
-     * text}, as 4 upper-case hexadecimal digits.
+     * CRC16-CCITT-FALSE (polinômio 0x1021, valor inicial 0xFFFF) sobre os bytes UTF-8 de {@code
+     * text}, como 4 dígitos hexadecimais maiúsculos.
      */
     private static String crc16(String text) {
         int crc = 0xFFFF;
@@ -500,7 +514,7 @@ public final class PixCopiaECola extends AbstractValidatableDocument {
         return String.format(Locale.ROOT, "%04X", crc);
     }
 
-    /** The type of a valid PIX key. */
+    /** O tipo de uma chave PIX válida. */
     private static PixKeyType keyType(String key) {
         return PixKeyType.valueOf(Pix.validate(key).meta().keyType().toUpperCase(Locale.ROOT));
     }

@@ -1,6 +1,6 @@
 package io.github.capibr.gerador;
 
-/** Sex of a generated person: the {@code 'F' | 'M'} of the other languages. */
+/** Sexo de uma pessoa gerada: o {@code 'F' | 'M'} das outras linguagens. */
 public enum Sex {
     /** Feminino. */
     F("F"),
@@ -15,15 +15,15 @@ public enum Sex {
     }
 
     /**
-     * The string the other languages and {@code spec/} use, e.g. {@code "F"}.
+     * A string que as outras linguagens e o {@code spec/} usam, por exemplo {@code "F"}.
      *
-     * @return the code
+     * @return o código
      */
     public String code() {
         return code;
     }
 
-    /** Returns {@link #code()}. */
+    /** Devolve {@link #code()}. */
     @Override
     public String toString() {
         return code;

@@ -1,5 +1,5 @@
 /**
- * Agency and account check digits of the banks that publish their rule: {@link
+ * Dígitos verificadores de agência e conta dos bancos que publicam a sua regra: {@link
  * io.github.capibr.contabancaria.ContaBancaria}.
  */
 module io.github.capibr.contabancaria {

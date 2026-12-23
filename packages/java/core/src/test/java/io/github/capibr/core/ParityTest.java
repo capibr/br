@@ -18,7 +18,7 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/** Parity: ReasonCode matches spec/schema/reasons.json, read by every language. */
+/** Paridade: ReasonCode confere com spec/schema/reasons.json, lido por toda linguagem. */
 class ParityTest {
     @Test
     void reasonCodesMatchTheSpecInOrder() throws IOException {

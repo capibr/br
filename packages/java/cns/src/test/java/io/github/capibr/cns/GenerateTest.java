@@ -18,7 +18,7 @@ class GenerateTest {
         RandomSource.useSource(null);
     }
 
-    /** Makes the random source return {@code numbers} in order; returns the ranges asked for. */
+    /** Faz a fonte de sorteio devolver {@code numbers} em ordem; devolve os intervalos pedidos. */
     private static List<List<Integer>> draw(int... numbers) {
         List<List<Integer>> calls = new ArrayList<>();
         RandomSource.useSource((min, max) -> {
@@ -68,7 +68,7 @@ class GenerateTest {
 
     @Test
     void drawsAgainWhenTheLastDigitWouldBe10() {
-        // 8 * 15 + 1 * 13 = 133, 133 % 11 = 1: the last digit would be 10, so it draws again.
+        // 8 * 15 + 1 * 13 = 133, 133 % 11 = 1: o último dígito seria 10, então sorteia de novo.
         List<List<Integer>> calls =
                 draw(
                         concat(

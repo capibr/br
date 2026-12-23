@@ -10,22 +10,24 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- * Validates the matrícula of Brazilian civil registry certificates.
+ * Valida a matrícula das certidões do registro civil brasileiro.
  *
- * <p>Birth, marriage and death certificates carry the nationwide 32-digit number of CNJ Provimento
- * 63/2017, consolidated by Provimento 149/2023. Layout: CNS of the registry office (6), acervo (2),
- * RCPN (2), year (4), book type (1), book (5), sheet (3), term (7), D1 (1), D2 (1).
+ * <p>As certidões de nascimento, casamento e óbito trazem o número nacional de 32 dígitos do
+ * Provimento CNJ 63/2017, consolidado pelo Provimento 149/2023. Layout: CNS do cartório (6), acervo
+ * (2), RCPN (2), ano (4), tipo do livro (1), livro (5), folha (3), termo (7), D1 (1), D2 (1).
  *
- * <p>Check digits use Mod-11 with a x10 step: each digit is (weighted sum x 10) % 11, where a
- * remainder of 10 gives 1. Not to be confused with the 20-digit judicial process number or the
- * real-estate CNM, which use Mod-97. The matrícula has no canonical mask: {@link #format(String)}
- * returns the digits.
+ * <p>Os dígitos verificadores usam módulo 11 com um passo x10: cada dígito é (soma ponderada x 10)
+ * % 11, em que resto 10 dá 1. Não confundir com o número de processo judicial de 20 dígitos nem com
+ * o CNM dos imóveis, que usam módulo 97. A matrícula não tem máscara canônica: {@link
+ * #format(String)} devolve os dígitos.
  */
 public final class Certidao extends AbstractValidatableDocument {
-    /** The known book-type digits (position 15), in the order the generator draws them. */
+    /**
+     * Os dígitos de tipo de livro conhecidos (posição 15), na ordem em que o gerador os sorteia.
+     */
     private static final List<Character> BOOK_DIGITS = List.of('1', '2', '3', '4', '5', '7');
 
-    /** Book-type digit (position 15) to certificate kind. */
+    /** Dígito de tipo de livro (posição 15) para o tipo de certidão. */
     private static final Map<Character, String> BOOK_TYPES =
             Map.of(
                     '1', "birth", // Livro A
@@ -36,60 +38,61 @@ public final class Certidao extends AbstractValidatableDocument {
                     '7', "other"); // Livro E
 
     /**
-     * Wraps a value to validate, with or without separators.
+     * Recebe um valor a validar, com ou sem separadores.
      *
-     * @param value the matrícula as typed; {@code null} is reported as {@code invalid_format}
+     * @param value a matrícula como digitada; {@code null} é informado como {@code invalid_format}
      */
     public Certidao(String value) {
         super(value);
     }
 
     /**
-     * True when {@code value} is a valid matrícula, with or without separators.
+     * Verdadeiro quando {@code value} é uma matrícula válida, com ou sem separadores.
      *
-     * @param value the matrícula as typed
-     * @return whether it is valid
+     * @param value a matrícula como digitada
+     * @return se é válida
      */
     public static boolean isValid(String value) {
         return new Certidao(value).isValid();
     }
 
     /**
-     * Validates {@code value} and returns the rich result (valid, reason, normalized, meta).
+     * Valida {@code value} e devolve o resultado completo (valid, reason, normalized, meta).
      *
-     * @param value the matrícula as typed
-     * @return the result
+     * @param value a matrícula como digitada
+     * @return o resultado
      */
     public static ValidationResult validate(String value) {
         return new Certidao(value).validate();
     }
 
     /**
-     * The matrícula has no mask: returns the digits of {@code value}.
+     * A matrícula não tem máscara: devolve os dígitos de {@code value}.
      *
-     * @param value the matrícula as typed
-     * @return the formatted value
+     * @param value a matrícula como digitada
+     * @return o valor formatado
      */
     public static String format(String value) {
         return new Certidao(value).format();
     }
 
     /**
-     * Removes every character that is not an ASCII digit.
+     * Remove todo caractere que não seja dígito ASCII.
      *
-     * @param value the matrícula as typed
-     * @return the stripped value
+     * @param value a matrícula como digitada
+     * @return o valor limpo
      */
     public static String strip(String value) {
         return new Certidao(value).strip();
     }
 
     /**
-     * Generates a valid 32-digit matrícula (no mask), for fixtures only: a random registry office
-     * code, acervo 01, RCPN 55, a year from 1976 to 2025, one of the known book types, a random
-     * book, sheet and term, then both check digits. It does not point to a real record.
+     * Gera uma matrícula válida de 32 dígitos (sem máscara), só para dados de teste: um código de
+     * cartório sorteado, acervo 01, RCPN 55, um ano de 1976 a 2025, um dos tipos de livro
+     * conhecidos, livro, folha e termo sorteados e depois os dois dígitos verificadores. Ela não
+     * aponta para um registro real.
      *
-     * @return a matrícula that passes {@link #validate(String)}
+     * @return uma matrícula que passa em {@link #validate(String)}
      */
     public static String generate() {
         String base =
@@ -138,7 +141,6 @@ public final class Certidao extends AbstractValidatableDocument {
     protected Optional<ReasonCode> doValidate() {
         String digits = strip();
 
-        // A matrícula has exactly 32 digits.
         if (digits.length() != 32) {
             return Optional.of(ReasonCode.WRONG_LENGTH);
         }
@@ -150,13 +152,18 @@ public final class Certidao extends AbstractValidatableDocument {
                 : Optional.of(ReasonCode.BAD_CHECK_DIGIT);
     }
 
-    /** Certificate kind from the book-type digit (position 15); {@code null} when unmapped. */
+    /**
+     * Tipo de certidão pelo dígito de tipo de livro (posição 15); {@code null} quando não mapeado.
+     */
     @Override
     protected DocumentMeta extractMeta(String normalized) {
         return DocumentMeta.builder().type(BOOK_TYPES.get(normalized.charAt(14))).build();
     }
 
-    /** Mod-11 x10 check digit, weights descending from {@code startWeight}; 10 gives 1. */
+    /**
+     * Dígito verificador de módulo 11 x10, pesos decrescentes a partir de {@code startWeight}; 10
+     * dá 1.
+     */
     private static int checkDigit(String digits, int startWeight) {
         int sum = 0;
         for (int i = 0; i < digits.length(); i++) {

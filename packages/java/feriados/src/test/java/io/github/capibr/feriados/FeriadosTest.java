@@ -97,7 +97,7 @@ class FeriadosTest {
                     Feriados.holidays(2026, uf.toLowerCase(Locale.ROOT)),
                     uf);
         }
-        // GO, MG, PR and SC have no state holiday of their own.
+        // GO, MG, PR e SC não têm feriado estadual próprio.
         for (String uf : List.of("GO", "MG", "PR", "SC")) {
             assertEquals(Feriados.holidays(2026), Feriados.holidays(2026, uf));
         }
@@ -135,15 +135,15 @@ class FeriadosTest {
 
     @Test
     void keepsOneEntryPerDate() {
-        // A state holiday beats an optional day off (Carnaval on 8 March 2011).
+        // Um feriado estadual vence um ponto facultativo (Carnaval em 8 de março de 2011).
         assertEquals(
                 List.of("state AC Dia Internacional da Mulher"),
                 on(LocalDate.of(2011, 3, 8), "AC"));
-        // A national holiday beats another national one listed later (Tiradentes in 2000).
+        // Um feriado nacional vence outro nacional listado depois (Tiradentes em 2000).
         assertEquals(
                 List.of("national null Paixão de Cristo (Sexta-feira Santa)"),
                 on(LocalDate.of(2000, 4, 21), null));
-        // A national holiday beats a state one.
+        // Um feriado nacional vence um estadual.
         assertEquals(
                 List.of("national null Dia Nacional de Zumbi e da Consciência Negra"),
                 on(LocalDate.of(2024, 11, 20), "AP"));
@@ -180,7 +180,7 @@ class FeriadosTest {
                 assertFalse(has.apply(rule.since() - 1), rule.id());
             }
             int first = Math.max(rule.since(), Feriados.MIN_YEAR);
-            // Consciência Negra of AP and MT gives way to the national one from 2024 on.
+            // A Consciência Negra de AP e MT dá lugar à nacional a partir de 2024.
             if (first < 2024
                     || rule.id().equals("consciencia-negra")
                     || rule.month() != 11
@@ -331,7 +331,7 @@ class FeriadosTest {
             }
             dates.append(Feriados.easter(year));
         }
-        // sha256 of the same comma-separated list built with python-dateutil 2.9.0.
+        // sha256 da mesma lista separada por vírgulas, montada com python-dateutil 2.9.0.
         assertEquals(
                 "2a6394b4bf21b6add8d9aa6d891eb69895a6252e9fc7694a6ef44153c664a46b",
                 HexFormat.of()

@@ -18,9 +18,9 @@ import java.util.Locale;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/** Rules.java is packages/js/feriados/scripts/regras.json, regenerated. */
+/** Rules.java é packages/js/feriados/scripts/regras.json, gerado de novo. */
 class RulesTest {
-    /** Walks up from {@code start} to packages/js/feriados/scripts/regras.json. */
+    /** Sobe a partir de {@code start} até packages/js/feriados/scripts/regras.json. */
     static Path findSource(Path start) throws FileNotFoundException {
         for (Path dir = start.toAbsolutePath(); dir != null; dir = dir.getParent()) {
             Path candidate = dir.resolve("js/feriados/scripts/regras.json");

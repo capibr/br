@@ -6,23 +6,23 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Data tables of the generator (internal). The same tables live in the TypeScript {@code
- * tables.ts}, the PHP {@code Tables.php} and the Python {@code _tables.py}, and in {@code
- * spec/gerador.json} ({@code tables}): the parity tests of every language compare them, since a
- * seeded draw only gives the same result in every language when the lists match.
+ * Tabelas de dados do gerador (internas). As mesmas tabelas ficam no {@code tables.ts} de
+ * TypeScript, no {@code Tables.php} de PHP e no {@code _tables.py} de Python, e no {@code
+ * spec/gerador.json} ({@code tables}): os testes de paridade de toda linguagem as comparam, já que
+ * um sorteio com semente só dá o mesmo resultado em toda linguagem quando as listas coincidem.
  *
- * <p>The names are a short list of common Brazilian names chosen for test data: they are
- * illustrative, not statistics, and carry no frequency.
+ * <p>Os nomes são uma lista curta de nomes brasileiros comuns escolhidos para dados de teste: são
+ * ilustrativos, não estatísticos, e não trazem frequência.
  */
 final class Tables {
-    /** The 27 federative units, in alphabetical order (the order of a random draw). */
+    /** As 27 unidades federativas, em ordem alfabética (a ordem de um sorteio). */
     static final List<String> UFS =
             List.of(
                     "AC", "AL", "AM", "AP", "BA", "CE", "DF", "ES", "GO", "MA", "MG", "MS", "MT",
                     "PA", "PB", "PE", "PI", "PR", "RJ", "RN", "RO", "RR", "RS", "SC", "SE", "SP",
                     "TO");
 
-    /** First names by sex. */
+    /** Nomes por sexo. */
     static final Map<Sex, List<String>> FIRST_NAMES =
             Map.of(
                     Sex.F,
@@ -110,7 +110,7 @@ final class Tables {
                             "Davi",
                             "Samuel"));
 
-    /** Surnames. */
+    /** Sobrenomes. */
     static final List<String> SURNAMES =
             List.of(
                     "Silva",
@@ -154,7 +154,7 @@ final class Tables {
                     "Pinto",
                     "Campos");
 
-    /** Lines of business: the words of the razão social and of the nome fantasia. */
+    /** Ramos de atividade: as palavras da razão social e do nome fantasia. */
     static final List<Activity> ACTIVITIES =
             List.of(
                     new Activity("Comércio de Alimentos", "Alimentos"),
@@ -174,31 +174,33 @@ final class Tables {
                     new Activity("Comércio de Peças Automotivas", "Autopeças"),
                     new Activity("Gráfica e Editora", "Gráfica"));
 
-    /** Endings of the razão social. */
+    /** Terminações da razão social. */
     static final List<String> COMPANY_SUFFIXES = List.of("Ltda", "S.A.", "Ltda ME", "Ltda EPP");
 
     /**
-     * CEP ranges of each state, as the first five digits (inclusive bounds), from the ranges
-     * Correios assigns by state. A generated CEP falls inside them; it is not checked against the
-     * street directory.
+     * Faixas de CEP de cada estado, como os cinco primeiros dígitos (limites incluídos), das faixas
+     * que os Correios atribuem por estado. Um CEP gerado cai dentro delas; ele não é conferido com
+     * o cadastro de logradouros.
      */
     static final Map<String, List<int[]>> CEP_RANGES = cepRanges();
 
     /**
-     * The state code that the título de eleitor carries in positions 9 and 10 (Resolução TSE nº
-     * 23.659/2021; 28 is ZZ, voters abroad, which a person of a state never gets).
+     * O código de estado que o título de eleitor traz nas posições 9 e 10 (Resolução TSE nº
+     * 23.659/2021; 28 é ZZ, eleitores no exterior, que uma pessoa de um estado nunca recebe).
      */
     static final Map<String, String> TITULO_UF_CODES = tituloUfCodes();
 
-    /** Domains reserved for documentation and tests (RFC 2606): no mail ever reaches a person. */
+    /**
+     * Domínios reservados para documentação e testes (RFC 2606): nenhum e-mail chega a uma pessoa.
+     */
     static final List<String> EMAIL_DOMAINS = List.of("example.com", "example.net", "example.org");
 
-    /** Accented letters of the tables above and their ASCII letter, for e-mail addresses. */
+    /** Letras acentuadas das tabelas acima e a sua letra ASCII, para endereços de e-mail. */
     static final Map<Character, Character> FOLD = fold();
 
     private Tables() {}
 
-    /** A line of business: the words of the razão social and of the nome fantasia. */
+    /** Um ramo de atividade: as palavras da razão social e do nome fantasia. */
     record Activity(String legal, String trade) {}
 
     private static Map<String, List<int[]>> cepRanges() {

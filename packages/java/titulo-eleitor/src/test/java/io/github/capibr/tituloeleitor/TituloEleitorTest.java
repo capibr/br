@@ -113,9 +113,9 @@ class TituloEleitorTest {
     void computesBothCheckDigits() {
         assertNull(reason("000000060400")); // DV1: 6 * 8 = 48, 48 % 11 = 4
         assertNull(reason("100000000124"));
-        assertNull(reason("100000002720")); // DV2 of 10 gives 0
+        assertNull(reason("100000002720")); // DV2 igual a 10 dá 0
         assertNull(reason("000000000108"));
-        assertNull(reason("500000000108")); // DV1 of 10 gives 0
+        assertNull(reason("500000000108")); // DV1 igual a 10 dá 0
         assertNull(reason("123456780191"));
         assertNull(reason("123456782895"));
         assertNull(reason("999999992801"));
@@ -131,7 +131,7 @@ class TituloEleitorTest {
             String value = new String(serial) + "01" + dv1 + dv2;
             assertNull(reason(value), value);
         }
-        assertNull(reason("000000001007")); // state code 10: 1 * 7 = 7
+        assertNull(reason("000000001007")); // código de estado 10: 1 * 7 = 7
     }
 
     @Test

@@ -1,14 +1,14 @@
 /*
- * Writes the data tables of the Java packages from the JSON files the TypeScript, PHP and Python
- * packages generate theirs from, so that every language keeps one source of truth:
+ * Escreve as tabelas de dados dos pacotes de Java a partir dos arquivos JSON de que os pacotes de
+ * TypeScript, PHP e Python geram as suas, para que toda linguagem tenha uma só fonte da verdade:
  *
  *   packages/js/feriados/scripts/regras.json -> feriados/.../Rules.java
  *   packages/js/ddd/scripts/codigos-nacionais.json -> ddd/.../Codes.java
  *   packages/js/telefone/scripts/codigos-utilidade-publica.json -> telefone/.../ShortCodes.java
  *
- * Run it from packages/java with `java scripts/GenerateTables.java` (JDK 17+, no dependencies),
- * then `mvn spotless:apply` and review the diff. The tests of each package compare the generated
- * table with its JSON file.
+ * Rode em packages/java com `java scripts/GenerateTables.java` (JDK 17+, sem dependências), depois
+ * `mvn spotless:apply` e revise o diff. Os testes de cada pacote comparam a tabela gerada com o seu
+ * arquivo JSON.
  */
 
 import java.io.IOException;
@@ -58,17 +58,17 @@ public final class GenerateTables {
             header.append("// - ").append(url).append('\n');
         }
         write(target, """
-                // GENERATED FILE, do not edit: run `java scripts/GenerateTables.java` from packages/java.
-                // Source: packages/js/feriados/scripts/regras.json, read from these official pages on %s:
+                // ARQUIVO GERADO, não edite: rode `java scripts/GenerateTables.java` em packages/java.
+                // Fonte: packages/js/feriados/scripts/regras.json, lido destas páginas oficiais em %s:
                 %s
 
                 package io.github.capibr.feriados;
 
                 import java.util.List;
 
-                /** The holiday rules (internal), in the order of regras.json. */
+                /** As regras de feriado (internas), na ordem de regras.json. */
                 final class Rules {
-                    /** Every rule: a fixed day of the year, or a day counted from Easter Sunday. */
+                    /** Todas as regras: um dia fixo do ano, ou um dia contado a partir do domingo de Páscoa. */
                     static final List<Rule> RULES =
                             List.of(
                 %s            );
@@ -95,16 +95,16 @@ public final class GenerateTables {
                     .append(list((List<Object>) code.get("cities"))).append("),\n");
         }
         write(target, """
-                // GENERATED FILE, do not edit: run `java scripts/GenerateTables.java` from packages/java.
-                // Source: packages/js/ddd/scripts/codigos-nacionais.json (Anatel, Plano Geral de Códigos
-                // Nacionais and Áreas Locais), read on %s at:
+                // ARQUIVO GERADO, não edite: rode `java scripts/GenerateTables.java` em packages/java.
+                // Fonte: packages/js/ddd/scripts/codigos-nacionais.json (Anatel, Plano Geral de Códigos
+                // Nacionais e Áreas Locais), lido em %s de:
                 %s
 
                 package io.github.capibr.ddd;
 
                 import java.util.List;
 
-                /** Every Código Nacional in force, in ascending order (internal). */
+                /** Todos os Códigos Nacionais em vigor, em ordem crescente (interno). */
                 final class Codes {
                     static final List<DddInfo> CODES =
                             List.of(
@@ -126,9 +126,9 @@ public final class GenerateTables {
                     .append(((String) code.get("type")).toUpperCase(java.util.Locale.ROOT)).append(");\n");
         }
         write(target, """
-                // GENERATED FILE, do not edit: run `java scripts/GenerateTables.java` from packages/java.
-                // Source: packages/js/telefone/scripts/codigos-utilidade-publica.json (Anatel, Serviços de
-                // Utilidade Pública e de Emergência), read on %s at:
+                // ARQUIVO GERADO, não edite: rode `java scripts/GenerateTables.java` em packages/java.
+                // Fonte: packages/js/telefone/scripts/codigos-utilidade-publica.json (Anatel, Serviços de
+                // Utilidade Pública e de Emergência), lido em %s de:
                 //   %s
 
                 package io.github.capibr.telefone;
@@ -137,7 +137,7 @@ public final class GenerateTables {
                 import java.util.LinkedHashMap;
                 import java.util.Map;
 
-                /** Every designated short code and its kind, in ascending order (internal). */
+                /** Todos os códigos curtos designados e o tipo de cada um, em ordem crescente (interno). */
                 final class ShortCodes {
                     static final Map<String, TelefoneType> SHORT_CODES = codes();
 
@@ -196,7 +196,7 @@ public final class GenerateTables {
         return new Json(Files.readString(file, StandardCharsets.UTF_8)).value();
     }
 
-    /** A small JSON reader: objects keep their key order, numbers come as Long or Double. */
+    /** Um pequeno leitor de JSON: objetos mantêm a ordem das chaves, números vêm como Long ou Double. */
     private static final class Json {
         private final String text;
         private int at;

@@ -5,20 +5,22 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * What a valid number is: its kind, and its area code and state when it has one. Mirrors the
- * TypeScript {@code TelefoneInfo} interface, the PHP class and the Python dataclass; {@link
- * #toMap()} gives the keys the other languages (and {@code spec/}) use.
+ * O que é um número válido: o seu tipo e, quando ele tem, o código de área e o estado. Espelha a
+ * interface {@code TelefoneInfo} de TypeScript, a classe de PHP e a dataclass de Python; {@link
+ * #toMap()} dá as chaves que as outras linguagens (e o {@code spec/}) usam.
  *
- * @param type the kind of number
- * @param ddd the two-digit area code (Código Nacional), or {@code null} for numbers without one
- * @param uf the state the area code belongs to, or {@code null} for numbers without one
+ * @param type o tipo de número
+ * @param ddd o código de área de dois dígitos (Código Nacional), ou {@code null} para números sem
+ *     um
+ * @param uf o estado a que o código de área pertence, ou {@code null} para números sem um
  */
 public record TelefoneInfo(TelefoneType type, String ddd, String uf) {
 
     /**
-     * The components as plain data, shaped like the TypeScript object, with the type as its code.
+     * Os componentes como dados simples, no formato do objeto de TypeScript, com o tipo como o seu
+     * código.
      *
-     * @return an unmodifiable map
+     * @return um mapa imutável
      */
     public Map<String, Object> toMap() {
         Map<String, Object> map = new LinkedHashMap<>();

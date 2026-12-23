@@ -19,12 +19,12 @@ import java.util.Optional;
 import org.junit.jupiter.api.Test;
 
 class BoletoTest {
-    /** Santander's worked example (Cash Management, Código de Barras, Cobrança, v36). */
+    /** Exemplo resolvido do Santander (Cash Management, Código de Barras, Cobrança, v36). */
     private static final String SANTANDER_LINE = "03399028270335666124357800201014820460000027371";
 
     private static final String SANTANDER_BARCODE = "03398204600000273719028203356661245780020101";
 
-    /** Bradesco's worked example (Manual 4008.524.0121, v17). */
+    /** Exemplo resolvido do Bradesco (Manual 4008.524.0121, v17). */
     private static final String BRADESCO_LINE =
             "23790.03102 40031.772003 28009.527905 7 10010000000000";
 
@@ -204,7 +204,7 @@ class BoletoTest {
                         null),
                 info);
         assertEquals("arrecadacao", info.toMap().get("type"));
-        // Value identifiers 7 and 9 carry no amount in reais.
+        // Os identificadores de valor 7 e 9 não trazem valor em reais.
         assertEquals(
                 null,
                 Boleto.parse("85740000000000012345678901234567890123456789")
@@ -243,7 +243,7 @@ class BoletoTest {
         }
     }
 
-    /** A barcode with the right general check digit, found by trying the ten digits. */
+    /** Um código de barras com o dígito verificador geral certo, achado testando os dez dígitos. */
     private static String withArrecadacaoDigit(String head, String tail) {
         for (int digit = 0; digit <= 9; digit++) {
             String barcode = head + digit + tail;
@@ -256,14 +256,14 @@ class BoletoTest {
 
     @Test
     void rejectsAnArrecadacaoShapeThatIsNotOne() {
-        // 47 digits starting with 8: a bancário line cannot start with 8.
+        // 47 dígitos começando com 8: uma linha do bancário não pode começar com 8.
         assertEquals(ReasonCode.INVALID_FORMAT, reason("8" + "0".repeat(46)));
-        // 48 digits not starting with 8.
+        // 48 dígitos que não começam com 8.
         assertEquals(ReasonCode.INVALID_FORMAT, reason("7" + "6".repeat(47)));
-        // Segments 0 and 8 are not defined.
+        // Os segmentos 0 e 8 não são definidos.
         assertEquals(ReasonCode.INVALID_FORMAT, reason("806" + "0".repeat(41)));
         assertEquals(ReasonCode.INVALID_FORMAT, reason("886" + "0".repeat(41)));
-        // Value identifiers 0 to 5 are not defined.
+        // Os identificadores de valor de 0 a 5 não são definidos.
         for (char identifier = '0'; identifier <= '5'; identifier++) {
             assertEquals(ReasonCode.INVALID_FORMAT, reason("81" + identifier + "0".repeat(41)));
         }
@@ -279,7 +279,7 @@ class BoletoTest {
             String changed = line.substring(0, position) + wrong + line.substring(position + 1);
             assertEquals(ReasonCode.BAD_CHECK_DIGIT, reason(changed), "field " + field);
         }
-        // Identifier 6: module 10.
+        // Identificador 6: módulo 10.
         assertTrue(Boleto.isValid("866200001232456700010006000000000000000000000000"));
         assertEquals(
                 ReasonCode.BAD_CHECK_DIGIT,

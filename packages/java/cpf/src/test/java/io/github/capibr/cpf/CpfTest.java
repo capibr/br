@@ -80,7 +80,7 @@ class CpfTest {
     void rejectsBadCheckDigits() {
         assertSame(ReasonCode.BAD_CHECK_DIGIT, reason("529.982.247-24"));
         assertSame(ReasonCode.BAD_CHECK_DIGIT, reason("529.982.247-35"));
-        // Right DV1 with a wrong DV2, and the other way round.
+        // DV1 certo com DV2 errado, e o contrário.
         assertSame(ReasonCode.BAD_CHECK_DIGIT, reason("86460012023"));
         assertSame(ReasonCode.BAD_CHECK_DIGIT, reason("86460012008"));
     }

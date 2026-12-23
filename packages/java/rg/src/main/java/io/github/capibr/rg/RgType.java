@@ -1,14 +1,20 @@
 package io.github.capibr.rg;
 
 /**
- * What an identity number is read as: the {@code 'rg' | 'cin'} of the other languages; {@link
- * #code()} gives its string, the one {@code meta().type()} carries.
+ * Como um número de identidade é lido: o {@code 'rg' | 'cin'} das outras linguagens; {@link
+ * #code()} dá a sua string, a mesma que {@code meta().type()} traz.
  */
 public enum RgType {
-    /** An RG of a state: its shape is checked, as no state publishes a check-digit rule. */
+    /**
+     * Um RG estadual: o formato é conferido, já que nenhum estado publica uma regra de dígito
+     * verificador.
+     */
     RG("rg"),
 
-    /** A Carteira de Identidade Nacional, whose number is the CPF: its check digits are checked. */
+    /**
+     * Uma Carteira de Identidade Nacional, cujo número é o CPF: os seus dígitos verificadores são
+     * conferidos.
+     */
     CIN("cin");
 
     private final String code;
@@ -18,15 +24,16 @@ public enum RgType {
     }
 
     /**
-     * The type as the other languages and {@code meta().type()} write it, e.g. {@code "cin"}.
+     * O tipo como as outras linguagens e {@code meta().type()} o escrevem, por exemplo {@code
+     * "cin"}.
      *
-     * @return the lower-case code
+     * @return o código em minúsculas
      */
     public String code() {
         return code;
     }
 
-    /** Returns {@link #code()}. */
+    /** Devolve {@link #code()}. */
     @Override
     public String toString() {
         return code;

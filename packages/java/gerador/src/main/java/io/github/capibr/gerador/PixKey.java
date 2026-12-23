@@ -5,18 +5,19 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * A PIX key of a generated person.
+ * Uma chave PIX de uma pessoa gerada.
  *
- * @param type the kind of key
- * @param key the key as PIX takes it, unmasked (a phone key is {@code +55} and the number)
+ * @param type o tipo de chave
+ * @param key a chave como o PIX a recebe, sem máscara (uma chave de telefone é {@code +55} seguido
+ *     do número)
  */
 public record PixKey(PessoaPixType type, String key) {
 
     /**
-     * The components as plain data, shaped like the TypeScript object: {@code type} (its code) and
-     * {@code key}.
+     * Os componentes como dados simples, no formato do objeto de TypeScript: {@code type} (o seu
+     * código) e {@code key}.
      *
-     * @return an unmodifiable map
+     * @return um mapa imutável
      */
     public Map<String, Object> toMap() {
         Map<String, Object> map = new LinkedHashMap<>();

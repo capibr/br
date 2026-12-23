@@ -1,20 +1,20 @@
 package io.github.capibr.gerador;
 
 /**
- * Kinds of PIX key a generated person can get (a person has no CNPJ): the {@code PessoaPixType} of
- * the other languages.
+ * Tipos de chave PIX que uma pessoa gerada pode receber (uma pessoa não tem CNPJ): o {@code
+ * PessoaPixType} das outras linguagens.
  */
 public enum PessoaPixType {
-    /** The person's CPF, unmasked. */
+    /** O CPF da pessoa, sem máscara. */
     CPF("cpf"),
 
-    /** The person's e-mail. */
+    /** O e-mail da pessoa. */
     EMAIL("email"),
 
-    /** The person's mobile, as {@code +55} and the number. */
+    /** O celular da pessoa, como {@code +55} seguido do número. */
     PHONE("phone"),
 
-    /** A random key (EVP). */
+    /** Uma chave aleatória (EVP). */
     EVP("evp");
 
     private final String code;
@@ -24,15 +24,15 @@ public enum PessoaPixType {
     }
 
     /**
-     * The string the other languages and {@code spec/} use, e.g. {@code "cpf"}.
+     * A string que as outras linguagens e o {@code spec/} usam, por exemplo {@code "cpf"}.
      *
-     * @return the code
+     * @return o código
      */
     public String code() {
         return code;
     }
 
-    /** Returns {@link #code()}. */
+    /** Devolve {@link #code()}. */
     @Override
     public String toString() {
         return code;

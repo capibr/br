@@ -136,7 +136,7 @@ class PlacaTest {
                 "BRA1A23", new Placa("\u00df\u0131\u00c1\uff21\u0663\u00e9\u00a0BRA1A23").strip());
         assertEquals("AZ09", new Placa("@[`{az/:09").strip());
         assertSame(ReasonCode.WRONG_LENGTH, reason("\u00dfB1C23"));
-        assertSame(ReasonCode.WRONG_LENGTH, reason("\u0131BC1D23")); // dotless i
+        assertSame(ReasonCode.WRONG_LENGTH, reason("\u0131BC1D23")); // i sem ponto
     }
 
     @Test

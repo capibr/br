@@ -1,32 +1,32 @@
 package io.github.capibr.core;
 
 /**
- * Root exception for all validation errors.
+ * Exceção raiz de todos os erros de validação.
  *
- * <p>Catch it to handle any failure coming out of a Capibr validator. It carries structured context
- * (the document type, the machine-readable {@link ReasonCode} and the normalized input) so callers
- * can branch programmatically instead of parsing the message, which reads {@code "<document>:
- * <code>"} as in the other languages ({@code "cpf: bad_check_digit"}). Unchecked, like the {@code
- * ValueError} the Python package raises.
+ * <p>Capture-a para tratar qualquer falha vinda de um validador da Capibr. Ela traz contexto
+ * estruturado (o tipo de documento, o {@link ReasonCode} legível por máquina e a entrada
+ * normalizada), para que quem chama decida pelo código em vez de interpretar a mensagem, que tem a
+ * forma {@code "<document>: <code>"} como nas outras linguagens ({@code "cpf: bad_check_digit"}).
+ * Não verificada, como o {@code ValueError} que o pacote de Python lança.
  */
 public class ValidationException extends RuntimeException {
     private static final long serialVersionUID = 1L;
 
-    /** Short identifier of the document type. */
+    /** Identificador curto do tipo de documento. */
     private final String document;
 
-    /** Why the validation failed. */
+    /** Por que a validação falhou. */
     private final ReasonCode reason;
 
-    /** The sanitized canonical form of the input. */
+    /** A forma canônica e limpa da entrada. */
     private final String normalized;
 
     /**
-     * Creates the exception for a failed validation.
+     * Cria a exceção de uma validação que falhou.
      *
-     * @param document short identifier of the document type ({@code "cpf"}, {@code "cnpj"})
-     * @param reason why the validation failed
-     * @param normalized the sanitized canonical form of the input
+     * @param document identificador curto do tipo de documento ({@code "cpf"}, {@code "cnpj"})
+     * @param reason por que a validação falhou
+     * @param normalized a forma canônica e limpa da entrada
      */
     public ValidationException(String document, ReasonCode reason, String normalized) {
         super(document + ": " + reason.code());
@@ -36,27 +36,27 @@ public class ValidationException extends RuntimeException {
     }
 
     /**
-     * Short identifier of the document type.
+     * Identificador curto do tipo de documento.
      *
-     * @return {@code "cpf"}, {@code "cnpj"} and so on
+     * @return {@code "cpf"}, {@code "cnpj"} e assim por diante
      */
     public String document() {
         return document;
     }
 
     /**
-     * Why the validation failed.
+     * Por que a validação falhou.
      *
-     * @return the reason
+     * @return o motivo
      */
     public ReasonCode reason() {
         return reason;
     }
 
     /**
-     * The sanitized canonical form of the input.
+     * A forma canônica e limpa da entrada.
      *
-     * @return the normalized value
+     * @return o valor normalizado
      */
     public String normalized() {
         return normalized;

@@ -1,29 +1,29 @@
 package io.github.capibr.extenso;
 
 /**
- * Options of {@link Extenso#ordinal(long, OrdinalOptions)}: the options object of TypeScript, the
- * named arguments of PHP and the keyword arguments of Python. Start with {@link #defaults()} and
- * change the field with {@link #withFeminino(boolean)}, which returns a new record.
+ * Opções de {@link Extenso#ordinal(long, OrdinalOptions)}: o objeto de opções de TypeScript, os
+ * argumentos nomeados de PHP e os argumentos nomeados de Python. Comece com {@link #defaults()} e
+ * mude o campo com {@link #withFeminino(boolean)}, que devolve um novo record.
  *
- * @param feminino feminine forms: primeira, vigésima primeira
+ * @param feminino formas femininas: primeira, vigésima primeira
  */
 public record OrdinalOptions(boolean feminino) {
     private static final OrdinalOptions DEFAULTS = new OrdinalOptions(false);
 
     /**
-     * Masculine forms.
+     * Formas masculinas.
      *
-     * @return the options
+     * @return as opções
      */
     public static OrdinalOptions defaults() {
         return DEFAULTS;
     }
 
     /**
-     * A copy with the feminine forms, or without them.
+     * Uma cópia com as formas femininas, ou sem elas.
      *
-     * @param feminino whether to write primeira, segunda and so on
-     * @return the new options
+     * @param feminino se escreve primeira, segunda e assim por diante
+     * @return as novas opções
      */
     public OrdinalOptions withFeminino(boolean feminino) {
         return new OrdinalOptions(feminino);

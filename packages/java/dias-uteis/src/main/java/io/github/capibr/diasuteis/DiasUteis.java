@@ -9,102 +9,106 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Business days in Brazil: Monday to Friday, outside the national holidays of {@code
- * capibr-feriados}, the state holidays of a state when one is given and, when asked, the federal
- * optional days off (pontos facultativos).
+ * Dias úteis no Brasil: de segunda a sexta, fora dos feriados nacionais de {@code capibr-feriados},
+ * dos feriados estaduais de um estado quando informado e, se pedido, dos pontos facultativos
+ * federais.
  *
- * <p>Dates are {@link LocalDate}s, or {@code yyyy-mm-dd} strings read as calendar dates, from 1950
- * to 9999 (the years {@code capibr-feriados} knows); a walk that leaves those years throws.
+ * <p>As datas são {@link LocalDate}s, ou strings {@code yyyy-mm-dd} lidas como datas do calendário,
+ * de 1950 a 9999 (os anos que {@code capibr-feriados} conhece); uma caminhada que sai desses anos
+ * lança exceção. O estado só é lido num dia de semana: um fim de semana fecha antes, então um
+ * estado desconhecido não lança exceção numa data que cai no sábado ou no domingo, como nas outras
+ * linguagens.
  */
 public final class DiasUteis {
-    /** First year {@code capibr-feriados} knows. */
+    /** Primeiro ano que {@code capibr-feriados} conhece. */
     static final int MIN_YEAR = 1950;
 
-    /** Last year {@code capibr-feriados} knows. */
+    /** Último ano que {@code capibr-feriados} conhece. */
     static final int MAX_YEAR = 9999;
 
-    /** A calendar date as {@code yyyy-mm-dd}, in ASCII digits. */
+    /** Uma data do calendário como {@code yyyy-mm-dd}, em dígitos ASCII. */
     private static final Pattern ISO_DATE = Pattern.compile("([0-9]{4})-([0-9]{2})-([0-9]{2})");
 
     private DiasUteis() {}
 
     /**
-     * True when {@code date} is a business day: Monday to Friday and not a national holiday.
+     * Verdadeiro quando {@code date} é dia útil: de segunda a sexta e não é feriado nacional.
      *
-     * @param date the calendar date
-     * @return whether it is a business day
-     * @throws IllegalArgumentException when {@code date} is {@code null} or out of 1950 to 9999
+     * @param date a data do calendário
+     * @return se é dia útil
+     * @throws IllegalArgumentException quando {@code date} é {@code null} ou está fora de 1950 a
+     *     9999
      */
     public static boolean isBusinessDay(LocalDate date) {
         return isBusinessDay(date, BusinessDayOptions.defaults());
     }
 
     /**
-     * True when {@code date} is a business day: Monday to Friday, not a national holiday, not a
-     * state holiday of {@code options.uf()} and, with {@code options.optional()}, not a federal
-     * optional day off.
+     * Verdadeiro quando {@code date} é dia útil: de segunda a sexta, não é feriado nacional, não é
+     * feriado estadual de {@code options.uf()} e, com {@code options.optional()}, não é ponto
+     * facultativo federal.
      *
-     * @param date the calendar date
-     * @param options the state and whether optional days off close
-     * @return whether it is a business day
-     * @throws IllegalArgumentException when {@code date} is {@code null} or out of 1950 to 9999, or
-     *     the state is unknown
+     * @param date a data do calendário
+     * @param options o estado e se os pontos facultativos fecham
+     * @return se é dia útil
+     * @throws IllegalArgumentException quando {@code date} é {@code null} ou está fora de 1950 a
+     *     9999, ou o estado é desconhecido
      */
     public static boolean isBusinessDay(LocalDate date, BusinessDayOptions options) {
         return isOpen(checkDate(date), options);
     }
 
     /**
-     * True when {@code date}, a {@code yyyy-mm-dd} string, is a business day.
+     * Verdadeiro quando {@code date}, uma string {@code yyyy-mm-dd}, é dia útil.
      *
-     * @param date the calendar date as {@code yyyy-mm-dd}
-     * @return whether it is a business day
-     * @throws IllegalArgumentException when {@code date} is not a {@code yyyy-mm-dd} calendar date
-     *     from 1950 to 9999
+     * @param date a data do calendário como {@code yyyy-mm-dd}
+     * @return se é dia útil
+     * @throws IllegalArgumentException quando {@code date} não é uma data do calendário {@code
+     *     yyyy-mm-dd} de 1950 a 9999
      */
     public static boolean isBusinessDay(String date) {
         return isBusinessDay(date, BusinessDayOptions.defaults());
     }
 
     /**
-     * True when {@code date}, a {@code yyyy-mm-dd} string, is a business day, with the rules of
+     * Verdadeiro quando {@code date}, uma string {@code yyyy-mm-dd}, é dia útil, com as regras de
      * {@link #isBusinessDay(LocalDate, BusinessDayOptions)}.
      *
-     * @param date the calendar date as {@code yyyy-mm-dd}
-     * @param options the state and whether optional days off close
-     * @return whether it is a business day
-     * @throws IllegalArgumentException when {@code date} is not a {@code yyyy-mm-dd} calendar date
-     *     from 1950 to 9999, or the state is unknown
+     * @param date a data do calendário como {@code yyyy-mm-dd}
+     * @param options o estado e se os pontos facultativos fecham
+     * @return se é dia útil
+     * @throws IllegalArgumentException quando {@code date} não é uma data do calendário {@code
+     *     yyyy-mm-dd} de 1950 a 9999, ou o estado é desconhecido
      */
     public static boolean isBusinessDay(String date, BusinessDayOptions options) {
         return isOpen(parseDate(date), options);
     }
 
     /**
-     * The date {@code amount} business days after {@code date} (before it when {@code amount} is
-     * negative); {@code date} itself is never counted, so {@code amount} 0 returns {@code date}.
+     * A data {@code amount} dias úteis depois de {@code date} (antes dela quando {@code amount} é
+     * negativo); {@code date} nunca é contada, então {@code amount} 0 devolve {@code date}.
      *
-     * @param date the calendar date
-     * @param amount how many business days to walk
-     * @return the date reached
-     * @throws IllegalArgumentException when {@code date} is {@code null} or the walk leaves 1950 to
-     *     9999
+     * @param date a data do calendário
+     * @param amount quantos dias úteis andar
+     * @return a data alcançada
+     * @throws IllegalArgumentException quando {@code date} é {@code null} ou a caminhada sai de
+     *     1950 a 9999
      */
     public static LocalDate addBusinessDays(LocalDate date, int amount) {
         return addBusinessDays(date, amount, BusinessDayOptions.defaults());
     }
 
     /**
-     * The date {@code amount} business days after {@code date} (before it when {@code amount} is
-     * negative), with the rules of {@link #isBusinessDay(LocalDate, BusinessDayOptions)}; {@code
-     * date} itself is never counted, so {@code amount} 0 returns {@code date}.
+     * A data {@code amount} dias úteis depois de {@code date} (antes dela quando {@code amount} é
+     * negativo), com as regras de {@link #isBusinessDay(LocalDate, BusinessDayOptions)}; {@code
+     * date} nunca é contada, então {@code amount} 0 devolve {@code date}.
      *
-     * @param date the calendar date
-     * @param amount how many business days to walk
-     * @param options the state and whether optional days off close
-     * @return the date reached
-     * @throws IllegalArgumentException when {@code date} is {@code null}, the walk leaves 1950 to
-     *     9999 or the state is unknown
+     * @param date a data do calendário
+     * @param amount quantos dias úteis andar
+     * @param options o estado e se os pontos facultativos fecham
+     * @return a data alcançada
+     * @throws IllegalArgumentException quando {@code date} é {@code null}, a caminhada sai de 1950
+     *     a 9999 ou o estado é desconhecido
      */
     public static LocalDate addBusinessDays(
             LocalDate date, int amount, BusinessDayOptions options) {
@@ -112,58 +116,58 @@ public final class DiasUteis {
     }
 
     /**
-     * The date {@code amount} business days after {@code date}, a {@code yyyy-mm-dd} string.
+     * A data {@code amount} dias úteis depois de {@code date}, uma string {@code yyyy-mm-dd}.
      *
-     * @param date the calendar date as {@code yyyy-mm-dd}
-     * @param amount how many business days to walk
-     * @return the date reached
-     * @throws IllegalArgumentException when {@code date} is not a {@code yyyy-mm-dd} calendar date
-     *     from 1950 to 9999, or the walk leaves those years
+     * @param date a data do calendário como {@code yyyy-mm-dd}
+     * @param amount quantos dias úteis andar
+     * @return a data alcançada
+     * @throws IllegalArgumentException quando {@code date} não é uma data do calendário {@code
+     *     yyyy-mm-dd} de 1950 a 9999, ou a caminhada sai desses anos
      */
     public static LocalDate addBusinessDays(String date, int amount) {
         return addBusinessDays(date, amount, BusinessDayOptions.defaults());
     }
 
     /**
-     * The date {@code amount} business days after {@code date}, a {@code yyyy-mm-dd} string, with
-     * the rules of {@link #isBusinessDay(LocalDate, BusinessDayOptions)}.
+     * A data {@code amount} dias úteis depois de {@code date}, uma string {@code yyyy-mm-dd}, com
+     * as regras de {@link #isBusinessDay(LocalDate, BusinessDayOptions)}.
      *
-     * @param date the calendar date as {@code yyyy-mm-dd}
-     * @param amount how many business days to walk
-     * @param options the state and whether optional days off close
-     * @return the date reached
-     * @throws IllegalArgumentException when {@code date} is not a {@code yyyy-mm-dd} calendar date
-     *     from 1950 to 9999, the walk leaves those years or the state is unknown
+     * @param date a data do calendário como {@code yyyy-mm-dd}
+     * @param amount quantos dias úteis andar
+     * @param options o estado e se os pontos facultativos fecham
+     * @return a data alcançada
+     * @throws IllegalArgumentException quando {@code date} não é uma data do calendário {@code
+     *     yyyy-mm-dd} de 1950 a 9999, a caminhada sai desses anos ou o estado é desconhecido
      */
     public static LocalDate addBusinessDays(String date, int amount, BusinessDayOptions options) {
         return walk(parseDate(date), amount, options);
     }
 
     /**
-     * Business days from {@code start} to {@code end}: walks from {@code start} towards {@code end}
-     * and counts the business days it steps on, leaving {@code start} out and counting {@code end}.
-     * The count is negative when {@code end} comes before {@code start}, so {@code
-     * businessDaysBetween(d, addBusinessDays(d, n))} is {@code n} for any {@code n}.
+     * Dias úteis de {@code start} até {@code end}: anda de {@code start} em direção a {@code end} e
+     * conta os dias úteis em que pisa, deixando {@code start} de fora e contando {@code end}. A
+     * contagem é negativa quando {@code end} vem antes de {@code start}, então {@code
+     * businessDaysBetween(d, addBusinessDays(d, n))} é {@code n} para qualquer {@code n}.
      *
-     * @param start the first date, not counted
-     * @param end the last date, counted
-     * @return the signed count
-     * @throws IllegalArgumentException when a date is {@code null} or out of 1950 to 9999
+     * @param start a primeira data, não contada
+     * @param end a última data, contada
+     * @return a contagem com sinal
+     * @throws IllegalArgumentException quando uma data é {@code null} ou está fora de 1950 a 9999
      */
     public static int businessDaysBetween(LocalDate start, LocalDate end) {
         return businessDaysBetween(start, end, BusinessDayOptions.defaults());
     }
 
     /**
-     * Business days from {@code start} to {@code end}, with the rules of {@link
+     * Dias úteis de {@code start} até {@code end}, com as regras de {@link
      * #isBusinessDay(LocalDate, BusinessDayOptions)}.
      *
-     * @param start the first date, not counted
-     * @param end the last date, counted
-     * @param options the state and whether optional days off close
-     * @return the signed count
-     * @throws IllegalArgumentException when a date is {@code null} or out of 1950 to 9999, or the
-     *     state is unknown
+     * @param start a primeira data, não contada
+     * @param end a última data, contada
+     * @param options o estado e se os pontos facultativos fecham
+     * @return a contagem com sinal
+     * @throws IllegalArgumentException quando uma data é {@code null} ou está fora de 1950 a 9999,
+     *     ou o estado é desconhecido
      */
     public static int businessDaysBetween(
             LocalDate start, LocalDate end, BusinessDayOptions options) {
@@ -171,80 +175,80 @@ public final class DiasUteis {
     }
 
     /**
-     * Business days from {@code start} to {@code end}, both {@code yyyy-mm-dd} strings.
+     * Dias úteis de {@code start} até {@code end}, as duas strings {@code yyyy-mm-dd}.
      *
-     * @param start the first date, not counted
-     * @param end the last date, counted
-     * @return the signed count
-     * @throws IllegalArgumentException when a date is not a {@code yyyy-mm-dd} calendar date from
-     *     1950 to 9999
+     * @param start a primeira data, não contada
+     * @param end a última data, contada
+     * @return a contagem com sinal
+     * @throws IllegalArgumentException quando uma data não é uma data do calendário {@code
+     *     yyyy-mm-dd} de 1950 a 9999
      */
     public static int businessDaysBetween(String start, String end) {
         return businessDaysBetween(start, end, BusinessDayOptions.defaults());
     }
 
     /**
-     * Business days from {@code start} to {@code end}, both {@code yyyy-mm-dd} strings, with the
-     * rules of {@link #isBusinessDay(LocalDate, BusinessDayOptions)}.
+     * Dias úteis de {@code start} até {@code end}, as duas strings {@code yyyy-mm-dd}, com as
+     * regras de {@link #isBusinessDay(LocalDate, BusinessDayOptions)}.
      *
-     * @param start the first date, not counted
-     * @param end the last date, counted
-     * @param options the state and whether optional days off close
-     * @return the signed count
-     * @throws IllegalArgumentException when a date is not a {@code yyyy-mm-dd} calendar date from
-     *     1950 to 9999, or the state is unknown
+     * @param start a primeira data, não contada
+     * @param end a última data, contada
+     * @param options o estado e se os pontos facultativos fecham
+     * @return a contagem com sinal
+     * @throws IllegalArgumentException quando uma data não é uma data do calendário {@code
+     *     yyyy-mm-dd} de 1950 a 9999, ou o estado é desconhecido
      */
     public static int businessDaysBetween(String start, String end, BusinessDayOptions options) {
         return count(parseDate(start), parseDate(end), options);
     }
 
     /**
-     * The first business day after {@code date} (the date itself is not included).
+     * O primeiro dia útil depois de {@code date} (a própria data não entra).
      *
-     * @param date the calendar date
-     * @return the next business day
-     * @throws IllegalArgumentException when {@code date} is {@code null} or the walk leaves 1950 to
-     *     9999
+     * @param date a data do calendário
+     * @return o próximo dia útil
+     * @throws IllegalArgumentException quando {@code date} é {@code null} ou a caminhada sai de
+     *     1950 a 9999
      */
     public static LocalDate nextBusinessDay(LocalDate date) {
         return addBusinessDays(date, 1);
     }
 
     /**
-     * The first business day after {@code date}, with the rules of {@link #isBusinessDay(LocalDate,
+     * O primeiro dia útil depois de {@code date}, com as regras de {@link #isBusinessDay(LocalDate,
      * BusinessDayOptions)}.
      *
-     * @param date the calendar date
-     * @param options the state and whether optional days off close
-     * @return the next business day
-     * @throws IllegalArgumentException when {@code date} is {@code null}, the walk leaves 1950 to
-     *     9999 or the state is unknown
+     * @param date a data do calendário
+     * @param options o estado e se os pontos facultativos fecham
+     * @return o próximo dia útil
+     * @throws IllegalArgumentException quando {@code date} é {@code null}, a caminhada sai de 1950
+     *     a 9999 ou o estado é desconhecido
      */
     public static LocalDate nextBusinessDay(LocalDate date, BusinessDayOptions options) {
         return addBusinessDays(date, 1, options);
     }
 
     /**
-     * The first business day after {@code date}, a {@code yyyy-mm-dd} string.
+     * O primeiro dia útil depois de {@code date}, uma string {@code yyyy-mm-dd}.
      *
-     * @param date the calendar date as {@code yyyy-mm-dd}
-     * @return the next business day
-     * @throws IllegalArgumentException when {@code date} is not a {@code yyyy-mm-dd} calendar date
-     *     from 1950 to 9999, or the walk leaves those years
+     * @param date a data do calendário como {@code yyyy-mm-dd}
+     * @return o próximo dia útil
+     * @throws IllegalArgumentException quando {@code date} não é uma data do calendário {@code
+     *     yyyy-mm-dd} de 1950 a 9999, ou a caminhada sai desses anos
      */
     public static LocalDate nextBusinessDay(String date) {
         return addBusinessDays(date, 1);
     }
 
     /**
-     * The first business day after {@code date}, a {@code yyyy-mm-dd} string, with the rules of
+     * O primeiro dia útil depois de {@code date}, uma string {@code yyyy-mm-dd}, com as regras de
      * {@link #isBusinessDay(LocalDate, BusinessDayOptions)}.
      *
-     * @param date the calendar date as {@code yyyy-mm-dd}
-     * @param options the state and whether optional days off close
-     * @return the next business day
-     * @throws IllegalArgumentException when {@code date} is not a {@code yyyy-mm-dd} calendar date
-     *     from 1950 to 9999, the walk leaves those years or the state is unknown
+     * @param date a data do calendário como {@code yyyy-mm-dd}
+     * @param options o estado e se os pontos facultativos fecham
+     * @return o próximo dia útil
+     * @throws IllegalArgumentException quando {@code date} não é uma data do calendário {@code
+     *     yyyy-mm-dd} de 1950 a 9999, a caminhada sai desses anos ou o estado é desconhecido
      */
     public static LocalDate nextBusinessDay(String date, BusinessDayOptions options) {
         return addBusinessDays(date, 1, options);
@@ -277,7 +281,7 @@ public final class DiasUteis {
         return count;
     }
 
-    /** Monday to Friday and not a holiday. */
+    /** De segunda a sexta e não é feriado. */
     private static boolean isOpen(LocalDate day, BusinessDayOptions options) {
         DayOfWeek weekday = day.getDayOfWeek();
         if (weekday == DayOfWeek.SATURDAY || weekday == DayOfWeek.SUNDAY) {
@@ -288,7 +292,7 @@ public final class DiasUteis {
                 HolidayOptions.defaults().withUf(options.uf()).withOptional(options.optional()));
     }
 
-    /** {@code date}, checked: not {@code null}, from 1950 to 9999. */
+    /** {@code date}, conferida: não {@code null}, de 1950 a 9999. */
     private static LocalDate checkDate(LocalDate date) {
         if (date == null) {
             throw new IllegalArgumentException("Expected a yyyy-mm-dd string or a LocalDate.");
@@ -296,7 +300,7 @@ public final class DiasUteis {
         return checkYear(date);
     }
 
-    /** Reads a {@code yyyy-mm-dd} calendar date, from 1950 to 9999. */
+    /** Lê uma data do calendário {@code yyyy-mm-dd}, de 1950 a 9999. */
     private static LocalDate parseDate(String value) {
         if (value == null) {
             throw new IllegalArgumentException("Expected a yyyy-mm-dd string or a LocalDate.");
@@ -318,7 +322,7 @@ public final class DiasUteis {
         return checkYear(LocalDate.of(year, month, day));
     }
 
-    /** {@code date}, when its year is from 1950 to 9999. */
+    /** {@code date}, quando o seu ano está entre 1950 e 9999. */
     private static LocalDate checkYear(LocalDate date) {
         int year = date.getYear();
         if (year < MIN_YEAR || year > MAX_YEAR) {

@@ -1,11 +1,11 @@
 package io.github.capibr.extenso;
 
 /**
- * Options of {@link Extenso#moeda(long, MoedaOptions)}: the options object of TypeScript, the named
- * arguments of PHP and the keyword arguments of Python. Start with {@link #defaults()} and change
- * the field with {@link #withQuatorze(boolean)}, which returns a new record.
+ * Opções de {@link Extenso#moeda(long, MoedaOptions)}: o objeto de opções de TypeScript, os
+ * argumentos nomeados de PHP e os argumentos nomeados de Python. Comece com {@link #defaults()} e
+ * mude o campo com {@link #withQuatorze(boolean)}, que devolve um novo record.
  *
- * @param quatorze writes 14 as "quatorze" instead of "catorze" (both are correct)
+ * @param quatorze escreve 14 como "quatorze" em vez de "catorze" (as duas formas são corretas)
  */
 public record MoedaOptions(boolean quatorze) {
     private static final MoedaOptions DEFAULTS = new MoedaOptions(false);
@@ -13,17 +13,17 @@ public record MoedaOptions(boolean quatorze) {
     /**
      * "catorze".
      *
-     * @return the options
+     * @return as opções
      */
     public static MoedaOptions defaults() {
         return DEFAULTS;
     }
 
     /**
-     * A copy that writes 14 as "quatorze", or as "catorze".
+     * Uma cópia que escreve 14 como "quatorze", ou como "catorze".
      *
-     * @param quatorze whether to write "quatorze"
-     * @return the new options
+     * @param quatorze se escreve "quatorze"
+     * @return as novas opções
      */
     public MoedaOptions withQuatorze(boolean quatorze) {
         return new MoedaOptions(quatorze);

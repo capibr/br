@@ -5,18 +5,18 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * An agency and an account, as {@link ContaBancaria#format(String, String, String)} and {@link
- * ContaBancaria#generate(String)} give them.
+ * Uma agência e uma conta, como {@link ContaBancaria#format(String, String, String)} e {@link
+ * ContaBancaria#generate(String)} as dão.
  *
- * @param agencia the agency, with its check digit when the bank's agency has one
- * @param conta the account with its check digit
+ * @param agencia a agência, com o dígito verificador quando a agência do banco tem um
+ * @param conta a conta com o dígito verificador
  */
 public record AgenciaConta(String agencia, String conta) {
 
     /**
-     * The components as plain data, shaped like the TypeScript object.
+     * Os componentes como dados simples, no formato do objeto de TypeScript.
      *
-     * @return an unmodifiable map from {@code "agencia"} and {@code "conta"}
+     * @return um mapa imutável com as chaves {@code "agencia"} e {@code "conta"}
      */
     public Map<String, Object> toMap() {
         Map<String, Object> map = new LinkedHashMap<>();

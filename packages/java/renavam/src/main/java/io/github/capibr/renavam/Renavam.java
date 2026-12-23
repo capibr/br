@@ -7,76 +7,77 @@ import io.github.capibr.core.ValidationResult;
 import java.util.Optional;
 
 /**
- * Validates Brazilian RENAVAM (Registro Nacional de Veículos Automotores) numbers.
+ * Valida números de RENAVAM (Registro Nacional de Veículos Automotores).
  *
- * <p>The number has 10 base digits and 1 check digit: the weighted sum of the base (weights 2, 3,
- * 4, 5, 6, 7, 8, 9, 2, 3 from the last base digit to the first), then 11 minus the sum modulo 11; a
- * result of 10 or 11 gives 0.
+ * <p>O número tem 10 dígitos base e 1 dígito verificador: a soma ponderada da base (pesos 2, 3, 4,
+ * 5, 6, 7, 8, 9, 2, 3 do último dígito base para o primeiro), depois 11 menos a soma módulo 11;
+ * resultado 10 ou 11 dá 0.
  *
- * <p>The RENAVAM has no canonical mask: {@link #format(String)} returns the digits.
+ * <p>O RENAVAM não tem máscara canônica: {@link #format(String)} devolve os dígitos.
  */
 public final class Renavam extends AbstractValidatableDocument {
     /**
-     * Weights of the 10 base digits, left to right (2, 3, 4, 5, 6, 7, 8, 9, 2, 3 from the last).
+     * Pesos dos 10 dígitos base, da esquerda para a direita (2, 3, 4, 5, 6, 7, 8, 9, 2, 3 a partir
+     * do último).
      */
     private static final int[] WEIGHTS = {3, 2, 9, 8, 7, 6, 5, 4, 3, 2};
 
     /**
-     * Wraps a value to validate, with or without separators.
+     * Recebe um valor a validar, com ou sem separadores.
      *
-     * @param value the RENAVAM as typed; {@code null} is reported as {@code invalid_format}
+     * @param value o RENAVAM como digitado; {@code null} é informado como {@code invalid_format}
      */
     public Renavam(String value) {
         super(value);
     }
 
     /**
-     * True when {@code value} is a valid RENAVAM, with or without separators.
+     * Verdadeiro quando {@code value} é um RENAVAM válido, com ou sem separadores.
      *
-     * @param value the RENAVAM as typed
-     * @return whether it is valid
+     * @param value o RENAVAM como digitado
+     * @return se é válido
      */
     public static boolean isValid(String value) {
         return new Renavam(value).isValid();
     }
 
     /**
-     * Validates {@code value} and returns the rich result (valid, reason, normalized, meta).
+     * Valida {@code value} e devolve o resultado completo (valid, reason, normalized, meta).
      *
-     * @param value the RENAVAM as typed
-     * @return the result
+     * @param value o RENAVAM como digitado
+     * @return o resultado
      */
     public static ValidationResult validate(String value) {
         return new Renavam(value).validate();
     }
 
     /**
-     * The RENAVAM has no mask: returns the digits of {@code value}.
+     * O RENAVAM não tem máscara: devolve os dígitos de {@code value}.
      *
-     * @param value the RENAVAM as typed
-     * @return the formatted value
+     * @param value o RENAVAM como digitado
+     * @return o valor formatado
      */
     public static String format(String value) {
         return new Renavam(value).format();
     }
 
     /**
-     * Removes every character that is not an ASCII digit.
+     * Remove todo caractere que não seja dígito ASCII.
      *
-     * @param value the RENAVAM as typed
-     * @return the stripped value
+     * @param value o RENAVAM como digitado
+     * @return o valor limpo
      */
     public static String strip(String value) {
         return new Renavam(value).strip();
     }
 
     /**
-     * Generates a valid RENAVAM (11 digits, no mask), for test data: ten digits drawn with {@link
-     * RandomSource#randomInt(int, int)} (again while they are one digit repeated), then the check
-     * digit. TypeScript and PHP take a {@code formatted} flag that changes nothing; with no mask to
-     * apply, the Java generator takes no argument, as in Python.
+     * Gera um RENAVAM válido (11 dígitos, sem máscara), para dados de teste: dez dígitos sorteados
+     * com {@link RandomSource#randomInt(int, int)} (de novo enquanto forem um só dígito repetido) e
+     * depois o dígito verificador. TypeScript e PHP aceitam uma opção {@code formatted} que não
+     * muda nada; sem máscara a aplicar, o gerador de Java não recebe argumento, como em Python.
      *
-     * @return a RENAVAM that passes {@link #validate(String)}
+     * @return um RENAVAM que passa em {@link #validate(String)}
      */
     public static String generate() {
         String base = RandomSource.randomDigits(10);
@@ -119,12 +120,11 @@ public final class Renavam extends AbstractValidatableDocument {
     protected Optional<ReasonCode> doValidate() {
         String digits = strip();
 
-        // A RENAVAM has exactly 11 digits.
         if (digits.length() != 11) {
             return Optional.of(ReasonCode.WRONG_LENGTH);
         }
 
-        // The national registry does not assign a number made of one digit repeated.
+        // O registro nacional não atribui um número feito de um só dígito repetido.
         if (isRepeated(digits)) {
             return Optional.of(ReasonCode.KNOWN_INVALID);
         }
@@ -134,7 +134,10 @@ public final class Renavam extends AbstractValidatableDocument {
                 : Optional.of(ReasonCode.BAD_CHECK_DIGIT);
     }
 
-    /** Check digit of the first 10 digits of {@code digits} (the base); any later is ignored. */
+    /**
+     * Dígito verificador dos 10 primeiros dígitos de {@code digits} (a base); os seguintes são
+     * ignorados.
+     */
     private static int checkDigit(String digits) {
         int total = 0;
         for (int i = 0; i < WEIGHTS.length; i++) {
@@ -144,7 +147,10 @@ public final class Renavam extends AbstractValidatableDocument {
         return dv >= 10 ? 0 : dv;
     }
 
-    /** True when every character of {@code digits} is the same (000..., 111..., and so on). */
+    /**
+     * Verdadeiro quando todo caractere de {@code digits} é o mesmo (000..., 111... e assim por
+     * diante).
+     */
     private static boolean isRepeated(String digits) {
         return digits.chars().distinct().count() == 1;
     }

@@ -4,11 +4,10 @@ import java.util.Optional;
 import java.util.regex.Pattern;
 
 /**
- * Every Brazilian state by its IBGE code.
+ * Todos os estados brasileiros, pelo código do IBGE.
  *
- * <p>The UF abbreviation is the constant name and the IBGE code its {@link #code()}. {@link Ie}
- * takes either form (or the constant itself) and echoes the abbreviation back as {@code
- * meta().uf()}.
+ * <p>A sigla da UF é o nome da constante e o código do IBGE é o seu {@link #code()}. {@link Ie}
+ * aceita qualquer uma das formas (ou a própria constante) e devolve a sigla em {@code meta().uf()}.
  */
 public enum StateEnum {
     /** Rondônia. */
@@ -66,7 +65,10 @@ public enum StateEnum {
     /** Distrito Federal. */
     DF(53);
 
-    /** What PHP's trim() removes: space, tab, line feed, carriage return, NUL and vertical tab. */
+    /**
+     * O que o trim() de PHP remove: espaço, tabulação, quebra de linha, retorno de carro, NUL e
+     * tabulação vertical.
+     */
     static final String TRIMMED = " \t\n\r\0\u000B";
 
     private static final String LOWER = "abcdefghijklmnopqrstuvwxyz";
@@ -82,19 +84,19 @@ public enum StateEnum {
     }
 
     /**
-     * The IBGE code of the state ({@code 35} for SP).
+     * O código do IBGE do estado ({@code 35} para SP).
      *
-     * @return the code
+     * @return o código
      */
     public int code() {
         return code;
     }
 
     /**
-     * The state with the IBGE code {@code code}.
+     * O estado com o código do IBGE {@code code}.
      *
-     * @param code the IBGE code ({@code 35})
-     * @return the state, or empty when no state has that code
+     * @param code o código do IBGE ({@code 35})
+     * @return o estado, ou vazio quando nenhum estado tem esse código
      */
     public static Optional<StateEnum> resolve(int code) {
         for (StateEnum state : values()) {
@@ -106,13 +108,13 @@ public enum StateEnum {
     }
 
     /**
-     * The state that {@code state} names: trimmed as PHP's trim() does, a string of ASCII digits is
-     * read as the IBGE code ({@code "35"}, {@code "035"}), anything else as a UF abbreviation in
-     * any case ({@code "SP"}, {@code "sp"}, {@code " Sp "}; ASCII letters only, as PHP's
-     * strtoupper()).
+     * O estado que {@code state} indica: aparado como o trim() de PHP faz, uma string de dígitos
+     * ASCII é lida como o código do IBGE ({@code "35"}, {@code "035"}) e qualquer outra coisa como
+     * sigla de UF em maiúsculas ou minúsculas ({@code "SP"}, {@code "sp"}, {@code " Sp "}; só
+     * letras ASCII, como o strtoupper() de PHP).
      *
-     * @param state the state as written, or {@code null}
-     * @return the state, or empty when it names none
+     * @param state o estado como escrito, ou {@code null}
+     * @return o estado, ou vazio quando não indica nenhum
      */
     public static Optional<StateEnum> resolve(String state) {
         if (state == null) {
@@ -137,7 +139,7 @@ public enum StateEnum {
         return Optional.empty();
     }
 
-    /** Removes from both ends the characters of {@link #TRIMMED}. */
+    /** Remove das duas pontas os caracteres de {@link #TRIMMED}. */
     static String trim(String value) {
         int start = 0;
         int end = value.length();
@@ -150,7 +152,9 @@ public enum StateEnum {
         return value.substring(start, end);
     }
 
-    /** Uppercases the ASCII letters a-z only ({@link String#toUpperCase()} would map more). */
+    /**
+     * Passa para maiúscula só as letras ASCII de a a z ({@link String#toUpperCase()} mudaria mais).
+     */
     private static String upper(String value) {
         StringBuilder out = new StringBuilder(value.length());
         for (int i = 0; i < value.length(); i++) {

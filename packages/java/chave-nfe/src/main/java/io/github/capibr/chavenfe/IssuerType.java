@@ -1,14 +1,14 @@
 package io.github.capibr.chavenfe;
 
 /**
- * Who issued the document of an access key: a company (CNPJ) or a person (CPF). The {@code 'cnpj' |
- * 'cpf'} of the other languages; {@link #code()} gives its string.
+ * Quem emitiu o documento de uma chave de acesso: uma empresa (CNPJ) ou uma pessoa (CPF). É o
+ * {@code 'cnpj' | 'cpf'} das outras linguagens; {@link #code()} dá a sua string.
  */
 public enum IssuerType {
-    /** A CNPJ, numeric or alphanumeric, in positions 7 to 20. */
+    /** Um CNPJ, numérico ou alfanumérico, nas posições 7 a 20. */
     CNPJ("cnpj"),
 
-    /** A CPF, in positions 10 to 20 after three zeros. */
+    /** Um CPF, nas posições 10 a 20, depois de três zeros. */
     CPF("cpf");
 
     private final String code;
@@ -18,15 +18,15 @@ public enum IssuerType {
     }
 
     /**
-     * The issuer type as the other languages write it, e.g. {@code "cnpj"}.
+     * O tipo de emitente como as outras linguagens o escrevem, por exemplo {@code "cnpj"}.
      *
-     * @return the lower-case code
+     * @return o código em minúsculas
      */
     public String code() {
         return code;
     }
 
-    /** Returns {@link #code()}. */
+    /** Devolve {@link #code()}. */
     @Override
     public String toString() {
         return code;

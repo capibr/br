@@ -7,77 +7,78 @@ import io.github.capibr.core.ValidationResult;
 import java.util.Optional;
 
 /**
- * Validates Brazilian voter registration numbers (título de eleitor).
+ * Valida números de inscrição eleitoral (título de eleitor).
  *
- * <p>The 12 digits are an 8-digit sequential number, the 2-digit code of the state where the
- * registration was made (01 to 28), and two Mod-11 check digits: the first over the sequential
- * number, the second over the state code followed by the first check digit (Resolução TSE nº
- * 23.659/2021, art. 36).
+ * <p>Os 12 dígitos são um número sequencial de 8 dígitos, o código de 2 dígitos do estado em que a
+ * inscrição foi feita (01 a 28) e dois dígitos verificadores de módulo 11: o primeiro sobre o
+ * número sequencial, o segundo sobre o código do estado seguido do primeiro dígito verificador
+ * (Resolução TSE nº 23.659/2021, art. 36).
  *
- * <p>The título de eleitor has no canonical mask: {@link #format(String)} returns the digits.
+ * <p>O título de eleitor não tem máscara canônica: {@link #format(String)} devolve os dígitos.
  */
 public final class TituloEleitor extends AbstractValidatableDocument {
     /**
-     * Wraps a value to validate, with or without separators.
+     * Recebe um valor a validar, com ou sem separadores.
      *
-     * @param value the voter registration number as typed; {@code null} is reported as {@code
-     *     invalid_format}
+     * @param value o número de inscrição eleitoral como digitado; {@code null} é informado como
+     *     {@code invalid_format}
      */
     public TituloEleitor(String value) {
         super(value);
     }
 
     /**
-     * True when {@code value} is a valid voter registration number, with or without separators.
+     * Verdadeiro quando {@code value} é um número de inscrição eleitoral válido, com ou sem
+     * separadores.
      *
-     * @param value the voter registration number as typed
-     * @return whether it is valid
+     * @param value o número de inscrição eleitoral como digitado
+     * @return se é válido
      */
     public static boolean isValid(String value) {
         return new TituloEleitor(value).isValid();
     }
 
     /**
-     * Validates {@code value} and returns the rich result (valid, reason, normalized, meta).
+     * Valida {@code value} e devolve o resultado completo (valid, reason, normalized, meta).
      *
-     * @param value the voter registration number as typed
-     * @return the result
+     * @param value o número de inscrição eleitoral como digitado
+     * @return o resultado
      */
     public static ValidationResult validate(String value) {
         return new TituloEleitor(value).validate();
     }
 
     /**
-     * The título de eleitor has no mask: returns the digits of {@code value}.
+     * O título de eleitor não tem máscara: devolve os dígitos de {@code value}.
      *
-     * @param value the voter registration number as typed
-     * @return the formatted value
+     * @param value o número de inscrição eleitoral como digitado
+     * @return o valor formatado
      */
     public static String format(String value) {
         return new TituloEleitor(value).format();
     }
 
     /**
-     * Removes every character that is not an ASCII digit.
+     * Remove todo caractere que não seja dígito ASCII.
      *
-     * @param value the voter registration number as typed
-     * @return the stripped value
+     * @param value o número de inscrição eleitoral como digitado
+     * @return o valor limpo
      */
     public static String strip(String value) {
         return new TituloEleitor(value).strip();
     }
 
     /**
-     * Generates a valid voter registration number (12 digits, no mask), for test data: the
-     * sequential number with {@code randomInt(1, 99999999)}, then the state code with {@code
-     * randomInt(1, 28)}, then the check digits. TypeScript and PHP take a {@code formatted} flag
-     * that changes nothing; with no mask to apply, the Java generator takes no argument, as in
-     * Python.
+     * Gera um número de inscrição eleitoral válido (12 dígitos, sem máscara), para dados de teste:
+     * o número sequencial com {@code randomInt(1, 99999999)}, depois o código do estado com {@code
+     * randomInt(1, 28)} e depois os dígitos verificadores. TypeScript e PHP aceitam uma opção
+     * {@code formatted} que não muda nada; sem máscara a aplicar, o gerador de Java não recebe
+     * argumento, como em Python.
      *
-     * @return a number that passes {@link #validate(String)}
+     * @return um número que passa em {@link #validate(String)}
      */
     public static String generate() {
-        // 8-digit sequential number and a state code from 01 to 28.
+        // Número sequencial de 8 dígitos e um código de estado de 01 a 28.
         String serial = pad(RandomSource.randomInt(1, 99999999), 8);
         String uf = pad(RandomSource.randomInt(1, 28), 2);
         int dv1 = firstCheckDigit(serial);
@@ -117,12 +118,11 @@ public final class TituloEleitor extends AbstractValidatableDocument {
     protected Optional<ReasonCode> doValidate() {
         String digits = strip();
 
-        // The registration number has exactly 12 digits.
         if (digits.length() != 12) {
             return Optional.of(ReasonCode.WRONG_LENGTH);
         }
 
-        // The electoral court does not issue all-same-digit sequences.
+        // A Justiça Eleitoral não emite sequências de dígitos iguais.
         if (digits.chars().distinct().count() == 1) {
             return Optional.of(ReasonCode.KNOWN_INVALID);
         }
@@ -133,13 +133,13 @@ public final class TituloEleitor extends AbstractValidatableDocument {
             return Optional.of(ReasonCode.BAD_CHECK_DIGIT);
         }
 
-        // The state code runs from 01 (SP) to 28 (Exterior, ZZ): Resolução TSE nº 23.659/2021,
-        // art. 36, sole paragraph, item b.
+        // O código do estado vai de 01 (SP) a 28 (Exterior, ZZ): Resolução TSE nº 23.659/2021, art.
+        // 36, parágrafo único, alínea b.
         int code = Integer.parseInt(uf);
         return code >= 1 && code <= 28 ? Optional.empty() : Optional.of(ReasonCode.UNKNOWN_UF);
     }
 
-    /** Weighted sum of the sequential number (weights 2 to 9), mod 11; 10 gives 0. */
+    /** Soma ponderada do número sequencial (pesos de 2 a 9), módulo 11; 10 dá 0. */
     private static int firstCheckDigit(String serial) {
         int sum = 0;
         for (int i = 0; i < serial.length(); i++) {
@@ -148,22 +148,25 @@ public final class TituloEleitor extends AbstractValidatableDocument {
         return sum % 11 % 10;
     }
 
-    /** State code digits and the first check digit (weights 7, 8, 9), mod 11; 10 gives 0. */
+    /**
+     * Dígitos do código do estado e o primeiro dígito verificador (pesos 7, 8, 9), módulo 11; 10 dá
+     * 0.
+     */
     private static int secondCheckDigit(String uf, int dv1) {
         int sum = digit(uf, 0) * 7 + digit(uf, 1) * 8 + dv1 * 9;
         return sum % 11 % 10;
     }
 
     /**
-     * The value of the ASCII digit at {@code index}. One helper for both check digits: in the first
-     * alone, an offset added to every digit would go unnoticed, as its weights (2 to 9) sum to 44,
-     * a multiple of 11.
+     * O valor do dígito ASCII em {@code index}. Um só auxiliar para os dois dígitos verificadores:
+     * só no primeiro, um deslocamento somado a todo dígito passaria despercebido, já que os seus
+     * pesos (2 a 9) somam 44, múltiplo de 11.
      */
     private static int digit(String digits, int index) {
         return digits.charAt(index) - '0';
     }
 
-    /** {@code number} in decimal, with zeros on the left up to {@code width} digits. */
+    /** {@code number} em decimal, com zeros à esquerda até {@code width} dígitos. */
     private static String pad(int number, int width) {
         String digits = Integer.toString(number);
         return "0".repeat(width - digits.length()) + digits;

@@ -5,17 +5,17 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * Rich outcome of {@link ContaBancaria#validate(String, String, String)}. Mirrors the TypeScript
- * {@code ContaBancariaResult}, the PHP class and the Python dataclass of the same name; {@link
- * #toMap()} gives the keys the other languages (and {@code spec/}) use.
+ * Resultado completo de {@link ContaBancaria#validate(String, String, String)}. Espelha o {@code
+ * ContaBancariaResult} de TypeScript e a classe de PHP e a dataclass de Python de mesmo nome;
+ * {@link #toMap()} dá as chaves que as outras linguagens (e o {@code spec/}) usam.
  *
- * @param valid whether the agency and the account are valid, check digits included
- * @param reason why not, or {@code null} when valid
- * @param field the input the reason refers to, or {@code null} when valid
- * @param bank the bank's three-digit COMPE code ({@code "001"}), or {@code null} when the code is
- *     not shaped like one
- * @param agencia the agency as {@link ContaBancaria#strip(String)} gives it
- * @param conta the account as {@link ContaBancaria#strip(String)} gives it
+ * @param valid se a agência e a conta são válidas, dígitos verificadores incluídos
+ * @param reason por que não, ou {@code null} quando válidas
+ * @param field a entrada a que o motivo se refere, ou {@code null} quando válidas
+ * @param bank o código COMPE de três dígitos do banco ({@code "001"}), ou {@code null} quando o
+ *     código não tem esse formato
+ * @param agencia a agência como {@link ContaBancaria#strip(String)} a dá
+ * @param conta a conta como {@link ContaBancaria#strip(String)} a dá
  */
 public record ContaBancariaResult(
         boolean valid,
@@ -26,10 +26,10 @@ public record ContaBancariaResult(
         String conta) {
 
     /**
-     * The components as plain data, shaped like the TypeScript object, with the reason and the
-     * field as their codes.
+     * Os componentes como dados simples, no formato do objeto de TypeScript, com o motivo e o campo
+     * como os seus códigos.
      *
-     * @return an unmodifiable map
+     * @return um mapa imutável
      */
     public Map<String, Object> toMap() {
         Map<String, Object> map = new LinkedHashMap<>();

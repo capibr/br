@@ -81,7 +81,7 @@ class RgTest {
         for (String state : List.of("XX", "", "São Paulo", "S\u00a0P", "\u017fp", "z")) {
             assertEquals(ReasonCode.UNKNOWN_UF, reason("12345678", uf(state)), state);
         }
-        // The shape comes first.
+        // O formato vem primeiro.
         assertEquals(ReasonCode.WRONG_LENGTH, reason("1234", uf("XX")));
         assertEquals(
                 new ValidationResult(

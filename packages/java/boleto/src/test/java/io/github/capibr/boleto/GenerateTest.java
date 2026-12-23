@@ -17,7 +17,7 @@ class GenerateTest {
         RandomSource.useSource(null);
     }
 
-    /** Every draw returns the lowest value of its range; returns the ranges asked for. */
+    /** Todo sorteio devolve o menor valor do seu intervalo; devolve os intervalos pedidos. */
     private static List<List<Integer>> lowest() {
         List<List<Integer>> calls = new ArrayList<>();
         RandomSource.useSource((min, max) -> {
@@ -27,7 +27,7 @@ class GenerateTest {
         return calls;
     }
 
-    /** Every draw returns the highest value of its range. */
+    /** Todo sorteio devolve o maior valor do seu intervalo. */
     private static void highest() {
         RandomSource.useSource((min, max) -> max);
     }

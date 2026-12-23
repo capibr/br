@@ -19,14 +19,16 @@ import java.util.Optional;
 import org.junit.jupiter.api.Test;
 
 class ChaveNfeTest {
-    /** The worked example of the MOC (Manual de Orientação do Contribuinte) of NF-e and NFC-e. */
+    /** O exemplo resolvido do MOC (Manual de Orientação do Contribuinte) de NF-e e NFC-e. */
     static final String MOC = "52060433009911002506550120000007800267301615";
 
     private static ReasonCode reason(String value) {
         return new ChaveNfe(value).validate().reason();
     }
 
-    /** {@code body} (43 characters) with the right check digit, found by trying the ten digits. */
+    /**
+     * {@code body} (43 caracteres) com o dígito verificador certo, achado testando os dez dígitos.
+     */
     static String withDigit(String body) {
         for (int digit = 0; digit <= 9; digit++) {
             String key = body + digit;
@@ -168,7 +170,7 @@ class ChaveNfeTest {
 
     @Test
     void checksEachPart() {
-        // Letters only in the CNPJ body.
+        // Letras só no corpo do CNPJ.
         assertEquals(ReasonCode.INVALID_FORMAT, reason("A" + MOC.substring(1)));
         assertEquals(
                 ReasonCode.INVALID_FORMAT, reason(MOC.substring(0, 5) + "A" + MOC.substring(6)));
@@ -179,10 +181,10 @@ class ChaveNfeTest {
                 ReasonCode.BAD_CHECK_DIGIT, reason(MOC.substring(0, 6) + "A" + MOC.substring(7)));
         assertEquals(
                 ReasonCode.BAD_CHECK_DIGIT, reason(MOC.substring(0, 17) + "A" + MOC.substring(18)));
-        // An unknown state.
+        // Um estado desconhecido.
         assertEquals(ReasonCode.UNKNOWN_UF, reason("10" + MOC.substring(2)));
         assertEquals(ReasonCode.UNKNOWN_UF, reason("34" + MOC.substring(2)));
-        // The month.
+        // O mês.
         assertEquals(
                 ReasonCode.INVALID_FORMAT, reason(MOC.substring(0, 4) + "00" + MOC.substring(6)));
         assertEquals(
@@ -191,12 +193,12 @@ class ChaveNfeTest {
                 ReasonCode.BAD_CHECK_DIGIT, reason(MOC.substring(0, 4) + "01" + MOC.substring(6)));
         assertEquals(
                 ReasonCode.BAD_CHECK_DIGIT, reason(MOC.substring(0, 4) + "12" + MOC.substring(6)));
-        // The model.
+        // O modelo.
         assertEquals(
                 ReasonCode.INVALID_FORMAT, reason(MOC.substring(0, 20) + "56" + MOC.substring(22)));
         assertEquals(
                 ReasonCode.INVALID_FORMAT, reason(MOC.substring(0, 20) + "01" + MOC.substring(22)));
-        // The check digit.
+        // O dígito verificador.
         assertEquals(ReasonCode.BAD_CHECK_DIGIT, reason(MOC.substring(0, 43) + "4"));
     }
 
@@ -231,7 +233,7 @@ class ChaveNfeTest {
         assertEquals(IssuerType.CPF, person.issuerType());
         assertEquals("52998224725", person.issuer());
         assertEquals("cpf", person.toMap().get("issuerType"));
-        // Neither a CNPJ nor 000 and a CPF.
+        // Nem um CNPJ nem 000 seguido de um CPF.
         String neither = "3519010015299822472555001000000001100000001";
         for (int digit = 0; digit <= 9; digit++) {
             assertFalse(ChaveNfe.isValid(neither + digit));

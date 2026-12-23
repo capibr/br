@@ -13,20 +13,21 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Validates payment card numbers (PAN) with the Luhn algorithm (Mod-10, ISO/IEC 7812).
+ * Valida números de cartão de pagamento (PAN) com o algoritmo de Luhn (módulo 10, ISO/IEC 7812).
  *
- * <p>Validation is integrity-only: it proves the number is well-formed and passes the check digit,
- * not that the card exists, is active or was issued. {@code meta().brand()} is a best-effort BIN
- * heuristic that can drift as issuers change ranges; do not rely on it for authorization.
+ * <p>A validação confere só a integridade: prova que o número é bem formado e passa no dígito
+ * verificador, não que o cartão existe, está ativo ou foi emitido. {@code meta().brand()} é uma
+ * heurística de melhor esforço pelo BIN, que pode ficar desatualizada quando os emissores mudam as
+ * faixas; não a use para autorização.
  */
 public final class Cartao extends AbstractValidatableDocument {
     /**
-     * Brand detection by BIN, evaluated in order, each pattern matched at the start.
+     * Detecção da bandeira pelo BIN, avaliada em ordem, cada padrão casado no início do número.
      *
-     * <p>Elo and Hipercard come before Visa, Mastercard and Amex because their ranges start with 4,
-     * 5 or 6 and would otherwise be shadowed. The patterns only see a validated number (8 digits or
-     * more), so a range is written with as few digits as tell it apart: '509' stands for
-     * 509000-509999 and '2[3-6]' for 2300-2699.
+     * <p>Elo e Hipercard vêm antes de Visa, Mastercard e Amex porque as faixas delas começam com 4,
+     * 5 ou 6 e seriam encobertas. Os padrões só veem um número já validado (8 dígitos ou mais),
+     * então uma faixa é escrita com o mínimo de dígitos que a distingue: '509' representa
+     * 509000-509999 e '2[3-6]' representa 2300-2699.
      */
     private static final List<BrandRule> BRAND_RULES =
             List.of(
@@ -50,101 +51,103 @@ public final class Cartao extends AbstractValidatableDocument {
                             CardBrand.MASTERCARD,
                             "5[1-5]|222[1-9]|22[3-9][0-9]|2[3-6]|27[01][0-9]|2720"));
 
-    /** Luhn's doubled value of each digit: 2 x d, minus 9 when that is above 9. */
+    /** O valor dobrado de Luhn de cada dígito: 2 x d, menos 9 quando passa de 9. */
     private static final int[] DOUBLED = {0, 2, 4, 6, 8, 1, 3, 5, 7, 9};
 
     /**
-     * Generator layout per brand: the BIN prefixes and the total length. The prefixes are picked so
-     * the BIN rules always detect the intended brand (no Visa prefix overlaps an Elo range, and no
-     * prefix is a single repeated digit).
+     * Layout de geração por bandeira: os prefixos de BIN e o tamanho total. Os prefixos são
+     * escolhidos para que as regras de BIN sempre detectem a bandeira pretendida (nenhum prefixo
+     * Visa cai numa faixa Elo, e nenhum prefixo é um só dígito repetido).
      */
     private static final Map<CardBrand, Layout> LAYOUTS = layouts();
 
-    /** American Express (34, 37, 15 digits) and Diners Club (30, 36, 38, 14 digits): 4-6-rest. */
+    /** American Express (34, 37, 15 dígitos) e Diners Club (30, 36, 38, 14 dígitos): 4-6-resto. */
     private static final Pattern FOUR_SIX = Pattern.compile("3[47][0-9]{13}|3[068][0-9]{12}");
 
-    /** Anything else from 12 to 19 digits: groups of four. */
+    /** Qualquer outro de 12 a 19 dígitos: grupos de quatro. */
     private static final Pattern GROUPS_OF_FOUR = Pattern.compile("[0-9]{12,19}");
 
     /**
-     * Wraps a value to validate, with or without separators.
+     * Recebe um valor a validar, com ou sem separadores.
      *
-     * @param value the card number as typed; {@code null} is reported as {@code invalid_format}
+     * @param value o número do cartão como digitado; {@code null} é informado como {@code
+     *     invalid_format}
      */
     public Cartao(String value) {
         super(value);
     }
 
     /**
-     * True when {@code value} has 8 to 19 digits and passes Luhn, with or without separators.
+     * Verdadeiro quando {@code value} tem de 8 a 19 dígitos e passa em Luhn, com ou sem
+     * separadores.
      *
-     * @param value the card number as typed
-     * @return whether it is valid
+     * @param value o número do cartão como digitado
+     * @return se é válido
      */
     public static boolean isValid(String value) {
         return new Cartao(value).isValid();
     }
 
     /**
-     * Validates {@code value} and returns the rich result; {@code meta().brand()} holds the brand,
-     * if known.
+     * Valida {@code value} e devolve o resultado completo; {@code meta().brand()} traz a bandeira,
+     * quando conhecida.
      *
-     * @param value the card number as typed
-     * @return the result
+     * @param value o número do cartão como digitado
+     * @return o resultado
      */
     public static ValidationResult validate(String value) {
         return new Cartao(value).validate();
     }
 
     /**
-     * Groups the digits as printed on the card (a value under 12 or over 19 digits is returned
-     * stripped).
+     * Agrupa os dígitos como vêm impressos no cartão (um valor com menos de 12 ou mais de 19
+     * dígitos é devolvido limpo).
      *
-     * @param value the card number as typed
-     * @return the formatted value
+     * @param value o número do cartão como digitado
+     * @return o valor formatado
      */
     public static String format(String value) {
         return new Cartao(value).format();
     }
 
     /**
-     * Removes every character that is not an ASCII digit.
+     * Remove todo caractere que não seja dígito ASCII.
      *
-     * @param value the card number as typed
-     * @return the digits
+     * @param value o número do cartão como digitado
+     * @return os dígitos
      */
     public static String strip(String value) {
         return new Cartao(value).strip();
     }
 
     /**
-     * Generates a Visa test card number, without the grouping.
+     * Gera um número de cartão de teste Visa, sem agrupamento.
      *
-     * @return a number that passes {@link #validate(String)} with the brand {@code "visa"}
+     * @return um número que passa em {@link #validate(String)} com a bandeira {@code "visa"}
      */
     public static String generate() {
         return generate(CardBrand.VISA, false);
     }
 
     /**
-     * Generates a test card number of {@code brand}, without the grouping.
+     * Gera um número de cartão de teste da bandeira {@code brand}, sem agrupamento.
      *
-     * @param brand the brand the BIN rules must detect
-     * @return a number that passes {@link #validate(String)} with that brand
+     * @param brand a bandeira que as regras de BIN devem detectar
+     * @return um número que passa em {@link #validate(String)} com essa bandeira
      */
     public static String generate(CardBrand brand) {
         return generate(brand, false);
     }
 
     /**
-     * Generates a test card number that passes Luhn and whose BIN is detected as {@code brand}. For
-     * fixtures only: it is not a real card. Draws the BIN prefix of the brand, then the digits up
-     * to the check digit, as the other languages do.
+     * Gera um número de cartão de teste que passa em Luhn e cujo BIN é detectado como {@code
+     * brand}. Só para dados de teste: não é um cartão real. Sorteia o prefixo de BIN da bandeira e
+     * depois os dígitos até o dígito verificador, como as outras linguagens fazem.
      *
-     * @param brand the brand the BIN rules must detect
-     * @param formatted whether to group the digits as printed on the card
-     * @return a number that passes {@link #validate(String)} with that brand
-     * @throws IllegalArgumentException when {@code brand} is {@code null}
+     * @param brand a bandeira que as regras de BIN devem detectar
+     * @param formatted se agrupa os dígitos como vêm impressos no cartão
+     * @return um número que passa em {@link #validate(String)} com essa bandeira
+     * @throws IllegalArgumentException quando {@code brand} é {@code null}
      */
     public static String generate(CardBrand brand, boolean formatted) {
         if (brand == null) {
@@ -193,13 +196,13 @@ public final class Cartao extends AbstractValidatableDocument {
     protected Optional<ReasonCode> doValidate() {
         String digits = strip();
 
-        // ISO/IEC 7812 allows 8 to 19 digits.
+        // A ISO/IEC 7812 permite de 8 a 19 dígitos.
         if (digits.length() < 8 || digits.length() > 19) {
             return Optional.of(ReasonCode.WRONG_LENGTH);
         }
 
-        // One digit repeated (all zeros, for instance) can pass Luhn but is never a real PAN,
-        // consistent with the other document validators.
+        // Um só dígito repetido (só zeros, por exemplo) pode passar em Luhn, mas nunca é um PAN
+        // real, como nos outros validadores de documento.
         if (digits.chars().distinct().count() == 1) {
             return Optional.of(ReasonCode.KNOWN_INVALID);
         }
@@ -210,9 +213,10 @@ public final class Cartao extends AbstractValidatableDocument {
     }
 
     /**
-     * Groups the digits the way they are printed on the card: 4-6-5 for a 15-digit American Express
-     * (34, 37), 4-6-4 for a 14-digit Diners Club (30, 36, 38), and groups of four for anything else
-     * from 12 to 19 digits. Shorter or longer values are returned unchanged.
+     * Agrupa os dígitos como vêm impressos no cartão: 4-6-5 para um American Express de 15 dígitos
+     * (34, 37), 4-6-4 para um Diners Club de 14 dígitos (30, 36, 38) e grupos de quatro para
+     * qualquer outro de 12 a 19 dígitos. Valores mais curtos ou mais longos são devolvidos sem
+     * alteração.
      */
     @Override
     protected String mask(String stripped) {
@@ -233,7 +237,10 @@ public final class Cartao extends AbstractValidatableDocument {
         return stripped;
     }
 
-    /** Best-effort card brand inferred from the BIN; {@code brand} is null when no rule matches. */
+    /**
+     * Bandeira do cartão inferida pelo BIN, em melhor esforço; {@code brand} fica null quando
+     * nenhuma regra casa.
+     */
     @Override
     protected DocumentMeta extractMeta(String normalized) {
         for (BrandRule rule : BRAND_RULES) {
@@ -245,18 +252,18 @@ public final class Cartao extends AbstractValidatableDocument {
     }
 
     /**
-     * The check digit that makes {@code body} followed by it pass Luhn. A trailing 0 stands in for
-     * the check digit: it adds nothing to the sum and shifts the doubling onto the digits of {@code
-     * body} as the check digit will.
+     * O dígito verificador que faz {@code body} seguido dele passar em Luhn. Um 0 no fim faz as
+     * vezes do dígito verificador: não soma nada e desloca a duplicação para os dígitos de {@code
+     * body} como o dígito verificador fará.
      */
     private static int luhnDigit(String body) {
         return (10 - luhnSum(body + "0") % 10) % 10;
     }
 
     /**
-     * Luhn weighted sum from the rightmost digit, doubling every second digit: the rightmost digit
-     * (the check digit) is kept as is, the one before it is doubled, and so on; a doubled digit
-     * above 9 loses 9 (see {@link #DOUBLED}).
+     * Soma ponderada de Luhn a partir do dígito mais à direita, dobrando um dígito sim, outro não:
+     * o dígito mais à direita (o verificador) fica como está, o anterior é dobrado e assim por
+     * diante; um dígito dobrado acima de 9 perde 9 (veja {@link #DOUBLED}).
      */
     private static int luhnSum(String digits) {
         int sum = 0;
@@ -277,10 +284,10 @@ public final class Cartao extends AbstractValidatableDocument {
         return map;
     }
 
-    /** The BIN prefixes a brand is generated with and the total length. */
+    /** Os prefixos de BIN com que uma bandeira é gerada e o tamanho total. */
     private record Layout(List<String> prefixes, int length) {}
 
-    /** The BIN ranges of one brand, each pattern matched at the start of the number. */
+    /** As faixas de BIN de uma bandeira, cada padrão casado no início do número. */
     private record BrandRule(CardBrand brand, List<Pattern> patterns) {
         BrandRule(CardBrand brand, String... patterns) {
             this(brand, java.util.Arrays.stream(patterns).map(Pattern::compile).toList());

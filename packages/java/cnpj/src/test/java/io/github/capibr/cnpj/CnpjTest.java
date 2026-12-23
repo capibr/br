@@ -59,7 +59,7 @@ class CnpjTest {
         for (String value : List.of("46.543.423/0001-22", "09387424300012", "A0000000000033")) {
             assertSame(ReasonCode.BAD_CHECK_DIGIT, reason(value), value);
         }
-        // Right DV1 with a wrong DV2, and the other way round.
+        // DV1 certo com DV2 errado, e o contrário.
         for (String value : List.of("84773274000102", "84773274000113", "84773274000111")) {
             assertSame(ReasonCode.BAD_CHECK_DIGIT, reason(value), value);
         }
@@ -144,17 +144,17 @@ class CnpjTest {
         assertEquals("AZ`{", new Cnpj("az`{").strip());
         assertEquals("é", new Cnpj("é").strip());
         assertEquals("ß", new Cnpj("ß").strip());
-        assertEquals("\u0131", new Cnpj("\u0131").strip()); // dotless i: toUpperCase() gives "I"
+        assertEquals("\u0131", new Cnpj("\u0131").strip()); // i sem ponto: toUpperCase() dá "I"
     }
 
     @Test
     void countsTheLengthInUtf8Bytes() {
-        // 'é' is two bytes in UTF-8.
+        // 'é' tem dois bytes em UTF-8.
         assertSame(ReasonCode.INVALID_FORMAT, reason("é" + "1".repeat(12)));
         assertSame(ReasonCode.WRONG_LENGTH, reason("é" + "1".repeat(13)));
         assertSame(ReasonCode.WRONG_LENGTH, reason("8477327400010é"));
         assertSame(ReasonCode.INVALID_FORMAT, reason("847732740001é"));
-        // A lone surrogate is three bytes, as TextEncoder's U+FFFD.
+        // Um surrogate sozinho tem três bytes, como o U+FFFD do TextEncoder.
         assertSame(ReasonCode.INVALID_FORMAT, reason("84773274000\ud800"));
         assertSame(ReasonCode.WRONG_LENGTH, reason("847732740001\ud800"));
     }
@@ -167,13 +167,13 @@ class CnpjTest {
         assertEquals(2, Cnpj.utf8Length("\u07ff"));
         assertEquals(3, Cnpj.utf8Length("\u0800"));
         assertEquals(3, Cnpj.utf8Length("\uffff"));
-        assertEquals(4, Cnpj.utf8Length("\ud83d\ude00")); // a pair: one 4-byte code point
-        assertEquals(3, Cnpj.utf8Length("\ud83d")); // lone high surrogate at the end
-        assertEquals(4, Cnpj.utf8Length("\ud83dA")); // lone high surrogate, then 'A'
-        assertEquals(6, Cnpj.utf8Length("\ud83d\u0800")); // lone high surrogate, then U+0800
-        assertEquals(6, Cnpj.utf8Length("\u0800\ude00")); // U+0800, then a lone low surrogate
-        assertEquals(3, Cnpj.utf8Length("\ude00")); // lone low surrogate
-        assertEquals(6, Cnpj.utf8Length("\ude00\ud83d")); // low then high: two lone ones
+        assertEquals(4, Cnpj.utf8Length("\ud83d\ude00")); // um par: um code point de 4 bytes
+        assertEquals(3, Cnpj.utf8Length("\ud83d")); // high surrogate sozinho no fim
+        assertEquals(4, Cnpj.utf8Length("\ud83dA")); // high surrogate sozinho, depois 'A'
+        assertEquals(6, Cnpj.utf8Length("\ud83d\u0800")); // high surrogate sozinho, depois U+0800
+        assertEquals(6, Cnpj.utf8Length("\u0800\ude00")); // U+0800, depois um low surrogate sozinho
+        assertEquals(3, Cnpj.utf8Length("\ude00")); // low surrogate sozinho
+        assertEquals(6, Cnpj.utf8Length("\ude00\ud83d")); // low e depois high: dois sozinhos
         assertEquals(5, Cnpj.utf8Length("A\ud83d\ude00"));
     }
 

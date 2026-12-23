@@ -91,10 +91,10 @@ class ContaBancariaTest {
                         "12343",
                         "123456780"),
                 ContaBancaria.validate("001", "1234-3", "12345678-0"));
-        // The agency's format comes before the account.
+        // O formato da agência vem antes da conta.
         assertEquals(
                 ContaBancariaField.AGENCIA, ContaBancaria.validate("001", "12A4-3", "1").field());
-        // Null agency and account read as empty.
+        // Agência e conta nulas são lidas como vazias.
         assertEquals(
                 invalid(
                         ContaBancariaReason.WRONG_LENGTH,
@@ -159,11 +159,11 @@ class ContaBancariaTest {
                 new AgenciaConta("2001", "01038237-7"),
                 ContaBancaria.format("033", "2001", "10382377"));
         assertEquals(new AgenciaConta("57", "00005-2"), ContaBancaria.format(341, "57", "52"));
-        // A field that cannot be read stays stripped.
+        // Um campo que não pode ser lido fica limpo.
         assertEquals(
                 new AgenciaConta("57", "1234567"), ContaBancaria.format("341", "57", "123456-7"));
         assertEquals(new AgenciaConta("1234/5", "1"), ContaBancaria.format("001", "1234/5", "1"));
-        // A bank that is not supported: both stripped.
+        // Um banco não suportado: os dois limpos.
         assertEquals(
                 new AgenciaConta("1234", "001000051230"),
                 ContaBancaria.format("104", "1234", "00100005123-0"));
@@ -195,6 +195,15 @@ class ContaBancariaTest {
         assertEquals(null, ok.get("reason"));
         assertEquals(null, ok.get("field"));
         assertTrue(ok.containsKey("reason") && ok.containsKey("field"));
+    }
+
+    @Test
+    void banksWithoutALetterHaveAnEmptyOne() {
+        // Sem letra, o dígito verificador aceita só 0 a 9: um null viraria "null" em dvChars().
+        assertEquals("X", Rules.RULES.get("001").letter());
+        assertEquals("", Rules.RULES.get("033").letter());
+        assertEquals("P", Rules.RULES.get("237").letter());
+        assertEquals("", Rules.RULES.get("341").letter());
     }
 
     @Test

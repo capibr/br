@@ -24,7 +24,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-/** Parity: spec/extenso.json, read by every language. Add or change cases only in that JSON. */
+/** Paridade: spec/extenso.json, lido por toda linguagem. Inclua ou altere casos só nesse JSON. */
 class ParityTest {
     private static final Gson GSON = new GsonBuilder().serializeNulls().create();
 
@@ -47,7 +47,7 @@ class ParityTest {
         return args.has(name) && args.get(name).getAsBoolean();
     }
 
-    /** A JSON number as a long (it is always an integer), a JSON string as it is. */
+    /** Um número JSON como long (é sempre inteiro), uma string JSON como está. */
     private static Object run(JsonObject c) {
         JsonObject args = c.getAsJsonObject("args");
         JsonPrimitive value = args.getAsJsonPrimitive("value");

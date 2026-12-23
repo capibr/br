@@ -63,8 +63,9 @@ class GenerateTest {
     }
 
     /**
-     * Returns {@code first} for the first draws (each picked from its range by the function), then
-     * fresh random numbers: the CNPJ generator redraws a number whose digits are all the same.
+     * Devolve {@code first} nos primeiros sorteios (cada um escolhido do seu intervalo pela função)
+     * e depois números sorteados de verdade: o gerador de CNPJ sorteia de novo um número de dígitos
+     * todos iguais.
      */
     private static List<List<Integer>> draw(int count, java.util.function.IntBinaryOperator first) {
         List<List<Integer>> calls = new ArrayList<>();

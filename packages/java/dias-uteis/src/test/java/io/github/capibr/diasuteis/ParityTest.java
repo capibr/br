@@ -23,7 +23,9 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-/** Parity: spec/dias-uteis.json, read by every language. Add or change cases only in that JSON. */
+/**
+ * Paridade: spec/dias-uteis.json, lido por toda linguagem. Inclua ou altere casos só nesse JSON.
+ */
 class ParityTest {
     private static final Gson GSON = new GsonBuilder().serializeNulls().create();
 

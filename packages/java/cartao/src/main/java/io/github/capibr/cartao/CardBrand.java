@@ -1,9 +1,9 @@
 package io.github.capibr.cartao;
 
 /**
- * Card brands that {@link Cartao#generate(CardBrand, boolean)} can produce. The {@code CardBrand}
- * type of the other languages; {@link #code()} gives its string ({@code "visa"} and so on), the one
- * {@code meta().brand()} carries.
+ * Bandeiras de cartão que {@link Cartao#generate(CardBrand, boolean)} sabe gerar. É o tipo {@code
+ * CardBrand} das outras linguagens; {@link #code()} dá a sua string ({@code "visa"} e assim por
+ * diante), a mesma que {@code meta().brand()} traz.
  */
 public enum CardBrand {
     /** Visa. */
@@ -28,15 +28,16 @@ public enum CardBrand {
     }
 
     /**
-     * The brand as the other languages and {@code meta().brand()} write it, e.g. {@code "visa"}.
+     * A bandeira como as outras linguagens e {@code meta().brand()} a escrevem, por exemplo {@code
+     * "visa"}.
      *
-     * @return the lower-case code
+     * @return o código em minúsculas
      */
     public String code() {
         return code;
     }
 
-    /** Returns {@link #code()}. */
+    /** Devolve {@link #code()}. */
     @Override
     public String toString() {
         return code;

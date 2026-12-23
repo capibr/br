@@ -17,9 +17,11 @@ import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/** ShortCodes.java is packages/js/telefone/scripts/codigos-utilidade-publica.json, regenerated. */
+/**
+ * ShortCodes.java é packages/js/telefone/scripts/codigos-utilidade-publica.json, gerado de novo.
+ */
 class ShortCodesTest {
-    /** Walks up from {@code start} to the JSON file. */
+    /** Sobe a partir de {@code start} até o arquivo JSON. */
     static Path findSource(Path start) throws FileNotFoundException {
         for (Path dir = start.toAbsolutePath(); dir != null; dir = dir.getParent()) {
             Path candidate = dir.resolve("js/telefone/scripts/codigos-utilidade-publica.json");
