@@ -16,7 +16,8 @@ words), `ddd` (Anatel area codes), `telefone` (phone numbers, built on `ddd`), `
 the CIN, built on `cpf`), `conta-bancaria` (agency and account check digits of the banks that
 publish their rule) and `gerador` (coherent fake test data: people, companies, vehicles and
 payment cards, built on the document packages, with seeded generation that gives the same data
-in both languages).
+in both languages). On top of them sits `cli` (`@capibr/cli`, JavaScript only): the `capibr`
+command line over the JS packages.
 JS packages live in `packages/js/<name>` (`@capibr/<name>`, ESM, Node 22+) and are npm
 workspaces of the root `package.json`; PHP packages live in `packages/php/<name>`
 (`capibr/<name>`, namespace `Capibr\<Name>\`, PHP 8.3+), each with its own `composer.json`;
@@ -33,7 +34,7 @@ enforces it.
   workspace in the order the root `package.json` lists them: `core`, `cpf`, `cnpj`, `pix`, `ie`,
   `cnh`, `renavam`, `placa`, `pis`, `cns`, `titulo-eleitor`, `certidao`, `cartao`, `cep`,
   `boleto`, `pix-copia-e-cola`, `chave-nfe`, `feriados`, `dias-uteis`, `extenso`, `ddd`,
-  `telefone`, `rg`, `conta-bancaria`, `gerador`):
+  `telefone`, `rg`, `conta-bancaria`, `gerador`, `cli`):
   `npm run build`, `npm test`, `npm run test:coverage`, `npm run typecheck`, `npm run lint`,
   `npm run test:parity`, `npm run test:mutation`. The same names at the repo root run them in
   every workspace.
@@ -99,7 +100,7 @@ enforces it.
    scope from the `commitlint.config.js` list: every package name (`core`, `cpf`, `cnpj`, `pix`,
    `ie`, `cnh`, `renavam`, `placa`, `pis`, `cns`, `titulo-eleitor`, `certidao`, `cartao`, `cep`,
    `boleto`, `pix-copia-e-cola`, `chave-nfe`, `feriados`, `dias-uteis`, `extenso`, `ddd`,
-   `telefone`, `rg`, `conta-bancaria`, `gerador`) plus `js`, `php`, `python`, `ci`, `deps`, `docs` and `spec` (a scope outside the list is an error, a
+   `telefone`, `rg`, `conta-bancaria`, `gerador`, `cli`) plus `js`, `php`, `python`, `ci`, `deps`, `docs` and `spec` (a scope outside the list is an error, a
    missing scope is a warning). Merges are squash-only, so the pull request title becomes the
    commit on `main`. Check: `.github/workflows/commitlint.yml`
    on the PR title (bot PRs are skipped). There are no git hooks in this repository.
@@ -127,7 +128,12 @@ enforces it.
    turns a number into a draw, or to the order of the draws of any `generate()` it uses, changes
    the outputs pinned in `spec/gerador.json`.
    `dias-uteis` depends on `feriados` only, and `feriados` and `extenso` depend on no package,
-   not even `core` (they validate no document). Tooling goes in `devDependencies` / `require-dev`. In development
+   not even `core` (they validate no document). `cli`, the command line, is the other exception:
+   it depends on every JS package (`core`, the documents, `feriados`, `dias-uteis`, `extenso`,
+   `ddd` and `gerador`), each with `^0.1.0`, and on nothing from outside the repository (its
+   argument parsing is `node:util` `parseArgs`); it comes after `gerador`, last in the
+   `workspaces` list and in the publish order. It has no PHP or Python counterpart and no
+   `spec/cli.json`: its `tests/parity.test.ts` runs the CLI over the cases of the document specs. Tooling goes in `devDependencies` / `require-dev`. In development
    the PHP packages load their siblings through Composer `path` repositories (`../core`,
    symlinked, with a pinned `versions` entry); npm workspaces link the JS ones. (no check)
 10. **Do not reformat `infection.json5`.** It is in `.prettierignore`. (no check)
@@ -221,6 +227,14 @@ enforces it.
   domains), `seed.ts` / `Seed.php` (Mulberry32 and the seeded source) and `dates.ts` /
   `Dates.php` must match each other: `spec/gerador.json` carries the tables, the first numbers
   of the sequence and seeded outputs that both parity tests compare byte for byte.
+- `packages/js/cli/src`: `bin.ts` (the `capibr` binary), `cli.ts` (`run(argv, io)`, the command
+  table and the exit codes: 0 valid, 1 invalid, 2 usage error), `args.ts` (`parseArgs` options
+  and `UsageError`), `io.ts` (`Io`, `nodeIo`, reading values from stdin), `documents.ts` (the
+  types of `validar`, `formatar` and `limpar`), `generators.ts` (the types of `gerar`),
+  `help.ts` (every help text, in Portuguese), `output.ts` and `commands/`. Its tests run the
+  CLI in-process through a fake `Io`, plus `tests/smoke.test.ts`, which spawns the built
+  `dist/bin.js` (so build before testing). A new JS package that the CLI should reach gets a
+  type in `documents.ts` or `generators.ts`, or a command of its own.
 - Tests: `packages/js/<name>/tests` and `packages/php/<name>/tests/Unit`.
 - `spec/`: the cross-language cases and their JSON Schema.
 - `packages/python/core/src/capibr/core`: `_reason.py` (`ReasonCode`), `_result.py`

@@ -31,6 +31,7 @@ Só a versão mais recente de cada pacote recebe correções de segurança.
 | `@capibr/rg` (JS/TS)               | 0.x    |   Sim   |
 | `@capibr/conta-bancaria` (JS/TS)   | 0.x    |   Sim   |
 | `@capibr/gerador` (JS/TS)          | 0.x    |   Sim   |
+| `@capibr/cli` (JS/TS)              | 0.x    |   Sim   |
 | `capibr/core` (PHP)                | 0.x    |   Sim   |
 | `capibr/cpf` (PHP)                 | 0.x    |   Sim   |
 | `capibr/cnpj` (PHP)                | 0.x    |   Sim   |

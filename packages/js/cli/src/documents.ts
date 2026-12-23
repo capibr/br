@@ -1,0 +1,174 @@
+import type { DocumentMeta } from '@capibr/core';
+import * as boleto from '@capibr/boleto';
+import * as cartao from '@capibr/cartao';
+import * as cep from '@capibr/cep';
+import * as certidao from '@capibr/certidao';
+import * as chaveNfe from '@capibr/chave-nfe';
+import * as cnh from '@capibr/cnh';
+import * as cnpj from '@capibr/cnpj';
+import * as cns from '@capibr/cns';
+import * as contaBancaria from '@capibr/conta-bancaria';
+import * as cpf from '@capibr/cpf';
+import * as ie from '@capibr/ie';
+import * as pis from '@capibr/pis';
+import * as pix from '@capibr/pix';
+import * as pixCopiaECola from '@capibr/pix-copia-e-cola';
+import * as placa from '@capibr/placa';
+import * as renavam from '@capibr/renavam';
+import * as rg from '@capibr/rg';
+import * as telefone from '@capibr/telefone';
+import * as tituloEleitor from '@capibr/titulo-eleitor';
+import { flag, text, UsageError, type OptionName, type Values } from './args.js';
+
+/** What `validar` reports for one value: the package's own result, plus the input. */
+export interface Check {
+    readonly valid: boolean;
+    readonly reason: string | null;
+    readonly meta?: DocumentMeta | null;
+    /** conta-bancaria: the input the reason refers to. */
+    readonly field?: string | null;
+}
+
+/** A document that `validar`, `formatar` and `limpar` take. */
+export interface DocumentKind {
+    readonly name: string;
+    readonly aliases: readonly string[];
+    readonly label: string;
+    /** The options these three commands take for it. */
+    readonly options: readonly OptionName[];
+    /** How many words one value has: 2 for conta-bancaria (agência and conta). */
+    readonly words: 1 | 2;
+    readonly validate: (value: string, values: Values) => Check;
+    readonly format: (value: string, values: Values) => string;
+    readonly strip: (value: string, values: Values) => string;
+}
+
+/** A plain document: validate, format and strip take the value alone. */
+interface Plain {
+    validate(value: string): Check;
+    format(value: string): string;
+    strip(value: string): string;
+}
+
+function plain(name: string, label: string, pkg: Plain, aliases: string[] = []): DocumentKind {
+    return {
+        name,
+        aliases,
+        label,
+        options: [],
+        words: 1,
+        validate: (value) => pkg.validate(value),
+        format: (value) => pkg.format(value),
+        strip: (value) => pkg.strip(value),
+    };
+}
+
+/** The state of an IE: a UF (any case) or its IBGE code, as @capibr/ie takes it. */
+function state(values: Values): string {
+    const value = text(values, 'uf');
+    if (value === undefined) {
+        throw new UsageError('ie precisa de --uf (a UF ou o código IBGE do estado)');
+    }
+    const code = value.trim().toUpperCase();
+    const known = Object.entries(ie.StateEnum).some(
+        ([uf, ibge]) => uf === code || String(ibge) === code,
+    );
+    if (!known) {
+        throw new UsageError(`UF desconhecida: ${value}`);
+    }
+    return code;
+}
+
+function rgOptions(values: Values): rg.RgOptions {
+    return { uf: text(values, 'uf') ?? null, cin: flag(values, 'cin') };
+}
+
+function bank(values: Values): string {
+    const value = text(values, 'banco');
+    if (value === undefined) {
+        throw new UsageError('conta-bancaria precisa de --banco (o código COMPE, como 001)');
+    }
+    return value;
+}
+
+/** Splits `agência conta`: two words separated by whitespace. */
+function account(value: string): [string, string] {
+    const words = value.trim().split(/\s+/);
+    if (words.length !== 2) {
+        throw new UsageError(
+            `conta-bancaria leva a agência e a conta, separadas por espaço: ${value}`,
+        );
+    }
+    return words as [string, string];
+}
+
+export const DOCUMENTS: readonly DocumentKind[] = [
+    plain('cpf', 'CPF', cpf),
+    plain('cnpj', 'CNPJ, numérico ou alfanumérico', cnpj),
+    plain('pix', 'chave PIX (CPF, CNPJ, e-mail, telefone ou aleatória)', pix),
+    {
+        name: 'ie',
+        aliases: [],
+        label: 'Inscrição Estadual (com --uf)',
+        options: ['uf'],
+        words: 1,
+        validate: (value, values) => ie.validate(value, state(values)),
+        format: (value, values) => ie.format(value, state(values)),
+        strip: (value) => ie.strip(value),
+    },
+    plain('cnh', 'CNH', cnh),
+    plain('renavam', 'RENAVAM', renavam),
+    plain('placa', 'placa (Mercosul ou antiga)', placa),
+    plain('pis', 'PIS/PASEP/NIT', pis),
+    plain('cns', 'CNS (cartão do SUS)', cns),
+    plain('titulo-eleitor', 'título de eleitor', tituloEleitor, ['titulo']),
+    plain('certidao', 'matrícula de certidão', certidao),
+    plain('cartao', 'número de cartão (Luhn)', cartao),
+    plain('cep', 'CEP', cep),
+    plain('boleto', 'boleto (linha digitável ou código de barras)', boleto),
+    plain('pix-copia-e-cola', 'Pix copia e cola, o BR Code', pixCopiaECola, [
+        'copia-e-cola',
+        'brcode',
+    ]),
+    plain('chave-nfe', 'chave de acesso de NF-e e afins', chaveNfe, ['nfe']),
+    {
+        ...plain('telefone', 'telefone fixo, celular, 0800 ou de utilidade pública', telefone, [
+            'tel',
+        ]),
+        options: ['e164'],
+        format: (value, values) =>
+            flag(values, 'e164') ? telefone.formatE164(value) : telefone.format(value),
+    },
+    {
+        name: 'rg',
+        aliases: [],
+        label: 'RG (com --uf), ou CIN (com --cin)',
+        options: ['uf', 'cin'],
+        words: 1,
+        validate: (value, values) => rg.validate(value, rgOptions(values)),
+        format: (value, values) => rg.format(value, rgOptions(values)),
+        strip: (value, values) => rg.strip(value, rgOptions(values)),
+    },
+    {
+        name: 'conta-bancaria',
+        aliases: ['conta'],
+        label: 'agência e conta, com --banco',
+        options: ['banco'],
+        words: 2,
+        validate: (value, values) => contaBancaria.validate(bank(values), ...account(value)),
+        format: (value, values) => {
+            const result = contaBancaria.format(bank(values), ...account(value));
+            return `${result.agencia} ${result.conta}`;
+        },
+        strip: (value) => account(value).map(contaBancaria.strip).join(' '),
+    },
+];
+
+/** The document called `name` or one of its aliases. */
+export function findDocument(name: string, command: string): DocumentKind {
+    const found = DOCUMENTS.find((kind) => kind.name === name || kind.aliases.includes(name));
+    if (found === undefined) {
+        throw new UsageError(`tipo desconhecido: ${name} (veja capibr ${command} --help)`);
+    }
+    return found;
+}

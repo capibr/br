@@ -30,6 +30,7 @@ export default {
                 'rg',
                 'conta-bancaria',
                 'gerador',
+                'cli',
                 'js',
                 'php',
                 'python',
