@@ -37,7 +37,7 @@
     "packages/php/feriados": "0.1.0",
     "packages/js/dias-uteis": "0.1.0",
     "packages/php/dias-uteis": "0.1.0",
-    "packages/js/extenso": "0.1.0",
+    "packages/js/extenso": "0.1.1",
     "packages/php/extenso": "0.1.0",
     "packages/js/ddd": "0.1.0",
     "packages/php/ddd": "0.1.0",
