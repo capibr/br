@@ -1,9 +1,8 @@
 # Agent rules for this repository
 
 `capibr/br` holds the Capibr packages for Brazilian documents, one package per document plus a
-shared base, each in TypeScript and PHP with the same API, and in Python for `core`, `cpf`,
-`cnpj`, `pix`, `ie`, `cnh`, `renavam`, `placa`, `pis`, `cns`, `titulo-eleitor`, `certidao`,
-`cartao` and `cep` so far (the other packages are planned in Python, and all of them in Java). Today: `core` (the base), `cpf`,
+shared base, each in TypeScript, PHP and Python with the same API (all of them are planned in
+Java). Today: `core` (the base), `cpf`,
 `cnpj` (numeric and alphanumeric CNPJ), `pix` (PIX keys, built on `cpf` and `cnpj`), `ie`
 (Inscrição Estadual of the 27 states), `cnh` (driver's license number), `renavam` (vehicle
 registry), `placa` (vehicle plates, Mercosul and old layout), `pis` (PIS/PASEP/NIT), `cns`
@@ -148,9 +147,20 @@ enforces it.
     `ReasonCode.BAD_CHECK_DIGIT`) and keyword-only boolean options (`generate(formatted=True)`).
     A generator with no mask to apply (`cnh`, `renavam`, `titulo-eleitor`, `certidao`) takes no
     `formatted` flag in Python, even where TypeScript and PHP accept one that changes nothing.
-    CI installs the siblings in dependency order (core, then `cpf` and `cnpj` for `pix`, then
-    the package), read from each `pyproject.toml` by `scripts/ci-select.js`. Check: `mypy`, `ruff check .` and `ruff format --check .` (CI,
-    Python 3.13).
+    CI installs the siblings in dependency order (core, then the siblings of rule 9, such as
+    `cpf` and `cnpj` for `pix`, then the package), read from each `pyproject.toml` by
+    `scripts/ci-select.js`. Where TypeScript takes a `type`
+    argument, Python names it after the document (`generate(boleto_type)`,
+    `generate(telefone_type, ddd)`), and option objects become keyword-only arguments
+    (`pessoa(seed=1, reference_date="2026-12-23")`, `build(key, name, city, amount_in_cents=100)`).
+    Dates are `datetime.date`, in and out (`feriados`, `dias-uteis`, `boleto`'s `due_date`,
+    `gerador`'s `birth_date` and `opening_date`); a string `YYYY-MM-DD` is also accepted on input,
+    and each value object's `to_dict()` gives the `YYYY-MM-DD` and camelCase keys of TypeScript.
+    `rg.format()` and `rg.strip()` take no `uf`, which TypeScript and PHP accept and ignore. A
+    RangeError of TypeScript is a `ValueError` (a `TypeError` for a wrong type). The data tables
+    of `feriados`, `ddd` and `telefone` are generated from the same JSON sources by
+    `scripts/generate.py` in each Python package. Check: `mypy`, `ruff check .` and
+    `ruff format --check .` (CI, Python 3.13).
 
 ## Never
 
@@ -226,6 +236,15 @@ enforces it.
   `_rules.py` (the rule of each state, internal), `_state.py` (`StateEnum`, an `IntEnum`, and
   state resolution, which trims and uppercases the way PHP's `trim()` and `strtoupper()` do) and
   `_errors.py` (`InvalidStateRuleError`, alias `InvalidStateRuleException`).
+  `boleto`, `pix-copia-e-cola` (`capibr.pix_copia_e_cola`), `chave-nfe` (`capibr.chave_nfe`),
+  `telefone` and `rg` follow the `cpf` layout too, with a frozen dataclass value object next to
+  the class (`BoletoInfo`, `PixCopiaEColaInfo`, `ChaveNfeInfo`, `TelefoneInfo`, `RgInfo`).
+  `feriados` (`_feriados.py`, `_rules.py` generated), `dias-uteis` (`capibr.dias_uteis`),
+  `extenso` (`_extenso.py`, `_words.py`), `ddd` (`_ddd.py`, `_info.py`, `_codes.py` generated) and
+  `conta-bancaria` (`capibr.conta_bancaria`: `_conta_bancaria.py`, `_rules.py`) export functions.
+  `gerador`: `_gerador.py` (the generators), `_records.py` (the frozen dataclasses), `_seed.py`
+  (Mulberry32 and `with_seed`, which sets the source of `capibr.core.use_source()` and restores
+  the previous one), `_dates.py` and `_tables.py` (compared with `spec/gerador.json`).
   `packages/python/scripts/mutation.sh` is the shared mutation gate.
 - `.github/workflows/`: `ci.yml` (select, format, JS, PHP and Python matrices per package, CI
   result; see "What CI runs"), `commitlint.yml`,

@@ -69,7 +69,11 @@ python -m pip install -e packages/python/core -e packages/python/cpf -e packages
     -e packages/python/pix -e packages/python/ie -e packages/python/cnh \
     -e packages/python/renavam -e packages/python/placa -e packages/python/pis \
     -e packages/python/cns -e packages/python/titulo-eleitor -e packages/python/certidao \
-    -e packages/python/cartao -e packages/python/cep
+    -e packages/python/cartao -e packages/python/cep -e packages/python/boleto \
+    -e packages/python/pix-copia-e-cola -e packages/python/chave-nfe -e packages/python/feriados \
+    -e packages/python/dias-uteis -e packages/python/extenso -e packages/python/ddd \
+    -e packages/python/telefone -e packages/python/rg -e packages/python/conta-bancaria \
+    -e packages/python/gerador
 (cd packages/python/core && python -m pip install --group dev)
 ```
 
@@ -141,6 +145,17 @@ packages/
   python/certidao       capibr-certidao           matrícula das certidões do registro civil em Python (capibr.certidao)
   python/cartao         capibr-cartao             número de cartão de pagamento em Python (capibr.cartao)
   python/cep            capibr-cep                CEP em Python (capibr.cep)
+  python/boleto         capibr-boleto             boletos bancários e de arrecadação em Python (capibr.boleto)
+  python/pix-copia-e-cola capibr-pix-copia-e-cola   Pix copia e cola (BR Code) em Python (capibr.pix_copia_e_cola)
+  python/chave-nfe      capibr-chave-nfe          chave de acesso da NF-e e afins em Python (capibr.chave_nfe)
+  python/feriados       capibr-feriados           feriados nacionais e estaduais em Python (capibr.feriados)
+  python/dias-uteis     capibr-dias-uteis         dias úteis em Python (capibr.dias_uteis)
+  python/extenso        capibr-extenso            números, reais e ordinais por extenso em Python (capibr.extenso)
+  python/ddd            capibr-ddd                códigos DDD da Anatel em Python (capibr.ddd)
+  python/telefone       capibr-telefone           telefones pelas regras da Anatel em Python (capibr.telefone)
+  python/rg             capibr-rg                 RG e CIN em Python (capibr.rg)
+  python/conta-bancaria capibr-conta-bancaria     agência e conta com dígito em Python (capibr.conta_bancaria)
+  python/gerador        capibr-gerador            dados de teste coerentes, por semente, em Python (capibr.gerador)
   python/scripts        mutation.sh               o gate de mutação dos pacotes Python
 spec/
   cpf.json                                        casos do CPF, lidos pelas duas linguagens
@@ -210,8 +225,7 @@ e o Infection.
 
 1. **As linguagens se comportam igual.** Uma mudança em `packages/js/<pacote>` vai para
    `packages/php/<pacote>` no mesmo pull request, e para `packages/python/<pacote>` quando o
-   pacote já existe em Python (por enquanto `core`, `cpf`, `cnpj`, `pix`, `ie`, `cnh`,
-   `renavam`, `placa`, `pis`, `cns`, `titulo-eleitor`, `certidao`, `cartao` e `cep`).
+   pacote existe em Python (hoje, todos).
 2. **A spec é a fonte da verdade.** Um caso novo entra em `spec/<documento>.json`, nunca nos
    testes de uma linguagem só. Nunca remova um caso da spec para um pacote passar: corrija o
    comportamento.

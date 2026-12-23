@@ -72,6 +72,17 @@ jobs:
             py_certidao_released: ${{ steps.release.outputs['packages/python/certidao--release_created'] }}
             py_cartao_released: ${{ steps.release.outputs['packages/python/cartao--release_created'] }}
             py_cep_released: ${{ steps.release.outputs['packages/python/cep--release_created'] }}
+            py_boleto_released: ${{ steps.release.outputs['packages/python/boleto--release_created'] }}
+            py_pix_copia_e_cola_released: ${{ steps.release.outputs['packages/python/pix-copia-e-cola--release_created'] }}
+            py_chave_nfe_released: ${{ steps.release.outputs['packages/python/chave-nfe--release_created'] }}
+            py_feriados_released: ${{ steps.release.outputs['packages/python/feriados--release_created'] }}
+            py_dias_uteis_released: ${{ steps.release.outputs['packages/python/dias-uteis--release_created'] }}
+            py_extenso_released: ${{ steps.release.outputs['packages/python/extenso--release_created'] }}
+            py_ddd_released: ${{ steps.release.outputs['packages/python/ddd--release_created'] }}
+            py_telefone_released: ${{ steps.release.outputs['packages/python/telefone--release_created'] }}
+            py_rg_released: ${{ steps.release.outputs['packages/python/rg--release_created'] }}
+            py_conta_bancaria_released: ${{ steps.release.outputs['packages/python/conta-bancaria--release_created'] }}
+            py_gerador_released: ${{ steps.release.outputs['packages/python/gerador--release_created'] }}
 
         steps:
             - name: Run Release Please
@@ -294,7 +305,18 @@ jobs:
             needs.release-please.outputs.py_titulo_eleitor_released == 'true' ||
             needs.release-please.outputs.py_certidao_released == 'true' ||
             needs.release-please.outputs.py_cartao_released == 'true' ||
-            needs.release-please.outputs.py_cep_released == 'true')
+            needs.release-please.outputs.py_cep_released == 'true' ||
+            needs.release-please.outputs.py_boleto_released == 'true' ||
+            needs.release-please.outputs.py_pix_copia_e_cola_released == 'true' ||
+            needs.release-please.outputs.py_chave_nfe_released == 'true' ||
+            needs.release-please.outputs.py_feriados_released == 'true' ||
+            needs.release-please.outputs.py_dias_uteis_released == 'true' ||
+            needs.release-please.outputs.py_extenso_released == 'true' ||
+            needs.release-please.outputs.py_ddd_released == 'true' ||
+            needs.release-please.outputs.py_telefone_released == 'true' ||
+            needs.release-please.outputs.py_rg_released == 'true' ||
+            needs.release-please.outputs.py_conta_bancaria_released == 'true' ||
+            needs.release-please.outputs.py_gerador_released == 'true')
         runs-on: ubuntu-latest
         environment: pypi
         permissions:
@@ -371,6 +393,50 @@ jobs:
             - name: Build capibr-cep
               if: needs.release-please.outputs.py_cep_released == 'true'
               run: python -m build --outdir dist packages/python/cep
+
+            - name: Build capibr-boleto
+              if: needs.release-please.outputs.py_boleto_released == 'true'
+              run: python -m build --outdir dist packages/python/boleto
+
+            - name: Build capibr-pix-copia-e-cola
+              if: needs.release-please.outputs.py_pix_copia_e_cola_released == 'true'
+              run: python -m build --outdir dist packages/python/pix-copia-e-cola
+
+            - name: Build capibr-chave-nfe
+              if: needs.release-please.outputs.py_chave_nfe_released == 'true'
+              run: python -m build --outdir dist packages/python/chave-nfe
+
+            - name: Build capibr-feriados
+              if: needs.release-please.outputs.py_feriados_released == 'true'
+              run: python -m build --outdir dist packages/python/feriados
+
+            - name: Build capibr-dias-uteis
+              if: needs.release-please.outputs.py_dias_uteis_released == 'true'
+              run: python -m build --outdir dist packages/python/dias-uteis
+
+            - name: Build capibr-extenso
+              if: needs.release-please.outputs.py_extenso_released == 'true'
+              run: python -m build --outdir dist packages/python/extenso
+
+            - name: Build capibr-ddd
+              if: needs.release-please.outputs.py_ddd_released == 'true'
+              run: python -m build --outdir dist packages/python/ddd
+
+            - name: Build capibr-telefone
+              if: needs.release-please.outputs.py_telefone_released == 'true'
+              run: python -m build --outdir dist packages/python/telefone
+
+            - name: Build capibr-rg
+              if: needs.release-please.outputs.py_rg_released == 'true'
+              run: python -m build --outdir dist packages/python/rg
+
+            - name: Build capibr-conta-bancaria
+              if: needs.release-please.outputs.py_conta_bancaria_released == 'true'
+              run: python -m build --outdir dist packages/python/conta-bancaria
+
+            - name: Build capibr-gerador
+              if: needs.release-please.outputs.py_gerador_released == 'true'
+              run: python -m build --outdir dist packages/python/gerador
 
             - name: Publish to PyPI (trusted publishing)
               uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3

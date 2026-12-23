@@ -264,8 +264,9 @@ jobs:
 
             # pip 25.1 or newer reads [dependency-groups] (PEP 735). The sibling packages come
             # from this checkout, never from PyPI, in dependency order (core first, then the
-            # siblings the package is built on, like cpf and cnpj for pix), as the select job
-            # reads them from each pyproject.toml; then the package under test.
+            # siblings the package is built on, like cpf and cnpj for pix or most of the document
+            # packages for gerador), as the select job reads them from each pyproject.toml; then
+            # the package under test.
             - name: Install dependencies
               env:
                   SIBLINGS: ${{ matrix.deps }}

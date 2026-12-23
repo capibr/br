@@ -1,0 +1,305 @@
+"""Coherent fake data for tests: people, companies, vehicles and payment cards."""
+
+from __future__ import annotations
+
+import datetime
+import string
+from collections.abc import Callable, Sequence
+from typing import TypeVar
+
+from capibr import cep as cep_package
+from capibr import cpf as cpf_package
+from capibr import telefone as telefone_package
+from capibr.cartao import CardBrand, Cartao
+from capibr.cnh import Cnh
+from capibr.cnpj import Cnpj
+from capibr.cns import Cns
+from capibr.core import ReasonCode, ValidationError, random_digits, random_int
+from capibr.cpf import Cpf
+from capibr.ddd import all as all_ddds
+from capibr.gerador._dates import minus_years, parse_date, today
+from capibr.gerador._records import (
+    CartaoTeste,
+    Empresa,
+    Pessoa,
+    PessoaPixType,
+    PixKey,
+    Sex,
+    Veiculo,
+)
+from capibr.gerador._seed import with_seed
+from capibr.gerador._tables import (
+    ACTIVITIES,
+    CEP_RANGES,
+    COMPANY_SUFFIXES,
+    EMAIL_DOMAINS,
+    FIRST_NAMES,
+    FOLD,
+    SURNAMES,
+    TITULO_UF_CODES,
+    UFS,
+)
+from capibr.ie import Ie
+from capibr.pis import Pis
+from capibr.pix import Pix
+from capibr.placa import Placa
+from capibr.renavam import Renavam
+from capibr.rg import Rg
+from capibr.telefone import Telefone
+from capibr.titulo_eleitor import TituloEleitor
+
+_T = TypeVar("_T")
+
+PESSOA_PIX_TYPES: tuple[str, ...] = ("cpf", "email", "phone", "evp")
+"""The kinds of PIX key a person can get."""
+
+ASCII_UPPER = str.maketrans(string.ascii_lowercase, string.ascii_uppercase)
+"""Uppercases ASCII letters only, as PHP's strtoupper() does."""
+
+TITULO_DRAWS = 10_000
+"""Títulos drawn at most until one carries the state's code (1 in 28 does, so one always does)."""
+
+
+def pessoa(  # noqa: PLR0913 (the options of the generator)
+    *,
+    seed: int | None = None,
+    formatted: bool = False,
+    reference_date: datetime.date | str | None = None,
+    uf: str | None = None,
+    sex: Sex | None = None,
+    min_age: int = 18,
+    max_age: int = 80,
+    pix: PessoaPixType | None = None,
+) -> Pessoa:
+    """A fake person.
+
+    Name, sex, birth date and age, CPF, RG, CNH, título de eleitor of the state, PIS,
+    CNS, CEP inside the state's ranges, landline and mobile with an area code of the
+    state, e-mail on a reserved domain and, when ``pix`` names a kind of key, a PIX key
+    built from the same data. Every document passes its own package's validation.
+
+    ``seed`` (an integer within ±(2^53 - 1)) gives the same data in every language;
+    ``formatted`` masks the documents that have a mask; ``reference_date`` (``YYYY-MM-DD``
+    from 1900 on, or a ``datetime.date``; today in UTC when None) is the day ages are
+    counted from; ``uf`` is the state (any case; drawn when None); ``sex`` is ``F`` or
+    ``M`` (drawn when None); ages go from ``min_age`` to ``max_age`` (18 to 100). Raises
+    :class:`ValidationError` (reason ``unknown_uf``) when ``uf`` is not a Brazilian state,
+    and :class:`ValueError` when another option is out of range.
+    """
+    _check_sex(sex)
+    _check_age(min_age)
+    _check_age(max_age)
+    if min_age > max_age:
+        raise ValueError(f"gerador: min_age ({min_age}) is above max_age ({max_age})")
+    _check_pix(pix)
+    reference = _reference_day(reference_date)
+
+    def build() -> Pessoa:
+        state = _resolve_uf(uf)
+        chosen_sex: Sex = sex if sex is not None else ("F" if random_int(0, 1) == 0 else "M")
+        first_name = _pick(FIRST_NAMES[chosen_sex])
+        middle = random_int(0, len(SURNAMES) - 1)
+        last = random_int(0, len(SURNAMES) - 2)
+        if last >= middle:
+            last += 1
+        last_name = SURNAMES[last]
+
+        age = random_int(min_age, max_age)
+        latest = minus_years(reference, age)
+        earliest = minus_years(reference, age + 1) + datetime.timedelta(days=1)
+        birth = earliest + datetime.timedelta(days=random_int(0, (latest - earliest).days))
+
+        cpf = Cpf.generate(formatted=formatted)
+        rg = Rg.generate()
+        cnh = Cnh.generate()
+        titulo_eleitor = _titulo_for(state)
+        pis = Pis.generate(formatted=formatted)
+        cns = Cns.generate(formatted=formatted)
+        cep = _cep_for(state, formatted=formatted)
+        ddd = _pick(_ddds_of(state))
+        phone = Telefone.generate("landline", ddd, formatted=formatted)
+        mobile = Telefone.generate("mobile", ddd, formatted=formatted)
+        email = f"{_fold(first_name)}.{_fold(last_name)}{random_int(10, 99)}@{_pick(EMAIL_DOMAINS)}"
+
+        keys: dict[str, Callable[[], str]] = {
+            "cpf": lambda: cpf_package.strip(cpf),
+            "email": lambda: email,
+            "phone": lambda: f"+55{telefone_package.strip(mobile)}",
+            "evp": lambda: Pix.generate("evp"),
+        }
+        return Pessoa(
+            name=f"{first_name} {SURNAMES[middle]} {last_name}",
+            sex=chosen_sex,
+            birth_date=birth,
+            age=age,
+            cpf=cpf,
+            rg=rg,
+            cnh=cnh,
+            titulo_eleitor=titulo_eleitor,
+            pis=pis,
+            cns=cns,
+            uf=state,
+            cep=cep,
+            phone=phone,
+            mobile=mobile,
+            email=email,
+            pix=None if pix is None else PixKey(pix, keys[pix]()),
+        )
+
+    return _seeded(seed, build)
+
+
+def empresa(
+    *,
+    seed: int | None = None,
+    formatted: bool = False,
+    reference_date: datetime.date | str | None = None,
+    uf: str | None = None,
+    alphanumeric: bool = False,
+) -> Empresa:
+    """A fake company.
+
+    Razão social and nome fantasia, CNPJ (numeric or, with ``alphanumeric``,
+    alphanumeric), Inscrição Estadual valid for the state, opening date, CEP and landline
+    of the state and an e-mail on a subdomain of ``example.com``. The options are those of
+    :func:`pessoa`. Raises :class:`ValidationError` (reason ``unknown_uf``) when ``uf`` is
+    not a Brazilian state, and :class:`ValueError` when another option is out of range.
+    """
+    reference = _reference_day(reference_date)
+
+    def build() -> Empresa:
+        state = _resolve_uf(uf)
+        surname = _pick(SURNAMES)
+        activity = _pick(ACTIVITIES)
+        legal_name = f"{surname} {activity.legal} {_pick(COMPANY_SUFFIXES)}"
+        trade_name = f"{activity.trade} {surname}"
+        cnpj = Cnpj.generate(formatted=formatted, alphanumeric=alphanumeric)
+        ie = Ie.generate(state)
+        opening_date = reference - datetime.timedelta(days=random_int(30, 14_600))
+        cep = _cep_for(state, formatted=formatted)
+        phone = Telefone.generate("landline", _pick(_ddds_of(state)), formatted=formatted)
+        return Empresa(
+            legal_name=legal_name,
+            trade_name=trade_name,
+            cnpj=cnpj,
+            ie=ie,
+            uf=state,
+            opening_date=opening_date,
+            cep=cep,
+            phone=phone,
+            email=f"contato@{_fold(trade_name).replace(' ', '-')}.example.com",
+        )
+
+    return _seeded(seed, build)
+
+
+def veiculo(
+    *,
+    seed: int | None = None,
+    formatted: bool = False,
+    reference_date: datetime.date | str | None = None,
+    old_plate: bool = False,
+) -> Veiculo:
+    """A fake vehicle: plate (Mercosul, or the old layout with ``old_plate``), RENAVAM, model year.
+
+    Raises :class:`ValueError` when an option is out of range.
+    """
+    year = _reference_day(reference_date).year
+
+    def build() -> Veiculo:
+        return Veiculo(
+            placa=Placa.generate(formatted=formatted, old=old_plate),
+            renavam=Renavam.generate(),
+            model_year=random_int(year - 20, year + 1),
+        )
+
+    return _seeded(seed, build)
+
+
+def cartao(
+    *,
+    seed: int | None = None,
+    formatted: bool = False,
+    reference_date: datetime.date | str | None = None,
+    brand: CardBrand = "visa",
+) -> CartaoTeste:
+    """A fake payment card for tests: a number of the brand that passes Luhn, and an expiry date.
+
+    No issuer made it, so it pays for nothing; use it only where a test needs a
+    well-formed number. Raises :class:`ValueError` when ``brand`` is not a supported brand
+    or another option is out of range.
+    """
+    year = _reference_day(reference_date).year
+
+    def build() -> CartaoTeste:
+        number = Cartao.generate(brand, formatted=formatted)
+        month = random_int(1, 12)
+        expiry_year = (year + random_int(1, 8)) % 100
+        return CartaoTeste(number=number, brand=brand, expiry=f"{month:02d}/{expiry_year:02d}")
+
+    return _seeded(seed, build)
+
+
+def _seeded(seed: int | None, fn: Callable[[], _T]) -> _T:
+    """Runs ``fn`` with the draws of ``seed``, or with fresh draws when there is no seed."""
+    return fn() if seed is None else with_seed(seed, fn)
+
+
+def _pick(items: Sequence[_T]) -> _T:
+    """One item of ``items``, drawn."""
+    return items[random_int(0, len(items) - 1)]
+
+
+def _reference_day(value: datetime.date | str | None) -> datetime.date:
+    """The day dates are counted from: the given date, or today."""
+    return today() if value is None else parse_date(value)
+
+
+def _resolve_uf(uf: object) -> str:
+    """The given state, checked, or one drawn."""
+    if uf is None:
+        return _pick(UFS)
+    # ASCII-only uppercasing, as PHP's strtoupper() does.
+    value = uf.translate(ASCII_UPPER) if isinstance(uf, str) else str(uf)
+    if value not in UFS:
+        raise ValidationError("gerador", ReasonCode.UNKNOWN_UF, value)
+    return value
+
+
+def _fold(value: str) -> str:
+    """Lowercase ASCII form of a name of the tables, for e-mail addresses."""
+    return "".join(FOLD.get(char, char) for char in value.lower())
+
+
+def _cep_for(uf: str, *, formatted: bool) -> str:
+    """A CEP inside the ranges of ``uf``: each five-digit prefix of the ranges is equally likely."""
+    prefixes = [prefix for low, high in CEP_RANGES[uf] for prefix in range(low, high + 1)]
+    value = f"{_pick(prefixes):05d}{random_digits(3)}"
+    return cep_package.format(value) if formatted else value
+
+
+def _ddds_of(uf: str) -> list[str]:
+    """The area codes whose own state is ``uf`` (61 belongs to DF, though it reaches Goiás too)."""
+    return [entry.ddd for entry in all_ddds() if entry.uf == uf]
+
+
+def _titulo_for(uf: str) -> str:
+    """A título de eleitor issued in ``uf``: drawn until one carries the state's code."""
+    code = TITULO_UF_CODES[uf]
+    titulos = (TituloEleitor.generate() for _ in range(TITULO_DRAWS))
+    return next(titulo for titulo in titulos if titulo[8:10] == code)
+
+
+def _check_sex(sex: object) -> None:
+    if sex is not None and sex not in ("F", "M"):
+        raise ValueError(f"gerador: sex must be 'F' or 'M', got {sex!r}")
+
+
+def _check_age(age: object) -> None:
+    if not isinstance(age, int) or isinstance(age, bool) or age < 18 or age > 100:
+        raise ValueError(f"gerador: ages must be integers from 18 to 100, got {age!r}")
+
+
+def _check_pix(pix: object) -> None:
+    if pix is not None and pix not in PESSOA_PIX_TYPES:
+        raise ValueError(f"gerador: pix must be 'cpf', 'email', 'phone' or 'evp', got {pix!r}")

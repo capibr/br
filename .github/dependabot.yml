@@ -89,6 +89,17 @@ updates:
           - /packages/python/certidao
           - /packages/python/cartao
           - /packages/python/cep
+          - /packages/python/boleto
+          - /packages/python/pix-copia-e-cola
+          - /packages/python/chave-nfe
+          - /packages/python/feriados
+          - /packages/python/dias-uteis
+          - /packages/python/extenso
+          - /packages/python/ddd
+          - /packages/python/telefone
+          - /packages/python/rg
+          - /packages/python/conta-bancaria
+          - /packages/python/gerador
       schedule:
           interval: weekly
           day: monday
