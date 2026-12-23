@@ -193,3 +193,20 @@ def test_satisfies_the_validatable_document_protocol() -> None:
 def test_the_base_class_is_abstract() -> None:
     with pytest.raises(TypeError):
         AbstractValidatableDocument("1")  # type: ignore[abstract]
+
+
+@pytest.mark.parametrize("method", ["allow_list", "deny_list"])
+def test_a_bare_str_is_not_taken_as_a_list(method: str) -> None:
+    doc = DigitsDoc("5")
+    message = r"^the list takes an iterable of values, not a single str$"
+    with pytest.raises(TypeError, match=message):
+        getattr(doc, method)("52998224725")
+    assert doc.validate() == ValidationResult(True, None, "5", None)
+
+
+def test_the_lists_take_any_iterable_and_keep_a_copy() -> None:
+    values = ["5"]
+    doc = DigitsDoc("5", ReasonCode.BAD_CHECK_DIGIT).allow_list(iter(values))
+    values.clear()
+    assert doc.is_valid()
+    assert DigitsDoc("7").deny_list(v for v in ("7",)).validate().reason is ReasonCode.DENIED

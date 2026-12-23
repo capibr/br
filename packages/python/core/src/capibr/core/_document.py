@@ -94,13 +94,19 @@ class AbstractValidatableDocument(ABC):
         return self._mask(self._sanitize(self._raw))
 
     def deny_list(self: _Doc, values: Iterable[str]) -> _Doc:
-        """Rejeita os valores dados, seja qual for o dígito verificador (ignora a máscara)."""
-        self._deny_list = list(values)
+        """Rejeita os valores dados, seja qual for o dígito verificador (ignora a máscara).
+
+        Lança ``TypeError`` para uma ``str`` solta, que viraria uma lista de caracteres.
+        """
+        self._deny_list = _entries(values)
         return self
 
     def allow_list(self: _Doc, values: Iterable[str]) -> _Doc:
-        """Aceita os valores dados, seja qual for o dígito verificador (ignora a máscara)."""
-        self._allow_list = list(values)
+        """Aceita os valores dados, seja qual for o dígito verificador (ignora a máscara).
+
+        Lança ``TypeError`` para uma ``str`` solta, que viraria uma lista de caracteres.
+        """
+        self._allow_list = _entries(values)
         return self
 
     def validate(self) -> ValidationResult:
@@ -185,3 +191,15 @@ class AbstractValidatableDocument(ABC):
         """Verdadeiro quando alguma entrada ``str`` normaliza para o mesmo que ``value``."""
         target = self._sanitize(value)
         return any(isinstance(e, str) and self._sanitize(e) == target for e in entries)
+
+
+def _entries(values: Iterable[str]) -> list[str]:
+    """Copia as entradas de uma lista; uma ``str`` solta é um erro de tipo.
+
+    Uma ``str`` também é um ``Iterable[str]``, então ``list("52998224725")`` daria um
+    caractere por entrada, e um valor de um dígito só passaria a casar com a lista. O
+    TypeScript e o PHP também recusam uma string no lugar da lista.
+    """
+    if isinstance(values, str):
+        raise TypeError("the list takes an iterable of values, not a single str")
+    return list(values)
