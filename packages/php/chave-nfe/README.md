@@ -56,8 +56,8 @@ Com o objeto você tem listas de permissão e de bloqueio e a versão que lança
 use Capibr\ChaveNfe\ChaveNfe;
 use Capibr\Core\Exceptions\ValidationException;
 
-$chave = '52060433009911002506550120000007800267301615';
-(new ChaveNfe($chave))->denyList([$chave])->validate()->reason; // ReasonCode::Denied
+$key = '52060433009911002506550120000007800267301615';
+(new ChaveNfe($key))->denyList([$key])->validate()->reason; // ReasonCode::Denied
 
 try {
     (new ChaveNfe('123'))->validateOrFail();

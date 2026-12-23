@@ -69,8 +69,8 @@ Com a classe você tem listas de permissão e de bloqueio e a versão que lança
 ```ts
 import { Boleto, ValidationException } from '@capibr/boleto';
 
-const linha = '03399.02827 03356.661243 57800.201014 8 20460000027371';
-new Boleto(linha).denyList([linha]).validate().reason; // 'denied'
+const line = '03399.02827 03356.661243 57800.201014 8 20460000027371';
+new Boleto(line).denyList([line]).validate().reason; // 'denied'
 new Boleto('123').allowList(['123']).isValid(); // true
 
 try {

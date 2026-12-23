@@ -60,9 +60,9 @@ Com o objeto você tem listas de permissão e de bloqueio e a versão que lança
 use Capibr\Boleto\Boleto;
 use Capibr\Core\Exceptions\ValidationException;
 
-$linha = '03399.02827 03356.661243 57800.201014 8 20460000027371';
-(new Boleto($linha))->denyList([$linha])->validate()->reason; // ReasonCode::Denied
-(new Boleto('123'))->allowList(['123'])->isValid();           // true
+$line = '03399.02827 03356.661243 57800.201014 8 20460000027371';
+(new Boleto($line))->denyList([$line])->validate()->reason; // ReasonCode::Denied
+(new Boleto('123'))->allowList(['123'])->isValid();         // true
 
 try {
     (new Boleto('123'))->validateOrFail();

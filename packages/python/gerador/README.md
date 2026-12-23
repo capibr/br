@@ -39,7 +39,7 @@ v = gerador.veiculo(old_plate=True)
 c = gerador.cartao(brand="elo")
 
 # Várias chamadas na mesma sequência:
-pessoa, empresa = gerador.with_seed(1, lambda: (gerador.pessoa(), gerador.empresa()))
+person, company = gerador.with_seed(1, lambda: (gerador.pessoa(), gerador.empresa()))
 ```
 
 ## API

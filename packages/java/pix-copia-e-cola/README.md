@@ -45,20 +45,20 @@ import io.github.capibr.pixcopiaecola.PixCopiaECola;
 import io.github.capibr.pixcopiaecola.PixCopiaEColaInfo;
 import io.github.capibr.pixcopiaecola.PixCopiaEColaOptions;
 
-String codigo = PixCopiaECola.build(
+String code = PixCopiaECola.build(
         PixCopiaEColaOptions.of("pix@bcb.gov.br", "Fulano de Tal", "BRASILIA")
                 .withAmountInCents(10050L)
                 .withTxid("abc123"));
-PixCopiaECola.isValid(codigo); // true
+PixCopiaECola.isValid(code); // true
 
-PixCopiaEColaInfo info = PixCopiaECola.parse(codigo).orElseThrow();
+PixCopiaEColaInfo info = PixCopiaECola.parse(code).orElseThrow();
 info.key();     // "pix@bcb.gov.br"
 info.keyType(); // PixKeyType.EMAIL
 info.amount();  // "100.50"
 info.txid();    // "abc123"
 
-PixCopiaECola.validate(codigo).meta().type(); // "static"
-PixCopiaECola.generate(PixKeyType.CPF);       // um BR Code estático válido com uma chave CPF gerada
+PixCopiaECola.validate(code).meta().type(); // "static"
+PixCopiaECola.generate(PixKeyType.CPF);     // um BR Code estático válido com uma chave CPF gerada
 ```
 
 `build()` recebe um `PixCopiaEColaOptions`: `of(key, merchantName, merchantCity)` traz os campos

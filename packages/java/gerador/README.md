@@ -59,7 +59,7 @@ Veiculo v = Gerador.veiculo(VeiculoOptions.defaults().withOldPlate(true));
 CartaoTeste c = Gerador.cartao(CartaoOptions.defaults().withBrand(CardBrand.ELO));
 
 // Várias chamadas na mesma sequência:
-List<Object> dados = Gerador.withSeed(1, () -> List.of(Gerador.pessoa(), Gerador.empresa()));
+List<Object> records = Gerador.withSeed(1, () -> List.of(Gerador.pessoa(), Gerador.empresa()));
 ```
 
 ## API

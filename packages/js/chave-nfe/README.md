@@ -57,8 +57,8 @@ Com a classe você tem listas de permissão e de bloqueio e a versão que lança
 ```ts
 import { ChaveNfe, ValidationException } from '@capibr/chave-nfe';
 
-const chave = '52060433009911002506550120000007800267301615';
-new ChaveNfe(chave).denyList([chave]).validate().reason; // 'denied'
+const key = '52060433009911002506550120000007800267301615';
+new ChaveNfe(key).denyList([key]).validate().reason; // 'denied'
 
 try {
     new ChaveNfe('123').validateOrFail();

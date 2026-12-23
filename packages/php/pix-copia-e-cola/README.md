@@ -32,19 +32,19 @@ Atalhos estáticos, os mesmos helpers do pacote TypeScript com o sufixo `Value`:
 ```php
 use Capibr\PixCopiaECola\PixCopiaECola;
 
-$codigo = '00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-426655440000'
+$code = '00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-426655440000'
     . '5204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D';
 
-PixCopiaECola::isValidValue($codigo);                       // true
-PixCopiaECola::isValidValue(substr($codigo, 0, -1) . 'E');  // false (CRC errado)
-PixCopiaECola::stripValue("  {$codigo}\n");                 // o código sem os espaços em volta
-PixCopiaECola::formatValue($codigo);                        // o próprio código: o BR Code não tem máscara
+PixCopiaECola::isValidValue($code);                      // true
+PixCopiaECola::isValidValue(substr($code, 0, -1) . 'E'); // false (CRC errado)
+PixCopiaECola::stripValue("  {$code}\n");                // o código sem os espaços em volta
+PixCopiaECola::formatValue($code);                       // o próprio código: o BR Code não tem máscara
 
-$meta = PixCopiaECola::validateValue($codigo)->meta;
+$meta = PixCopiaECola::validateValue($code)->meta;
 $meta?->type;    // 'static'
 $meta?->keyType; // 'evp'
 
-$info = PixCopiaECola::parseValue($codigo);
+$info = PixCopiaECola::parseValue($code);
 $info?->key;          // '123e4567-e12b-12d1-a456-426655440000'
 $info?->merchantName; // 'Fulano de Tal'
 $info?->toArray();    // os mesmos campos do objeto do pacote TypeScript
@@ -68,7 +68,7 @@ Com o objeto você tem listas de permissão e de bloqueio e a versão que lança
 use Capibr\Core\Exceptions\ValidationException;
 use Capibr\PixCopiaECola\PixCopiaECola;
 
-(new PixCopiaECola($codigo))->denyList([$codigo])->validate()->reason; // ReasonCode::Denied
+(new PixCopiaECola($code))->denyList([$code])->validate()->reason; // ReasonCode::Denied
 
 try {
     (new PixCopiaECola('pix'))->validateOrFail();

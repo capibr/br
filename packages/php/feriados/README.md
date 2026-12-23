@@ -30,13 +30,13 @@ Feriados::isHoliday('2026-02-17', optional: true);  // true
 Feriados::isHoliday('2026-07-09', 'SP');            // true (Revolução Constitucionalista)
 Feriados::isHoliday(new DateTimeImmutable('2026-12-25 23:30')); // true
 
-$natal = Feriados::nextHoliday('2026-12-23');
-$natal->date;        // '2026-12-25'
-$natal->name;        // 'Natal'
-$natal->type;        // HolidayType::National
-$natal->uf;          // null
-$natal->law;         // 'Lei nº 662/1949, art. 1º (redação da Lei nº 10.607/2002)'
-$natal->dateTime();  // DateTimeImmutable de 2026-12-25 00:00
+$holiday = Feriados::nextHoliday('2026-12-23');
+$holiday->date;       // '2026-12-25'
+$holiday->name;       // 'Natal'
+$holiday->type;       // HolidayType::National
+$holiday->uf;         // null
+$holiday->law;        // 'Lei nº 662/1949, art. 1º (redação da Lei nº 10.607/2002)'
+$holiday->dateTime(); // DateTimeImmutable de 2026-12-25 00:00
 
 foreach (Feriados::holidays(2026, 'ES') as $h) {
     echo $h->date, ' ', $h->type->value, ' ', $h->name, PHP_EOL;

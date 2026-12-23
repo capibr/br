@@ -49,8 +49,8 @@ Com o objeto você tem listas de permissão e de bloqueio e a versão que lança
 ```python
 from capibr.boleto import Boleto, ValidationError
 
-linha = "03399.02827 03356.661243 57800.201014 8 20460000027371"
-Boleto(linha).deny_list([linha]).validate().reason  # ReasonCode.DENIED
+line = "03399.02827 03356.661243 57800.201014 8 20460000027371"
+Boleto(line).deny_list([line]).validate().reason  # ReasonCode.DENIED
 
 try:
     Boleto("123").validate_or_fail()

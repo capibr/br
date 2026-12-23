@@ -34,17 +34,17 @@ um devolve um objeto somente leitura com propriedades públicas e um `toArray()`
 ```php
 use Capibr\Gerador\Gerador;
 
-$pessoa = Gerador::pessoa(uf: 'MT', pix: 'email', seed: 42, formatted: true, referenceDate: '2026-12-23');
-$pessoa->name;          // 'Rodrigo Teixeira Marques'
-$pessoa->birthDate;     // '1997-07-04'
-$pessoa->age;           // 29
-$pessoa->cpf;           // '268.428.731-77'
-$pessoa->tituloEleitor; // '481722521813' (18, o código de MT, nas posições 9 e 10)
-$pessoa->cep;           // '78801-452' (dentro da faixa de CEP de MT)
-$pessoa->mobile;        // '(65) 99176-2416' (DDD de MT)
-$pessoa->email;         // 'rodrigo.marques40@example.com'
-$pessoa->pix?->key;     // 'rodrigo.marques40@example.com'
-$pessoa->toArray();     // os mesmos campos, na ordem do objeto TypeScript
+$person = Gerador::pessoa(uf: 'MT', pix: 'email', seed: 42, formatted: true, referenceDate: '2026-12-23');
+$person->name;          // 'Rodrigo Teixeira Marques'
+$person->birthDate;     // '1997-07-04'
+$person->age;           // 29
+$person->cpf;           // '268.428.731-77'
+$person->tituloEleitor; // '481722521813' (18, o código de MT, nas posições 9 e 10)
+$person->cep;           // '78801-452' (dentro da faixa de CEP de MT)
+$person->mobile;        // '(65) 99176-2416' (DDD de MT)
+$person->email;         // 'rodrigo.marques40@example.com'
+$person->pix?->key;     // 'rodrigo.marques40@example.com'
+$person->toArray();     // os mesmos campos, na ordem do objeto TypeScript
 
 Gerador::empresa(uf: 'SP', seed: 42, formatted: true, referenceDate: '2026-12-23')->cnpj; // '61.526.842/8731-70'
 Gerador::empresa(uf: 'SP', alphanumeric: true)->cnpj;   // um CNPJ alfanumérico

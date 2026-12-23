@@ -29,11 +29,11 @@ Python 3.10 ou mais recente. Depende de [`capibr-core`](../core) e [`capibr-pix`
 ```python
 from capibr import pix_copia_e_cola as brcode
 
-codigo = brcode.build("pix@bcb.gov.br", "Fulano de Tal", "BRASILIA", amount_in_cents=10050, txid="abc123")
-brcode.is_valid(codigo)  # True
-info = brcode.parse(codigo)
+code = brcode.build("pix@bcb.gov.br", "Fulano de Tal", "BRASILIA", amount_in_cents=10050, txid="abc123")
+brcode.is_valid(code)  # True
+info = brcode.parse(code)
 info.key, info.key_type, info.amount, info.txid  # ('pix@bcb.gov.br', 'email', '100.50', 'abc123')
-brcode.validate(codigo).meta.type  # 'static'
+brcode.validate(code).meta.type  # 'static'
 brcode.generate("cpf")  # um BR Code estático válido com uma chave CPF gerada
 ```
 

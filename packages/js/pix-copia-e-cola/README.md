@@ -31,19 +31,19 @@ Node.js 22 ou mais recente. Pacote ESM com tipos incluídos; em CommonJS,
 ```ts
 import { build, format, generate, isValid, parse, strip, validate } from '@capibr/pix-copia-e-cola';
 
-const codigo =
+const code =
     '00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-426655440000' +
     '5204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D';
 
-isValid(codigo); // true
-isValid(codigo.slice(0, -1) + 'E'); // false (CRC errado)
-strip(`  ${codigo}\n`); // o código sem os espaços em volta
-format(codigo); // o próprio código: o BR Code não tem máscara
+isValid(code); // true
+isValid(code.slice(0, -1) + 'E'); // false (CRC errado)
+strip(`  ${code}\n`); // o código sem os espaços em volta
+format(code); // o próprio código: o BR Code não tem máscara
 
-validate(codigo).meta;
+validate(code).meta;
 // { ..., type: 'static', keyType: 'evp', ... }
 
-parse(codigo);
+parse(code);
 // {
 //   type: 'static', pointOfInitiationMethod: null,
 //   key: '123e4567-e12b-12d1-a456-426655440000', keyType: 'evp', url: null,
@@ -70,7 +70,7 @@ Com a classe você tem listas de permissão e de bloqueio e a versão que lança
 ```ts
 import { PixCopiaECola, ValidationException } from '@capibr/pix-copia-e-cola';
 
-new PixCopiaECola(codigo).denyList([codigo]).validate().reason; // 'denied'
+new PixCopiaECola(code).denyList([code]).validate().reason; // 'denied'
 
 try {
     new PixCopiaECola('pix').validateOrFail();
