@@ -260,6 +260,132 @@
             "package-name": "capibr/cep",
             "changelog-path": "CHANGELOG.md",
             "exclude-paths": ["packages/php/cep/tests"]
+        },
+        "packages/js/boleto": {
+            "release-type": "node",
+            "component": "boleto",
+            "package-name": "@capibr/boleto",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/js/boleto/tests"]
+        },
+        "packages/php/boleto": {
+            "release-type": "php",
+            "component": "php-boleto",
+            "package-name": "capibr/boleto",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/php/boleto/tests"]
+        },
+        "packages/js/pix-copia-e-cola": {
+            "release-type": "node",
+            "component": "pix-copia-e-cola",
+            "package-name": "@capibr/pix-copia-e-cola",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/js/pix-copia-e-cola/tests"]
+        },
+        "packages/php/pix-copia-e-cola": {
+            "release-type": "php",
+            "component": "php-pix-copia-e-cola",
+            "package-name": "capibr/pix-copia-e-cola",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/php/pix-copia-e-cola/tests"]
+        },
+        "packages/js/chave-nfe": {
+            "release-type": "node",
+            "component": "chave-nfe",
+            "package-name": "@capibr/chave-nfe",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/js/chave-nfe/tests"]
+        },
+        "packages/php/chave-nfe": {
+            "release-type": "php",
+            "component": "php-chave-nfe",
+            "package-name": "capibr/chave-nfe",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/php/chave-nfe/tests"]
+        },
+        "packages/js/feriados": {
+            "release-type": "node",
+            "component": "feriados",
+            "package-name": "@capibr/feriados",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/js/feriados/tests"]
+        },
+        "packages/php/feriados": {
+            "release-type": "php",
+            "component": "php-feriados",
+            "package-name": "capibr/feriados",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/php/feriados/tests"]
+        },
+        "packages/js/dias-uteis": {
+            "release-type": "node",
+            "component": "dias-uteis",
+            "package-name": "@capibr/dias-uteis",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/js/dias-uteis/tests"]
+        },
+        "packages/php/dias-uteis": {
+            "release-type": "php",
+            "component": "php-dias-uteis",
+            "package-name": "capibr/dias-uteis",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/php/dias-uteis/tests"]
+        },
+        "packages/js/extenso": {
+            "release-type": "node",
+            "component": "extenso",
+            "package-name": "@capibr/extenso",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/js/extenso/tests"]
+        },
+        "packages/php/extenso": {
+            "release-type": "php",
+            "component": "php-extenso",
+            "package-name": "capibr/extenso",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/php/extenso/tests"]
+        },
+        "packages/js/ddd": {
+            "release-type": "node",
+            "component": "ddd",
+            "package-name": "@capibr/ddd",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/js/ddd/tests"]
+        },
+        "packages/php/ddd": {
+            "release-type": "php",
+            "component": "php-ddd",
+            "package-name": "capibr/ddd",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/php/ddd/tests"]
+        },
+        "packages/js/telefone": {
+            "release-type": "node",
+            "component": "telefone",
+            "package-name": "@capibr/telefone",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/js/telefone/tests"]
+        },
+        "packages/php/telefone": {
+            "release-type": "php",
+            "component": "php-telefone",
+            "package-name": "capibr/telefone",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/php/telefone/tests"]
+        },
+        "packages/js/rg": {
+            "release-type": "node",
+            "component": "rg",
+            "package-name": "@capibr/rg",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/js/rg/tests"]
+        },
+        "packages/php/rg": {
+            "release-type": "php",
+            "component": "php-rg",
+            "package-name": "capibr/rg",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/php/rg/tests"]
         }
     }
 }

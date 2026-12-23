@@ -63,6 +63,15 @@ jobs:
                     - certidao
                     - cartao
                     - cep
+                    - boleto
+                    - pix-copia-e-cola
+                    - chave-nfe
+                    - feriados
+                    - dias-uteis
+                    - extenso
+                    - ddd
+                    - telefone
+                    - rg
                 node: ['22', '24', '26']
 
         defaults:
@@ -128,6 +137,15 @@ jobs:
                     - certidao
                     - cartao
                     - cep
+                    - boleto
+                    - pix-copia-e-cola
+                    - chave-nfe
+                    - feriados
+                    - dias-uteis
+                    - extenso
+                    - ddd
+                    - telefone
+                    - rg
                 php: ['8.3', '8.4', '8.5']
 
         defaults:

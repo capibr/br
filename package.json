@@ -17,7 +17,16 @@
         "packages/js/titulo-eleitor",
         "packages/js/certidao",
         "packages/js/cartao",
-        "packages/js/cep"
+        "packages/js/cep",
+        "packages/js/boleto",
+        "packages/js/pix-copia-e-cola",
+        "packages/js/chave-nfe",
+        "packages/js/feriados",
+        "packages/js/dias-uteis",
+        "packages/js/extenso",
+        "packages/js/ddd",
+        "packages/js/telefone",
+        "packages/js/rg"
     ],
     "scripts": {
         "build": "npm run build --workspaces",

@@ -42,6 +42,15 @@ jobs:
             certidao_released: ${{ steps.release.outputs['packages/js/certidao--release_created'] }}
             cartao_released: ${{ steps.release.outputs['packages/js/cartao--release_created'] }}
             cep_released: ${{ steps.release.outputs['packages/js/cep--release_created'] }}
+            boleto_released: ${{ steps.release.outputs['packages/js/boleto--release_created'] }}
+            pix_copia_e_cola_released: ${{ steps.release.outputs['packages/js/pix-copia-e-cola--release_created'] }}
+            chave_nfe_released: ${{ steps.release.outputs['packages/js/chave-nfe--release_created'] }}
+            feriados_released: ${{ steps.release.outputs['packages/js/feriados--release_created'] }}
+            dias_uteis_released: ${{ steps.release.outputs['packages/js/dias-uteis--release_created'] }}
+            extenso_released: ${{ steps.release.outputs['packages/js/extenso--release_created'] }}
+            ddd_released: ${{ steps.release.outputs['packages/js/ddd--release_created'] }}
+            telefone_released: ${{ steps.release.outputs['packages/js/telefone--release_created'] }}
+            rg_released: ${{ steps.release.outputs['packages/js/rg--release_created'] }}
 
         steps:
             - name: Run Release Please
@@ -69,7 +78,16 @@ jobs:
             needs.release-please.outputs.titulo_eleitor_released == 'true' ||
             needs.release-please.outputs.certidao_released == 'true' ||
             needs.release-please.outputs.cartao_released == 'true' ||
-            needs.release-please.outputs.cep_released == 'true'
+            needs.release-please.outputs.cep_released == 'true' ||
+            needs.release-please.outputs.boleto_released == 'true' ||
+            needs.release-please.outputs.pix_copia_e_cola_released == 'true' ||
+            needs.release-please.outputs.chave_nfe_released == 'true' ||
+            needs.release-please.outputs.feriados_released == 'true' ||
+            needs.release-please.outputs.dias_uteis_released == 'true' ||
+            needs.release-please.outputs.extenso_released == 'true' ||
+            needs.release-please.outputs.ddd_released == 'true' ||
+            needs.release-please.outputs.telefone_released == 'true' ||
+            needs.release-please.outputs.rg_released == 'true'
         runs-on: ubuntu-latest
         permissions:
             contents: read
@@ -105,7 +123,9 @@ jobs:
               run: npm run build
 
             # Dependencies first: a release may depend on a version released in the same run
-            # (every document on core, and pix also on cpf and cnpj).
+            # (every document on core except feriados, dias-uteis and extenso; pix and chave-nfe
+            # also on cpf and cnpj, rg on cpf, pix-copia-e-cola on pix, dias-uteis on feriados and
+            # telefone on ddd).
             - name: Publish @capibr/core
               if: needs.release-please.outputs.core_released == 'true'
               working-directory: packages/js/core
@@ -174,4 +194,49 @@ jobs:
             - name: Publish @capibr/cep
               if: needs.release-please.outputs.cep_released == 'true'
               working-directory: packages/js/cep
+              run: npm publish --access public --provenance
+
+            - name: Publish @capibr/boleto
+              if: needs.release-please.outputs.boleto_released == 'true'
+              working-directory: packages/js/boleto
+              run: npm publish --access public --provenance
+
+            - name: Publish @capibr/pix-copia-e-cola
+              if: needs.release-please.outputs.pix_copia_e_cola_released == 'true'
+              working-directory: packages/js/pix-copia-e-cola
+              run: npm publish --access public --provenance
+
+            - name: Publish @capibr/chave-nfe
+              if: needs.release-please.outputs.chave_nfe_released == 'true'
+              working-directory: packages/js/chave-nfe
+              run: npm publish --access public --provenance
+
+            - name: Publish @capibr/feriados
+              if: needs.release-please.outputs.feriados_released == 'true'
+              working-directory: packages/js/feriados
+              run: npm publish --access public --provenance
+
+            - name: Publish @capibr/dias-uteis
+              if: needs.release-please.outputs.dias_uteis_released == 'true'
+              working-directory: packages/js/dias-uteis
+              run: npm publish --access public --provenance
+
+            - name: Publish @capibr/extenso
+              if: needs.release-please.outputs.extenso_released == 'true'
+              working-directory: packages/js/extenso
+              run: npm publish --access public --provenance
+
+            - name: Publish @capibr/ddd
+              if: needs.release-please.outputs.ddd_released == 'true'
+              working-directory: packages/js/ddd
+              run: npm publish --access public --provenance
+
+            - name: Publish @capibr/telefone
+              if: needs.release-please.outputs.telefone_released == 'true'
+              working-directory: packages/js/telefone
+              run: npm publish --access public --provenance
+
+            - name: Publish @capibr/rg
+              if: needs.release-please.outputs.rg_released == 'true'
+              working-directory: packages/js/rg
               run: npm publish --access public --provenance
