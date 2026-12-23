@@ -85,6 +85,7 @@ Motivos de rejeição, na ordem em que são verificados (as listas vêm antes):
 
 | `reason`          | Quando                                                         |
 | ----------------- | -------------------------------------------------------------- |
+| `denied`          | O valor está na lista de bloqueio                              |
 | `invalid_format`  | RG com caractere que não é dígito, ou `X` fora do fim          |
 | `wrong_length`    | RG com menos de 5 ou mais de 14 caracteres; CIN sem 11 dígitos |
 | `known_invalid`   | CIN com os 11 dígitos iguais                                   |

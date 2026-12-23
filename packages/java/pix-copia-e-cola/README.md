@@ -86,6 +86,20 @@ tipo é o enum `BrCodeType` (`STATIC` e `DYNAMIC`) e o tipo da chave é o `PixKe
 [`capibr-pix`](../pix), os dois com `code()` igual ao texto do TypeScript. `toMap()` dá os nomes e
 os valores do TypeScript. `generate(null)` lança `IllegalArgumentException`.
 
+Motivos de rejeição, na ordem em que são verificados (as listas vêm antes):
+
+| `reason`          | Quando                                                                                                                                                                                                                                                           |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `invalid_format`  | O valor é `null`                                                                                                                                                                                                                                                 |
+| `denied`          | O valor está na lista de bloqueio                                                                                                                                                                                                                                |
+| `invalid_format`  | A estrutura não fecha: texto que não é Unicode, campo cortado, ID ou tamanho que não são dígitos, tamanho `00`, `00` que não vem primeiro, `63` que não vem por último, campo repetido, campo obrigatório faltando, template sem estrutura ou sem o campo do Pix |
+| `wrong_length`    | Um campo com tamanho fora do permitido                                                                                                                                                                                                                           |
+| `invalid_format`  | Um valor fora do permitido, sem chave nem URL, URL com protocolo ou chave Pix inválida                                                                                                                                                                           |
+| `bad_check_digit` | A chave é um CPF ou CNPJ com dígito verificador errado, ou o CRC não bate                                                                                                                                                                                        |
+
+`generate()` serve para dados de teste: a chave é gerada pelo `@capibr/pix` e não está no DICT, e o
+recebedor é fictício.
+
 ## O que é conferido
 
 O BR Code segue o padrão EMV de QR Code apresentado pelo recebedor, como o Banco Central o adota

@@ -81,6 +81,19 @@ consultam as listas.
 `value_identifier`, `free_field`); `due_date` é um `datetime.date` (ou `None`), e `to_dict()` dá os
 nomes e os valores do TypeScript. Um tipo desconhecido em `generate()` lança `ValueError`.
 
+Motivos de rejeição, na ordem em que são verificados (as listas vêm antes do cálculo):
+
+| `reason`          | Quando                                                                                                                                                      |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `invalid_format`  | O valor não é `str` (por exemplo `None`)                                                                                                                    |
+| `denied`          | O valor está na lista de bloqueio                                                                                                                           |
+| `wrong_length`    | Não sobram 44, 47 ou 48 dígitos                                                                                                                             |
+| `invalid_format`  | Arrecadação com segmento `0` ou `8`, identificação do valor fora de `6` a `9`, linha de 48 dígitos que não começa com `8` ou linha de 47 que começa com `8` |
+| `bad_check_digit` | Um dígito verificador de campo ou o dígito verificador geral não bate                                                                                       |
+
+`generate()` serve para dados de teste: os boletos passam na validação, mas os números são
+aleatórios (sem fonte criptográfica) e não correspondem a cobrança nenhuma.
+
 ## Boleto bancário
 
 O código de barras tem 44 dígitos: banco (3), moeda (1, `9` é o real), dígito verificador geral

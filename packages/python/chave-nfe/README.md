@@ -51,6 +51,21 @@ chave_nfe.generate("65", formatted=True, alphanumeric=True)  # uma chave de NFC-
 `model_name`, `model_type`, `emission_type`, `issuer_kind`, `numeric_code`, `check_digit` e os
 demais); `to_dict()` dá os nomes do TypeScript.
 
+Motivos de rejeição, na ordem em que são verificados (as listas vêm antes do cálculo):
+
+| `reason`          | Quando                                                                                |
+| ----------------- | ------------------------------------------------------------------------------------- |
+| `invalid_format`  | O valor não é `str` (por exemplo `None`)                                              |
+| `denied`          | O valor está na lista de bloqueio                                                     |
+| `wrong_length`    | Não sobram 44 caracteres depois de tirar os separadores                               |
+| `invalid_format`  | Uma letra fora das posições 7 a 18 ou um caractere fora de `0-9A-Z`                   |
+| `unknown_uf`      | O `cUF` não é o código IBGE de uma das 27 UFs                                         |
+| `invalid_format`  | O mês não vai de `01` a `12` ou o modelo não está na tabela abaixo                    |
+| `bad_check_digit` | O dígito verificador da chave não bate, ou o emitente não é um CNPJ nem um CPF válido |
+
+`generate()` serve para dados de teste: as chaves passam na validação, mas são aleatórias (sem
+fonte criptográfica) e não correspondem a documento nenhum.
+
 ## A chave de acesso
 
 | Posições | Campo                        | Tamanho |
