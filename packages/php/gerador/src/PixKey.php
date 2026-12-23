@@ -5,17 +5,17 @@ declare(strict_types=1);
 namespace Capibr\Gerador;
 
 /**
- * A PIX key of a generated person.
+ * Uma chave PIX de uma pessoa gerada.
  *
- * Mirrors the TypeScript `PixKey` shape for parity.
+ * Espelha o formato `PixKey` do TypeScript, para paridade.
  *
  * @api
  */
 final readonly class PixKey
 {
     /**
-     * @param string $type One of 'cpf', 'email', 'phone' and 'evp'.
-     * @param string $key The key as PIX takes it, unmasked (a phone key is +55 and the number).
+     * @param string $type Um de 'cpf', 'email', 'phone' e 'evp'.
+     * @param string $key A chave como o PIX a recebe, sem máscara (a chave de telefone é +55 e o número).
      */
     public function __construct(
         public string $type,

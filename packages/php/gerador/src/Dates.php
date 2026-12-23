@@ -5,7 +5,8 @@ declare(strict_types=1);
 namespace Capibr\Gerador;
 
 /**
- * Calendar dates as whole days since 1970-01-01 (UTC), the form the generators draw on.
+ * Datas de calendário como dias inteiros desde 1970-01-01 (UTC), a forma sobre a qual os
+ * geradores sorteiam.
  *
  * @internal
  */
@@ -13,16 +14,16 @@ final class Dates
 {
     private const DAY_SECONDS = 86400;
 
-    /** Today, in UTC. */
+    /** Hoje, em UTC. */
     public static function today(): int
     {
         return intdiv(time(), self::DAY_SECONDS);
     }
 
     /**
-     * Reads an ISO date (YYYY-MM-DD) of a real calendar day from year 1900 on.
+     * Lê uma data ISO (YYYY-MM-DD) de um dia real do calendário, do ano 1900 em diante.
      *
-     * @throws \InvalidArgumentException When $value is not such a date.
+     * @throws \InvalidArgumentException Quando $value não é uma data assim.
      */
     public static function parse(string $value): int
     {
@@ -30,8 +31,8 @@ final class Dates
         if (count($parts) === 3) {
             [$year, $month, $day] = array_map('intval', $parts);
             $days = self::fromCivil($year, $month, $day);
-            // The ISO form of the day read must give back the input: that rejects other shapes
-            // ('2026-1-01') and days that do not exist ('2026-02-30').
+            // A forma ISO do dia lido precisa devolver a entrada: isso rejeita outros formatos
+            // ('2026-1-01') e dias que não existem ('2026-02-30').
             if ($year >= 1900 && self::toIso($days) === $value) {
                 return $days;
             }
@@ -42,19 +43,19 @@ final class Dates
         );
     }
 
-    /** The ISO form (YYYY-MM-DD) of a day. */
+    /** A forma ISO (YYYY-MM-DD) de um dia. */
     public static function toIso(int $days): string
     {
         return self::at($days)->format('Y-m-d');
     }
 
-    /** The year of a day. */
+    /** O ano de um dia. */
     public static function yearOf(int $days): int
     {
         return (int) self::at($days)->format('Y');
     }
 
-    /** The same month and day $years years earlier; 29 February becomes the 28th when needed. */
+    /** O mesmo mês e dia $years anos antes; 29 de fevereiro vira 28 quando preciso. */
     public static function minusYears(int $days, int $years): int
     {
         $date = self::at($days);
@@ -65,7 +66,7 @@ final class Dates
         return self::fromCivil($year, $month, min((int) $date->format('j'), $lastDay));
     }
 
-    /** The day of a year, month and day; out-of-range months and days carry over. */
+    /** O dia de um ano, mês e dia; meses e dias fora do intervalo passam para o seguinte. */
     private static function fromCivil(int $year, int $month, int $day): int
     {
         return intdiv((new \DateTimeImmutable('@0'))->setDate($year, $month, $day)->getTimestamp(), self::DAY_SECONDS);

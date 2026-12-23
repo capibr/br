@@ -31,13 +31,13 @@ function geradorSeeds(): array
     return array_map(static fn (int $i): int => $i * 7919 - 1000, range(0, 299));
 }
 
-/** Whole years between an ISO birth date and an ISO reference date. */
+/** Anos completos entre uma data de nascimento ISO e uma data de referência ISO. */
 function geradorAgeOn(string $birth, string $reference): int
 {
     return (int) (new DateTimeImmutable($birth))->diff(new DateTimeImmutable($reference))->format('%y');
 }
 
-/** True when the first five digits of $cep fall in a range of $uf. */
+/** True quando os cinco primeiros dígitos de $cep caem numa faixa de $uf. */
 function geradorCepInState(string $cep, string $uf): bool
 {
     $prefix = (int) substr(str_replace('-', '', $cep), 0, 5);
@@ -50,7 +50,7 @@ function geradorCepInState(string $cep, string $uf): bool
     return false;
 }
 
-/** ASCII form of a name, written out independently of the code under test. */
+/** Forma ASCII de um nome, escrita sem depender do código testado. */
 function geradorAscii(string $name): string
 {
     return strtolower(strtr($name, ['á' => 'a', 'â' => 'a', 'ã' => 'a', 'é' => 'e', 'ê' => 'e', 'í' => 'i', 'ó' => 'o', 'ô' => 'o', 'õ' => 'o', 'ú' => 'u', 'ç' => 'c']));
@@ -142,7 +142,7 @@ describe('Gerador::pessoa()', function () {
             $births[] = Gerador::pessoa(minAge: 40, maxAge: 40, seed: $seed, referenceDate: '2025-03-01')->birthDate;
         }
         sort($births);
-        // On 2025-03-01, born on 1984-03-02 is 40, and so is born on 1985-03-01.
+        // Em 2025-03-01, quem nasceu em 1984-03-02 tem 40 anos, e quem nasceu em 1985-03-01 também.
         expect($births[0])->toBe('1984-03-02')
             ->and($births[count($births) - 1])->toBe('1985-03-01');
     });
@@ -371,10 +371,10 @@ describe('Gerador::withSeed()', function () {
         expect(fn () => Gerador::withSeed(5, static function (): never {
             throw new RuntimeException('boom');
         }))->toThrow(RuntimeException::class, 'boom');
-        // Left seeded, the next draw would be the first number of seed 5.
+        // Se a semente ficasse, o próximo sorteio seria o primeiro número da semente 5.
         expect(Random::randomInt(0, 4294967295))->not->toBe($first);
         Gerador::withSeed(5, static fn (): int => Random::randomInt(0, 4294967295));
-        // Left seeded, the next draw would be the second number of seed 5.
+        // Se a semente ficasse, o próximo sorteio seria o segundo número da semente 5.
         expect(Random::randomInt(0, 4294967295))->not->toBe($second);
     });
 

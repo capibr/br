@@ -32,7 +32,7 @@ function geradorSpecPath(string $start, string $file): string
 }
 
 /**
- * Calls a generator with the spec's named options and returns its output as an array.
+ * Chama um gerador com as opções nomeadas do spec e devolve a saída como array.
  *
  * @param array<string, mixed> $options
  * @return array<string, mixed>
@@ -46,7 +46,7 @@ function geradorCall(string $function, array $options): array
 }
 
 /**
- * The error kind the spec names: a reason code, or invalid_argument.
+ * O tipo de erro que o spec nomeia: um código de motivo, ou invalid_argument.
  *
  * @param array<string, mixed> $options
  */

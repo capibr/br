@@ -5,17 +5,17 @@ declare(strict_types=1);
 namespace Capibr\Gerador;
 
 /**
- * A fake payment card, for tests only: it passes Luhn but no issuer ever made it.
+ * Um cartão de pagamento fictício, só para testes: passa no Luhn, mas nenhum emissor o criou.
  *
- * Mirrors the TypeScript `CartaoTeste` shape for parity.
+ * Espelha o formato `CartaoTeste` do TypeScript, para paridade.
  *
  * @api
  */
 final readonly class CartaoTeste
 {
     /**
-     * @param string $brand One of 'visa', 'mastercard', 'amex', 'elo' and 'hipercard'.
-     * @param string $expiry MM/YY, one to eight years after the reference date.
+     * @param string $brand Uma de 'visa', 'mastercard', 'amex', 'elo' e 'hipercard'.
+     * @param string $expiry MM/AA, de um a oito anos depois da data de referência.
      */
     public function __construct(
         public string $number,
