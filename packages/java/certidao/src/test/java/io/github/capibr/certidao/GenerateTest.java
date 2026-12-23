@@ -18,7 +18,7 @@ class GenerateTest {
         RandomSource.useSource(null);
     }
 
-    /** Makes the random source return {@code numbers} in order; returns the ranges asked for. */
+    /** Faz a fonte de sorteio devolver {@code numbers} em ordem; devolve os intervalos pedidos. */
     private static List<List<Integer>> draw(int... numbers) {
         List<List<Integer>> calls = new ArrayList<>();
         RandomSource.useSource((min, max) -> {
@@ -32,7 +32,7 @@ class GenerateTest {
         return Collections.nCopies(count, List.of(0, 9));
     }
 
-    /** The digits of {@code value}, one draw each. */
+    /** Os dígitos de {@code value}, um sorteio cada. */
     private static int[] digitsOf(String value) {
         return value.chars().map(c -> c - '0').toArray();
     }
