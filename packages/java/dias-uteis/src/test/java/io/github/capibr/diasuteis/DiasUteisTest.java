@@ -61,7 +61,7 @@ class DiasUteisTest {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> DiasUteis.isBusinessDay("2026-07-09", uf("ZZ")));
-        // A weekend closes before the state is read.
+        // Um fim de semana fecha antes de o estado ser lido.
         assertFalse(DiasUteis.isBusinessDay("2026-07-11", uf("ZZ")));
     }
 
@@ -187,7 +187,7 @@ class DiasUteisTest {
                             + ".",
                     () -> DiasUteis.isBusinessDay(value));
         }
-        // The year is checked before the weekend.
+        // O ano é conferido antes do fim de semana.
         assertMessage(
                 "The year must be between 1950 and 9999, got 1949.",
                 () -> DiasUteis.isBusinessDay("1949-12-31"));
