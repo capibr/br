@@ -99,7 +99,8 @@ ignore = ["D203", "D213", "D401", "PLR2004"]
 known-first-party = ["capibr"]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["D", "PLR0913", "B005"]  # B005: o strip(v) do módulo, como cpf.strip(v), não é o str.strip()
+# B005: o pis.strip(v) dos testes é a função do pacote, não o str.strip().
+"tests/**" = ["D", "PLR0913", "B005"]
 
 [tool.ruff.format]
 quote-style = "double"
