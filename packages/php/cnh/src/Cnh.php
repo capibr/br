@@ -17,7 +17,7 @@ use Capibr\Core\Support\Random;
  *  1. DV1: soma ponderada com pesos de 9 a 1, módulo 11. Resto 10 dá 0 e marca
  *     o DV1 como estourado.
  *  2. DV2: soma ponderada com pesos de 1 a 9, módulo 11. Quando o DV1 estourou,
- *     subtrai-se 2, somando 9 a um resultado negativo (assim 0 vira 9 e 1 vira 10).
+ *     subtrai-se 2, somando 11 a um resultado negativo (assim 0 vira 9 e 1 vira 10).
  *     Resultado 10 dá 0.
  *
  * A CNH não tem máscara canônica: format() devolve os dígitos.
@@ -116,7 +116,7 @@ final class Cnh extends AbstractValidatableDocument
         $dv2 = $sum2 % 11;
         if ($dv1 === 10) {
             $dv1 = 0;
-            // Subtrai 2, somando 9 quando o resultado é negativo: o mesmo que ($dv2 + 9) % 11
+            // Subtrai 2, somando 11 quando o resultado é negativo: o mesmo que ($dv2 + 9) % 11
             // para um resto de 0 a 10.
             $dv2 = ($dv2 + 9) % 11;
         }

@@ -78,7 +78,7 @@ cálculo):
 
 Os dígitos verificadores saem dos 9 primeiros dígitos. O primeiro é a soma com pesos de 9 a 1,
 módulo 11; o segundo, a soma com pesos de 1 a 9, módulo 11. Quando o primeiro dá 10, ele vira 0 e o
-segundo perde 2 (somando 9 se ficar negativo); um segundo dígito 10 vira 0.
+segundo perde 2 (somando 11 se ficar negativo); um segundo dígito 10 vira 0.
 
 `generate()` serve para dados de teste: os números passam na validação, mas são aleatórios e podem
 coincidir com a CNH de uma pessoa real. Para uma sequência repetível, passe uma fonte com semente:
