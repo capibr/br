@@ -1,6 +1,6 @@
-"""Validation and generation of the matrícula of civil registry certificates.
+"""Validação e geração da matrícula das certidões do registro civil.
 
-The Python counterpart of ``@capibr/certidao`` (TypeScript) and ``capibr/certidao`` (PHP).
+A versão Python de ``@capibr/certidao`` (TypeScript) e ``capibr/certidao`` (PHP).
 """
 
 from capibr.certidao._certidao import Certidao
@@ -14,27 +14,27 @@ from capibr.core import (
 
 
 def is_valid(value: str) -> bool:
-    """True when ``value`` is a valid matrícula, with or without separators."""
+    """Verdadeiro quando ``value`` é uma matrícula válida, com separadores ou sem."""
     return Certidao(value).is_valid()
 
 
 def validate(value: str) -> ValidationResult:
-    """Validates ``value`` and returns the rich result (valid, reason, normalized, meta)."""
+    """Valida ``value`` e devolve o resultado detalhado (valid, reason, normalized, meta)."""
     return Certidao(value).validate()
 
 
-def format(value: str) -> str:  # noqa: A001 (the name every Capibr language uses)
-    """The matrícula has no mask: returns the digits of ``value``."""
+def format(value: str) -> str:  # noqa: A001 (o nome usado em toda linguagem da Capibr)
+    """A matrícula não tem máscara: devolve os dígitos de ``value``."""
     return Certidao(value).format()
 
 
 def strip(value: str) -> str:
-    """Removes every character that is not a digit."""
+    """Remove todo caractere que não é dígito."""
     return Certidao(value).strip()
 
 
 def generate() -> str:
-    """Generates a valid 32-digit matrícula, for test data."""
+    """Gera uma matrícula válida de 32 dígitos, para dados de teste."""
     return Certidao.generate()
 
 

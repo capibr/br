@@ -1,4 +1,4 @@
-"""The civil registry certificate (matrícula) validator."""
+"""O validador da matrícula das certidões do registro civil."""
 
 from __future__ import annotations
 
@@ -18,29 +18,29 @@ BOOK_TYPES: dict[str, str] = {
     "5": "stillbirth",  # Livro C-Auxiliar (natimorto)
     "7": "other",  # Livro E
 }
-"""Book-type digit (position 15) to certificate kind."""
+"""Do dígito do tipo de livro (posição 15) para o tipo de certidão."""
 
 
 class Certidao(AbstractValidatableDocument):
-    """Validates the matrícula of Brazilian civil registry certificates.
+    """Valida a matrícula das certidões do registro civil brasileiro.
 
-    Birth, marriage and death certificates carry the nationwide 32-digit number of
-    CNJ Provimento 63/2017, consolidated by Provimento 149/2023. Layout: CNS of the
-    registry office (6), acervo (2), RCPN (2), year (4), book type (1), book (5),
-    sheet (3), term (7), D1 (1), D2 (1).
+    As certidões de nascimento, casamento e óbito trazem o número nacional de 32
+    dígitos do Provimento CNJ 63/2017, consolidado pelo Provimento 149/2023. Leiaute:
+    CNS da serventia (6), acervo (2), RCPN (2), ano (4), tipo do livro (1), livro (5),
+    folha (3), termo (7), D1 (1), D2 (1).
 
-    Check digits use Mod-11 with a x10 step: each digit is (weighted sum x 10) % 11,
-    where a remainder of 10 gives 1. Not to be confused with the 20-digit judicial
-    process number or the real-estate CNM, which use Mod-97.
+    Os dígitos verificadores usam módulo 11 com um passo x10: cada dígito é (soma
+    ponderada x 10) % 11, em que resto 10 dá 1. Não confundir com o número de processo
+    judicial de 20 dígitos nem com o CNM dos imóveis, que usam módulo 97.
     """
 
     @staticmethod
     def generate() -> str:
-        """Generates a valid 32-digit matrícula, for fixtures only.
+        """Gera uma matrícula válida de 32 dígitos, só para dados de teste.
 
-        A random registry office code, acervo 01, RCPN 55, a year from 1976 to 2025,
-        one of the known book types, a random book, sheet and term, then both check
-        digits. It does not point to a real record.
+        Um código de serventia sorteado, acervo 01, RCPN 55, um ano de 1976 a 2025, um
+        dos tipos de livro conhecidos, livro, folha e termo sorteados e então os dois
+        dígitos verificadores. Não aponta para um registro real.
         """
         book_types = list(BOOK_TYPES)
         base = (
@@ -62,7 +62,6 @@ class Certidao(AbstractValidatableDocument):
     def _do_validate(self) -> ReasonCode | None:
         digits = self._sanitize(self._raw)
 
-        # A matrícula has exactly 32 digits.
         if len(digits) != 32:
             return ReasonCode.WRONG_LENGTH
 
@@ -71,11 +70,11 @@ class Certidao(AbstractValidatableDocument):
         return None if digits[30:] == f"{d1}{d2}" else ReasonCode.BAD_CHECK_DIGIT
 
     def _extract_meta(self, normalized: str) -> DocumentMeta:
-        """Certificate kind from the book-type digit (position 15); None when unmapped."""
+        """Tipo de certidão pelo dígito do tipo de livro (posição 15); None se não mapeado."""
         return DocumentMeta(type=BOOK_TYPES.get(normalized[14]))
 
 
 def _check_digit(digits: str, start_weight: int) -> int:
-    """Mod-11 x10 check digit, weights descending from ``start_weight``; 10 gives 1."""
+    """DV de módulo 11 com passo x10, pesos decrescentes desde ``start_weight``; 10 dá 1."""
     dv = sum(int(d) * (start_weight - i) for i, d in enumerate(digits)) * 10 % 11
     return 1 if dv == 10 else dv
