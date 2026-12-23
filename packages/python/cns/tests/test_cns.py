@@ -26,12 +26,12 @@ def test_accepts_definitive_cards() -> None:
 
 
 def test_handles_the_three_definitive_suffixes() -> None:
-    assert reason("100000000080000") is None  # DV 11 gives 0, suffix 000
+    assert reason("100000000080000") is None  # DV 11 dá 0, sufixo 000
     assert reason("100000000080001") is ReasonCode.BAD_CHECK_DIGIT
-    assert reason("100000000060018") is None  # DV 10: sum + 2, suffix 001
+    assert reason("100000000060018") is None  # DV 10: soma + 2, sufixo 001
     assert reason("100000000060008") is ReasonCode.BAD_CHECK_DIGIT
     assert reason("100000000060019") is ReasonCode.BAD_CHECK_DIGIT
-    assert reason("100000000000007") is None  # suffix 000 and the DV
+    assert reason("100000000000007") is None  # sufixo 000 e o DV
     assert reason("100000000000107") is ReasonCode.BAD_CHECK_DIGIT
 
 
