@@ -198,6 +198,15 @@ class ContaBancariaTest {
     }
 
     @Test
+    void banksWithoutALetterHaveAnEmptyOne() {
+        // Sem letra, o dígito verificador aceita só 0 a 9: um null viraria "null" em dvChars().
+        assertEquals("X", Rules.RULES.get("001").letter());
+        assertEquals("", Rules.RULES.get("033").letter());
+        assertEquals("P", Rules.RULES.get("237").letter());
+        assertEquals("", Rules.RULES.get("341").letter());
+    }
+
+    @Test
     void checkDigitRules() {
         assertEquals("X", Rules.mod11BancoDoBrasil("0006"));
         assertEquals("3", Rules.mod11BancoDoBrasil("1234"));

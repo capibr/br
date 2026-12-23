@@ -50,7 +50,7 @@ final class Rules {
         rules.put(
                 "033",
                 new BankRule(
-                        8, null, null, (agency, account) -> List.of(santander(agency, account))));
+                        8, "", null, (agency, account) -> List.of(santander(agency, account))));
         rules.put(
                 "237",
                 new BankRule(
@@ -61,7 +61,7 @@ final class Rules {
         rules.put(
                 "341",
                 new BankRule(
-                        5, null, null, (agency, account) -> List.of(mod10Itau(agency + account))));
+                        5, "", null, (agency, account) -> List.of(mod10Itau(agency + account))));
         return rules;
     }
 
