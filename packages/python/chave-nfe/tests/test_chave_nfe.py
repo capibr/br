@@ -19,7 +19,7 @@ from capibr.chave_nfe import (
 from capibr.chave_nfe._chave_nfe import MODELS, UFS, _check_digit
 from capibr.core import use_source
 
-# The worked example of the MOC (Manual de Orientação do Contribuinte) of NF-e and NFC-e.
+# O exemplo resolvido do MOC (Manual de Orientação do Contribuinte) da NF-e e da NFC-e.
 MOC = "52060433009911002506550120000007800267301615"
 MOC_FORMATTED = "5206 0433 0099 1100 2506 5501 2000 0007 8002 6730 1615"
 
@@ -31,7 +31,7 @@ def _restore_source() -> Iterator[None]:
 
 
 def draws(first: list[int]) -> Callable[[int, int], int]:
-    """A source that returns ``first`` in order, then seeded random numbers."""
+    """Uma fonte que devolve ``first`` em ordem e depois números sorteados com semente."""
     queue = list(first)
     seeded = random.Random(7)
 
@@ -42,7 +42,7 @@ def draws(first: list[int]) -> Callable[[int, int], int]:
 
 
 def key(body: str) -> str:
-    """``body`` (43 characters) followed by its check digit."""
+    """``body`` (43 caracteres) seguido do seu dígito verificador."""
     return f"{body}{_check_digit(body)}"
 
 
@@ -106,11 +106,11 @@ def test_check_digit() -> None:
     assert _check_digit(MOC[:43]) == 5
     assert _check_digit("0" * 43) == 0
     assert _check_digit("0" * 42 + "1") == 9  # 11 - 2
-    assert _check_digit("0" * 41 + "1" + "0") == 8  # weight 3
-    assert _check_digit("1" + "0" * 42) == 7  # offset 42 from the right: weight 4
-    assert _check_digit("A" + "0" * 42) == 9  # 'A' is 17: 17 * 4 = 68, remainder 2
-    assert _check_digit("0" * 35 + "1" + "0" * 7) == 2  # weight 9
-    assert _check_digit("0" * 34 + "1" + "0" * 8) == 9  # weight 2 after 9
+    assert _check_digit("0" * 41 + "1" + "0") == 8  # peso 3
+    assert _check_digit("1" + "0" * 42) == 7  # 42 posições a partir da direita: peso 4
+    assert _check_digit("A" + "0" * 42) == 9  # 'A' vale 17: 17 * 4 = 68, resto 2
+    assert _check_digit("0" * 35 + "1" + "0" * 7) == 2  # peso 9
+    assert _check_digit("0" * 34 + "1" + "0" * 8) == 9  # peso 2 depois do 9
 
 
 def test_removes_each_separator() -> None:
@@ -135,7 +135,7 @@ def test_uppercases_ascii_letters_only() -> None:
 def test_counts_the_length_in_utf8_bytes() -> None:
     assert reason(f"{MOC[:42]}\u00e9") is ReasonCode.INVALID_FORMAT
     assert reason(f"{MOC[:43]}\u00e9") is ReasonCode.WRONG_LENGTH
-    assert reason(f"{MOC[:41]}\ud800") is ReasonCode.INVALID_FORMAT  # three bytes, as U+FFFD
+    assert reason(f"{MOC[:41]}\ud800") is ReasonCode.INVALID_FORMAT  # três bytes, como o U+FFFD
     assert reason(f"{MOC[:42]}\ud800") is ReasonCode.WRONG_LENGTH
     assert reason(MOC[:43]) is ReasonCode.WRONG_LENGTH
     assert reason(MOC + "0") is ReasonCode.WRONG_LENGTH
@@ -196,9 +196,9 @@ def test_state_month_and_model() -> None:
 
 def test_check_digit_and_issuer() -> None:
     assert reason(MOC[:43] + "6") is ReasonCode.BAD_CHECK_DIGIT
-    # A wrong CNPJ with a right key check digit.
+    # Um CNPJ errado com o dígito verificador da chave certo.
     assert reason(key(MOC[:19] + "7" + MOC[20:43])) is ReasonCode.BAD_CHECK_DIGIT
-    # A CPF filled with zeros on the left.
+    # Um CPF completado com zeros à esquerda.
     cpf = key(MOC[:6] + "000" + "52998224725" + MOC[20:43])
     info = ChaveNfe(cpf).parse()
     assert info is not None
@@ -231,7 +231,7 @@ def test_parses_the_moc_example() -> None:
 
 
 def test_parses_the_site_and_the_issuer_kind() -> None:
-    tail = "123456789012345678901"  # series, number, then positions 35 to 43
+    tail = "123456789012345678901"  # série, número e as posições 35 a 43
     for model, site, kind, code in (
         ("55", None, None, "45678901"),
         ("62", "4", None, "5678901"),
