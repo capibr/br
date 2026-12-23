@@ -32,8 +32,8 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
 /**
- * Parity: spec/gerador.json, read by every language. Add or change cases only in that JSON. The
- * outputs are compared byte for byte: a seed gives the same data in every language.
+ * Paridade: spec/gerador.json, lido por toda linguagem. Inclua ou altere casos só nesse JSON. As
+ * saídas são comparadas byte a byte: uma semente dá os mesmos dados em toda linguagem.
  */
 class ParityTest {
     private static final Gson GSON = new GsonBuilder().serializeNulls().create();
@@ -69,7 +69,7 @@ class ParityTest {
         return list("random");
     }
 
-    /** The enum constant whose code is {@code code}; empty when the enum has none. */
+    /** A constante do enum cujo código é {@code code}; vazio quando o enum não tem nenhuma. */
     private static <E extends Enum<E>> Optional<E> byCode(Class<E> type, String code) {
         for (E constant : type.getEnumConstants()) {
             if (constant.toString().equals(code)) {
@@ -80,9 +80,9 @@ class ParityTest {
     }
 
     /**
-     * Calls a generator with the spec's options. A value that the Java enum of the option does not
-     * hold (a sex "X", a PIX type "cnpj", a brand "diners") cannot be passed at all: the type
-     * rejects it, which is the invalid_argument of the other languages.
+     * Chama um gerador com as opções do spec. Um valor que o enum de Java da opção não tem (um sexo
+     * "X", um tipo de PIX "cnpj", uma bandeira "diners") nem pode ser passado: o tipo o rejeita, e
+     * esse é o invalid_argument das outras linguagens.
      */
     private static Object call(String function, JsonObject o) {
         Long seed = o.has("seed") ? o.get("seed").getAsLong() : null;

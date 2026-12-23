@@ -54,9 +54,10 @@ class GeradorTest {
     }
 
     /**
-     * The first draws answer {@code first} (an entry each, -1 for a fresh draw), and so does every
-     * draw in the range {@code range} with {@code inRange}; the others are fresh, seeded draws, so
-     * that the generators that redraw a number with repeated digits still end.
+     * Os primeiros sorteios respondem {@code first} (uma entrada cada, -1 para um sorteio novo), e
+     * também todo sorteio no intervalo {@code range} com {@code inRange}; os outros são sorteios
+     * novos com semente, para que os geradores que sorteiam de novo um número de dígitos repetidos
+     * ainda terminem.
      */
     private static void draws(int[] first, int[] range, int inRange) {
         java.util.Random random = new java.util.Random(1);
@@ -234,7 +235,7 @@ class GeradorTest {
         assertEquals(1416247L, next.getAsLong());
         LongSupplier negative = Seed.sequence(-1);
         assertEquals(3850105811L, negative.getAsLong());
-        // The first draw of seed 0 is 1144304738 / 2^32 = 0.2664...
+        // O primeiro sorteio da semente 0 é 1144304738 / 2^32 = 0,2664...
         assertEquals(2, Gerador.withSeed(0, () -> RandomSource.randomInt(0, 9)));
         assertEquals(8, Gerador.withSeed(-1, () -> RandomSource.randomInt(0, 9)));
     }
@@ -281,7 +282,7 @@ class GeradorTest {
             }
             assertEquals(Tables.CEP_RANGES.get(uf).size(), ranges.size(), uf);
         }
-        // SP starts at 01000: the prefix keeps its zero.
+        // SP começa em 01000: o prefixo mantém o seu zero.
         assertTrue(Gerador.pessoa(pessoa(1).withUf("SP")).cep().startsWith("0"));
         assertTrue(
                 Gerador.pessoa(pessoa(1).withUf("SP").withFormatted(true))
@@ -537,7 +538,8 @@ class GeradorTest {
         assertEquals(2, sexes.size());
         assertEquals(Sex.F, Gerador.pessoa(pessoa(1).withSex(Sex.F)).sex());
         assertEquals(Sex.M, Gerador.pessoa(pessoa(1).withSex(Sex.M)).sex());
-        // The last surname skips the middle one: draws are first name, middle, last.
+        // O último sobrenome pula o do meio: os sorteios são nome, sobrenome do meio, último
+        // sobrenome.
         PessoaOptions sp =
                 PessoaOptions.defaults().withUf("SP").withSex(Sex.F).withReferenceDate(REFERENCE);
         draws(new int[] {-1, 3, 3}, null, 0);
@@ -568,7 +570,7 @@ class GeradorTest {
             assertEquals(
                     uf, Ddd.info(Telefone.strip(p.phone()).substring(0, 2)).orElseThrow().uf());
         }
-        // 61 belongs to DF: a person of GO never gets it.
+        // O 61 é do DF: uma pessoa de GO nunca o recebe.
         for (int seed = 0; seed < 50; seed++) {
             assertNotEquals(
                     "61",

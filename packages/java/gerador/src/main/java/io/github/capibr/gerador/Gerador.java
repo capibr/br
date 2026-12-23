@@ -33,37 +33,38 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Coherent fake data for tests: people, companies, vehicles and payment cards, built on the
- * document packages, so that every document passes its own package's validation and agrees with the
- * others (the título de eleitor, the CEP and the phones of a person are of their state).
+ * Dados fictícios e coerentes para testes: pessoas, empresas, veículos e cartões de pagamento,
+ * montados sobre os pacotes de documentos, para que todo documento passe na validação do seu
+ * próprio pacote e combine com os outros (o título de eleitor, o CEP e os telefones de uma pessoa
+ * são do estado dela).
  *
- * <p>With a seed ({@code withSeed(...)} on the options, or {@link #withSeed(long, Supplier)}), the
- * same seed gives the same data in Java, TypeScript, PHP and Python, byte for byte: every draw goes
- * through {@code RandomSource} of {@code capibr-core}, fed by the Mulberry32 sequence of the seed.
- * For data that does not change over time, give a reference date too.
+ * <p>Com uma semente ({@code withSeed(...)} nas opções, ou {@link #withSeed(long, Supplier)}), a
+ * mesma semente dá os mesmos dados em Java, TypeScript, PHP e Python, byte a byte: todo sorteio
+ * passa pelo {@code RandomSource} de {@code capibr-core}, alimentado pela sequência Mulberry32 da
+ * semente. Para dados que não mudam com o tempo, informe também uma data de referência.
  */
 public final class Gerador {
-    /** A calendar date as {@code YYYY-MM-DD}, in ASCII digits. */
+    /** Uma data do calendário como {@code YYYY-MM-DD}, em dígitos ASCII. */
     private static final Pattern ISO_DATE = Pattern.compile("([0-9]{4})-([0-9]{2})-([0-9]{2})");
 
-    /** The ASCII letters a to z. */
+    /** As letras ASCII de a a z. */
     private static final String LOWER = "abcdefghijklmnopqrstuvwxyz";
 
-    /** The upper case of each letter of {@link #LOWER}. */
+    /** A maiúscula de cada letra de {@link #LOWER}. */
     private static final String UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
     private Gerador() {}
 
     /**
-     * Runs {@code action} with every draw of the Capibr generators taken from the sequence of
-     * {@code seed}, so that the same seed gives the same data in every language; the source that
-     * was there before is restored, even when {@code action} throws.
+     * Executa {@code action} com todo sorteio dos geradores da Capibr tirado da sequência de {@code
+     * seed}, para que a mesma semente dê os mesmos dados em toda linguagem; a fonte que havia antes
+     * é restaurada, mesmo quando {@code action} lança exceção.
      *
-     * @param <T> what {@code action} returns
-     * @param seed any integer within ±(2^53 - 1)
-     * @param action what to run
-     * @return what {@code action} returned
-     * @throws IllegalArgumentException when {@code seed} is out of range
+     * @param <T> o que {@code action} devolve
+     * @param seed qualquer inteiro dentro de ±(2^53 - 1)
+     * @param action o que executar
+     * @return o que {@code action} devolveu
+     * @throws IllegalArgumentException quando {@code seed} está fora do intervalo
      */
     public static <T> T withSeed(long seed, Supplier<T> action) {
         LongSupplier next = Seed.sequence(Seed.check(seed));
@@ -72,24 +73,25 @@ public final class Gerador {
     }
 
     /**
-     * A fake person, with the default options.
+     * Uma pessoa fictícia, com as opções padrão.
      *
-     * @return the person
+     * @return a pessoa
      */
     public static Pessoa pessoa() {
         return pessoa(PessoaOptions.defaults());
     }
 
     /**
-     * A fake person: name, sex, birth date and age, CPF, RG, CNH, título de eleitor of the state,
-     * PIS, CNS, CEP inside the state's ranges, landline and mobile with an area code of the state,
-     * e-mail on a reserved domain and, when asked, a PIX key built from the same data.
+     * Uma pessoa fictícia: nome, sexo, data de nascimento e idade, CPF, RG, CNH, título de eleitor
+     * do estado, PIS, CNS, CEP dentro das faixas do estado, telefone fixo e celular com um código
+     * de área do estado, e-mail num domínio reservado e, quando pedido, uma chave PIX montada com
+     * os mesmos dados.
      *
-     * @param options seed, reference date, state, sex, ages, PIX key and masks
-     * @return the person
-     * @throws ValidationException with reason {@code unknown_uf} when the state is not a Brazilian
-     *     state
-     * @throws IllegalArgumentException when another option is out of range
+     * @param options semente, data de referência, estado, sexo, idades, chave PIX e máscaras
+     * @return a pessoa
+     * @throws ValidationException com o motivo {@code unknown_uf} quando o estado não é um estado
+     *     brasileiro
+     * @throws IllegalArgumentException quando outra opção está fora do intervalo
      */
     public static Pessoa pessoa(PessoaOptions options) {
         int minAge = checkAge(options.minAge());
@@ -167,24 +169,24 @@ public final class Gerador {
     }
 
     /**
-     * A fake company, with the default options.
+     * Uma empresa fictícia, com as opções padrão.
      *
-     * @return the company
+     * @return a empresa
      */
     public static Empresa empresa() {
         return empresa(EmpresaOptions.defaults());
     }
 
     /**
-     * A fake company: razão social and nome fantasia, CNPJ (numeric or alphanumeric), Inscrição
-     * Estadual valid for the state, opening date, CEP and landline of the state and an e-mail on a
-     * subdomain of {@code example.com}.
+     * Uma empresa fictícia: razão social e nome fantasia, CNPJ (numérico ou alfanumérico),
+     * Inscrição Estadual válida para o estado, data de abertura, CEP e telefone fixo do estado e um
+     * e-mail num subdomínio de {@code example.com}.
      *
-     * @param options seed, reference date, state, kind of CNPJ and masks
-     * @return the company
-     * @throws ValidationException with reason {@code unknown_uf} when the state is not a Brazilian
-     *     state
-     * @throws IllegalArgumentException when another option is out of range
+     * @param options semente, data de referência, estado, tipo de CNPJ e máscaras
+     * @return a empresa
+     * @throws ValidationException com o motivo {@code unknown_uf} quando o estado não é um estado
+     *     brasileiro
+     * @throws IllegalArgumentException quando outra opção está fora do intervalo
      */
     public static Empresa empresa(EmpresaOptions options) {
         LocalDate reference = referenceDay(options.referenceDate());
@@ -221,20 +223,20 @@ public final class Gerador {
     }
 
     /**
-     * A fake vehicle, with the default options.
+     * Um veículo fictício, com as opções padrão.
      *
-     * @return the vehicle
+     * @return o veículo
      */
     public static Veiculo veiculo() {
         return veiculo(VeiculoOptions.defaults());
     }
 
     /**
-     * A fake vehicle: plate (Mercosul or old layout), RENAVAM and model year.
+     * Um veículo fictício: placa (Mercosul ou layout antigo), RENAVAM e ano do modelo.
      *
-     * @param options seed, reference date, plate layout and masks
-     * @return the vehicle
-     * @throws IllegalArgumentException when an option is out of range
+     * @param options semente, data de referência, layout da placa e máscaras
+     * @return o veículo
+     * @throws IllegalArgumentException quando uma opção está fora do intervalo
      */
     public static Veiculo veiculo(VeiculoOptions options) {
         int year = referenceDay(options.referenceDate()).getYear();
@@ -251,21 +253,22 @@ public final class Gerador {
     }
 
     /**
-     * A fake Visa card for tests, with the default options.
+     * Um cartão Visa fictício para testes, com as opções padrão.
      *
-     * @return the card
+     * @return o cartão
      */
     public static CartaoTeste cartao() {
         return cartao(CartaoOptions.defaults());
     }
 
     /**
-     * A fake payment card for tests: a number of the brand that passes Luhn, and an expiry date. No
-     * issuer made it, so it pays for nothing; use it only where a test needs a well-formed number.
+     * Um cartão de pagamento fictício para testes: um número da bandeira que passa em Luhn e uma
+     * data de validade. Nenhum emissor o criou, então ele não paga nada; use-o só onde um teste
+     * precisa de um número bem formado.
      *
-     * @param options seed, reference date, brand and masks
-     * @return the card
-     * @throws IllegalArgumentException when an option is out of range
+     * @param options semente, data de referência, bandeira e máscaras
+     * @return o cartão
+     * @throws IllegalArgumentException quando uma opção está fora do intervalo
      */
     public static CartaoTeste cartao(CartaoOptions options) {
         int year = referenceDay(options.referenceDate()).getYear();
@@ -282,23 +285,24 @@ public final class Gerador {
     }
 
     /**
-     * Runs {@code action} with the draws of {@code seed}, or with fresh draws when there is none.
+     * Executa {@code action} com os sorteios de {@code seed}, ou com sorteios novos quando não há
+     * semente.
      */
     private static <T> T seeded(Long seed, Supplier<T> action) {
         return seed == null ? action.get() : withSeed(seed, action);
     }
 
-    /** One item of {@code list}, drawn. */
+    /** Um item de {@code list}, sorteado. */
     private static <T> T pick(List<T> list) {
         return list.get(RandomSource.randomInt(0, list.size() - 1));
     }
 
-    /** The day dates are counted from: the given ISO date, or today (UTC). */
+    /** O dia a partir do qual as datas são contadas: a data ISO informada, ou hoje (UTC). */
     private static LocalDate referenceDay(String value) {
         return value == null ? LocalDate.now(ZoneOffset.UTC) : parseDate(value);
     }
 
-    /** Reads an ISO date ({@code YYYY-MM-DD}) of a real calendar day from year 1900 on. */
+    /** Lê uma data ISO ({@code YYYY-MM-DD}) de um dia real do calendário, do ano 1900 em diante. */
     private static LocalDate parseDate(String value) {
         Matcher match = ISO_DATE.matcher(value);
         if (match.matches()) {
@@ -319,7 +323,10 @@ public final class Gerador {
                         + "\"");
     }
 
-    /** The given state, checked (any case of the ASCII letters), or one drawn. */
+    /**
+     * O estado informado, conferido (com as letras ASCII em maiúsculas ou minúsculas), ou um
+     * sorteado.
+     */
     private static String resolveUf(String uf) {
         if (uf == null) {
             return pick(Tables.UFS);
@@ -337,7 +344,7 @@ public final class Gerador {
         return code;
     }
 
-    /** Lowercase ASCII form of a name of the tables, for e-mail addresses. */
+    /** Forma ASCII em minúsculas de um nome das tabelas, para endereços de e-mail. */
     private static String fold(String value) {
         StringBuilder out = new StringBuilder();
         for (char c : value.toLowerCase(Locale.ROOT).toCharArray()) {
@@ -347,8 +354,8 @@ public final class Gerador {
     }
 
     /**
-     * A CEP inside the ranges of {@code uf}: each five-digit prefix of the ranges is equally
-     * likely.
+     * Um CEP dentro das faixas de {@code uf}: cada prefixo de cinco dígitos das faixas tem a mesma
+     * chance.
      */
     private static String cepFor(String uf, boolean formatted) {
         List<int[]> ranges = Tables.CEP_RANGES.get(uf);
@@ -368,7 +375,8 @@ public final class Gerador {
     }
 
     /**
-     * The area codes whose own state is {@code uf} (61 belongs to DF, though it reaches Goiás too).
+     * Os códigos de área cujo estado próprio é {@code uf} (o 61 é do DF, embora alcance Goiás
+     * também).
      */
     private static List<String> dddsOf(String uf) {
         List<String> codes = new ArrayList<>();
@@ -380,7 +388,10 @@ public final class Gerador {
         return codes;
     }
 
-    /** A título de eleitor issued in {@code uf}: titles are drawn until one carries its code. */
+    /**
+     * Um título de eleitor emitido em {@code uf}: os títulos são sorteados até que um traga o
+     * código do estado.
+     */
     private static String tituloFor(String uf) {
         String code = Tables.TITULO_UF_CODES.get(uf);
         String titulo;
@@ -390,7 +401,7 @@ public final class Gerador {
         return titulo;
     }
 
-    /** The PIX key of {@code type}, built from the person's own data. */
+    /** A chave PIX do tipo {@code type}, montada com os próprios dados da pessoa. */
     private static String pixKey(PessoaPixType type, String cpf, String email, String mobile) {
         return switch (type) {
             case CPF -> Cpf.strip(cpf);
@@ -408,7 +419,7 @@ public final class Gerador {
         return age;
     }
 
-    /** {@code value} (0 to 99) with two digits. */
+    /** {@code value} (0 a 99) com dois dígitos. */
     private static String twoDigits(int value) {
         return value < 10 ? "0" + value : Integer.toString(value);
     }

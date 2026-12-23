@@ -5,18 +5,19 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * A fake vehicle; {@link #toMap()} gives the keys the other languages (and {@code spec/}) use.
+ * Um veículo fictício; {@link #toMap()} dá as chaves que as outras linguagens (e o {@code spec/})
+ * usam.
  *
- * @param placa the plate, Mercosul or old layout
- * @param renavam the RENAVAM
- * @param modelYear from 20 years before the reference year to the year after it
+ * @param placa a placa, Mercosul ou layout antigo
+ * @param renavam o RENAVAM
+ * @param modelYear de 20 anos antes do ano de referência até o ano seguinte a ele
  */
 public record Veiculo(String placa, String renavam, int modelYear) {
 
     /**
-     * Every component, under the key the TypeScript object and {@code spec/} use.
+     * Todos os componentes, sob a chave que o objeto de TypeScript e o {@code spec/} usam.
      *
-     * @return an unmodifiable map
+     * @return um mapa imutável
      */
     public Map<String, Object> toMap() {
         Map<String, Object> map = new LinkedHashMap<>();

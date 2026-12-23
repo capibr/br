@@ -6,20 +6,20 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * A fake payment card, for tests only: it passes Luhn but no issuer ever made it. {@link #toMap()}
- * gives the keys and values the other languages (and {@code spec/}) use.
+ * Um cartão de pagamento fictício, só para testes: passa em Luhn, mas nenhum emissor o criou.
+ * {@link #toMap()} dá as chaves e os valores que as outras linguagens (e o {@code spec/}) usam.
  *
- * @param number the card number
- * @param brand the brand its BIN is detected as
- * @param expiry {@code MM/YY}, one to eight years after the reference date
+ * @param number o número do cartão
+ * @param brand a bandeira como o seu BIN é detectado
+ * @param expiry {@code MM/YY}, de um a oito anos depois da data de referência
  */
 public record CartaoTeste(String number, CardBrand brand, String expiry) {
 
     /**
-     * Every component, under the key the TypeScript object and {@code spec/} use, with the brand as
-     * its code.
+     * Todos os componentes, sob a chave que o objeto de TypeScript e o {@code spec/} usam, com a
+     * bandeira como o seu código.
      *
-     * @return an unmodifiable map
+     * @return um mapa imutável
      */
     public Map<String, Object> toMap() {
         Map<String, Object> map = new LinkedHashMap<>();
