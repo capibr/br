@@ -6,7 +6,13 @@ shared base, each in TypeScript and PHP with the same API. Today: `core` (the ba
 (Inscrição Estadual of the 27 states), `cnh` (driver's license number), `renavam` (vehicle
 registry), `placa` (vehicle plates, Mercosul and old layout), `pis` (PIS/PASEP/NIT), `cns`
 (Cartão Nacional de Saúde), `titulo-eleitor` (voter registration), `certidao` (civil registry
-certificate number), `cartao` (payment card number, Luhn) and `cep` (postal code).
+certificate number), `cartao` (payment card number, Luhn), `cep` (postal code), `boleto` (bank
+and collection slips: typeable line and barcode), `pix-copia-e-cola` (the PIX BR Code, built on
+`pix`), `chave-nfe` (the 44-position access key of NF-e and the other electronic fiscal
+documents, built on `cpf` and `cnpj`), `feriados` (national and state holidays), `dias-uteis`
+(business days, built on `feriados`), `extenso` (numbers, amounts in reais and ordinals in
+words), `ddd` (Anatel area codes), `telefone` (phone numbers, built on `ddd`) and `rg` (RG and
+the CIN, built on `cpf`).
 JS packages live in `packages/js/<name>` (`@capibr/<name>`, ESM, Node 22+) and are npm
 workspaces of the root `package.json`; PHP packages live in `packages/php/<name>`
 (`capibr/<name>`, namespace `Capibr\<Name>\`, PHP 8.3+), each with its own `composer.json`.
@@ -18,7 +24,9 @@ enforces it.
 - JS, from `packages/js/<name>` (run `npm install` once at the repo root first; build a
   package's dependencies before it, or run `npm run build` at the root, which builds every
   workspace in the order the root `package.json` lists them: `core`, `cpf`, `cnpj`, `pix`, `ie`,
-  `cnh`, `renavam`, `placa`, `pis`, `cns`, `titulo-eleitor`, `certidao`, `cartao`, `cep`):
+  `cnh`, `renavam`, `placa`, `pis`, `cns`, `titulo-eleitor`, `certidao`, `cartao`, `cep`,
+  `boleto`, `pix-copia-e-cola`, `chave-nfe`, `feriados`, `dias-uteis`, `extenso`, `ddd`,
+  `telefone`, `rg`):
   `npm run build`, `npm test`, `npm run test:coverage`, `npm run typecheck`, `npm run lint`,
   `npm run test:parity`, `npm run test:mutation`. The same names at the repo root run them in
   every workspace.
@@ -40,8 +48,10 @@ enforces it.
    and `spec/schema/reasons.json` holds the reason codes and their order (read by both `core`
    parity tests). Each case gives `input` and `valid`, plus `reason`, `normalized`, `formatted`
    and `meta` (a `meta` field left out is expected to be `null`), as described in
-   `spec/schema/document.schema.json`. A new case goes into `spec/`, not into one language's
-   tests. Check: `npm run test:parity` and `composer test:parity`, both in CI.
+   `spec/schema/document.schema.json`. A package whose API goes beyond `validate()` (`boleto`,
+   `pix-copia-e-cola`, `chave-nfe`, `feriados`, `dias-uteis`, `extenso`, `ddd`, `telefone`, `rg`)
+   describes its file in its own `spec/schema/<name>.schema.json`, named by the file's
+   `$schema`. A new case goes into `spec/`, not into one language's tests. Check: `npm run test:parity` and `composer test:parity`, both in CI.
 2. **Coverage is 100% everywhere.** JS (`vitest.config.ts` in each package): lines, branches,
    functions and statements 100. PHP: `--min=100` with pcov. Do not lower a threshold or exclude
    a file to get green; write the code so every branch is reachable instead. Check:
@@ -66,8 +76,9 @@ enforces it.
    `.github/workflows/ci.yml` (Prettier, then a `git grep` for U+2014).
 7. **Commit messages and PR titles are Conventional Commits.** `<type>(<scope>): <description>`,
    scope from the `commitlint.config.js` list: every package name (`core`, `cpf`, `cnpj`, `pix`,
-   `ie`, `cnh`, `renavam`, `placa`, `pis`, `cns`, `titulo-eleitor`, `certidao`, `cartao`, `cep`)
-   plus `js`, `php`, `ci`, `deps`, `docs` and `spec` (a scope outside the list is an error, a
+   `ie`, `cnh`, `renavam`, `placa`, `pis`, `cns`, `titulo-eleitor`, `certidao`, `cartao`, `cep`,
+   `boleto`, `pix-copia-e-cola`, `chave-nfe`, `feriados`, `dias-uteis`, `extenso`, `ddd`,
+   `telefone`, `rg`) plus `js`, `php`, `ci`, `deps`, `docs` and `spec` (a scope outside the list is an error, a
    missing scope is a warning). Merges are squash-only, so the pull request title becomes the
    commit on `main`. Check: `.github/workflows/commitlint.yml`
    on the PR title (bot PRs are skipped). There are no git hooks in this repository.
@@ -79,11 +90,15 @@ enforces it.
    it depends on (that list sets the build order). The JS package exports a class named after the
    document plus the helpers `isValid`, `validate`, `format`, `strip`, `generate`; the PHP class
    has the static shortcuts `validateValue`, `isValidValue`, `formatValue`, `stripValue`,
-   `generate`. (no check beyond rule 1)
+   `generate`. `feriados`, `dias-uteis`, `extenso` and `ddd` validate no document and have their
+   own functions instead (see "Where things live"). (no check beyond rule 1)
 9. **Dependencies.** A document package depends on its `core` only (`"@capibr/core": "^0.1.0"`,
-   `"capibr/core": "^0.1"`); nothing else goes in `dependencies` / `require`. The one exception
-   is `pix`, a composite of other documents, which also depends on `cpf` and `cnpj` (same
-   `^0.1.0` / `^0.1` ranges). Tooling goes in `devDependencies` / `require-dev`. In development
+   `"capibr/core": "^0.1"`); nothing else goes in `dependencies` / `require`. The exceptions are
+   the packages built on other packages, each with the same `^0.1.0` / `^0.1` ranges: `pix`, a
+   composite of other documents, also depends on `cpf` and `cnpj`; `chave-nfe` also on `cpf` and
+   `cnpj`; `pix-copia-e-cola` also on `pix`; `telefone` also on `ddd`; `rg` also on `cpf`.
+   `dias-uteis` depends on `feriados` only, and `feriados` and `extenso` depend on no package,
+   not even `core` (they validate no document). Tooling goes in `devDependencies` / `require-dev`. In development
    the PHP packages load their siblings through Composer `path` repositories (`../core`,
    symlinked, with a pinned `versions` entry); npm workspaces link the JS ones. (no check)
 10. **Do not reformat `infection.json5`.** It is in `.prettierignore`. (no check)
@@ -124,6 +139,22 @@ enforces it.
   `Cartao` (plus the type `CardBrand`) and `Cep`. `meta` carries `pattern` for `placa`
   (`mercosul` or `old`), `type` for `cns` and `certidao`, and `brand` for `cartao`; the others
   return `null`.
+- `boleto`, `pix-copia-e-cola`, `chave-nfe`, `telefone` and `rg` follow the `cpf` layout too
+  (`<name>.ts` with the class, `functions.ts`, `index.ts`; `<Name>.php` plus a `<Name>Info.php`
+  value object), with extra helpers on top of the usual ones: `parse` (`boleto`,
+  `pix-copia-e-cola`, `chave-nfe`), `toBarcode` and `toLinhaDigitavel` (`boleto`), `build`
+  (`pix-copia-e-cola`), `info` (`telefone`, `rg`) and `formatE164` (`telefone`). The classes are
+  `Boleto`, `PixCopiaECola`, `ChaveNfe`, `Telefone` and `Rg`. `meta` carries `type` for
+  `boleto`, `type` and `keyType` for `pix-copia-e-cola`, `uf`, `type` and `isAlphanumeric` for
+  `chave-nfe`, `type` and `uf` for `telefone`, and `uf` and `type` for `rg`. `telefone` and `rg`
+  spec cases carry `info` instead of `meta`.
+- `feriados` (`holidays`, `isHoliday`, `nextHoliday`, `easter`; PHP class `Feriados` with
+  `Holiday`, `HolidayType`, `Rules` and `Dates`), `dias-uteis` (`isBusinessDay`,
+  `addBusinessDays`, `businessDaysBetween`, `nextBusinessDay`; PHP class `DiasUteis`), `extenso`
+  (`numero`, `moeda`, `ordinal`; PHP class `Extenso`) and `ddd` (`info`, `isValid`, `byUf`,
+  `all`; PHP class `Ddd` with `DddInfo`) export functions, not an `AbstractValidatableDocument`
+  class. The data tables of `feriados`, `ddd` and `telefone` are generated from JSON sources by
+  the `generate` scripts in each package's `scripts/`.
 - Tests: `packages/js/<name>/tests` and `packages/php/<name>/tests/Unit`.
 - `spec/`: the cross-language cases and their JSON Schema.
 - `.github/workflows/`: `ci.yml` (format, JS and PHP matrices per package), `commitlint.yml`,
