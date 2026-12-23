@@ -1,5 +1,5 @@
 name: Nova linguagem
-description: Propor os pacotes em outra linguagem (Python, Java ou outra)
+description: Propor os pacotes em outra linguagem, além de TypeScript, PHP, Python e Java
 labels: [linguagem]
 body:
     - type: markdown
@@ -13,7 +13,7 @@ body:
       id: linguagem
       attributes:
           label: Linguagem
-          placeholder: Python
+          placeholder: Go
       validations:
           required: true
 
@@ -22,7 +22,7 @@ body:
       attributes:
           label: Versão mínima
           description: A menor versão da linguagem que os pacotes aceitariam, e por quê.
-          placeholder: Python 3.11
+          placeholder: Go 1.23
       validations:
           required: true
 
@@ -32,7 +32,7 @@ body:
           label: Ferramentas
           description: Gerenciador e registro de pacotes, testes, cobertura, mutação, análise estática e formatação.
           placeholder: |
-              PyPI com uv, pytest com coverage, mutmut, mypy --strict, ruff
+              Go modules, go test com cobertura, go-mutesting, staticcheck, gofmt
       validations:
           required: true
 
@@ -41,7 +41,7 @@ body:
       attributes:
           label: Como fica a API
           description: Os nomes de `validate`, `isValid`, `format`, `strip` e `generate` no estilo da linguagem.
-          render: python
+          render: go
       validations:
           required: true
 

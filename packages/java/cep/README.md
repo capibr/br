@@ -55,6 +55,8 @@ result.normalized();      // "7800000"
 Com o objeto você tem listas de permissão e de bloqueio e a versão que lança exceção:
 
 ```java
+import io.github.capibr.core.ValidationException;
+
 new Cep("78000-000").denyList("78000000").validate().reason(); // ReasonCode.DENIED
 new Cep("123").allowList("123").isValid();                     // true
 

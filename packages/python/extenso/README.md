@@ -2,11 +2,12 @@
 
 # capibr-extenso
 
-Números, valores em reais e ordinais por extenso em português do Brasil, para Python: de zero a
-999 quatrilhões, com feminino e com a forma `quatorze`, valores em reais com centavos e ordinais de
-1 a 1.999. Sem dependências. A mesma API existe em TypeScript, no pacote
-[`@capibr/extenso`](https://github.com/capibr/br/tree/main/packages/js/extenso), e em PHP, no pacote
-[`capibr/extenso`](https://github.com/capibr/br/tree/main/packages/php/extenso).
+Números, valores em reais e ordinais por extenso em português do Brasil, para Python: de zero a 999
+quatrilhões, com feminino e com a forma `quatorze`, valores em reais com centavos e ordinais de 1 a
+1.999. Sem dependências. A mesma API existe em TypeScript
+([`@capibr/extenso`](https://github.com/capibr/br/tree/main/packages/js/extenso)), em PHP
+([`capibr/extenso`](https://github.com/capibr/br/tree/main/packages/php/extenso)) e em Java
+([`capibr-extenso`](https://github.com/capibr/br/tree/main/packages/java/extenso)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/extenso](https://capibr.github.io/bibliotecas/extenso)**
 
@@ -16,7 +17,7 @@ Números, valores em reais e ordinais por extenso em português do Brasil, para 
 pip install capibr-extenso
 ```
 
-Python 3.10 ou mais recente. Não depende de nenhum outro pacote. O pacote traz tipos (`py.typed`).
+Python 3.10 ou mais recente. Sem dependências. O pacote traz tipos (`py.typed`).
 
 ## Uso
 
@@ -50,9 +51,9 @@ de dígitos ASCII com um `-` opcional na frente. Outro tipo (`float`, `bool`, `N
   (milhar, milhão...) só entra "e" quando a classe seguinte é uma centena inteira ou fica abaixo de
   cem: `mil e duzentos`, `mil e cinquenta`, `um milhão e duzentos mil`, mas
   `mil quatrocentos e nove`. As classes não levam vírgula entre si.
-- **Mil** sem "um": `mil`, `mil e um`. Milhão, bilhão, trilhão e quatrilhão são substantivos: `um
-milhão`, `dois milhões`, e na moeda `um milhão de reais` quando o valor fecha em milhões (mas
-  `um milhão e quinhentos mil reais`).
+- **Mil** sem "um": `mil`, `mil e um`. Milhão, bilhão, trilhão e quatrilhão são substantivos:
+  `um milhão`, `dois milhões`, e na moeda `um milhão de reais` quando o valor fecha em milhões
+  (mas `um milhão e quinhentos mil reais`).
 - **Feminino** (`feminino`): `uma`, `duas` e as centenas (`duzentas`) nas unidades e no milhar,
   porque mil concorda com o substantivo (`duzentas mil pessoas`); milhão e os maiores são
   masculinos (`dois milhões de pessoas`).

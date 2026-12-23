@@ -2,11 +2,12 @@
 
 # capibr-cpf
 
-Validação, formatação e geração de CPF (Cadastro de Pessoas Físicas) para Python. Funciona
-offline: confere o tamanho, as sequências reservadas (`111.111.111-11`) e os dois dígitos
-verificadores (módulo 11), e informa a região fiscal pelo nono dígito. A mesma API existe em
-TypeScript, no pacote [`@capibr/cpf`](https://github.com/capibr/br/tree/main/packages/js/cpf), e
-em PHP, no pacote [`capibr/cpf`](https://github.com/capibr/br/tree/main/packages/php/cpf).
+Validação, formatação e geração de CPF (Cadastro de Pessoas Físicas) para Python. Funciona offline:
+confere o tamanho, as sequências reservadas (`111.111.111-11`) e os dois dígitos verificadores
+(módulo 11), e informa a região fiscal pelo nono dígito. A mesma API existe em TypeScript
+([`@capibr/cpf`](https://github.com/capibr/br/tree/main/packages/js/cpf)), em PHP
+([`capibr/cpf`](https://github.com/capibr/br/tree/main/packages/php/cpf)) e em Java
+([`capibr-cpf`](https://github.com/capibr/br/tree/main/packages/java/cpf)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/cpf](https://capibr.github.io/bibliotecas/cpf)**
 

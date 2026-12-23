@@ -2,11 +2,13 @@
 
 # capibr/cartao
 
-Validação, formatação e geração de número de cartão de pagamento para PHP. Funciona offline:
-confere o tamanho (8 a 19 dígitos, como na ISO/IEC 7812) e o dígito verificador pelo algoritmo
-de Luhn, e tenta identificar a bandeira pelo BIN (Visa, Mastercard, American Express, Elo e
-Hipercard). Não diz se o cartão existe, está ativo ou tem limite. A mesma API existe em
-TypeScript, no pacote [`@capibr/cartao`](https://github.com/capibr/br/tree/main/packages/js/cartao).
+Validação, formatação e geração de número de cartão de pagamento para PHP. Funciona offline: confere
+o tamanho (8 a 19 dígitos, como na ISO/IEC 7812) e o dígito verificador pelo algoritmo de Luhn, e
+tenta identificar a bandeira pelo BIN (Visa, Mastercard, American Express, Elo e Hipercard). Não diz
+se o cartão existe, está ativo ou tem limite. A mesma API existe em TypeScript
+([`@capibr/cartao`](https://github.com/capibr/br/tree/main/packages/js/cartao)), em Python
+([`capibr-cartao`](https://github.com/capibr/br/tree/main/packages/python/cartao)) e em Java
+([`capibr-cartao`](https://github.com/capibr/br/tree/main/packages/java/cartao)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/cartao](https://capibr.github.io/bibliotecas/cartao)**
 
@@ -59,6 +61,17 @@ try {
 As listas comparam só os dígitos. A lista de permissão vence tudo, inclusive o dígito
 verificador, e um valor aceito por ela não traz `meta`.
 
+## API
+
+| PHP                                             | TypeScript                   | O que faz                                                                            |
+| ----------------------------------------------- | ---------------------------- | ------------------------------------------------------------------------------------ |
+| `Cartao::isValidValue($v)`                      | `isValid(v)`                 | `true` quando tem de 8 a 19 dígitos e passa no Luhn, com ou sem separadores          |
+| `Cartao::validateValue($v)`                     | `validate(v)`                | `ValidationResult` com `valid`, `reason`, `normalized` e `meta`                      |
+| `Cartao::formatValue($v)`                       | `format(v)`                  | Agrupa os dígitos como no cartão; o que não tem de 12 a 19 dígitos volta sem espaços |
+| `Cartao::stripValue($v)`                        | `strip(v)`                   | Tira tudo o que não é dígito                                                         |
+| `Cartao::generate($brand = 'visa', $f = false)` | `generate(brand, formatted)` | Um número de teste da bandeira pedida                                                |
+| `new Cartao($v)`                                | `new Cartao(v)`              | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()`   |
+
 ## Bandeira
 
 `meta->brand` vem do começo do número (o BIN), testado nesta ordem: Elo e Hipercard antes,
@@ -97,17 +110,6 @@ listas vêm antes do cálculo):
 (`visa`, `mastercard`, `amex`, `elo` ou `hipercard`), que passam no Luhn e são reconhecidos como
 dessa bandeira, mas não são cartões reais. Uma bandeira desconhecida lança
 `InvalidArgumentException`.
-
-## API
-
-| PHP                                             | TypeScript                   | O que faz                                                                            |
-| ----------------------------------------------- | ---------------------------- | ------------------------------------------------------------------------------------ |
-| `Cartao::isValidValue($v)`                      | `isValid(v)`                 | `true` quando tem de 8 a 19 dígitos e passa no Luhn, com ou sem separadores          |
-| `Cartao::validateValue($v)`                     | `validate(v)`                | `ValidationResult` com `valid`, `reason`, `normalized` e `meta`                      |
-| `Cartao::formatValue($v)`                       | `format(v)`                  | Agrupa os dígitos como no cartão; o que não tem de 12 a 19 dígitos volta sem espaços |
-| `Cartao::stripValue($v)`                        | `strip(v)`                   | Tira tudo o que não é dígito                                                         |
-| `Cartao::generate($brand = 'visa', $f = false)` | `generate(brand, formatted)` | Um número de teste da bandeira pedida                                                |
-| `new Cartao($v)`                                | `new Cartao(v)`              | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()`   |
 
 ## Licença
 

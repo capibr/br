@@ -3,11 +3,13 @@
 # capibr/certidao
 
 Validação e geração da matrícula das certidões do registro civil (nascimento, casamento e óbito)
-para PHP. A matrícula é o número nacional de 32 dígitos que o CNJ adotou no Provimento 63/2017
-(hoje consolidado no Provimento 149/2023). Funciona offline: confere o tamanho e os dois dígitos
+para PHP. A matrícula é o número nacional de 32 dígitos que o CNJ adotou no Provimento 63/2017 (hoje
+consolidado no Provimento 149/2023). Funciona offline: confere o tamanho e os dois dígitos
 verificadores, e informa o tipo de certidão pelo dígito do tipo de livro. Não consulta a CRC
-Nacional, então não diz se o registro existe. A mesma API existe em TypeScript, no pacote
-[`@capibr/certidao`](https://github.com/capibr/br/tree/main/packages/js/certidao).
+Nacional, então não diz se o registro existe. A mesma API existe em TypeScript
+([`@capibr/certidao`](https://github.com/capibr/br/tree/main/packages/js/certidao)), em Python
+([`capibr-certidao`](https://github.com/capibr/br/tree/main/packages/python/certidao)) e em Java
+([`capibr-certidao`](https://github.com/capibr/br/tree/main/packages/java/certidao)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/certidao](https://capibr.github.io/bibliotecas/certidao)**
 
@@ -59,6 +61,17 @@ try {
 As listas comparam só os dígitos. A lista de permissão vence tudo, inclusive o dígito
 verificador, e um valor aceito por ela não traz `meta`.
 
+## API
+
+| PHP                           | TypeScript        | O que faz                                                                          |
+| ----------------------------- | ----------------- | ---------------------------------------------------------------------------------- |
+| `Certidao::isValidValue($v)`  | `isValid(v)`      | `true` quando é uma matrícula válida, com ou sem separadores                       |
+| `Certidao::validateValue($v)` | `validate(v)`     | `ValidationResult` com `valid`, `reason`, `normalized` e `meta`                    |
+| `Certidao::formatValue($v)`   | `format(v)`       | Só os dígitos (a matrícula não tem máscara)                                        |
+| `Certidao::stripValue($v)`    | `strip(v)`        | Tira tudo o que não é dígito                                                       |
+| `Certidao::generate()`        | `generate()`      | Uma matrícula válida e aleatória, para dados de teste                              |
+| `new Certidao($v)`            | `new Certidao(v)` | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()` |
+
 ## A matrícula
 
 São 32 dígitos, nesta ordem:
@@ -108,17 +121,6 @@ verificadores de uma base de zeros são zero.
 `55`, um ano de 1976 a 2025, um dos tipos de livro da tabela, livro, folha e termo aleatórios e
 os dois dígitos verificadores. A matrícula passa na validação, mas não aponta para um registro
 real.
-
-## API
-
-| PHP                           | TypeScript        | O que faz                                                                          |
-| ----------------------------- | ----------------- | ---------------------------------------------------------------------------------- |
-| `Certidao::isValidValue($v)`  | `isValid(v)`      | `true` quando é uma matrícula válida, com ou sem separadores                       |
-| `Certidao::validateValue($v)` | `validate(v)`     | `ValidationResult` com `valid`, `reason`, `normalized` e `meta`                    |
-| `Certidao::formatValue($v)`   | `format(v)`       | Só os dígitos (a matrícula não tem máscara)                                        |
-| `Certidao::stripValue($v)`    | `strip(v)`        | Tira tudo o que não é dígito                                                       |
-| `Certidao::generate()`        | `generate()`      | Uma matrícula válida e aleatória, para dados de teste                              |
-| `new Certidao($v)`            | `new Certidao(v)` | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()` |
 
 ## Licença
 

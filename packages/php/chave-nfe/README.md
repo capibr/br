@@ -5,9 +5,11 @@
 Validação, formatação, leitura e geração da **chave de acesso** de 44 posições dos documentos
 fiscais eletrônicos para PHP: NF-e, NFC-e, CT-e, CT-e OS, MDF-e, BP-e, GTV-e, NF3e, NFCom, NFAg,
 NFGas e DC-e. Funciona offline: confere o tamanho, os caracteres (com o **CNPJ alfanumérico** do
-emitente), a UF, o mês, o modelo, o dígito verificador (módulo 11) e o CNPJ ou o CPF do emitente,
-e devolve cada campo da chave já separado. A mesma API existe em TypeScript, no pacote
-[`@capibr/chave-nfe`](https://github.com/capibr/br/tree/main/packages/js/chave-nfe).
+emitente), a UF, o mês, o modelo, o dígito verificador (módulo 11) e o CNPJ ou o CPF do emitente, e
+devolve cada campo da chave já separado. A mesma API existe em TypeScript
+([`@capibr/chave-nfe`](https://github.com/capibr/br/tree/main/packages/js/chave-nfe)), em Python
+([`capibr-chave-nfe`](https://github.com/capibr/br/tree/main/packages/python/chave-nfe)) e em Java
+([`capibr-chave-nfe`](https://github.com/capibr/br/tree/main/packages/java/chave-nfe)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/chave-nfe](https://capibr.github.io/bibliotecas/chave-nfe)**
 
@@ -17,8 +19,8 @@ e devolve cada campo da chave já separado. A mesma API existe em TypeScript, no
 composer require capibr/chave-nfe
 ```
 
-PHP 8.3 ou mais recente. Sem dependências além de [`capibr/core`](../core),
-[`capibr/cnpj`](../cnpj) e [`capibr/cpf`](../cpf), que conferem o emitente.
+PHP 8.3 ou mais recente. Depende de [`capibr/core`](../core), [`capibr/cpf`](../cpf) e
+[`capibr/cnpj`](../cnpj), que conferem o emitente.
 
 ## Uso
 
@@ -54,8 +56,8 @@ Com o objeto você tem listas de permissão e de bloqueio e a versão que lança
 use Capibr\ChaveNfe\ChaveNfe;
 use Capibr\Core\Exceptions\ValidationException;
 
-$chave = '52060433009911002506550120000007800267301615';
-(new ChaveNfe($chave))->denyList([$chave])->validate()->reason; // ReasonCode::Denied
+$key = '52060433009911002506550120000007800267301615';
+(new ChaveNfe($key))->denyList([$key])->validate()->reason; // ReasonCode::Denied
 
 try {
     (new ChaveNfe('123'))->validateOrFail();
@@ -67,6 +69,51 @@ try {
 As listas comparam a chave sem os separadores e em maiúsculas. A lista de permissão vence tudo,
 inclusive o dígito verificador, e um valor aceito por ela não traz `meta`. `parse()` lê a chave em
 si e não consulta as listas.
+
+## API
+
+| PHP                                                         | TypeScript              | O que faz                                                                          |
+| ----------------------------------------------------------- | ----------------------- | ---------------------------------------------------------------------------------- |
+| `ChaveNfe::isValidValue($v)`                                | `isValid(v)`            | `true` quando é uma chave de acesso válida, com ou sem separadores                 |
+| `ChaveNfe::validateValue($v)`                               | `validate(v)`           | `ValidationResult` com `valid`, `reason`, `normalized` e `meta`                    |
+| `ChaveNfe::formatValue($v)`                                 | `format(v)`             | Separa os 44 caracteres em blocos de 4                                             |
+| `ChaveNfe::stripValue($v)`                                  | `strip(v)`              | Tira os separadores (espaços, `.`, `/` e `-`) e passa as letras para maiúsculas    |
+| `ChaveNfe::parseValue($v)`                                  | `parse(v)`              | `ChaveNfeInfo` com os campos da chave, ou `null` quando ela não é válida           |
+| `ChaveNfe::generate($model = '55', $f = false, $a = false)` | `generate(model, f, a)` | Uma chave válida e aleatória do modelo, para dados de teste                        |
+| `new ChaveNfe($v)`                                          | `new ChaveNfe(v)`       | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()` |
+
+`generate()` com um modelo fora da tabela abaixo lança `InvalidArgumentException`.
+
+Motivos de rejeição, na ordem em que são verificados (as listas vêm antes do cálculo):
+
+| `reason`          | Quando                                                                                |
+| ----------------- | ------------------------------------------------------------------------------------- |
+| `denied`          | O valor está na lista de bloqueio                                                     |
+| `wrong_length`    | Não sobram 44 caracteres depois de tirar os separadores                               |
+| `invalid_format`  | Uma letra fora das posições 7 a 18 ou um caractere fora de `0-9A-Z`                   |
+| `unknown_uf`      | O `cUF` não é o código IBGE de uma das 27 UFs                                         |
+| `invalid_format`  | O mês não vai de `01` a `12` ou o modelo não está na tabela abaixo                    |
+| `bad_check_digit` | O dígito verificador da chave não bate, ou o emitente não é um CNPJ nem um CPF válido |
+
+O tamanho conta bytes, como o `strlen()`: `'é'` conta como 2. As outras linguagens contam do mesmo
+jeito (bytes UTF-8), para que todas deem o mesmo motivo.
+
+`meta` traz três campos:
+
+| Campo            | O que diz                                   |
+| ---------------- | ------------------------------------------- |
+| `uf`             | A sigla da UF do emitente, como `SP`        |
+| `type`           | O modelo, como `nfe` (veja a tabela abaixo) |
+| `isAlphanumeric` | `true` quando o CNPJ do emitente tem letras |
+
+`parseValue()` devolve um `ChaveNfeInfo` com `uf`, `ufCode`, `year` (2000 mais os dois dígitos do
+ano), `month`, `issuer` (o CNPJ de 14 caracteres ou o CPF de 11 dígitos), `issuerType` (`cnpj` ou
+`cpf`), `model`, `modelName`, `modelType`, `series`, `number`, `emissionType` (`tpEmis`), `site`
+(`nSiteAutoriz`, ou `null`), `issuerKind` (`tpEmit` da DC-e, ou `null`), `numericCode` e
+`checkDigit`.
+
+`generate()` serve para dados de teste: as chaves passam na validação, mas são aleatórias (sem
+fonte criptográfica) e não correspondem a documento nenhum.
 
 ## A chave de acesso
 
@@ -112,50 +159,6 @@ Modelos aceitos:
 | `99`  | DC-e      | `dce`        |
 
 A forma de emissão (`tpEmis`) não é conferida: os valores mudam de um documento para outro.
-
-## API
-
-| PHP                                                         | TypeScript              | O que faz                                                                          |
-| ----------------------------------------------------------- | ----------------------- | ---------------------------------------------------------------------------------- |
-| `ChaveNfe::isValidValue($v)`                                | `isValid(v)`            | `true` quando é uma chave de acesso válida, com ou sem separadores                 |
-| `ChaveNfe::validateValue($v)`                               | `validate(v)`           | `ValidationResult` com `valid`, `reason`, `normalized` e `meta`                    |
-| `ChaveNfe::formatValue($v)`                                 | `format(v)`             | Separa os 44 caracteres em blocos de 4                                             |
-| `ChaveNfe::stripValue($v)`                                  | `strip(v)`              | Tira os separadores (espaços, `.`, `/` e `-`) e passa as letras para maiúsculas    |
-| `ChaveNfe::parseValue($v)`                                  | `parse(v)`              | `ChaveNfeInfo` com os campos da chave, ou `null` quando ela não é válida           |
-| `ChaveNfe::generate($model = '55', $f = false, $a = false)` | `generate(model, f, a)` | Uma chave válida e aleatória do modelo, para dados de teste                        |
-| `new ChaveNfe($v)`                                          | `new ChaveNfe(v)`       | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()` |
-
-`generate()` com um modelo fora da tabela lança `InvalidArgumentException`.
-
-Motivos de rejeição, na ordem em que são verificados (as listas vêm antes do cálculo):
-
-| `reason`          | Quando                                                                                |
-| ----------------- | ------------------------------------------------------------------------------------- |
-| `denied`          | O valor está na lista de bloqueio                                                     |
-| `wrong_length`    | Não sobram 44 caracteres depois de tirar os separadores                               |
-| `invalid_format`  | Uma letra fora das posições 7 a 18 ou um caractere fora de `0-9A-Z`                   |
-| `unknown_uf`      | O `cUF` não é o código IBGE de uma das 27 UFs                                         |
-| `invalid_format`  | O mês não vai de `01` a `12` ou o modelo não está na tabela                           |
-| `bad_check_digit` | O dígito verificador da chave não bate, ou o emitente não é um CNPJ nem um CPF válido |
-
-O tamanho conta bytes, como o `strlen()`: `'é'` conta como 2. O pacote TypeScript conta do mesmo
-jeito, para que as duas linguagens deem o mesmo motivo.
-
-`meta` traz três campos:
-
-| Campo            | O que diz                                   |
-| ---------------- | ------------------------------------------- |
-| `uf`             | A sigla da UF do emitente, como `SP`        |
-| `type`           | O modelo, como `nfe` (veja a tabela acima)  |
-| `isAlphanumeric` | `true` quando o CNPJ do emitente tem letras |
-
-`parseValue()` devolve um `ChaveNfeInfo` com `uf`, `ufCode`, `year` (2000 mais os dois dígitos do ano), `month`, `issuer` (o
-CNPJ de 14 caracteres ou o CPF de 11 dígitos), `issuerType` (`cnpj` ou `cpf`), `model`,
-`modelName`, `modelType`, `series`, `number`, `emissionType` (`tpEmis`), `site` (`nSiteAutoriz`,
-ou `null`), `issuerKind` (`tpEmit` da DC-e, ou `null`), `numericCode` e `checkDigit`.
-
-`generate()` serve para dados de teste: as chaves passam na validação, mas são aleatórias (sem
-fonte criptográfica) e não correspondem a documento nenhum.
 
 ## Fontes
 

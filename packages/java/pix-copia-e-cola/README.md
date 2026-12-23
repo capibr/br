@@ -2,13 +2,14 @@
 
 # capibr-pix-copia-e-cola (Java)
 
-Leitura, validação e geração do Pix copia e cola (BR Code) para Java: o texto que o pagador cola
-no app do banco. Confere a estrutura (ID, tamanho e valor de cada campo), os campos obrigatórios, a
+Leitura, validação e geração do Pix copia e cola (BR Code) para Java: o texto que o pagador cola no
+app do banco. Confere a estrutura (ID, tamanho e valor de cada campo), os campos obrigatórios, a
 chave PIX (pelo [`capibr-pix`](../pix)) e o CRC16, e devolve os campos lidos: chave, valor,
-recebedor, cidade, txid e os demais. Funciona offline: não busca o payload de um código dinâmico
-nem consulta o DICT. A mesma API existe em TypeScript
+recebedor, cidade, txid e os demais. Funciona offline: não busca o payload de um código dinâmico nem
+consulta o DICT. A mesma API existe em TypeScript
 ([`@capibr/pix-copia-e-cola`](https://github.com/capibr/br/tree/main/packages/js/pix-copia-e-cola)),
-em PHP ([`capibr/pix-copia-e-cola`](https://github.com/capibr/br/tree/main/packages/php/pix-copia-e-cola))
+em PHP
+([`capibr/pix-copia-e-cola`](https://github.com/capibr/br/tree/main/packages/php/pix-copia-e-cola))
 e em Python
 ([`capibr-pix-copia-e-cola`](https://github.com/capibr/br/tree/main/packages/python/pix-copia-e-cola)).
 
@@ -44,20 +45,20 @@ import io.github.capibr.pixcopiaecola.PixCopiaECola;
 import io.github.capibr.pixcopiaecola.PixCopiaEColaInfo;
 import io.github.capibr.pixcopiaecola.PixCopiaEColaOptions;
 
-String codigo = PixCopiaECola.build(
+String code = PixCopiaECola.build(
         PixCopiaEColaOptions.of("pix@bcb.gov.br", "Fulano de Tal", "BRASILIA")
                 .withAmountInCents(10050L)
                 .withTxid("abc123"));
-PixCopiaECola.isValid(codigo); // true
+PixCopiaECola.isValid(code); // true
 
-PixCopiaEColaInfo info = PixCopiaECola.parse(codigo).orElseThrow();
+PixCopiaEColaInfo info = PixCopiaECola.parse(code).orElseThrow();
 info.key();     // "pix@bcb.gov.br"
 info.keyType(); // PixKeyType.EMAIL
 info.amount();  // "100.50"
 info.txid();    // "abc123"
 
-PixCopiaECola.validate(codigo).meta().type(); // "static"
-PixCopiaECola.generate(PixKeyType.CPF);       // um BR Code estático válido com uma chave CPF gerada
+PixCopiaECola.validate(code).meta().type(); // "static"
+PixCopiaECola.generate(PixKeyType.CPF);     // um BR Code estático válido com uma chave CPF gerada
 ```
 
 `build()` recebe um `PixCopiaEColaOptions`: `of(key, merchantName, merchantCity)` traz os campos
@@ -84,6 +85,20 @@ construtor, com os nove componentes na ordem do TypeScript. `build()` lança
 tipo é o enum `BrCodeType` (`STATIC` e `DYNAMIC`) e o tipo da chave é o `PixKeyType` do
 [`capibr-pix`](../pix), os dois com `code()` igual ao texto do TypeScript. `toMap()` dá os nomes e
 os valores do TypeScript. `generate(null)` lança `IllegalArgumentException`.
+
+Motivos de rejeição, na ordem em que são verificados (as listas vêm antes):
+
+| `reason`          | Quando                                                                                                                                                                                                                                                           |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `invalid_format`  | O valor é `null`                                                                                                                                                                                                                                                 |
+| `denied`          | O valor está na lista de bloqueio                                                                                                                                                                                                                                |
+| `invalid_format`  | A estrutura não fecha: texto que não é Unicode, campo cortado, ID ou tamanho que não são dígitos, tamanho `00`, `00` que não vem primeiro, `63` que não vem por último, campo repetido, campo obrigatório faltando, template sem estrutura ou sem o campo do Pix |
+| `wrong_length`    | Um campo com tamanho fora do permitido                                                                                                                                                                                                                           |
+| `invalid_format`  | Um valor fora do permitido, sem chave nem URL, URL com protocolo ou chave Pix inválida                                                                                                                                                                           |
+| `bad_check_digit` | A chave é um CPF ou CNPJ com dígito verificador errado, ou o CRC não bate                                                                                                                                                                                        |
+
+`generate()` serve para dados de teste: a chave é gerada pelo `@capibr/pix` e não está no DICT, e o
+recebedor é fictício.
 
 ## O que é conferido
 

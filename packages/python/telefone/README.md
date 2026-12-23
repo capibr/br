@@ -3,10 +3,11 @@
 # capibr-telefone
 
 Validação, formatação e geração de números de telefone do Brasil para Python pelas regras de
-numeração da Anatel: fixo, celular, satélite, 0300, 0303, 0500, 0800, 0900 e os códigos de
-utilidade pública e de emergência. Informa o tipo, o DDD e a UF. A mesma API existe em TypeScript, no pacote
-[`@capibr/telefone`](https://github.com/capibr/br/tree/main/packages/js/telefone), e em PHP, no pacote
-[`capibr/telefone`](https://github.com/capibr/br/tree/main/packages/php/telefone).
+numeração da Anatel: fixo, celular, satélite, 0300, 0303, 0500, 0800, 0900 e os códigos de utilidade
+pública e de emergência. Informa o tipo, o DDD e a UF. A mesma API existe em TypeScript
+([`@capibr/telefone`](https://github.com/capibr/br/tree/main/packages/js/telefone)), em PHP
+([`capibr/telefone`](https://github.com/capibr/br/tree/main/packages/php/telefone)) e em Java
+([`capibr-telefone`](https://github.com/capibr/br/tree/main/packages/java/telefone)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/telefone](https://capibr.github.io/bibliotecas/telefone)**
 
@@ -16,7 +17,8 @@ utilidade pública e de emergência. Informa o tipo, o DDD e a UF. A mesma API e
 pip install capibr-telefone
 ```
 
-Python 3.10 ou mais recente. Depende de [`capibr-core`](../core) e [`capibr-ddd`](../ddd). O pacote traz tipos (`py.typed`).
+Python 3.10 ou mais recente. Depende de [`capibr-core`](../core) e [`capibr-ddd`](../ddd). O pacote
+traz tipos (`py.typed`).
 
 ## Uso
 

@@ -3,11 +3,12 @@
 # capibr/gerador
 
 Gerador de dados de teste coerentes do Brasil para PHP: pessoa, empresa, veículo e cartão, com
-documentos que passam na validação dos próprios pacotes Capibr e que combinam entre si (o título
-de eleitor, o CEP, o DDD e a Inscrição Estadual são da mesma UF). Com uma semente, a mesma
-chamada devolve os mesmos dados, aqui e no pacote TypeScript
-[`@capibr/gerador`](https://github.com/capibr/br/tree/main/packages/js/gerador). Funciona
-offline.
+documentos que passam na validação dos próprios pacotes Capibr e que combinam entre si (o título de
+eleitor, o CEP, o DDD e a Inscrição Estadual são da mesma UF). Com uma semente, a mesma chamada
+devolve os mesmos dados em todas as linguagens. Funciona offline. A mesma API existe em TypeScript
+([`@capibr/gerador`](https://github.com/capibr/br/tree/main/packages/js/gerador)), em Python
+([`capibr-gerador`](https://github.com/capibr/br/tree/main/packages/python/gerador)) e em Java
+([`capibr-gerador`](https://github.com/capibr/br/tree/main/packages/java/gerador)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/gerador](https://capibr.github.io/bibliotecas/gerador)**
 
@@ -33,17 +34,17 @@ um devolve um objeto somente leitura com propriedades públicas e um `toArray()`
 ```php
 use Capibr\Gerador\Gerador;
 
-$pessoa = Gerador::pessoa(uf: 'MT', pix: 'email', seed: 42, formatted: true, referenceDate: '2026-12-23');
-$pessoa->name;          // 'Rodrigo Teixeira Marques'
-$pessoa->birthDate;     // '1997-07-04'
-$pessoa->age;           // 29
-$pessoa->cpf;           // '268.428.731-77'
-$pessoa->tituloEleitor; // '481722521813' (18, o código de MT, nas posições 9 e 10)
-$pessoa->cep;           // '78801-452' (dentro da faixa de CEP de MT)
-$pessoa->mobile;        // '(65) 99176-2416' (DDD de MT)
-$pessoa->email;         // 'rodrigo.marques40@example.com'
-$pessoa->pix?->key;     // 'rodrigo.marques40@example.com'
-$pessoa->toArray();     // os mesmos campos, na ordem do objeto TypeScript
+$person = Gerador::pessoa(uf: 'MT', pix: 'email', seed: 42, formatted: true, referenceDate: '2026-12-23');
+$person->name;          // 'Rodrigo Teixeira Marques'
+$person->birthDate;     // '1997-07-04'
+$person->age;           // 29
+$person->cpf;           // '268.428.731-77'
+$person->tituloEleitor; // '481722521813' (18, o código de MT, nas posições 9 e 10)
+$person->cep;           // '78801-452' (dentro da faixa de CEP de MT)
+$person->mobile;        // '(65) 99176-2416' (DDD de MT)
+$person->email;         // 'rodrigo.marques40@example.com'
+$person->pix?->key;     // 'rodrigo.marques40@example.com'
+$person->toArray();     // os mesmos campos, na ordem do objeto TypeScript
 
 Gerador::empresa(uf: 'SP', seed: 42, formatted: true, referenceDate: '2026-12-23')->cnpj; // '61.526.842/8731-70'
 Gerador::empresa(uf: 'SP', alphanumeric: true)->cnpj;   // um CNPJ alfanumérico
@@ -59,7 +60,7 @@ a partir de hoje (UTC).
 ### Mesma semente, mesmos dados
 
 Com `seed`, o resultado não muda entre execuções nem entre linguagens: a mesma chamada com as
-mesmas opções devolve os mesmos dados em PHP e em TypeScript (`toArray()` é igual ao objeto
+mesmas opções devolve os mesmos dados em todas as linguagens (`toArray()` é igual ao objeto
 TypeScript). Para que ele também não mude com o passar dos dias, passe `referenceDate` junto.
 
 Para gerar vários registros a partir de uma semente só, use `Gerador::withSeed()`:
@@ -83,7 +84,7 @@ dela, a sequência de fora continua de onde parou.
 A sequência é a Mulberry32, que não é criptográfica: serve para dados de teste, não para
 segredos.
 
-## O que vem em cada registro
+## API
 
 | Gerador              | Devolve       | Propriedades                                                                                                                         |
 | -------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
@@ -112,13 +113,13 @@ de sementes. O RG tem só o formato de um RG (9 dígitos), porque nenhum estado 
 do dígito verificador; o CEP está na faixa da UF, mas não é conferido no cadastro de
 logradouros.
 
-## Opções
+### Opções
 
 Todas são opcionais.
 
 | Argumento       | Geradores           | Padrão       | O que faz                                                                                    |
 | --------------- | ------------------- | ------------ | -------------------------------------------------------------------------------------------- |
-| `seed`          | todos               | sorteio novo | Inteiro de -(2^53 - 1) a 2^53 - 1: mesma semente, mesmos dados, em PHP e TS                  |
+| `seed`          | todos               | sorteio novo | Inteiro de -(2^53 - 1) a 2^53 - 1: mesma semente, mesmos dados, em todas as linguagens       |
 | `formatted`     | todos               | `false`      | Documentos com máscara saem mascarados (CPF, CNPJ, PIS, CNS, CEP, telefones, placa e cartão) |
 | `referenceDate` | todos               | hoje (UTC)   | Dia (`YYYY-MM-DD`, de 1900 em diante) de onde contam idade, abertura, ano e validade         |
 | `uf`            | `pessoa`, `empresa` | sorteada     | Sigla da UF, maiúsculas ou minúsculas                                                        |

@@ -9,7 +9,7 @@ dependência. A mesma base existe em TypeScript
 ([`capibr/core`](https://github.com/capibr/br/tree/main/packages/php/core)) e em Python
 ([`capibr-core`](https://github.com/capibr/br/tree/main/packages/python/core)).
 
-**Documentação: [capibr.github.io](https://capibr.github.io)**
+**Documentação completa: [capibr.github.io/bibliotecas/core](https://capibr.github.io/bibliotecas/core)**
 
 ## Instalação
 
@@ -91,6 +91,9 @@ Todo gerador sorteia por `RandomSource.randomInt(min, max)`, na mesma ordem e co
 intervalos das outras linguagens. Para repetir uma sequência, troque a fonte:
 
 ```java
+import io.github.capibr.core.RandomSource;
+import io.github.capibr.cpf.Cpf;
+
 RandomSource.useSource(RandomSource.fromUnitInterval(new java.util.Random(42)::nextDouble));
 Cpf.generate(); // sempre o mesmo CPF para a semente 42
 RandomSource.useSource(null); // volta ao SecureRandom

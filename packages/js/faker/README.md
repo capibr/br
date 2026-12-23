@@ -11,7 +11,7 @@ acesso da NF-e e agência e conta bancária, além de pessoa, empresa e veículo
 [`capibr/faker-provider`](https://github.com/capibr/br/tree/main/packages/php/faker-provider).
 Funciona offline.
 
-**Documentação completa: [capibr.github.io/bibliotecas/faker](https://capibr.github.io/bibliotecas/faker)**
+**Documentação: [capibr.github.io](https://capibr.github.io)**
 
 > Os dados são fictícios e servem só para testes, exemplos e desenvolvimento. Um número gerado
 > pode coincidir com o de uma pessoa ou empresa real: não use os dados para se passar por
@@ -23,9 +23,10 @@ Funciona offline.
 npm install --save-dev @faker-js/faker @capibr/faker
 ```
 
-Node.js 22 ou mais recente. Pacote ESM com tipos incluídos. O `@faker-js/faker` (versão 10) é
-uma _peer dependency_: instale-o junto. Depende de [`@capibr/core`](../core), do
-[`@capibr/gerador`](../gerador) e dos pacotes dos documentos que gera.
+Node.js 22 ou mais recente. Pacote ESM com tipos incluídos; em CommonJS, `require('@capibr/faker')`
+funciona a partir do Node.js 22.12. O `@faker-js/faker` (versão 10) é uma _peer dependency_:
+instale-o junto. Depende de [`@capibr/core`](../core), do [`@capibr/gerador`](../gerador) e dos
+pacotes dos documentos que gera.
 
 ## Uso
 
@@ -43,7 +44,7 @@ br.ie({ uf: 'MT' }); // uma IE válida para MT
 br.placa(); // 'FBI3H83'
 br.telefone({ type: 'landline', ddd: 65, formatted: true }); // '(65) 3518-0971'
 br.contaBancaria({ bank: '341', formatted: true });
-// { bank: '341', agencia: '8630', conta: '33768-4' }
+// { bank: '341', agencia: '0877', conta: '70318-1' }
 
 faker.seed(42);
 br.cpf({ formatted: true }); // '397.511.086-40' de novo
@@ -74,7 +75,7 @@ faker.br.pessoa({ uf: 'SP' });
 `capibr()` aceita qualquer `Faker` ou `SimpleFaker` e lê a instância a cada chamada, então pode
 ser criado num campo da subclasse, antes de a instância estar pronta.
 
-## Métodos
+## API
 
 | Método            | Opções                                                                | Devolve                                                  |
 | ----------------- | --------------------------------------------------------------------- | -------------------------------------------------------- |
@@ -134,8 +135,8 @@ A função precisa ser síncrona, porque a troca termina quando ela retorna. O g
 é criptográfico: serve para dados de teste, não para segredos.
 
 A semente do Faker não é a semente do `@capibr/gerador`: `pessoa({ seed: 42 })` do gerador dá o
-mesmo resultado em TypeScript e em PHP, enquanto aqui cada linguagem segue o gerador do seu
-Faker, e os valores diferem entre elas.
+mesmo resultado em todas as linguagens, enquanto aqui cada linguagem segue o gerador do seu Faker, e
+os valores diferem entre elas.
 
 ## Licença
 

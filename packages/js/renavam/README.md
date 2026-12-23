@@ -2,10 +2,12 @@
 
 # @capibr/renavam
 
-Validação e geração de RENAVAM (Registro Nacional de Veículos Automotores) para
-TypeScript e JavaScript. Funciona offline: confere o tamanho (11 dígitos), as sequências
-reservadas (`11111111111`) e os dígito verificador (módulo 11). A mesma API existe em
-PHP, no pacote [`capibr/renavam`](https://github.com/capibr/br/tree/main/packages/php/renavam).
+Validação e geração de RENAVAM (Registro Nacional de Veículos Automotores) para TypeScript e
+JavaScript. Funciona offline: confere o tamanho (11 dígitos), as sequências reservadas
+(`11111111111`) e os dígito verificador (módulo 11). A mesma API existe em PHP
+([`capibr/renavam`](https://github.com/capibr/br/tree/main/packages/php/renavam)), em Python
+([`capibr-renavam`](https://github.com/capibr/br/tree/main/packages/python/renavam)) e em Java
+([`capibr-renavam`](https://github.com/capibr/br/tree/main/packages/java/renavam)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/renavam](https://capibr.github.io/bibliotecas/renavam)**
 
@@ -15,8 +17,9 @@ PHP, no pacote [`capibr/renavam`](https://github.com/capibr/br/tree/main/package
 npm install @capibr/renavam
 ```
 
-Node.js 22 ou mais recente. Pacote ESM com tipos incluídos; em CommonJS, `require('@capibr/renavam')`
-funciona a partir do Node.js 22.12. Sem dependências além de [`@capibr/core`](../core).
+Node.js 22 ou mais recente. Pacote ESM com tipos incluídos; em CommonJS,
+`require('@capibr/renavam')` funciona a partir do Node.js 22.12. Sem dependências além de
+[`@capibr/core`](../core).
 
 ## Uso
 

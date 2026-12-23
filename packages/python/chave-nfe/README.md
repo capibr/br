@@ -4,10 +4,11 @@
 
 Validação, formatação, leitura e geração da chave de acesso de 44 posições da NF-e, NFC-e, CT-e,
 CT-e OS, MDF-e, BP-e, GTV-e, NF3e, NFCom, NFAg, NFGas e DC-e para Python. Confere o tamanho, os
-caracteres (letras só no CNPJ alfanumérico), a UF, o mês, o modelo, o dígito verificador e o CNPJ
-ou CPF do emitente, e lê cada campo da chave. A mesma API existe em TypeScript, no pacote
-[`@capibr/chave-nfe`](https://github.com/capibr/br/tree/main/packages/js/chave-nfe), e em PHP, no pacote
-[`capibr/chave-nfe`](https://github.com/capibr/br/tree/main/packages/php/chave-nfe).
+caracteres (letras só no CNPJ alfanumérico), a UF, o mês, o modelo, o dígito verificador e o CNPJ ou
+CPF do emitente, e lê cada campo da chave. A mesma API existe em TypeScript
+([`@capibr/chave-nfe`](https://github.com/capibr/br/tree/main/packages/js/chave-nfe)), em PHP
+([`capibr/chave-nfe`](https://github.com/capibr/br/tree/main/packages/php/chave-nfe)) e em Java
+([`capibr-chave-nfe`](https://github.com/capibr/br/tree/main/packages/java/chave-nfe)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/chave-nfe](https://capibr.github.io/bibliotecas/chave-nfe)**
 
@@ -17,7 +18,8 @@ ou CPF do emitente, e lê cada campo da chave. A mesma API existe em TypeScript,
 pip install capibr-chave-nfe
 ```
 
-Python 3.10 ou mais recente. Depende de [`capibr-core`](../core), [`capibr-cpf`](../cpf) e [`capibr-cnpj`](../cnpj). O pacote traz tipos (`py.typed`).
+Python 3.10 ou mais recente. Depende de [`capibr-core`](../core), [`capibr-cpf`](../cpf) e
+[`capibr-cnpj`](../cnpj). O pacote traz tipos (`py.typed`).
 
 ## Uso
 
@@ -48,6 +50,21 @@ chave_nfe.generate("65", formatted=True, alphanumeric=True)  # uma chave de NFC-
 `ChaveNfeInfo` é uma dataclass imutável com os campos em snake_case (`uf_code`, `issuer_type`,
 `model_name`, `model_type`, `emission_type`, `issuer_kind`, `numeric_code`, `check_digit` e os
 demais); `to_dict()` dá os nomes do TypeScript.
+
+Motivos de rejeição, na ordem em que são verificados (as listas vêm antes do cálculo):
+
+| `reason`          | Quando                                                                                |
+| ----------------- | ------------------------------------------------------------------------------------- |
+| `invalid_format`  | O valor não é `str` (por exemplo `None`)                                              |
+| `denied`          | O valor está na lista de bloqueio                                                     |
+| `wrong_length`    | Não sobram 44 caracteres depois de tirar os separadores                               |
+| `invalid_format`  | Uma letra fora das posições 7 a 18 ou um caractere fora de `0-9A-Z`                   |
+| `unknown_uf`      | O `cUF` não é o código IBGE de uma das 27 UFs                                         |
+| `invalid_format`  | O mês não vai de `01` a `12` ou o modelo não está na tabela abaixo                    |
+| `bad_check_digit` | O dígito verificador da chave não bate, ou o emitente não é um CNPJ nem um CPF válido |
+
+`generate()` serve para dados de teste: as chaves passam na validação, mas são aleatórias (sem
+fonte criptográfica) e não correspondem a documento nenhum.
 
 ## A chave de acesso
 

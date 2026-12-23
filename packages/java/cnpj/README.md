@@ -37,6 +37,8 @@ Java 17 ou mais recente. Sem dependências além de [`capibr-core`](../core). O 
 
 ```java
 import io.github.capibr.cnpj.Cnpj;
+import io.github.capibr.core.DocumentMeta;
+import io.github.capibr.core.ValidationResult;
 
 Cnpj.isValid("84.773.274/0001-03");   // true
 Cnpj.isValid("12.ABC.345/01DE-35");   // true (alfanumérico)
@@ -61,8 +63,10 @@ meta.isAlphanumeric();                // true
 Com o objeto você tem listas de permissão e de bloqueio e a versão que lança exceção:
 
 ```java
-new Cnpj("84.773.274/0001-03").denyList("84773274000103").validate().reason(); // DENIED
-new Cnpj("11.111.111/1111-11").allowList("11111111111111").isValid();         // true
+import io.github.capibr.core.ValidationException;
+
+new Cnpj("84.773.274/0001-03").denyList("84773274000103").validate().reason(); // ReasonCode.DENIED
+new Cnpj("11.111.111/1111-11").allowList("11111111111111").isValid();          // true
 
 try {
     new Cnpj("11.111.111/1111-11").validateOrFail();
@@ -74,18 +78,6 @@ try {
 As listas comparam o valor sem máscara e em maiúsculas: `"12.abc.345/01de-35"` e
 `"12ABC34501DE35"` são o mesmo valor. A lista de permissão vence tudo, inclusive o dígito
 verificador, e um valor aceito por ela não traz `meta`.
-
-## O CNPJ alfanumérico
-
-A partir de julho de 2026 a Receita Federal passa a emitir CNPJs com letras: as 12 primeiras
-posições (raiz e ordem) aceitam `0-9` e `A-Z`, e as 2 últimas (os dígitos verificadores)
-continuam sendo números. Os CNPJs numéricos já emitidos continuam valendo. O cálculo do dígito
-verificador é o mesmo módulo 11 de sempre, com cada caractere valendo o seu código ASCII menos
-48: `0` a `9` valem 0 a 9 e `A` a `Z` valem 17 a 42.
-
-Letras minúsculas de `a` a `z` são aceitas e convertidas para maiúsculas (`strip()` e
-`normalized()` já vêm em maiúsculas); outras letras, como `é` ou `ı`, ficam como estão e dão
-`invalid_format` (por isso não se usa `toUpperCase()`, que mudaria algumas delas).
 
 ## API
 
@@ -126,10 +118,22 @@ um surrogate solto conta como 3 (o U+FFFD que o `TextEncoder` escreve no lugar d
 | `isMatriz()`       | `true` quando a ordem (posições 9 a 12) é `0001`, isto é, a matriz |
 | `isAlphanumeric()` | `true` quando o CNPJ tem alguma letra                              |
 
-`generate()` serve para dados de teste: os números passam na validação, mas são aleatórios e
-podem coincidir com o CNPJ de uma empresa real. Para uma sequência repetível, passe uma fonte
-com semente: `RandomSource.useSource(RandomSource.fromUnitInterval(new java.util.Random(42)::nextDouble))`
-(veja o [`capibr-core`](../core)).
+`generate()` serve para dados de teste: os números passam na validação, mas são aleatórios e podem
+coincidir com o CNPJ de uma empresa real. Para uma sequência repetível, passe uma fonte com semente:
+`RandomSource.useSource(RandomSource.fromUnitInterval(new java.util.Random(42)::nextDouble))` (veja
+o [`capibr-core`](../core)).
+
+## O CNPJ alfanumérico
+
+A partir de julho de 2026 a Receita Federal passa a emitir CNPJs com letras: as 12 primeiras
+posições (raiz e ordem) aceitam `0-9` e `A-Z`, e as 2 últimas (os dígitos verificadores)
+continuam sendo números. Os CNPJs numéricos já emitidos continuam valendo. O cálculo do dígito
+verificador é o mesmo módulo 11 de sempre, com cada caractere valendo o seu código ASCII menos
+48: `0` a `9` valem 0 a 9 e `A` a `Z` valem 17 a 42.
+
+Letras minúsculas de `a` a `z` são aceitas e convertidas para maiúsculas (`strip()` e
+`normalized()` já vêm em maiúsculas); outras letras, como `é` ou `ı`, ficam como estão e dão
+`invalid_format` (por isso não se usa `toUpperCase()`, que mudaria algumas delas).
 
 ## Licença
 

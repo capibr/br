@@ -3,10 +3,12 @@
 # capibr/cns
 
 Validação, formatação e geração de CNS (Cartão Nacional de Saúde, o cartão do SUS) para PHP.
-Funciona offline e segue a rotina de validação do Ministério da Saúde: o cartão definitivo
-(começa com 1 ou 2) é montado a partir de um PIS, e o provisório (começa com 7, 8 ou 9) precisa
-ter a soma ponderada divisível por 11. A mesma API existe em TypeScript, no pacote
-[`@capibr/cns`](https://github.com/capibr/br/tree/main/packages/js/cns).
+Funciona offline e segue a rotina de validação do Ministério da Saúde: o cartão definitivo (começa
+com 1 ou 2) é montado a partir de um PIS, e o provisório (começa com 7, 8 ou 9) precisa ter a soma
+ponderada divisível por 11. A mesma API existe em TypeScript
+([`@capibr/cns`](https://github.com/capibr/br/tree/main/packages/js/cns)), em Python
+([`capibr-cns`](https://github.com/capibr/br/tree/main/packages/python/cns)) e em Java
+([`capibr-cns`](https://github.com/capibr/br/tree/main/packages/java/cns)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/cns](https://capibr.github.io/bibliotecas/cns)**
 
@@ -72,7 +74,8 @@ lista de permissão vence tudo, inclusive o dígito verificador, e um valor acei
 | `Cns::generate($formatted = false)` | `generate(f)` | Um CNS provisório (7, 8 ou 9) válido e aleatório, para dados de teste                        |
 | `new Cns($v)`                       | `new Cns(v)`  | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()`           |
 
-Motivos de rejeição (`Capibr\Core\Contracts\ReasonCode`), na ordem em que são verificados (as listas vêm antes do cálculo):
+Motivos de rejeição (`Capibr\Core\Contracts\ReasonCode`), na ordem em que são verificados (as listas
+vêm antes do cálculo):
 
 | `reason`          | Quando                                                              |
 | ----------------- | ------------------------------------------------------------------- |

@@ -2,12 +2,13 @@
 
 # @capibr/gerador
 
-Gerador de dados de teste coerentes do Brasil para TypeScript e JavaScript: pessoa, empresa,
-veículo e cartão, com documentos que passam na validação dos próprios pacotes Capibr e que
-combinam entre si (o título de eleitor, o CEP, o DDD e a Inscrição Estadual são da mesma UF).
-Com uma semente, a mesma chamada devolve os mesmos dados, aqui e no pacote PHP
-[`capibr/gerador`](https://github.com/capibr/br/tree/main/packages/php/gerador). Funciona
-offline.
+Gerador de dados de teste coerentes do Brasil para TypeScript e JavaScript: pessoa, empresa, veículo
+e cartão, com documentos que passam na validação dos próprios pacotes Capibr e que combinam entre si
+(o título de eleitor, o CEP, o DDD e a Inscrição Estadual são da mesma UF). Com uma semente, a mesma
+chamada devolve os mesmos dados em todas as linguagens. Funciona offline. A mesma API existe em PHP
+([`capibr/gerador`](https://github.com/capibr/br/tree/main/packages/php/gerador)), em Python
+([`capibr-gerador`](https://github.com/capibr/br/tree/main/packages/python/gerador)) e em Java
+([`capibr-gerador`](https://github.com/capibr/br/tree/main/packages/java/gerador)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/gerador](https://capibr.github.io/bibliotecas/gerador)**
 
@@ -82,7 +83,7 @@ a partir de hoje (UTC).
 ### Mesma semente, mesmos dados
 
 Com `seed`, o resultado não muda entre execuções nem entre linguagens: a mesma chamada com as
-mesmas opções devolve o mesmo objeto em TypeScript e em PHP. Para que ele também não mude com o
+mesmas opções devolve o mesmo objeto em todas as linguagens. Para que ele também não mude com o
 passar dos dias, passe `referenceDate` junto.
 
 Para gerar vários registros a partir de uma semente só, use `withSeed()`:
@@ -105,7 +106,7 @@ sequência de fora continua de onde parou.
 A sequência é a Mulberry32, que não é criptográfica: serve para dados de teste, não para
 segredos.
 
-## O que vem em cada registro
+## API
 
 | Gerador     | Campos                                                                                                                               |
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------ |
@@ -131,13 +132,13 @@ Cada documento passa no `isValid()` do seu pacote, e os testes conferem isso par
 sementes. O RG tem só o formato de um RG (9 dígitos), porque nenhum estado publica a regra do
 dígito verificador; o CEP está na faixa da UF, mas não é conferido no cadastro de logradouros.
 
-## Opções
+### Opções
 
 Todas são opcionais.
 
 | Opção           | Geradores           | Padrão       | O que faz                                                                                    |
 | --------------- | ------------------- | ------------ | -------------------------------------------------------------------------------------------- |
-| `seed`          | todos               | sorteio novo | Inteiro de -(2^53 - 1) a 2^53 - 1: mesma semente, mesmos dados, em TS e PHP                  |
+| `seed`          | todos               | sorteio novo | Inteiro de -(2^53 - 1) a 2^53 - 1: mesma semente, mesmos dados, em todas as linguagens       |
 | `formatted`     | todos               | `false`      | Documentos com máscara saem mascarados (CPF, CNPJ, PIS, CNS, CEP, telefones, placa e cartão) |
 | `referenceDate` | todos               | hoje (UTC)   | Dia (`YYYY-MM-DD`, de 1900 em diante) de onde contam idade, abertura, ano e validade         |
 | `uf`            | `pessoa`, `empresa` | sorteada     | Sigla da UF, maiúsculas ou minúsculas                                                        |

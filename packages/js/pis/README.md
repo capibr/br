@@ -3,10 +3,12 @@
 # @capibr/pis
 
 Validação, formatação e geração de PIS/PASEP (Programa de Integração Social) para TypeScript e
-JavaScript. O mesmo número serve de NIT e NIS, então o pacote valida todos eles. Funciona
-offline: confere o tamanho, as sequências reservadas (`111.11111.11-1`) e o dígito verificador
-(módulo 11 com pesos 3, 2, 9, 8, 7, 6, 5, 4, 3 e 2). A mesma API existe em PHP, no pacote
-[`capibr/pis`](https://github.com/capibr/br/tree/main/packages/php/pis).
+JavaScript. O mesmo número serve de NIT e NIS, então o pacote valida todos eles. Funciona offline:
+confere o tamanho, as sequências reservadas (`111.11111.11-1`) e o dígito verificador (módulo 11 com
+pesos 3, 2, 9, 8, 7, 6, 5, 4, 3 e 2). A mesma API existe em PHP
+([`capibr/pis`](https://github.com/capibr/br/tree/main/packages/php/pis)), em Python
+([`capibr-pis`](https://github.com/capibr/br/tree/main/packages/python/pis)) e em Java
+([`capibr-pis`](https://github.com/capibr/br/tree/main/packages/java/pis)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/pis](https://capibr.github.io/bibliotecas/pis)**
 

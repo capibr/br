@@ -4,9 +4,10 @@
 
 Dias úteis no Brasil para Python: confere, soma e conta dias úteis considerando os feriados
 nacionais, os estaduais e, quando pedido, os pontos facultativos federais, pelos dados do
-[`capibr-feriados`](../feriados). A mesma API existe em TypeScript, no pacote
-[`@capibr/dias-uteis`](https://github.com/capibr/br/tree/main/packages/js/dias-uteis), e em PHP, no pacote
-[`capibr/dias-uteis`](https://github.com/capibr/br/tree/main/packages/php/dias-uteis).
+[`capibr-feriados`](../feriados). A mesma API existe em TypeScript
+([`@capibr/dias-uteis`](https://github.com/capibr/br/tree/main/packages/js/dias-uteis)), em PHP
+([`capibr/dias-uteis`](https://github.com/capibr/br/tree/main/packages/php/dias-uteis)) e em Java
+([`capibr-dias-uteis`](https://github.com/capibr/br/tree/main/packages/java/dias-uteis)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/dias-uteis](https://capibr.github.io/bibliotecas/dias-uteis)**
 
@@ -16,7 +17,8 @@ nacionais, os estaduais e, quando pedido, os pontos facultativos federais, pelos
 pip install capibr-dias-uteis
 ```
 
-Python 3.10 ou mais recente. Depende só de [`capibr-feriados`](../feriados). O pacote traz tipos (`py.typed`).
+Python 3.10 ou mais recente. Sem dependências além de [`capibr-feriados`](../feriados). O pacote
+traz tipos (`py.typed`).
 
 ## Uso
 
@@ -46,10 +48,10 @@ que não existe, um ano fora de 1950 a 9999 (também no meio da soma) e uma UF d
 
 ## Regras
 
-- **Dia útil** é de segunda a sexta-feira, fora dos feriados nacionais e, com `uf`, dos feriados
-  do estado. Com `optional`, os pontos facultativos federais (segunda e terça de Carnaval e Corpus
-  Christi) também deixam de ser dias úteis. Os feriados vêm do `capibr-feriados`, com as mesmas regras, fontes e limites: anos de 1950 a 9999, sem feriados
-  municipais.
+- **Dia útil** é de segunda a sexta-feira, fora dos feriados nacionais e, com `uf`, dos feriados do
+  estado. Com `optional`, os pontos facultativos federais (segunda e terça de Carnaval e Corpus
+  Christi) também deixam de ser dias úteis. Os feriados vêm do `capibr-feriados`, com as mesmas
+  regras, fontes e limites: anos de 1950 a 9999, sem feriados municipais.
 - **Somar** `n` dias úteis anda dia a dia a partir de `date`, sem contar `date`, e para no `n`-ésimo
   dia útil; com `n` negativo, anda para trás. `n = 0` devolve `date` como veio, mesmo num sábado.
 - **Contar** de `start` até `end` anda de `start` em direção a `end` e conta os dias úteis em que

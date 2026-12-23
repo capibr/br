@@ -55,6 +55,8 @@ Cns.validate("100 0000 0006 0018").meta().type(); // "definitive"
 Com o objeto você tem listas de permissão e de bloqueio e a versão que lança exceção:
 
 ```java
+import io.github.capibr.core.ValidationException;
+
 new Cns("700000000000005").denyList("700 0000 0000 0005").validate().reason(); // ReasonCode.DENIED
 new Cns("300000000000000").allowList("300000000000000").isValid();             // true
 

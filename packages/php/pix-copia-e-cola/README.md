@@ -7,8 +7,12 @@ Code do Pix) que a pessoa cola no aplicativo do banco. Funciona offline: confere
 campos (ID, tamanho e valor), os campos obrigatórios, o campo do Pix (`br.gov.bcb.pix` com chave ou
 URL), o tamanho e o conteúdo de cada campo conhecido, a chave Pix (pelo [`capibr/pix`](../pix)) e o
 CRC16, e devolve os campos já separados. Também monta um BR Code estático a partir da chave, do
-nome, da cidade, do valor e do txid. A mesma API existe em TypeScript, no pacote
-[`@capibr/pix-copia-e-cola`](https://github.com/capibr/br/tree/main/packages/js/pix-copia-e-cola).
+nome, da cidade, do valor e do txid. A mesma API existe em TypeScript
+([`@capibr/pix-copia-e-cola`](https://github.com/capibr/br/tree/main/packages/js/pix-copia-e-cola)),
+em Python
+([`capibr-pix-copia-e-cola`](https://github.com/capibr/br/tree/main/packages/python/pix-copia-e-cola))
+e em Java
+([`capibr-pix-copia-e-cola`](https://github.com/capibr/br/tree/main/packages/java/pix-copia-e-cola)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/pix-copia-e-cola](https://capibr.github.io/bibliotecas/pix-copia-e-cola)**
 
@@ -18,8 +22,8 @@ nome, da cidade, do valor e do txid. A mesma API existe em TypeScript, no pacote
 composer require capibr/pix-copia-e-cola
 ```
 
-PHP 8.3 ou mais recente. Sem dependências além de [`capibr/core`](../core) e
-[`capibr/pix`](../pix), que classifica a chave.
+PHP 8.3 ou mais recente. Depende de [`capibr/core`](../core) e [`capibr/pix`](../pix), que
+classifica a chave.
 
 ## Uso
 
@@ -28,19 +32,19 @@ Atalhos estáticos, os mesmos helpers do pacote TypeScript com o sufixo `Value`:
 ```php
 use Capibr\PixCopiaECola\PixCopiaECola;
 
-$codigo = '00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-426655440000'
+$code = '00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-426655440000'
     . '5204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D';
 
-PixCopiaECola::isValidValue($codigo);                       // true
-PixCopiaECola::isValidValue(substr($codigo, 0, -1) . 'E');  // false (CRC errado)
-PixCopiaECola::stripValue("  {$codigo}\n");                 // o código sem os espaços em volta
-PixCopiaECola::formatValue($codigo);                        // o próprio código: o BR Code não tem máscara
+PixCopiaECola::isValidValue($code);                      // true
+PixCopiaECola::isValidValue(substr($code, 0, -1) . 'E'); // false (CRC errado)
+PixCopiaECola::stripValue("  {$code}\n");                // o código sem os espaços em volta
+PixCopiaECola::formatValue($code);                       // o próprio código: o BR Code não tem máscara
 
-$meta = PixCopiaECola::validateValue($codigo)->meta;
+$meta = PixCopiaECola::validateValue($code)->meta;
 $meta?->type;    // 'static'
 $meta?->keyType; // 'evp'
 
-$info = PixCopiaECola::parseValue($codigo);
+$info = PixCopiaECola::parseValue($code);
 $info?->key;          // '123e4567-e12b-12d1-a456-426655440000'
 $info?->merchantName; // 'Fulano de Tal'
 $info?->toArray();    // os mesmos campos do objeto do pacote TypeScript
@@ -64,7 +68,7 @@ Com o objeto você tem listas de permissão e de bloqueio e a versão que lança
 use Capibr\Core\Exceptions\ValidationException;
 use Capibr\PixCopiaECola\PixCopiaECola;
 
-(new PixCopiaECola($codigo))->denyList([$codigo])->validate()->reason; // ReasonCode::Denied
+(new PixCopiaECola($code))->denyList([$code])->validate()->reason; // ReasonCode::Denied
 
 try {
     (new PixCopiaECola('pix'))->validateOrFail();
@@ -76,33 +80,6 @@ try {
 As listas comparam o código sem os espaços em volta. A lista de permissão vence tudo, inclusive o
 CRC, e um valor aceito por ela não traz `meta`. `parse()` lê o código em si e não consulta as
 listas.
-
-## O que é conferido
-
-O BR Code segue o padrão EMV de QR Code apresentado pelo recebedor, como o Banco Central o adota
-para o Pix. Cada campo é um ID de 2 dígitos, um tamanho de 2 dígitos (de 01 a 99, contado em
-caracteres) e o valor. Templates como o 26 e o 62 trazem outros campos dentro do valor.
-
-- O campo `00` vem primeiro, com o valor `01`, e o `63` (CRC) vem por último. Nenhum campo se
-  repete. Os campos `52`, `53`, `58`, `59`, `60` e `62` são obrigatórios.
-- O campo do Pix é o primeiro template entre `26` e `51` com o GUI `br.gov.bcb.pix` (maiúsculas
-  e minúsculas valem). Ele traz a chave (`01`, BR Code estático) ou a URL do payload (`25`, BR
-  Code dinâmico), sem `http://` nem `https://`. Outros templates nessa faixa, de outros arranjos,
-  são aceitos desde que tenham a estrutura de campos.
-- Tamanhos: `00`, `01`, `52`, `53`, `58` e `63` têm tamanho fixo (2, 2, 4, 3, 2 e 4); `54` vai até
-  13 caracteres, `59` (nome) até 25, `60` (cidade) até 15, o `fss` (`26-03`) tem 8 dígitos e o
-  txid (`62-05`) vai até 25. Os limites da chave (77), do `infoAdicional` (72) e da URL (77) já
-  decorrem do template de 99 caracteres com o GUI.
-- Valores: `01` é `11` ou `12`; `52` tem 4 dígitos; `53` é `986` (real); `54` tem só dígitos e no
-  máximo um ponto decimal e não é zero; `58` é `BR`; o CRC tem 4 dígitos hexadecimais; o txid é
-  `***` (sem identificador) ou letras e dígitos; a chave é uma chave Pix válida, sem espaços em
-  volta.
-- O CRC é o CRC16-CCITT-FALSE (polinômio `0x1021`, valor inicial `0xFFFF`) sobre os bytes UTF-8 do
-  código inteiro até `6304`, inclusive. O CRC escrito em minúsculas também é aceito.
-
-Os tamanhos contam caracteres (pontos de código Unicode), como manda o padrão EMV: `SÃO PAULO`
-tem 9. O código que não é UTF-8 válido é `invalid_format`. A validação não busca o payload
-de um código dinâmico nem consulta a chave no DICT.
 
 ## API
 
@@ -151,14 +128,41 @@ Motivos de rejeição, na ordem em que são verificados (as listas vêm antes):
 | `type`    | `static` (com chave) ou `dynamic` (com URL)                                     |
 | `keyType` | O tipo da chave (`cpf`, `cnpj`, `email`, `phone` ou `evp`), ou `null` sem chave |
 
-`parseValue()` devolve um `PixCopiaEColaInfo` com `type`, `pointOfInitiationMethod` (`01`), `key` e `keyType` (`26-01`), `url`
-(`26-25`), `infoAdicional` (`26-02`), `fss` (`26-03`), `merchantCategoryCode` (`52`),
-`transactionCurrency` (`53`), `amount` (`54`, como escrito no código), `countryCode` (`58`),
-`merchantName` (`59`), `merchantCity` (`60`), `postalCode` (`61`), `txid` (`62-05`, `null` quando
-falta ou é `***`) e `crc` (`63`). Um campo ausente vem `null`.
+`parseValue()` devolve um `PixCopiaEColaInfo` com `type`, `pointOfInitiationMethod` (`01`), `key` e
+`keyType` (`26-01`), `url` (`26-25`), `infoAdicional` (`26-02`), `fss` (`26-03`),
+`merchantCategoryCode` (`52`), `transactionCurrency` (`53`), `amount` (`54`, como escrito no
+código), `countryCode` (`58`), `merchantName` (`59`), `merchantCity` (`60`), `postalCode` (`61`),
+`txid` (`62-05`, `null` quando falta ou é `***`) e `crc` (`63`). Um campo ausente vem `null`.
 
 `generate()` serve para dados de teste: a chave é gerada pelo `capibr/pix` e não está no DICT, e o
 recebedor é fictício.
+
+## O que é conferido
+
+O BR Code segue o padrão EMV de QR Code apresentado pelo recebedor, como o Banco Central o adota
+para o Pix. Cada campo é um ID de 2 dígitos, um tamanho de 2 dígitos (de 01 a 99, contado em
+caracteres) e o valor. Templates como o 26 e o 62 trazem outros campos dentro do valor.
+
+- O campo `00` vem primeiro, com o valor `01`, e o `63` (CRC) vem por último. Nenhum campo se
+  repete. Os campos `52`, `53`, `58`, `59`, `60` e `62` são obrigatórios.
+- O campo do Pix é o primeiro template entre `26` e `51` com o GUI `br.gov.bcb.pix` (maiúsculas
+  e minúsculas valem). Ele traz a chave (`01`, BR Code estático) ou a URL do payload (`25`, BR
+  Code dinâmico), sem `http://` nem `https://`. Outros templates nessa faixa, de outros arranjos,
+  são aceitos desde que tenham a estrutura de campos.
+- Tamanhos: `00`, `01`, `52`, `53`, `58` e `63` têm tamanho fixo (2, 2, 4, 3, 2 e 4); `54` vai até
+  13 caracteres, `59` (nome) até 25, `60` (cidade) até 15, o `fss` (`26-03`) tem 8 dígitos e o
+  txid (`62-05`) vai até 25. Os limites da chave (77), do `infoAdicional` (72) e da URL (77) já
+  decorrem do template de 99 caracteres com o GUI.
+- Valores: `01` é `11` ou `12`; `52` tem 4 dígitos; `53` é `986` (real); `54` tem só dígitos e no
+  máximo um ponto decimal e não é zero; `58` é `BR`; o CRC tem 4 dígitos hexadecimais; o txid é
+  `***` (sem identificador) ou letras e dígitos; a chave é uma chave Pix válida, sem espaços em
+  volta.
+- O CRC é o CRC16-CCITT-FALSE (polinômio `0x1021`, valor inicial `0xFFFF`) sobre os bytes UTF-8 do
+  código inteiro até `6304`, inclusive. O CRC escrito em minúsculas também é aceito.
+
+Os tamanhos contam caracteres (pontos de código Unicode), como manda o padrão EMV: `SÃO PAULO`
+tem 9. O código que não é UTF-8 válido é `invalid_format`. A validação não busca o payload
+de um código dinâmico nem consulta a chave no DICT.
 
 ## Fontes
 

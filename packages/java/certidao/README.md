@@ -50,6 +50,8 @@ Certidao.validate("00188301551987100018050000056665").meta().type(); // "birth"
 Com o objeto você tem listas de permissão e de bloqueio e a versão que lança exceção:
 
 ```java
+import io.github.capibr.core.ValidationException;
+
 new Certidao("00188301551987100018050000056665").denyList("001883 01 55 1987 1 00018 050 0000566 65").validate().reason(); // ReasonCode.DENIED
 new Certidao("123").allowList("123").isValid();                                                                            // true
 
@@ -62,6 +64,37 @@ try {
 
 As listas comparam só os dígitos. A lista de permissão vence tudo, inclusive o dígito verificador, e
 um valor aceito por ela não traz `meta`.
+
+## API
+
+| Java                   | TypeScript        | O que faz                                                                                           |
+| ---------------------- | ----------------- | --------------------------------------------------------------------------------------------------- |
+| `Certidao.isValid(v)`  | `isValid(v)`      | `true` quando é uma matrícula válida, com ou sem separadores                                        |
+| `Certidao.validate(v)` | `validate(v)`     | `ValidationResult` com `valid()`, `reason()`, `normalized()` e `meta()` (o tipo em `meta().type()`) |
+| `Certidao.format(v)`   | `format(v)`       | A matrícula não tem máscara: devolve só os dígitos                                                  |
+| `Certidao.strip(v)`    | `strip(v)`        | Tira tudo o que não é dígito de 0 a 9                                                               |
+| `Certidao.generate()`  | `generate()`      | Uma matrícula válida e aleatória, para dados de teste                                               |
+| `new Certidao(v)`      | `new Certidao(v)` | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()`                  |
+
+Motivos de rejeição (`ReasonCode`), na ordem em que são verificados (as listas vêm antes do
+cálculo):
+
+| `reason`          | Quando                                        |
+| ----------------- | --------------------------------------------- |
+| `invalid_format`  | O valor é `null`                              |
+| `denied`          | O valor está na lista de bloqueio             |
+| `wrong_length`    | Não sobram 32 dígitos depois de tirar o resto |
+| `bad_check_digit` | Os dígitos verificadores não batem            |
+
+Não existe sequência reservada: `00000000000000000000000000000000` passa, porque os dígitos
+verificadores de uma base de zeros são zero.
+
+`generate()` serve para dados de teste: um código de cartório aleatório, acervo `01`, serviço `55`,
+um ano de 1976 a 2025, um dos tipos de livro da tabela, livro, folha e termo aleatórios e os dois
+dígitos verificadores. A matrícula passa na validação, mas não aponta para um registro real. Para
+uma sequência repetível, passe uma fonte com semente:
+`RandomSource.useSource(RandomSource.fromUnitInterval(new java.util.Random(42)::nextDouble))` (veja
+o [`capibr-core`](../core)).
 
 ## A matrícula
 
@@ -95,37 +128,6 @@ só os dígitos, igual a `strip()`.
 | 5      | C Auxiliar         | `stillbirth`    |
 | 7      | E                  | `other`         |
 | outro  | (não identificado) | `null`          |
-
-## API
-
-| Java                   | TypeScript        | O que faz                                                                                           |
-| ---------------------- | ----------------- | --------------------------------------------------------------------------------------------------- |
-| `Certidao.isValid(v)`  | `isValid(v)`      | `true` quando é uma matrícula válida, com ou sem separadores                                        |
-| `Certidao.validate(v)` | `validate(v)`     | `ValidationResult` com `valid()`, `reason()`, `normalized()` e `meta()` (o tipo em `meta().type()`) |
-| `Certidao.format(v)`   | `format(v)`       | A matrícula não tem máscara: devolve só os dígitos                                                  |
-| `Certidao.strip(v)`    | `strip(v)`        | Tira tudo o que não é dígito de 0 a 9                                                               |
-| `Certidao.generate()`  | `generate()`      | Uma matrícula válida e aleatória, para dados de teste                                               |
-| `new Certidao(v)`      | `new Certidao(v)` | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()`                  |
-
-Motivos de rejeição (`ReasonCode`), na ordem em que são verificados (as listas vêm antes do
-cálculo):
-
-| `reason`          | Quando                                        |
-| ----------------- | --------------------------------------------- |
-| `invalid_format`  | O valor é `null`                              |
-| `denied`          | O valor está na lista de bloqueio             |
-| `wrong_length`    | Não sobram 32 dígitos depois de tirar o resto |
-| `bad_check_digit` | Os dígitos verificadores não batem            |
-
-Não existe sequência reservada: `00000000000000000000000000000000` passa, porque os dígitos
-verificadores de uma base de zeros são zero.
-
-`generate()` serve para dados de teste: um código de cartório aleatório, acervo `01`, serviço `55`,
-um ano de 1976 a 2025, um dos tipos de livro da tabela, livro, folha e termo aleatórios e os dois
-dígitos verificadores. A matrícula passa na validação, mas não aponta para um registro real. Para
-uma sequência repetível, passe uma fonte com semente:
-`RandomSource.useSource(RandomSource.fromUnitInterval(new java.util.Random(42)::nextDouble))` (veja
-o [`capibr-core`](../core)).
 
 ## Licença
 

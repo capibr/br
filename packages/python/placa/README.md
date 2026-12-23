@@ -5,9 +5,10 @@
 Validação, formatação e geração de placas de veículos para Python, nos dois modelos em uso: o
 Mercosul (`BRA1A23`, três letras, um número, uma letra e dois números) e o antigo, cinza
 (`ABC-1234`, três letras e quatro números). Funciona offline e informa qual dos dois modelos a placa
-usa. A mesma API existe em TypeScript, no pacote
-[`@capibr/placa`](https://github.com/capibr/br/tree/main/packages/js/placa), e em PHP, no pacote
-[`capibr/placa`](https://github.com/capibr/br/tree/main/packages/php/placa).
+usa. A mesma API existe em TypeScript
+([`@capibr/placa`](https://github.com/capibr/br/tree/main/packages/js/placa)), em PHP
+([`capibr/placa`](https://github.com/capibr/br/tree/main/packages/php/placa)) e em Java
+([`capibr-placa`](https://github.com/capibr/br/tree/main/packages/java/placa)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/placa](https://capibr.github.io/bibliotecas/placa)**
 
@@ -78,7 +79,7 @@ Motivos de rejeição (`ReasonCode`), na ordem em que são verificados (as lista
 `meta.pattern` traz o padrão da placa válida: `'mercosul'` ou `'old'` (padrão antigo).
 
 Só as letras sem acento (`a-z`) viram maiúsculas; qualquer outro caractere, inclusive letras com
-acento e caracteres fora do ASCII, é descartado, do mesmo jeito em TypeScript, em PHP e em Python.
+acento e caracteres fora do ASCII, é descartado, do mesmo jeito em todas as linguagens.
 
 `generate()` serve para dados de teste: as placas passam na validação, mas são aleatórias e podem
 coincidir com a placa de um veículo real. Para uma sequência repetível, passe uma fonte com semente:

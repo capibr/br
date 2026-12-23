@@ -11,6 +11,10 @@ mesmos dados em Java, TypeScript, PHP e Python. A mesma API existe em TypeScript
 
 **Documentação completa: [capibr.github.io/bibliotecas/gerador](https://capibr.github.io/bibliotecas/gerador)**
 
+> Os dados são fictícios e servem só para testes, exemplos e desenvolvimento. Um número gerado
+> pode coincidir com o de uma pessoa ou empresa real: não use os dados para se passar por
+> ninguém nem em cadastros reais.
+
 ## Instalação
 
 Maven:
@@ -39,6 +43,7 @@ Java 17 ou mais recente. Depende de [`capibr-core`](../core) e dos pacotes de do
 ```java
 import io.github.capibr.cartao.CardBrand;
 import io.github.capibr.gerador.*;
+import java.util.List;
 
 Pessoa p = Gerador.pessoa(
         PessoaOptions.defaults().withSeed(100).withReferenceDate("2026-12-23").withSex(Sex.F));
@@ -54,7 +59,7 @@ Veiculo v = Gerador.veiculo(VeiculoOptions.defaults().withOldPlate(true));
 CartaoTeste c = Gerador.cartao(CartaoOptions.defaults().withBrand(CardBrand.ELO));
 
 // Várias chamadas na mesma sequência:
-List<Object> dados = Gerador.withSeed(1, () -> List.of(Gerador.pessoa(), Gerador.empresa()));
+List<Object> records = Gerador.withSeed(1, () -> List.of(Gerador.pessoa(), Gerador.empresa()));
 ```
 
 ## API

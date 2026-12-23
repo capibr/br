@@ -2,11 +2,13 @@
 
 # @capibr/pix
 
-Validação e geração de chaves PIX para TypeScript e JavaScript: CPF, CNPJ, e-mail, telefone e
-chave aleatória (EVP). Funciona offline: descobre o tipo da chave pelo formato, confere o dígito
-verificador das chaves CPF e CNPJ e devolve o tipo em `meta.keyType`. Não consulta o DICT do
-Banco Central, então não diz se a chave está cadastrada. A mesma API existe em PHP, no pacote
-[`capibr/pix`](https://github.com/capibr/br/tree/main/packages/php/pix).
+Validação e geração de chaves PIX para TypeScript e JavaScript: CPF, CNPJ, e-mail, telefone e chave
+aleatória (EVP). Funciona offline: descobre o tipo da chave pelo formato, confere o dígito
+verificador das chaves CPF e CNPJ e devolve o tipo em `meta.keyType`. Não consulta o DICT do Banco
+Central, então não diz se a chave está cadastrada. A mesma API existe em PHP
+([`capibr/pix`](https://github.com/capibr/br/tree/main/packages/php/pix)), em Python
+([`capibr-pix`](https://github.com/capibr/br/tree/main/packages/python/pix)) e em Java
+([`capibr-pix`](https://github.com/capibr/br/tree/main/packages/java/pix)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/pix](https://capibr.github.io/bibliotecas/pix)**
 
@@ -37,7 +39,7 @@ validate('529.982.247-25');
 // { valid: false, reason: 'invalid_format', normalized: '529.982.247-25', meta: null }
 
 generate(); // uma chave aleatória (EVP)
-generate('email'); // 'pix12345678@example.com'
+generate('email'); // como 'pix12345678@example.com'
 generate('phone'); // '+55' + DDD + celular
 ```
 
@@ -56,6 +58,17 @@ try {
     }
 }
 ```
+
+## API
+
+| Função ou método         | Devolve            | O que faz                                                                          |
+| ------------------------ | ------------------ | ---------------------------------------------------------------------------------- |
+| `isValid(value)`         | `boolean`          | `true` quando é uma chave PIX válida de algum dos cinco tipos                      |
+| `validate(value)`        | `ValidationResult` | `{ valid, reason, normalized, meta }`, com o tipo em `meta.keyType`                |
+| `format(value)`          | `string`           | A chave sem os espaços em volta (não há máscara)                                   |
+| `strip(value)`           | `string`           | A chave sem os espaços em volta                                                    |
+| `generate(type = 'evp')` | `string`           | Uma chave válida do tipo pedido (`cpf`, `cnpj`, `email`, `phone` ou `evp`)         |
+| `new Pix(value)`         | `Pix`              | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()` |
 
 ## Tipos de chave
 
@@ -83,7 +96,7 @@ Motivos de rejeição, na ordem em que são verificados (as listas vêm antes do
 | `invalid_format`  | O formato não é de nenhum dos cinco tipos                |
 | `bad_check_digit` | Tem 11 ou 14 dígitos, mas não é um CPF ou um CNPJ válido |
 
-Algumas decisões de formato, iguais nas duas linguagens:
+Algumas decisões de formato, iguais em todas as linguagens:
 
 - CPF e CNPJ entram só com dígitos, como o DICT guarda: `'529.982.247-25'` é `invalid_format`. Um
   CPF ou CNPJ com todos os dígitos iguais é `bad_check_digit`.
@@ -95,17 +108,6 @@ Algumas decisões de formato, iguais nas duas linguagens:
 cadastradas no DICT: CPF e CNPJ sem máscara, e-mail no domínio reservado `example.com`, telefone
 celular brasileiro (`+55`, um DDD que existe e 9 dígitos começando por 9) e UUID versão 4 em
 minúsculas. Um tipo desconhecido lança `RangeError`.
-
-## API
-
-| Função ou método         | Devolve            | O que faz                                                                          |
-| ------------------------ | ------------------ | ---------------------------------------------------------------------------------- |
-| `isValid(value)`         | `boolean`          | `true` quando é uma chave PIX válida de algum dos cinco tipos                      |
-| `validate(value)`        | `ValidationResult` | `{ valid, reason, normalized, meta }`, com o tipo em `meta.keyType`                |
-| `format(value)`          | `string`           | A chave sem os espaços em volta (não há máscara)                                   |
-| `strip(value)`           | `string`           | A chave sem os espaços em volta                                                    |
-| `generate(type = 'evp')` | `string`           | Uma chave válida do tipo pedido (`cpf`, `cnpj`, `email`, `phone` ou `evp`)         |
-| `new Pix(value)`         | `Pix`              | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()` |
 
 ## Licença
 

@@ -2,11 +2,13 @@
 
 # @capibr/cns
 
-Validação, formatação e geração de CNS (Cartão Nacional de Saúde, o cartão do SUS) para
-TypeScript e JavaScript. Funciona offline e segue a rotina de validação do Ministério da Saúde:
-o cartão definitivo (começa com 1 ou 2) é montado a partir de um PIS, e o provisório (começa com
-7, 8 ou 9) precisa ter a soma ponderada divisível por 11. A mesma API existe em PHP, no pacote
-[`capibr/cns`](https://github.com/capibr/br/tree/main/packages/php/cns).
+Validação, formatação e geração de CNS (Cartão Nacional de Saúde, o cartão do SUS) para TypeScript e
+JavaScript. Funciona offline e segue a rotina de validação do Ministério da Saúde: o cartão
+definitivo (começa com 1 ou 2) é montado a partir de um PIS, e o provisório (começa com 7, 8 ou 9)
+precisa ter a soma ponderada divisível por 11. A mesma API existe em PHP
+([`capibr/cns`](https://github.com/capibr/br/tree/main/packages/php/cns)), em Python
+([`capibr-cns`](https://github.com/capibr/br/tree/main/packages/python/cns)) e em Java
+([`capibr-cns`](https://github.com/capibr/br/tree/main/packages/java/cns)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/cns](https://capibr.github.io/bibliotecas/cns)**
 

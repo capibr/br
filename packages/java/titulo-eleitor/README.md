@@ -54,6 +54,8 @@ result.reason();                         // ReasonCode.UNKNOWN_UF (code() é "un
 Com o objeto você tem listas de permissão e de bloqueio e a versão que lança exceção:
 
 ```java
+import io.github.capibr.core.ValidationException;
+
 new TituloEleitor("123456781295").denyList("1234 5678 1295").validate().reason(); // ReasonCode.DENIED
 new TituloEleitor("111111111111").allowList("111111111111").isValid();            // true
 

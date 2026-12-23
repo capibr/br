@@ -10,7 +10,7 @@ acesso da NF-e e agência e conta bancária, além de pessoa, empresa e veículo
 `$faker->seed()` os torna reproduzíveis. O equivalente em TypeScript é o
 [`@capibr/faker`](https://github.com/capibr/br/tree/main/packages/js/faker). Funciona offline.
 
-**Documentação completa: [capibr.github.io/bibliotecas/faker](https://capibr.github.io/bibliotecas/faker)**
+**Documentação: [capibr.github.io](https://capibr.github.io)**
 
 > Os dados são fictícios e servem só para testes, exemplos e desenvolvimento. Um número gerado
 > pode coincidir com o de uma pessoa ou empresa real: não use os dados para se passar por
@@ -56,7 +56,7 @@ Adicionado depois dos providers do locale `pt_BR`, o `cpf()` e o `cnpj()` deste 
 lugar dos do Faker: saem sem máscara por padrão, como em todos os pacotes Capibr, e passam no
 validador do Capibr (o CNPJ pode ser alfanumérico).
 
-## Métodos
+## API
 
 | Método            | Argumentos                                                            | Devolve                                                |
 | ----------------- | --------------------------------------------------------------------- | ------------------------------------------------------ |
@@ -109,7 +109,7 @@ $faker->withFaker(fn () => Rg::generate()); // sempre o mesmo RG para a semente 
 
 O gerador do Faker (o Mersenne Twister do PHP) não é criptográfico: serve para dados de teste,
 não para segredos. A semente do Faker não é a semente do `capibr/gerador`:
-`Gerador::pessoa(seed: 42)` dá o mesmo resultado em PHP e em TypeScript, enquanto aqui cada
+`Gerador::pessoa(seed: 42)` dá o mesmo resultado em todas as linguagens, enquanto aqui cada
 linguagem segue o gerador do seu Faker, e os valores diferem entre elas.
 
 ## Licença

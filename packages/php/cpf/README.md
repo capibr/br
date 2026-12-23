@@ -2,10 +2,12 @@
 
 # capibr/cpf
 
-Validação, formatação e geração de CPF (Cadastro de Pessoas Físicas) para PHP. Funciona
-offline: confere o tamanho, as sequências reservadas (`111.111.111-11`) e os dois dígitos
-verificadores (módulo 11), e informa a região fiscal pelo nono dígito. A mesma API existe em
-TypeScript, no pacote [`@capibr/cpf`](https://github.com/capibr/br/tree/main/packages/js/cpf).
+Validação, formatação e geração de CPF (Cadastro de Pessoas Físicas) para PHP. Funciona offline:
+confere o tamanho, as sequências reservadas (`111.111.111-11`) e os dois dígitos verificadores
+(módulo 11), e informa a região fiscal pelo nono dígito. A mesma API existe em TypeScript
+([`@capibr/cpf`](https://github.com/capibr/br/tree/main/packages/js/cpf)), em Python
+([`capibr-cpf`](https://github.com/capibr/br/tree/main/packages/python/cpf)) e em Java
+([`capibr-cpf`](https://github.com/capibr/br/tree/main/packages/java/cpf)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/cpf](https://capibr.github.io/bibliotecas/cpf)**
 
@@ -70,7 +72,8 @@ de permissão vence tudo, inclusive o dígito verificador, e um valor aceito por
 | `Cpf::generate($formatted = false)` | `generate(f)` | Um CPF válido e aleatório, para dados de teste                                           |
 | `new Cpf($v)`                       | `new Cpf(v)`  | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()`       |
 
-Motivos de rejeição (`Capibr\Core\Contracts\ReasonCode`), na ordem em que são verificados (as listas vêm antes do cálculo):
+Motivos de rejeição (`Capibr\Core\Contracts\ReasonCode`), na ordem em que são verificados (as listas
+vêm antes do cálculo):
 
 | `reason`          | Quando                                                         |
 | ----------------- | -------------------------------------------------------------- |

@@ -2,10 +2,12 @@
 
 # @capibr/ddd
 
-Os códigos DDD (Códigos Nacionais) do Brasil para TypeScript e JavaScript, pela tabela da
-Anatel: os 67 códigos em vigor, o estado de cada um e municípios atendidos por ele. Funciona
-offline, com a tabela embutida no pacote. A mesma API existe em PHP, no pacote
-[`capibr/ddd`](https://github.com/capibr/br/tree/main/packages/php/ddd).
+Os códigos DDD (Códigos Nacionais) do Brasil para TypeScript e JavaScript, pela tabela da Anatel: os
+67 códigos em vigor, o estado de cada um e municípios atendidos por ele. Funciona offline, com a
+tabela embutida no pacote. A mesma API existe em PHP
+([`capibr/ddd`](https://github.com/capibr/br/tree/main/packages/php/ddd)), em Python
+([`capibr-ddd`](https://github.com/capibr/br/tree/main/packages/python/ddd)) e em Java
+([`capibr-ddd`](https://github.com/capibr/br/tree/main/packages/java/ddd)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/ddd](https://capibr.github.io/bibliotecas/ddd)**
 

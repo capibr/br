@@ -3,9 +3,10 @@
 # capibr-rg
 
 Validação, formatação e geração de RG (carteira de identidade) e da Carteira de Identidade Nacional
-(CIN), que usa o número do CPF, para Python. A mesma API existe em TypeScript, no pacote
-[`@capibr/rg`](https://github.com/capibr/br/tree/main/packages/js/rg), e em PHP, no pacote
-[`capibr/rg`](https://github.com/capibr/br/tree/main/packages/php/rg).
+(CIN), que usa o número do CPF, para Python. A mesma API existe em TypeScript
+([`@capibr/rg`](https://github.com/capibr/br/tree/main/packages/js/rg)), em PHP
+([`capibr/rg`](https://github.com/capibr/br/tree/main/packages/php/rg)) e em Java
+([`capibr-rg`](https://github.com/capibr/br/tree/main/packages/java/rg)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/rg](https://capibr.github.io/bibliotecas/rg)**
 
@@ -15,7 +16,8 @@ Validação, formatação e geração de RG (carteira de identidade) e da Cartei
 pip install capibr-rg
 ```
 
-Python 3.10 ou mais recente. Depende de [`capibr-core`](../core) e [`capibr-cpf`](../cpf). O pacote traz tipos (`py.typed`).
+Python 3.10 ou mais recente. Depende de [`capibr-core`](../core) e [`capibr-cpf`](../cpf). O pacote
+traz tipos (`py.typed`).
 
 ## Uso
 
@@ -44,6 +46,21 @@ rg.generate(cin=True, formatted=True)  # um CPF com máscara
 | `Rg(v, uf=None, cin=False)`            | `new Rg(v, options)`   | Mesmo comportamento, com `allow_list()`, `deny_list()`, `validate_or_fail()` |
 
 `format()` e `strip()` não recebem `uf`, que em TypeScript e PHP eles aceitam e ignoram.
+
+Motivos de rejeição, na ordem em que são verificados (as listas vêm antes):
+
+| `reason`          | Quando                                                         |
+| ----------------- | -------------------------------------------------------------- |
+| `invalid_format`  | O valor não é `str` (por exemplo `None`)                       |
+| `denied`          | O valor está na lista de bloqueio                              |
+| `invalid_format`  | RG com caractere que não é dígito, ou `X` fora do fim          |
+| `wrong_length`    | RG com menos de 5 ou mais de 14 caracteres; CIN sem 11 dígitos |
+| `known_invalid`   | CIN com os 11 dígitos iguais                                   |
+| `bad_check_digit` | CIN com os dígitos verificadores do CPF errados                |
+| `unknown_uf`      | `uf` não é sigla de estado                                     |
+
+Os números gerados servem para testes: um RG gerado é só formato (nenhum dígito verificador
+de estado é calculado), e uma CIN gerada pode coincidir com o CPF de uma pessoa real.
 
 ## O que é conferido, e o que não é
 

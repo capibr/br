@@ -4,10 +4,12 @@
 
 Validação e geração da matrícula das certidões do registro civil (nascimento, casamento e óbito)
 para TypeScript e JavaScript. A matrícula é o número nacional de 32 dígitos que o CNJ adotou no
-Provimento 63/2017 (hoje consolidado no Provimento 149/2023). Funciona offline: confere o tamanho
-e os dois dígitos verificadores, e informa o tipo de certidão pelo dígito do tipo de livro. Não
-consulta a CRC Nacional, então não diz se o registro existe. A mesma API existe em PHP, no pacote
-[`capibr/certidao`](https://github.com/capibr/br/tree/main/packages/php/certidao).
+Provimento 63/2017 (hoje consolidado no Provimento 149/2023). Funciona offline: confere o tamanho e
+os dois dígitos verificadores, e informa o tipo de certidão pelo dígito do tipo de livro. Não
+consulta a CRC Nacional, então não diz se o registro existe. A mesma API existe em PHP
+([`capibr/certidao`](https://github.com/capibr/br/tree/main/packages/php/certidao)), em Python
+([`capibr-certidao`](https://github.com/capibr/br/tree/main/packages/python/certidao)) e em Java
+([`capibr-certidao`](https://github.com/capibr/br/tree/main/packages/java/certidao)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/certidao](https://capibr.github.io/bibliotecas/certidao)**
 
@@ -59,6 +61,17 @@ try {
 As listas comparam só os dígitos. A lista de permissão vence tudo, inclusive o dígito
 verificador, e um valor aceito por ela não traz `meta`.
 
+## API
+
+| Função ou método      | Devolve            | O que faz                                                                          |
+| --------------------- | ------------------ | ---------------------------------------------------------------------------------- |
+| `isValid(value)`      | `boolean`          | `true` quando é uma matrícula válida, com ou sem separadores                       |
+| `validate(value)`     | `ValidationResult` | `{ valid, reason, normalized, meta }`, com o tipo de certidão em `meta.type`       |
+| `format(value)`       | `string`           | Só os dígitos (a matrícula não tem máscara)                                        |
+| `strip(value)`        | `string`           | Tira tudo o que não é dígito                                                       |
+| `generate()`          | `string`           | Uma matrícula válida e aleatória, para dados de teste                              |
+| `new Certidao(value)` | `Certidao`         | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()` |
+
 ## A matrícula
 
 São 32 dígitos, nesta ordem:
@@ -108,17 +121,6 @@ verificadores de uma base de zeros são zero.
 `55`, um ano de 1976 a 2025, um dos tipos de livro da tabela, livro, folha e termo aleatórios e
 os dois dígitos verificadores. A matrícula passa na validação, mas não aponta para um registro
 real.
-
-## API
-
-| Função ou método      | Devolve            | O que faz                                                                          |
-| --------------------- | ------------------ | ---------------------------------------------------------------------------------- |
-| `isValid(value)`      | `boolean`          | `true` quando é uma matrícula válida, com ou sem separadores                       |
-| `validate(value)`     | `ValidationResult` | `{ valid, reason, normalized, meta }`, com o tipo de certidão em `meta.type`       |
-| `format(value)`       | `string`           | Só os dígitos (a matrícula não tem máscara)                                        |
-| `strip(value)`        | `string`           | Tira tudo o que não é dígito                                                       |
-| `generate()`          | `string`           | Uma matrícula válida e aleatória, para dados de teste                              |
-| `new Certidao(value)` | `Certidao`         | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()` |
 
 ## Licença
 

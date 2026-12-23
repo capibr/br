@@ -68,6 +68,21 @@ trocado; `format()` e `strip()` ignoram a UF, como no TypeScript. `RgInfo` é um
 (o enum `RgType`, `RG` ou `CIN`, com `code()` igual ao texto do TypeScript), `uf` e `checked`;
 `toMap()` dá os nomes e os valores do TypeScript.
 
+Motivos de rejeição, na ordem em que são verificados (as listas vêm antes):
+
+| `reason`          | Quando                                                         |
+| ----------------- | -------------------------------------------------------------- |
+| `invalid_format`  | O valor é `null`                                               |
+| `denied`          | O valor está na lista de bloqueio                              |
+| `invalid_format`  | RG com caractere que não é dígito, ou `X` fora do fim          |
+| `wrong_length`    | RG com menos de 5 ou mais de 14 caracteres; CIN sem 11 dígitos |
+| `known_invalid`   | CIN com os 11 dígitos iguais                                   |
+| `bad_check_digit` | CIN com os dígitos verificadores do CPF errados                |
+| `unknown_uf`      | `uf` não é sigla de estado                                     |
+
+Os números gerados servem para testes: um RG gerado é só formato (nenhum dígito verificador
+de estado é calculado), e uma CIN gerada pode coincidir com o CPF de uma pessoa real.
+
 ## O que é conferido, e o que não é
 
 Leia esta parte antes de usar o pacote.

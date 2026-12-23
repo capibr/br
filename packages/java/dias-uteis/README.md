@@ -29,7 +29,7 @@ Gradle:
 implementation("io.github.capibr:capibr-dias-uteis:0.1.0")
 ```
 
-Java 17 ou mais recente. Depende só de [`capibr-feriados`](../feriados). O jar é o módulo
+Java 17 ou mais recente. Sem dependências além de [`capibr-feriados`](../feriados). O jar é o módulo
 `io.github.capibr.diasuteis`.
 
 ## Uso

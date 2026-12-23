@@ -2,10 +2,12 @@
 
 # @capibr/ie
 
-Validação e geração de Inscrição Estadual (IE) dos 27 estados para TypeScript e JavaScript.
-Funciona offline: cada estado tem a sua regra (quantidade de dígitos, dígitos iniciais fixos e
-cálculo dos dígitos verificadores), escolhida pela UF que você informa. A mesma API existe em
-PHP, no pacote [`capibr/ie`](https://github.com/capibr/br/tree/main/packages/php/ie).
+Validação e geração de Inscrição Estadual (IE) dos 27 estados para TypeScript e JavaScript. Funciona
+offline: cada estado tem a sua regra (quantidade de dígitos, dígitos iniciais fixos e cálculo dos
+dígitos verificadores), escolhida pela UF que você informa. A mesma API existe em PHP
+([`capibr/ie`](https://github.com/capibr/br/tree/main/packages/php/ie)), em Python
+([`capibr-ie`](https://github.com/capibr/br/tree/main/packages/python/ie)) e em Java
+([`capibr-ie`](https://github.com/capibr/br/tree/main/packages/java/ie)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/ie](https://capibr.github.io/bibliotecas/ie)**
 

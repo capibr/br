@@ -52,6 +52,8 @@ Placa.validate("BRA1A23").meta().pattern();  // "mercosul"
 Com o objeto você tem listas de permissão e de bloqueio e a versão que lança exceção:
 
 ```java
+import io.github.capibr.core.ValidationException;
+
 new Placa("ABC-1234").denyList("abc1234").validate().reason(); // ReasonCode.DENIED
 new Placa("1234567").allowList("1234567").isValid();           // true
 
@@ -89,8 +91,7 @@ Motivos de rejeição (`ReasonCode`), na ordem em que são verificados (as lista
 `meta().pattern()` traz o padrão da placa válida: `"mercosul"` ou `"old"` (padrão antigo).
 
 Só as letras sem acento (`a-z`) viram maiúsculas; qualquer outro caractere, inclusive letras com
-acento e caracteres fora do ASCII, é descartado, do mesmo jeito em TypeScript, em PHP, em Python e
-em Java.
+acento e caracteres fora do ASCII, é descartado, do mesmo jeito em todas as linguagens.
 
 `generate()` serve para dados de teste: as placas passam na validação, mas são aleatórias e podem
 coincidir com a placa de um veículo real. Para uma sequência repetível, passe uma fonte com semente:

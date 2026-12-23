@@ -53,6 +53,8 @@ Pix.validate("550e8400-e29b-41d4-a716-446655440000").meta().keyType(); // "evp"
 Com o objeto você tem listas de permissão e de bloqueio e a versão que lança exceção:
 
 ```java
+import io.github.capibr.core.ValidationException;
+
 new Pix("pix@bcb.gov.br").denyList(" pix@bcb.gov.br ").validate().reason(); // ReasonCode.DENIED
 new Pix("abc").allowList("abc").isValid();                                  // true
 
@@ -65,23 +67,6 @@ try {
 
 As listas comparam a chave sem os espaços em volta. A lista de permissão vence tudo, e um valor
 aceito por ela não traz `meta`.
-
-## Tipos de chave
-
-O tipo vem do formato, nesta ordem:
-
-| `meta().keyType()` | Formato aceito                                                                                     |
-| ------------------ | -------------------------------------------------------------------------------------------------- |
-| `phone`            | Começa com `+`: formato E.164, `+` e de 3 a 15 dígitos, o primeiro diferente de zero               |
-| `email`            | Tem `@`: `algo@algo.algo`, sem outro `@` nem espaço, com até 77 bytes                              |
-| `evp`              | Chave aleatória: um UUID `8-4-4-4-12` em hexadecimal, maiúsculas ou minúsculas, de qualquer versão |
-| `cpf`              | Exatamente 11 dígitos, sem máscara, com dígito verificador válido                                  |
-| `cnpj`             | Exatamente 14 dígitos, sem máscara, com dígito verificador válido                                  |
-
-A chave é comparada como foi digitada, sem os espaços em volta: tiram-se do começo e do fim o
-espaço, a tabulação, a quebra de linha (`\n` e `\r`), o NUL e a tabulação vertical, os mesmos
-caracteres que o `trim()` do PHP tira (o `strip()` e o `trim()` de `String` tiram outros). A chave
-não tem máscara, então `format()` devolve o mesmo que `strip()`.
 
 ## API
 
@@ -105,7 +90,7 @@ formato):
 | `invalid_format`  | O formato não é de nenhum dos cinco tipos                |
 | `bad_check_digit` | Tem 11 ou 14 dígitos, mas não é um CPF ou um CNPJ válido |
 
-Algumas decisões de formato, iguais nas quatro linguagens:
+Algumas decisões de formato, iguais em todas as linguagens:
 
 - CPF e CNPJ entram só com dígitos, como o DICT guarda: `"529.982.247-25"` é `invalid_format`. Um
   CPF ou CNPJ com todos os dígitos iguais é `bad_check_digit`.
@@ -120,6 +105,23 @@ minúsculas. Um tipo `null` lança `IllegalArgumentException`. Para uma sequênc
 fonte com semente:
 `RandomSource.useSource(RandomSource.fromUnitInterval(new java.util.Random(42)::nextDouble))` (veja
 o [`capibr-core`](../core)).
+
+## Tipos de chave
+
+O tipo vem do formato, nesta ordem:
+
+| `meta().keyType()` | Formato aceito                                                                                     |
+| ------------------ | -------------------------------------------------------------------------------------------------- |
+| `phone`            | Começa com `+`: formato E.164, `+` e de 3 a 15 dígitos, o primeiro diferente de zero               |
+| `email`            | Tem `@`: `algo@algo.algo`, sem outro `@` nem espaço, com até 77 bytes                              |
+| `evp`              | Chave aleatória: um UUID `8-4-4-4-12` em hexadecimal, maiúsculas ou minúsculas, de qualquer versão |
+| `cpf`              | Exatamente 11 dígitos, sem máscara, com dígito verificador válido                                  |
+| `cnpj`             | Exatamente 14 dígitos, sem máscara, com dígito verificador válido                                  |
+
+A chave é comparada como foi digitada, sem os espaços em volta: tiram-se do começo e do fim o
+espaço, a tabulação, a quebra de linha (`\n` e `\r`), o NUL e a tabulação vertical, os mesmos
+caracteres que o `trim()` do PHP tira (o `strip()` e o `trim()` de `String` tiram outros). A chave
+não tem máscara, então `format()` devolve o mesmo que `strip()`.
 
 ## Licença
 

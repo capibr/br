@@ -7,9 +7,10 @@ código de barras de 44 dígitos e linha digitável de 47) e o **boleto de arrec
 consumo, tributos e convênios, código de barras de 44 dígitos começando com 8 e linha digitável de
 48). Funciona offline: confere o tamanho, os dígitos verificadores de cada campo e o dígito
 verificador geral, converte a linha digitável em código de barras e vice-versa e informa banco,
-vencimento, valor e segmento. A mesma API existe em TypeScript, no pacote
-[`@capibr/boleto`](https://github.com/capibr/br/tree/main/packages/js/boleto), e em PHP, no pacote
-[`capibr/boleto`](https://github.com/capibr/br/tree/main/packages/php/boleto).
+vencimento, valor e segmento. A mesma API existe em TypeScript
+([`@capibr/boleto`](https://github.com/capibr/br/tree/main/packages/js/boleto)), em PHP
+([`capibr/boleto`](https://github.com/capibr/br/tree/main/packages/php/boleto)) e em Java
+([`capibr-boleto`](https://github.com/capibr/br/tree/main/packages/java/boleto)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/boleto](https://capibr.github.io/bibliotecas/boleto)**
 
@@ -19,7 +20,8 @@ vencimento, valor e segmento. A mesma API existe em TypeScript, no pacote
 pip install capibr-boleto
 ```
 
-Python 3.10 ou mais recente. Depende só de [`capibr-core`](../core). O pacote traz tipos (`py.typed`).
+Python 3.10 ou mais recente. Sem dependências além de [`capibr-core`](../core). O pacote traz tipos
+(`py.typed`).
 
 ## Uso
 
@@ -47,8 +49,8 @@ Com o objeto você tem listas de permissão e de bloqueio e a versão que lança
 ```python
 from capibr.boleto import Boleto, ValidationError
 
-linha = "03399.02827 03356.661243 57800.201014 8 20460000027371"
-Boleto(linha).deny_list([linha]).validate().reason  # ReasonCode.DENIED
+line = "03399.02827 03356.661243 57800.201014 8 20460000027371"
+Boleto(line).deny_list([line]).validate().reason  # ReasonCode.DENIED
 
 try:
     Boleto("123").validate_or_fail()
@@ -79,6 +81,19 @@ consultam as listas.
 `value_identifier`, `free_field`); `due_date` é um `datetime.date` (ou `None`), e `to_dict()` dá os
 nomes e os valores do TypeScript. Um tipo desconhecido em `generate()` lança `ValueError`.
 
+Motivos de rejeição, na ordem em que são verificados (as listas vêm antes do cálculo):
+
+| `reason`          | Quando                                                                                                                                                      |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `invalid_format`  | O valor não é `str` (por exemplo `None`)                                                                                                                    |
+| `denied`          | O valor está na lista de bloqueio                                                                                                                           |
+| `wrong_length`    | Não sobram 44, 47 ou 48 dígitos                                                                                                                             |
+| `invalid_format`  | Arrecadação com segmento `0` ou `8`, identificação do valor fora de `6` a `9`, linha de 48 dígitos que não começa com `8` ou linha de 47 que começa com `8` |
+| `bad_check_digit` | Um dígito verificador de campo ou o dígito verificador geral não bate                                                                                       |
+
+`generate()` serve para dados de teste: os boletos passam na validação, mas os números são
+aleatórios (sem fonte criptográfica) e não correspondem a cobrança nenhuma.
+
 ## Boleto bancário
 
 O código de barras tem 44 dígitos: banco (3), moeda (1, `9` é o real), dígito verificador geral
@@ -87,11 +102,11 @@ tem 47 dígitos em cinco campos: os três primeiros levam o banco, a moeda e o c
 com o seu dígito verificador (módulo 10); o quarto é o dígito verificador geral (módulo 11, pesos
 de 2 a 9, e `1` quando o resultado é 0, 10 ou 11); o quinto é o fator de vencimento e o valor.
 
-O **fator de vencimento** conta os dias desde 07/10/1997 e chegou a 9999 em 21/02/2025. A partir
-de 22/02/2025 ele voltou a 1000 e segue somando um por dia. `parse()` lê o fator nesse ciclo novo:
+O **fator de vencimento** conta os dias desde 07/10/1997 e chegou a 9999 em 21/02/2025. A partir de
+22/02/2025 ele voltou a 1000 e segue somando um por dia. `parse()` lê o fator nesse ciclo novo:
 `1000` é 22/02/2025 e `9999` é 13/10/2049. Um fator abaixo de 1000 (`0000` é um boleto sem
-vencimento) dá `due_date` igual a `None`. Um boleto antigo, vencido antes de 22/02/2025, tem o mesmo fator
-de uma data do ciclo novo; o fator vem em `due_factor` para quem precisar fazer outra conta.
+vencimento) dá `due_date` igual a `None`. Um boleto antigo, vencido antes de 22/02/2025, tem o mesmo
+fator de uma data do ciclo novo; o fator vem em `due_factor` para quem precisar fazer outra conta.
 
 ## Boleto de arrecadação
 

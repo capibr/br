@@ -4,9 +4,10 @@
 
 Validação e geração de Inscrição Estadual (IE) dos 27 estados para Python. Funciona offline: cada
 estado tem a sua regra (quantidade de dígitos, dígitos iniciais fixos e cálculo dos dígitos
-verificadores), escolhida pela UF que você informa. A mesma API existe em TypeScript, no pacote
-[`@capibr/ie`](https://github.com/capibr/br/tree/main/packages/js/ie), e em PHP, no pacote
-[`capibr/ie`](https://github.com/capibr/br/tree/main/packages/php/ie).
+verificadores), escolhida pela UF que você informa. A mesma API existe em TypeScript
+([`@capibr/ie`](https://github.com/capibr/br/tree/main/packages/js/ie)), em PHP
+([`capibr/ie`](https://github.com/capibr/br/tree/main/packages/php/ie)) e em Java
+([`capibr-ie`](https://github.com/capibr/br/tree/main/packages/java/ie)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/ie](https://capibr.github.io/bibliotecas/ie)**
 

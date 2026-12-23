@@ -2,12 +2,14 @@
 
 # capibr/core
 
-Base compartilhada dos pacotes Capibr para PHP. Você só precisa dela diretamente para escrever
-um validador novo; os pacotes de documento (como [`capibr/cpf`](../cpf)) já a instalam como
-dependência. A mesma base existe em TypeScript, no pacote
-[`@capibr/core`](https://github.com/capibr/br/tree/main/packages/js/core).
+Base compartilhada dos pacotes Capibr para PHP. Você só precisa dela diretamente para escrever um
+validador novo; os pacotes de documento (como [`capibr/cpf`](../cpf)) já a instalam como
+dependência. A mesma base existe em TypeScript
+([`@capibr/core`](https://github.com/capibr/br/tree/main/packages/js/core)), em Python
+([`capibr-core`](https://github.com/capibr/br/tree/main/packages/python/core)) e em Java
+([`capibr-core`](https://github.com/capibr/br/tree/main/packages/java/core)).
 
-**Documentação: [capibr.github.io](https://capibr.github.io)**
+**Documentação completa: [capibr.github.io/bibliotecas/core](https://capibr.github.io/bibliotecas/core)**
 
 ## Instalação
 

@@ -6,8 +6,10 @@ Validação, formatação e geração de CEP (Código de Endereçamento Postal) 
 JavaScript. Funciona offline e confere só o formato: um CEP é válido quando sobram exatamente 8
 dígitos depois de tirar o resto. O CEP não tem dígito verificador, e a faixa (estado, cidade,
 logradouro) fica com a sua aplicação, porque os Correios podem criar faixas novas a qualquer
-momento. A mesma API existe em PHP, no pacote
-[`capibr/cep`](https://github.com/capibr/br/tree/main/packages/php/cep).
+momento. A mesma API existe em PHP
+([`capibr/cep`](https://github.com/capibr/br/tree/main/packages/php/cep)), em Python
+([`capibr-cep`](https://github.com/capibr/br/tree/main/packages/python/cep)) e em Java
+([`capibr-cep`](https://github.com/capibr/br/tree/main/packages/java/cep)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/cep](https://capibr.github.io/bibliotecas/cep)**
 

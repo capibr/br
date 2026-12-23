@@ -2,11 +2,13 @@
 
 # capibr/pix
 
-Validação e geração de chaves PIX para PHP: CPF, CNPJ, e-mail, telefone e chave aleatória
-(EVP). Funciona offline: descobre o tipo da chave pelo formato, confere o dígito verificador das
-chaves CPF e CNPJ e devolve o tipo em `meta->keyType`. Não consulta o DICT do Banco Central,
-então não diz se a chave está cadastrada. A mesma API existe em TypeScript, no pacote
-[`@capibr/pix`](https://github.com/capibr/br/tree/main/packages/js/pix).
+Validação e geração de chaves PIX para PHP: CPF, CNPJ, e-mail, telefone e chave aleatória (EVP).
+Funciona offline: descobre o tipo da chave pelo formato, confere o dígito verificador das chaves CPF
+e CNPJ e devolve o tipo em `meta->keyType`. Não consulta o DICT do Banco Central, então não diz se a
+chave está cadastrada. A mesma API existe em TypeScript
+([`@capibr/pix`](https://github.com/capibr/br/tree/main/packages/js/pix)), em Python
+([`capibr-pix`](https://github.com/capibr/br/tree/main/packages/python/pix)) e em Java
+([`capibr-pix`](https://github.com/capibr/br/tree/main/packages/java/pix)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/pix](https://capibr.github.io/bibliotecas/pix)**
 
@@ -39,7 +41,7 @@ $result->valid;          // false
 $result->reason?->value; // 'invalid_format'
 
 Pix::generate();        // uma chave aleatória (EVP)
-Pix::generate('email'); // 'pix12345678@example.com'
+Pix::generate('email'); // como 'pix12345678@example.com'
 Pix::generate('phone'); // '+55' . DDD . celular
 ```
 
@@ -57,6 +59,17 @@ try {
     $e->reason; // ReasonCode::InvalidFormat
 }
 ```
+
+## API
+
+| PHP                            | TypeScript       | O que faz                                                                          |
+| ------------------------------ | ---------------- | ---------------------------------------------------------------------------------- |
+| `Pix::isValidValue($v)`        | `isValid(v)`     | `true` quando é uma chave PIX válida de algum dos cinco tipos                      |
+| `Pix::validateValue($v)`       | `validate(v)`    | `ValidationResult` com `valid`, `reason`, `normalized` e `meta->keyType`           |
+| `Pix::formatValue($v)`         | `format(v)`      | A chave sem os espaços em volta (não há máscara)                                   |
+| `Pix::stripValue($v)`          | `strip(v)`       | A chave sem os espaços em volta                                                    |
+| `Pix::generate($type = 'evp')` | `generate(type)` | Uma chave válida do tipo pedido (`cpf`, `cnpj`, `email`, `phone` ou `evp`)         |
+| `new Pix($v)`                  | `new Pix(v)`     | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()` |
 
 ## Tipos de chave
 
@@ -84,7 +97,7 @@ listas vêm antes do formato):
 | `invalid_format`  | O formato não é de nenhum dos cinco tipos                |
 | `bad_check_digit` | Tem 11 ou 14 dígitos, mas não é um CPF ou um CNPJ válido |
 
-Algumas decisões de formato, iguais nas duas linguagens:
+Algumas decisões de formato, iguais em todas as linguagens:
 
 - CPF e CNPJ entram só com dígitos, como o DICT guarda: `'529.982.247-25'` é `invalid_format`. Um
   CPF ou CNPJ com todos os dígitos iguais é `bad_check_digit`.
@@ -96,17 +109,6 @@ Algumas decisões de formato, iguais nas duas linguagens:
 estão cadastradas no DICT: CPF e CNPJ sem máscara, e-mail no domínio reservado `example.com`,
 telefone celular brasileiro (`+55`, um DDD que existe e 9 dígitos começando por 9) e UUID versão
 4 em minúsculas. Um tipo desconhecido lança `InvalidArgumentException`.
-
-## API
-
-| PHP                            | TypeScript       | O que faz                                                                          |
-| ------------------------------ | ---------------- | ---------------------------------------------------------------------------------- |
-| `Pix::isValidValue($v)`        | `isValid(v)`     | `true` quando é uma chave PIX válida de algum dos cinco tipos                      |
-| `Pix::validateValue($v)`       | `validate(v)`    | `ValidationResult` com `valid`, `reason`, `normalized` e `meta->keyType`           |
-| `Pix::formatValue($v)`         | `format(v)`      | A chave sem os espaços em volta (não há máscara)                                   |
-| `Pix::stripValue($v)`          | `strip(v)`       | A chave sem os espaços em volta                                                    |
-| `Pix::generate($type = 'evp')` | `generate(type)` | Uma chave válida do tipo pedido (`cpf`, `cnpj`, `email`, `phone` ou `evp`)         |
-| `new Pix($v)`                  | `new Pix(v)`     | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()` |
 
 ## Licença
 

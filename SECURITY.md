@@ -137,10 +137,11 @@ correção sair ou de passarem os 90 dias.
 - Execução de código ou injeção durante a validação ou a formatação.
 - Negação de serviço: uma entrada que faz a validação demorar ou consumir memória fora do
   proporcional ao tamanho dela (por exemplo, uma expressão regular com backtracking).
-- Uma entrada que faz uma linguagem dar resposta diferente da outra de um jeito que permita
+- Uma entrada que faz uma linguagem dar resposta diferente das outras de um jeito que permita
   burlar uma validação.
 - Exposição indevida de dados.
-- Problemas na cadeia de publicação (workflows, releases, pacotes publicados no npm).
+- Problemas na cadeia de publicação (workflows, releases, pacotes publicados no npm, no PyPI ou
+  no Maven Central).
 
 **Fora do escopo**:
 

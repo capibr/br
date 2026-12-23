@@ -2,11 +2,13 @@
 
 # @capibr/telefone
 
-Validação, formatação e geração de números de telefone do Brasil para TypeScript e JavaScript,
-pelas regras de numeração da Anatel: fixo, celular, satélite, os números não geográficos
-(0300, 0303, 0500, 0800 e 0900) e os códigos de serviços de utilidade pública e de emergência
-(190, 192, 193 e outros). Funciona offline. A mesma API existe em PHP, no pacote
-[`capibr/telefone`](https://github.com/capibr/br/tree/main/packages/php/telefone).
+Validação, formatação e geração de números de telefone do Brasil para TypeScript e JavaScript, pelas
+regras de numeração da Anatel: fixo, celular, satélite, os números não geográficos (0300, 0303,
+0500, 0800 e 0900) e os códigos de serviços de utilidade pública e de emergência (190, 192, 193 e
+outros). Funciona offline. A mesma API existe em PHP
+([`capibr/telefone`](https://github.com/capibr/br/tree/main/packages/php/telefone)), em Python
+([`capibr-telefone`](https://github.com/capibr/br/tree/main/packages/python/telefone)) e em Java
+([`capibr-telefone`](https://github.com/capibr/br/tree/main/packages/java/telefone)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/telefone](https://capibr.github.io/bibliotecas/telefone)**
 
@@ -66,6 +68,23 @@ try {
 
 As listas comparam na forma nacional, sem separadores, sem `+55` e sem o `0` do prefixo.
 
+## API
+
+| Função ou método                                           | Devolve                | O que faz                                                                                           |
+| ---------------------------------------------------------- | ---------------------- | --------------------------------------------------------------------------------------------------- |
+| `isValid(value)`                                           | `boolean`              | `true` quando é um número válido                                                                    |
+| `validate(value)`                                          | `ValidationResult`     | `{ valid, reason, normalized, meta }`; `meta` traz `type` e `uf`                                    |
+| `info(value)`                                              | `TelefoneInfo \| null` | `{ type, ddd, uf }` de um número válido                                                             |
+| `format(value)`                                            | `string`               | Forma nacional; o que não cabe na máscara volta sem separadores                                     |
+| `formatE164(value)`                                        | `string`               | `+55` e o número, para os que têm DDD; os outros voltam sem separadores                             |
+| `strip(value)`                                             | `string`               | Forma nacional sem separadores                                                                      |
+| `generate(type = 'mobile', ddd = null, formatted = false)` | `string`               | Um número válido do tipo pedido, para dados de teste                                                |
+| `new Telefone(value)`                                      | `Telefone`             | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()`, `info()` e `formatE164()` |
+
+`generate()` lança `ValidationException` (motivo `unknown_uf`) para um DDD que não está em
+vigor e `RangeError` para um tipo desconhecido. O DDD é ignorado nos tipos sem DDD. Os números
+gerados são aleatórios e podem coincidir com o de uma pessoa real.
+
 ## O que é aceito
 
 A entrada pode ter espaços, pontos, hífens e parênteses, o código do país (`+55`, ou `55` na
@@ -95,23 +114,6 @@ Motivos de rejeição, na ordem em que são verificados (as listas vêm antes):
 | `invalid_format` | Sobra um caractere que não é dígito, o primeiro dígito do número não cabe no tipo, ou um código de 3 a 5 dígitos não está na lista |
 | `wrong_length`   | O número não tem tamanho de nenhum tipo                                                                                            |
 | `unknown_uf`     | O DDD não é um Código Nacional em vigor (20, 52 e outros)                                                                          |
-
-## API
-
-| Função ou método                                           | Devolve                | O que faz                                                                                           |
-| ---------------------------------------------------------- | ---------------------- | --------------------------------------------------------------------------------------------------- |
-| `isValid(value)`                                           | `boolean`              | `true` quando é um número válido                                                                    |
-| `validate(value)`                                          | `ValidationResult`     | `{ valid, reason, normalized, meta }`; `meta` traz `type` e `uf`                                    |
-| `info(value)`                                              | `TelefoneInfo \| null` | `{ type, ddd, uf }` de um número válido                                                             |
-| `format(value)`                                            | `string`               | Forma nacional; o que não cabe na máscara volta sem separadores                                     |
-| `formatE164(value)`                                        | `string`               | `+55` e o número, para os que têm DDD; os outros voltam sem separadores                             |
-| `strip(value)`                                             | `string`               | Forma nacional sem separadores                                                                      |
-| `generate(type = 'mobile', ddd = null, formatted = false)` | `string`               | Um número válido do tipo pedido, para dados de teste                                                |
-| `new Telefone(value)`                                      | `Telefone`             | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()`, `info()` e `formatE164()` |
-
-`generate()` lança `ValidationException` (motivo `unknown_uf`) para um DDD que não está em
-vigor e `RangeError` para um tipo desconhecido. O DDD é ignorado nos tipos sem DDD. Os números
-gerados são aleatórios e podem coincidir com o de uma pessoa real.
 
 ## Fontes
 

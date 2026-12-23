@@ -6,9 +6,10 @@ Validação e geração da matrícula das certidões do registro civil (nascimen
 para Python. A matrícula é o número nacional de 32 dígitos que o CNJ adotou no Provimento 63/2017
 (hoje consolidado no Provimento 149/2023). Funciona offline: confere o tamanho e os dois dígitos
 verificadores, e informa o tipo de certidão pelo dígito do tipo de livro. Não consulta a CRC
-Nacional, então não diz se o registro existe. A mesma API existe em TypeScript, no pacote
-[`@capibr/certidao`](https://github.com/capibr/br/tree/main/packages/js/certidao), e em PHP, no
-pacote [`capibr/certidao`](https://github.com/capibr/br/tree/main/packages/php/certidao).
+Nacional, então não diz se o registro existe. A mesma API existe em TypeScript
+([`@capibr/certidao`](https://github.com/capibr/br/tree/main/packages/js/certidao)), em PHP
+([`capibr/certidao`](https://github.com/capibr/br/tree/main/packages/php/certidao)) e em Java
+([`capibr-certidao`](https://github.com/capibr/br/tree/main/packages/java/certidao)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/certidao](https://capibr.github.io/bibliotecas/certidao)**
 
@@ -52,6 +53,36 @@ except ValidationError as e:
 As listas comparam só os dígitos. A lista de permissão vence tudo, inclusive o dígito verificador, e
 um valor aceito por ela não traz `meta`.
 
+## API
+
+| Python        | TypeScript        | O que faz                                                                              |
+| ------------- | ----------------- | -------------------------------------------------------------------------------------- |
+| `is_valid(v)` | `isValid(v)`      | `True` quando é uma matrícula válida, com ou sem separadores                           |
+| `validate(v)` | `validate(v)`     | `ValidationResult` com `valid`, `reason`, `normalized` e `meta`                        |
+| `format(v)`   | `format(v)`       | A matrícula não tem máscara: devolve só os dígitos                                     |
+| `strip(v)`    | `strip(v)`        | Tira tudo o que não é dígito                                                           |
+| `generate()`  | `generate()`      | Uma matrícula válida e aleatória, para dados de teste                                  |
+| `Certidao(v)` | `new Certidao(v)` | Mesmo comportamento, com `allow_list()`, `deny_list()`, `validate_or_fail()` e `raw()` |
+
+Motivos de rejeição (`ReasonCode`), na ordem em que são verificados (as listas vêm antes do
+cálculo):
+
+| `reason`          | Quando                                        |
+| ----------------- | --------------------------------------------- |
+| `invalid_format`  | O valor não é `str` (por exemplo `None`)      |
+| `denied`          | O valor está na lista de bloqueio             |
+| `wrong_length`    | Não sobram 32 dígitos depois de tirar o resto |
+| `bad_check_digit` | Os dígitos verificadores não batem            |
+
+Não existe sequência reservada: `00000000000000000000000000000000` passa, porque os dígitos
+verificadores de uma base de zeros são zero.
+
+`generate()` serve para dados de teste: um código de cartório aleatório, acervo `01`, serviço `55`,
+um ano de 1976 a 2025, um dos tipos de livro da tabela, livro, folha e termo aleatórios e os dois
+dígitos verificadores. A matrícula passa na validação, mas não aponta para um registro real. Para
+uma sequência repetível, passe uma fonte com semente:
+`capibr.core.use_source(random.Random(42).randint)`.
+
 ## A matrícula
 
 São 32 dígitos, nesta ordem:
@@ -84,36 +115,6 @@ só os dígitos, igual a `strip()`.
 | 5      | C Auxiliar         | `stillbirth` |
 | 7      | E                  | `other`      |
 | outro  | (não identificado) | `None`       |
-
-## API
-
-| Python        | TypeScript        | O que faz                                                                              |
-| ------------- | ----------------- | -------------------------------------------------------------------------------------- |
-| `is_valid(v)` | `isValid(v)`      | `True` quando é uma matrícula válida, com ou sem separadores                           |
-| `validate(v)` | `validate(v)`     | `ValidationResult` com `valid`, `reason`, `normalized` e `meta`                        |
-| `format(v)`   | `format(v)`       | A matrícula não tem máscara: devolve só os dígitos                                     |
-| `strip(v)`    | `strip(v)`        | Tira tudo o que não é dígito                                                           |
-| `generate()`  | `generate()`      | Uma matrícula válida e aleatória, para dados de teste                                  |
-| `Certidao(v)` | `new Certidao(v)` | Mesmo comportamento, com `allow_list()`, `deny_list()`, `validate_or_fail()` e `raw()` |
-
-Motivos de rejeição (`ReasonCode`), na ordem em que são verificados (as listas vêm antes do
-cálculo):
-
-| `reason`          | Quando                                        |
-| ----------------- | --------------------------------------------- |
-| `invalid_format`  | O valor não é `str` (por exemplo `None`)      |
-| `denied`          | O valor está na lista de bloqueio             |
-| `wrong_length`    | Não sobram 32 dígitos depois de tirar o resto |
-| `bad_check_digit` | Os dígitos verificadores não batem            |
-
-Não existe sequência reservada: `00000000000000000000000000000000` passa, porque os dígitos
-verificadores de uma base de zeros são zero.
-
-`generate()` serve para dados de teste: um código de cartório aleatório, acervo `01`, serviço `55`,
-um ano de 1976 a 2025, um dos tipos de livro da tabela, livro, folha e termo aleatórios e os dois
-dígitos verificadores. A matrícula passa na validação, mas não aponta para um registro real. Para
-uma sequência repetível, passe uma fonte com semente:
-`capibr.core.use_source(random.Random(42).randint)`.
 
 ## Licença
 

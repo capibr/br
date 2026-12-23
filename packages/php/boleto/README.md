@@ -2,13 +2,15 @@
 
 # capibr/boleto
 
-Validação, conversão, leitura e geração de boletos para PHP: o **boleto bancário** (cobrança,
-código de barras de 44 dígitos e linha digitável de 47) e o **boleto de arrecadação** (contas de
-consumo, tributos e convênios, código de barras de 44 dígitos começando com 8 e linha digitável de
-48). Funciona offline: confere o tamanho, os dígitos verificadores de cada campo e o dígito
-verificador geral, converte a linha digitável em código de barras e vice-versa e informa banco,
-vencimento, valor e segmento. A mesma API existe em TypeScript, no pacote
-[`@capibr/boleto`](https://github.com/capibr/br/tree/main/packages/js/boleto).
+Validação, conversão, leitura e geração de boletos para PHP: o **boleto bancário** (cobrança, código
+de barras de 44 dígitos e linha digitável de 47) e o **boleto de arrecadação** (contas de consumo,
+tributos e convênios, código de barras de 44 dígitos começando com 8 e linha digitável de 48).
+Funciona offline: confere o tamanho, os dígitos verificadores de cada campo e o dígito verificador
+geral, converte a linha digitável em código de barras e vice-versa e informa banco, vencimento,
+valor e segmento. A mesma API existe em TypeScript
+([`@capibr/boleto`](https://github.com/capibr/br/tree/main/packages/js/boleto)), em Python
+([`capibr-boleto`](https://github.com/capibr/br/tree/main/packages/python/boleto)) e em Java
+([`capibr-boleto`](https://github.com/capibr/br/tree/main/packages/java/boleto)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/boleto](https://capibr.github.io/bibliotecas/boleto)**
 
@@ -58,9 +60,9 @@ Com o objeto você tem listas de permissão e de bloqueio e a versão que lança
 use Capibr\Boleto\Boleto;
 use Capibr\Core\Exceptions\ValidationException;
 
-$linha = '03399.02827 03356.661243 57800.201014 8 20460000027371';
-(new Boleto($linha))->denyList([$linha])->validate()->reason; // ReasonCode::Denied
-(new Boleto('123'))->allowList(['123'])->isValid();           // true
+$line = '03399.02827 03356.661243 57800.201014 8 20460000027371';
+(new Boleto($line))->denyList([$line])->validate()->reason; // ReasonCode::Denied
+(new Boleto('123'))->allowList(['123'])->isValid();         // true
 
 try {
     (new Boleto('123'))->validateOrFail();
@@ -72,6 +74,54 @@ try {
 As listas comparam só os dígitos. A lista de permissão vence tudo, inclusive os dígitos
 verificadores, e um valor aceito por ela não traz `meta`. `parse()`, `toBarcode()` e
 `toLinhaDigitavel()` leem o número em si e não consultam as listas.
+
+## API
+
+| PHP                                                | TypeScript            | O que faz                                                                          |
+| -------------------------------------------------- | --------------------- | ---------------------------------------------------------------------------------- |
+| `Boleto::isValidValue($v)`                         | `isValid(v)`          | `true` quando é um boleto válido (código de barras ou linha digitável)             |
+| `Boleto::validateValue($v)`                        | `validate(v)`         | `ValidationResult` com `valid`, `reason`, `normalized` e `meta`                    |
+| `Boleto::formatValue($v)`                          | `format(v)`           | Aplica a máscara da linha digitável (47 ou 48 dígitos)                             |
+| `Boleto::stripValue($v)`                           | `strip(v)`            | Tira tudo o que não é dígito                                                       |
+| `Boleto::parseValue($v)`                           | `parse(v)`            | `BoletoInfo` com os dados do boleto, ou `null` quando ele não é válido             |
+| `Boleto::toBarcodeValue($v)`                       | `toBarcode(v)`        | O código de barras de 44 dígitos, ou `null`                                        |
+| `Boleto::toLinhaDigitavelValue($v)`                | `toLinhaDigitavel(v)` | A linha digitável, só os dígitos, ou `null`                                        |
+| `Boleto::generate($type = 'bancario', $f = false)` | `generate(type, f)`   | Uma linha digitável válida e aleatória, para dados de teste                        |
+| `new Boleto($v)`                                   | `new Boleto(v)`       | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()` |
+
+As máscaras são `00000.00000 00000.000000 00000.000000 0 00000000000000` (bancário) e
+`00000000000-0 00000000000-0 00000000000-0 00000000000-0` (arrecadação). O código de barras não
+tem máscara.
+
+Motivos de rejeição, na ordem em que são verificados (as listas vêm antes do cálculo):
+
+| `reason`          | Quando                                                                                                                                                      |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `denied`          | O valor está na lista de bloqueio                                                                                                                           |
+| `wrong_length`    | Não sobram 44, 47 ou 48 dígitos                                                                                                                             |
+| `invalid_format`  | Arrecadação com segmento `0` ou `8`, identificação do valor fora de `6` a `9`, linha de 48 dígitos que não começa com `8` ou linha de 47 que começa com `8` |
+| `bad_check_digit` | Um dígito verificador de campo ou o dígito verificador geral não bate                                                                                       |
+
+`meta->type` traz `bancario` ou `arrecadacao`. `parse()` devolve um `BoletoInfo` (e `toArray()` dá
+os mesmos campos):
+
+| Campo             | Bancário                                  | Arrecadação                                                  |
+| ----------------- | ----------------------------------------- | ------------------------------------------------------------ |
+| `type`            | `'bancario'`                              | `'arrecadacao'`                                              |
+| `barcode`         | o código de barras de 44 dígitos          | o código de barras de 44 dígitos                             |
+| `linhaDigitavel`  | a linha de 47 dígitos                     | a linha de 48 dígitos                                        |
+| `bankCode`        | o código do banco (posições 1 a 3)        | `null`                                                       |
+| `currencyCode`    | o código da moeda (posição 4)             | `null`                                                       |
+| `dueFactor`       | o fator de vencimento (posições 6 a 9)    | `null`                                                       |
+| `dueDate`         | o vencimento `AAAA-MM-DD`, ou `null`      | `null`                                                       |
+| `amountInCents`   | o valor em centavos (posições 10 a 19)    | o valor em centavos (identificação `6` ou `8`), senão `null` |
+| `segment`         | `null`                                    | o segmento (posição 2)                                       |
+| `segmentName`     | `null`                                    | o nome do segmento                                           |
+| `valueIdentifier` | `null`                                    | a identificação do valor (posição 3)                         |
+| `freeField`       | o campo livre do banco (posições 20 a 44) | `null`                                                       |
+
+`generate()` serve para dados de teste: os boletos passam na validação, mas os números são
+aleatórios (sem fonte criptográfica) e não correspondem a cobrança nenhuma.
 
 ## Boleto bancário
 
@@ -110,53 +160,6 @@ preenchido quando a identificação do valor é `6` ou `8`.
 
 Um valor que começa com `8` é sempre lido como arrecadação: é assim que a FEBRABAN separa os dois
 tipos. Por isso uma linha digitável de 47 dígitos começando com `8` é rejeitada.
-
-## API
-
-| PHP                                                | TypeScript            | O que faz                                                                          |
-| -------------------------------------------------- | --------------------- | ---------------------------------------------------------------------------------- |
-| `Boleto::isValidValue($v)`                         | `isValid(v)`          | `true` quando é um boleto válido (código de barras ou linha digitável)             |
-| `Boleto::validateValue($v)`                        | `validate(v)`         | `ValidationResult` com `valid`, `reason`, `normalized` e `meta`                    |
-| `Boleto::formatValue($v)`                          | `format(v)`           | Aplica a máscara da linha digitável (47 ou 48 dígitos)                             |
-| `Boleto::stripValue($v)`                           | `strip(v)`            | Tira tudo o que não é dígito                                                       |
-| `Boleto::parseValue($v)`                           | `parse(v)`            | `BoletoInfo` com os dados do boleto, ou `null` quando ele não é válido             |
-| `Boleto::toBarcodeValue($v)`                       | `toBarcode(v)`        | O código de barras de 44 dígitos, ou `null`                                        |
-| `Boleto::toLinhaDigitavelValue($v)`                | `toLinhaDigitavel(v)` | A linha digitável, só os dígitos, ou `null`                                        |
-| `Boleto::generate($type = 'bancario', $f = false)` | `generate(type, f)`   | Uma linha digitável válida e aleatória, para dados de teste                        |
-| `new Boleto($v)`                                   | `new Boleto(v)`       | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()` |
-
-As máscaras são `00000.00000 00000.000000 00000.000000 0 00000000000000` (bancário) e
-`00000000000-0 00000000000-0 00000000000-0 00000000000-0` (arrecadação). O código de barras não
-tem máscara.
-
-Motivos de rejeição, na ordem em que são verificados (as listas vêm antes do cálculo):
-
-| `reason`          | Quando                                                                                                                                                      |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `denied`          | O valor está na lista de bloqueio                                                                                                                           |
-| `wrong_length`    | Não sobram 44, 47 ou 48 dígitos                                                                                                                             |
-| `invalid_format`  | Arrecadação com segmento `0` ou `8`, identificação do valor fora de `6` a `9`, linha de 48 dígitos que não começa com `8` ou linha de 47 que começa com `8` |
-| `bad_check_digit` | Um dígito verificador de campo ou o dígito verificador geral não bate                                                                                       |
-
-`meta->type` traz `bancario` ou `arrecadacao`. `parse()` devolve um `BoletoInfo` (e `toArray()` dá os mesmos campos):
-
-| Campo             | Bancário                                  | Arrecadação                                                  |
-| ----------------- | ----------------------------------------- | ------------------------------------------------------------ |
-| `type`            | `'bancario'`                              | `'arrecadacao'`                                              |
-| `barcode`         | o código de barras de 44 dígitos          | o código de barras de 44 dígitos                             |
-| `linhaDigitavel`  | a linha de 47 dígitos                     | a linha de 48 dígitos                                        |
-| `bankCode`        | o código do banco (posições 1 a 3)        | `null`                                                       |
-| `currencyCode`    | o código da moeda (posição 4)             | `null`                                                       |
-| `dueFactor`       | o fator de vencimento (posições 6 a 9)    | `null`                                                       |
-| `dueDate`         | o vencimento `AAAA-MM-DD`, ou `null`      | `null`                                                       |
-| `amountInCents`   | o valor em centavos (posições 10 a 19)    | o valor em centavos (identificação `6` ou `8`), senão `null` |
-| `segment`         | `null`                                    | o segmento (posição 2)                                       |
-| `segmentName`     | `null`                                    | o nome do segmento                                           |
-| `valueIdentifier` | `null`                                    | a identificação do valor (posição 3)                         |
-| `freeField`       | o campo livre do banco (posições 20 a 44) | `null`                                                       |
-
-`generate()` serve para dados de teste: os boletos passam na validação, mas os números são
-aleatórios (sem fonte criptográfica) e não correspondem a cobrança nenhuma.
 
 ## Fontes
 

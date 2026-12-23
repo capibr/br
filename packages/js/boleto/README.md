@@ -4,11 +4,13 @@
 
 Validação, conversão, leitura e geração de boletos para TypeScript e JavaScript: o **boleto
 bancário** (cobrança, código de barras de 44 dígitos e linha digitável de 47) e o **boleto de
-arrecadação** (contas de consumo, tributos e convênios, código de barras de 44 dígitos começando
-com 8 e linha digitável de 48). Funciona offline: confere o tamanho, os dígitos verificadores de
-cada campo e o dígito verificador geral, converte a linha digitável em código de barras e vice-versa
-e informa banco, vencimento, valor e segmento. A mesma API existe em PHP, no pacote
-[`capibr/boleto`](https://github.com/capibr/br/tree/main/packages/php/boleto).
+arrecadação** (contas de consumo, tributos e convênios, código de barras de 44 dígitos começando com
+8 e linha digitável de 48). Funciona offline: confere o tamanho, os dígitos verificadores de cada
+campo e o dígito verificador geral, converte a linha digitável em código de barras e vice-versa e
+informa banco, vencimento, valor e segmento. A mesma API existe em PHP
+([`capibr/boleto`](https://github.com/capibr/br/tree/main/packages/php/boleto)), em Python
+([`capibr-boleto`](https://github.com/capibr/br/tree/main/packages/python/boleto)) e em Java
+([`capibr-boleto`](https://github.com/capibr/br/tree/main/packages/java/boleto)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/boleto](https://capibr.github.io/bibliotecas/boleto)**
 
@@ -67,8 +69,8 @@ Com a classe você tem listas de permissão e de bloqueio e a versão que lança
 ```ts
 import { Boleto, ValidationException } from '@capibr/boleto';
 
-const linha = '03399.02827 03356.661243 57800.201014 8 20460000027371';
-new Boleto(linha).denyList([linha]).validate().reason; // 'denied'
+const line = '03399.02827 03356.661243 57800.201014 8 20460000027371';
+new Boleto(line).denyList([line]).validate().reason; // 'denied'
 new Boleto('123').allowList(['123']).isValid(); // true
 
 try {
@@ -83,44 +85,6 @@ try {
 As listas comparam só os dígitos. A lista de permissão vence tudo, inclusive os dígitos
 verificadores, e um valor aceito por ela não traz `meta`. `parse()`, `toBarcode()` e
 `toLinhaDigitavel()` leem o número em si e não consultam as listas.
-
-## Boleto bancário
-
-O código de barras tem 44 dígitos: banco (3), moeda (1, `9` é o real), dígito verificador geral
-(1), fator de vencimento (4), valor em centavos (10) e campo livre do banco (25). A linha digitável
-tem 47 dígitos em cinco campos: os três primeiros levam o banco, a moeda e o campo livre, cada um
-com o seu dígito verificador (módulo 10); o quarto é o dígito verificador geral (módulo 11, pesos
-de 2 a 9, e `1` quando o resultado é 0, 10 ou 11); o quinto é o fator de vencimento e o valor.
-
-O **fator de vencimento** conta os dias desde 07/10/1997 e chegou a 9999 em 21/02/2025. A partir
-de 22/02/2025 ele voltou a 1000 e segue somando um por dia. `parse()` lê o fator nesse ciclo novo:
-`1000` é 22/02/2025 e `9999` é 13/10/2049. Um fator abaixo de 1000 (`0000` é um boleto sem
-vencimento) dá `dueDate: null`. Um boleto antigo, vencido antes de 22/02/2025, tem o mesmo fator
-de uma data do ciclo novo; o fator vem em `dueFactor` para quem precisar fazer outra conta.
-
-## Boleto de arrecadação
-
-O código de barras tem 44 dígitos e começa com `8` (identificação do produto). Depois vêm o
-segmento, a identificação do valor, o dígito verificador geral, o valor (11) e os dados da
-empresa ou do órgão. A linha digitável tem 48 dígitos em quatro blocos de 11 dígitos, cada um
-seguido do seu dígito verificador. A identificação do valor escolhe o módulo de todos os dígitos
-verificadores:
-
-| Valor | O que é                                                | Módulo |
-| ----- | ------------------------------------------------------ | ------ |
-| `6`   | valor a cobrar em reais                                | 10     |
-| `7`   | quantidade de moeda ou valor a reajustar por um índice | 10     |
-| `8`   | valor a cobrar em reais                                | 11     |
-| `9`   | quantidade de moeda ou valor a reajustar por um índice | 11     |
-
-No módulo 11 da arrecadação, resto 0 ou 1 dá dígito `0` e resto 10 dá `1`. Os segmentos são os da
-FEBRABAN: `1` Prefeituras, `2` Saneamento, `3` Energia Elétrica e Gás, `4` Telecomunicações, `5`
-Órgãos Governamentais, `6` Carnes e Assemelhados ou demais, `7` Multas de trânsito e `9` Uso
-exclusivo do banco. Os segmentos `0` e `8` não existem e são rejeitados. `amountInCents` só vem
-preenchido quando a identificação do valor é `6` ou `8`.
-
-Um valor que começa com `8` é sempre lido como arrecadação: é assim que a FEBRABAN separa os dois
-tipos. Por isso uma linha digitável de 47 dígitos começando com `8` é rejeitada.
 
 ## API
 
@@ -169,6 +133,44 @@ Motivos de rejeição, na ordem em que são verificados (as listas vêm antes do
 
 `generate()` serve para dados de teste: os boletos passam na validação, mas os números são
 aleatórios (sem fonte criptográfica) e não correspondem a cobrança nenhuma.
+
+## Boleto bancário
+
+O código de barras tem 44 dígitos: banco (3), moeda (1, `9` é o real), dígito verificador geral
+(1), fator de vencimento (4), valor em centavos (10) e campo livre do banco (25). A linha digitável
+tem 47 dígitos em cinco campos: os três primeiros levam o banco, a moeda e o campo livre, cada um
+com o seu dígito verificador (módulo 10); o quarto é o dígito verificador geral (módulo 11, pesos
+de 2 a 9, e `1` quando o resultado é 0, 10 ou 11); o quinto é o fator de vencimento e o valor.
+
+O **fator de vencimento** conta os dias desde 07/10/1997 e chegou a 9999 em 21/02/2025. A partir
+de 22/02/2025 ele voltou a 1000 e segue somando um por dia. `parse()` lê o fator nesse ciclo novo:
+`1000` é 22/02/2025 e `9999` é 13/10/2049. Um fator abaixo de 1000 (`0000` é um boleto sem
+vencimento) dá `dueDate: null`. Um boleto antigo, vencido antes de 22/02/2025, tem o mesmo fator
+de uma data do ciclo novo; o fator vem em `dueFactor` para quem precisar fazer outra conta.
+
+## Boleto de arrecadação
+
+O código de barras tem 44 dígitos e começa com `8` (identificação do produto). Depois vêm o
+segmento, a identificação do valor, o dígito verificador geral, o valor (11) e os dados da
+empresa ou do órgão. A linha digitável tem 48 dígitos em quatro blocos de 11 dígitos, cada um
+seguido do seu dígito verificador. A identificação do valor escolhe o módulo de todos os dígitos
+verificadores:
+
+| Valor | O que é                                                | Módulo |
+| ----- | ------------------------------------------------------ | ------ |
+| `6`   | valor a cobrar em reais                                | 10     |
+| `7`   | quantidade de moeda ou valor a reajustar por um índice | 10     |
+| `8`   | valor a cobrar em reais                                | 11     |
+| `9`   | quantidade de moeda ou valor a reajustar por um índice | 11     |
+
+No módulo 11 da arrecadação, resto 0 ou 1 dá dígito `0` e resto 10 dá `1`. Os segmentos são os da
+FEBRABAN: `1` Prefeituras, `2` Saneamento, `3` Energia Elétrica e Gás, `4` Telecomunicações, `5`
+Órgãos Governamentais, `6` Carnes e Assemelhados ou demais, `7` Multas de trânsito e `9` Uso
+exclusivo do banco. Os segmentos `0` e `8` não existem e são rejeitados. `amountInCents` só vem
+preenchido quando a identificação do valor é `6` ou `8`.
+
+Um valor que começa com `8` é sempre lido como arrecadação: é assim que a FEBRABAN separa os dois
+tipos. Por isso uma linha digitável de 47 dígitos começando com `8` é rejeitada.
 
 ## Fontes
 
