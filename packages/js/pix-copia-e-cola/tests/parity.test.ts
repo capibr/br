@@ -29,8 +29,8 @@ interface SpecFile {
 }
 
 /**
- * Walks up from `start` to the nearest `spec/<file>`. A fixed relative path breaks when the
- * tests run from a copy of the package, such as the Stryker sandbox under `.stryker-tmp/`.
+ * Sobe a partir de `start` até o `spec/<file>` mais próximo. Um caminho relativo fixo quebra
+ * quando os testes rodam de uma cópia do pacote, como a sandbox do Stryker em `.stryker-tmp/`.
  */
 function findSpec(start: string, file: string): string {
     let dir = start;
@@ -71,7 +71,7 @@ describe('Parity: spec/pix-copia-e-cola.json, same answers in PHP and TypeScript
             if (!c.valid) {
                 expect(result.meta).toBeNull();
             } else if (c.meta !== undefined) {
-                // A field the spec leaves out is expected to be null.
+                // Um campo que o spec omite deve valer null.
                 expect(result.meta).toEqual(c.meta === null ? null : documentMeta(c.meta));
             }
             if (c.details !== undefined) {

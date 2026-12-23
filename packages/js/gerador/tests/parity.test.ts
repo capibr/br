@@ -35,8 +35,8 @@ interface Spec {
 }
 
 /**
- * Walks up from `start` to the nearest `spec/<file>`. A fixed relative path breaks when the
- * tests run from a copy of the package, such as the Stryker sandbox under `.stryker-tmp/`.
+ * Sobe a partir de `start` até o `spec/<file>` mais próximo. Um caminho relativo fixo quebra
+ * quando os testes rodam de uma cópia do pacote, como a sandbox do Stryker em `.stryker-tmp/`.
  */
 function findSpec(start: string, file: string): string {
     let dir = start;

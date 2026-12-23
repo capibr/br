@@ -116,7 +116,7 @@ describe(Cep.name, () => {
     });
 
     it('answers a 1 MB input in linear time, without backtracking', () => {
-        // Guards against a regular expression that backtracks: the run would take minutes.
+        // Protege contra uma expressão regular com retrocesso: a execução levaria minutos.
         const MB = 1024 * 1024;
         for (const value of ['1'.repeat(MB), 'a'.repeat(MB), '1.'.repeat(MB / 2)]) {
             const cep = new Cep(value).denyList(['0']).allowList(['1']);

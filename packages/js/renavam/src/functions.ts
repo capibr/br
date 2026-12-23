@@ -6,7 +6,7 @@ export function isValid(value: string): boolean {
     return new Renavam(value).isValid();
 }
 
-/** Validates `value` and returns the rich result (valid, reason, normalized, meta). */
+/** Valida `value` e devolve o resultado detalhado (valid, reason, normalized, meta). */
 export function validate(value: string): ValidationResult {
     return new Renavam(value).validate();
 }

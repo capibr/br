@@ -19,7 +19,7 @@ export function format(value: string): string {
     return new Cartao(value).format();
 }
 
-/** Removes every character that is not a digit. */
+/** Remove todo caractere que não é dígito. */
 export function strip(value: string): string {
     return new Cartao(value).strip();
 }

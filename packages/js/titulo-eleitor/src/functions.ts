@@ -6,7 +6,7 @@ export function isValid(value: string): boolean {
     return new TituloEleitor(value).isValid();
 }
 
-/** Validates `value` and returns the rich result (valid, reason, normalized, meta). */
+/** Valida `value` e devolve o resultado detalhado (valid, reason, normalized, meta). */
 export function validate(value: string): ValidationResult {
     return new TituloEleitor(value).validate();
 }
@@ -19,7 +19,7 @@ export function format(value: string): string {
     return new TituloEleitor(value).format();
 }
 
-/** Removes every character that is not a digit. */
+/** Remove todo caractere que não é dígito. */
 export function strip(value: string): string {
     return new TituloEleitor(value).strip();
 }

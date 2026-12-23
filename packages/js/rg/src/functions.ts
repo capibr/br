@@ -7,7 +7,7 @@ export function isValid(value: string, options: RgOptions = {}): boolean {
     return new Rg(value, options).isValid();
 }
 
-/** Validates `value` and returns the rich result (valid, reason, normalized, meta). */
+/** Valida `value` e devolve o resultado detalhado (valid, reason, normalized, meta). */
 export function validate(value: string, options: RgOptions = {}): ValidationResult {
     return new Rg(value, options).validate();
 }
