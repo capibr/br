@@ -6,13 +6,18 @@
     "required": ["document", "description", "cases"],
     "additionalProperties": false,
     "properties": {
-        "$schema": { "type": "string" },
+        "$schema": {
+            "type": "string"
+        },
         "document": {
             "type": "string",
             "pattern": "^[a-z][a-z0-9-]*$",
             "description": "Package name, same as the file name."
         },
-        "description": { "type": "string", "minLength": 1 },
+        "description": {
+            "type": "string",
+            "minLength": 1
+        },
         "cases": {
             "type": "array",
             "minItems": 2,
@@ -21,8 +26,12 @@
                 "required": ["input", "valid"],
                 "additionalProperties": false,
                 "properties": {
-                    "input": { "type": "string" },
-                    "valid": { "type": "boolean" },
+                    "input": {
+                        "type": "string"
+                    },
+                    "valid": {
+                        "type": "boolean"
+                    },
                     "reason": {
                         "enum": [
                             "invalid_format",
@@ -33,10 +42,65 @@
                             "denied"
                         ]
                     },
-                    "state": { "type": "string", "pattern": "^[A-Z]{2}$" }
+                    "normalized": {
+                        "type": "string",
+                        "description": "What validate() returns as normalized and strip() returns: the input with its mask characters removed."
+                    },
+                    "formatted": {
+                        "type": "string",
+                        "description": "What format() returns: the canonical mask applied, or the normalized value unchanged when it does not fit the mask."
+                    },
+                    "meta": {
+                        "type": ["object", "null"],
+                        "description": "Metadata of a valid case. A field left out here is expected to be null; an invalid case always has null metadata.",
+                        "additionalProperties": false,
+                        "properties": {
+                            "uf": {
+                                "type": ["string", "null"]
+                            },
+                            "type": {
+                                "type": ["string", "null"]
+                            },
+                            "brand": {
+                                "type": ["string", "null"]
+                            },
+                            "keyType": {
+                                "type": ["string", "null"]
+                            },
+                            "isMatriz": {
+                                "type": ["boolean", "null"]
+                            },
+                            "isAlphanumeric": {
+                                "type": ["boolean", "null"]
+                            },
+                            "pattern": {
+                                "type": ["string", "null"]
+                            }
+                        }
+                    },
+                    "state": {
+                        "type": "string",
+                        "pattern": "^[A-Z]{2}$"
+                    }
                 },
-                "if": { "properties": { "valid": { "const": true } } },
-                "then": { "not": { "required": ["reason"] } }
+                "if": {
+                    "properties": {
+                        "valid": {
+                            "const": true
+                        }
+                    }
+                },
+                "then": {
+                    "not": {
+                        "required": ["reason"]
+                    }
+                },
+                "else": {
+                    "required": ["reason"],
+                    "not": {
+                        "required": ["meta"]
+                    }
+                }
             }
         },
         "stateCases": {
@@ -47,9 +111,15 @@
                 "required": ["input", "state", "uf"],
                 "additionalProperties": false,
                 "properties": {
-                    "input": { "type": "string" },
-                    "state": { "type": ["string", "integer"] },
-                    "uf": { "type": ["string", "null"] }
+                    "input": {
+                        "type": "string"
+                    },
+                    "state": {
+                        "type": ["string", "integer"]
+                    },
+                    "uf": {
+                        "type": ["string", "null"]
+                    }
                 }
             }
         }

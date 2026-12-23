@@ -3,8 +3,11 @@
     "version": "0.1.0",
     "description": "Validação, formatação e geração de CPF (Cadastro de Pessoas Físicas).",
     "license": "MIT",
-    "author": "Felipe Sauer",
-    "homepage": "https://github.com/capibr/br/tree/main/packages/js/cpf",
+    "author": {
+        "name": "Felipe Sauer",
+        "url": "https://github.com/felipesauer"
+    },
+    "homepage": "https://capibr.github.io/bibliotecas/cpf",
     "bugs": {
         "url": "https://github.com/capibr/br/issues"
     },
@@ -12,6 +15,10 @@
         "type": "git",
         "url": "https://github.com/capibr/br",
         "directory": "packages/js/cpf"
+    },
+    "funding": {
+        "type": "github",
+        "url": "https://github.com/sponsors/felipesauer"
     },
     "type": "module",
     "sideEffects": false,
@@ -23,7 +30,7 @@
     "exports": {
         ".": {
             "types": "./dist/index.d.ts",
-            "import": "./dist/index.js"
+            "default": "./dist/index.js"
         },
         "./package.json": "./package.json"
     },
@@ -32,7 +39,17 @@
         "cpf",
         "brasil",
         "brazil",
-        "validation"
+        "validação",
+        "validation",
+        "formatação",
+        "formatting",
+        "gerador de cpf",
+        "cpf generator",
+        "cadastro de pessoas físicas",
+        "taxpayer id",
+        "dígito verificador",
+        "check digit",
+        "typescript"
     ],
     "scripts": {
         "build": "tsc",

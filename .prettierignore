@@ -4,3 +4,4 @@ packages/php/*/infection.json5
 # Lock files are written by their tools.
 package-lock.json
 packages/php/*/composer.lock
+.mnema/

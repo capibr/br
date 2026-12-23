@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Capibr\Core\Contracts\DocumentMeta;
 use Capibr\Cpf\Cpf;
 
 /*
@@ -27,7 +28,19 @@ function cpfSpecPath(string $start, string $file): string
     return $dir . '/spec/' . $file;
 }
 
-/** @var array{document: string, cases: list<array{input: string, valid: bool, reason?: string}>} $spec */
+/**
+ * @var array{
+ *     document: string,
+ *     cases: list<array{
+ *         input: string,
+ *         valid: bool,
+ *         reason?: string,
+ *         normalized?: string,
+ *         formatted?: string,
+ *         meta?: array<string, string|bool|null>|null,
+ *     }>,
+ * } $spec
+ */
 $spec = json_decode((string) file_get_contents(cpfSpecPath(__DIR__, 'cpf.json')), true, 512, JSON_THROW_ON_ERROR);
 
 describe('Parity: spec/cpf.json, same answers in PHP and TypeScript', function () use ($spec) {
@@ -36,15 +49,30 @@ describe('Parity: spec/cpf.json, same answers in PHP and TypeScript', function (
             ->and($spec['cases'])->not->toBeEmpty();
     });
 
-    foreach ($spec['cases'] as $case) {
+    foreach ($spec['cases'] as $i => $case) {
         $verb = $case['valid'] ? 'accepts' : 'rejects';
+        // The case number keeps names unique: Pest drops punctuation, so two inputs
+        // that differ only in separators would otherwise collide.
+        $name = sprintf('case %d %s %s', $i, $verb, json_encode($case['input'], JSON_THROW_ON_ERROR));
 
-        it("{$verb} {$case['input']}", function () use ($case) {
+        it($name, function () use ($case) {
             $result = Cpf::validateValue($case['input']);
 
-            expect($result->valid)->toBe($case['valid']);
-            if (array_key_exists('reason', $case)) {
-                expect($result->reason?->value)->toBe($case['reason']);
+            expect($result->valid)->toBe($case['valid'])
+                ->and($result->reason?->value)->toBe($case['reason'] ?? null);
+            if (array_key_exists('normalized', $case)) {
+                expect($result->normalized)->toBe($case['normalized'])
+                    ->and(Cpf::stripValue($case['input']))->toBe($case['normalized']);
+            }
+            if (array_key_exists('formatted', $case)) {
+                expect(Cpf::formatValue($case['input']))->toBe($case['formatted']);
+            }
+            if (!$case['valid']) {
+                expect($result->meta)->toBeNull();
+            } elseif (array_key_exists('meta', $case)) {
+                // A field the spec leaves out is expected to be null.
+                $expected = $case['meta'] === null ? null : new DocumentMeta(...$case['meta']);
+                expect($result->meta)->toEqual($expected);
             }
         });
     }

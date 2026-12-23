@@ -1,0 +1,10 @@
+# Default owner for everything in the repository.
+* @felipesauer
+
+# Workflows, release and publishing configuration get an explicit owner.
+/.github/ @felipesauer
+/release-please-config.json @felipesauer
+/.release-please-manifest.json @felipesauer
+
+# The shared cases are the contract between the languages.
+/spec/ @felipesauer

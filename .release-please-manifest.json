@@ -1,0 +1,6 @@
+{
+    "packages/js/core": "0.1.0",
+    "packages/js/cpf": "0.1.0",
+    "packages/php/core": "0.1.0",
+    "packages/php/cpf": "0.1.0"
+}

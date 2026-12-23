@@ -180,6 +180,20 @@ describe(Cpf::class, function () {
         expect((new Cpf('529982247250000'))->format())->toBe('529982247250000');
         expect((new Cpf('5299822472'))->format())->toBe('5299822472');
     });
+
+    it('answers a 1 MB input in linear time, without backtracking', function () {
+        // Guards against a regular expression that backtracks: the run would take minutes
+        // or end in a PCRE backtrack-limit error.
+        $mb = 1024 * 1024;
+        foreach ([str_repeat('1', $mb), str_repeat('a', $mb), str_repeat('1.', $mb / 2), str_repeat("\xff", $mb)] as $value) {
+            $cpf = (new Cpf($value))->denyList(['0'])->allowList(['1']);
+            $result = $cpf->validate();
+            $digits = preg_replace('/\D/', '', $value);
+            expect($result->reason)->toBe(ReasonCode::WrongLength)
+                ->and($result->normalized)->toBe($digits)
+                ->and($cpf->format())->toBe($digits);
+        }
+    });
 });
 
 describe('Cpf static shortcuts', function () {

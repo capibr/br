@@ -1,0 +1,63 @@
+version: 2
+
+# Updates come grouped so that a weekly round is a few pull requests, not one per package:
+# minor and patch bumps travel together, and each major comes alone to be read with care.
+# Commit prefixes use scopes from commitlint.config.js.
+updates:
+    # Root tooling and every JS workspace share one lockfile at the root.
+    - package-ecosystem: npm
+      directory: /
+      schedule:
+          interval: weekly
+          day: monday
+          time: '09:00'
+          timezone: America/Sao_Paulo
+      open-pull-requests-limit: 5
+      commit-message:
+          prefix: 'chore(deps)'
+      groups:
+          # Vitest and its @vitest/* packages are released in lockstep: bumping one alone
+          # breaks the install, so they travel in one pull request.
+          vitest:
+              patterns: ['vitest', '@vitest/*']
+          npm-minor-patch:
+              patterns: ['*']
+              update-types: [minor, patch]
+      ignore:
+          # Stryker's Vitest runner does not support Vitest 5 yet (stryker-js #6210): every
+          # covered mutant survives. Drop these once the runner supports it.
+          - dependency-name: 'vitest'
+            update-types: ['version-update:semver-major']
+          - dependency-name: '@vitest/*'
+            update-types: ['version-update:semver-major']
+
+    # Each PHP package has its own composer.json.
+    - package-ecosystem: composer
+      directories:
+          - /packages/php/core
+          - /packages/php/cpf
+      schedule:
+          interval: weekly
+          day: monday
+          time: '09:00'
+          timezone: America/Sao_Paulo
+      open-pull-requests-limit: 5
+      commit-message:
+          prefix: 'chore(php)'
+      groups:
+          composer-minor-patch:
+              patterns: ['*']
+              update-types: [minor, patch]
+
+    - package-ecosystem: github-actions
+      directory: /
+      schedule:
+          interval: weekly
+          day: monday
+          time: '09:00'
+          timezone: America/Sao_Paulo
+      commit-message:
+          prefix: 'chore(ci)'
+      groups:
+          actions:
+              patterns: ['*']

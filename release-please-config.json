@@ -1,0 +1,52 @@
+{
+    "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+    "bootstrap-sha": "8ebbd9841bbd4809aa0232291df3c55a093cfb6d",
+    "separate-pull-requests": true,
+    "include-component-in-tag": true,
+    "bump-minor-pre-major": true,
+    "bump-patch-for-minor-pre-major": true,
+    "changelog-sections": [
+        { "type": "feat", "section": "Novidades" },
+        { "type": "fix", "section": "Correções" },
+        { "type": "perf", "section": "Desempenho" },
+        { "type": "revert", "section": "Reversões" },
+        { "type": "docs", "section": "Documentação", "hidden": true },
+        { "type": "style", "section": "Estilo", "hidden": true },
+        { "type": "chore", "section": "Manutenção", "hidden": true },
+        { "type": "refactor", "section": "Refatoração", "hidden": true },
+        { "type": "test", "section": "Testes", "hidden": true },
+        { "type": "build", "section": "Build", "hidden": true },
+        { "type": "ci", "section": "CI", "hidden": true }
+    ],
+    "plugins": [{ "type": "node-workspace", "merge": false }],
+    "packages": {
+        "packages/js/core": {
+            "release-type": "node",
+            "component": "core",
+            "package-name": "@capibr/core",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/js/core/tests"]
+        },
+        "packages/js/cpf": {
+            "release-type": "node",
+            "component": "cpf",
+            "package-name": "@capibr/cpf",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/js/cpf/tests"]
+        },
+        "packages/php/core": {
+            "release-type": "php",
+            "component": "php-core",
+            "package-name": "capibr/core",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/php/core/tests"]
+        },
+        "packages/php/cpf": {
+            "release-type": "php",
+            "component": "php-cpf",
+            "package-name": "capibr/cpf",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/php/cpf/tests"]
+        }
+    }
+}

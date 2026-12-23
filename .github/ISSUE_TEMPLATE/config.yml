@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+    - name: Documentação
+      url: https://capibr.github.io
+      about: Guias, exemplos e a referência da API de cada pacote.
+    - name: Falha de segurança
+      url: https://github.com/capibr/br/security/policy
+      about: Não abra issue pública; use o reporte privado descrito na política de segurança.

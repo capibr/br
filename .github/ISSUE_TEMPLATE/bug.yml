@@ -1,0 +1,71 @@
+name: Bug
+description: Um pacote dá uma resposta errada, quebra ou se comporta diferente entre linguagens
+labels: [bug]
+body:
+    - type: markdown
+      attributes:
+          value: |
+              Obrigado por avisar. Quanto mais exata a entrada que reproduz o problema, mais rápido
+              ele sai. **Não cole documentos reais de pessoas** (CPF de alguém, por exemplo): use um
+              número gerado com `generate()` ou troque os dígitos por outros que reproduzam o caso.
+
+              Falha de segurança? Não abra issue pública: veja a
+              [política de segurança](https://github.com/capibr/br/security/policy).
+
+    - type: dropdown
+      id: pacote
+      attributes:
+          label: Pacote
+          options:
+              - cpf
+              - core
+              - Outro (diga abaixo)
+      validations:
+          required: true
+
+    - type: dropdown
+      id: linguagem
+      attributes:
+          label: Linguagem
+          multiple: true
+          options:
+              - TypeScript / JavaScript (npm)
+              - PHP (Composer)
+      validations:
+          required: true
+
+    - type: input
+      id: versao
+      attributes:
+          label: Versão do pacote
+          placeholder: 0.1.0
+      validations:
+          required: true
+
+    - type: textarea
+      id: reproducao
+      attributes:
+          label: Como reproduzir
+          description: O menor trecho de código que mostra o problema, com a entrada usada.
+          render: ts
+          placeholder: |
+              import { validate } from '@capibr/cpf';
+
+              validate('529.982.247-25');
+      validations:
+          required: true
+
+    - type: textarea
+      id: esperado
+      attributes:
+          label: O que você esperava e o que aconteceu
+          description: Inclua o resultado devolvido (`valid`, `reason`, `normalized`, `meta`) ou o erro.
+      validations:
+          required: true
+
+    - type: input
+      id: ambiente
+      attributes:
+          label: Ambiente
+          description: Versão do Node.js ou do PHP e sistema operacional.
+          placeholder: Node 24.1 no Linux, PHP 8.4 no macOS
