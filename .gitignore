@@ -16,6 +16,18 @@ packages/js/*/coverage/
 packages/js/*/.stryker-tmp/
 packages/js/*/reports/
 
+# Python
+packages/python/*/.venv/
+packages/python/*/build/
+packages/python/*/dist/
+packages/python/*/mutants/
+packages/python/*/.coverage
+packages/python/*/.pytest_cache/
+packages/python/*/.mypy_cache/
+packages/python/*/.ruff_cache/
+__pycache__/
+*.egg-info/
+
 # IDE
 .idea/
 .vscode/

@@ -25,6 +25,7 @@ arquivo ou o job do CI que verifica cada uma.
 | ---------- | ------------------------------------------------------------------- |
 | TypeScript | Node.js 22 ou mais recente (o `.nvmrc` aponta a versão do CI) e npm |
 | PHP        | PHP 8.3 ou mais recente, Composer e pcov ou Xdebug para cobertura   |
+| Python     | Python 3.10 ou mais recente e pip 25.1 ou mais recente              |
 
 ```sh
 git clone https://github.com/capibr/br.git
@@ -58,6 +59,14 @@ npm run build          # compila na ordem do package.json, a começar pelo core
 (cd packages/php/ddd && composer install)
 (cd packages/php/telefone && composer install)
 (cd packages/php/rg && composer install)
+(cd packages/php/conta-bancaria && composer install)
+(cd packages/php/gerador && composer install)
+
+# Python: um ambiente virtual; os pacotes irmãos vêm deste repositório, o core primeiro
+python -m venv .venv && . .venv/bin/activate
+python -m pip install --upgrade 'pip>=25.1'
+python -m pip install -e packages/python/core -e packages/python/cpf -e packages/python/cnpj
+(cd packages/python/core && python -m pip install --group dev)
 ```
 
 ## Estrutura
@@ -87,6 +96,8 @@ packages/
   js/ddd                @capibr/ddd               códigos DDD em TypeScript
   js/telefone           @capibr/telefone          telefones em TypeScript
   js/rg                 @capibr/rg                RG e CIN em TypeScript
+  js/conta-bancaria     @capibr/conta-bancaria    agência e conta com dígito em TypeScript
+  js/gerador            @capibr/gerador           dados de teste coerentes em TypeScript
   php/core              capibr/core               base comum em PHP
   php/cpf               capibr/cpf                CPF em PHP
   php/cnpj              capibr/cnpj               CNPJ (numérico e alfanumérico) em PHP
@@ -110,6 +121,12 @@ packages/
   php/ddd               capibr/ddd                códigos DDD em PHP
   php/telefone          capibr/telefone           telefones em PHP
   php/rg                capibr/rg                 RG e CIN em PHP
+  php/conta-bancaria    capibr/conta-bancaria     agência e conta com dígito em PHP
+  php/gerador           capibr/gerador            dados de teste coerentes em PHP
+  python/core           capibr-core               base comum em Python (capibr.core)
+  python/cpf            capibr-cpf                CPF em Python (capibr.cpf)
+  python/cnpj           capibr-cnpj               CNPJ (numérico e alfanumérico) em Python (capibr.cnpj)
+  python/scripts        mutation.sh               o gate de mutação dos pacotes Python
 spec/
   cpf.json                                        casos do CPF, lidos pelas duas linguagens
   cnpj.json                                       casos do CNPJ
@@ -133,6 +150,8 @@ spec/
   ddd.json                                        casos dos códigos DDD
   telefone.json                                   casos do telefone
   rg.json                                         casos do RG e da CIN
+  conta-bancaria.json                             casos de agência e conta
+  gerador.json                                    listas, sequência da semente e saídas do gerador
   schema/                                         formato dos arquivos da spec (document.schema.json e
                                                   um <pacote>.schema.json para os pacotes acima que
                                                   respondem mais do que validate()) e a lista de motivos
@@ -159,6 +178,14 @@ composer analyse       # PHPStan nível 9
 composer format:check  # php-cs-fixer
 composer test:parity
 composer test:mutation # Infection, MSI 100%
+
+# Em cada packages/python/<pacote>
+ruff format --check .           # ruff format corrige
+python -m pytest --cov          # pytest com cobertura de 100% de linhas e branches
+mypy                            # modo strict
+python -m pytest tests/test_parity.py
+ruff check .
+bash ../scripts/mutation.sh     # mutmut, todos os mutantes mortos
 ```
 
 Sem pcov nem Xdebug na sua máquina, rode `vendor/bin/pest` sem cobertura; o CI roda a cobertura
@@ -166,8 +193,9 @@ e o Infection.
 
 ## Regras do repositório
 
-1. **As duas linguagens se comportam igual.** Uma mudança em `packages/js/<pacote>` vai para
-   `packages/php/<pacote>` no mesmo pull request.
+1. **As linguagens se comportam igual.** Uma mudança em `packages/js/<pacote>` vai para
+   `packages/php/<pacote>` no mesmo pull request, e para `packages/python/<pacote>` quando o
+   pacote já existe em Python (por enquanto `core`, `cpf` e `cnpj`).
 2. **A spec é a fonte da verdade.** Um caso novo entra em `spec/<documento>.json`, nunca nos
    testes de uma linguagem só. Nunca remova um caso da spec para um pacote passar: corrija o
    comportamento.
@@ -183,9 +211,16 @@ e o Infection.
    usa os pacotes em português.
 8. **Dependências**: um pacote de documento depende só do `core`. As exceções são os pacotes
    que se apoiam em outros: o `pix` e a `chave-nfe` dependem também do `cpf` e do `cnpj`, o
-   `pix-copia-e-cola` do `pix`, o `telefone` do `ddd` e o `rg` do `cpf`; o `dias-uteis` depende
-   só do `feriados`, e o `feriados` e o `extenso` não dependem de nenhum pacote. Ferramentas
-   ficam em `devDependencies` e `require-dev`.
+   `pix-copia-e-cola` do `pix`, o `telefone` do `ddd` e o `rg` do `cpf`; o `gerador`, que monta
+   os registros com os documentos dos outros pacotes, depende de todos os que gera (`cartao`,
+   `cep`, `cnh`, `cnpj`, `cns`, `cpf`, `ddd`, `ie`, `pis`, `pix`, `placa`, `renavam`, `rg`,
+   `telefone` e `titulo-eleitor`); o `dias-uteis` depende só do `feriados`, e o `feriados` e o
+   `extenso` não dependem de nenhum pacote. Ferramentas
+   ficam em `devDependencies` e `require-dev`. Em Python, o pacote depende de
+   `capibr-core>=0.1.0,<0.2` e as ferramentas ficam em `[dependency-groups]` no `pyproject.toml`.
+9. **Python**: `mypy --strict`, ruff (lint e formatação, aspas duplas como manda a convenção do
+   Python) e nomes em snake_case (`is_valid`, `allow_list`, `ReasonCode.BAD_CHECK_DIGIT`), com as
+   opções booleanas só por nome (`generate(formatted=True)`).
 
 ## Adicionar um documento novo
 
@@ -200,11 +235,15 @@ O CPF é o modelo. Para um documento `<doc>`:
    `validate`, `format`, `strip` e `generate`.
 3. **PHP**: copie `packages/php/cpf` para `packages/php/<doc>`, com a classe e os atalhos
    estáticos `validateValue`, `isValidValue`, `formatValue`, `stripValue` e `generate`.
-4. **Testes**: o teste de paridade lê a spec; os testes de unidade cobrem o resto até 100% de
+4. **Python** (quando o documento já tiver a versão em Python): copie `packages/python/cpf` para
+   `packages/python/<doc>`, troque o nome em `pyproject.toml` (`capibr-<doc>`) e a pasta
+   `src/capibr/<doc>`, com a classe e as funções `is_valid`, `validate`, `format`, `strip` e
+   `generate`.
+5. **Testes**: o teste de paridade lê a spec; os testes de unidade cobrem o resto até 100% de
    cobertura e de mutação.
-5. **Repositório**: o pacote entra nas matrizes do `.github/workflows/ci.yml`, no
+6. **Repositório**: o pacote entra nas matrizes do `.github/workflows/ci.yml`, no
    `release-please-config.json`, no `.release-please-manifest.json`, no
-   `.github/dependabot.yml` (diretório do Composer), no escopo do `commitlint.config.js`, na
+   `.github/dependabot.yml` (diretório do Composer e, em Python, do pip), no escopo do `commitlint.config.js`, na
    tabela do README e na lista `workspaces` do `package.json` da raiz, depois dos pacotes de que
    ele depende (a ordem da lista é a ordem do build).
 
@@ -214,7 +253,7 @@ O CPF é o modelo. Para um documento `<doc>`:
   com um escopo da lista em `commitlint.config.js`: `core`, `cpf`, `cnpj`, `pix`, `ie`, `cnh`,
   `renavam`, `placa`, `pis`, `cns`, `titulo-eleitor`, `certidao`, `cartao`, `cep`, `boleto`,
   `pix-copia-e-cola`, `chave-nfe`, `feriados`, `dias-uteis`, `extenso`, `ddd`, `telefone`, `rg`,
-  `js`, `php`, `ci`, `deps`, `docs` ou `spec`. Exemplos: `feat(cpf): ...`, `fix(core): ...`, `docs: ...`.
+  `conta-bancaria`, `gerador`, `js`, `php`, `python`, `ci`, `deps`, `docs` ou `spec`. Exemplos: `feat(cpf): ...`, `fix(core): ...`, `docs: ...`.
 - O merge é sempre squash, então o título do pull request vira o commit na `main` e decide a
   próxima versão: `feat` sobe a versão, `fix` e `perf` também; `docs`, `test`, `ci` e `chore`
   não geram versão. Uma mudança que quebra a API leva `!` (`feat(cpf)!: ...`).
@@ -229,8 +268,9 @@ As versões saem pelo [Release Please](https://github.com/googleapis/release-ple
 1. A cada push na `main`, o Release Please lê os commits e mantém **um pull request de release
    por pacote**, com a versão nova e o CHANGELOG.
 2. Ao fazer o merge desse pull request, ele cria a tag e o release no GitHub. A tag leva o nome
-   do pacote: `<pacote>-v0.1.1` para os pacotes JavaScript (`cpf-v0.1.1`) e
-   `php-<pacote>-v0.1.1` para os de PHP (`php-cpf-v0.1.1`). A lista completa está no
+   do pacote: `<pacote>-v0.1.1` para os pacotes JavaScript (`cpf-v0.1.1`),
+   `php-<pacote>-v0.1.1` para os de PHP (`php-cpf-v0.1.1`) e `py-<pacote>-v0.1.1` para os de
+   Python (`py-cpf-v0.1.1`). A lista completa está no
    `release-please-config.json`.
 3. Quando a release é de um pacote JavaScript, o job `publish-npm` publica no npm com
    `npm publish --access public --provenance`, por **trusted publishing**: o npm confia no
@@ -245,8 +285,8 @@ O trusted publishing é configurado no npm, não aqui. Para cada pacote (`@capib
 `@capibr/cpf`, `@capibr/cnpj`, `@capibr/pix`, `@capibr/ie`, `@capibr/cnh`, `@capibr/renavam`,
 `@capibr/placa`, `@capibr/pis`, `@capibr/cns`, `@capibr/titulo-eleitor`, `@capibr/certidao`,
 `@capibr/cartao`, `@capibr/cep`, `@capibr/boleto`, `@capibr/pix-copia-e-cola`, `@capibr/chave-nfe`,
-`@capibr/feriados`, `@capibr/dias-uteis`, `@capibr/extenso`, `@capibr/ddd`, `@capibr/telefone`
-e `@capibr/rg`):
+`@capibr/feriados`, `@capibr/dias-uteis`, `@capibr/extenso`, `@capibr/ddd`, `@capibr/telefone`,
+`@capibr/rg`, `@capibr/conta-bancaria` e `@capibr/gerador`):
 
 1. **Primeira publicação**: o npm só deixa configurar o trusted publisher num pacote que já
    existe. Se o pacote ainda não está no npm, publique a versão 0.1.0 à mão, com a sua conta
@@ -277,6 +317,8 @@ e `@capibr/rg`):
     (cd packages/js/ddd && npm publish --access public)
     (cd packages/js/telefone && npm publish --access public)
     (cd packages/js/rg && npm publish --access public)
+    (cd packages/js/conta-bancaria && npm publish --access public)
+    (cd packages/js/gerador && npm publish --access public)
     ```
 
 2. **Trusted publisher**: em npmjs.com, abra o pacote, **Settings**, **Trusted publishing**,
@@ -286,6 +328,24 @@ e `@capibr/rg`):
    exige 2FA e não aceita tokens. Daí em diante só o workflow publica.
 
 Sem o passo 2, o job `publish-npm` falha com erro 404 ao publicar.
+
+### Python no PyPI
+
+Os pacotes Python (`capibr-core`, `capibr-cpf` e `capibr-cnpj`) saem pelo job `publish-pypi`, com
+**trusted publishing** do PyPI: sem token, o PyPI confia no workflow por OIDC. O job fica
+desligado até o mantenedor fazer, uma vez:
+
+1. **Publicador pendente**: em pypi.org, **Your projects**, **Publishing**, **Add a new pending
+   publisher**, para cada pacote: nome do projeto (`capibr-core`, `capibr-cpf`, `capibr-cnpj`),
+   dono `capibr`, repositório `br`, workflow `release.yml`, ambiente `pypi`. O PyPI aceita o
+   publicador antes de o projeto existir, então não é preciso publicar nada à mão.
+2. **Ambiente**: em GitHub, **Settings**, **Environments**, crie o ambiente `pypi` (pode exigir
+   aprovação de quem revisa antes de publicar).
+3. **Ligar o job**: em **Settings**, **Secrets and variables**, **Actions**, **Variables**, crie
+   a variável `PYPI_PUBLISH` com o valor `true`.
+
+Com isso, o merge do pull request de release de um pacote Python (tag `py-<pacote>-v*`)
+constrói o pacote com `python -m build` e publica no PyPI.
 
 ### PHP no Packagist
 

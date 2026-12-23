@@ -1,0 +1,127 @@
+<?php
+
+declare(strict_types=1);
+
+use Capibr\Core\Exceptions\ValidationException;
+use Capibr\Gerador\Gerador;
+use Capibr\Gerador\Seed;
+use Capibr\Gerador\Tables;
+
+/*
+ * Cross-language parity: spec/gerador.json at the repository root is read by this file and by
+ * packages/js/gerador/tests/parity.test.ts. Add or change cases only in that JSON.
+ */
+
+/**
+ * Walks up from $start to the nearest spec/$file, so the test works from any copy of the
+ * package (Infection runs it from a temporary directory).
+ */
+function geradorSpecPath(string $start, string $file): string
+{
+    $dir = $start;
+    while (!is_file($dir . '/spec/' . $file)) {
+        $parent = dirname($dir);
+        if ($parent === $dir) {
+            throw new RuntimeException("spec/{$file} not found above {$start}");
+        }
+        $dir = $parent;
+    }
+
+    return $dir . '/spec/' . $file;
+}
+
+/**
+ * Calls a generator with the spec's named options and returns its output as an array.
+ *
+ * @param array<string, mixed> $options
+ * @return array<string, mixed>
+ */
+function geradorCall(string $function, array $options): array
+{
+    /** @var \Capibr\Gerador\Pessoa|\Capibr\Gerador\Empresa|\Capibr\Gerador\Veiculo|\Capibr\Gerador\CartaoTeste $result */
+    $result = Gerador::{$function}(...$options);
+
+    return $result->toArray();
+}
+
+/**
+ * The error kind the spec names: a reason code, or invalid_argument.
+ *
+ * @param array<string, mixed> $options
+ */
+function geradorError(string $function, array $options): string
+{
+    try {
+        Gerador::{$function}(...$options);
+    } catch (ValidationException $e) {
+        return $e->reason->value;
+    } catch (InvalidArgumentException) {
+        return 'invalid_argument';
+    }
+
+    return 'no error';
+}
+
+/**
+ * @var array{
+ *     document: string,
+ *     tables: array<string, mixed>,
+ *     random: list<array{seed: int, values: list<int>}>,
+ *     cases: list<array{function: string, options: array<string, mixed>, output: array<string, mixed>}>,
+ *     sequences: list<array{seed: int, calls: list<array{function: string, options: array<string, mixed>}>, outputs: list<array<string, mixed>>}>,
+ *     errors: list<array{function: string, options: array<string, mixed>, error: string}>,
+ * } $spec
+ */
+$spec = json_decode((string) file_get_contents(geradorSpecPath(__DIR__, 'gerador.json')), true, 512, JSON_THROW_ON_ERROR);
+
+describe('Parity: spec/gerador.json, same answers in PHP and TypeScript', function () use ($spec) {
+    it('is the gerador spec', function () use ($spec) {
+        expect($spec['document'])->toBe('gerador')
+            ->and($spec['cases'])->not->toBeEmpty();
+    });
+
+    it('draws from the tables of the spec', function () use ($spec) {
+        expect($spec['tables'])->toBe([
+            'ufs' => Tables::UFS,
+            'firstNames' => Tables::FIRST_NAMES,
+            'surnames' => Tables::SURNAMES,
+            'activities' => Tables::ACTIVITIES,
+            'companySuffixes' => Tables::COMPANY_SUFFIXES,
+            'cepRanges' => Tables::CEP_RANGES,
+            'tituloUfCodes' => Tables::TITULO_UF_CODES,
+            'emailDomains' => Tables::EMAIL_DOMAINS,
+            'fold' => Tables::FOLD,
+        ]);
+    });
+
+    foreach ($spec['random'] as $random) {
+        it("gives the sequence of seed {$random['seed']}", function () use ($random) {
+            $next = Seed::sequence($random['seed']);
+            expect(array_map(static fn (): int => $next(), $random['values']))->toBe($random['values']);
+        });
+    }
+
+    foreach ($spec['cases'] as $i => $case) {
+        $name = sprintf('case %d: %s(%s)', $i, $case['function'], json_encode($case['options'], JSON_THROW_ON_ERROR));
+        it($name, function () use ($case) {
+            expect(geradorCall($case['function'], $case['options']))->toBe($case['output']);
+        });
+    }
+
+    foreach ($spec['sequences'] as $i => $sequence) {
+        it("sequence {$i}: withSeed({$sequence['seed']}, ...)", function () use ($sequence) {
+            $outputs = Gerador::withSeed($sequence['seed'], static fn (): array => array_map(
+                static fn (array $call): array => geradorCall($call['function'], $call['options']),
+                $sequence['calls'],
+            ));
+            expect($outputs)->toBe($sequence['outputs']);
+        });
+    }
+
+    foreach ($spec['errors'] as $i => $case) {
+        $name = sprintf('error %d: %s(%s) is %s', $i, $case['function'], json_encode($case['options'], JSON_THROW_ON_ERROR), $case['error']);
+        it($name, function () use ($case) {
+            expect(geradorError($case['function'], $case['options']))->toBe($case['error']);
+        });
+    }
+});

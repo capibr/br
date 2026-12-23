@@ -386,6 +386,55 @@
             "package-name": "capibr/rg",
             "changelog-path": "CHANGELOG.md",
             "exclude-paths": ["packages/php/rg/tests"]
+        },
+        "packages/js/conta-bancaria": {
+            "release-type": "node",
+            "component": "conta-bancaria",
+            "package-name": "@capibr/conta-bancaria",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/js/conta-bancaria/tests"]
+        },
+        "packages/php/conta-bancaria": {
+            "release-type": "php",
+            "component": "php-conta-bancaria",
+            "package-name": "capibr/conta-bancaria",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/php/conta-bancaria/tests"]
+        },
+        "packages/js/gerador": {
+            "release-type": "node",
+            "component": "gerador",
+            "package-name": "@capibr/gerador",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/js/gerador/tests"]
+        },
+        "packages/php/gerador": {
+            "release-type": "php",
+            "component": "php-gerador",
+            "package-name": "capibr/gerador",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/php/gerador/tests"]
+        },
+        "packages/python/core": {
+            "release-type": "python",
+            "component": "py-core",
+            "package-name": "capibr-core",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/python/core/tests"]
+        },
+        "packages/python/cpf": {
+            "release-type": "python",
+            "component": "py-cpf",
+            "package-name": "capibr-cpf",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/python/cpf/tests"]
+        },
+        "packages/python/cnpj": {
+            "release-type": "python",
+            "component": "py-cnpj",
+            "package-name": "capibr-cnpj",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/python/cnpj/tests"]
         }
     }
 }

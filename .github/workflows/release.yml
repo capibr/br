@@ -8,6 +8,11 @@ name: Release
 # The JS packages go to npm with trusted publishing: npm trusts this workflow through OIDC, so
 # there is no NPM_TOKEN secret anywhere. Each package needs its trusted publisher set once on
 # npmjs.com (see "Publicação" in CONTRIBUTING.md); until then the publish step fails with 404.
+#
+# The Python packages go to PyPI the same way, through PyPI trusted publishing (OIDC, no
+# token). The publish-pypi job stays off until the maintainer registers the trusted publishers
+# on pypi.org and sets the repository variable PYPI_PUBLISH to "true" (see "Python no PyPI" in
+# CONTRIBUTING.md).
 
 on:
     push:
@@ -51,6 +56,11 @@ jobs:
             ddd_released: ${{ steps.release.outputs['packages/js/ddd--release_created'] }}
             telefone_released: ${{ steps.release.outputs['packages/js/telefone--release_created'] }}
             rg_released: ${{ steps.release.outputs['packages/js/rg--release_created'] }}
+            conta_bancaria_released: ${{ steps.release.outputs['packages/js/conta-bancaria--release_created'] }}
+            gerador_released: ${{ steps.release.outputs['packages/js/gerador--release_created'] }}
+            py_core_released: ${{ steps.release.outputs['packages/python/core--release_created'] }}
+            py_cpf_released: ${{ steps.release.outputs['packages/python/cpf--release_created'] }}
+            py_cnpj_released: ${{ steps.release.outputs['packages/python/cnpj--release_created'] }}
 
         steps:
             - name: Run Release Please
@@ -87,7 +97,9 @@ jobs:
             needs.release-please.outputs.extenso_released == 'true' ||
             needs.release-please.outputs.ddd_released == 'true' ||
             needs.release-please.outputs.telefone_released == 'true' ||
-            needs.release-please.outputs.rg_released == 'true'
+            needs.release-please.outputs.rg_released == 'true' ||
+            needs.release-please.outputs.conta_bancaria_released == 'true' ||
+            needs.release-please.outputs.gerador_released == 'true'
         runs-on: ubuntu-latest
         permissions:
             contents: read
@@ -125,7 +137,7 @@ jobs:
             # Dependencies first: a release may depend on a version released in the same run
             # (every document on core except feriados, dias-uteis and extenso; pix and chave-nfe
             # also on cpf and cnpj, rg on cpf, pix-copia-e-cola on pix, dias-uteis on feriados and
-            # telefone on ddd).
+            # telefone on ddd; gerador on core and fifteen document packages, so it goes last).
             - name: Publish @capibr/core
               if: needs.release-please.outputs.core_released == 'true'
               working-directory: packages/js/core
@@ -240,3 +252,61 @@ jobs:
               if: needs.release-please.outputs.rg_released == 'true'
               working-directory: packages/js/rg
               run: npm publish --access public --provenance
+
+            - name: Publish @capibr/conta-bancaria
+              if: needs.release-please.outputs.conta_bancaria_released == 'true'
+              working-directory: packages/js/conta-bancaria
+              run: npm publish --access public --provenance
+
+            - name: Publish @capibr/gerador
+              if: needs.release-please.outputs.gerador_released == 'true'
+              working-directory: packages/js/gerador
+              run: npm publish --access public --provenance
+
+    publish-pypi:
+        name: Publish to PyPI
+        needs: [release-please]
+        # Off until the trusted publishers exist on pypi.org: set the repository variable
+        # PYPI_PUBLISH to "true" to turn it on.
+        if: >-
+            vars.PYPI_PUBLISH == 'true' && (
+            needs.release-please.outputs.py_core_released == 'true' ||
+            needs.release-please.outputs.py_cpf_released == 'true' ||
+            needs.release-please.outputs.py_cnpj_released == 'true')
+        runs-on: ubuntu-latest
+        environment: pypi
+        permissions:
+            contents: read
+            id-token: write
+
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+
+            - name: Setup Python
+              uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+              with:
+                  python-version: '3.13'
+
+            - name: Install the build frontend
+              run: python -m pip install --upgrade build
+
+            # One dist/ for every released package; PyPI does not resolve dependencies at
+            # upload time, so the order inside it does not matter.
+            - name: Build capibr-core
+              if: needs.release-please.outputs.py_core_released == 'true'
+              run: python -m build --outdir dist packages/python/core
+
+            - name: Build capibr-cpf
+              if: needs.release-please.outputs.py_cpf_released == 'true'
+              run: python -m build --outdir dist packages/python/cpf
+
+            - name: Build capibr-cnpj
+              if: needs.release-please.outputs.py_cnpj_released == 'true'
+              run: python -m build --outdir dist packages/python/cnpj
+
+            - name: Publish to PyPI (trusted publishing)
+              uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+              with:
+                  packages-dir: dist
