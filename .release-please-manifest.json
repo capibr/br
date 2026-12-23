@@ -5,7 +5,7 @@
     "packages/js/pix": "0.1.0",
     "packages/php/core": "0.1.0",
     "packages/php/cpf": "0.1.0",
-    "packages/php/cnpj": "0.1.0",
+    "packages/php/cnpj": "0.1.1",
     "packages/php/pix": "0.1.0",
     "packages/js/ie": "0.1.0",
     "packages/php/ie": "0.1.0",
