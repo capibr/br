@@ -112,12 +112,12 @@ class CnsTest {
         for (String value : List.of("100000000000007", "200000000000003", "298765432100018")) {
             assertEquals("definitive", kind(value), value);
         }
-        assertNull(reason("100000000080000")); // DV 11 gives 0, suffix 000
+        assertNull(reason("100000000080000")); // DV 11 dá 0, sufixo 000
         assertSame(ReasonCode.BAD_CHECK_DIGIT, reason("100000000080001"));
-        assertNull(reason("100000000060018")); // DV 10: sum + 2, suffix 001
+        assertNull(reason("100000000060018")); // DV 10: soma + 2, sufixo 001
         assertSame(ReasonCode.BAD_CHECK_DIGIT, reason("100000000060008"));
         assertSame(ReasonCode.BAD_CHECK_DIGIT, reason("100000000060019"));
-        assertNull(reason("100000000000007")); // suffix 000 and the DV
+        assertNull(reason("100000000000007")); // sufixo 000 e o DV
         assertSame(ReasonCode.BAD_CHECK_DIGIT, reason("100000000000107"));
         assertNull(reason("200000000020004")); // 2 * 15 + 2 * 5 = 40, 40 % 11 = 7: DV 4
     }
