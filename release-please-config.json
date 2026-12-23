@@ -163,19 +163,19 @@
             "changelog-path": "CHANGELOG.md",
             "exclude-paths": ["packages/php/renavam/tests"]
         },
-        "packages/js/placa": {
+        "packages/js/license-plate": {
             "release-type": "node",
-            "component": "placa",
-            "package-name": "@capibr/placa",
+            "component": "license-plate",
+            "package-name": "@capibr/license-plate",
             "changelog-path": "CHANGELOG.md",
-            "exclude-paths": ["packages/js/placa/tests"]
+            "exclude-paths": ["packages/js/license-plate/tests"]
         },
-        "packages/php/placa": {
+        "packages/php/license-plate": {
             "release-type": "php",
-            "component": "php-placa",
-            "package-name": "capibr/placa",
+            "component": "php-license-plate",
+            "package-name": "capibr/license-plate",
             "changelog-path": "CHANGELOG.md",
-            "exclude-paths": ["packages/php/placa/tests"]
+            "exclude-paths": ["packages/php/license-plate/tests"]
         },
         "packages/js/pis": {
             "release-type": "node",
@@ -233,19 +233,19 @@
             "changelog-path": "CHANGELOG.md",
             "exclude-paths": ["packages/php/certidao/tests"]
         },
-        "packages/js/cartao": {
+        "packages/js/payment-card": {
             "release-type": "node",
-            "component": "cartao",
-            "package-name": "@capibr/cartao",
+            "component": "payment-card",
+            "package-name": "@capibr/payment-card",
             "changelog-path": "CHANGELOG.md",
-            "exclude-paths": ["packages/js/cartao/tests"]
+            "exclude-paths": ["packages/js/payment-card/tests"]
         },
-        "packages/php/cartao": {
+        "packages/php/payment-card": {
             "release-type": "php",
-            "component": "php-cartao",
-            "package-name": "capibr/cartao",
+            "component": "php-payment-card",
+            "package-name": "capibr/payment-card",
             "changelog-path": "CHANGELOG.md",
-            "exclude-paths": ["packages/php/cartao/tests"]
+            "exclude-paths": ["packages/php/payment-card/tests"]
         },
         "packages/js/cep": {
             "release-type": "node",
@@ -303,47 +303,47 @@
             "changelog-path": "CHANGELOG.md",
             "exclude-paths": ["packages/php/chave-nfe/tests"]
         },
-        "packages/js/feriados": {
+        "packages/js/holidays": {
             "release-type": "node",
-            "component": "feriados",
-            "package-name": "@capibr/feriados",
+            "component": "holidays",
+            "package-name": "@capibr/holidays",
             "changelog-path": "CHANGELOG.md",
-            "exclude-paths": ["packages/js/feriados/tests"]
+            "exclude-paths": ["packages/js/holidays/tests"]
         },
-        "packages/php/feriados": {
+        "packages/php/holidays": {
             "release-type": "php",
-            "component": "php-feriados",
-            "package-name": "capibr/feriados",
+            "component": "php-holidays",
+            "package-name": "capibr/holidays",
             "changelog-path": "CHANGELOG.md",
-            "exclude-paths": ["packages/php/feriados/tests"]
+            "exclude-paths": ["packages/php/holidays/tests"]
         },
-        "packages/js/dias-uteis": {
+        "packages/js/business-days": {
             "release-type": "node",
-            "component": "dias-uteis",
-            "package-name": "@capibr/dias-uteis",
+            "component": "business-days",
+            "package-name": "@capibr/business-days",
             "changelog-path": "CHANGELOG.md",
-            "exclude-paths": ["packages/js/dias-uteis/tests"]
+            "exclude-paths": ["packages/js/business-days/tests"]
         },
-        "packages/php/dias-uteis": {
+        "packages/php/business-days": {
             "release-type": "php",
-            "component": "php-dias-uteis",
-            "package-name": "capibr/dias-uteis",
+            "component": "php-business-days",
+            "package-name": "capibr/business-days",
             "changelog-path": "CHANGELOG.md",
-            "exclude-paths": ["packages/php/dias-uteis/tests"]
+            "exclude-paths": ["packages/php/business-days/tests"]
         },
-        "packages/js/extenso": {
+        "packages/js/number-to-words": {
             "release-type": "node",
-            "component": "extenso",
-            "package-name": "@capibr/extenso",
+            "component": "number-to-words",
+            "package-name": "@capibr/number-to-words",
             "changelog-path": "CHANGELOG.md",
-            "exclude-paths": ["packages/js/extenso/tests"]
+            "exclude-paths": ["packages/js/number-to-words/tests"]
         },
-        "packages/php/extenso": {
+        "packages/php/number-to-words": {
             "release-type": "php",
-            "component": "php-extenso",
-            "package-name": "capibr/extenso",
+            "component": "php-number-to-words",
+            "package-name": "capibr/number-to-words",
             "changelog-path": "CHANGELOG.md",
-            "exclude-paths": ["packages/php/extenso/tests"]
+            "exclude-paths": ["packages/php/number-to-words/tests"]
         },
         "packages/js/ddd": {
             "release-type": "node",
@@ -359,19 +359,19 @@
             "changelog-path": "CHANGELOG.md",
             "exclude-paths": ["packages/php/ddd/tests"]
         },
-        "packages/js/telefone": {
+        "packages/js/phone": {
             "release-type": "node",
-            "component": "telefone",
-            "package-name": "@capibr/telefone",
+            "component": "phone",
+            "package-name": "@capibr/phone",
             "changelog-path": "CHANGELOG.md",
-            "exclude-paths": ["packages/js/telefone/tests"]
+            "exclude-paths": ["packages/js/phone/tests"]
         },
-        "packages/php/telefone": {
+        "packages/php/phone": {
             "release-type": "php",
-            "component": "php-telefone",
-            "package-name": "capibr/telefone",
+            "component": "php-phone",
+            "package-name": "capibr/phone",
             "changelog-path": "CHANGELOG.md",
-            "exclude-paths": ["packages/php/telefone/tests"]
+            "exclude-paths": ["packages/php/phone/tests"]
         },
         "packages/js/rg": {
             "release-type": "node",
@@ -387,33 +387,33 @@
             "changelog-path": "CHANGELOG.md",
             "exclude-paths": ["packages/php/rg/tests"]
         },
-        "packages/js/conta-bancaria": {
+        "packages/js/bank-account": {
             "release-type": "node",
-            "component": "conta-bancaria",
-            "package-name": "@capibr/conta-bancaria",
+            "component": "bank-account",
+            "package-name": "@capibr/bank-account",
             "changelog-path": "CHANGELOG.md",
-            "exclude-paths": ["packages/js/conta-bancaria/tests"]
+            "exclude-paths": ["packages/js/bank-account/tests"]
         },
-        "packages/php/conta-bancaria": {
+        "packages/php/bank-account": {
             "release-type": "php",
-            "component": "php-conta-bancaria",
-            "package-name": "capibr/conta-bancaria",
+            "component": "php-bank-account",
+            "package-name": "capibr/bank-account",
             "changelog-path": "CHANGELOG.md",
-            "exclude-paths": ["packages/php/conta-bancaria/tests"]
+            "exclude-paths": ["packages/php/bank-account/tests"]
         },
-        "packages/js/gerador": {
+        "packages/js/fake-data": {
             "release-type": "node",
-            "component": "gerador",
-            "package-name": "@capibr/gerador",
+            "component": "fake-data",
+            "package-name": "@capibr/fake-data",
             "changelog-path": "CHANGELOG.md",
-            "exclude-paths": ["packages/js/gerador/tests"]
+            "exclude-paths": ["packages/js/fake-data/tests"]
         },
-        "packages/php/gerador": {
+        "packages/php/fake-data": {
             "release-type": "php",
-            "component": "php-gerador",
-            "package-name": "capibr/gerador",
+            "component": "php-fake-data",
+            "package-name": "capibr/fake-data",
             "changelog-path": "CHANGELOG.md",
-            "exclude-paths": ["packages/php/gerador/tests"]
+            "exclude-paths": ["packages/php/fake-data/tests"]
         },
         "packages/js/faker": {
             "release-type": "node",
@@ -485,12 +485,12 @@
             "changelog-path": "CHANGELOG.md",
             "exclude-paths": ["packages/python/renavam/tests"]
         },
-        "packages/python/placa": {
+        "packages/python/license-plate": {
             "release-type": "python",
-            "component": "py-placa",
-            "package-name": "capibr-placa",
+            "component": "py-license-plate",
+            "package-name": "capibr-license-plate",
             "changelog-path": "CHANGELOG.md",
-            "exclude-paths": ["packages/python/placa/tests"]
+            "exclude-paths": ["packages/python/license-plate/tests"]
         },
         "packages/python/pis": {
             "release-type": "python",
@@ -520,12 +520,12 @@
             "changelog-path": "CHANGELOG.md",
             "exclude-paths": ["packages/python/certidao/tests"]
         },
-        "packages/python/cartao": {
+        "packages/python/payment-card": {
             "release-type": "python",
-            "component": "py-cartao",
-            "package-name": "capibr-cartao",
+            "component": "py-payment-card",
+            "package-name": "capibr-payment-card",
             "changelog-path": "CHANGELOG.md",
-            "exclude-paths": ["packages/python/cartao/tests"]
+            "exclude-paths": ["packages/python/payment-card/tests"]
         },
         "packages/python/cep": {
             "release-type": "python",
@@ -555,26 +555,26 @@
             "changelog-path": "CHANGELOG.md",
             "exclude-paths": ["packages/python/chave-nfe/tests"]
         },
-        "packages/python/feriados": {
+        "packages/python/holidays": {
             "release-type": "python",
-            "component": "py-feriados",
-            "package-name": "capibr-feriados",
+            "component": "py-holidays",
+            "package-name": "capibr-holidays",
             "changelog-path": "CHANGELOG.md",
-            "exclude-paths": ["packages/python/feriados/tests"]
+            "exclude-paths": ["packages/python/holidays/tests"]
         },
-        "packages/python/dias-uteis": {
+        "packages/python/business-days": {
             "release-type": "python",
-            "component": "py-dias-uteis",
-            "package-name": "capibr-dias-uteis",
+            "component": "py-business-days",
+            "package-name": "capibr-business-days",
             "changelog-path": "CHANGELOG.md",
-            "exclude-paths": ["packages/python/dias-uteis/tests"]
+            "exclude-paths": ["packages/python/business-days/tests"]
         },
-        "packages/python/extenso": {
+        "packages/python/number-to-words": {
             "release-type": "python",
-            "component": "py-extenso",
-            "package-name": "capibr-extenso",
+            "component": "py-number-to-words",
+            "package-name": "capibr-number-to-words",
             "changelog-path": "CHANGELOG.md",
-            "exclude-paths": ["packages/python/extenso/tests"]
+            "exclude-paths": ["packages/python/number-to-words/tests"]
         },
         "packages/python/ddd": {
             "release-type": "python",
@@ -583,12 +583,12 @@
             "changelog-path": "CHANGELOG.md",
             "exclude-paths": ["packages/python/ddd/tests"]
         },
-        "packages/python/telefone": {
+        "packages/python/phone": {
             "release-type": "python",
-            "component": "py-telefone",
-            "package-name": "capibr-telefone",
+            "component": "py-phone",
+            "package-name": "capibr-phone",
             "changelog-path": "CHANGELOG.md",
-            "exclude-paths": ["packages/python/telefone/tests"]
+            "exclude-paths": ["packages/python/phone/tests"]
         },
         "packages/python/rg": {
             "release-type": "python",
@@ -597,19 +597,19 @@
             "changelog-path": "CHANGELOG.md",
             "exclude-paths": ["packages/python/rg/tests"]
         },
-        "packages/python/conta-bancaria": {
+        "packages/python/bank-account": {
             "release-type": "python",
-            "component": "py-conta-bancaria",
-            "package-name": "capibr-conta-bancaria",
+            "component": "py-bank-account",
+            "package-name": "capibr-bank-account",
             "changelog-path": "CHANGELOG.md",
-            "exclude-paths": ["packages/python/conta-bancaria/tests"]
+            "exclude-paths": ["packages/python/bank-account/tests"]
         },
-        "packages/python/gerador": {
+        "packages/python/fake-data": {
             "release-type": "python",
-            "component": "py-gerador",
-            "package-name": "capibr-gerador",
+            "component": "py-fake-data",
+            "package-name": "capibr-fake-data",
             "changelog-path": "CHANGELOG.md",
-            "exclude-paths": ["packages/python/gerador/tests"]
+            "exclude-paths": ["packages/python/fake-data/tests"]
         },
         "packages/java/core": {
             "release-type": "simple",
@@ -709,10 +709,10 @@
             ],
             "exclude-paths": ["packages/java/renavam/src/test"]
         },
-        "packages/java/placa": {
+        "packages/java/license-plate": {
             "release-type": "simple",
-            "component": "java-placa",
-            "package-name": "io.github.capibr:capibr-placa",
+            "component": "java-license-plate",
+            "package-name": "io.github.capibr:capibr-license-plate",
             "changelog-path": "CHANGELOG.md",
             "extra-files": [
                 {
@@ -721,7 +721,7 @@
                     "xpath": "/*[local-name()='project']/*[local-name()='version']"
                 }
             ],
-            "exclude-paths": ["packages/java/placa/src/test"]
+            "exclude-paths": ["packages/java/license-plate/src/test"]
         },
         "packages/java/pis": {
             "release-type": "simple",
@@ -779,10 +779,10 @@
             ],
             "exclude-paths": ["packages/java/certidao/src/test"]
         },
-        "packages/java/cartao": {
+        "packages/java/payment-card": {
             "release-type": "simple",
-            "component": "java-cartao",
-            "package-name": "io.github.capibr:capibr-cartao",
+            "component": "java-payment-card",
+            "package-name": "io.github.capibr:capibr-payment-card",
             "changelog-path": "CHANGELOG.md",
             "extra-files": [
                 {
@@ -791,7 +791,7 @@
                     "xpath": "/*[local-name()='project']/*[local-name()='version']"
                 }
             ],
-            "exclude-paths": ["packages/java/cartao/src/test"]
+            "exclude-paths": ["packages/java/payment-card/src/test"]
         },
         "packages/java/cep": {
             "release-type": "simple",
@@ -849,10 +849,10 @@
             ],
             "exclude-paths": ["packages/java/chave-nfe/src/test"]
         },
-        "packages/java/feriados": {
+        "packages/java/holidays": {
             "release-type": "simple",
-            "component": "java-feriados",
-            "package-name": "io.github.capibr:capibr-feriados",
+            "component": "java-holidays",
+            "package-name": "io.github.capibr:capibr-holidays",
             "changelog-path": "CHANGELOG.md",
             "extra-files": [
                 {
@@ -861,12 +861,12 @@
                     "xpath": "/*[local-name()='project']/*[local-name()='version']"
                 }
             ],
-            "exclude-paths": ["packages/java/feriados/src/test"]
+            "exclude-paths": ["packages/java/holidays/src/test"]
         },
-        "packages/java/dias-uteis": {
+        "packages/java/business-days": {
             "release-type": "simple",
-            "component": "java-dias-uteis",
-            "package-name": "io.github.capibr:capibr-dias-uteis",
+            "component": "java-business-days",
+            "package-name": "io.github.capibr:capibr-business-days",
             "changelog-path": "CHANGELOG.md",
             "extra-files": [
                 {
@@ -875,12 +875,12 @@
                     "xpath": "/*[local-name()='project']/*[local-name()='version']"
                 }
             ],
-            "exclude-paths": ["packages/java/dias-uteis/src/test"]
+            "exclude-paths": ["packages/java/business-days/src/test"]
         },
-        "packages/java/extenso": {
+        "packages/java/number-to-words": {
             "release-type": "simple",
-            "component": "java-extenso",
-            "package-name": "io.github.capibr:capibr-extenso",
+            "component": "java-number-to-words",
+            "package-name": "io.github.capibr:capibr-number-to-words",
             "changelog-path": "CHANGELOG.md",
             "extra-files": [
                 {
@@ -889,7 +889,7 @@
                     "xpath": "/*[local-name()='project']/*[local-name()='version']"
                 }
             ],
-            "exclude-paths": ["packages/java/extenso/src/test"]
+            "exclude-paths": ["packages/java/number-to-words/src/test"]
         },
         "packages/java/ddd": {
             "release-type": "simple",
@@ -905,10 +905,10 @@
             ],
             "exclude-paths": ["packages/java/ddd/src/test"]
         },
-        "packages/java/telefone": {
+        "packages/java/phone": {
             "release-type": "simple",
-            "component": "java-telefone",
-            "package-name": "io.github.capibr:capibr-telefone",
+            "component": "java-phone",
+            "package-name": "io.github.capibr:capibr-phone",
             "changelog-path": "CHANGELOG.md",
             "extra-files": [
                 {
@@ -917,7 +917,7 @@
                     "xpath": "/*[local-name()='project']/*[local-name()='version']"
                 }
             ],
-            "exclude-paths": ["packages/java/telefone/src/test"]
+            "exclude-paths": ["packages/java/phone/src/test"]
         },
         "packages/java/rg": {
             "release-type": "simple",
@@ -933,10 +933,10 @@
             ],
             "exclude-paths": ["packages/java/rg/src/test"]
         },
-        "packages/java/conta-bancaria": {
+        "packages/java/bank-account": {
             "release-type": "simple",
-            "component": "java-conta-bancaria",
-            "package-name": "io.github.capibr:capibr-conta-bancaria",
+            "component": "java-bank-account",
+            "package-name": "io.github.capibr:capibr-bank-account",
             "changelog-path": "CHANGELOG.md",
             "extra-files": [
                 {
@@ -945,12 +945,12 @@
                     "xpath": "/*[local-name()='project']/*[local-name()='version']"
                 }
             ],
-            "exclude-paths": ["packages/java/conta-bancaria/src/test"]
+            "exclude-paths": ["packages/java/bank-account/src/test"]
         },
-        "packages/java/gerador": {
+        "packages/java/fake-data": {
             "release-type": "simple",
-            "component": "java-gerador",
-            "package-name": "io.github.capibr:capibr-gerador",
+            "component": "java-fake-data",
+            "package-name": "io.github.capibr:capibr-fake-data",
             "changelog-path": "CHANGELOG.md",
             "extra-files": [
                 {
@@ -959,7 +959,7 @@
                     "xpath": "/*[local-name()='project']/*[local-name()='version']"
                 }
             ],
-            "exclude-paths": ["packages/java/gerador/src/test"]
+            "exclude-paths": ["packages/java/fake-data/src/test"]
         }
     }
 }

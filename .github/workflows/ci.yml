@@ -273,7 +273,7 @@ jobs:
             # O pip 25.1 ou mais novo lê [dependency-groups] (PEP 735). Os pacotes irmãos vêm deste
             # checkout, nunca do PyPI, na ordem das dependências (core primeiro, depois os irmãos
             # sobre os quais o pacote é construído, como cpf e cnpj para o pix ou a maioria dos
-            # pacotes de documento para o gerador), como o job select os lê de cada
+            # pacotes de documento para o fake-data), como o job select os lê de cada
             # pyproject.toml; por último, o pacote testado.
             - name: Install dependencies
               env:

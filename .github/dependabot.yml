@@ -44,24 +44,24 @@ updates:
           - /packages/php/ie
           - /packages/php/cnh
           - /packages/php/renavam
-          - /packages/php/placa
+          - /packages/php/license-plate
           - /packages/php/pis
           - /packages/php/cns
           - /packages/php/titulo-eleitor
           - /packages/php/certidao
-          - /packages/php/cartao
+          - /packages/php/payment-card
           - /packages/php/cep
           - /packages/php/boleto
           - /packages/php/pix-copia-e-cola
           - /packages/php/chave-nfe
-          - /packages/php/feriados
-          - /packages/php/dias-uteis
-          - /packages/php/extenso
+          - /packages/php/holidays
+          - /packages/php/business-days
+          - /packages/php/number-to-words
           - /packages/php/ddd
-          - /packages/php/telefone
+          - /packages/php/phone
           - /packages/php/rg
-          - /packages/php/conta-bancaria
-          - /packages/php/gerador
+          - /packages/php/bank-account
+          - /packages/php/fake-data
           - /packages/php/faker-provider
       schedule:
           interval: weekly
@@ -88,24 +88,24 @@ updates:
           - /packages/python/pix
           - /packages/python/cnh
           - /packages/python/renavam
-          - /packages/python/placa
+          - /packages/python/license-plate
           - /packages/python/pis
           - /packages/python/cns
           - /packages/python/titulo-eleitor
           - /packages/python/certidao
-          - /packages/python/cartao
+          - /packages/python/payment-card
           - /packages/python/cep
           - /packages/python/boleto
           - /packages/python/pix-copia-e-cola
           - /packages/python/chave-nfe
-          - /packages/python/feriados
-          - /packages/python/dias-uteis
-          - /packages/python/extenso
+          - /packages/python/holidays
+          - /packages/python/business-days
+          - /packages/python/number-to-words
           - /packages/python/ddd
-          - /packages/python/telefone
+          - /packages/python/phone
           - /packages/python/rg
-          - /packages/python/conta-bancaria
-          - /packages/python/gerador
+          - /packages/python/bank-account
+          - /packages/python/fake-data
       schedule:
           interval: weekly
           day: monday
