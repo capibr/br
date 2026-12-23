@@ -6,8 +6,8 @@ use Capibr\Cartao\Cartao;
 use Capibr\Core\Support\Random;
 
 /**
- * Makes Random::randomInt() return $numbers in order, then fall back to random_int().
- * Returns a counter of how many numbers were drawn.
+ * Faz Random::randomInt() devolver $numbers em ordem e depois voltar a random_int().
+ * Devolve um contador de quantos números foram sorteados.
  *
  * @param list<int> $numbers
  * @return ArrayObject<int, int>
@@ -83,7 +83,7 @@ describe('Cartao::generate()', function () {
     });
 
     it('builds the number from the random draws', function () {
-        // Prefix index 1 of visa ('48'), then 13 digits, then the check digit.
+        // Índice de prefixo 1 da visa ('48'), depois 13 dígitos e por fim o dígito verificador.
         $calls = cartaoDraws([1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3]);
         expect(Cartao::generate())->toBe(cartaoLuhn('481234567890123'))
             ->and($calls[0])->toBe(14);
