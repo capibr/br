@@ -25,7 +25,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-/** Parity: spec/feriados.json, read by every language. Add or change cases only in that JSON. */
+/** Paridade: spec/feriados.json, lido por toda linguagem. Inclua ou altere casos só nesse JSON. */
 class ParityTest {
     private static final Gson GSON = new GsonBuilder().serializeNulls().create();
 
@@ -44,7 +44,7 @@ class ParityTest {
         return out.stream();
     }
 
-    /** The holiday as the spec writes it: without the law. */
+    /** O feriado como o spec o escreve: sem a lei. */
     private static Map<String, Object> plain(Holiday holiday) {
         Map<String, Object> map = new LinkedHashMap<>(holiday.toMap());
         map.remove("law");

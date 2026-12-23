@@ -1,17 +1,19 @@
 package io.github.capibr.feriados;
 
 /**
- * One holiday rule (internal): a fixed day of the year, or a day counted from Easter Sunday.
+ * Uma regra de feriado (interna): um dia fixo do ano, ou um dia contado a partir do domingo de
+ * Páscoa.
  *
- * @param id the rule's identifier in regras.json
- * @param name the name of the holiday
- * @param type national, state or optional
- * @param uf the state of a state holiday; {@code null} for the national ones
- * @param month month of a fixed holiday; 0 when {@code easter} is set
- * @param day day of a fixed holiday; 0 when {@code easter} is set
- * @param easter days after (or, negative, before) Easter Sunday; {@code null} for a fixed holiday
- * @param since first year the rule applies to; 0 when it applies to every year
- * @param law the legal basis, as the source names it
+ * @param id o identificador da regra em regras.json
+ * @param name o nome do feriado
+ * @param type nacional, estadual ou facultativo
+ * @param uf o estado de um feriado estadual; {@code null} nos nacionais
+ * @param month mês de um feriado fixo; 0 quando {@code easter} está definido
+ * @param day dia de um feriado fixo; 0 quando {@code easter} está definido
+ * @param easter dias depois (ou, se negativo, antes) do domingo de Páscoa; {@code null} num feriado
+ *     fixo
+ * @param since primeiro ano em que a regra vale; 0 quando vale para todo ano
+ * @param law a base legal, como a fonte a cita
  */
 record Rule(
         String id,

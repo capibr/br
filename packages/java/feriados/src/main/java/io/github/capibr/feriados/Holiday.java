@@ -6,25 +6,25 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * A holiday or optional day off on one calendar date.
+ * Um feriado ou ponto facultativo numa data do calendário.
  *
- * <p>Mirrors the TypeScript {@code Holiday} interface, the PHP {@code Holiday} class and the Python
- * dataclass; {@link #toMap()} gives the keys and values (the date as {@code yyyy-mm-dd}) the other
- * languages use.
+ * <p>Espelha a interface {@code Holiday} de TypeScript, a classe {@code Holiday} de PHP e a
+ * dataclass de Python; {@link #toMap()} dá as chaves e os valores (a data como {@code yyyy-mm-dd})
+ * que as outras linguagens usam.
  *
- * @param date the calendar date
- * @param name the name of the holiday
- * @param type national, state or optional
- * @param uf the state of a state holiday; {@code null} for the national ones and the optional days
- * @param law the legal basis, as the official source names it
+ * @param date a data do calendário
+ * @param name o nome do feriado
+ * @param type nacional, estadual ou facultativo
+ * @param uf o estado de um feriado estadual; {@code null} nos nacionais e nos pontos facultativos
+ * @param law a base legal, como a fonte oficial a cita
  */
 public record Holiday(LocalDate date, String name, HolidayType type, String uf, String law) {
 
     /**
-     * The components as plain data, shaped like the TypeScript object: {@code date} as {@code
-     * yyyy-mm-dd}, {@code name}, {@code type} (its code), {@code uf} and {@code law}.
+     * Os componentes como dados simples, no formato do objeto de TypeScript: {@code date} como
+     * {@code yyyy-mm-dd}, {@code name}, {@code type} (o seu código), {@code uf} e {@code law}.
      *
-     * @return an unmodifiable map
+     * @return um mapa imutável
      */
     public Map<String, Object> toMap() {
         Map<String, Object> map = new LinkedHashMap<>();

@@ -1,18 +1,18 @@
 package io.github.capibr.feriados;
 
 /**
- * The kind of a {@link Holiday}: the {@code HolidayType} of the other languages; {@link #code()}
- * gives its string. When two entries fall on the same date, the one declared first wins: a national
- * holiday beats a state one, which beats an optional day off.
+ * O tipo de um {@link Holiday}: o {@code HolidayType} das outras linguagens; {@link #code()} dá a
+ * sua string. Quando duas entradas caem na mesma data, vence a declarada primeiro: um feriado
+ * nacional vence um estadual, que vence um ponto facultativo.
  */
 public enum HolidayType {
-    /** A national holiday (feriado nacional). */
+    /** Um feriado nacional. */
     NATIONAL("national"),
 
-    /** A state holiday (feriado estadual). */
+    /** Um feriado estadual. */
     STATE("state"),
 
-    /** A federal optional day off (ponto facultativo), which is not a holiday. */
+    /** Um ponto facultativo federal, que não é feriado. */
     OPTIONAL("optional");
 
     private final String code;
@@ -22,15 +22,15 @@ public enum HolidayType {
     }
 
     /**
-     * The type as the other languages write it, e.g. {@code "national"}.
+     * O tipo como as outras linguagens o escrevem, por exemplo {@code "national"}.
      *
-     * @return the lower-case code
+     * @return o código em minúsculas
      */
     public String code() {
         return code;
     }
 
-    /** Returns {@link #code()}. */
+    /** Devolve {@link #code()}. */
     @Override
     public String toString() {
         return code;

@@ -9,42 +9,47 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * National and state holidays of Brazil and the federal optional days off (pontos facultativos),
- * from 1950 on, with Easter Sunday.
+ * Feriados nacionais e estaduais do Brasil e os pontos facultativos federais, de 1950 em diante,
+ * com o domingo de Páscoa.
  *
- * <p>The holidays come from {@code packages/js/feriados/scripts/regras.json}, the list every
- * language generates its rules from; each rule names its legal basis. Dates are {@link LocalDate}s,
- * or {@code yyyy-mm-dd} strings read as calendar dates, from 1950 to 9999.
+ * <p>Os feriados vêm de {@code packages/js/feriados/scripts/regras.json}, a lista de que toda
+ * linguagem gera as suas regras; cada regra cita a sua base legal. As datas são {@link LocalDate}s,
+ * ou strings {@code yyyy-mm-dd} lidas como datas do calendário, de 1950 a 9999.
  */
 public final class Feriados {
-    /** The 26 states and the Federal District, in alphabetical order. */
+    /** Os 26 estados e o Distrito Federal, em ordem alfabética. */
     public static final List<String> UFS =
             List.of(
                     "AC", "AL", "AM", "AP", "BA", "CE", "DF", "ES", "GO", "MA", "MG", "MS", "MT",
                     "PA", "PB", "PE", "PI", "PR", "RJ", "RN", "RO", "RR", "RS", "SC", "SE", "SP",
                     "TO");
 
-    /** First year with a full calendar under Lei nº 662/1949, the base of the national holidays. */
+    /**
+     * Primeiro ano com calendário completo sob a Lei nº 662/1949, a base dos feriados nacionais.
+     */
     static final int MIN_YEAR = 1950;
 
-    /** Last year a yyyy-mm-dd date can hold. */
+    /** Último ano que uma data yyyy-mm-dd comporta. */
     static final int MAX_YEAR = 9999;
 
-    /** What PHP's trim() removes: space, tab, line feed, carriage return, NUL and vertical tab. */
+    /**
+     * O que o trim() de PHP remove: espaço, tabulação, quebra de linha, retorno de carro, NUL e
+     * tabulação vertical.
+     */
     private static final String TRIMMED = " \t\n\r\0\u000B";
 
-    /** The ASCII letters a to z, which a state code may be written in. */
+    /** As letras ASCII de a a z, em que um código de estado pode ser escrito. */
     private static final String LOWER = "abcdefghijklmnopqrstuvwxyz";
 
-    /** The upper case of each letter of {@link #LOWER}. */
+    /** A maiúscula de cada letra de {@link #LOWER}. */
     private static final String UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
-    /** A calendar date as {@code yyyy-mm-dd}, in ASCII digits. */
+    /** Uma data do calendário como {@code yyyy-mm-dd}, em dígitos ASCII. */
     private static final Pattern ISO_DATE = Pattern.compile("([0-9]{4})-([0-9]{2})-([0-9]{2})");
 
     /**
-     * One entry per date: by date, then by type in declaration order (national, state, optional);
-     * the sort is stable, so equal entries keep the order of the rules.
+     * Uma entrada por data: por data e depois por tipo na ordem de declaração (nacional, estadual,
+     * facultativo); a ordenação é estável, então entradas iguais mantêm a ordem das regras.
      */
     private static final Comparator<Holiday> BY_DATE_AND_TYPE =
             Comparator.comparing(Holiday::date).thenComparing(Holiday::type);
@@ -52,28 +57,29 @@ public final class Feriados {
     private Feriados() {}
 
     /**
-     * Every national holiday and federal optional day off of {@code year}, sorted by date.
+     * Todos os feriados nacionais e pontos facultativos federais de {@code year}, ordenados por
+     * data.
      *
-     * @param year from 1950 to 9999
-     * @return the holidays, one per date
-     * @throws IllegalArgumentException when {@code year} is out of range
+     * @param year de 1950 a 9999
+     * @return os feriados, um por data
+     * @throws IllegalArgumentException quando {@code year} está fora do intervalo
      */
     public static List<Holiday> holidays(int year) {
         return holidays(year, null);
     }
 
     /**
-     * Every holiday and federal optional day off of {@code year}, sorted by date: the national
-     * ones, plus the state ones of {@code uf} when given. One entry per date: when two rules fall
-     * on the same day, a national holiday beats a state one, which beats an optional day off;
-     * between two of the same type, the one listed first in the rules wins.
+     * Todos os feriados e pontos facultativos federais de {@code year}, ordenados por data: os
+     * nacionais, mais os estaduais de {@code uf} quando informado. Uma entrada por data: quando
+     * duas regras caem no mesmo dia, um feriado nacional vence um estadual, que vence um ponto
+     * facultativo; entre dois do mesmo tipo, vence o que aparece primeiro nas regras.
      *
-     * @param year from 1950 to 9999
-     * @param uf the state (case and the surrounding characters PHP's trim() removes are ignored),
-     *     or {@code null} for none
-     * @return the holidays, one per date
-     * @throws IllegalArgumentException when {@code year} is out of range or {@code uf} names no
-     *     state
+     * @param year de 1950 a 9999
+     * @param uf o estado (a caixa e os caracteres das pontas que o trim() de PHP remove são
+     *     ignorados), ou {@code null} para nenhum
+     * @return os feriados, um por data
+     * @throws IllegalArgumentException quando {@code year} está fora do intervalo ou {@code uf} não
+     *     indica nenhum estado
      */
     public static List<Holiday> holidays(int year, String uf) {
         assertYear(year);
@@ -101,121 +107,121 @@ public final class Feriados {
     }
 
     /**
-     * True when {@code date} is a national holiday (optional days off do not count).
+     * Verdadeiro quando {@code date} é feriado nacional (pontos facultativos não contam).
      *
-     * @param date the calendar date
-     * @return whether it is a holiday
-     * @throws IllegalArgumentException when {@code date} is {@code null} or its year is out of 1950
-     *     to 9999
+     * @param date a data do calendário
+     * @return se é feriado
+     * @throws IllegalArgumentException quando {@code date} é {@code null} ou o seu ano está fora de
+     *     1950 a 9999
      */
     public static boolean isHoliday(LocalDate date) {
         return isHoliday(date, HolidayOptions.defaults());
     }
 
     /**
-     * True when {@code date} is a national holiday, or a state holiday of {@code options.uf()};
-     * optional days off count only with {@code options.optional()}.
+     * Verdadeiro quando {@code date} é feriado nacional, ou feriado estadual de {@code
+     * options.uf()}; pontos facultativos só contam com {@code options.optional()}.
      *
-     * @param date the calendar date
-     * @param options the state and whether optional days off count
-     * @return whether it is a holiday
-     * @throws IllegalArgumentException when {@code date} is {@code null}, its year is out of 1950
-     *     to 9999 or the state is unknown
+     * @param date a data do calendário
+     * @param options o estado e se os pontos facultativos contam
+     * @return se é feriado
+     * @throws IllegalArgumentException quando {@code date} é {@code null}, o seu ano está fora de
+     *     1950 a 9999 ou o estado é desconhecido
      */
     public static boolean isHoliday(LocalDate date, HolidayOptions options) {
         return isHolidayOn(checkDate(date), options);
     }
 
     /**
-     * True when {@code date}, a {@code yyyy-mm-dd} string, is a national holiday.
+     * Verdadeiro quando {@code date}, uma string {@code yyyy-mm-dd}, é feriado nacional.
      *
-     * @param date the calendar date as {@code yyyy-mm-dd}
-     * @return whether it is a holiday
-     * @throws IllegalArgumentException when {@code date} is not a {@code yyyy-mm-dd} calendar date
-     *     from 1950 to 9999
+     * @param date a data do calendário como {@code yyyy-mm-dd}
+     * @return se é feriado
+     * @throws IllegalArgumentException quando {@code date} não é uma data do calendário {@code
+     *     yyyy-mm-dd} de 1950 a 9999
      */
     public static boolean isHoliday(String date) {
         return isHoliday(date, HolidayOptions.defaults());
     }
 
     /**
-     * True when {@code date}, a {@code yyyy-mm-dd} string, is a national holiday, or a state
-     * holiday of {@code options.uf()}; optional days off count only with {@code
+     * Verdadeiro quando {@code date}, uma string {@code yyyy-mm-dd}, é feriado nacional, ou feriado
+     * estadual de {@code options.uf()}; pontos facultativos só contam com {@code
      * options.optional()}.
      *
-     * @param date the calendar date as {@code yyyy-mm-dd}
-     * @param options the state and whether optional days off count
-     * @return whether it is a holiday
-     * @throws IllegalArgumentException when {@code date} is not a {@code yyyy-mm-dd} calendar date
-     *     from 1950 to 9999, or the state is unknown
+     * @param date a data do calendário como {@code yyyy-mm-dd}
+     * @param options o estado e se os pontos facultativos contam
+     * @return se é feriado
+     * @throws IllegalArgumentException quando {@code date} não é uma data do calendário {@code
+     *     yyyy-mm-dd} de 1950 a 9999, ou o estado é desconhecido
      */
     public static boolean isHoliday(String date, HolidayOptions options) {
         return isHolidayOn(parseDate(date), options);
     }
 
     /**
-     * The first national holiday after {@code date} (the date itself is not included).
+     * O primeiro feriado nacional depois de {@code date} (a própria data não entra).
      *
-     * @param date the calendar date
-     * @return the holiday
-     * @throws IllegalArgumentException when {@code date} is {@code null}, its year is out of 1950
-     *     to 9999, or there is no holiday after it up to the year 9999
+     * @param date a data do calendário
+     * @return o feriado
+     * @throws IllegalArgumentException quando {@code date} é {@code null}, o seu ano está fora de
+     *     1950 a 9999 ou não há feriado depois dela até o ano 9999
      */
     public static Holiday nextHoliday(LocalDate date) {
         return nextHoliday(date, HolidayOptions.defaults());
     }
 
     /**
-     * The first holiday after {@code date} (the date itself is not included), with the same rules
-     * as {@link #isHoliday(LocalDate, HolidayOptions)}.
+     * O primeiro feriado depois de {@code date} (a própria data não entra), com as mesmas regras de
+     * {@link #isHoliday(LocalDate, HolidayOptions)}.
      *
-     * @param date the calendar date
-     * @param options the state and whether optional days off count
-     * @return the holiday
-     * @throws IllegalArgumentException when {@code date} is {@code null}, its year is out of 1950
-     *     to 9999, the state is unknown, or there is no holiday after it up to the year 9999
+     * @param date a data do calendário
+     * @param options o estado e se os pontos facultativos contam
+     * @return o feriado
+     * @throws IllegalArgumentException quando {@code date} é {@code null}, o seu ano está fora de
+     *     1950 a 9999, o estado é desconhecido ou não há feriado depois dela até o ano 9999
      */
     public static Holiday nextHoliday(LocalDate date, HolidayOptions options) {
         return nextHolidayAfter(checkDate(date), options);
     }
 
     /**
-     * The first national holiday after {@code date}, a {@code yyyy-mm-dd} string.
+     * O primeiro feriado nacional depois de {@code date}, uma string {@code yyyy-mm-dd}.
      *
-     * @param date the calendar date as {@code yyyy-mm-dd}
-     * @return the holiday
-     * @throws IllegalArgumentException when {@code date} is not a {@code yyyy-mm-dd} calendar date
-     *     from 1950 to 9999, or there is no holiday after it up to the year 9999
+     * @param date a data do calendário como {@code yyyy-mm-dd}
+     * @return o feriado
+     * @throws IllegalArgumentException quando {@code date} não é uma data do calendário {@code
+     *     yyyy-mm-dd} de 1950 a 9999, ou não há feriado depois dela até o ano 9999
      */
     public static Holiday nextHoliday(String date) {
         return nextHoliday(date, HolidayOptions.defaults());
     }
 
     /**
-     * The first holiday after {@code date}, a {@code yyyy-mm-dd} string, with the same rules as
-     * {@link #isHoliday(String, HolidayOptions)}.
+     * O primeiro feriado depois de {@code date}, uma string {@code yyyy-mm-dd}, com as mesmas
+     * regras de {@link #isHoliday(String, HolidayOptions)}.
      *
-     * @param date the calendar date as {@code yyyy-mm-dd}
-     * @param options the state and whether optional days off count
-     * @return the holiday
-     * @throws IllegalArgumentException when {@code date} is not a {@code yyyy-mm-dd} calendar date
-     *     from 1950 to 9999, the state is unknown, or there is no holiday after it up to the year
-     *     9999
+     * @param date a data do calendário como {@code yyyy-mm-dd}
+     * @param options o estado e se os pontos facultativos contam
+     * @return o feriado
+     * @throws IllegalArgumentException quando {@code date} não é uma data do calendário {@code
+     *     yyyy-mm-dd} de 1950 a 9999, o estado é desconhecido ou não há feriado depois dela até o
+     *     ano 9999
      */
     public static Holiday nextHoliday(String date, HolidayOptions options) {
         return nextHolidayAfter(parseDate(date), options);
     }
 
     /**
-     * Easter Sunday of {@code year} in the Gregorian calendar.
+     * O domingo de Páscoa de {@code year} no calendário gregoriano.
      *
-     * <p>The "anonymous Gregorian algorithm" in Jean Meeus, Astronomical Algorithms, 2nd ed.,
-     * chapter 8, with its two steps f = (b + 8) / 25 and g = (b - f + 1) / 3 folded into the
-     * equivalent g = (8b + 13) / 25.
+     * <p>O "algoritmo gregoriano anônimo" de Jean Meeus, Astronomical Algorithms, 2ª ed., capítulo
+     * 8, com os dois passos f = (b + 8) / 25 e g = (b - f + 1) / 3 reunidos no equivalente g = (8b
+     * + 13) / 25.
      *
-     * @param year from 1950 to 9999
-     * @return Easter Sunday
-     * @throws IllegalArgumentException when {@code year} is out of range
+     * @param year de 1950 a 9999
+     * @return o domingo de Páscoa
+     * @throws IllegalArgumentException quando {@code year} está fora do intervalo
      */
     public static LocalDate easter(int year) {
         assertYear(year);
@@ -261,12 +267,12 @@ public final class Feriados {
                 "No holiday after " + day + " up to the year " + MAX_YEAR + ".");
     }
 
-    /** Whether {@code holiday} counts: an optional day off only with {@code options.optional()}. */
+    /** Se {@code holiday} conta: um ponto facultativo só com {@code options.optional()}. */
     private static boolean counts(Holiday holiday, HolidayOptions options) {
         return holiday.type() != HolidayType.OPTIONAL || options.optional();
     }
 
-    /** Throws unless {@code year} is from 1950 to 9999. */
+    /** Lança exceção a menos que {@code year} esteja entre 1950 e 9999. */
     private static void assertYear(int year) {
         if (year < MIN_YEAR || year > MAX_YEAR) {
             throw new IllegalArgumentException(
@@ -280,7 +286,7 @@ public final class Feriados {
         }
     }
 
-    /** {@code date}, checked: not {@code null}, from 1950 to 9999. */
+    /** {@code date}, conferida: não {@code null}, de 1950 a 9999. */
     private static LocalDate checkDate(LocalDate date) {
         if (date == null) {
             throw new IllegalArgumentException("Expected a yyyy-mm-dd string or a LocalDate.");
@@ -289,7 +295,7 @@ public final class Feriados {
         return date;
     }
 
-    /** Reads a {@code yyyy-mm-dd} calendar date. */
+    /** Lê uma data do calendário {@code yyyy-mm-dd}. */
     private static LocalDate parseDate(String value) {
         if (value == null) {
             throw new IllegalArgumentException("Expected a yyyy-mm-dd string or a LocalDate.");
@@ -305,18 +311,18 @@ public final class Feriados {
         if (month < 1 || month > 12 || day < 1 || day > daysInMonth(year, month)) {
             throw new IllegalArgumentException(value + " is not a calendar date.");
         }
-        // The year is checked where the holidays are listed (holidays()).
+        // O ano é conferido onde os feriados são listados (holidays()).
         return LocalDate.of(year, month, day);
     }
 
-    /** Number of days in {@code month} (1 to 12) of {@code year}. */
+    /** Quantidade de dias de {@code month} (1 a 12) de {@code year}. */
     private static int daysInMonth(int year, int month) {
         return LocalDate.of(year, month, 1).lengthOfMonth();
     }
 
     /**
-     * Reads a state code: the surrounding characters PHP's trim() removes and the case of the ASCII
-     * letters are ignored, so every language accepts the same input.
+     * Lê um código de estado: os caracteres das pontas que o trim() de PHP remove e a caixa das
+     * letras ASCII são ignorados, para que toda linguagem aceite a mesma entrada.
      */
     private static String normalizeUf(String value) {
         int start = 0;

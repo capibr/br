@@ -1,42 +1,42 @@
 package io.github.capibr.feriados;
 
 /**
- * Options of {@link Feriados#isHoliday(LocalDate, HolidayOptions)} and {@link
- * Feriados#nextHoliday(LocalDate, HolidayOptions)}: the options object of TypeScript, the named
- * arguments of PHP and the keyword arguments of Python. Start with {@link #defaults()} and change a
- * field with the {@code with} methods, each of which returns a new record.
+ * Opções de {@link Feriados#isHoliday(LocalDate, HolidayOptions)} e {@link
+ * Feriados#nextHoliday(LocalDate, HolidayOptions)}: o objeto de opções de TypeScript, os argumentos
+ * nomeados de PHP e os argumentos nomeados de Python. Comece com {@link #defaults()} e mude um
+ * campo com os métodos {@code with}, cada um devolvendo um novo record.
  *
- * @param uf also counts the holidays of this state (case and surrounding spaces are ignored), or
- *     {@code null} for the national ones only
- * @param optional also counts the federal optional days off (pontos facultativos)
+ * @param uf conta também os feriados deste estado (a caixa e os espaços das pontas são ignorados),
+ *     ou {@code null} para só os nacionais
+ * @param optional conta também os pontos facultativos federais
  */
 public record HolidayOptions(String uf, boolean optional) {
     private static final HolidayOptions DEFAULTS = new HolidayOptions(null, false);
 
     /**
-     * No state and no optional days off: the national holidays only.
+     * Sem estado e sem pontos facultativos: só os feriados nacionais.
      *
-     * @return the options
+     * @return as opções
      */
     public static HolidayOptions defaults() {
         return DEFAULTS;
     }
 
     /**
-     * A copy that also counts the holidays of {@code uf}.
+     * Uma cópia que conta também os feriados de {@code uf}.
      *
-     * @param uf the state, e.g. {@code "SP"}, or {@code null} for none
-     * @return the new options
+     * @param uf o estado, por exemplo {@code "SP"}, ou {@code null} para nenhum
+     * @return as novas opções
      */
     public HolidayOptions withUf(String uf) {
         return new HolidayOptions(uf, optional);
     }
 
     /**
-     * A copy that counts the federal optional days off, or not.
+     * Uma cópia que conta, ou não, os pontos facultativos federais.
      *
-     * @param optional whether the optional days off count
-     * @return the new options
+     * @param optional se os pontos facultativos contam
+     * @return as novas opções
      */
     public HolidayOptions withOptional(boolean optional) {
         return new HolidayOptions(uf, optional);
