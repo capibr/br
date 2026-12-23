@@ -1,126 +1,138 @@
 import type { CardBrand } from '@capibr/cartao';
 
-/** Sex of a generated person: `F` (feminino) or `M` (masculino). */
+/** Sexo de uma pessoa gerada: `F` (feminino) ou `M` (masculino). */
 export type Sex = 'F' | 'M';
 
-/** Kinds of PIX key a generated person can get (a person has no CNPJ). */
+/** Tipos de chave PIX que uma pessoa gerada pode receber (pessoa não tem CNPJ). */
 export type PessoaPixType = 'cpf' | 'email' | 'phone' | 'evp';
 
-/** Options every generator takes. */
+/** Opções que todo gerador aceita. */
 export interface GeradorOptions {
     /**
-     * Same seed, same data, in TypeScript and in PHP. Any integer within ±(2^53 - 1); left
-     * out, each call draws new data.
+     * Mesma semente, mesmos dados, em todas as linguagens. Qualquer inteiro dentro de
+     * ±(2^53 - 1); omitida, cada chamada sorteia dados novos.
      */
     readonly seed?: number;
-    /** When true, documents with a mask come masked (CPF, CNPJ, CEP, phones and others). */
+    /**
+     * Quando `true`, os documentos com máscara vêm mascarados (CPF, CNPJ, CEP, telefones e outros).
+     */
     readonly formatted?: boolean;
     /**
-     * The day dates and ages are counted from, as `YYYY-MM-DD` (year 1900 on); today (UTC)
-     * when left out. Give it together with `seed` for data that does not change over time.
+     * O dia a partir do qual datas e idades são contadas, como `YYYY-MM-DD` (do ano 1900 em
+     * diante); hoje (UTC) quando omitido. Informe junto com `seed` para ter dados que não mudam
+     * com o tempo.
      */
     readonly referenceDate?: string;
 }
 
-/** Options of {@link pessoa}. */
+/** Opções de {@link pessoa}. */
 export interface PessoaOptions extends GeradorOptions {
-    /** State of residence (UF, any case); drawn when left out. */
+    /** Estado de residência (UF, em qualquer caixa); sorteado quando omitido. */
     readonly uf?: string;
-    /** Drawn when left out. */
+    /** Sorteado quando omitido. */
     readonly sex?: Sex;
-    /** Youngest age, 18 by default (18 to 100). */
+    /** Idade mínima, 18 por padrão (de 18 a 100). */
     readonly minAge?: number;
-    /** Oldest age, 80 by default (18 to 100, not below `minAge`). */
+    /** Idade máxima, 80 por padrão (de 18 a 100, não abaixo de `minAge`). */
     readonly maxAge?: number;
-    /** Kind of PIX key to add, built from the person's own data; none when left out. */
+    /**
+     * Tipo de chave PIX a incluir, montada com os dados da própria pessoa; nenhuma quando omitido.
+     */
     readonly pix?: PessoaPixType;
 }
 
-/** Options of {@link empresa}. */
+/** Opções de {@link empresa}. */
 export interface EmpresaOptions extends GeradorOptions {
-    /** State of the head office (UF, any case); drawn when left out. */
+    /** Estado da matriz (UF, em qualquer caixa); sorteado quando omitido. */
     readonly uf?: string;
-    /** When true, the CNPJ is alphanumeric (the format the Receita Federal issues from 2026). */
+    /**
+     * Quando `true`, o CNPJ é alfanumérico (o formato que a Receita Federal emite a partir de
+     * 2026).
+     */
     readonly alphanumeric?: boolean;
 }
 
-/** Options of {@link veiculo}. */
+/** Opções de {@link veiculo}. */
 export interface VeiculoOptions extends GeradorOptions {
-    /** When true, the plate uses the old layout (ABC1234) instead of Mercosul (ABC1D23). */
+    /** Quando `true`, a placa usa o layout antigo (ABC1234) em vez do Mercosul (ABC1D23). */
     readonly oldPlate?: boolean;
 }
 
-/** Options of {@link cartao}. */
+/** Opções de {@link cartao}. */
 export interface CartaoOptions extends GeradorOptions {
-    /** Card brand, Visa by default. */
+    /** Bandeira do cartão, Visa por padrão. */
     readonly brand?: CardBrand;
 }
 
-/** A PIX key of a generated person. */
+/** Uma chave PIX de uma pessoa gerada. */
 export interface PixKey {
     readonly type: PessoaPixType;
-    /** The key as PIX takes it, unmasked (a phone key is `+55` and the number). */
+    /** A chave como o PIX a aceita, sem máscara (a chave telefone é `+55` e o número). */
     readonly key: string;
 }
 
-/** A fake person whose documents agree with each other and with the state. */
+/** Uma pessoa fictícia cujos documentos concordam entre si e com o estado. */
 export interface Pessoa {
     readonly name: string;
     readonly sex: Sex;
     /** `YYYY-MM-DD`. */
     readonly birthDate: string;
-    /** Age in whole years on the reference date. */
+    /** Idade em anos completos na data de referência. */
     readonly age: number;
     readonly cpf: string;
-    /** Shape of an RG only: no state publishes a check digit that could be confirmed. */
+    /**
+     * Só o formato de um RG: nenhum estado publica um dígito verificador que se possa confirmar.
+     */
     readonly rg: string;
     readonly cnh: string;
-    /** Carries the code of `uf` in positions 9 and 10. */
+    /** Traz o código de `uf` nas posições 9 e 10. */
     readonly tituloEleitor: string;
     readonly pis: string;
     readonly cns: string;
     readonly uf: string;
-    /** Inside the CEP ranges of `uf`. */
+    /** Dentro das faixas de CEP de `uf`. */
     readonly cep: string;
-    /** Landline with an area code of `uf`. */
+    /** Telefone fixo com um código de área de `uf`. */
     readonly phone: string;
-    /** Mobile with the same area code. */
+    /** Celular com o mesmo código de área. */
     readonly mobile: string;
-    /** Built from the name, on a domain reserved for tests (`example.com`, `.net`, `.org`). */
+    /**
+     * Montado a partir do nome, num domínio reservado para testes (`example.com`, `.net`, `.org`).
+     */
     readonly email: string;
     readonly pix: PixKey | null;
 }
 
-/** A fake company whose documents agree with each other and with the state. */
+/** Uma empresa fictícia cujos documentos concordam entre si e com o estado. */
 export interface Empresa {
     /** Razão social. */
     readonly legalName: string;
     /** Nome fantasia. */
     readonly tradeName: string;
     readonly cnpj: string;
-    /** Inscrição Estadual valid for `uf`, unmasked. */
+    /** Inscrição Estadual válida para `uf`, sem máscara. */
     readonly ie: string;
     readonly uf: string;
-    /** `YYYY-MM-DD`, from 30 days to about 40 years before the reference date. */
+    /** `YYYY-MM-DD`, de 30 dias a cerca de 40 anos antes da data de referência. */
     readonly openingDate: string;
     readonly cep: string;
     readonly phone: string;
-    /** On a subdomain of `example.com`, reserved for tests. */
+    /** Num subdomínio de `example.com`, reservado para testes. */
     readonly email: string;
 }
 
-/** A fake vehicle. */
+/** Um veículo fictício. */
 export interface Veiculo {
     readonly placa: string;
     readonly renavam: string;
-    /** From 20 years before the reference year to the year after it. */
+    /** De 20 anos antes do ano de referência até o ano seguinte a ele. */
     readonly modelYear: number;
 }
 
-/** A fake payment card, for tests only: it passes Luhn but no issuer ever made it. */
+/** Um cartão de pagamento fictício, só para testes: passa no Luhn, mas nenhum emissor o criou. */
 export interface CartaoTeste {
     readonly number: string;
     readonly brand: CardBrand;
-    /** `MM/YY`, one to eight years after the reference date. */
+    /** `MM/AA`, de um a oito anos depois da data de referência. */
     readonly expiry: string;
 }

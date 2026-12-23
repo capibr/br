@@ -103,7 +103,7 @@ describe('fields', () => {
         expect(reason('033', '2001', '01038237-P')).toBe('conta:invalid_format');
         expect(reason('341', '0057', '72192-S')).toBe('conta:invalid_format');
         expect(reason('341', '0057', '72192-e')).toBe('conta:invalid_format');
-        // Only in the last position.
+        // Só na última posição.
         expect(reason('001', 'X006-X', '1-9')).toBe('agencia:invalid_format');
         expect(reason('001', '0006-X', 'X1-9')).toBe('conta:invalid_format');
     });
@@ -204,7 +204,7 @@ describe('generate', () => {
     });
 
     it('gives a Bradesco remainder of 1 as 0, and appends the letter X where it comes out', () => {
-        // Draws 0,0,0,6 for the agency, then 0,0,0,0,0,0,6 for the account.
+        // Sorteia 0,0,0,6 para a agência e depois 0,0,0,0,0,0,6 para a conta.
         const draws = [0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 6];
         let i = 0;
         vi.spyOn(Math, 'random').mockImplementation(

@@ -63,7 +63,9 @@ const generators: Record<Fn, (options: Options) => unknown> = {
     cartao: (options) => cartao(options),
 };
 
-/** The error kind the spec names: a reason code, or invalid_argument for a RangeError. */
+/**
+ * O tipo de erro que o spec indica: um código de motivo, ou invalid_argument para um RangeError.
+ */
 function errorOf(call: Call): string {
     try {
         generators[call.function](call.options);

@@ -1,10 +1,10 @@
 import type { ReasonCode } from '@capibr/core';
 
 /**
- * Why a bank account did not validate: one of the {@link ReasonCode} values that apply to an
- * agency or an account (`invalid_format`, `wrong_length`, `bad_check_digit`), or
- * `unsupported_bank` when the bank code is not one whose check-digit rule this package
- * implements (the account is then never reported as valid).
+ * Por que uma conta bancária não validou: um dos valores de {@link ReasonCode} que se aplicam a
+ * agência ou conta (`invalid_format`, `wrong_length`, `bad_check_digit`), ou
+ * `unsupported_bank` quando o código do banco não é um cuja regra de dígito verificador este
+ * pacote implementa (e a conta então nunca é dada como válida).
  */
 export type ContaBancariaReason =
     | typeof ReasonCode.InvalidFormat
@@ -12,25 +12,28 @@ export type ContaBancariaReason =
     | typeof ReasonCode.BadCheckDigit
     | 'unsupported_bank';
 
-/** Which input a failed validation refers to. */
+/** A que entrada uma validação que falhou se refere. */
 export type ContaBancariaField = 'bank' | 'agencia' | 'conta';
 
-/** Rich outcome of {@link validate}. */
+/** Resultado detalhado de {@link validate}. */
 export interface ContaBancariaResult {
     readonly valid: boolean;
-    /** `null` when valid. */
+    /** `null` quando é válido. */
     readonly reason: ContaBancariaReason | null;
-    /** The input the reason refers to; `null` when valid. */
+    /** A entrada a que o motivo se refere; `null` quando é válido. */
     readonly field: ContaBancariaField | null;
-    /** The bank's three-digit COMPE code (`'001'`), or `null` when the code is not shaped like one. */
+    /**
+     * O código COMPE de três dígitos do banco (`'001'`), ou `null` quando o código não tem essa
+     * forma.
+     */
     readonly bank: string | null;
-    /** The agency as {@link strip} gives it. */
+    /** A agência como {@link strip} a devolve. */
     readonly agencia: string;
-    /** The account as {@link strip} gives it. */
+    /** A conta como {@link strip} a devolve. */
     readonly conta: string;
 }
 
-/** An agency and an account, as {@link format} and {@link generate} give them. */
+/** Uma agência e uma conta, como {@link format} e {@link generate} as devolvem. */
 export interface AgenciaConta {
     readonly agencia: string;
     readonly conta: string;

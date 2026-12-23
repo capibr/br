@@ -17,22 +17,22 @@ import { info as telefoneInfo, isValid as isValidTelefone } from '@capibr/telefo
 import { isValid as isValidTitulo } from '@capibr/titulo-eleitor';
 import type { ContaBancariaTeste } from '../src/index.js';
 
-/** Named options of a call, as `spec/faker.json` gives them. */
+/** Opções nomeadas de uma chamada, como `spec/faker.json` as dá. */
 export type Options = Record<string, string | number | boolean>;
 
-/** True when `value` is masked: it holds a character other than a letter or a digit. */
+/** `true` quando `value` está com máscara: tem um caractere que não é letra nem dígito. */
 function masked(value: string): boolean {
     return /[^0-9A-Z]/i.test(value);
 }
 
-/** The value, read as the given type of output. */
+/** O valor, lido como o tipo de saída dado. */
 type Check = (value: unknown, options: Options) => boolean;
 
 function text(check: (value: string, options: Options) => boolean): Check {
     return (value, options) => typeof value === 'string' && check(value, options);
 }
 
-/** `formatted` gives a masked value, its absence an unmasked one. */
+/** `formatted` dá um valor com máscara, e sua ausência, um sem máscara. */
 function mask(value: string, options: Options): boolean {
     return masked(value) === (options['formatted'] === true);
 }
@@ -94,7 +94,7 @@ function checkConta(c: ContaBancariaTeste, options: Options): boolean {
     );
 }
 
-/** The validator of each method's output: the method's own Capibr package. */
+/** O validador da saída de cada método: o pacote da Capibr do próprio método. */
 export const VALIDATORS: Record<string, Check> = {
     cpf: text((v, o) => isValidCpf(v) && mask(v, o)),
     cnpj: text(

@@ -59,7 +59,7 @@ describe('spec/faker.json', () => {
                 faker.seed(seed);
                 const value = method(options);
                 expect(check(value, options), `seed ${seed}: ${JSON.stringify(value)}`).toBe(true);
-                // The same seed gives the same value.
+                // A mesma semente dá o mesmo valor.
                 faker.seed(seed);
                 expect(method(options)).toEqual(value);
             }

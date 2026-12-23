@@ -36,75 +36,78 @@ import type {
     TelefoneOptions,
 } from './types.js';
 
-/** The 27 UFs, in the order of `StateEnum` of `@capibr/ie`. */
+/** As 27 UFs, na ordem do `StateEnum` de `@capibr/ie`. */
 const UFS = Object.keys(StateEnum);
 
 /**
- * Brazilian document generators bound to one Faker instance. Every value is valid for its own
- * Capibr validator, and is drawn from the instance's randomizer: after `faker.seed(n)`, the
- * same calls give the same values.
+ * Geradores de documentos brasileiros ligados a uma instância do Faker. Todo valor é válido
+ * para o próprio validador da Capibr e é sorteado pelo gerador da instância: depois de
+ * `faker.seed(n)`, as mesmas chamadas dão os mesmos valores.
  */
 export interface CapibrFaker {
-    /** A valid CPF (`generate()` of `@capibr/cpf`). */
+    /** Um CPF válido (`generate()` de `@capibr/cpf`). */
     cpf(options?: FormattedOptions): string;
-    /** A valid CNPJ, numeric or alphanumeric (`generate()` of `@capibr/cnpj`). */
+    /** Um CNPJ válido, numérico ou alfanumérico (`generate()` de `@capibr/cnpj`). */
     cnpj(options?: CnpjOptions): string;
-    /** A valid Inscrição Estadual of `uf`, or of a state drawn among the 27 (`@capibr/ie`). */
+    /**
+     * Uma Inscrição Estadual válida de `uf`, ou de um estado sorteado entre os 27 (`@capibr/ie`).
+     */
     ie(options?: IeOptions): string;
-    /** A valid CNH registration number, 11 digits (`@capibr/cnh`). */
+    /** Um número de registro de CNH válido, 11 dígitos (`@capibr/cnh`). */
     cnh(): string;
-    /** A valid RENAVAM, 11 digits (`@capibr/renavam`). */
+    /** Um RENAVAM válido, 11 dígitos (`@capibr/renavam`). */
     renavam(): string;
-    /** A valid plate, Mercosul or old layout (`@capibr/placa`). */
+    /** Uma placa válida, Mercosul ou antiga (`@capibr/placa`). */
     placa(options?: PlacaOptions): string;
-    /** A valid PIS/PASEP/NIT (`@capibr/pis`). */
+    /** Um PIS/PASEP/NIT válido (`@capibr/pis`). */
     pis(options?: FormattedOptions): string;
-    /** A valid CNS, the Cartão Nacional de Saúde (`@capibr/cns`). */
+    /** Um CNS válido, o Cartão Nacional de Saúde (`@capibr/cns`). */
     cns(options?: FormattedOptions): string;
-    /** A valid título de eleitor, 12 digits (`@capibr/titulo-eleitor`). */
+    /** Um título de eleitor válido, 12 dígitos (`@capibr/titulo-eleitor`). */
     tituloEleitor(): string;
-    /** A valid CEP (`@capibr/cep`). */
+    /** Um CEP válido (`@capibr/cep`). */
     cep(options?: FormattedOptions): string;
-    /** A valid phone number of the given kind, a mobile by default (`@capibr/telefone`). */
+    /** Um número de telefone válido do tipo dado, celular por padrão (`@capibr/telefone`). */
     telefone(options?: TelefoneOptions): string;
-    /** The typeable line of a valid boleto, bancário by default (`@capibr/boleto`). */
+    /** A linha digitável de um boleto válido, bancário por padrão (`@capibr/boleto`). */
     boleto(options?: BoletoOptions): string;
-    /** A valid PIX key of the given kind, a random key (EVP) by default (`@capibr/pix`). */
+    /** Uma chave PIX válida do tipo dado, chave aleatória (EVP) por padrão (`@capibr/pix`). */
     pixKey(options?: PixKeyOptions): string;
-    /** A valid access key of an NF-e or another fiscal document (`@capibr/chave-nfe`). */
+    /** Uma chave de acesso válida de NF-e ou de outro documento fiscal (`@capibr/chave-nfe`). */
     chaveNfe(options?: ChaveNfeOptions): string;
     /**
-     * A valid agency and account, check digits included, of `bank` or of a bank drawn among
-     * those whose rule `@capibr/conta-bancaria` implements.
+     * Uma agência e uma conta válidas, dígitos verificadores incluídos, de `bank` ou de um banco
+     * sorteado entre os que têm regra implementada em `@capibr/conta-bancaria`.
      */
     contaBancaria(options?: ContaBancariaOptions): ContaBancariaTeste;
     /**
-     * A person whose documents agree with each other and with the state (`pessoa()` of
-     * `@capibr/gerador`). Ages are counted from `referenceDate`, or from
-     * `faker.defaultRefDate()` (UTC day) when it is left out.
+     * Uma pessoa cujos documentos concordam entre si e com o estado (`pessoa()` de
+     * `@capibr/gerador`). As idades são contadas a partir de `referenceDate`, ou de
+     * `faker.defaultRefDate()` (dia em UTC) quando ela é omitida.
      */
     pessoa(options?: FakerPessoaOptions): Pessoa;
-    /** A company whose documents agree with each other and with the state (`@capibr/gerador`). */
+    /** Uma empresa cujos documentos concordam entre si e com o estado (`@capibr/gerador`). */
     empresa(options?: FakerEmpresaOptions): Empresa;
-    /** A vehicle: plate, RENAVAM and model year (`@capibr/gerador`). */
+    /** Um veículo: placa, RENAVAM e ano do modelo (`@capibr/gerador`). */
     veiculo(options?: FakerVeiculoOptions): Veiculo;
 }
 
-/** The UTC day of `faker.defaultRefDate()`, as `YYYY-MM-DD`. */
+/** O dia em UTC de `faker.defaultRefDate()`, como `YYYY-MM-DD`. */
 function referenceDate(faker: FakerLike): string {
     return faker.defaultRefDate().toISOString().slice(0, 10);
 }
 
 /**
- * Binds the Capibr generators to `faker` (an instance of `Faker` or `SimpleFaker` of
- * `@faker-js/faker`): `capibr(faker).cpf({ formatted: true })`. Each call draws from the
- * instance's randomizer, so `faker.seed(n)` makes the values reproducible. The instance is
- * read on every call, never copied, so the object can be built before the instance is ready
- * (in a field of a `Faker` subclass, for one).
+ * Liga os geradores da Capibr a `faker` (uma instância de `Faker` ou `SimpleFaker` de
+ * `@faker-js/faker`): `capibr(faker).cpf({ formatted: true })`. Cada chamada sorteia pelo
+ * gerador da instância, então `faker.seed(n)` torna os valores reproduzíveis. A instância é
+ * lida a cada chamada, nunca copiada, então o objeto pode ser montado antes de a instância
+ * ficar pronta (num campo de uma subclasse de `Faker`, por exemplo).
  */
 export function capibr(faker: FakerLike): CapibrFaker {
     const run = <T>(fn: () => T): T => withFaker(faker, fn);
-    // Draws the generator's dates from the instance's reference date unless one is given.
+    // Sorteia as datas do gerador a partir da data de referência da instância, salvo se uma for
+    // dada.
     const dated = <O extends { readonly referenceDate?: string }>(options: O): O => ({
         referenceDate: referenceDate(faker),
         ...options,
@@ -133,7 +136,7 @@ export function capibr(faker: FakerLike): CapibrFaker {
                 const banks = supportedBanks();
                 const bank = options.bank ?? (banks[randomInt(0, banks.length - 1)] as string);
                 const { agencia, conta } = contaBancaria(bank, options.formatted);
-                // The three-digit code, as conta-bancaria reads the bank given ('1' is '001').
+                // O código de três dígitos, como o conta-bancaria lê o banco dado ('1' é '001').
                 const code = validateConta(bank, agencia, conta).bank as string;
                 return { bank: code, agencia, conta };
             }),

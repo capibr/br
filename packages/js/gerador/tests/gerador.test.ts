@@ -29,20 +29,20 @@ import {
 const REFERENCE = '2026-12-23';
 const SEEDS = Array.from({ length: 300 }, (_, i) => i * 7919 - 1000);
 
-/** Whole years between an ISO birth date and an ISO reference date. */
+/** Anos completos entre uma data de nascimento ISO e uma data de referência ISO. */
 function ageOn(birth: string, reference: string): number {
     const [by, bm, bd] = birth.split('-').map(Number) as [number, number, number];
     const [ry, rm, rd] = reference.split('-').map(Number) as [number, number, number];
     return ry - by - (rm < bm || (rm === bm && rd < bd) ? 1 : 0);
 }
 
-/** True when the first five digits of `cep` fall in a range of `uf`. */
+/** `true` quando os cinco primeiros dígitos de `cep` caem numa faixa de `uf`. */
 function cepInState(cep: string, uf: string): boolean {
     const prefix = Number(cep.replace('-', '').slice(0, 5));
     return (CEP_RANGES[uf] ?? []).some(([low, high]) => prefix >= low && prefix <= high);
 }
 
-/** ASCII form of a name, written out letter by letter (independent of the code under test). */
+/** Forma ASCII de um nome, escrita letra a letra (sem depender do código testado). */
 function ascii(name: string): string {
     return name
         .normalize('NFD')
@@ -130,7 +130,7 @@ describe('pessoa()', () => {
             (_, seed) =>
                 pessoa({ seed, minAge: 40, maxAge: 40, referenceDate: '2025-03-01' }).birthDate,
         ).sort();
-        // On 2025-03-01, born on 1984-03-02 is 40, and so is born on 1985-03-01.
+        // Em 2025-03-01, quem nasceu em 1984-03-02 tem 40 anos, e quem nasceu em 1985-03-01 também.
         expect(births[0]).toBe('1984-03-02');
         expect(births.at(-1)).toBe('1985-03-01');
     });

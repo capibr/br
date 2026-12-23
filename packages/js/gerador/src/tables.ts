@@ -1,13 +1,14 @@
 /**
- * Data tables of the generator. The same tables live in `packages/php/gerador/src/Tables.php`
- * and in `spec/gerador.json` (`tables`), and the parity tests of both languages compare them,
- * since a seeded draw only gives the same result in both languages when the lists match.
+ * Tabelas de dados do gerador. As mesmas tabelas estão em
+ * `packages/php/gerador/src/Tables.php` (e nas versões de Python e Java) e em
+ * `spec/gerador.json` (`tables`), e os testes de paridade as comparam, já que um sorteio com
+ * semente só dá o mesmo resultado em todas as linguagens quando as listas são iguais.
  *
- * The names are a short list of common Brazilian names chosen for test data: they are
- * illustrative, not statistics, and carry no frequency.
+ * Os nomes são uma lista curta de nomes brasileiros comuns escolhidos para dados de teste:
+ * são ilustrativos, não estatísticos, e não carregam frequência.
  */
 
-/** The 27 federative units, in alphabetical order (the order of a random draw). */
+/** As 27 unidades federativas, em ordem alfabética (a ordem de um sorteio). */
 export const UFS: readonly string[] = [
     'AC',
     'AL',
@@ -38,7 +39,7 @@ export const UFS: readonly string[] = [
     'TO',
 ];
 
-/** First names by sex. */
+/** Primeiros nomes por sexo. */
 export const FIRST_NAMES: Readonly<Record<'F' | 'M', readonly string[]>> = {
     F: [
         'Maria',
@@ -126,7 +127,7 @@ export const FIRST_NAMES: Readonly<Record<'F' | 'M', readonly string[]>> = {
     ],
 };
 
-/** Surnames, for people and for company names. */
+/** Sobrenomes, para pessoas e para nomes de empresa. */
 export const SURNAMES: readonly string[] = [
     'Silva',
     'Santos',
@@ -170,7 +171,7 @@ export const SURNAMES: readonly string[] = [
     'Campos',
 ];
 
-/** Lines of business: the words of the razão social and of the nome fantasia. */
+/** Ramos de atividade: as palavras da razão social e do nome fantasia. */
 export const ACTIVITIES: readonly { readonly legal: string; readonly trade: string }[] = [
     { legal: 'Comércio de Alimentos', trade: 'Alimentos' },
     { legal: 'Serviços de Informática', trade: 'Tecnologia' },
@@ -190,13 +191,13 @@ export const ACTIVITIES: readonly { readonly legal: string; readonly trade: stri
     { legal: 'Gráfica e Editora', trade: 'Gráfica' },
 ];
 
-/** Endings of the razão social. */
+/** Terminações da razão social. */
 export const COMPANY_SUFFIXES: readonly string[] = ['Ltda', 'S.A.', 'Ltda ME', 'Ltda EPP'];
 
 /**
- * CEP ranges of each state, as the first five digits (inclusive bounds), from the ranges
- * Correios assigns by state. A generated CEP falls inside them; it is not checked against
- * the street directory.
+ * Faixas de CEP de cada estado, como os cinco primeiros dígitos (limites inclusivos), a
+ * partir das faixas que os Correios atribuem a cada estado. Um CEP gerado cai dentro delas;
+ * ele não é conferido contra o guia de logradouros.
  */
 export const CEP_RANGES: Readonly<Record<string, readonly (readonly [number, number])[]>> = {
     AC: [[69900, 69999]],
@@ -238,8 +239,8 @@ export const CEP_RANGES: Readonly<Record<string, readonly (readonly [number, num
 };
 
 /**
- * The state code that the título de eleitor carries in positions 9 and 10 (Resolução TSE
- * nº 23.659/2021; 28 is ZZ, voters abroad, which a person of a state never gets).
+ * O código de estado que o título de eleitor traz nas posições 9 e 10 (Resolução TSE
+ * nº 23.659/2021; 28 é ZZ, eleitores no exterior, que uma pessoa de um estado nunca recebe).
  */
 export const TITULO_UF_CODES: Readonly<Record<string, string>> = {
     SP: '01',
@@ -271,10 +272,12 @@ export const TITULO_UF_CODES: Readonly<Record<string, string>> = {
     TO: '27',
 };
 
-/** Domains reserved for documentation and tests (RFC 2606): no mail ever reaches a person. */
+/** Domínios reservados para documentação e testes (RFC 2606): nenhum e-mail chega a uma pessoa. */
 export const EMAIL_DOMAINS: readonly string[] = ['example.com', 'example.net', 'example.org'];
 
-/** Accented letters of the tables above and their ASCII letter, for e-mail addresses. */
+/**
+ * As letras acentuadas das tabelas acima e a letra ASCII de cada uma, para os endereços de e-mail.
+ */
 export const FOLD: Readonly<Record<string, string>> = {
     á: 'a',
     â: 'a',

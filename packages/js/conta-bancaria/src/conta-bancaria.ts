@@ -7,16 +7,16 @@ import type {
     ContaBancariaResult,
 } from './types.js';
 
-/** An agency or an account read as the bank lays it out: the number and its check digit. */
+/** Uma agência ou conta lida como o banco a organiza: o número e o dígito verificador. */
 interface Field {
     readonly number: string;
     readonly dv: string | null;
 }
 
 /**
- * Reads a bank code as typed: a number, or a string of 1 to 3 digits with optional ASCII
- * whitespace around it (`' 1 '`, `'001'`). Returns the zero-padded three-digit code, or `null`
- * when the value is not shaped like one.
+ * Lê o código de um banco como foi digitado: um número, ou uma string de 1 a 3 dígitos com
+ * espaços em branco ASCII opcionais em volta (`' 1 '`, `'001'`). Devolve o código de três
+ * dígitos completado com zeros, ou `null` quando o valor não tem essa forma.
  */
 function normalizeBank(bank: unknown): string | null {
     if (typeof bank === 'number') {
@@ -29,13 +29,16 @@ function normalizeBank(bank: unknown): string | null {
     return /^\d{1,3}$/.test(value) ? value.padStart(3, '0') : null;
 }
 
-/** The rule of a supported bank, or `undefined`. */
+/** A regra de um banco suportado, ou `undefined`. */
 function ruleOf(bank: unknown): BankRule | undefined {
-    // String(null) is 'null', which is no key.
+    // String(null) é 'null', que não é chave.
     return RULES.get(String(normalizeBank(bank)));
 }
 
-/** The number of an agency or an account, zero-padded to `max` digits, with its check digit. */
+/**
+ * O número de uma agência ou conta, completado com zeros até `max` dígitos, com o dígito
+ * verificador.
+ */
 function readNumber(
     number: string,
     dv: string | null,
@@ -52,12 +55,13 @@ function readNumber(
 }
 
 /**
- * Splits a stripped agency or account into its number (zero-padded to `max` digits) and its
- * check digit, or gives the reason it cannot be read: `wrong_length` when it is empty or the
- * number has fewer than `min` or more than `max` digits, `invalid_format` when the number has
- * a character that is not a digit or the check digit is not one of `dvChars`.
+ * Separa uma agência ou conta já limpa em número (completado com zeros até `max` dígitos) e
+ * dígito verificador, ou dá o motivo de não conseguir lê-la: `wrong_length` quando está vazia
+ * ou o número tem menos de `min` ou mais de `max` dígitos, `invalid_format` quando o número
+ * tem um caractere que não é dígito ou o dígito verificador não é um de `dvChars`.
  *
- * @param dvChars The characters the check digit may be, or `null` when the field has none.
+ * @param dvChars Os caracteres que o dígito verificador pode ser, ou `null` quando o campo
+ *   não tem dígito verificador.
  */
 function readField(
     value: string,
@@ -68,8 +72,8 @@ function readField(
     if (dvChars === null) {
         return readNumber(value, null, min, max);
     }
-    // An empty value gives an empty check digit, which includes() accepts: the empty number
-    // is then wrong_length.
+    // Um valor vazio dá um dígito verificador vazio, que includes() aceita: o número vazio
+    // então é wrong_length.
     const dv = value.slice(-1);
     if (!dvChars.includes(dv)) {
         return ReasonCode.InvalidFormat;
@@ -77,7 +81,7 @@ function readField(
     return readNumber(value.slice(0, -1), dv, min, max);
 }
 
-/** The characters a check digit of the bank may be: the digits, and the bank's letter. */
+/** Os caracteres que o dígito verificador do banco pode ser: os dígitos e a letra do banco. */
 function dvChars(rule: BankRule): string {
     return `0123456789${rule.letter ?? ''}`;
 }
@@ -95,9 +99,9 @@ function mask(field: Field): string {
 }
 
 /**
- * Drops ASCII whitespace, dots and hyphens and upper-cases ASCII letters (`'1234-x'` gives
- * `'1234X'`). Any other character is kept, so that validation reports it as invalid_format. A
- * value that is not a string (plain JavaScript callers) gives `''`.
+ * Tira espaços em branco ASCII, pontos e hífens e põe as letras ASCII em maiúscula
+ * (`'1234-x'` dá `'1234X'`). Qualquer outro caractere fica, para que a validação o aponte
+ * como invalid_format. Um valor que não é string (quem chama em JavaScript puro) dá `''`.
  */
 export function strip(value: string): string {
     if (typeof value !== 'string') {
@@ -107,17 +111,18 @@ export function strip(value: string): string {
 }
 
 /**
- * Validates an agency and an account of a bank, check digits included.
+ * Valida a agência e a conta de um banco, dígitos verificadores incluídos.
  *
- * The bank picks the rule (see {@link supportedBanks}); a bank whose rule this package does
- * not implement is `unsupported_bank`, never valid. The agency is checked first, then the
- * account, each for its format, its length and then its check digit; `field` says which one
- * the reason refers to.
+ * O banco escolhe a regra (veja {@link supportedBanks}); um banco cuja regra este pacote não
+ * implementa é `unsupported_bank`, nunca válido. A agência é conferida primeiro, depois a
+ * conta, cada uma pelo formato, pelo tamanho e por fim pelo dígito verificador; `field` diz a
+ * qual das duas o motivo se refere.
  *
- * @param bank The COMPE code as a number (`1`) or a string (`'001'`).
- * @param agencia The agency, with its check digit when the bank's agency has one
- *   (`'1234-3'` at Banco do Brasil, `'1234'` at Itaú).
- * @param conta The account with its check digit (`'12345-6'`); leading zeros may be left out.
+ * @param bank O código COMPE como número (`1`) ou string (`'001'`).
+ * @param agencia A agência, com o dígito verificador quando a agência do banco tem um
+ *   (`'1234-3'` no Banco do Brasil, `'1234'` no Itaú).
+ * @param conta A conta com o dígito verificador (`'12345-6'`); os zeros à esquerda podem
+ *   ficar de fora.
  */
 export function validate(
     bank: string | number,
@@ -160,16 +165,16 @@ export function validate(
     return result(null, null);
 }
 
-/** True when the agency and the account of `bank` are valid, check digits included. */
+/** `true` quando a agência e a conta de `bank` são válidas, dígitos verificadores incluídos. */
 export function isValid(bank: string | number, agencia: string, conta: string): boolean {
     return validate(bank, agencia, conta).valid;
 }
 
 /**
- * The agency and the account in the bank's layout: the number zero-padded to the bank's
- * length, then a hyphen and the check digit (`{ agencia: '1234-3', conta: '00012345-5' }`).
- * Best-effort, does not check the digits: a field that cannot be read, or both fields of a
- * bank that is not supported, are returned as {@link strip} gives them.
+ * A agência e a conta no layout do banco: o número completado com zeros até o tamanho do
+ * banco, depois um hífen e o dígito verificador (`{ agencia: '1234-3', conta: '00012345-5' }`).
+ * Melhor esforço, não confere os dígitos: um campo que não dá para ler, ou os dois campos de
+ * um banco não suportado, voltam como {@link strip} os devolve.
  */
 export function format(bank: string | number, agencia: string, conta: string): AgenciaConta {
     const ag = strip(agencia);
@@ -187,11 +192,11 @@ export function format(bank: string | number, agencia: string, conta: string): A
 }
 
 /**
- * Generates a valid agency and account of a supported bank, for test data. A Bradesco check
- * digit that may be `0` or `P` is given as `0`.
+ * Gera uma agência e uma conta válidas de um banco suportado, para dados de teste. Um dígito
+ * verificador do Bradesco que pode ser `0` ou `P` sai como `0`.
  *
- * @param formatted When true, returns them as {@link format} gives them; otherwise unmasked.
- * @throws RangeError When the bank is not supported.
+ * @param formatted Quando `true`, devolve como {@link format} as devolve; senão, sem máscara.
+ * @throws RangeError Quando o banco não é suportado.
  */
 export function generate(bank: string | number, formatted = false): AgenciaConta {
     const rule = ruleOf(bank);
@@ -205,12 +210,14 @@ export function generate(bank: string | number, formatted = false): AgenciaConta
     return formatted ? format(bank, agencia, conta) : { agencia, conta };
 }
 
-/** The COMPE codes of the banks whose check digits this package checks, in ascending order. */
+/**
+ * Os códigos COMPE dos bancos cujos dígitos verificadores este pacote confere, em ordem crescente.
+ */
 export function supportedBanks(): string[] {
     return [...RULES.keys()];
 }
 
-/** True when `bank` is one of {@link supportedBanks} (`1`, `'001'`, `' 341 '`). */
+/** `true` quando `bank` é um dos {@link supportedBanks} (`1`, `'001'`, `' 341 '`). */
 export function isSupported(bank: string | number): boolean {
     return ruleOf(bank) !== undefined;
 }
