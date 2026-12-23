@@ -41,6 +41,7 @@ jobs:
     select:
         name: Select packages
         runs-on: ubuntu-latest
+        timeout-minutes: 10
         outputs:
             js: ${{ steps.select.outputs.js }}
             js-count: ${{ steps.select.outputs.js-count }}
@@ -102,6 +103,7 @@ jobs:
     format:
         name: Prettier
         runs-on: ubuntu-latest
+        timeout-minutes: 10
 
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -131,6 +133,7 @@ jobs:
         runs-on: ubuntu-latest
         needs: select
         if: needs.select.outputs.js-count != '0'
+        timeout-minutes: 60
         strategy:
             fail-fast: false
             # Entries: package, node, checks (typecheck, parity, lint), mutation.
@@ -183,6 +186,7 @@ jobs:
         runs-on: ubuntu-latest
         needs: select
         if: needs.select.outputs.php-count != '0'
+        timeout-minutes: 60
         strategy:
             fail-fast: false
             # Entries: package, php, checks (PHPStan, parity), style (php-cs-fixer), mutation.
@@ -246,6 +250,7 @@ jobs:
         runs-on: ubuntu-latest
         needs: select
         if: needs.select.outputs.python-count != '0'
+        timeout-minutes: 60
         strategy:
             fail-fast: false
             # Entries: package, python, deps (siblings in install order), checks, mutation.
@@ -310,6 +315,7 @@ jobs:
         runs-on: ubuntu-latest
         needs: select
         if: needs.select.outputs.java-count != '0'
+        timeout-minutes: 60
         strategy:
             fail-fast: false
             # Entries: package, java, checks (Error Prone, google-java-format, parity), mutation.
@@ -366,6 +372,7 @@ jobs:
         if: ${{ always() }}
         needs: [select, format, js, php, python, java]
         runs-on: ubuntu-latest
+        timeout-minutes: 5
 
         steps:
             - name: Check the selected jobs
