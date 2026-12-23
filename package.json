@@ -28,7 +28,8 @@
         "packages/js/telefone",
         "packages/js/rg",
         "packages/js/conta-bancaria",
-        "packages/js/gerador"
+        "packages/js/gerador",
+        "packages/js/faker"
     ],
     "scripts": {
         "build": "npm run build --workspaces",

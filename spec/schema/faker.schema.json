@@ -1,0 +1,43 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://github.com/capibr/spec/schema/faker.schema.json",
+    "title": "Methods of @capibr/faker and capibr/faker-provider",
+    "description": "The methods both Faker integrations must expose, and calls whose outputs, drawn after seeding the faker with each seed from 0 to seeds - 1, must pass their own Capibr validator. The values themselves differ between languages: each draws from its own faker's generator.",
+    "type": "object",
+    "required": ["document", "description", "seeds", "methods"],
+    "additionalProperties": false,
+    "properties": {
+        "$schema": { "type": "string" },
+        "document": { "const": "faker" },
+        "description": { "type": "string" },
+        "seeds": {
+            "description": "How many seeds each call is drawn with.",
+            "type": "integer",
+            "minimum": 1
+        },
+        "methods": {
+            "description": "Every method, once: both integrations expose exactly these names.",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+                "type": "object",
+                "required": ["name", "calls"],
+                "additionalProperties": false,
+                "properties": {
+                    "name": { "type": "string", "pattern": "^[a-z][A-Za-z]*$" },
+                    "calls": {
+                        "description": "Named options of each call: a TypeScript options object, PHP named arguments.",
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": ["string", "integer", "boolean"]
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
