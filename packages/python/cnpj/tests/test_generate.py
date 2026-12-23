@@ -18,7 +18,7 @@ def _restore_source() -> Iterator[None]:
 
 
 def draw(numbers: list[int]) -> list[tuple[int, int]]:
-    """Makes the random source return ``numbers`` in order; returns the ranges asked for."""
+    """Faz a fonte de sorteio devolver ``numbers`` em ordem; devolve os intervalos pedidos."""
     calls: list[tuple[int, int]] = []
 
     def source(minimum: int, maximum: int) -> int:
@@ -30,7 +30,7 @@ def draw(numbers: list[int]) -> list[tuple[int, int]]:
 
 
 def indexes(chars: str) -> list[int]:
-    """Index of each character of ``chars`` in 0-9A-Z."""
+    """Posição de cada caractere de ``chars`` em 0-9A-Z."""
     return [ALPHABET.index(c) for c in chars]
 
 

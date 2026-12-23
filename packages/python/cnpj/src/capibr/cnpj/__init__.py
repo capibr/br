@@ -1,6 +1,6 @@
-"""Validation, formatting and generation of CNPJ, numeric and alphanumeric.
+"""Validação, formatação e geração de CNPJ, numérico e alfanumérico.
 
-The Python counterpart of ``@capibr/cnpj`` (TypeScript) and ``capibr/cnpj`` (PHP).
+A versão Python de ``@capibr/cnpj`` (TypeScript) e ``capibr/cnpj`` (PHP).
 """
 
 from capibr.cnpj._cnpj import Cnpj
@@ -14,27 +14,27 @@ from capibr.core import (
 
 
 def is_valid(value: str) -> bool:
-    """True when ``value`` is a valid CNPJ (numeric or alphanumeric), masked or not."""
+    """Verdadeiro se ``value`` é um CNPJ válido, numérico ou alfanumérico, com máscara ou sem."""
     return Cnpj(value).is_valid()
 
 
 def validate(value: str) -> ValidationResult:
-    """Validates ``value`` and returns the rich result (valid, reason, normalized, meta)."""
+    """Valida ``value`` e devolve o resultado detalhado (valid, reason, normalized, meta)."""
     return Cnpj(value).validate()
 
 
-def format(value: str) -> str:  # noqa: A001 (the name every Capibr language uses)
-    """Applies the mask 00.000.000/0000-00 (a value that does not fit is returned stripped)."""
+def format(value: str) -> str:  # noqa: A001 (o nome usado em toda linguagem da Capibr)
+    """Aplica a máscara 00.000.000/0000-00 (um valor que não cabe volta sem máscara)."""
     return Cnpj(value).format()
 
 
 def strip(value: str) -> str:
-    """Removes the separators (whitespace, '.', '/', '-') and uppercases the letters."""
+    """Remove os separadores (espaço em branco, '.', '/', '-') e passa as letras para maiúsculas."""
     return Cnpj(value).strip()
 
 
 def generate(*, formatted: bool = False, alphanumeric: bool = False) -> str:
-    """Generates a valid CNPJ, masked when ``formatted``, with letters when ``alphanumeric``."""
+    """Gera um CNPJ válido, com máscara se ``formatted`` e com letras se ``alphanumeric``."""
     return Cnpj.generate(formatted=formatted, alphanumeric=alphanumeric)
 
 
