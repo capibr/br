@@ -1,4 +1,4 @@
-"""The Brazilian states and how a state argument resolves to its UF."""
+"""Os estados brasileiros e como o argumento de estado vira a sua UF."""
 
 from __future__ import annotations
 
@@ -8,16 +8,16 @@ from enum import IntEnum
 from typing import TypeAlias
 
 TRIMMED = " \t\n\r\0\v"
-"""What PHP's trim() removes: space, tab, line feed, carriage return, NUL and vertical tab."""
+"""O que o trim() do PHP remove: espaço, tab, LF, CR, NUL e tab vertical."""
 
 _UPPER = str.maketrans(string.ascii_lowercase, string.ascii_uppercase)
 
 
 class StateEnum(IntEnum):
-    """Every Brazilian state by its IBGE code.
+    """Todos os estados brasileiros pelo código do IBGE.
 
-    The UF abbreviation is the member name and the IBGE code its value. :class:`Ie`
-    takes either form and echoes the abbreviation back as ``meta.uf``.
+    A sigla da UF é o nome do membro e o código do IBGE é o seu valor. :class:`Ie`
+    aceita as duas formas e devolve a sigla em ``meta.uf``.
     """
 
     RO = 11
@@ -50,20 +50,21 @@ class StateEnum(IntEnum):
 
 
 StateInput: TypeAlias = StateEnum | int | str
-"""A state as :class:`Ie` takes it: the IBGE code (``35``, ``StateEnum.SP``, ``'35'``) or
-the UF abbreviation in any case (``'SP'``, ``'sp'``, ``' Sp '``)."""
+"""Um estado como :class:`Ie` o aceita: o código do IBGE (``35``, ``StateEnum.SP``, ``'35'``)
+ou a sigla da UF em qualquer caixa (``'SP'``, ``'sp'``, ``' Sp '``)."""
 
 _BY_CODE: dict[int, str] = {state.value: state.name for state in StateEnum}
 _BY_DIGITS: dict[str, str] = {str(code): uf for code, uf in _BY_CODE.items()}
 
 
 def resolve_uf(state: object) -> str | None:
-    """Resolves a state argument to its UF abbreviation, or ``None`` when it names no state.
+    """Resolve o argumento de estado para a sigla da UF, ou ``None`` quando não é um estado.
 
-    An ``int`` (a :class:`StateEnum` member included) is read as the IBGE code. A
-    ``str`` is trimmed as PHP's trim() does; a string of ASCII digits is read as the
-    IBGE code (``'031'`` is MG), anything else as a UF abbreviation in any case
-    (ASCII letters only, as PHP's strtoupper()). Any other value names no state.
+    Um ``int`` (membro de :class:`StateEnum` incluído) é lido como código do IBGE. Uma
+    ``str`` tem as pontas aparadas como no trim() do PHP; só dígitos ASCII é lida como
+    código do IBGE (``'031'`` é MG), qualquer outra coisa como sigla de UF em qualquer
+    caixa (só letras ASCII, como o strtoupper() do PHP). Qualquer outro valor não é
+    estado.
     """
     if isinstance(state, str):
         value = state.strip(TRIMMED)

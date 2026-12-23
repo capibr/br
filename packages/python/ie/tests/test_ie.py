@@ -68,7 +68,7 @@ def test_resolves_a_trimmed_string() -> None:
     assert TRIMMED == " \t\n\r\0\v"
     assert resolve_uf(" \t\n\r\0\vsp \t\n\r\0\v") == "SP"
     assert resolve_uf(" 35\n") == "SP"
-    # Only what PHP's trim() removes: form feed and Unicode spaces stay.
+    # Só o que o trim() do PHP remove: form feed e espaços Unicode ficam.
     assert resolve_uf("\fSP") is None
     assert resolve_uf("\u00a0SP") is None
     assert resolve_uf("35\u00a0") is None
@@ -76,12 +76,12 @@ def test_resolves_a_trimmed_string() -> None:
 
 def test_uppercases_ascii_letters_only() -> None:
     assert resolve_uf("sP") == "SP"
-    assert resolve_uf("\u017fp") is None  # long s: str.upper() gives "S"
+    assert resolve_uf("\u017fp") is None  # s longo: str.upper() daria "S"
 
 
 def test_reads_ascii_digits_only_as_a_code() -> None:
-    assert resolve_uf("\u0663\u0665") is None  # Arabic-Indic 35
-    assert resolve_uf("\uff13\uff15") is None  # full-width 35
+    assert resolve_uf("\u0663\u0665") is None  # 35 em dígitos arábico-índicos
+    assert resolve_uf("\uff13\uff15") is None  # 35 em dígitos de largura total
     assert resolve_uf("0" * 5000 + "35") == "SP"
     assert resolve_uf("0") is None
     assert resolve_uf("00") is None
@@ -123,9 +123,9 @@ def test_rich_result_echoes_the_uf() -> None:
 
 def test_checks_length_prefix_and_repetition_before_the_rule() -> None:
     assert reason("041162765", "AM") is None
-    assert reason("04116276", "AM") is ReasonCode.BAD_CHECK_DIGIT  # length
-    assert reason("051162765", "AM") is ReasonCode.BAD_CHECK_DIGIT  # prefix
-    assert reason("000000000", "CE") is ReasonCode.BAD_CHECK_DIGIT  # one digit repeated
+    assert reason("04116276", "AM") is ReasonCode.BAD_CHECK_DIGIT  # tamanho
+    assert reason("051162765", "AM") is ReasonCode.BAD_CHECK_DIGIT  # prefixo
+    assert reason("000000000", "CE") is ReasonCode.BAD_CHECK_DIGIT  # um dígito repetido
     assert reason("", "CE") is ReasonCode.BAD_CHECK_DIGIT
 
 
@@ -226,6 +226,6 @@ def test_exports() -> None:
 def test_checks_the_first_of_two_check_digits_on_its_own(
     state: str, valid: str, wrong_first_digit: str
 ) -> None:
-    # Only the first check digit is wrong: the last one still matches its own calculation.
+    # Só o primeiro DV está errado: o último ainda confere com o próprio cálculo.
     assert reason(valid, state) is None
     assert reason(wrong_first_digit, state) is ReasonCode.BAD_CHECK_DIGIT
