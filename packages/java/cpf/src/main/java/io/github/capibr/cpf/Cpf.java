@@ -11,15 +11,15 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Validates Brazilian CPF (Cadastro de Pessoas Físicas) numbers.
+ * Valida números de CPF (Cadastro de Pessoas Físicas).
  *
- * <p>Applies the Mod-11 check-digit algorithm with two verification digits. Use it as an object
- * ({@code new Cpf(value).validate()}, with allow and deny lists) or through the static methods
- * {@link #validate(String)}, {@link #isValid(String)}, {@link #format(String)}, {@link
- * #strip(String)} and {@link #generate(boolean)}, which mirror the TypeScript helpers.
+ * <p>Aplica o algoritmo de módulo 11 com dois dígitos verificadores. Use como objeto ({@code new
+ * Cpf(value).validate()}, com listas de permissão e de bloqueio) ou pelos métodos estáticos {@link
+ * #validate(String)}, {@link #isValid(String)}, {@link #format(String)}, {@link #strip(String)} e
+ * {@link #generate(boolean)}, que espelham os auxiliares de TypeScript.
  */
 public final class Cpf extends AbstractValidatableDocument {
-    /** Fiscal region by the 9th digit (index 8): a group of states, not a single UF. */
+    /** Região fiscal pelo 9º dígito (índice 8): um grupo de estados, não uma única UF. */
     private static final List<String> FISCAL_REGIONS =
             List.of(
                     "RS",
@@ -36,73 +36,75 @@ public final class Cpf extends AbstractValidatableDocument {
     private static final Pattern MASK = Pattern.compile("([0-9]{3})([0-9]{3})([0-9]{3})([0-9]{2})");
 
     /**
-     * Wraps a value to validate, masked or not.
+     * Recebe um valor a validar, com ou sem máscara.
      *
-     * @param value the CPF as typed; {@code null} is reported as {@code invalid_format}
+     * @param value o CPF como digitado; {@code null} é informado como {@code invalid_format}
      */
     public Cpf(String value) {
         super(value);
     }
 
     /**
-     * True when {@code value} is a valid CPF, masked or not.
+     * Verdadeiro quando {@code value} é um CPF válido, com ou sem máscara.
      *
-     * @param value the CPF as typed
-     * @return whether it is valid
+     * @param value o CPF como digitado
+     * @return se é válido
      */
     public static boolean isValid(String value) {
         return new Cpf(value).isValid();
     }
 
     /**
-     * Validates {@code value} and returns the rich result (valid, reason, normalized, meta).
+     * Valida {@code value} e devolve o resultado completo (valid, reason, normalized, meta).
      *
-     * @param value the CPF as typed
-     * @return the result
+     * @param value o CPF como digitado
+     * @return o resultado
      */
     public static ValidationResult validate(String value) {
         return new Cpf(value).validate();
     }
 
     /**
-     * Applies the mask 000.000.000-00 (a value that does not fit is returned stripped).
+     * Aplica a máscara 000.000.000-00 (um valor que não cabe nela é devolvido limpo).
      *
-     * @param value the CPF as typed
-     * @return the masked value
+     * @param value o CPF como digitado
+     * @return o valor com máscara
      */
     public static String format(String value) {
         return new Cpf(value).format();
     }
 
     /**
-     * Removes every character that is not an ASCII digit.
+     * Remove todo caractere que não seja dígito ASCII.
      *
-     * @param value the CPF as typed
-     * @return the digits
+     * @param value o CPF como digitado
+     * @return os dígitos
      */
     public static String strip(String value) {
         return new Cpf(value).strip();
     }
 
     /**
-     * Generates a valid CPF, without the mask.
+     * Gera um CPF válido, sem máscara.
      *
-     * @return eleven digits that pass {@link #validate(String)}
+     * @return onze dígitos que passam em {@link #validate(String)}
      */
     public static String generate() {
         return generate(false);
     }
 
     /**
-     * Generates a valid CPF, for test data: the numbers pass validation but are random and may
-     * belong to a real person. Draws nine digits with {@link RandomSource#randomInt(int, int)}
-     * (again while they are one digit repeated), as the other languages do.
+     * Gera um CPF válido, para dados de teste: os números passam na validação, mas são sorteados e
+     * podem pertencer a uma pessoa real. Sorteia nove dígitos com {@link
+     * RandomSource#randomInt(int, int)} (de novo enquanto forem um só dígito repetido), como as
+     * outras linguagens fazem.
      *
-     * @param formatted whether to return the masked form (000.000.000-00)
-     * @return a CPF that passes {@link #validate(String)}
+     * @param formatted se devolve a forma com máscara (000.000.000-00)
+     * @return um CPF que passa em {@link #validate(String)}
      */
     public static String generate(boolean formatted) {
-        // 9 random base digits, avoiding the all-same-digit sequence (reserved as invalid).
+        // 9 dígitos base sorteados, evitando a sequência de dígitos iguais (reservada como
+        // inválida).
         String base = RandomSource.randomDigits(9);
         while (isRepeated(base)) {
             base = RandomSource.randomDigits(9);
@@ -147,20 +149,19 @@ public final class Cpf extends AbstractValidatableDocument {
     protected Optional<ReasonCode> doValidate() {
         String digits = strip();
 
-        // CPF must have exactly 11 digits.
         if (digits.length() != 11) {
             return Optional.of(ReasonCode.WRONG_LENGTH);
         }
 
-        // Receita Federal reserves every 11-same-digit sequence (000...000, 111...111) as
-        // invalid: no valid CPF has all digits equal.
+        // A Receita Federal reserva toda sequência de 11 dígitos iguais (000...000, 111...111) como
+        // inválida: nenhum CPF válido tem todos os dígitos iguais.
         if (isRepeated(digits)) {
             return Optional.of(ReasonCode.KNOWN_INVALID);
         }
 
-        // DV1: weighted sum of the first 9 digits (weights 10 down to 2), mod 11.
-        // DV2: weighted sum of the first 10 digits, DV1 included (weights 11 down to 2).
-        // In both, a remainder below 2 gives 0, otherwise 11 - remainder.
+        // DV1: soma ponderada dos 9 primeiros dígitos (pesos de 10 a 2), módulo 11.
+        // DV2: soma ponderada dos 10 primeiros dígitos, DV1 incluído (pesos de 11 a 2).
+        // Nos dois, resto menor que 2 dá 0; senão, 11 - resto.
         String expected =
                 ""
                         + checkDigit(digits.substring(0, 9), 10)
@@ -171,13 +172,13 @@ public final class Cpf extends AbstractValidatableDocument {
                 : Optional.of(ReasonCode.BAD_CHECK_DIGIT);
     }
 
-    /** Fiscal region (group of states) inferred from the 9th digit. */
+    /** Região fiscal (grupo de estados) inferida pelo 9º dígito. */
     @Override
     protected DocumentMeta extractMeta(String normalized) {
         return DocumentMeta.builder().uf(FISCAL_REGIONS.get(normalized.charAt(8) - '0')).build();
     }
 
-    /** Canonical CPF mask: 000.000.000-00. */
+    /** Máscara canônica do CPF: 000.000.000-00. */
     @Override
     protected String mask(String stripped) {
         Matcher m = MASK.matcher(stripped);
@@ -186,7 +187,10 @@ public final class Cpf extends AbstractValidatableDocument {
                 : stripped;
     }
 
-    /** Mod-11 check digit with descending weights from {@code startWeight}; rest below 2 is 0. */
+    /**
+     * Dígito verificador de módulo 11 com pesos decrescentes a partir de {@code startWeight}; resto
+     * menor que 2 dá 0.
+     */
     private static int checkDigit(String digits, int startWeight) {
         int sum = 0;
         for (int i = 0; i < digits.length(); i++) {
@@ -196,7 +200,10 @@ public final class Cpf extends AbstractValidatableDocument {
         return rest < 2 ? 0 : 11 - rest;
     }
 
-    /** True when every character of {@code digits} is the same (000..., 111..., and so on). */
+    /**
+     * Verdadeiro quando todo caractere de {@code digits} é o mesmo (000..., 111... e assim por
+     * diante).
+     */
     private static boolean isRepeated(String digits) {
         return digits.chars().distinct().count() == 1;
     }
