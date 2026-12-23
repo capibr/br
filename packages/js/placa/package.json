@@ -1,6 +1,6 @@
 {
     "name": "@capibr/placa",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Validação, formatação e geração de placas de veículos, no padrão Mercosul e no padrão antigo.",
     "license": "MIT",
     "author": {
