@@ -1,4 +1,4 @@
-"""The CNH validator."""
+"""O validador de CNH."""
 
 from __future__ import annotations
 
@@ -6,24 +6,24 @@ from capibr.core import AbstractValidatableDocument, ReasonCode, random_digits
 
 
 class Cnh(AbstractValidatableDocument):
-    """Validates the registration number of the CNH (Carteira Nacional de Habilitação).
+    """Valida o número de registro da CNH (Carteira Nacional de Habilitação).
 
-    The number has 9 base digits and 2 check digits, both over the 9 base digits:
+    O número tem 9 dígitos base e 2 dígitos verificadores, os dois sobre os 9 da base:
 
-    1. DV1: weighted sum with weights 9 down to 1, modulo 11. A remainder of 10
-       gives 0 and marks DV1 as overflowed.
-    2. DV2: weighted sum with weights 1 up to 9, modulo 11. When DV1 overflowed, 2
-       is subtracted, wrapping a negative result by adding 9 (so 0 becomes 9 and 1
-       becomes 10). A result of 10 gives 0.
+    1. DV1: soma ponderada com pesos de 9 a 1, módulo 11. Resto 10 dá 0 e marca que o
+       DV1 estourou.
+    2. DV2: soma ponderada com pesos de 1 a 9, módulo 11. Se o DV1 estourou, subtrai 2,
+       somando 9 a um resultado negativo (então 0 vira 9 e 1 vira 10). Resultado 10
+       dá 0.
 
-    The CNH has no canonical mask: ``format()`` returns the digits.
+    A CNH não tem máscara canônica: ``format()`` devolve os dígitos.
     """
 
     @staticmethod
     def generate() -> str:
-        """Generates a valid CNH registration number (11 digits, no mask)."""
-        # A base of one digit repeated nine times gives that digit eleven times, which
-        # validation rejects as known_invalid, so it is drawn again.
+        """Gera um número de registro de CNH válido (11 dígitos, sem máscara)."""
+        # Uma base de um dígito repetido nove vezes dá esse dígito onze vezes, que a
+        # validação recusa como known_invalid, então é sorteada de novo.
         base = random_digits(9)
         while _is_repeated(base):
             base = random_digits(9)
@@ -35,11 +35,10 @@ class Cnh(AbstractValidatableDocument):
     def _do_validate(self) -> ReasonCode | None:
         digits = self._sanitize(self._raw)
 
-        # A CNH registration number has exactly 11 digits.
         if len(digits) != 11:
             return ReasonCode.WRONG_LENGTH
 
-        # The issuing authority does not use a number made of one digit repeated.
+        # O órgão emissor não usa número feito de um só dígito repetido.
         if _is_repeated(digits):
             return ReasonCode.KNOWN_INVALID
 
@@ -47,7 +46,7 @@ class Cnh(AbstractValidatableDocument):
 
 
 def _check_digits(digits: str) -> str:
-    """The two check digits of the first 9 digits of ``digits`` (the base), as a string."""
+    """Os dois DVs dos 9 primeiros dígitos de ``digits`` (a base), como texto."""
     sum1 = 0
     sum2 = 0
     for i in range(9):
@@ -59,8 +58,8 @@ def _check_digits(digits: str) -> str:
     dv2 = sum2 % 11
     if dv1 == 10:
         dv1 = 0
-        # Subtract 2, adding 9 when the result is negative: the same as (dv2 + 9) % 11
-        # for a remainder from 0 to 10.
+        # Subtrai 2, somando 9 quando o resultado é negativo: o mesmo que (dv2 + 9) % 11
+        # para um resto de 0 a 10.
         dv2 = (dv2 + 9) % 11
     if dv2 == 10:
         dv2 = 0
@@ -69,5 +68,5 @@ def _check_digits(digits: str) -> str:
 
 
 def _is_repeated(digits: str) -> bool:
-    """True when every character of ``digits`` is the same (000..., 111..., and so on)."""
+    """Verdadeiro quando todos os caracteres de ``digits`` são iguais (000..., 111... etc.)."""
     return len(set(digits)) == 1

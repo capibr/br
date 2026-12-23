@@ -1,6 +1,6 @@
-"""Validation and generation of the CNH (Carteira Nacional de Habilitação) number.
+"""Validação e geração do número da CNH (Carteira Nacional de Habilitação).
 
-The Python counterpart of ``@capibr/cnh`` (TypeScript) and ``capibr/cnh`` (PHP).
+A versão Python de ``@capibr/cnh`` (TypeScript) e ``capibr/cnh`` (PHP).
 """
 
 from capibr.cnh._cnh import Cnh
@@ -14,27 +14,27 @@ from capibr.core import (
 
 
 def is_valid(value: str) -> bool:
-    """True when ``value`` is a valid CNH registration number, with or without separators."""
+    """Verdadeiro quando ``value`` é um número de registro de CNH válido, com separadores ou sem."""
     return Cnh(value).is_valid()
 
 
 def validate(value: str) -> ValidationResult:
-    """Validates ``value`` and returns the rich result (valid, reason, normalized, meta)."""
+    """Valida ``value`` e devolve o resultado detalhado (valid, reason, normalized, meta)."""
     return Cnh(value).validate()
 
 
-def format(value: str) -> str:  # noqa: A001 (the name every Capibr language uses)
-    """The CNH has no mask: returns the digits of ``value``."""
+def format(value: str) -> str:  # noqa: A001 (o nome usado em toda linguagem da Capibr)
+    """A CNH não tem máscara: devolve os dígitos de ``value``."""
     return Cnh(value).format()
 
 
 def strip(value: str) -> str:
-    """Removes every character that is not a digit."""
+    """Remove todo caractere que não é dígito."""
     return Cnh(value).strip()
 
 
 def generate() -> str:
-    """Generates a valid CNH registration number (11 digits, no mask)."""
+    """Gera um número de registro de CNH válido (11 dígitos, sem máscara)."""
     return Cnh.generate()
 
 
