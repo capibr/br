@@ -26,7 +26,7 @@ const OLD = /[A-Z]{3}\d{4}/;
  *
  * meta.pattern diz qual delas uma placa válida usa: 'mercosul' ou 'old'.
  */
-export class Placa extends AbstractValidatableDocument {
+export class LicensePlate extends AbstractValidatableDocument {
     protected documentName(): string {
         return 'license-plate';
     }
@@ -42,15 +42,15 @@ export class Placa extends AbstractValidatableDocument {
      */
     static generate(formatted = false, old = false): string {
         const plate =
-            Placa.letter() +
-            Placa.letter() +
-            Placa.letter() +
-            Placa.digit() +
-            (old ? Placa.digit() : Placa.letter()) +
-            Placa.digit() +
-            Placa.digit();
+            LicensePlate.letter() +
+            LicensePlate.letter() +
+            LicensePlate.letter() +
+            LicensePlate.digit() +
+            (old ? LicensePlate.digit() : LicensePlate.letter()) +
+            LicensePlate.digit() +
+            LicensePlate.digit();
 
-        return formatted ? new Placa(plate).format() : plate;
+        return formatted ? new LicensePlate(plate).format() : plate;
     }
 
     /** Uma letra de A a Z. */

@@ -1,14 +1,14 @@
 import type { ValidationResult } from '@capibr/core';
-import { Placa } from './license-plate.js';
+import { LicensePlate } from './license-plate.js';
 
 /** `true` quando `value` é uma placa válida (Mercosul ou antiga), com ou sem separadores. */
 export function isValid(value: string): boolean {
-    return new Placa(value).isValid();
+    return new LicensePlate(value).isValid();
 }
 
 /** Valida `value` e devolve o resultado detalhado (valid, reason, normalized, meta). */
 export function validate(value: string): ValidationResult {
-    return new Placa(value).validate();
+    return new LicensePlate(value).validate();
 }
 
 /**
@@ -16,12 +16,12 @@ export function validate(value: string): ValidationResult {
  * placa Mercosul, volta normalizado.
  */
 export function format(value: string): string {
-    return new Placa(value).format();
+    return new LicensePlate(value).format();
 }
 
 /** Põe as letras em maiúscula e remove todo caractere que não é A-Z nem 0-9. */
 export function strip(value: string): string {
-    return new Placa(value).strip();
+    return new LicensePlate(value).strip();
 }
 
 /**
@@ -29,5 +29,5 @@ export function strip(value: string): string {
  * `true`. `formatted` escreve a placa antiga com o hífen.
  */
 export function generate(formatted = false, old = false): string {
-    return Placa.generate(formatted, old);
+    return LicensePlate.generate(formatted, old);
 }
