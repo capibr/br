@@ -1,0 +1,90 @@
+name: Release
+
+# Release Please reads the Conventional Commits that land on main and keeps one release pull
+# request per package (`separate-pull-requests` in release-please-config.json). Merging one tags
+# it (`core-v0.1.1`, `cpf-v0.1.1`, `php-core-v0.1.1`, `php-cpf-v0.1.1`) and writes its CHANGELOG.
+#
+# The JS packages go to npm with trusted publishing: npm trusts this workflow through OIDC, so
+# there is no NPM_TOKEN secret anywhere. Each package needs its trusted publisher set once on
+# npmjs.com (see "Publicação" in CONTRIBUTING.md); until then the publish step fails with 404.
+
+on:
+    push:
+        branches: [main]
+    workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+    group: release
+    cancel-in-progress: false
+
+jobs:
+    release-please:
+        name: Release Please
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write
+            pull-requests: write
+        outputs:
+            core_released: ${{ steps.release.outputs['packages/js/core--release_created'] }}
+            cpf_released: ${{ steps.release.outputs['packages/js/cpf--release_created'] }}
+
+        steps:
+            - name: Run Release Please
+              id: release
+              uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
+              with:
+                  token: ${{ secrets.GITHUB_TOKEN }}
+                  config-file: release-please-config.json
+                  manifest-file: .release-please-manifest.json
+
+    publish-npm:
+        name: Publish to npm
+        needs: [release-please]
+        if: >-
+            needs.release-please.outputs.core_released == 'true' ||
+            needs.release-please.outputs.cpf_released == 'true'
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+            id-token: write
+
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+
+            - name: Setup Node.js
+              uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+              with:
+                  node-version: '24'
+                  registry-url: 'https://registry.npmjs.org'
+
+            # Trusted publishing (OIDC) needs npm 11.5.1 or newer.
+            - name: Check the npm version
+              run: |
+                  required=11.5.1
+                  current=$(npm --version)
+                  if [ "$(printf '%s\n' "$required" "$current" | sort -V | head -n1)" != "$required" ]; then
+                      echo "::error::npm $current is older than $required, which trusted publishing needs"
+                      exit 1
+                  fi
+
+            - name: Install dependencies
+              run: npm ci --ignore-scripts
+
+            # Builds every workspace in order, so cpf compiles against the built core.
+            - name: Build
+              run: npm run build
+
+            # core first: a cpf release may depend on the core version released in the same run.
+            - name: Publish @capibr/core
+              if: needs.release-please.outputs.core_released == 'true'
+              working-directory: packages/js/core
+              run: npm publish --access public --provenance
+
+            - name: Publish @capibr/cpf
+              if: needs.release-please.outputs.cpf_released == 'true'
+              working-directory: packages/js/cpf
+              run: npm publish --access public --provenance
