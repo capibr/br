@@ -8,19 +8,38 @@
         "cpf",
         "brasil",
         "brazil",
-        "validation"
+        "validação",
+        "validation",
+        "formatação",
+        "formatting",
+        "gerador de cpf",
+        "cpf generator",
+        "cadastro de pessoas físicas",
+        "taxpayer id",
+        "dígito verificador",
+        "check digit",
+        "php"
     ],
-    "homepage": "https://github.com/capibr/br/tree/main/packages/php/cpf",
+    "homepage": "https://capibr.github.io/bibliotecas/cpf",
     "authors": [
         {
             "name": "Felipe Sauer",
-            "homepage": "https://github.com/felipesauer"
+            "homepage": "https://github.com/felipesauer",
+            "role": "Developer"
         }
     ],
     "support": {
         "issues": "https://github.com/capibr/br/issues",
-        "source": "https://github.com/capibr/br/tree/main/packages/php/cpf"
+        "source": "https://github.com/capibr/br/tree/main/packages/php/cpf",
+        "docs": "https://capibr.github.io/bibliotecas/cpf",
+        "security": "https://github.com/capibr/br/security/policy"
     },
+    "funding": [
+        {
+            "type": "github",
+            "url": "https://github.com/sponsors/felipesauer"
+        }
+    ],
     "repositories": [
         {
             "type": "path",
