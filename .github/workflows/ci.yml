@@ -363,7 +363,7 @@ jobs:
         # The one check to require: green when every job the select job picked passed, and when
         # a job was skipped because the change did not need it. Red when anything failed or was
         # cancelled, the select job included.
-        if: ${{ !cancelled() }}
+        if: ${{ always() }}
         needs: [select, format, js, php, python, java]
         runs-on: ubuntu-latest
 
