@@ -28,6 +28,8 @@ concurrency:
 jobs:
     analysis:
         name: Scorecard
+        # Scorecard publishes results only for public repositories.
+        if: ${{ !github.event.repository.private }}
         runs-on: ubuntu-latest
         timeout-minutes: 15
         permissions:
