@@ -1,2 +1,2 @@
-export { moeda, numero, ordinal } from './number-to-words.js';
-export type { MoedaOptions, NumeroOptions, OrdinalOptions } from './number-to-words.js';
+export { cardinal, currency, ordinal } from './number-to-words.js';
+export type { CardinalOptions, CurrencyOptions, OrdinalOptions } from './number-to-words.js';
