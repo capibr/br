@@ -7,9 +7,9 @@ afterEach(() => {
 });
 
 /**
- * Check digits of a 30-digit base, written independently of the validator: D1 weighs the
- * base 31 down to 2, D2 weighs the base plus D1 32 down to 2, each digit is
- * (sum x 10) % 11 with 10 read as 1.
+ * Dígitos verificadores de uma base de 30 dígitos, escritos sem depender do validador: D1
+ * pesa a base de 31 a 2, D2 pesa a base mais o D1 de 32 a 2, e cada dígito é
+ * (soma x 10) % 11, com 10 lido como 1.
  */
 function withCheckDigits(base: string): string {
     const dv = (digits: string): string => {
@@ -24,7 +24,7 @@ function withCheckDigits(base: string): string {
     return base + d1 + dv(base + d1);
 }
 
-/** The official CRC sample: a birth record (Livro A) of 1987. */
+/** O exemplo oficial do CRC: um registro de nascimento (Livro A) de 1987. */
 const SAMPLE = '00188301551987100018050000056665';
 
 describe(Certidao.name, () => {
@@ -74,7 +74,7 @@ describe(Certidao.name, () => {
     });
 
     it('rejects a wrong D1 even when D2 is consistent with it', () => {
-        // D1 is 7 where 6 is expected; D2 was recomputed over the corrupted D1.
+        // D1 é 7 onde se espera 6; o D2 foi recalculado sobre o D1 corrompido.
         expect(new Certidao('00188301551987100018050000056673').validate().reason).toBe(
             'bad_check_digit',
         );
@@ -87,9 +87,9 @@ describe(Certidao.name, () => {
     });
 
     it('maps a Mod-11 remainder of 10 to a check digit of 1', () => {
-        // D1 raw remainder is 10, so the expected digit is 1.
+        // O resto bruto do D1 é 10, então o dígito esperado é 1.
         expect(new Certidao('00000101551987100018050000056615').isValid()).toBe(true);
-        // Same for D2.
+        // O mesmo para o D2.
         expect(new Certidao('00000501551987100018050000056651').isValid()).toBe(true);
     });
 
@@ -110,7 +110,7 @@ describe(Certidao.name, () => {
             ['00188301551987400018050000056615', 'death'],
             ['00188301551987500018050000056643', 'stillbirth'],
             ['00188301551987700018050000056632', 'other'],
-            ['00188301551987600018050000056698', null], // unmapped book type
+            ['00188301551987600018050000056698', null], // tipo de livro sem correspondência
         ];
 
         for (const [matricula, kind] of kinds) {
@@ -163,7 +163,7 @@ describe(Certidao.name, () => {
     });
 
     it('weighs every position of the base', () => {
-        // Moving a single 1 through the 30 positions changes both check digits each time.
+        // Mover um único 1 pelas 30 posições muda os dois dígitos verificadores a cada vez.
         for (let pos = 0; pos < 30; pos++) {
             const base = '0'.repeat(pos) + '1' + '0'.repeat(29 - pos);
             const value = withCheckDigits(base);
@@ -172,7 +172,7 @@ describe(Certidao.name, () => {
     });
 
     it('accepts the all-zero matrícula (the check digits of zero are zero)', () => {
-        // Unlike CPF and CNPJ, no repeated sequence is reserved for the matrícula.
+        // Ao contrário do CPF e do CNPJ, nenhuma sequência repetida é reservada na matrícula.
         expect(new Certidao('0'.repeat(32)).isValid()).toBe(true);
     });
 
@@ -192,7 +192,7 @@ describe(Certidao.name, () => {
     });
 
     it('removes non-ASCII characters, digits of other scripts included', () => {
-        // U+0661 is ARABIC-INDIC DIGIT ONE: not an ASCII digit, so it is removed (as in PHP).
+        // U+0661 é ARABIC-INDIC DIGIT ONE: não é dígito ASCII, então é removido (como no PHP).
         expect(new Certidao(`${SAMPLE}\u0661`).validate().normalized).toBe(SAMPLE);
         expect(new Certidao(`é${SAMPLE}`).isValid()).toBe(true);
     });
@@ -253,7 +253,7 @@ describe(Certidao.name, () => {
     });
 });
 
-/** Makes Math.random() return each of `draws` in order. */
+/** Faz Math.random() devolver cada um de `draws`, em ordem. */
 function drawRandom(draws: number[]): ReturnType<typeof vi.spyOn> {
     const spy = vi.spyOn(Math, 'random');
     for (const r of draws) {
@@ -262,7 +262,7 @@ function drawRandom(draws: number[]): ReturnType<typeof vi.spyOn> {
     return spy;
 }
 
-/** A draw that floor(r * n) turns into `k` for a range of `n` values. */
+/** Um sorteio que floor(r * n) transforma em `k` numa faixa de `n` valores. */
 const pick = (k: number, n: number): number => (k + 0.5) / n;
 
 describe('Certidao.generate()', () => {
@@ -287,12 +287,12 @@ describe('Certidao.generate()', () => {
     it('builds the matrícula from the random draws, in layout order', () => {
         const digits = (s: string): number[] => [...s].map((d) => pick(Number(d), 10));
         const spy = drawRandom([
-            ...digits('123456'), // registry office
-            pick(25, 50), // year 1976 + 25 = 2001
-            pick(3, 6), // book type '4' (death)
-            ...digits('98765'), // book
-            ...digits('432'), // sheet
-            ...digits('1098765'), // term
+            ...digits('123456'), // serventia
+            pick(25, 50), // ano 1976 + 25 = 2001
+            pick(3, 6), // tipo de livro '4' (óbito)
+            ...digits('98765'), // livro
+            ...digits('432'), // folha
+            ...digits('1098765'), // termo
         ]);
         const value = Certidao.generate();
         expect(value).toBe(withCheckDigits('123456015520014987654321098765'));

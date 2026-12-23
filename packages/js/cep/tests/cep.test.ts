@@ -151,7 +151,7 @@ describe('Cep.generate()', () => {
     });
 
     it('builds the number from eight random digits', () => {
-        // floor(r * 10) gives the digit: 0.75 -> 7, 0.85 -> 8, 0.05 -> 0, ...
+        // floor(r * 10) dá o dígito: 0.75 -> 7, 0.85 -> 8, 0.05 -> 0, ...
         const draws = [0.75, 0.85, 0.05, 0.05, 0.05, 0.15, 0.25, 0.35];
         const spy = vi.spyOn(Math, 'random');
         for (const r of draws) {

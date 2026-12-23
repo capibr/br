@@ -6,7 +6,7 @@ afterEach(() => {
     vi.restoreAllMocks();
 });
 
-/** Makes Math.random() return, in order, the values that draw `digits` from 0-9. */
+/** Faz Math.random() devolver, em ordem, os valores que sorteiam `digits` entre 0-9. */
 function draw(digits: number[]): ReturnType<typeof vi.spyOn> {
     const spy = vi.spyOn(Math, 'random');
     for (const d of digits) {
@@ -15,13 +15,13 @@ function draw(digits: number[]): ReturnType<typeof vi.spyOn> {
     return spy;
 }
 
-/** The digits of `value` as numbers. */
+/** Os dígitos de `value` como números. */
 function digitsOf(value: string): number[] {
     return [...value].map(Number);
 }
 
 describe(Cnh.name, () => {
-    // Ported from identum's CNHValidation tests.
+    // Portados dos testes CNHValidation do identum.
     it('validates CNH numbers as true (unmasked and with noise)', () => {
         expect(new Cnh('22522791508').isValid()).toBe(true);
         expect(new Cnh('12345678900').isValid()).toBe(true);
@@ -87,7 +87,7 @@ describe(Cnh.name, () => {
         expect(new Cnh('225227915080').isValid()).toBe(false);
     });
 
-    // Capibr tests.
+    // Testes da Capibr.
     it('gives every DV2 remainder its digit, without a DV1 overflow', () => {
         const cases = [
             '00000001460',
@@ -108,7 +108,7 @@ describe(Cnh.name, () => {
     });
 
     it('gives every DV2 remainder its adjusted digit when DV1 overflows', () => {
-        // Remainder 0 to 10 of the DV2 sum, in order: 0 -> 9, 1 -> 10 -> 0, 2 -> 0, ..., 10 -> 8.
+        // Resto de 0 a 10 da soma do DV2, em ordem: 0 -> 9, 1 -> 10 -> 0, 2 -> 0, ..., 10 -> 8.
         const cases = [
             '00000017409',
             '00000018200',

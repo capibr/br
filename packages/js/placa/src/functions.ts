@@ -1,7 +1,7 @@
 import type { ValidationResult } from '@capibr/core';
 import { Placa } from './placa.js';
 
-/** True when `value` is a valid plate (Mercosul or old), with or without separators. */
+/** `true` quando `value` é uma placa válida (Mercosul ou antiga), com ou sem separadores. */
 export function isValid(value: string): boolean {
     return new Placa(value).isValid();
 }
@@ -12,21 +12,21 @@ export function validate(value: string): ValidationResult {
 }
 
 /**
- * Writes an old plate with its hyphen (ABC-1234); any other value, a Mercosul plate
- * included, is returned normalized.
+ * Escreve a placa antiga com o hífen (ABC-1234); qualquer outro valor, inclusive uma
+ * placa Mercosul, volta normalizado.
  */
 export function format(value: string): string {
     return new Placa(value).format();
 }
 
-/** Uppercases the letters and removes every character that is not A-Z or 0-9. */
+/** Põe as letras em maiúscula e remove todo caractere que não é A-Z nem 0-9. */
 export function strip(value: string): string {
     return new Placa(value).strip();
 }
 
 /**
- * Generates a valid plate: Mercosul (LLLNLNN) by default, old (LLLNNNN) when `old` is
- * true. `formatted` writes an old plate with its hyphen.
+ * Gera uma placa válida: Mercosul (LLLNLNN) por padrão, antiga (LLLNNNN) quando `old` é
+ * `true`. `formatted` escreve a placa antiga com o hífen.
  */
 export function generate(formatted = false, old = false): string {
     return Placa.generate(formatted, old);
