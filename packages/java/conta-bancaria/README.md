@@ -64,12 +64,29 @@ ContaBancaria.generate("237", true); // uma agência e uma conta válidas do Bra
 | `ContaBancaria.supportedBanks()`               | `supportedBanks()`               | Os códigos COMPE dos bancos suportados                                                        |
 | `ContaBancaria.isSupported(bank)`              | `isSupported(bank)`              | `true` para um banco suportado (`1`, `"001"`, `" 341 "`)                                      |
 
-O banco vem como texto (`"001"`, `" 341 "`) ou como `int` (`1`, `341`) em todos os métodos.
 `reason()` é o enum `ContaBancariaReason` (`INVALID_FORMAT`, `WRONG_LENGTH`, `BAD_CHECK_DIGIT` ou
 `UNSUPPORTED_BANK`) e `field()` o enum `ContaBancariaField` (`BANK`, `AGENCIA` ou `CONTA`), os dois
 `null` quando o resultado é válido e com `code()` igual ao texto do TypeScript. `toMap()`, em
 `ContaBancariaResult` e em `AgenciaConta`, dá os nomes e os valores do TypeScript. Um banco não
 suportado em `generate()` lança `IllegalArgumentException`.
+
+`bank` é o código COMPE, como `int` (`1`, `341`) ou texto (`"001"`, `" 341 "`), em todos os
+métodos. A agência tem 4 dígitos, mais o dígito verificador (DV) no Banco do Brasil e no Bradesco.
+A conta vai com o dígito verificador e pode vir sem os zeros à esquerda.
+
+Motivos (`reason`), na ordem em que são verificados: `unsupported_bank` (o banco não está na
+lista ou o código não tem a forma de um), depois a agência e a conta, cada uma com
+`invalid_format` (caractere que não cabe), `wrong_length` (quantidade de dígitos errada) e
+`bad_check_digit`. `field()` diz a qual entrada o motivo se refere: `bank`, `agencia` ou `conta`.
+
+| Banco               | Agência        | Conta                    | Letra no dígito |
+| ------------------- | -------------- | ------------------------ | --------------- |
+| 001 Banco do Brasil | 4 dígitos + DV | até 8 dígitos + DV       | `X`             |
+| 033 Santander       | 4 dígitos      | até 8 dígitos + DV       | não             |
+| 237 Bradesco        | 4 dígitos + DV | até 7 dígitos + DV       | `P`             |
+| 341 Itaú            | 4 dígitos      | até 5 dígitos + DV (DAC) | não             |
+
+A validação confere a forma e os dígitos, não se a conta existe.
 
 ## Fontes
 

@@ -50,6 +50,24 @@ conta_bancaria.generate("237", formatted=True)  # uma agência e uma conta váli
 `reason` é um texto (`"invalid_format"`, `"wrong_length"`, `"bad_check_digit"` ou
 `"unsupported_bank"`), igual ao valor do `ReasonCode` correspondente.
 
+`bank` é o código COMPE, como número (`1`) ou texto (`"001"`). A agência tem 4 dígitos, mais o
+dígito verificador (DV) no Banco do Brasil e no Bradesco. A conta vai com o dígito verificador e
+pode vir sem os zeros à esquerda.
+
+Motivos (`reason`), na ordem em que são verificados: `unsupported_bank` (o banco não está na
+lista ou o código não tem a forma de um), depois a agência e a conta, cada uma com
+`invalid_format` (caractere que não cabe), `wrong_length` (quantidade de dígitos errada) e
+`bad_check_digit`. `field` diz a qual entrada o motivo se refere: `bank`, `agencia` ou `conta`.
+
+| Banco               | Agência        | Conta                    | Letra no dígito |
+| ------------------- | -------------- | ------------------------ | --------------- |
+| 001 Banco do Brasil | 4 dígitos + DV | até 8 dígitos + DV       | `X`             |
+| 033 Santander       | 4 dígitos      | até 8 dígitos + DV       | não             |
+| 237 Bradesco        | 4 dígitos + DV | até 7 dígitos + DV       | `P`             |
+| 341 Itaú            | 4 dígitos      | até 5 dígitos + DV (DAC) | não             |
+
+A validação confere a forma e os dígitos, não se a conta existe.
+
 ## Fontes
 
 Só entram bancos cuja regra está escrita num documento do próprio banco.

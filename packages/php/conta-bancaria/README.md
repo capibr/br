@@ -60,8 +60,8 @@ ContaBancaria::generate('341'); // AgenciaConta('4821', '193077'), aleatório
 `$bank` é o código COMPE, como inteiro (`1`) ou texto (`'001'`). `generate()` lança
 `InvalidArgumentException` para um banco fora da lista.
 
-A agência tem 4 dígitos, mais o dígito verificador no Banco do Brasil e no Bradesco. A conta vai
-com o dígito verificador e pode vir sem os zeros à esquerda.
+A agência tem 4 dígitos, mais o dígito verificador (DV) no Banco do Brasil e no Bradesco. A conta
+vai com o dígito verificador e pode vir sem os zeros à esquerda.
 
 Motivos (`reason`), na ordem em que são verificados: `unsupported_bank` (o banco não está na
 lista ou o código não tem a forma de um), depois a agência e a conta, cada uma com

@@ -62,8 +62,8 @@ generate('341'); // { agencia: '4821', conta: '193077' }, aleatório
 | `isSupported(bank)`              | `boolean`             | `true` para um banco da lista acima                                              |
 
 `bank` é o código COMPE, como número (`1`) ou texto (`'001'`). A agência tem 4 dígitos, mais o
-dígito verificador no Banco do Brasil e no Bradesco. A conta vai com o dígito verificador e pode
-vir sem os zeros à esquerda.
+dígito verificador (DV) no Banco do Brasil e no Bradesco. A conta vai com o dígito verificador e
+pode vir sem os zeros à esquerda.
 
 Motivos (`reason`), na ordem em que são verificados: `unsupported_bank` (o banco não está na
 lista ou o código não tem a forma de um), depois a agência e a conta, cada uma com
