@@ -75,7 +75,7 @@ faker.br.pessoa({ uf: 'SP' });
 `capibr()` aceita qualquer `Faker` ou `SimpleFaker` e lê a instância a cada chamada, então pode
 ser criado num campo da subclasse, antes de a instância estar pronta.
 
-## Métodos
+## API
 
 | Método            | Opções                                                                | Devolve                                                  |
 | ----------------- | --------------------------------------------------------------------- | -------------------------------------------------------- |
@@ -135,8 +135,8 @@ A função precisa ser síncrona, porque a troca termina quando ela retorna. O g
 é criptográfico: serve para dados de teste, não para segredos.
 
 A semente do Faker não é a semente do `@capibr/gerador`: `pessoa({ seed: 42 })` do gerador dá o
-mesmo resultado em TypeScript e em PHP, enquanto aqui cada linguagem segue o gerador do seu
-Faker, e os valores diferem entre elas.
+mesmo resultado em todas as linguagens, enquanto aqui cada linguagem segue o gerador do seu Faker, e
+os valores diferem entre elas.
 
 ## Licença
 

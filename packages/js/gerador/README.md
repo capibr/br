@@ -83,7 +83,7 @@ a partir de hoje (UTC).
 ### Mesma semente, mesmos dados
 
 Com `seed`, o resultado não muda entre execuções nem entre linguagens: a mesma chamada com as
-mesmas opções devolve o mesmo objeto em TypeScript e em PHP. Para que ele também não mude com o
+mesmas opções devolve o mesmo objeto em todas as linguagens. Para que ele também não mude com o
 passar dos dias, passe `referenceDate` junto.
 
 Para gerar vários registros a partir de uma semente só, use `withSeed()`:
@@ -106,7 +106,7 @@ sequência de fora continua de onde parou.
 A sequência é a Mulberry32, que não é criptográfica: serve para dados de teste, não para
 segredos.
 
-## O que vem em cada registro
+## API
 
 | Gerador     | Campos                                                                                                                               |
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------ |
@@ -132,13 +132,13 @@ Cada documento passa no `isValid()` do seu pacote, e os testes conferem isso par
 sementes. O RG tem só o formato de um RG (9 dígitos), porque nenhum estado publica a regra do
 dígito verificador; o CEP está na faixa da UF, mas não é conferido no cadastro de logradouros.
 
-## Opções
+### Opções
 
 Todas são opcionais.
 
 | Opção           | Geradores           | Padrão       | O que faz                                                                                    |
 | --------------- | ------------------- | ------------ | -------------------------------------------------------------------------------------------- |
-| `seed`          | todos               | sorteio novo | Inteiro de -(2^53 - 1) a 2^53 - 1: mesma semente, mesmos dados, em TS e PHP                  |
+| `seed`          | todos               | sorteio novo | Inteiro de -(2^53 - 1) a 2^53 - 1: mesma semente, mesmos dados, em todas as linguagens       |
 | `formatted`     | todos               | `false`      | Documentos com máscara saem mascarados (CPF, CNPJ, PIS, CNS, CEP, telefones, placa e cartão) |
 | `referenceDate` | todos               | hoje (UTC)   | Dia (`YYYY-MM-DD`, de 1900 em diante) de onde contam idade, abertura, ano e validade         |
 | `uf`            | `pessoa`, `empresa` | sorteada     | Sigla da UF, maiúsculas ou minúsculas                                                        |

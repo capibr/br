@@ -85,7 +85,7 @@ Motivos de rejeição, na ordem em que são verificados (as listas vêm antes do
 `meta.pattern` traz o padrão da placa válida: `'mercosul'` ou `'old'` (padrão antigo).
 
 Só as letras sem acento (`a-z`) viram maiúsculas; qualquer outro caractere, inclusive letras com
-acento e caracteres fora do ASCII, é descartado, do mesmo jeito em TypeScript e em PHP.
+acento e caracteres fora do ASCII, é descartado, do mesmo jeito em todas as linguagens.
 
 `generate()` serve para dados de teste: as placas passam na validação, mas são aleatórias e
 podem coincidir com a placa de um veículo real.
