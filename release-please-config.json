@@ -415,6 +415,13 @@
             "changelog-path": "CHANGELOG.md",
             "exclude-paths": ["packages/php/gerador/tests"]
         },
+        "packages/js/cli": {
+            "release-type": "node",
+            "component": "cli",
+            "package-name": "@capibr/cli",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/js/cli/tests"]
+        },
         "packages/python/core": {
             "release-type": "python",
             "component": "py-core",

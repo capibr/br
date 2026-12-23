@@ -53,6 +53,7 @@ sua página: [CPF](https://capibr.github.io/bibliotecas/cpf),
 | rg               | [`@capibr/rg`](packages/js/rg) (Node 22+)                             | [`capibr/rg`](packages/php/rg) (8.3+)                             | planejado                                     | pré-lançamento | Valida, formata e gera RG pelo formato e a CIN (Carteira de Identidade Nacional) pelo CPF        |
 | conta-bancaria   | [`@capibr/conta-bancaria`](packages/js/conta-bancaria) (Node 22+)     | [`capibr/conta-bancaria`](packages/php/conta-bancaria) (8.3+)     | planejado                                     | pré-lançamento | Valida, formata e gera agência e conta com dígito (BB, Santander, Bradesco, Itaú)                |
 | gerador          | [`@capibr/gerador`](packages/js/gerador) (Node 22+)                   | [`capibr/gerador`](packages/php/gerador) (8.3+)                   | planejado                                     | pré-lançamento | Gera dados de teste coerentes (pessoa, empresa, veículo e cartão), reproduzíveis por semente     |
+| cli              | [`@capibr/cli`](packages/js/cli) (Node 22+)                           | não se aplica                                                     | não se aplica                                 | pré-lançamento | A linha de comando `capibr`: valida, formata e gera documentos, lê boletos e mais                |
 | core             | [`@capibr/core`](packages/js/core) (Node 22+)                         | [`capibr/core`](packages/php/core) (8.3+)                         | [`capibr-core`](packages/python/core) (3.10+) | pré-lançamento | Base comum: códigos de motivo, resultado, classe base, aleatórios                                |
 
 Pré-lançamento quer dizer que a API ainda pode mudar antes da versão 1.0. Os próximos documentos
@@ -107,6 +108,20 @@ result = cpf.validate("529.982.247-24")
 result.valid  # False
 result.reason  # ReasonCode.BAD_CHECK_DIGIT, igual a 'bad_check_digit'
 ```
+
+**Linha de comando**
+
+```sh
+npm install --global @capibr/cli
+
+capibr validar cpf 529.982.247-25   # 529.982.247-25: válido (UF ES-RJ)
+capibr gerar pessoa --uf MT --json  # uma pessoa de teste com documentos coerentes
+cat cnpjs.txt | capibr validar cnpj # um CNPJ por linha, código de saída 1 se algum for inválido
+```
+
+O [`@capibr/cli`](packages/js/cli) traz os comandos `validar`, `formatar`, `limpar`, `gerar`,
+`boleto`, `pix`, `nfe`, `feriados`, `dias-uteis`, `extenso`, `ddd` e `telefone`, todos com
+`--help` e `--json`.
 
 ## O resultado de uma validação
 
