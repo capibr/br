@@ -1,4 +1,4 @@
-/** Validation and generation of PIX keys: {@link io.github.capibr.pix.Pix}. */
+/** Validação e geração de chaves PIX: {@link io.github.capibr.pix.Pix}. */
 module io.github.capibr.pix {
     requires transitive io.github.capibr.core;
     requires io.github.capibr.cpf;

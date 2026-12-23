@@ -1,5 +1,6 @@
 /**
- * Coherent fake test data built on the document packages: {@link io.github.capibr.gerador.Gerador}.
+ * Dados de teste fictícios e coerentes, montados sobre os pacotes de documentos: {@link
+ * io.github.capibr.gerador.Gerador}.
  */
 module io.github.capibr.gerador {
     requires transitive io.github.capibr.core;

@@ -1,5 +1,5 @@
 /**
- * Validation and generation of the civil registry certificate number: {@link
+ * Validação e geração do número da certidão do registro civil: {@link
  * io.github.capibr.certidao.Certidao}.
  */
 module io.github.capibr.certidao {
