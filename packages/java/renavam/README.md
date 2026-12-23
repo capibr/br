@@ -53,6 +53,8 @@ result.normalized();              // "60390908554"
 Com o objeto você tem listas de permissão e de bloqueio e a versão que lança exceção:
 
 ```java
+import io.github.capibr.core.ValidationException;
+
 new Renavam("60390908553").denyList("6039 0908-553").validate().reason(); // ReasonCode.DENIED
 new Renavam("11111111111").allowList("11111111111").isValid();            // true
 

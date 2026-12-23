@@ -52,6 +52,8 @@ Placa.validate("BRA1A23").meta().pattern();  // "mercosul"
 Com o objeto você tem listas de permissão e de bloqueio e a versão que lança exceção:
 
 ```java
+import io.github.capibr.core.ValidationException;
+
 new Placa("ABC-1234").denyList("abc1234").validate().reason(); // ReasonCode.DENIED
 new Placa("1234567").allowList("1234567").isValid();           // true
 

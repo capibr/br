@@ -50,6 +50,8 @@ Certidao.validate("00188301551987100018050000056665").meta().type(); // "birth"
 Com o objeto você tem listas de permissão e de bloqueio e a versão que lança exceção:
 
 ```java
+import io.github.capibr.core.ValidationException;
+
 new Certidao("00188301551987100018050000056665").denyList("001883 01 55 1987 1 00018 050 0000566 65").validate().reason(); // ReasonCode.DENIED
 new Certidao("123").allowList("123").isValid();                                                                            // true
 

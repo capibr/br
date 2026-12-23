@@ -55,6 +55,8 @@ result.normalized();           // "32995061580"
 Com o objeto você tem listas de permissão e de bloqueio e a versão que lança exceção:
 
 ```java
+import io.github.capibr.core.ValidationException;
+
 new Pis("329.95061.58-9").denyList("32995061589").validate().reason(); // ReasonCode.DENIED
 new Pis("11111111111").allowList("11111111111").isValid();             // true
 

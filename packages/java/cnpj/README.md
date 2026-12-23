@@ -37,6 +37,8 @@ Java 17 ou mais recente. Sem dependências além de [`capibr-core`](../core). O 
 
 ```java
 import io.github.capibr.cnpj.Cnpj;
+import io.github.capibr.core.DocumentMeta;
+import io.github.capibr.core.ValidationResult;
 
 Cnpj.isValid("84.773.274/0001-03");   // true
 Cnpj.isValid("12.ABC.345/01DE-35");   // true (alfanumérico)
@@ -61,6 +63,8 @@ meta.isAlphanumeric();                // true
 Com o objeto você tem listas de permissão e de bloqueio e a versão que lança exceção:
 
 ```java
+import io.github.capibr.core.ValidationException;
+
 new Cnpj("84.773.274/0001-03").denyList("84773274000103").validate().reason(); // ReasonCode.DENIED
 new Cnpj("11.111.111/1111-11").allowList("11111111111111").isValid();          // true
 

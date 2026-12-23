@@ -52,6 +52,8 @@ Cartao.validate("5555555555554444").meta().brand(); // "mastercard"
 Com o objeto você tem listas de permissão e de bloqueio e a versão que lança exceção:
 
 ```java
+import io.github.capibr.core.ValidationException;
+
 new Cartao("4111111111111111").denyList("4111-1111-1111-1111").validate().reason(); // ReasonCode.DENIED
 new Cartao("4111111111111112").allowList("4111111111111112").isValid();             // true
 

@@ -35,6 +35,7 @@ Java 17 ou mais recente. Sem dependências além de [`capibr-core`](../core). O 
 ## Uso
 
 ```java
+import io.github.capibr.core.ValidationResult;
 import io.github.capibr.cpf.Cpf;
 
 Cpf.isValid("529.982.247-25");   // true
@@ -55,6 +56,8 @@ Cpf.validate("529.982.247-25").meta().uf(); // "ES-RJ" (região fiscal)
 Com o objeto você tem listas de permissão e de bloqueio e a versão que lança exceção:
 
 ```java
+import io.github.capibr.core.ValidationException;
+
 new Cpf("529.982.247-25").denyList("52998224725").validate().reason(); // ReasonCode.DENIED
 new Cpf("111.111.111-11").allowList("111.111.111-11").isValid();       // true
 

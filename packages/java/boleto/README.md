@@ -63,6 +63,8 @@ info.toMap();         // os campos com os nomes do TypeScript (dueDate como "AAA
 Com o objeto você tem listas de permissão e de bloqueio e a versão que lança exceção:
 
 ```java
+import io.github.capibr.core.ValidationException;
+
 String linha = "03399.02827 03356.661243 57800.201014 8 20460000027371";
 new Boleto(linha).denyList(linha).validate().reason(); // ReasonCode.DENIED
 

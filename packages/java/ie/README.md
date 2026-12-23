@@ -65,6 +65,9 @@ que não é UF (ou `null`) lança `InvalidStateRuleException` (com o motivo `unk
 Com o objeto você tem listas de permissão e de bloqueio e a versão que lança exceção:
 
 ```java
+import io.github.capibr.core.ValidationException;
+import io.github.capibr.ie.InvalidStateRuleException;
+
 new Ie("343.173.196.450", StateEnum.SP).denyList("343173196450").validate().reason(); // ReasonCode.DENIED
 new Ie("000.000.000", "CE").allowList("000000000").isValid();                         // true
 

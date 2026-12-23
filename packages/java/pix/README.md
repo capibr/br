@@ -53,6 +53,8 @@ Pix.validate("550e8400-e29b-41d4-a716-446655440000").meta().keyType(); // "evp"
 Com o objeto você tem listas de permissão e de bloqueio e a versão que lança exceção:
 
 ```java
+import io.github.capibr.core.ValidationException;
+
 new Pix("pix@bcb.gov.br").denyList(" pix@bcb.gov.br ").validate().reason(); // ReasonCode.DENIED
 new Pix("abc").allowList("abc").isValid();                                  // true
 

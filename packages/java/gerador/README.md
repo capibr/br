@@ -43,6 +43,7 @@ Java 17 ou mais recente. Depende de [`capibr-core`](../core) e dos pacotes de do
 ```java
 import io.github.capibr.cartao.CardBrand;
 import io.github.capibr.gerador.*;
+import java.util.List;
 
 Pessoa p = Gerador.pessoa(
         PessoaOptions.defaults().withSeed(100).withReferenceDate("2026-12-23").withSex(Sex.F));
