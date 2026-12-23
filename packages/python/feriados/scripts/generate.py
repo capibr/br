@@ -1,8 +1,8 @@
-"""Generates src/capibr/feriados/_rules.py from packages/js/feriados/scripts/regras.json.
+"""Gera src/capibr/feriados/_rules.py a partir de packages/js/feriados/scripts/regras.json.
 
-The single list of holiday rules shared with the TypeScript and PHP packages. Run from
-packages/python/feriados with ``python scripts/generate.py``, then ``ruff format .`` and
-review the diff.
+A lista única de regras de feriado, compartilhada com os pacotes TypeScript e PHP. Rode
+em packages/python/feriados com ``python scripts/generate.py``, depois ``ruff format .``,
+e revise o diff.
 """
 
 from __future__ import annotations
@@ -16,7 +16,7 @@ TARGET = HERE.parent / "src" / "capibr" / "feriados" / "_rules.py"
 
 
 def main() -> None:
-    """Writes the rules module."""
+    """Escreve o módulo das regras."""
     data = json.loads(SOURCE.read_text(encoding="utf-8"))
     urls = list(dict.fromkeys(rule["url"] for rule in data["rules"]))
     rows = []
@@ -35,16 +35,16 @@ def main() -> None:
         rows.append(f"    Rule({', '.join(fields)}),")
     header = "\n".join(
         [
-            "# Source: packages/js/feriados/scripts/regras.json, read from these official pages"
-            f" on {data['retrieved']}:",
+            "# Fonte: packages/js/feriados/scripts/regras.json, lido destas páginas oficiais"
+            f" em {data['retrieved']}:",
             *(f"# - {url}" for url in urls),
         ]
     )
     body = "\n".join(rows)
     TARGET.write_text(
-        f'''# GENERATED FILE, do not edit: run `python scripts/generate.py` instead.
+        f'''# ARQUIVO GERADO, não edite: rode `python scripts/generate.py`.
 {header}
-"""The holiday rules (internal)."""
+"""As regras de feriado (interno)."""
 
 from __future__ import annotations
 
@@ -52,23 +52,23 @@ from typing import Literal, NamedTuple
 
 
 class Rule(NamedTuple):
-    """One holiday rule: a fixed day of the year, or a day counted from Easter Sunday."""
+    """Uma regra de feriado: um dia fixo do ano ou um dia contado a partir da Páscoa."""
 
     id: str
     name: str
     type: Literal["national", "state", "optional"]
     uf: str | None
-    """The state of a state holiday; None for the national ones."""
+    """O estado de um feriado estadual; None nos nacionais."""
     month: int
-    """Month of a fixed holiday; 0 when ``easter`` is set."""
+    """Mês de um feriado fixo; 0 quando ``easter`` está definido."""
     day: int
-    """Day of a fixed holiday; 0 when ``easter`` is set."""
+    """Dia de um feriado fixo; 0 quando ``easter`` está definido."""
     easter: int | None
-    """Days after (or, negative, before) Easter Sunday; None for a fixed holiday."""
+    """Dias depois (ou, se negativo, antes) do domingo de Páscoa; None num feriado fixo."""
     since: int
-    """First year the rule applies to; 0 when it applies to every year."""
+    """Primeiro ano em que a regra vale; 0 quando vale em todos os anos."""
     law: str
-    """The legal basis, as the source names it."""
+    """A base legal, como a fonte a nomeia."""
 
 
 RULES: tuple[Rule, ...] = (

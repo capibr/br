@@ -1,5 +1,5 @@
-# GENERATED FILE, do not edit: run `python scripts/generate.py` instead.
-# Source: packages/js/feriados/scripts/regras.json, read from these official pages on 2026-12-23:
+# ARQUIVO GERADO, não edite: rode `python scripts/generate.py`.
+# Fonte: packages/js/feriados/scripts/regras.json, lido destas páginas oficiais em 2026-12-23:
 # - https://legis.senado.leg.br/norma/542212/publicacao/34620063
 # - https://agenciagov.ebc.com.br/noticias/202512/confira-o-calendario-oficial-de-feriados-nacionais-e-pontos-facultativos-em-2026
 # - https://planalto.gov.br/ccivil_03/leis/L9093.htm
@@ -30,7 +30,7 @@
 # - https://sintse.tse.jus.br/documentos/2025/Dez/1/diario-da-justica-eletronico-tres-destaques/portaria-no-261-2025-no-exercicio-de-2026-nao-havera-expediente-no-ambito-da-justica-eleitoral-de
 # - https://sintse.tse.jus.br/documentos/2025/Ago/29/diario-da-justica-eletronico-tres-destaques/portaria-normativa-conjunta-no-27-2025-divulga-o-calendario-relativo-ao-ano-de-2026
 # - https://trf1.jus.br/sjto/conteudo/impressos/1697-Portaria_SJTO_Diref_21993179.pdf
-"""The holiday rules (internal)."""
+"""As regras de feriado (interno)."""
 
 from __future__ import annotations
 
@@ -38,23 +38,23 @@ from typing import Literal, NamedTuple
 
 
 class Rule(NamedTuple):
-    """One holiday rule: a fixed day of the year, or a day counted from Easter Sunday."""
+    """Uma regra de feriado: um dia fixo do ano ou um dia contado a partir da Páscoa."""
 
     id: str
     name: str
     type: Literal["national", "state", "optional"]
     uf: str | None
-    """The state of a state holiday; None for the national ones."""
+    """O estado de um feriado estadual; None nos nacionais."""
     month: int
-    """Month of a fixed holiday; 0 when ``easter`` is set."""
+    """Mês de um feriado fixo; 0 quando ``easter`` está definido."""
     day: int
-    """Day of a fixed holiday; 0 when ``easter`` is set."""
+    """Dia de um feriado fixo; 0 quando ``easter`` está definido."""
     easter: int | None
-    """Days after (or, negative, before) Easter Sunday; None for a fixed holiday."""
+    """Dias depois (ou, se negativo, antes) do domingo de Páscoa; None num feriado fixo."""
     since: int
-    """First year the rule applies to; 0 when it applies to every year."""
+    """Primeiro ano em que a regra vale; 0 quando vale em todos os anos."""
     law: str
-    """The legal basis, as the source names it."""
+    """A base legal, como a fonte a nomeia."""
 
 
 RULES: tuple[Rule, ...] = (
