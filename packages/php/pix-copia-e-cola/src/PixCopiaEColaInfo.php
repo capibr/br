@@ -5,54 +5,54 @@ declare(strict_types=1);
 namespace Capibr\PixCopiaECola;
 
 /**
- * The fields of a valid PIX copia e cola (BR Code), as {@see PixCopiaECola::parse()} returns
- * them.
+ * Os campos de um PIX copia e cola (BR Code) válido, como {@see PixCopiaECola::parse()}
+ * os devolve.
  *
- * The fields mirror the TypeScript `PixCopiaEColaInfo` interface; {@see toArray()} gives the
- * same keys and values as the TypeScript object.
+ * Os campos espelham a interface `PixCopiaEColaInfo` do TypeScript; {@see toArray()} dá as
+ * mesmas chaves e valores do objeto TypeScript.
  *
  * @api
  */
 final readonly class PixCopiaEColaInfo
 {
     public function __construct(
-        /** 'static' (a PIX key, field 26-01) or 'dynamic' (a payload URL, field 26-25). */
+        /** 'static' (uma chave PIX, campo 26-01) ou 'dynamic' (uma URL de payload, campo 26-25). */
         public string $type,
-        /** Field 01, Point of Initiation Method: '11' (static), '12' (single use) or null. */
+        /** Campo 01, Point of Initiation Method: '11' (estático), '12' (uso único) ou null. */
         public ?string $pointOfInitiationMethod,
-        /** Field 26-01, the PIX key, or null when the code has none. */
+        /** Campo 26-01, a chave PIX, ou null quando o código não tem uma. */
         public ?string $key,
-        /** The type of the key ('cpf', 'cnpj', 'email', 'phone' or 'evp'), or null. */
+        /** O tipo da chave ('cpf', 'cnpj', 'email', 'phone' ou 'evp'), ou null. */
         public ?string $keyType,
-        /** Field 26-25, the payload URL without the protocol, or null. */
+        /** Campo 26-25, a URL do payload sem o protocolo, ou null. */
         public ?string $url,
-        /** Field 26-02, the free text for the payer, or null. */
+        /** Campo 26-02, o texto livre para o pagador, ou null. */
         public ?string $infoAdicional,
-        /** Field 26-03, the ISPB of the cash-out facilitator (Pix Saque), or null. */
+        /** Campo 26-03, o ISPB do facilitador de saque (Pix Saque), ou null. */
         public ?string $fss,
-        /** Field 52, Merchant Category Code ('0000' when not informed). */
+        /** Campo 52, Merchant Category Code ('0000' quando não informado). */
         public string $merchantCategoryCode,
-        /** Field 53, Transaction Currency ('986', the real). */
+        /** Campo 53, Transaction Currency ('986', o real). */
         public string $transactionCurrency,
-        /** Field 54, Transaction Amount as written in the code ('100.50'), or null. */
+        /** Campo 54, Transaction Amount como escrito no código ('100.50'), ou null. */
         public ?string $amount,
-        /** Field 58, Country Code ('BR'). */
+        /** Campo 58, Country Code ('BR'). */
         public string $countryCode,
-        /** Field 59, Merchant Name (the payee). */
+        /** Campo 59, Merchant Name (o recebedor). */
         public string $merchantName,
-        /** Field 60, Merchant City. */
+        /** Campo 60, Merchant City. */
         public string $merchantCity,
-        /** Field 61, Postal Code, or null. */
+        /** Campo 61, Postal Code, ou null. */
         public ?string $postalCode,
-        /** Field 62-05, the transaction id, or null when absent or '***' (no id). */
+        /** Campo 62-05, o identificador da transação, ou null quando ausente ou '***' (sem identificador). */
         public ?string $txid,
-        /** Field 63, the CRC16 as written in the code. */
+        /** Campo 63, o CRC16 como escrito no código. */
         public string $crc,
     ) {
     }
 
     /**
-     * The fields as an array with the TypeScript property names.
+     * Os campos como array, com os nomes de propriedade do TypeScript.
      *
      * @return array{
      *     type: string,
