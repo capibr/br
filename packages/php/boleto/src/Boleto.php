@@ -114,13 +114,13 @@ final class Boleto extends AbstractValidatableDocument
             $bank = self::BANK_FIRST_DIGITS[Random::randomInt(0, strlen(self::BANK_FIRST_DIGITS) - 1)];
             $rest = Random::randomDigits(3, $bank) . '9';
             $tail = Random::randomInt(1000, 9999) . Random::randomDigits(35);
-            $barcode = $rest . self::mod11Bancario($rest . $tail) . $tail;
+            $barcode = $rest . self::mod11Bank($rest . $tail) . $tail;
         } elseif ($type === 'collection') {
             $head = '8'
                 . self::SEGMENT_CODES[Random::randomInt(0, strlen(self::SEGMENT_CODES) - 1)]
                 . self::VALUE_IDENTIFIERS[Random::randomInt(0, strlen(self::VALUE_IDENTIFIERS) - 1)];
             $tail = Random::randomDigits(40);
-            $barcode = $head . self::arrecadacaoCheckDigit($head . $tail) . $tail;
+            $barcode = $head . self::collectionCheckDigit($head . $tail) . $tail;
         } else {
             throw new \InvalidArgumentException("Unknown boleto type: {$type}");
         }
@@ -250,7 +250,7 @@ final class Boleto extends AbstractValidatableDocument
      */
     protected function mask(string $stripped): string
     {
-        $bancario = preg_replace(
+        $bank = preg_replace(
             '/^(\d{5})(\d{5})(\d{5})(\d{6})(\d{5})(\d{6})(\d)(\d{14})$/',
             '$1.$2 $3.$4 $5.$6 $7 $8',
             $stripped,
@@ -259,8 +259,8 @@ final class Boleto extends AbstractValidatableDocument
         return preg_replace(
             '/^(\d{11})(\d)(\d{11})(\d)(\d{11})(\d)(\d{11})(\d)$/',
             '$1-$2 $3-$4 $5-$6 $7-$8',
-            $bancario,
-        ) ?? $bancario;
+            $bank,
+        ) ?? $bank;
     }
 
     /**
@@ -303,7 +303,7 @@ final class Boleto extends AbstractValidatableDocument
     }
 
     /** Módulo 11 da arrecadação: 11 menos o resto; 0 quando o resto é 0 ou 1. */
-    private static function mod11Arrecadacao(string $digits): int
+    private static function mod11Collection(string $digits): int
     {
         $rest = self::sum11($digits);
 
@@ -311,7 +311,7 @@ final class Boleto extends AbstractValidatableDocument
     }
 
     /** Módulo 11 do bancário (verificador geral): 11 menos o resto; 1 quando isso dá 0, 10 ou 11. */
-    private static function mod11Bancario(string $digits): int
+    private static function mod11Bank(string $digits): int
     {
         $rest = self::sum11($digits);
 
@@ -321,11 +321,11 @@ final class Boleto extends AbstractValidatableDocument
     /** Módulo 10 para os identificadores de valor 6 e 7; módulo 11 para 8 e 9. */
     private static function fieldCheckDigit(string $value, string $field): int
     {
-        return $value[2] === '6' || $value[2] === '7' ? self::mod10($field) : self::mod11Arrecadacao($field);
+        return $value[2] === '6' || $value[2] === '7' ? self::mod10($field) : self::mod11Collection($field);
     }
 
     /** O dígito verificador geral de um código de barras de arrecadação, sobre os outros 43 dígitos. */
-    private static function arrecadacaoCheckDigit(string $digits): int
+    private static function collectionCheckDigit(string $digits): int
     {
         return self::fieldCheckDigit($digits, $digits);
     }
@@ -336,10 +336,10 @@ final class Boleto extends AbstractValidatableDocument
         if ($barcode[0] === '8') {
             $rest = substr($barcode, 0, 3) . substr($barcode, 4);
 
-            return (string) self::arrecadacaoCheckDigit($rest) === $barcode[3];
+            return (string) self::collectionCheckDigit($rest) === $barcode[3];
         }
 
-        return (string) self::mod11Bancario(substr($barcode, 0, 4) . substr($barcode, 5)) === $barcode[4];
+        return (string) self::mod11Bank(substr($barcode, 0, 4) . substr($barcode, 5)) === $barcode[4];
     }
 
     /** O código de barras de 44 dígitos de um código de barras ou de uma linha digitável (47 ou 48). */
