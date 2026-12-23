@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace Capibr\ContaBancaria;
 
 /**
- * An agency and an account, as {@see ContaBancaria::format()} and
- * {@see ContaBancaria::generate()} give them.
+ * Uma agência e uma conta, como {@see ContaBancaria::format()} e
+ * {@see ContaBancaria::generate()} as devolvem.
  *
- * Mirrors the TypeScript `AgenciaConta` shape for parity.
+ * Espelha o formato `AgenciaConta` do TypeScript, para paridade.
  *
  * @api
  */

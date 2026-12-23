@@ -5,25 +5,25 @@ declare(strict_types=1);
 namespace Capibr\ContaBancaria;
 
 /**
- * Rich outcome of {@see ContaBancaria::validate()}.
+ * Resultado completo de {@see ContaBancaria::validate()}.
  *
- * Mirrors the TypeScript `ContaBancariaResult` shape for parity.
+ * Espelha o formato `ContaBancariaResult` do TypeScript, para paridade.
  *
  * @api
  */
 final readonly class ContaBancariaResult
 {
     /**
-     * @param bool $valid True when the agency and the account are valid, check digits included.
-     * @param string|null $reason Null when valid; otherwise invalid_format, wrong_length or
-     *                            bad_check_digit (the values of the core ReasonCode), or
-     *                            unsupported_bank when the bank's rule is not implemented.
-     * @param string|null $field The input the reason refers to (bank, agencia or conta); null
-     *                           when valid.
-     * @param string|null $bank The bank's three-digit COMPE code ('001'), or null when the code
-     *                          is not shaped like one.
-     * @param string $agencia The agency as {@see ContaBancaria::strip()} gives it.
-     * @param string $conta The account as {@see ContaBancaria::strip()} gives it.
+     * @param bool $valid True quando a agência e a conta são válidas, dígitos verificadores incluídos.
+     * @param string|null $reason Null quando válido; senão, invalid_format, wrong_length ou
+     *                            bad_check_digit (os valores do ReasonCode do core), ou
+     *                            unsupported_bank quando a regra do banco não é implementada.
+     * @param string|null $field A entrada a que o motivo se refere (bank, agencia ou conta); null
+     *                           quando válido.
+     * @param string|null $bank O código COMPE de três dígitos do banco ('001'), ou null quando o
+     *                          código não tem esse formato.
+     * @param string $agencia A agência como {@see ContaBancaria::strip()} a devolve.
+     * @param string $conta A conta como {@see ContaBancaria::strip()} a devolve.
      */
     public function __construct(
         public bool $valid,

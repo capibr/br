@@ -8,10 +8,10 @@ use Capibr\Core\Contracts\ReasonCode;
 use Capibr\Core\Support\Random;
 
 /**
- * Agency and account check digits of the Brazilian banks whose rule the bank itself
- * publishes: Banco do Brasil (001), Santander (033), Bradesco (237) and Itaú (341).
+ * Dígitos verificadores de agência e conta dos bancos que publicam a própria regra:
+ * Banco do Brasil (001), Santander (033), Bradesco (237) e Itaú (341).
  *
- * Static functions that mirror the TypeScript ones:
+ * Funções estáticas que espelham as do TypeScript:
  *
  * | PHP                                              | TypeScript                       |
  * | ------------------------------------------------ | -------------------------------- |
@@ -27,22 +27,22 @@ use Capibr\Core\Support\Random;
  */
 final class ContaBancaria
 {
-    /** The reason given for a bank whose check-digit rule this package does not implement. */
+    /** O motivo dado para um banco cuja regra de dígito verificador este pacote não implementa. */
     public const UNSUPPORTED_BANK = 'unsupported_bank';
 
     /**
-     * Validates an agency and an account of a bank, check digits included.
+     * Valida a agência e a conta de um banco, dígitos verificadores incluídos.
      *
-     * The bank picks the rule (see {@see supportedBanks()}); a bank whose rule this package
-     * does not implement is unsupported_bank, never valid. The agency is checked first, then
-     * the account, each for its format, its length and then its check digit; `field` says
-     * which one the reason refers to.
+     * O banco escolhe a regra (veja {@see supportedBanks()}); um banco cuja regra este pacote
+     * não implementa é unsupported_bank, nunca válido. A agência é verificada primeiro, depois
+     * a conta, cada uma pelo formato, pelo tamanho e por fim pelo dígito verificador; `field`
+     * diz a qual delas o motivo se refere.
      *
-     * @param int|string $bank The COMPE code as an integer (1) or a string ('001').
-     * @param string $agencia The agency, with its check digit when the bank's agency has one
-     *                        ('1234-3' at Banco do Brasil, '1234' at Itaú).
-     * @param string $conta The account with its check digit ('12345-6'); leading zeros may
-     *                      be left out.
+     * @param int|string $bank O código COMPE como inteiro (1) ou string ('001').
+     * @param string $agencia A agência, com o dígito verificador quando a agência do banco tem um
+     *                        ('1234-3' no Banco do Brasil, '1234' no Itaú).
+     * @param string $conta A conta com o dígito verificador ('12345-6'); os zeros à esquerda
+     *                      podem ser omitidos.
      */
     public static function validate(int|string $bank, string $agencia, string $conta): ContaBancariaResult
     {
@@ -81,17 +81,17 @@ final class ContaBancaria
         return $result(null, null);
     }
 
-    /** True when the agency and the account of $bank are valid, check digits included. */
+    /** True quando a agência e a conta de $bank são válidas, dígitos verificadores incluídos. */
     public static function isValid(int|string $bank, string $agencia, string $conta): bool
     {
         return self::validate($bank, $agencia, $conta)->valid;
     }
 
     /**
-     * The agency and the account in the bank's layout: the number zero-padded to the bank's
-     * length, then a hyphen and the check digit (agencia '1234-3', conta '00012345-5').
-     * Best-effort, does not check the digits: a field that cannot be read, or both fields of
-     * a bank that is not supported, are returned as {@see strip()} gives them.
+     * A agência e a conta no layout do banco: o número completado com zeros até o tamanho do
+     * banco, depois um hífen e o dígito verificador (agencia '1234-3', conta '00012345-5').
+     * Melhor esforço, não confere os dígitos: um campo que não pode ser lido, ou os dois campos
+     * de um banco não suportado, voltam como {@see strip()} os devolve.
      */
     public static function format(int|string $bank, string $agencia, string $conta): AgenciaConta
     {
@@ -111,8 +111,9 @@ final class ContaBancaria
     }
 
     /**
-     * Drops ASCII whitespace, dots and hyphens and upper-cases ASCII letters ('1234-x' gives
-     * '1234X'). Any other character is kept, so that validation reports it as invalid_format.
+     * Remove espaços em branco ASCII, pontos e hífens e põe as letras ASCII em maiúsculas
+     * ('1234-x' dá '1234X'). Qualquer outro caractere é mantido, para que a validação o aponte
+     * como invalid_format.
      */
     public static function strip(string $value): string
     {
@@ -120,11 +121,11 @@ final class ContaBancaria
     }
 
     /**
-     * Generates a valid agency and account of a supported bank, for test data. A Bradesco
-     * check digit that may be 0 or P is given as 0.
+     * Gera uma agência e uma conta válidas de um banco suportado, para dados de teste. Um
+     * dígito verificador do Bradesco que pode ser 0 ou P sai como 0.
      *
-     * @param bool $formatted When true, returns them as {@see format()} gives them; otherwise unmasked.
-     * @throws \InvalidArgumentException When the bank is not supported.
+     * @param bool $formatted Quando true, devolve-as como {@see format()}; senão, sem máscara.
+     * @throws \InvalidArgumentException Quando o banco não é suportado.
      */
     public static function generate(int|string $bank, bool $formatted = false): AgenciaConta
     {
@@ -143,26 +144,26 @@ final class ContaBancaria
     }
 
     /**
-     * The COMPE codes of the banks whose check digits this package checks, in ascending order.
+     * Os códigos COMPE dos bancos cujos dígitos verificadores este pacote confere, em ordem crescente.
      *
      * @return list<string>
      */
     public static function supportedBanks(): array
     {
-        // Numeric string keys ('237') come back as integers: turn them back into codes.
+        // Chaves string numéricas ('237') voltam como inteiros: converte-as de volta em códigos.
         return array_map(strval(...), array_keys(Rules::BANKS));
     }
 
-    /** True when $bank is one of {@see supportedBanks()} (1, '001', ' 341 '). */
+    /** True quando $bank é um de {@see supportedBanks()} (1, '001', ' 341 '). */
     public static function isSupported(int|string $bank): bool
     {
         return self::ruleOf($bank) !== null;
     }
 
     /**
-     * Reads a bank code as typed: an integer, or a string of 1 to 3 digits with optional ASCII
-     * whitespace around it (' 1 ', '001'). Returns the zero-padded three-digit code, or null
-     * when the value is not shaped like one.
+     * Lê um código de banco como foi digitado: um inteiro, ou uma string de 1 a 3 dígitos com
+     * espaços em branco ASCII opcionais (' 1 ', '001'), removidos em qualquer posição. Devolve o
+     * código de três dígitos completado com zeros, ou null quando o valor não tem esse formato.
      */
     private static function normalizeBank(int|string $bank): ?string
     {
@@ -172,7 +173,7 @@ final class ContaBancaria
     }
 
     /**
-     * The rule of a supported bank, or null.
+     * A regra de um banco suportado, ou null.
      *
      * @return array{accountLength: int, letter: string|null, agencyHasDv: bool}|null
      */
@@ -184,7 +185,7 @@ final class ContaBancaria
     }
 
     /**
-     * The number of an agency or an account, zero-padded to $max digits, with its check digit.
+     * O número de uma agência ou conta, completado com zeros até $max dígitos, com o dígito verificador.
      *
      * @return array{number: string, dv: string|null}|string
      */
@@ -202,10 +203,10 @@ final class ContaBancaria
     }
 
     /**
-     * Splits a stripped agency or account into its number (zero-padded to $max digits) and its
-     * check digit, or gives the reason it cannot be read: wrong_length when it is empty or the
-     * number has fewer than $min or more than $max digits, invalid_format when the number has a
-     * character that is not a digit or the check digit is neither a digit nor $letter.
+     * Separa uma agência ou conta já limpa em número (completado com zeros até $max dígitos) e
+     * dígito verificador, ou dá o motivo de não poder lê-la: wrong_length quando está vazia ou
+     * o número tem menos de $min ou mais de $max dígitos; invalid_format quando o número tem um
+     * caractere que não é dígito ou o dígito verificador não é dígito nem $letter.
      *
      * @return array{number: string, dv: string|null}|string
      */
