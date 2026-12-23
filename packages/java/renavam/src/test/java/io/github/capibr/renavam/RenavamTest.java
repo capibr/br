@@ -112,16 +112,16 @@ class RenavamTest {
     void aResultOf10Or11Gives0() {
         assertNull(reason("10000000008")); // 11 - 3 = 8
         assertNull(reason("12629629637")); // 11 - 4 = 7
-        assertNull(reason("10876543210")); // 11 - 1 = 10 gives 0
+        assertNull(reason("10876543210")); // 11 - 1 = 10 dá 0
         assertSame(ReasonCode.BAD_CHECK_DIGIT, reason("10876543211"));
-        assertNull(reason("00100000010")); // 11 - 0 = 11 gives 0
+        assertNull(reason("00100000010")); // 11 - 0 = 11 dá 0
         assertSame(ReasonCode.BAD_CHECK_DIGIT, reason("00100000011"));
         assertNull(reason("00000000019")); // 11 - 2 = 9
     }
 
     @Test
     void everyWeightCounts() {
-        // One non-zero digit per position: its weight alone decides the check digit.
+        // Um dígito diferente de zero por posição: só o peso dele decide o dígito verificador.
         int[] weights = {3, 2, 9, 8, 7, 6, 5, 4, 3, 2};
         for (int i = 0; i < 10; i++) {
             char[] base = "0000000000".toCharArray();
