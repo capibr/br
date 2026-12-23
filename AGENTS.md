@@ -105,11 +105,12 @@ enforces it.
    commit on `main`. Check: `.github/workflows/commitlint.yml`
    on the PR title (bot PRs are skipped). There are no git hooks in this repository.
 8. **One package per document, in both languages.** A new document gets `packages/js/<name>` and
-   `packages/php/<name>`, a `spec/<name>.json`, and a line in the CI matrices, in
+   `packages/php/<name>`, a `spec/<name>.json`, and a line in
    `release-please-config.json` and `.release-please-manifest.json`, in the Composer
    directories of `.github/dependabot.yml`, in the `commitlint.config.js` scopes and in the
    root README table, and in the `workspaces` list of the root `package.json` after the packages
-   it depends on (that list sets the build order). The JS package exports a class named after the
+   it depends on (that list sets the build order). CI needs no edit: it finds the package and
+   its dependencies from its manifest (see "What CI runs"). The JS package exports a class named after the
    document plus the helpers `isValid`, `validate`, `format`, `strip`, `generate`; the PHP class
    has the static shortcuts `validateValue`, `isValidValue`, `formatValue`, `stripValue`,
    `generate`. `feriados`, `dias-uteis`, `extenso`, `ddd`, `conta-bancaria` and `gerador` validate
@@ -140,15 +141,15 @@ enforces it.
     `pyproject.toml`) and `ruff format` (100 columns, double quotes, the Python convention;
     Markdown stays with Prettier). A document package depends on `capibr-core>=0.1.0,<0.2` only
     (plus the same siblings as in rule 9), with dev tools in `[dependency-groups]`. A Python port
-    gets `packages/python/<name>`, a line in the Python CI matrix, a `py-<name>` component in
+    gets `packages/python/<name>`, a `py-<name>` component in
     `release-please-config.json` and `.release-please-manifest.json`, and a pip directory in
     `.github/dependabot.yml`. Its module exposes the class plus `is_valid`, `validate`, `format`,
     `strip` and `generate`, with snake_case names (`allow_list`, `validate_or_fail`,
     `ReasonCode.BAD_CHECK_DIGIT`) and keyword-only boolean options (`generate(formatted=True)`).
     A generator with no mask to apply (`cnh`, `renavam`, `titulo-eleitor`, `certidao`) takes no
     `formatted` flag in Python, even where TypeScript and PHP accept one that changes nothing.
-    The CI install step puts the siblings in dependency order (core, then `cpf` and `cnpj` for
-    `pix`, then the package). Check: `mypy`, `ruff check .` and `ruff format --check .` (CI,
+    CI installs the siblings in dependency order (core, then `cpf` and `cnpj` for `pix`, then
+    the package), read from each `pyproject.toml` by `scripts/ci-select.js`. Check: `mypy`, `ruff check .` and `ruff format --check .` (CI,
     Python 3.13).
 
 ## Never
@@ -226,7 +227,8 @@ enforces it.
   state resolution, which trims and uppercases the way PHP's `trim()` and `strtoupper()` do) and
   `_errors.py` (`InvalidStateRuleError`, alias `InvalidStateRuleException`).
   `packages/python/scripts/mutation.sh` is the shared mutation gate.
-- `.github/workflows/`: `ci.yml` (format, JS, PHP and Python matrices per package), `commitlint.yml`,
+- `.github/workflows/`: `ci.yml` (select, format, JS, PHP and Python matrices per package, CI
+  result; see "What CI runs"), `commitlint.yml`,
   `release.yml` (Release Please, then npm trusted publishing through OIDC: no `NPM_TOKEN`; PyPI
   trusted publishing too, off until the repository variable `PYPI_PUBLISH` is `true`),
   `codeql.yml` and `scorecard.yml` (informational, not required checks). Every action is pinned
@@ -240,6 +242,41 @@ enforces it.
   publish, npm trusted publisher, Packagist) are in `CONTRIBUTING.md`, section "Publicação".
 - `.github/`: issue forms, pull request template, `dependabot.yml`, `CODEOWNERS`,
   `FUNDING.yml`.
+
+## What CI runs
+
+`ci.yml` starts with a `select` job that runs `scripts/ci-select.js` (tests:
+`node --test scripts/*.test.js`, run by the same job first) and hands JSON matrices to the JS,
+PHP and Python jobs. The selection exists to save Actions minutes; keep it fail-safe.
+
+- **Pull request**: only the affected packages, on every runtime version in `CI_RUNTIMES` (the
+  `env` block of `ci.yml`). A package is affected when a file in its directory changes, when its
+  `spec/<name>.json` changes, when the schema that spec names in `$schema` changes, or when a
+  package it depends on (from `package.json`, `composer.json` or `pyproject.toml`, transitively)
+  is affected: a `core` change selects every package of that language built on `core`; a `cpf`
+  change selects `cpf`, `pix`, `pix-copia-e-cola`, `chave-nfe`, `rg` and `gerador`. A spec file
+  selects the document in every language.
+- **Shared files**: `ci.yml`, `scripts/`, `.github/actions/` and `spec/schema/reasons.json`
+  select every package; the root `package.json`, `package-lock.json`, `eslint.config.js`,
+  `.nvmrc` and root TypeScript, Vitest or Stryker configs select every JS package;
+  `packages/python/scripts/` and root Python configs every Python package; root Composer or PHP
+  tool configs every PHP package. Any path the script does not know selects everything.
+- **Nothing selected**: Markdown anywhere, `LICENSE` files, `.mnema/`, `.claude/`, issue
+  templates, `CODEOWNERS`, `FUNDING.yml`, `dependabot.yml`, the other workflows, the Release
+  Please files, `commitlint.config.js` and the Prettier and editor configs. The `Prettier` job
+  (format and em dash) and the commitlint workflow run on every pull request anyway.
+- **Push to main**: every package, on the `primary` version of each language only (Node 24, PHP
+  8.4, Python 3.13); the mutation tests run only for the packages the push affected.
+  **Manual run** (`workflow_dispatch`): every package, mutation included, on the primary
+  version, or on every version with the `all-versions` input.
+- **Per entry**: static checks (typecheck, lint, parity, PHPStan, ruff, mypy) and mutation tests
+  run on the primary version only; php-cs-fixer on PHP 8.3, the lowest supported.
+- **`CI result`** is the one check to require: it passes when every selected job passed or was
+  skipped, and fails when `select` or `Prettier` did not pass or any job failed or was
+  cancelled. Job names in the matrices change with the selection, so do not require them.
+- To change a runtime version, edit `CI_RUNTIMES` (it must stay valid JSON; the script's tests
+  read it). A rule change goes in `scripts/ci-select.js` with a test in
+  `scripts/ci-select.test.js`.
 
 <!-- mnema:begin v6 (written by mnema; `mnema instructions --remove` takes it out) -->
 

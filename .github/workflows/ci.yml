@@ -1,11 +1,22 @@
 name: CI
 
+# Each pull request tests only the packages it affects, on every supported runtime version; a
+# push to main tests every package on one version per language. The `select` job decides, with
+# scripts/ci-select.js (rules in CONTRIBUTING.md, "O que o CI roda"), and the last job,
+# `CI result`, is the one check to require: it passes when every selected job passed or was
+# not needed.
+
 on:
     push:
         branches: [main]
     pull_request:
         branches: [main]
     workflow_dispatch:
+        inputs:
+            all-versions:
+                description: Test every package on every runtime version (the costliest run)
+                type: boolean
+                default: false
 
 permissions:
     contents: read
@@ -14,7 +25,77 @@ concurrency:
     group: ci-${{ github.ref }}
     cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+env:
+    # Versions a pull request tests; `primary` runs the static checks and the mutation tests,
+    # and is the only one a push to main runs. PHP's `style` (the lowest supported) runs
+    # php-cs-fixer. scripts/ci-select.test.js reads this block, keep it valid JSON.
+    CI_RUNTIMES: >-
+        {
+        "js": { "versions": ["22", "24", "26"], "primary": "24" },
+        "php": { "versions": ["8.3", "8.4", "8.5"], "primary": "8.4", "style": "8.3" },
+        "python": { "versions": ["3.10", "3.11", "3.12", "3.13"], "primary": "3.13" }
+        }
+
 jobs:
+    select:
+        name: Select packages
+        runs-on: ubuntu-latest
+        outputs:
+            js: ${{ steps.select.outputs.js }}
+            js-count: ${{ steps.select.outputs.js-count }}
+            php: ${{ steps.select.outputs.php }}
+            php-count: ${{ steps.select.outputs.php-count }}
+            python: ${{ steps.select.outputs.python }}
+            python-count: ${{ steps.select.outputs.python-count }}
+
+        steps:
+            # On a pull request the checkout is the merge commit: its first parent is the tip
+            # of main, so HEAD^1..HEAD is exactly what the pull request changes. The credentials
+            # stay for the fetch of the previous tip of main on a push (the repository is
+            # private); the token is read-only.
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  fetch-depth: 2
+
+            - name: Setup Node.js
+              uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+              with:
+                  node-version: '24'
+
+            - name: Test the selection script
+              run: node --test scripts/*.test.js
+
+            # A push compares with the commit main pointed to before it, fetched on its own
+            # since the checkout is shallow; without it every package runs its mutation tests.
+            - name: Fetch the previous tip of main
+              if: github.event_name == 'push'
+              env:
+                  BEFORE: ${{ github.event.before }}
+              run: |
+                  # A new branch reports a before of all zeros: nothing to fetch.
+                  if [ -n "${BEFORE//0/}" ]; then
+                      git fetch --no-tags --depth=1 origin "$BEFORE" || true
+                  fi
+
+            - name: Select packages
+              id: select
+              env:
+                  EVENT: ${{ github.event_name }}
+                  BEFORE: ${{ github.event.before }}
+                  ALL_VERSIONS: ${{ inputs.all-versions }}
+              run: |
+                  case "$EVENT" in
+                      pull_request) node scripts/ci-select.js --mode pr --base HEAD^1 --head HEAD ;;
+                      push) node scripts/ci-select.js --mode push --base "$BEFORE" --head HEAD ;;
+                      *)
+                          if [ "$ALL_VERSIONS" = true ]; then
+                              node scripts/ci-select.js --mode full --all-versions
+                          else
+                              node scripts/ci-select.js --mode full
+                          fi
+                          ;;
+                  esac
+
     format:
         name: Prettier
         runs-on: ubuntu-latest
@@ -45,36 +126,12 @@ jobs:
     js:
         name: JS ${{ matrix.package }} (Node ${{ matrix.node }})
         runs-on: ubuntu-latest
+        needs: select
+        if: needs.select.outputs.js-count != '0'
         strategy:
             fail-fast: false
-            matrix:
-                package:
-                    - core
-                    - cpf
-                    - cnpj
-                    - pix
-                    - ie
-                    - cnh
-                    - renavam
-                    - placa
-                    - pis
-                    - cns
-                    - titulo-eleitor
-                    - certidao
-                    - cartao
-                    - cep
-                    - boleto
-                    - pix-copia-e-cola
-                    - chave-nfe
-                    - feriados
-                    - dias-uteis
-                    - extenso
-                    - ddd
-                    - telefone
-                    - rg
-                    - conta-bancaria
-                    - gerador
-                node: ['22', '24', '26']
+            # Entries: package, node, checks (typecheck, parity, lint), mutation.
+            matrix: ${{ fromJSON(needs.select.outputs.js) }}
 
         defaults:
             run:
@@ -103,54 +160,30 @@ jobs:
               run: npm run test:coverage
 
             - name: Typecheck
-              if: matrix.node == '24'
+              if: matrix.checks
               run: npm run typecheck
 
             - name: Cross-parity tests
-              if: matrix.node == '24'
+              if: matrix.checks
               run: npm run test:parity
 
             - name: Lint
-              if: matrix.node == '24'
+              if: matrix.checks
               run: npm run lint
 
             - name: Mutation tests (break 90)
-              if: matrix.node == '24'
+              if: matrix.mutation
               run: npm run test:mutation
 
     php:
         name: PHP ${{ matrix.package }} (PHP ${{ matrix.php }})
         runs-on: ubuntu-latest
+        needs: select
+        if: needs.select.outputs.php-count != '0'
         strategy:
             fail-fast: false
-            matrix:
-                package:
-                    - core
-                    - cpf
-                    - cnpj
-                    - pix
-                    - ie
-                    - cnh
-                    - renavam
-                    - placa
-                    - pis
-                    - cns
-                    - titulo-eleitor
-                    - certidao
-                    - cartao
-                    - cep
-                    - boleto
-                    - pix-copia-e-cola
-                    - chave-nfe
-                    - feriados
-                    - dias-uteis
-                    - extenso
-                    - ddd
-                    - telefone
-                    - rg
-                    - conta-bancaria
-                    - gerador
-                php: ['8.3', '8.4', '8.5']
+            # Entries: package, php, checks (PHPStan, parity), style (php-cs-fixer), mutation.
+            matrix: ${{ fromJSON(needs.select.outputs.php) }}
 
         defaults:
             run:
@@ -186,45 +219,34 @@ jobs:
               run: vendor/bin/pest --coverage --min=100
 
             - name: Run PHPStan
-              if: matrix.php == '8.4'
+              if: matrix.checks
               run: vendor/bin/phpstan analyse
 
-            # On the lowest supported PHP: php-cs-fixer warns when it runs on a newer PHP than
-            # the composer.json minimum, since it could suggest syntax that PHP 8.3 lacks.
+            # On the lowest supported PHP (the `style` version of CI_RUNTIMES): php-cs-fixer warns
+            # when it runs on a newer PHP than the composer.json minimum, since it could suggest
+            # syntax that PHP 8.3 lacks. A push to main runs one version only, so there it runs
+            # on 8.4, warning included.
             - name: Check code style
-              if: matrix.php == '8.3'
+              if: matrix.style
               run: vendor/bin/php-cs-fixer fix --dry-run --diff
 
             - name: Cross-parity tests
-              if: matrix.php == '8.4'
+              if: matrix.checks
               run: composer test:parity
 
             - name: Mutation tests (MSI 100%)
-              if: matrix.php == '8.4'
+              if: matrix.mutation
               run: bash scripts/mutation.sh
 
     python:
         name: Python ${{ matrix.package }} (Python ${{ matrix.python }})
         runs-on: ubuntu-latest
+        needs: select
+        if: needs.select.outputs.python-count != '0'
         strategy:
             fail-fast: false
-            matrix:
-                package:
-                    - core
-                    - cpf
-                    - cnpj
-                    - ie
-                    - pix
-                    - cnh
-                    - renavam
-                    - placa
-                    - pis
-                    - cns
-                    - titulo-eleitor
-                    - certidao
-                    - cartao
-                    - cep
-                python: ['3.10', '3.11', '3.12', '3.13']
+            # Entries: package, python, deps (siblings in install order), checks, mutation.
+            matrix: ${{ fromJSON(needs.select.outputs.python) }}
 
         defaults:
             run:
@@ -241,22 +263,20 @@ jobs:
                   cache-dependency-path: packages/python/*/pyproject.toml
 
             # pip 25.1 or newer reads [dependency-groups] (PEP 735). The sibling packages come
-            # from this checkout, never from PyPI, in dependency order: core first, then the
-            # siblings the package is built on (pix on cpf and cnpj), then the package under test.
+            # from this checkout, never from PyPI, in dependency order (core first, then the
+            # siblings the package is built on, like cpf and cnpj for pix), as the select job
+            # reads them from each pyproject.toml; then the package under test.
             - name: Install dependencies
               env:
-                  PACKAGE: ${{ matrix.package }}
+                  SIBLINGS: ${{ matrix.deps }}
               run: |
                   python -m pip install --upgrade 'pip>=25.1'
-                  python -m pip install -e ../core
-                  case "$PACKAGE" in
-                      pix) python -m pip install -e ../cpf -e ../cnpj ;;
-                  esac
-                  if [ "$PACKAGE" != core ]; then python -m pip install -e .; fi
+                  for sibling in $SIBLINGS; do python -m pip install -e "../$sibling"; done
+                  python -m pip install -e .
                   python -m pip install --group dev
 
             - name: Check formatting
-              if: matrix.python == '3.13'
+              if: matrix.checks
               run: ruff format --check .
 
             - name: Build
@@ -266,17 +286,41 @@ jobs:
               run: python -m pytest --cov
 
             - name: Typecheck
-              if: matrix.python == '3.13'
+              if: matrix.checks
               run: mypy
 
             - name: Cross-parity tests
-              if: matrix.python == '3.13'
+              if: matrix.checks
               run: python -m pytest tests/test_parity.py
 
             - name: Lint
-              if: matrix.python == '3.13'
+              if: matrix.checks
               run: ruff check .
 
             - name: Mutation tests (all killed)
-              if: matrix.python == '3.13'
+              if: matrix.mutation
               run: bash ../scripts/mutation.sh
+
+    result:
+        name: CI result
+        # The one check to require: green when every job the select job picked passed, and when
+        # a job was skipped because the change did not need it. Red when anything failed or was
+        # cancelled, the select job included.
+        if: ${{ !cancelled() }}
+        needs: [select, format, js, php, python]
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Check the selected jobs
+              env:
+                  NEEDS: ${{ toJSON(needs) }}
+              run: |
+                  printf '%s' "$NEEDS" | jq -r 'to_entries[] | "\(.key): \(.value.result)"'
+                  failed="$(printf '%s' "$NEEDS" | jq -r '[to_entries[]
+                      | select(.value.result != "success" and .value.result != "skipped"
+                          or ((.key == "select" or .key == "format") and .value.result != "success"))
+                      | .key] | join(", ")')"
+                  if [ -n "$failed" ]; then
+                      echo "::error::Not green: $failed"
+                      exit 1
+                  fi
