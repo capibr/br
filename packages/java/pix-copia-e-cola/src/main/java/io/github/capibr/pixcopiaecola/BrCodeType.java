@@ -1,15 +1,15 @@
 package io.github.capibr.pixcopiaecola;
 
 /**
- * A static BR Code carries the PIX key; a dynamic one carries the URL of a payload. The {@code
- * BrCodeType} of the other languages; {@link #code()} gives its string, the one {@code
- * meta().type()} carries.
+ * Um BR Code estático traz a chave PIX; um dinâmico traz a URL de um payload. É o {@code
+ * BrCodeType} das outras linguagens; {@link #code()} dá a sua string, a mesma que {@code
+ * meta().type()} traz.
  */
 public enum BrCodeType {
-    /** The code carries the PIX key (field 26-01). */
+    /** O código traz a chave PIX (campo 26-01). */
     STATIC("static"),
 
-    /** The code carries the URL of a payload (field 26-25). */
+    /** O código traz a URL de um payload (campo 26-25). */
     DYNAMIC("dynamic");
 
     private final String code;
@@ -19,15 +19,16 @@ public enum BrCodeType {
     }
 
     /**
-     * The type as the other languages and {@code meta().type()} write it, e.g. {@code "static"}.
+     * O tipo como as outras linguagens e {@code meta().type()} o escrevem, por exemplo {@code
+     * "static"}.
      *
-     * @return the lower-case code
+     * @return o código em minúsculas
      */
     public String code() {
         return code;
     }
 
-    /** Returns {@link #code()}. */
+    /** Devolve {@link #code()}. */
     @Override
     public String toString() {
         return code;

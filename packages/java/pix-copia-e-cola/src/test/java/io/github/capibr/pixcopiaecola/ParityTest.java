@@ -29,7 +29,7 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
 /**
- * Parity: spec/pix-copia-e-cola.json, read by every language. Add or change cases only in that
+ * Paridade: spec/pix-copia-e-cola.json, lido por toda linguagem. Inclua ou altere casos só nesse
  * JSON.
  */
 class ParityTest {
@@ -53,7 +53,7 @@ class ParityTest {
         return out.stream();
     }
 
-    /** The spec's meta with every field it leaves out as null, as DocumentMeta.toMap() gives. */
+    /** O meta do spec com todo campo que ele omite como null, como DocumentMeta.toMap() dá. */
     private static Map<String, Object> expectedMeta(JsonObject meta) {
         Map<String, Object> map = new LinkedHashMap<>();
         for (String key : META_KEYS) {
@@ -96,7 +96,7 @@ class ParityTest {
         return options.has(name) ? options.get(name).getAsString() : null;
     }
 
-    /** The options of a build case, as the record takes them. */
+    /** As opções de um caso de build, como o record as recebe. */
     private static PixCopiaEColaOptions options(JsonObject o) {
         return PixCopiaEColaOptions.of(
                         o.get("key").getAsString(),
@@ -145,7 +145,7 @@ class ParityTest {
         if (!result.valid()) {
             assertNull(result.meta(), "meta");
         } else if (c.has("meta")) {
-            // A field the spec leaves out is expected to be null.
+            // Um campo que o spec omite deve ser null.
             JsonElement meta = c.get("meta");
             assertEquals(
                     meta.isJsonNull() ? null : expectedMeta(meta.getAsJsonObject()),

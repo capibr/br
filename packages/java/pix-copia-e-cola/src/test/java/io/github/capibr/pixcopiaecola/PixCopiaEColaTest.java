@@ -21,7 +21,7 @@ import java.util.Optional;
 import org.junit.jupiter.api.Test;
 
 class PixCopiaEColaTest {
-    /** The static and dynamic examples of the Manual de Padrões para Iniciação do Pix. */
+    /** Os exemplos estático e dinâmico do Manual de Padrões para Iniciação do Pix. */
     static final String STATIC =
             "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D";
 
@@ -38,7 +38,7 @@ class PixCopiaEColaTest {
         return new PixCopiaECola(value).validate().reason();
     }
 
-    /** A code with {@code payload} (everything before the CRC) and its CRC16-CCITT-FALSE. */
+    /** Um código com {@code payload} (tudo antes do CRC) e o seu CRC16-CCITT-FALSE. */
     static String withCrc(String payload) {
         String body = payload + "6304";
         int crc = 0xFFFF;
@@ -108,8 +108,8 @@ class PixCopiaEColaTest {
         assertEquals(
                 ReasonCode.INVALID_FORMAT,
                 reason(STATIC.substring(0, 40) + "\udfff" + STATIC.substring(41)));
-        // In a field without a rule, only the surrogate check catches it (the CRC here is the one
-        // of its UTF-8 encoding with a '?' in its place).
+        // Num campo sem regra, só a verificação de surrogate o pega (o CRC aqui é o da sua
+        // codificação UTF-8 com um '?' no lugar dele).
         for (String lone : List.of("\ud800", "\udbff", "\udc00", "\udfff")) {
             assertEquals(
                     ReasonCode.INVALID_FORMAT,
@@ -124,7 +124,7 @@ class PixCopiaEColaTest {
                                             + TXID)),
                     lone);
         }
-        // A pair is one character.
+        // Um par é um caractere.
         assertTrue(
                 PixCopiaECola.isValid(
                         withCrc(
@@ -134,7 +134,7 @@ class PixCopiaEColaTest {
                                                 tlv("59", "Fulano de Tal"),
                                                 tlv("59", "Fulano \ud83d\ude00"))
                                         + TXID)));
-        // A character just outside the surrogates is text, so only its field breaks.
+        // Um caractere logo fora dos surrogates é texto, então só o seu campo quebra.
         assertTrue(
                 PixCopiaECola.isValid(
                         PixCopiaECola.build(base().withMerchantName("A\ud7ff\ue000"))));
@@ -461,7 +461,7 @@ class PixCopiaEColaTest {
     void readsTheStructure() {
         String good = withCrc("000201" + MAI + TAIL + TXID);
         assertTrue(PixCopiaECola.isValid(good));
-        // Empty, not TLV, a zero length, a length past the end.
+        // Vazio, não TLV, tamanho zero, tamanho além do fim.
         assertEquals(ReasonCode.INVALID_FORMAT, reason(""));
         assertEquals(ReasonCode.INVALID_FORMAT, reason("000"));
         assertEquals(ReasonCode.INVALID_FORMAT, reason("0002"));
@@ -471,24 +471,24 @@ class PixCopiaEColaTest {
         assertEquals(ReasonCode.INVALID_FORMAT, reason("0a0201" + good.substring(6)));
         assertEquals(ReasonCode.INVALID_FORMAT, reason("00a201" + good.substring(6)));
         assertEquals(ReasonCode.INVALID_FORMAT, reason("000a01" + good.substring(6)));
-        // Characters left after the last object.
+        // Caracteres sobrando depois do último objeto.
         assertEquals(ReasonCode.INVALID_FORMAT, reason(good + "1"));
         assertEquals(ReasonCode.INVALID_FORMAT, reason(good + "0101"));
         assertEquals(ReasonCode.INVALID_FORMAT, reason(good + "01011"));
-        // An object of 1 character at the end of a template.
+        // Um objeto de 1 caractere no fim de um template.
         assertTrue(
                 PixCopiaECola.isValid(withCrc("000201" + MAI + TAIL + tlv("62", tlv("05", "A")))));
-        // A length that reaches exactly the end is read.
+        // Um tamanho que chega exatamente ao fim é lido.
         assertEquals(ReasonCode.INVALID_FORMAT, reason("000201"));
-        // A repeated root object.
+        // Um objeto raiz repetido.
         assertEquals(
                 ReasonCode.INVALID_FORMAT,
                 reason(withCrc("000201" + "000201" + MAI + TAIL + TXID)));
-        // 00 first and 63 last.
+        // 00 primeiro e 63 por último.
         assertEquals(ReasonCode.INVALID_FORMAT, reason(withCrc(MAI + "000201" + TAIL + TXID)));
         assertEquals(
                 ReasonCode.INVALID_FORMAT, reason("000201" + MAI + TAIL + TXID + "6304ABCD5802BR"));
-        // Every mandatory object.
+        // Todo objeto obrigatório.
         for (String mandatory :
                 List.of(
                         "52040000",
@@ -502,7 +502,7 @@ class PixCopiaEColaTest {
                     mandatory);
         }
         assertEquals(ReasonCode.INVALID_FORMAT, reason(withCrc("000201" + MAI + TAIL)));
-        // A template that does not split, anywhere from 26 to 51.
+        // Um template que não se divide, em qualquer posição de 26 a 51.
         assertEquals(
                 ReasonCode.INVALID_FORMAT,
                 reason(withCrc("000201" + MAI + tlv("51", "xx") + TAIL + TXID)));
@@ -515,7 +515,7 @@ class PixCopiaEColaTest {
                                         + MAI.replaceFirst("26", "27")
                                         + TAIL
                                         + TXID)));
-        // Templates outside 26 to 51 are not read.
+        // Templates fora de 26 a 51 não são lidos.
         assertTrue(PixCopiaECola.isValid(withCrc("000201" + MAI + tlv("25", "xx") + TAIL + TXID)));
         assertTrue(
                 PixCopiaECola.isValid(
@@ -526,7 +526,7 @@ class PixCopiaEColaTest {
                                         + TAIL
                                         + tlv("80", "xx")
                                         + TXID)));
-        // A template that runs past its end or has an empty object, next to the PIX one.
+        // Um template que passa do próprio fim ou tem um objeto vazio, ao lado do template do PIX.
         assertEquals(
                 ReasonCode.INVALID_FORMAT,
                 reason(withCrc("000201" + MAI + tlv("27", "0005ab") + TAIL + TXID)));
@@ -539,11 +539,11 @@ class PixCopiaEColaTest {
         assertEquals(
                 ReasonCode.INVALID_FORMAT,
                 reason(withCrc("000201" + MAI + TAIL + tlv("62", "0505ab"))));
-        // An additional data template that does not split.
+        // Um template de dados adicionais que não se divide.
         assertEquals(
                 ReasonCode.INVALID_FORMAT,
                 reason(withCrc("000201" + MAI + TAIL + tlv("62", "xx"))));
-        // No PIX template, or one of another GUI.
+        // Nenhum template do PIX, ou um de outro GUI.
         assertEquals(ReasonCode.INVALID_FORMAT, reason(withCrc("000201" + TAIL + TXID)));
         assertEquals(
                 ReasonCode.INVALID_FORMAT,
@@ -574,7 +574,7 @@ class PixCopiaEColaTest {
                                         + tlv("26", tlv("00", "Br.Gov.Bcb.Pix") + tlv("01", KEY))
                                         + TAIL
                                         + TXID)));
-        // Only A to Z: the Kelvin sign and the dotted I are not k and i.
+        // Só de A a Z: o sinal de Kelvin e o I com ponto não são k e i.
         assertEquals(
                 ReasonCode.INVALID_FORMAT,
                 reason(
@@ -601,7 +601,7 @@ class PixCopiaEColaTest {
                                         + tlv("26", tlv("00", "[r.gov.bcb.pix") + tlv("01", KEY))
                                         + TAIL
                                         + TXID)));
-        // The first PIX template wins.
+        // O primeiro template do PIX vale.
         String second = tlv("27", tlv("00", "br.gov.bcb.pix") + tlv("01", "pix@bcb.gov.br"));
         assertEquals(
                 PixKeyType.EVP,
@@ -691,10 +691,10 @@ class PixCopiaEColaTest {
         assertTrue(
                 PixCopiaECola.isValid(
                         withCrc("000201" + MAI + TAIL + tlv("62", tlv("05", "A".repeat(25))))));
-        // The CRC has 4 characters.
+        // O CRC tem 4 caracteres.
         assertEquals(ReasonCode.WRONG_LENGTH, reason("000201" + MAI + TAIL + TXID + "63051D3D0"));
         assertEquals(ReasonCode.WRONG_LENGTH, reason("000201" + MAI + TAIL + TXID + "63031D3"));
-        // Objects without a rule may have any length.
+        // Objetos sem regra podem ter qualquer tamanho.
         assertTrue(
                 PixCopiaECola.isValid(
                         withCrc("000201" + MAI + TAIL + tlv("61", "1".repeat(99)) + TXID)));
@@ -739,7 +739,7 @@ class PixCopiaEColaTest {
                                             + TXID)),
                     amount);
         }
-        // A URL with its protocol, in any case.
+        // Uma URL com o protocolo, em maiúsculas ou minúsculas.
         for (String url :
                 List.of(
                         "https://pix.example.com/1",
@@ -768,7 +768,7 @@ class PixCopiaEColaTest {
                                                         + tlv("25", "x.example/https://"))
                                         + TAIL
                                         + TXID)));
-        // A txid of letters and digits, or ***.
+        // Um txid de letras e dígitos, ou ***.
         for (String txid : List.of("a-b", "**", "****", "a b", "é")) {
             assertEquals(
                     ReasonCode.INVALID_FORMAT,
@@ -780,7 +780,7 @@ class PixCopiaEColaTest {
                         withCrc("000201" + MAI + TAIL + tlv("62", tlv("05", "Az09")))));
         assertTrue(
                 PixCopiaECola.isValid(withCrc("000201" + MAI + TAIL + tlv("62", tlv("50", "x")))));
-        // The CRC is hexadecimal, in any case.
+        // O CRC é hexadecimal, em maiúsculas ou minúsculas.
         assertEquals(
                 ReasonCode.INVALID_FORMAT,
                 reason(STATIC.substring(0, STATIC.length() - 4) + "1D3G"));
@@ -814,7 +814,7 @@ class PixCopiaEColaTest {
                                                         + tlv("01", "not-a-key"))
                                         + TAIL
                                         + TXID)));
-        // A key that PIX would trim is not as the DICT has it.
+        // Uma chave que o PIX apararia não está como o DICT a guarda.
         assertEquals(
                 ReasonCode.INVALID_FORMAT,
                 reason(
@@ -825,7 +825,7 @@ class PixCopiaEColaTest {
                                                 tlv("00", "br.gov.bcb.pix") + tlv("01", " " + KEY))
                                         + TAIL
                                         + TXID)));
-        // A key and a URL together: the key is still checked.
+        // Uma chave e uma URL juntas: a chave continua sendo conferida.
         assertTrue(
                 PixCopiaECola.isValid(
                         withCrc(
