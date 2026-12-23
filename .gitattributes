@@ -1,10 +1,13 @@
-# Auto detect text files and perform LF normalization
+# Detecta arquivos de texto e normaliza o fim de linha para LF
 * text=auto eol=lf
 
-# Source files
+# Código-fonte
 *.php text diff=php
 *.ts text diff=typescript
 *.js text diff=javascript
+*.py text diff=python
+*.java text diff=java
+*.toml text
 *.json text
 *.json5 text
 *.yml text
@@ -13,15 +16,15 @@
 *.md text
 *.neon text
 
-# Config files
+# Arquivos de configuração
 *.editorconfig text
 .gitattributes text
 .gitignore text
 
-# Shell scripts
+# Scripts de shell
 *.sh text eol=lf
 
-# Binary files
+# Arquivos binários
 *.png binary
 *.jpg binary
 *.jpeg binary
@@ -31,7 +34,7 @@
 *.zip binary
 *.pdf binary
 
-# Export ignore: files excluded from `git archive`
+# Export ignore: arquivos que ficam fora do `git archive`
 /.editorconfig export-ignore
 /.gitattributes export-ignore
 /.gitignore export-ignore
