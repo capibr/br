@@ -8,7 +8,16 @@
         "packages/js/cpf",
         "packages/js/cnpj",
         "packages/js/pix",
-        "packages/js/ie"
+        "packages/js/ie",
+        "packages/js/cnh",
+        "packages/js/renavam",
+        "packages/js/placa",
+        "packages/js/pis",
+        "packages/js/cns",
+        "packages/js/titulo-eleitor",
+        "packages/js/certidao",
+        "packages/js/cartao",
+        "packages/js/cep"
     ],
     "scripts": {
         "build": "npm run build --workspaces",

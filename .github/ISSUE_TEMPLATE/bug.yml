@@ -21,6 +21,15 @@ body:
               - cnpj
               - pix
               - ie
+              - cnh
+              - renavam
+              - placa
+              - pis
+              - cns
+              - titulo-eleitor
+              - certidao
+              - cartao
+              - cep
               - core
               - Outro (diga abaixo)
       validations:

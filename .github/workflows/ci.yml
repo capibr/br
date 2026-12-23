@@ -48,7 +48,21 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                package: ['core', 'cpf', 'cnpj', 'pix', 'ie']
+                package:
+                    - core
+                    - cpf
+                    - cnpj
+                    - pix
+                    - ie
+                    - cnh
+                    - renavam
+                    - placa
+                    - pis
+                    - cns
+                    - titulo-eleitor
+                    - certidao
+                    - cartao
+                    - cep
                 node: ['22', '24', '26']
 
         defaults:
@@ -68,8 +82,8 @@ jobs:
               working-directory: .
               run: npm ci
 
-            # Builds every workspace in the order of the root package.json (core, cpf, cnpj,
-            # pix), so each package finds the built packages it depends on.
+            # Builds every workspace in the order of the root package.json (core first), so each
+            # package finds the built packages it depends on.
             - name: Build
               working-directory: .
               run: npm run build
@@ -99,7 +113,21 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                package: ['core', 'cpf', 'cnpj', 'pix', 'ie']
+                package:
+                    - core
+                    - cpf
+                    - cnpj
+                    - pix
+                    - ie
+                    - cnh
+                    - renavam
+                    - placa
+                    - pis
+                    - cns
+                    - titulo-eleitor
+                    - certidao
+                    - cartao
+                    - cep
                 php: ['8.3', '8.4', '8.5']
 
         defaults:

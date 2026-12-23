@@ -2,8 +2,11 @@
 
 `capibr/br` holds the Capibr packages for Brazilian documents, one package per document plus a
 shared base, each in TypeScript and PHP with the same API. Today: `core` (the base), `cpf`,
-`cnpj` (numeric and alphanumeric CNPJ), `pix` (PIX keys, built on `cpf` and `cnpj`) and `ie`
-(Inscrição Estadual of the 27 states).
+`cnpj` (numeric and alphanumeric CNPJ), `pix` (PIX keys, built on `cpf` and `cnpj`), `ie`
+(Inscrição Estadual of the 27 states), `cnh` (driver's license number), `renavam` (vehicle
+registry), `placa` (vehicle plates, Mercosul and old layout), `pis` (PIS/PASEP/NIT), `cns`
+(Cartão Nacional de Saúde), `titulo-eleitor` (voter registration), `certidao` (civil registry
+certificate number), `cartao` (payment card number, Luhn) and `cep` (postal code).
 JS packages live in `packages/js/<name>` (`@capibr/<name>`, ESM, Node 22+) and are npm
 workspaces of the root `package.json`; PHP packages live in `packages/php/<name>`
 (`capibr/<name>`, namespace `Capibr\<Name>\`, PHP 8.3+), each with its own `composer.json`.
@@ -14,7 +17,8 @@ enforces it.
 
 - JS, from `packages/js/<name>` (run `npm install` once at the repo root first; build a
   package's dependencies before it, or run `npm run build` at the root, which builds every
-  workspace in the order the root `package.json` lists them: `core`, `cpf`, `cnpj`, `pix`, `ie`):
+  workspace in the order the root `package.json` lists them: `core`, `cpf`, `cnpj`, `pix`, `ie`,
+  `cnh`, `renavam`, `placa`, `pis`, `cns`, `titulo-eleitor`, `certidao`, `cartao`, `cep`):
   `npm run build`, `npm test`, `npm run test:coverage`, `npm run typecheck`, `npm run lint`,
   `npm run test:parity`, `npm run test:mutation`. The same names at the repo root run them in
   every workspace.
@@ -61,9 +65,11 @@ enforces it.
    characters anywhere: use commas, colons or parentheses. Check: the `format` job in
    `.github/workflows/ci.yml` (Prettier, then a `git grep` for U+2014).
 7. **Commit messages and PR titles are Conventional Commits.** `<type>(<scope>): <description>`,
-   scope from `core, cpf, cnpj, pix, ie, js, php, ci, deps, docs, spec` (`commitlint.config.js`: a
-   scope outside the list is an error, a missing scope is a warning). Merges are squash-only, so
-   the pull request title becomes the commit on `main`. Check: `.github/workflows/commitlint.yml`
+   scope from the `commitlint.config.js` list: every package name (`core`, `cpf`, `cnpj`, `pix`,
+   `ie`, `cnh`, `renavam`, `placa`, `pis`, `cns`, `titulo-eleitor`, `certidao`, `cartao`, `cep`)
+   plus `js`, `php`, `ci`, `deps`, `docs` and `spec` (a scope outside the list is an error, a
+   missing scope is a warning). Merges are squash-only, so the pull request title becomes the
+   commit on `main`. Check: `.github/workflows/commitlint.yml`
    on the PR title (bot PRs are skipped). There are no git hooks in this repository.
 8. **One package per document, in both languages.** A new document gets `packages/js/<name>` and
    `packages/php/<name>`, a `spec/<name>.json`, and a line in the CI matrices, in
@@ -111,6 +117,13 @@ enforces it.
   `StateEnum.php`, `InvalidStateRuleException.php`. IE takes the state as a second argument;
   an unknown state throws `InvalidStateRuleException` (reason `unknown_uf`), and its spec cases
   carry a `state` field plus a `stateCases` list (`spec/schema/document.schema.json`).
+- `cnh`, `renavam`, `placa`, `pis`, `cns`, `titulo-eleitor`, `certidao`, `cartao` and `cep` follow
+  the `cpf` layout: `<name>.ts` with the class, `functions.ts`, `index.ts`, and one
+  `<Name>.php`. The classes are `Cnh`, `Renavam`, `Placa`, `Pis`, `Cns`, `TituloEleitor`
+  (`titulo-eleitor.ts`, `TituloEleitor.php`, namespace `Capibr\TituloEleitor\`), `Certidao`,
+  `Cartao` (plus the type `CardBrand`) and `Cep`. `meta` carries `pattern` for `placa`
+  (`mercosul` or `old`), `type` for `cns` and `certidao`, and `brand` for `cartao`; the others
+  return `null`.
 - Tests: `packages/js/<name>/tests` and `packages/php/<name>/tests/Unit`.
 - `spec/`: the cross-language cases and their JSON Schema.
 - `.github/workflows/`: `ci.yml` (format, JS and PHP matrices per package), `commitlint.yml`,
@@ -118,8 +131,8 @@ enforces it.
   `codeql.yml` and `scorecard.yml` (informational, not required checks). Every action is pinned
   to a full commit SHA with its version in a comment; keep it that way.
 - Releases: `release-please-config.json` and `.release-please-manifest.json` at the root, one
-  release pull request per package. Tags: `core-v*`, `cpf-v*`, `cnpj-v*`, `pix-v*`, `php-core-v*`,
-  `php-cpf-v*`, `php-cnpj-v*`, `php-pix-v*`, `ie-v*`, `php-ie-v*`.
+  release pull request per package. Tags: `<name>-v*` for a JS package and `php-<name>-v*` for
+  a PHP one (`cpf-v*`, `php-cpf-v*`), one pair per package in `release-please-config.json`.
   Before 1.0 a breaking change bumps the minor and `feat`/`fix` bump the patch, so the `^0.1`
   ranges between packages keep resolving. The steps the maintainer does by hand (first npm
   publish, npm trusted publisher, Packagist) are in `CONTRIBUTING.md`, section "Publicação".
