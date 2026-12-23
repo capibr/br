@@ -65,7 +65,7 @@ jobs:
         steps:
             - name: Run Release Please
               id: release
-              uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
+              uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
               with:
                   token: ${{ secrets.GITHUB_TOKEN }}
                   config-file: release-please-config.json
@@ -285,7 +285,7 @@ jobs:
                   persist-credentials: false
 
             - name: Setup Python
-              uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+              uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
               with:
                   python-version: '3.13'
 
