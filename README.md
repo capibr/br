@@ -3,7 +3,8 @@
 <h1 align="center">Capibr br</h1>
 
 <p align="center">
-  Validação, formatação e geração de documentos brasileiros, com a mesma API em TypeScript, PHP, Python e Java.
+  Validação, formatação e geração de documentos brasileiros, com a mesma API em TypeScript, PHP,
+  Python e Java.
 </p>
 
 <p align="center">
@@ -20,10 +21,8 @@ linguagem dá **a mesma resposta para a mesma entrada**, conferida por um conjun
 compartilhado em [`spec/`](spec/).
 
 **Documentação completa: [capibr.github.io](https://capibr.github.io)** (cada pacote tem a
-sua página: [CPF](https://capibr.github.io/bibliotecas/cpf),
-[CNPJ](https://capibr.github.io/bibliotecas/cnpj),
-[PIX](https://capibr.github.io/bibliotecas/pix) e
-[IE](https://capibr.github.io/bibliotecas/ie)).
+sua página em [capibr.github.io/bibliotecas](https://capibr.github.io/bibliotecas), como a do
+[CPF](https://capibr.github.io/bibliotecas/cpf)).
 
 ## Pacotes
 
@@ -58,9 +57,8 @@ sua página: [CPF](https://capibr.github.io/bibliotecas/cpf),
 | core             | [`@capibr/core`](packages/js/core) (Node 22+)                         | [`capibr/core`](packages/php/core) (8.3+)                         | [`capibr-core`](packages/python/core) (3.10+)                         | [`capibr-core`](packages/java/core) (17+)                         | pré-lançamento | Base comum: códigos de motivo, resultado, classe base, aleatórios                                |
 
 Pré-lançamento quer dizer que a API ainda pode mudar antes da versão 1.0. Os próximos documentos
-entram como pacotes novos, sempre em TypeScript e PHP; as versões em Python e em Java já cobrem
-todos os documentos da tabela (a `cli` existe só em JavaScript, e o `faker`, só em JavaScript e
-PHP).
+entram como pacotes novos, em todas as linguagens; hoje as quatro cobrem todos os documentos da
+tabela (a `cli` existe só em JavaScript, e o `faker`, só em JavaScript e PHP).
 
 ## Início rápido
 
@@ -116,7 +114,9 @@ result.reason  # ReasonCode.BAD_CHECK_DIGIT, igual a 'bad_check_digit'
 **Java**
 
 ```java
+import io.github.capibr.core.ValidationResult;
 import io.github.capibr.cpf.Cpf;
+
 
 Cpf.isValid("529.982.247-25"); // true
 Cpf.format("52998224725");     // "529.982.247-25"
@@ -143,7 +143,8 @@ O [`@capibr/cli`](packages/js/cli) traz os comandos `validar`, `formatar`, `limp
 
 ## O resultado de uma validação
 
-`validate()` devolve o mesmo formato em todas as linguagens (em Python, `result.to_dict()` dá exatamente as chaves do TypeScript; em Java, `result.toMap()`):
+`validate()` devolve o mesmo formato em todas as linguagens (em Python, `result.to_dict()` dá
+exatamente as chaves do TypeScript; em Java, `result.toMap()`):
 
 | Campo        | O que traz                                                       |
 | ------------ | ---------------------------------------------------------------- |
@@ -176,12 +177,13 @@ Os códigos de `reason`, na ordem de [`spec/schema/reasons.json`](spec/schema/re
 | `denied`          | O valor está numa lista de bloqueio passada por você                            |
 
 Quando mais de um motivo caberia, a resposta é a mesma em todas as linguagens: as listas que você
-passa vêm antes de tudo (um valor na lista de permissão é sempre válido, e um na lista de
-bloqueio é sempre `denied`), e depois cada documento faz as próprias verificações e devolve a
-primeira que falhar. Nem todo documento usa todos os códigos. No CPF, qualquer caractere que não é dígito é
-descartado antes da validação, então `invalid_format` só aparece para uma entrada que não é
-texto (`null`, número ou objeto no JavaScript, `None` no Python, `null` no Java). No CNPJ, no PIX, na placa, no CNS, no boleto, no Pix
-copia e cola, na chave de acesso, no telefone e no RG, `invalid_format` também marca caracteres ou
+passa vêm antes de tudo (um valor na lista de permissão é sempre válido, e um na lista de bloqueio é
+sempre `denied`), e depois cada documento faz as próprias verificações e devolve a primeira que
+falhar. Nem todo documento usa todos os códigos. No CPF, qualquer caractere que não é dígito é
+descartado antes da validação, então `invalid_format` só aparece para uma entrada que não é texto
+(`null`, número ou objeto no JavaScript, `None` no Python, `null` no Java; no PHP, o parâmetro
+`string` já recusa o que não é texto). No CNPJ, no PIX, na placa, no CNS, no boleto, no Pix copia
+e cola, na chave de acesso, no telefone e no RG, `invalid_format` também marca caracteres ou
 formatos que o documento não aceita.
 
 Os códigos são feitos para o seu código tratar e para servir de chave de tradução: nunca mudam
@@ -195,17 +197,15 @@ uma: se é válida, o motivo, o valor normalizado, o valor formatado e os metada
 arquivo é descrito por [`spec/schema/document.schema.json`](spec/schema/document.schema.json).
 Os pacotes que respondem mais do que `validate()` (boleto, Pix copia e cola, chave de acesso,
 feriados, dias úteis, extenso, DDD, telefone, RG, conta bancária, gerador e faker) têm um
-schema próprio,
-`spec/schema/<pacote>.schema.json`, apontado pelo `$schema` do arquivo de casos.
+schema próprio, `spec/schema/<pacote>.schema.json`, apontado pelo `$schema` do arquivo de casos.
 
 Os testes de paridade de cada linguagem leem o mesmo arquivo
-([`parity.test.ts`](packages/js/cpf/tests/parity.test.ts) e
-[`ParityTest.php`](packages/php/cpf/tests/Unit/ParityTest.php), e o
-[`test_parity.py`](packages/python/cpf/tests/test_parity.py) e o
-[`ParityTest.java`](packages/java/cpf/src/test/java/io/github/capibr/cpf/ParityTest.java) dos
-pacotes que já existem em Python e em Java). Um caso novo entra na spec,
-nunca nos testes de uma linguagem só: assim uma linguagem não tem como divergir da outra sem o
-CI acusar.
+([`parity.test.ts`](packages/js/cpf/tests/parity.test.ts),
+[`ParityTest.php`](packages/php/cpf/tests/Unit/ParityTest.php),
+[`test_parity.py`](packages/python/cpf/tests/test_parity.py) e
+[`ParityTest.java`](packages/java/cpf/src/test/java/io/github/capibr/cpf/ParityTest.java), no caso
+do CPF). Um caso novo entra na spec, nunca nos testes de uma linguagem só: assim uma linguagem não
+tem como divergir das outras sem o CI acusar.
 
 ## Qualidade
 

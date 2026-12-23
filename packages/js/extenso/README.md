@@ -63,9 +63,9 @@ lança `TypeError`.
   (milhar, milhão...) só entra "e" quando a classe seguinte é uma centena inteira ou fica abaixo de
   cem: `mil e duzentos`, `mil e cinquenta`, `um milhão e duzentos mil`, mas
   `mil quatrocentos e nove`. As classes não levam vírgula entre si.
-- **Mil** sem "um": `mil`, `mil e um`. Milhão, bilhão, trilhão e quatrilhão são substantivos: `um
-milhão`, `dois milhões`, e na moeda `um milhão de reais` quando o valor fecha em milhões (mas
-  `um milhão e quinhentos mil reais`).
+- **Mil** sem "um": `mil`, `mil e um`. Milhão, bilhão, trilhão e quatrilhão são substantivos:
+  `um milhão`, `dois milhões`, e na moeda `um milhão de reais` quando o valor fecha em milhões
+  (mas `um milhão e quinhentos mil reais`).
 - **Feminino** (`feminino`): `uma`, `duas` e as centenas (`duzentas`) nas unidades e no milhar,
   porque mil concorda com o substantivo (`duzentas mil pessoas`); milhão e os maiores são
   masculinos (`dois milhões de pessoas`).

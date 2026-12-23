@@ -104,10 +104,10 @@ capibr validar cnpj --json < cnpjs.txt > resultado.json
 ## Mesma semente, mesmos dados
 
 `gerar --semente N` dá sempre os mesmos dados, e a primeira pessoa, empresa, veículo ou cartão
-de uma semente é o mesmo que o `@capibr/gerador` devolve com `seed: N`, em TypeScript e em PHP.
-Para que não mude com o passar dos dias, passe também `--referencia AAAA-MM-DD`. Com `--qtd`,
-os itens seguem a mesma sequência da semente. Os dados gerados são fictícios e servem só para
-testes.
+de uma semente é o mesmo que o `@capibr/gerador` devolve com `seed: N` (e o gerador das outras
+linguagens com a mesma semente). Para que não mude com o passar dos dias, passe também
+`--referencia AAAA-MM-DD`. Com `--qtd`, os itens seguem a mesma sequência da semente. Os dados
+gerados são fictícios e servem só para testes.
 
 ## Em código
 

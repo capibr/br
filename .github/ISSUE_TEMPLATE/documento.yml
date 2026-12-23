@@ -5,9 +5,10 @@ body:
     - type: markdown
       attributes:
           value: |
-              Cada documento vira um pacote nas duas linguagens, com os mesmos casos de teste em
-              `spec/`. Uma fonte oficial (Receita Federal, Denatran, Banco Central, portal do órgão
-              emissor) faz o pedido andar muito mais rápido.
+              Cada documento vira um pacote em todas as linguagens (TypeScript, PHP, Python e
+              Java), com os mesmos casos de teste em `spec/`. Uma fonte oficial (Receita Federal,
+              Senatran, Banco Central, portal do órgão emissor) faz o pedido andar muito mais
+              rápido.
 
     - type: dropdown
       id: tipo
