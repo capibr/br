@@ -5,23 +5,23 @@ declare(strict_types=1);
 namespace Capibr\Ddd;
 
 /**
- * One Código Nacional (DDD) of Anatel's numbering plan.
+ * Um Código Nacional (DDD) do plano de numeração da Anatel.
  *
- * Mirrors the TypeScript `DddInfo` shape for parity.
+ * Espelha o formato `DddInfo` do TypeScript, para paridade.
  *
  * @api
  */
 final readonly class DddInfo
 {
     /**
-     * @param string $ddd The two-digit code, e.g. '11'.
-     * @param string $uf The state (UF) the code belongs to, e.g. 'SP'.
-     * @param list<string> $ufs Every state with a municipality under the code in Anatel's
-     *                          table. Usually just $uf; '61' also covers municipalities of
-     *                          Goiás around Brasília.
-     * @param list<string> $cities Municipalities under the code, as read in Anatel's tables:
-     *                             the state capital first when the code covers it, then other
-     *                             large or regional seats. Not a full list.
+     * @param string $ddd O código de dois dígitos, por exemplo '11'.
+     * @param string $uf O estado (UF) a que o código pertence, por exemplo 'SP'.
+     * @param list<string> $ufs Todo estado com algum município sob o código na tabela da Anatel.
+     *                          Em geral só $uf; o '61' também cobre municípios de Goiás em volta
+     *                          de Brasília.
+     * @param list<string> $cities Municípios sob o código, como lidos nas tabelas da Anatel: a
+     *                             capital do estado primeiro, quando o código a cobre, depois
+     *                             outras sedes grandes ou regionais. Não é uma lista completa.
      */
     public function __construct(
         public string $ddd,
