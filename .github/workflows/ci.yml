@@ -33,7 +33,7 @@ env:
         {
         "js": { "versions": ["22", "24", "26"], "primary": "24" },
         "php": { "versions": ["8.3", "8.4", "8.5"], "primary": "8.4", "style": "8.3" },
-        "python": { "versions": ["3.10", "3.11", "3.12", "3.13"], "primary": "3.13" },
+        "python": { "versions": ["3.10", "3.11", "3.12", "3.13", "3.14"], "primary": "3.13" },
         "java": { "versions": ["17", "21", "25"], "primary": "21" }
         }
 
