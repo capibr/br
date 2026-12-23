@@ -27,7 +27,7 @@
     "packages/php/cartao": "0.1.0",
     "packages/js/cep": "0.1.0",
     "packages/php/cep": "0.1.0",
-    "packages/js/boleto": "0.1.0",
+    "packages/js/boleto": "0.1.1",
     "packages/php/boleto": "0.1.0",
     "packages/js/pix-copia-e-cola": "0.1.0",
     "packages/php/pix-copia-e-cola": "0.1.0",
