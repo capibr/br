@@ -1,0 +1,78 @@
+{
+    "name": "@capibr/dias-uteis",
+    "version": "0.1.0",
+    "description": "Dias úteis no Brasil: confere, soma e conta dias úteis considerando feriados nacionais, estaduais e pontos facultativos.",
+    "license": "MIT",
+    "author": {
+        "name": "Felipe Sauer",
+        "url": "https://github.com/felipesauer"
+    },
+    "homepage": "https://capibr.github.io/bibliotecas/dias-uteis",
+    "bugs": {
+        "url": "https://github.com/capibr/br/issues"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/capibr/br",
+        "directory": "packages/js/dias-uteis"
+    },
+    "funding": {
+        "type": "github",
+        "url": "https://github.com/sponsors/felipesauer"
+    },
+    "type": "module",
+    "sideEffects": false,
+    "files": [
+        "dist"
+    ],
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
+        },
+        "./package.json": "./package.json"
+    },
+    "keywords": [
+        "capibr",
+        "dias úteis",
+        "dia útil",
+        "business days",
+        "feriados",
+        "holidays",
+        "brasil",
+        "brazil",
+        "prazos",
+        "deadlines",
+        "calendário",
+        "calendar",
+        "workdays",
+        "typescript"
+    ],
+    "scripts": {
+        "build": "tsc",
+        "test": "vitest run",
+        "test:coverage": "vitest run --coverage",
+        "test:parity": "vitest run tests/parity.test.ts",
+        "test:mutation": "stryker run",
+        "typecheck": "tsc --noEmit",
+        "lint": "eslint src/ tests/"
+    },
+    "engines": {
+        "node": ">=22"
+    },
+    "publishConfig": {
+        "access": "public"
+    },
+    "dependencies": {
+        "@capibr/feriados": "^0.1.0"
+    },
+    "devDependencies": {
+        "@stryker-mutator/core": "^10.1.1",
+        "@stryker-mutator/vitest-runner": "^10.1.1",
+        "@vitest/coverage-v8": "^4.1.12",
+        "typescript": "^7.0.2",
+        "vitest": "^4.1.2"
+    }
+}

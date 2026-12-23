@@ -1,0 +1,70 @@
+<?php
+
+declare(strict_types=1);
+
+use Capibr\DiasUteis\DiasUteis;
+
+/*
+ * Cross-language parity: spec/dias-uteis.json at the repository root is read by this file and
+ * by packages/js/dias-uteis/tests/parity.test.ts. Add or change cases only in that JSON.
+ */
+
+/**
+ * Walks up from $start to the nearest spec/$file, so the test works from any copy of the
+ * package (Infection runs it from a temporary directory).
+ */
+function diasUteisSpecPath(string $start, string $file): string
+{
+    $dir = $start;
+    while (!is_file($dir . '/spec/' . $file)) {
+        $parent = dirname($dir);
+        if ($parent === $dir) {
+            throw new RuntimeException("spec/{$file} not found above {$start}");
+        }
+        $dir = $parent;
+    }
+
+    return $dir . '/spec/' . $file;
+}
+
+/** @param array{date?: string, start?: string, end?: string, amount?: int, uf?: string, optional?: bool} $a */
+function diasUteisRun(string $function, array $a): mixed
+{
+    $uf = $a['uf'] ?? null;
+    $optional = $a['optional'] ?? false;
+
+    return match ($function) {
+        'isBusinessDay' => DiasUteis::isBusinessDay($a['date'] ?? '', $uf, $optional),
+        'addBusinessDays' => DiasUteis::addBusinessDays($a['date'] ?? '', $a['amount'] ?? 0, $uf, $optional),
+        'businessDaysBetween' => DiasUteis::businessDaysBetween($a['start'] ?? '', $a['end'] ?? '', $uf, $optional),
+        'nextBusinessDay' => DiasUteis::nextBusinessDay($a['date'] ?? '', $uf, $optional),
+        default => throw new LogicException("Unknown function {$function}"),
+    };
+}
+
+/**
+ * @var array{
+ *     document: string,
+ *     cases: list<array{function: string, args: array{date?: string, start?: string, end?: string, amount?: int, uf?: string, optional?: bool}, expected?: mixed, error?: bool}>,
+ * } $spec
+ */
+$spec = json_decode((string) file_get_contents(diasUteisSpecPath(__DIR__, 'dias-uteis.json')), true, 512, JSON_THROW_ON_ERROR);
+
+describe('Parity: spec/dias-uteis.json, same answers in PHP and TypeScript', function () use ($spec) {
+    it('is the dias-uteis spec', function () use ($spec) {
+        expect($spec['document'])->toBe('dias-uteis')
+            ->and(count($spec['cases']))->toBeGreaterThanOrEqual(30);
+    });
+
+    foreach ($spec['cases'] as $i => $case) {
+        $name = sprintf('case %d %s %s', $i, $case['function'], json_encode($case['args'], JSON_THROW_ON_ERROR));
+
+        it($name, function () use ($case) {
+            if (($case['error'] ?? false) === true) {
+                expect(fn () => diasUteisRun($case['function'], $case['args']))->toThrow(Exception::class);
+            } else {
+                expect(diasUteisRun($case['function'], $case['args']))->toBe($case['expected']);
+            }
+        });
+    }
+});
