@@ -9,13 +9,13 @@ import {
 } from '@capibr/core';
 import { all as allDdds, info as dddInfo, type DddInfo } from '@capibr/ddd';
 import { SHORT_CODES } from './short-codes.js';
-import type { TelefoneInfo, TelefoneType } from './types.js';
+import type { PhoneInfo, PhoneType } from './types.js';
 
 /**
  * Séries dos códigos não geográficos (Código Não Geográfico, 10 dígitos discados depois do
  * prefixo nacional 0), Resolução Anatel 749/2022, art. 18.
  */
-const NON_GEOGRAPHIC: ReadonlyMap<string, TelefoneType> = new Map<string, TelefoneType>([
+const NON_GEOGRAPHIC: ReadonlyMap<string, PhoneType> = new Map<string, PhoneType>([
     ['300', 'shared_cost'],
     ['303', 'shared_cost'],
     ['500', 'donation'],
@@ -31,7 +31,7 @@ const NON_GEOGRAPHIC: ReadonlyMap<string, TelefoneType> = new Map<string, Telefo
  * A entrada pode trazer o código do país (`+55`), o prefixo nacional `0`, um código de
  * seleção de prestadora (`0 21 11 ...`), espaços em branco ASCII, pontos, hífens e parênteses.
  */
-export class Telefone extends AbstractValidatableDocument {
+export class Phone extends AbstractValidatableDocument {
     protected documentName(): string {
         return 'phone';
     }
@@ -48,18 +48,18 @@ export class Telefone extends AbstractValidatableDocument {
      * @param formatted Quando `true`, devolve a forma nacional ({@link format}).
      * @throws {@link ValidationException} (motivo `unknown_uf`) Quando `ddd` não é um Código
      *   Nacional em vigor.
-     * @throws RangeError Quando `type` não é um {@link TelefoneType}.
+     * @throws RangeError Quando `type` não é um {@link PhoneType}.
      */
     static generate(
-        type: TelefoneType = 'mobile',
+        type: PhoneType = 'mobile',
         ddd: string | number | null = null,
         formatted = false,
     ): string {
-        const value = Telefone.draw(type, ddd);
-        return formatted ? new Telefone(value).format() : value;
+        const value = Phone.draw(type, ddd);
+        return formatted ? new Phone(value).format() : value;
     }
 
-    private static draw(type: TelefoneType, ddd: string | number | null): string {
+    private static draw(type: PhoneType, ddd: string | number | null): string {
         const shortCodes = [...SHORT_CODES].filter(([, t]) => t === type).map(([code]) => code);
         if (shortCodes.length > 0) {
             return shortCodes[randomInt(0, shortCodes.length - 1)] as string;
@@ -74,7 +74,7 @@ export class Telefone extends AbstractValidatableDocument {
             throw new RangeError(`telefone: unknown type ${JSON.stringify(type)}`);
         }
 
-        const area = Telefone.areaCode(ddd);
+        const area = Phone.areaCode(ddd);
         if (type === 'mobile') {
             return `${area}9${randomDigits(8)}`;
         }
@@ -114,7 +114,7 @@ export class Telefone extends AbstractValidatableDocument {
         if (/^0[1-9]{2}\d{10,11}$/.test(s)) {
             return s.slice(3);
         }
-        if (/^0\d{10,11}$/.test(s) && !Telefone.isNonGeographic(s)) {
+        if (/^0\d{10,11}$/.test(s) && !Phone.isNonGeographic(s)) {
             return s.slice(1);
         }
         return s;
@@ -139,7 +139,7 @@ export class Telefone extends AbstractValidatableDocument {
 
         // Um número que ainda começa com 0 só pode ser não geográfico (art. 18).
         if (n.startsWith('0')) {
-            return Telefone.isNonGeographic(n) ? null : ReasonCode.WrongLength;
+            return Phone.isNonGeographic(n) ? null : ReasonCode.WrongLength;
         }
 
         // Código de área + código de usuário de 8 dígitos começando com 2 a 6 (art. 11), ou +
@@ -157,15 +157,13 @@ export class Telefone extends AbstractValidatableDocument {
 
     /** Tipo de um número válido e o estado do código de área, quando ele tem um. */
     protected extractMeta(normalized: string): DocumentMeta {
-        const type = Telefone.typeOf(normalized);
+        const type = Phone.typeOf(normalized);
         // Um número válido com código de área tem um em vigor, então info() não é null aqui.
-        const uf = Telefone.hasAreaCode(type)
-            ? (dddInfo(normalized.slice(0, 2)) as DddInfo).uf
-            : null;
+        const uf = Phone.hasAreaCode(type) ? (dddInfo(normalized.slice(0, 2)) as DddInfo).uf : null;
         return documentMeta({ type, uf });
     }
 
-    private static hasAreaCode(type: TelefoneType): boolean {
+    private static hasAreaCode(type: PhoneType): boolean {
         return type === 'landline' || type === 'mobile' || type === 'satellite';
     }
 
@@ -174,7 +172,7 @@ export class Telefone extends AbstractValidatableDocument {
      * geográfica nas posições 2 a 4: o código de usuário começa com 2 a 9, e toda série tem um 0
      * no meio.
      */
-    private static typeOf(n: string): TelefoneType {
+    private static typeOf(n: string): PhoneType {
         return (
             SHORT_CODES.get(n) ??
             NON_GEOGRAPHIC.get(n.slice(1, 4)) ??
@@ -186,15 +184,15 @@ export class Telefone extends AbstractValidatableDocument {
      * Tipo, código de área e estado de um número válido; `null` quando o número não é válido ou
      * foi aceito só pela lista de permissão (que não prova nada sobre o formato).
      */
-    info(): TelefoneInfo | null {
+    info(): PhoneInfo | null {
         const { meta, normalized } = this.validate();
         if (meta === null) {
             return null;
         }
-        const type = meta.type as TelefoneType;
+        const type = meta.type as PhoneType;
         return {
             type,
-            ddd: Telefone.hasAreaCode(type) ? normalized.slice(0, 2) : null,
+            ddd: Phone.hasAreaCode(type) ? normalized.slice(0, 2) : null,
             uf: meta.uf,
         };
     }

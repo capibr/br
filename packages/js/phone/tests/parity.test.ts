@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, it, expect } from 'vitest';
 import { documentMeta } from '@capibr/core';
 import { format, formatE164, info, strip, validate } from '../src/functions.js';
-import type { TelefoneInfo } from '../src/types.js';
+import type { PhoneInfo } from '../src/types.js';
 
 interface SpecCase {
     input: string;
@@ -13,7 +13,7 @@ interface SpecCase {
     normalized: string;
     formatted: string;
     e164: string;
-    info?: TelefoneInfo;
+    info?: PhoneInfo;
 }
 
 /**
