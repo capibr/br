@@ -6,19 +6,64 @@
     "bump-minor-pre-major": true,
     "bump-patch-for-minor-pre-major": true,
     "changelog-sections": [
-        { "type": "feat", "section": "Novidades" },
-        { "type": "fix", "section": "Correções" },
-        { "type": "perf", "section": "Desempenho" },
-        { "type": "revert", "section": "Reversões" },
-        { "type": "docs", "section": "Documentação", "hidden": true },
-        { "type": "style", "section": "Estilo", "hidden": true },
-        { "type": "chore", "section": "Manutenção", "hidden": true },
-        { "type": "refactor", "section": "Refatoração", "hidden": true },
-        { "type": "test", "section": "Testes", "hidden": true },
-        { "type": "build", "section": "Build", "hidden": true },
-        { "type": "ci", "section": "CI", "hidden": true }
+        {
+            "type": "feat",
+            "section": "Novidades"
+        },
+        {
+            "type": "fix",
+            "section": "Corre\u00e7\u00f5es"
+        },
+        {
+            "type": "perf",
+            "section": "Desempenho"
+        },
+        {
+            "type": "revert",
+            "section": "Revers\u00f5es"
+        },
+        {
+            "type": "docs",
+            "section": "Documenta\u00e7\u00e3o",
+            "hidden": true
+        },
+        {
+            "type": "style",
+            "section": "Estilo",
+            "hidden": true
+        },
+        {
+            "type": "chore",
+            "section": "Manuten\u00e7\u00e3o",
+            "hidden": true
+        },
+        {
+            "type": "refactor",
+            "section": "Refatora\u00e7\u00e3o",
+            "hidden": true
+        },
+        {
+            "type": "test",
+            "section": "Testes",
+            "hidden": true
+        },
+        {
+            "type": "build",
+            "section": "Build",
+            "hidden": true
+        },
+        {
+            "type": "ci",
+            "section": "CI",
+            "hidden": true
+        }
     ],
-    "plugins": [{ "type": "node-workspace", "merge": false }],
+    "plugins": [
+        {
+            "type": "node-workspace",
+            "merge": false
+        }
+    ],
     "packages": {
         "packages/js/core": {
             "release-type": "node",
@@ -75,6 +120,20 @@
             "package-name": "capibr/pix",
             "changelog-path": "CHANGELOG.md",
             "exclude-paths": ["packages/php/pix/tests"]
+        },
+        "packages/js/ie": {
+            "release-type": "node",
+            "component": "ie",
+            "package-name": "@capibr/ie",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/js/ie/tests"]
+        },
+        "packages/php/ie": {
+            "release-type": "php",
+            "component": "php-ie",
+            "package-name": "capibr/ie",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/php/ie/tests"]
         }
     }
 }

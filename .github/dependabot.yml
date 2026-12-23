@@ -38,6 +38,7 @@ updates:
           - /packages/php/cpf
           - /packages/php/cnpj
           - /packages/php/pix
+          - /packages/php/ie
       schedule:
           interval: weekly
           day: monday
