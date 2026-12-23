@@ -49,55 +49,93 @@ npm run build          # compila na ordem do package.json, a começar pelo core
 (cd packages/php/certidao && composer install)
 (cd packages/php/cartao && composer install)
 (cd packages/php/cep && composer install)
+(cd packages/php/boleto && composer install)
+(cd packages/php/pix-copia-e-cola && composer install)
+(cd packages/php/chave-nfe && composer install)
+(cd packages/php/feriados && composer install)
+(cd packages/php/dias-uteis && composer install)
+(cd packages/php/extenso && composer install)
+(cd packages/php/ddd && composer install)
+(cd packages/php/telefone && composer install)
+(cd packages/php/rg && composer install)
 ```
 
 ## Estrutura
 
 ```text
 packages/
-  js/core             @capibr/core            base comum em TypeScript
-  js/cpf              @capibr/cpf             CPF em TypeScript
-  js/cnpj             @capibr/cnpj            CNPJ (numérico e alfanumérico) em TypeScript
-  js/pix              @capibr/pix             chaves PIX em TypeScript
-  js/ie               @capibr/ie              Inscrição Estadual em TypeScript
-  js/cnh              @capibr/cnh             número de registro da CNH em TypeScript
-  js/renavam          @capibr/renavam         RENAVAM em TypeScript
-  js/placa            @capibr/placa           placas (Mercosul e padrão antigo) em TypeScript
-  js/pis              @capibr/pis             PIS/PASEP/NIT em TypeScript
-  js/cns              @capibr/cns             CNS (cartão do SUS) em TypeScript
-  js/titulo-eleitor   @capibr/titulo-eleitor  título de eleitor em TypeScript
-  js/certidao         @capibr/certidao        matrícula das certidões do registro civil em TypeScript
-  js/cartao           @capibr/cartao          número de cartão de pagamento em TypeScript
-  js/cep              @capibr/cep             CEP em TypeScript
-  php/core            capibr/core             base comum em PHP
-  php/cpf             capibr/cpf              CPF em PHP
-  php/cnpj            capibr/cnpj             CNPJ (numérico e alfanumérico) em PHP
-  php/pix             capibr/pix              chaves PIX em PHP
-  php/ie              capibr/ie               Inscrição Estadual em PHP
-  php/cnh             capibr/cnh              número de registro da CNH em PHP
-  php/renavam         capibr/renavam          RENAVAM em PHP
-  php/placa           capibr/placa            placas (Mercosul e padrão antigo) em PHP
-  php/pis             capibr/pis              PIS/PASEP/NIT em PHP
-  php/cns             capibr/cns              CNS (cartão do SUS) em PHP
-  php/titulo-eleitor  capibr/titulo-eleitor   título de eleitor em PHP
-  php/certidao        capibr/certidao         matrícula das certidões do registro civil em PHP
-  php/cartao          capibr/cartao           número de cartão de pagamento em PHP
-  php/cep             capibr/cep              CEP em PHP
+  js/core               @capibr/core              base comum em TypeScript
+  js/cpf                @capibr/cpf               CPF em TypeScript
+  js/cnpj               @capibr/cnpj              CNPJ (numérico e alfanumérico) em TypeScript
+  js/pix                @capibr/pix               chaves PIX em TypeScript
+  js/ie                 @capibr/ie                Inscrição Estadual em TypeScript
+  js/cnh                @capibr/cnh               número de registro da CNH em TypeScript
+  js/renavam            @capibr/renavam           RENAVAM em TypeScript
+  js/placa              @capibr/placa             placas (Mercosul e padrão antigo) em TypeScript
+  js/pis                @capibr/pis               PIS/PASEP/NIT em TypeScript
+  js/cns                @capibr/cns               CNS (cartão do SUS) em TypeScript
+  js/titulo-eleitor     @capibr/titulo-eleitor    título de eleitor em TypeScript
+  js/certidao           @capibr/certidao          matrícula das certidões do registro civil em TypeScript
+  js/cartao             @capibr/cartao            número de cartão de pagamento em TypeScript
+  js/cep                @capibr/cep               CEP em TypeScript
+  js/boleto             @capibr/boleto            boletos (linha digitável e código de barras) em TypeScript
+  js/pix-copia-e-cola   @capibr/pix-copia-e-cola  Pix copia e cola (BR Code) em TypeScript
+  js/chave-nfe          @capibr/chave-nfe         chave de acesso da NF-e e afins em TypeScript
+  js/feriados           @capibr/feriados          feriados nacionais e estaduais em TypeScript
+  js/dias-uteis         @capibr/dias-uteis        dias úteis em TypeScript
+  js/extenso            @capibr/extenso           números e valores por extenso em TypeScript
+  js/ddd                @capibr/ddd               códigos DDD em TypeScript
+  js/telefone           @capibr/telefone          telefones em TypeScript
+  js/rg                 @capibr/rg                RG e CIN em TypeScript
+  php/core              capibr/core               base comum em PHP
+  php/cpf               capibr/cpf                CPF em PHP
+  php/cnpj              capibr/cnpj               CNPJ (numérico e alfanumérico) em PHP
+  php/pix               capibr/pix                chaves PIX em PHP
+  php/ie                capibr/ie                 Inscrição Estadual em PHP
+  php/cnh               capibr/cnh                número de registro da CNH em PHP
+  php/renavam           capibr/renavam            RENAVAM em PHP
+  php/placa             capibr/placa              placas (Mercosul e padrão antigo) em PHP
+  php/pis               capibr/pis                PIS/PASEP/NIT em PHP
+  php/cns               capibr/cns                CNS (cartão do SUS) em PHP
+  php/titulo-eleitor    capibr/titulo-eleitor     título de eleitor em PHP
+  php/certidao          capibr/certidao           matrícula das certidões do registro civil em PHP
+  php/cartao            capibr/cartao             número de cartão de pagamento em PHP
+  php/cep               capibr/cep                CEP em PHP
+  php/boleto            capibr/boleto             boletos (linha digitável e código de barras) em PHP
+  php/pix-copia-e-cola  capibr/pix-copia-e-cola   Pix copia e cola (BR Code) em PHP
+  php/chave-nfe         capibr/chave-nfe          chave de acesso da NF-e e afins em PHP
+  php/feriados          capibr/feriados           feriados nacionais e estaduais em PHP
+  php/dias-uteis        capibr/dias-uteis         dias úteis em PHP
+  php/extenso           capibr/extenso            números e valores por extenso em PHP
+  php/ddd               capibr/ddd                códigos DDD em PHP
+  php/telefone          capibr/telefone           telefones em PHP
+  php/rg                capibr/rg                 RG e CIN em PHP
 spec/
-  cpf.json                                    casos do CPF, lidos pelas duas linguagens
-  cnpj.json                                   casos do CNPJ
-  pix.json                                    casos das chaves PIX
-  ie.json                                     casos da IE, com o estado de cada um
-  cnh.json                                    casos da CNH
-  renavam.json                                casos do RENAVAM
-  placa.json                                  casos das placas
-  pis.json                                    casos do PIS/PASEP
-  cns.json                                    casos do CNS
-  titulo-eleitor.json                         casos do título de eleitor
-  certidao.json                               casos da matrícula das certidões
-  cartao.json                                 casos do cartão de pagamento
-  cep.json                                    casos do CEP
-  schema/                                     formato dos arquivos da spec e a lista de motivos
+  cpf.json                                        casos do CPF, lidos pelas duas linguagens
+  cnpj.json                                       casos do CNPJ
+  pix.json                                        casos das chaves PIX
+  ie.json                                         casos da IE, com o estado de cada um
+  cnh.json                                        casos da CNH
+  renavam.json                                    casos do RENAVAM
+  placa.json                                      casos das placas
+  pis.json                                        casos do PIS/PASEP
+  cns.json                                        casos do CNS
+  titulo-eleitor.json                             casos do título de eleitor
+  certidao.json                                   casos da matrícula das certidões
+  cartao.json                                     casos do cartão de pagamento
+  cep.json                                        casos do CEP
+  boleto.json                                     casos do boleto
+  pix-copia-e-cola.json                           casos do Pix copia e cola
+  chave-nfe.json                                  casos da chave de acesso
+  feriados.json                                   feriados esperados por ano e UF
+  dias-uteis.json                                 casos dos dias úteis
+  extenso.json                                    casos do extenso
+  ddd.json                                        casos dos códigos DDD
+  telefone.json                                   casos do telefone
+  rg.json                                         casos do RG e da CIN
+  schema/                                         formato dos arquivos da spec (document.schema.json e
+                                                  um <pacote>.schema.json para os pacotes acima que
+                                                  respondem mais do que validate()) e a lista de motivos
 ```
 
 ## Antes de abrir o pull request
@@ -143,9 +181,11 @@ e o Infection.
    parênteses. O CI confere.
 7. **Idioma**: código, comentários e o `AGENTS.md` em inglês; READMEs e documentos para quem
    usa os pacotes em português.
-8. **Dependências**: um pacote de documento depende só do `core`. A exceção é o `pix`, que
-   junta outros documentos e depende também do `cpf` e do `cnpj`. Ferramentas ficam em
-   `devDependencies` e `require-dev`.
+8. **Dependências**: um pacote de documento depende só do `core`. As exceções são os pacotes
+   que se apoiam em outros: o `pix` e a `chave-nfe` dependem também do `cpf` e do `cnpj`, o
+   `pix-copia-e-cola` do `pix`, o `telefone` do `ddd` e o `rg` do `cpf`; o `dias-uteis` depende
+   só do `feriados`, e o `feriados` e o `extenso` não dependem de nenhum pacote. Ferramentas
+   ficam em `devDependencies` e `require-dev`.
 
 ## Adicionar um documento novo
 
@@ -172,8 +212,9 @@ O CPF é o modelo. Para um documento `<doc>`:
 
 - Commits e títulos de pull request seguem [Conventional Commits](https://www.conventionalcommits.org/pt-br/)
   com um escopo da lista em `commitlint.config.js`: `core`, `cpf`, `cnpj`, `pix`, `ie`, `cnh`,
-  `renavam`, `placa`, `pis`, `cns`, `titulo-eleitor`, `certidao`, `cartao`, `cep`, `js`, `php`,
-  `ci`, `deps`, `docs` ou `spec`. Exemplos: `feat(cpf): ...`, `fix(core): ...`, `docs: ...`.
+  `renavam`, `placa`, `pis`, `cns`, `titulo-eleitor`, `certidao`, `cartao`, `cep`, `boleto`,
+  `pix-copia-e-cola`, `chave-nfe`, `feriados`, `dias-uteis`, `extenso`, `ddd`, `telefone`, `rg`,
+  `js`, `php`, `ci`, `deps`, `docs` ou `spec`. Exemplos: `feat(cpf): ...`, `fix(core): ...`, `docs: ...`.
 - O merge é sempre squash, então o título do pull request vira o commit na `main` e decide a
   próxima versão: `feat` sobe a versão, `fix` e `perf` também; `docs`, `test`, `ci` e `chore`
   não geram versão. Uma mudança que quebra a API leva `!` (`feat(cpf)!: ...`).
@@ -203,7 +244,9 @@ Antes de 1.0, uma mudança que quebra a API sobe a versão menor (0.1.x para 0.2
 O trusted publishing é configurado no npm, não aqui. Para cada pacote (`@capibr/core`,
 `@capibr/cpf`, `@capibr/cnpj`, `@capibr/pix`, `@capibr/ie`, `@capibr/cnh`, `@capibr/renavam`,
 `@capibr/placa`, `@capibr/pis`, `@capibr/cns`, `@capibr/titulo-eleitor`, `@capibr/certidao`,
-`@capibr/cartao` e `@capibr/cep`):
+`@capibr/cartao`, `@capibr/cep`, `@capibr/boleto`, `@capibr/pix-copia-e-cola`, `@capibr/chave-nfe`,
+`@capibr/feriados`, `@capibr/dias-uteis`, `@capibr/extenso`, `@capibr/ddd`, `@capibr/telefone`
+e `@capibr/rg`):
 
 1. **Primeira publicação**: o npm só deixa configurar o trusted publisher num pacote que já
    existe. Se o pacote ainda não está no npm, publique a versão 0.1.0 à mão, com a sua conta
@@ -225,6 +268,15 @@ O trusted publishing é configurado no npm, não aqui. Para cada pacote (`@capib
     (cd packages/js/certidao && npm publish --access public)
     (cd packages/js/cartao && npm publish --access public)
     (cd packages/js/cep && npm publish --access public)
+    (cd packages/js/boleto && npm publish --access public)
+    (cd packages/js/pix-copia-e-cola && npm publish --access public)
+    (cd packages/js/chave-nfe && npm publish --access public)
+    (cd packages/js/feriados && npm publish --access public)
+    (cd packages/js/dias-uteis && npm publish --access public)
+    (cd packages/js/extenso && npm publish --access public)
+    (cd packages/js/ddd && npm publish --access public)
+    (cd packages/js/telefone && npm publish --access public)
+    (cd packages/js/rg && npm publish --access public)
     ```
 
 2. **Trusted publisher**: em npmjs.com, abra o pacote, **Settings**, **Trusted publishing**,

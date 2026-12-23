@@ -1,0 +1,87 @@
+{
+    "name": "@capibr/chave-nfe",
+    "version": "0.1.0",
+    "description": "Validação, formatação, leitura e geração da chave de acesso de 44 posições da NF-e, NFC-e, CT-e, MDF-e e outros documentos fiscais eletrônicos.",
+    "license": "MIT",
+    "author": {
+        "name": "Felipe Sauer",
+        "url": "https://github.com/felipesauer"
+    },
+    "homepage": "https://capibr.github.io/bibliotecas/chave-nfe",
+    "bugs": {
+        "url": "https://github.com/capibr/br/issues"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/capibr/br",
+        "directory": "packages/js/chave-nfe"
+    },
+    "funding": {
+        "type": "github",
+        "url": "https://github.com/sponsors/felipesauer"
+    },
+    "type": "module",
+    "sideEffects": false,
+    "files": [
+        "dist"
+    ],
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
+        },
+        "./package.json": "./package.json"
+    },
+    "keywords": [
+        "capibr",
+        "chave de acesso",
+        "access key",
+        "nf-e",
+        "nfe",
+        "nfc-e",
+        "nfce",
+        "ct-e",
+        "cte",
+        "mdf-e",
+        "mdfe",
+        "documento fiscal eletrônico",
+        "electronic invoice",
+        "cnpj alfanumérico",
+        "brasil",
+        "brazil",
+        "validação",
+        "validation",
+        "dígito verificador",
+        "check digit",
+        "typescript"
+    ],
+    "scripts": {
+        "build": "tsc",
+        "test": "vitest run",
+        "test:coverage": "vitest run --coverage",
+        "test:parity": "vitest run tests/parity.test.ts",
+        "test:mutation": "stryker run",
+        "typecheck": "tsc --noEmit",
+        "lint": "eslint src/ tests/"
+    },
+    "engines": {
+        "node": ">=22"
+    },
+    "publishConfig": {
+        "access": "public"
+    },
+    "dependencies": {
+        "@capibr/core": "^0.1.0",
+        "@capibr/cnpj": "^0.1.0",
+        "@capibr/cpf": "^0.1.0"
+    },
+    "devDependencies": {
+        "@stryker-mutator/core": "^10.1.1",
+        "@stryker-mutator/vitest-runner": "^10.1.1",
+        "@vitest/coverage-v8": "^4.1.12",
+        "typescript": "^7.0.2",
+        "vitest": "^4.1.2"
+    }
+}

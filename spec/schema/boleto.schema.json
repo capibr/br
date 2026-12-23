@@ -1,0 +1,179 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://github.com/capibr/spec/schema/boleto.schema.json",
+    "title": "Test cases for boletos (bancário and arrecadação), with what parse() returns",
+    "type": "object",
+    "required": ["document", "description", "cases"],
+    "additionalProperties": false,
+    "properties": {
+        "$schema": {
+            "type": "string"
+        },
+        "document": {
+            "const": "boleto"
+        },
+        "description": {
+            "type": "string",
+            "minLength": 1
+        },
+        "cases": {
+            "type": "array",
+            "minItems": 30,
+            "items": {
+                "type": "object",
+                "required": ["input", "valid"],
+                "additionalProperties": false,
+                "properties": {
+                    "input": {
+                        "type": "string"
+                    },
+                    "valid": {
+                        "type": "boolean"
+                    },
+                    "reason": {
+                        "enum": [
+                            "invalid_format",
+                            "wrong_length",
+                            "bad_check_digit",
+                            "unknown_uf",
+                            "known_invalid",
+                            "denied"
+                        ]
+                    },
+                    "normalized": {
+                        "type": "string",
+                        "description": "What validate() returns as normalized and strip() returns."
+                    },
+                    "formatted": {
+                        "type": "string",
+                        "description": "What format() returns."
+                    },
+                    "meta": {
+                        "type": ["object", "null"],
+                        "description": "Metadata of a valid case. A field left out here is expected to be null; an invalid case always has null metadata.",
+                        "additionalProperties": false,
+                        "properties": {
+                            "uf": {
+                                "type": ["string", "null"]
+                            },
+                            "type": {
+                                "type": ["string", "null"]
+                            },
+                            "brand": {
+                                "type": ["string", "null"]
+                            },
+                            "keyType": {
+                                "type": ["string", "null"]
+                            },
+                            "isMatriz": {
+                                "type": ["boolean", "null"]
+                            },
+                            "isAlphanumeric": {
+                                "type": ["boolean", "null"]
+                            },
+                            "pattern": {
+                                "type": ["string", "null"]
+                            }
+                        }
+                    },
+                    "details": {
+                        "description": "What parse() returns: the decoded fields of a valid value, null for an invalid one.",
+                        "oneOf": [
+                            {
+                                "type": "null"
+                            },
+                            {
+                                "type": "object",
+                                "required": [
+                                    "type",
+                                    "barcode",
+                                    "linhaDigitavel",
+                                    "bankCode",
+                                    "currencyCode",
+                                    "dueFactor",
+                                    "dueDate",
+                                    "amountInCents",
+                                    "segment",
+                                    "segmentName",
+                                    "valueIdentifier",
+                                    "freeField"
+                                ],
+                                "additionalProperties": false,
+                                "properties": {
+                                    "type": {
+                                        "enum": ["bancario", "arrecadacao"]
+                                    },
+                                    "barcode": {
+                                        "type": "string",
+                                        "pattern": "^\\d{44}$"
+                                    },
+                                    "linhaDigitavel": {
+                                        "type": "string",
+                                        "pattern": "^(\\d{47}|\\d{48})$"
+                                    },
+                                    "bankCode": {
+                                        "type": ["string", "null"],
+                                        "pattern": "^\\d{3}$"
+                                    },
+                                    "currencyCode": {
+                                        "type": ["string", "null"],
+                                        "pattern": "^\\d$"
+                                    },
+                                    "dueFactor": {
+                                        "type": ["integer", "null"],
+                                        "minimum": 0,
+                                        "maximum": 9999
+                                    },
+                                    "dueDate": {
+                                        "type": ["string", "null"],
+                                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                                    },
+                                    "amountInCents": {
+                                        "type": ["integer", "null"],
+                                        "minimum": 0
+                                    },
+                                    "segment": {
+                                        "type": ["integer", "null"]
+                                    },
+                                    "segmentName": {
+                                        "type": ["string", "null"]
+                                    },
+                                    "valueIdentifier": {
+                                        "type": ["integer", "null"]
+                                    },
+                                    "freeField": {
+                                        "type": ["string", "null"],
+                                        "pattern": "^\\d{25}$"
+                                    }
+                                }
+                            }
+                        ]
+                    }
+                },
+                "if": {
+                    "properties": {
+                        "valid": {
+                            "const": true
+                        }
+                    }
+                },
+                "then": {
+                    "not": {
+                        "required": ["reason"]
+                    }
+                },
+                "else": {
+                    "required": ["reason"],
+                    "not": {
+                        "required": ["meta"]
+                    },
+                    "properties": {
+                        "details": {
+                            "type": "null"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

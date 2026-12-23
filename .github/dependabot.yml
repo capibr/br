@@ -48,6 +48,15 @@ updates:
           - /packages/php/certidao
           - /packages/php/cartao
           - /packages/php/cep
+          - /packages/php/boleto
+          - /packages/php/pix-copia-e-cola
+          - /packages/php/chave-nfe
+          - /packages/php/feriados
+          - /packages/php/dias-uteis
+          - /packages/php/extenso
+          - /packages/php/ddd
+          - /packages/php/telefone
+          - /packages/php/rg
       schedule:
           interval: weekly
           day: monday

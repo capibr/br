@@ -30,6 +30,15 @@ body:
               - certidao
               - cartao
               - cep
+              - boleto
+              - pix-copia-e-cola
+              - chave-nfe
+              - feriados
+              - dias-uteis
+              - extenso
+              - ddd
+              - telefone
+              - rg
               - core
               - Outro (diga abaixo)
       validations:

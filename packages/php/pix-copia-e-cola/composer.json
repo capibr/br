@@ -1,0 +1,126 @@
+{
+    "name": "capibr/pix-copia-e-cola",
+    "description": "Leitura, validação e geração do Pix copia e cola (BR Code): campos, chave, valor, txid e CRC16.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "capibr",
+        "pix",
+        "pix copia e cola",
+        "br code",
+        "brcode",
+        "qr code pix",
+        "emv",
+        "emv qrcps",
+        "crc16",
+        "banco central",
+        "brasil",
+        "brazil",
+        "validação",
+        "validation",
+        "parser",
+        "gerador de pix",
+        "pix generator",
+        "php"
+    ],
+    "homepage": "https://capibr.github.io/bibliotecas/pix-copia-e-cola",
+    "authors": [
+        {
+            "name": "Felipe Sauer",
+            "homepage": "https://github.com/felipesauer",
+            "role": "Developer"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/capibr/br/issues",
+        "source": "https://github.com/capibr/br/tree/main/packages/php/pix-copia-e-cola",
+        "docs": "https://capibr.github.io/bibliotecas/pix-copia-e-cola",
+        "security": "https://github.com/capibr/br/security/policy"
+    },
+    "funding": [
+        {
+            "type": "github",
+            "url": "https://github.com/sponsors/felipesauer"
+        }
+    ],
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../core",
+            "options": {
+                "symlink": true,
+                "versions": {
+                    "capibr/core": "0.1.0"
+                }
+            }
+        },
+        {
+            "type": "path",
+            "url": "../cpf",
+            "options": {
+                "symlink": true,
+                "versions": {
+                    "capibr/cpf": "0.1.0"
+                }
+            }
+        },
+        {
+            "type": "path",
+            "url": "../cnpj",
+            "options": {
+                "symlink": true,
+                "versions": {
+                    "capibr/cnpj": "0.1.0"
+                }
+            }
+        },
+        {
+            "type": "path",
+            "url": "../pix",
+            "options": {
+                "symlink": true,
+                "versions": {
+                    "capibr/pix": "0.1.0"
+                }
+            }
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "capibr/core": "^0.1",
+        "capibr/pix": "^0.1"
+    },
+    "require-dev": {
+        "pestphp/pest": "^3.0",
+        "phpstan/phpstan": "^2.0",
+        "friendsofphp/php-cs-fixer": "^3.0",
+        "infection/infection": "^0.32.6"
+    },
+    "autoload": {
+        "psr-4": {
+            "Capibr\\PixCopiaECola\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Capibr\\PixCopiaECola\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "pest --coverage --strict-coverage --min=100",
+        "test:coverage": "php -d pcov.enabled=1 vendor/bin/pest --coverage --strict-coverage --min=100",
+        "test:mutation": "bash scripts/mutation.sh",
+        "test:parity": "pest tests/Unit/ParityTest.php",
+        "analyse": "phpstan analyse",
+        "format": "php-cs-fixer fix",
+        "format:check": "php-cs-fixer fix --dry-run --diff"
+    },
+    "minimum-stability": "alpha",
+    "prefer-stable": true,
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true,
+            "infection/extension-installer": true
+        }
+    }
+}

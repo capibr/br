@@ -14,9 +14,10 @@
 </p>
 
 Os pacotes de documentos da organização [Capibr](https://github.com/capibr): ferramentas
-abertas para resolver coisas do Brasil. Tudo roda offline, sem dependências de produção além da
-própria base (`core`), e cada linguagem dá **a mesma resposta para a mesma entrada**, conferida
-por um conjunto de casos compartilhado em [`spec/`](spec/).
+abertas para resolver coisas do Brasil. Tudo roda offline, sem dependências de produção além dos
+próprios pacotes daqui (a base `core` e, em alguns, outro pacote, como o `cpf`), e cada
+linguagem dá **a mesma resposta para a mesma entrada**, conferida por um conjunto de casos
+compartilhado em [`spec/`](spec/).
 
 **Documentação completa: [capibr.github.io](https://capibr.github.io)** (cada pacote tem a
 sua página: [CPF](https://capibr.github.io/bibliotecas/cpf),
@@ -26,22 +27,31 @@ sua página: [CPF](https://capibr.github.io/bibliotecas/cpf),
 
 ## Pacotes
 
-| Pacote         | TypeScript / JavaScript                                           | PHP                                                           | Status         | O que faz                                                                |
-| -------------- | ----------------------------------------------------------------- | ------------------------------------------------------------- | -------------- | ------------------------------------------------------------------------ |
-| cpf            | [`@capibr/cpf`](packages/js/cpf) (Node 22+)                       | [`capibr/cpf`](packages/php/cpf) (8.3+)                       | pré-lançamento | Valida, formata e gera CPF, e informa a região fiscal                    |
-| cnpj           | [`@capibr/cnpj`](packages/js/cnpj) (Node 22+)                     | [`capibr/cnpj`](packages/php/cnpj) (8.3+)                     | pré-lançamento | Valida, formata e gera CNPJ, numérico e alfanumérico (julho de 2026)     |
-| pix            | [`@capibr/pix`](packages/js/pix) (Node 22+)                       | [`capibr/pix`](packages/php/pix) (8.3+)                       | pré-lançamento | Valida e gera chaves PIX (CPF, CNPJ, e-mail, telefone, aleatória)        |
-| ie             | [`@capibr/ie`](packages/js/ie) (Node 22+)                         | [`capibr/ie`](packages/php/ie) (8.3+)                         | pré-lançamento | Valida e gera Inscrição Estadual dos 27 estados                          |
-| cnh            | [`@capibr/cnh`](packages/js/cnh) (Node 22+)                       | [`capibr/cnh`](packages/php/cnh) (8.3+)                       | pré-lançamento | Valida e gera o número de registro da CNH                                |
-| renavam        | [`@capibr/renavam`](packages/js/renavam) (Node 22+)               | [`capibr/renavam`](packages/php/renavam) (8.3+)               | pré-lançamento | Valida e gera RENAVAM                                                    |
-| placa          | [`@capibr/placa`](packages/js/placa) (Node 22+)                   | [`capibr/placa`](packages/php/placa) (8.3+)                   | pré-lançamento | Valida, formata e gera placas, no padrão Mercosul e no antigo            |
-| pis            | [`@capibr/pis`](packages/js/pis) (Node 22+)                       | [`capibr/pis`](packages/php/pis) (8.3+)                       | pré-lançamento | Valida, formata e gera PIS/PASEP (também NIT e NIS)                      |
-| cns            | [`@capibr/cns`](packages/js/cns) (Node 22+)                       | [`capibr/cns`](packages/php/cns) (8.3+)                       | pré-lançamento | Valida, formata e gera CNS (cartão do SUS), definitivo e provisório      |
-| titulo-eleitor | [`@capibr/titulo-eleitor`](packages/js/titulo-eleitor) (Node 22+) | [`capibr/titulo-eleitor`](packages/php/titulo-eleitor) (8.3+) | pré-lançamento | Valida e gera título de eleitor                                          |
-| certidao       | [`@capibr/certidao`](packages/js/certidao) (Node 22+)             | [`capibr/certidao`](packages/php/certidao) (8.3+)             | pré-lançamento | Valida e gera a matrícula das certidões de nascimento, casamento e óbito |
-| cartao         | [`@capibr/cartao`](packages/js/cartao) (Node 22+)                 | [`capibr/cartao`](packages/php/cartao) (8.3+)                 | pré-lançamento | Valida, formata e gera número de cartão (Luhn) e detecta a bandeira      |
-| cep            | [`@capibr/cep`](packages/js/cep) (Node 22+)                       | [`capibr/cep`](packages/php/cep) (8.3+)                       | pré-lançamento | Valida, formata e gera CEP (só o formato, sem consultar faixas)          |
-| core           | [`@capibr/core`](packages/js/core) (Node 22+)                     | [`capibr/core`](packages/php/core) (8.3+)                     | pré-lançamento | Base comum: códigos de motivo, resultado, classe base, aleatórios        |
+| Pacote           | TypeScript / JavaScript                                               | PHP                                                               | Status         | O que faz                                                                                        |
+| ---------------- | --------------------------------------------------------------------- | ----------------------------------------------------------------- | -------------- | ------------------------------------------------------------------------------------------------ |
+| cpf              | [`@capibr/cpf`](packages/js/cpf) (Node 22+)                           | [`capibr/cpf`](packages/php/cpf) (8.3+)                           | pré-lançamento | Valida, formata e gera CPF, e informa a região fiscal                                            |
+| cnpj             | [`@capibr/cnpj`](packages/js/cnpj) (Node 22+)                         | [`capibr/cnpj`](packages/php/cnpj) (8.3+)                         | pré-lançamento | Valida, formata e gera CNPJ, numérico e alfanumérico (julho de 2026)                             |
+| pix              | [`@capibr/pix`](packages/js/pix) (Node 22+)                           | [`capibr/pix`](packages/php/pix) (8.3+)                           | pré-lançamento | Valida e gera chaves PIX (CPF, CNPJ, e-mail, telefone, aleatória)                                |
+| ie               | [`@capibr/ie`](packages/js/ie) (Node 22+)                             | [`capibr/ie`](packages/php/ie) (8.3+)                             | pré-lançamento | Valida e gera Inscrição Estadual dos 27 estados                                                  |
+| cnh              | [`@capibr/cnh`](packages/js/cnh) (Node 22+)                           | [`capibr/cnh`](packages/php/cnh) (8.3+)                           | pré-lançamento | Valida e gera o número de registro da CNH                                                        |
+| renavam          | [`@capibr/renavam`](packages/js/renavam) (Node 22+)                   | [`capibr/renavam`](packages/php/renavam) (8.3+)                   | pré-lançamento | Valida e gera RENAVAM                                                                            |
+| placa            | [`@capibr/placa`](packages/js/placa) (Node 22+)                       | [`capibr/placa`](packages/php/placa) (8.3+)                       | pré-lançamento | Valida, formata e gera placas, no padrão Mercosul e no antigo                                    |
+| pis              | [`@capibr/pis`](packages/js/pis) (Node 22+)                           | [`capibr/pis`](packages/php/pis) (8.3+)                           | pré-lançamento | Valida, formata e gera PIS/PASEP (também NIT e NIS)                                              |
+| cns              | [`@capibr/cns`](packages/js/cns) (Node 22+)                           | [`capibr/cns`](packages/php/cns) (8.3+)                           | pré-lançamento | Valida, formata e gera CNS (cartão do SUS), definitivo e provisório                              |
+| titulo-eleitor   | [`@capibr/titulo-eleitor`](packages/js/titulo-eleitor) (Node 22+)     | [`capibr/titulo-eleitor`](packages/php/titulo-eleitor) (8.3+)     | pré-lançamento | Valida e gera título de eleitor                                                                  |
+| certidao         | [`@capibr/certidao`](packages/js/certidao) (Node 22+)                 | [`capibr/certidao`](packages/php/certidao) (8.3+)                 | pré-lançamento | Valida e gera a matrícula das certidões de nascimento, casamento e óbito                         |
+| cartao           | [`@capibr/cartao`](packages/js/cartao) (Node 22+)                     | [`capibr/cartao`](packages/php/cartao) (8.3+)                     | pré-lançamento | Valida, formata e gera número de cartão (Luhn) e detecta a bandeira                              |
+| cep              | [`@capibr/cep`](packages/js/cep) (Node 22+)                           | [`capibr/cep`](packages/php/cep) (8.3+)                           | pré-lançamento | Valida, formata e gera CEP (só o formato, sem consultar faixas)                                  |
+| boleto           | [`@capibr/boleto`](packages/js/boleto) (Node 22+)                     | [`capibr/boleto`](packages/php/boleto) (8.3+)                     | pré-lançamento | Valida, converte e gera boletos (linha digitável e código de barras), com vencimento e valor     |
+| pix-copia-e-cola | [`@capibr/pix-copia-e-cola`](packages/js/pix-copia-e-cola) (Node 22+) | [`capibr/pix-copia-e-cola`](packages/php/pix-copia-e-cola) (8.3+) | pré-lançamento | Lê, valida e gera o Pix copia e cola (BR Code), com chave, valor, txid e CRC16                   |
+| chave-nfe        | [`@capibr/chave-nfe`](packages/js/chave-nfe) (Node 22+)               | [`capibr/chave-nfe`](packages/php/chave-nfe) (8.3+)               | pré-lançamento | Valida, formata, lê e gera a chave de acesso de 44 posições da NF-e, NFC-e, CT-e e outros        |
+| feriados         | [`@capibr/feriados`](packages/js/feriados) (Node 22+)                 | [`capibr/feriados`](packages/php/feriados) (8.3+)                 | pré-lançamento | Feriados nacionais e estaduais e pontos facultativos federais, de 1950 em diante                 |
+| dias-uteis       | [`@capibr/dias-uteis`](packages/js/dias-uteis) (Node 22+)             | [`capibr/dias-uteis`](packages/php/dias-uteis) (8.3+)             | pré-lançamento | Confere, soma e conta dias úteis, considerando os feriados nacionais e estaduais                 |
+| extenso          | [`@capibr/extenso`](packages/js/extenso) (Node 22+)                   | [`capibr/extenso`](packages/php/extenso) (8.3+)                   | pré-lançamento | Números, valores em reais e ordinais por extenso                                                 |
+| ddd              | [`@capibr/ddd`](packages/js/ddd) (Node 22+)                           | [`capibr/ddd`](packages/php/ddd) (8.3+)                           | pré-lançamento | Códigos DDD da Anatel, com a UF e as principais cidades de cada um                               |
+| telefone         | [`@capibr/telefone`](packages/js/telefone) (Node 22+)                 | [`capibr/telefone`](packages/php/telefone) (8.3+)                 | pré-lançamento | Valida, formata e gera telefones (fixo, celular, 0800, utilidade pública) pelas regras da Anatel |
+| rg               | [`@capibr/rg`](packages/js/rg) (Node 22+)                             | [`capibr/rg`](packages/php/rg) (8.3+)                             | pré-lançamento | Valida, formata e gera RG pelo formato e a CIN (Carteira de Identidade Nacional) pelo CPF        |
+| core             | [`@capibr/core`](packages/js/core) (Node 22+)                         | [`capibr/core`](packages/php/core) (8.3+)                         | pré-lançamento | Base comum: códigos de motivo, resultado, classe base, aleatórios                                |
 
 Pré-lançamento quer dizer que a API ainda pode mudar antes da versão 1.0. Os próximos documentos
 entram como pacotes novos, sempre nas duas linguagens.
@@ -93,8 +103,15 @@ $result->reason?->value; // 'bad_check_digit'
 
 Em `meta`, o CPF traz a região fiscal (`uf`), o CNPJ diz se é matriz (`isMatriz`) e se é
 alfanumérico (`isAlphanumeric`), o PIX traz o tipo da chave (`keyType`), a placa traz o padrão
-(`pattern`: `mercosul` ou `old`), o CNS e a certidão trazem o tipo (`type`) e o cartão traz a
-bandeira (`brand`). Os outros campos vêm `null`.
+(`pattern`: `mercosul` ou `old`), o CNS e a certidão trazem o tipo (`type`), o cartão traz a
+bandeira (`brand`), o boleto traz o tipo (`type`: `bancario` ou `arrecadacao`), o Pix copia e
+cola traz o tipo do código (`type`) e o da chave (`keyType`), a chave de acesso traz a UF
+(`uf`), o modelo (`type`) e se é alfanumérica (`isAlphanumeric`), o telefone traz o tipo
+(`type`) e a UF (`uf`) e o RG traz a UF (`uf`) e se é RG ou CIN (`type`). Os outros campos vêm
+`null`.
+
+`feriados`, `dias-uteis`, `extenso` e `ddd` não validam um documento, então não têm
+`validate()`: cada um tem a própria API, descrita no README do pacote.
 
 Os códigos de `reason`, na ordem de [`spec/schema/reasons.json`](spec/schema/reasons.json):
 
@@ -112,8 +129,9 @@ passa vêm antes de tudo (um valor na lista de permissão é sempre válido, e u
 bloqueio é sempre `denied`), e depois cada documento faz as próprias verificações e devolve a
 primeira que falhar. Nem todo documento usa todos os códigos. No CPF, qualquer caractere que não é dígito é
 descartado antes da validação, então `invalid_format` só aparece no JavaScript, para uma entrada
-que não é string (`null`, número, objeto). No CNPJ, no PIX, na placa e no CNS, `invalid_format`
-também marca caracteres ou formatos que o documento não aceita.
+que não é string (`null`, número, objeto). No CNPJ, no PIX, na placa, no CNS, no boleto, no Pix
+copia e cola, na chave de acesso, no telefone e no RG, `invalid_format` também marca caracteres ou
+formatos que o documento não aceita.
 
 Os códigos são feitos para o seu código tratar e para servir de chave de tradução: nunca mudam
 de nome.
@@ -124,6 +142,9 @@ de nome.
 (`spec/cpf.json`, `spec/cnpj.json`, `spec/pix.json`) com entradas e o que se espera de cada
 uma: se é válida, o motivo, o valor normalizado, o valor formatado e os metadados. O formato do
 arquivo é descrito por [`spec/schema/document.schema.json`](spec/schema/document.schema.json).
+Os pacotes que respondem mais do que `validate()` (boleto, Pix copia e cola, chave de acesso,
+feriados, dias úteis, extenso, DDD, telefone e RG) têm um schema próprio,
+`spec/schema/<pacote>.schema.json`, apontado pelo `$schema` do arquivo de casos.
 
 Os testes de paridade de cada linguagem leem o mesmo arquivo
 ([`parity.test.ts`](packages/js/cpf/tests/parity.test.ts) e

@@ -1,0 +1,245 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://github.com/capibr/spec/schema/pix-copia-e-cola.schema.json",
+    "title": "Test cases for the PIX copia e cola (BR Code), with what parse() and build() return",
+    "type": "object",
+    "required": ["document", "description", "cases"],
+    "additionalProperties": false,
+    "properties": {
+        "$schema": {
+            "type": "string"
+        },
+        "document": {
+            "const": "pix-copia-e-cola"
+        },
+        "description": {
+            "type": "string",
+            "minLength": 1
+        },
+        "cases": {
+            "type": "array",
+            "minItems": 30,
+            "items": {
+                "type": "object",
+                "required": ["input", "valid"],
+                "additionalProperties": false,
+                "properties": {
+                    "input": {
+                        "type": "string"
+                    },
+                    "valid": {
+                        "type": "boolean"
+                    },
+                    "reason": {
+                        "enum": [
+                            "invalid_format",
+                            "wrong_length",
+                            "bad_check_digit",
+                            "unknown_uf",
+                            "known_invalid",
+                            "denied"
+                        ]
+                    },
+                    "normalized": {
+                        "type": "string",
+                        "description": "What validate() returns as normalized and strip() returns."
+                    },
+                    "formatted": {
+                        "type": "string",
+                        "description": "What format() returns."
+                    },
+                    "meta": {
+                        "type": ["object", "null"],
+                        "description": "Metadata of a valid case. A field left out here is expected to be null; an invalid case always has null metadata.",
+                        "additionalProperties": false,
+                        "properties": {
+                            "uf": {
+                                "type": ["string", "null"]
+                            },
+                            "type": {
+                                "type": ["string", "null"]
+                            },
+                            "brand": {
+                                "type": ["string", "null"]
+                            },
+                            "keyType": {
+                                "type": ["string", "null"]
+                            },
+                            "isMatriz": {
+                                "type": ["boolean", "null"]
+                            },
+                            "isAlphanumeric": {
+                                "type": ["boolean", "null"]
+                            },
+                            "pattern": {
+                                "type": ["string", "null"]
+                            }
+                        }
+                    },
+                    "details": {
+                        "description": "What parse() returns: the decoded fields of a valid value, null for an invalid one.",
+                        "oneOf": [
+                            {
+                                "type": "null"
+                            },
+                            {
+                                "type": "object",
+                                "required": [
+                                    "type",
+                                    "pointOfInitiationMethod",
+                                    "key",
+                                    "keyType",
+                                    "url",
+                                    "infoAdicional",
+                                    "fss",
+                                    "merchantCategoryCode",
+                                    "transactionCurrency",
+                                    "amount",
+                                    "countryCode",
+                                    "merchantName",
+                                    "merchantCity",
+                                    "postalCode",
+                                    "txid",
+                                    "crc"
+                                ],
+                                "additionalProperties": false,
+                                "properties": {
+                                    "type": {
+                                        "enum": ["static", "dynamic"]
+                                    },
+                                    "pointOfInitiationMethod": {
+                                        "enum": ["11", "12", null]
+                                    },
+                                    "key": {
+                                        "type": ["string", "null"]
+                                    },
+                                    "keyType": {
+                                        "enum": ["cpf", "cnpj", "email", "phone", "evp", null]
+                                    },
+                                    "url": {
+                                        "type": ["string", "null"]
+                                    },
+                                    "infoAdicional": {
+                                        "type": ["string", "null"]
+                                    },
+                                    "fss": {
+                                        "type": ["string", "null"]
+                                    },
+                                    "merchantCategoryCode": {
+                                        "type": "string"
+                                    },
+                                    "transactionCurrency": {
+                                        "type": "string"
+                                    },
+                                    "amount": {
+                                        "type": ["string", "null"]
+                                    },
+                                    "countryCode": {
+                                        "type": "string"
+                                    },
+                                    "merchantName": {
+                                        "type": "string"
+                                    },
+                                    "merchantCity": {
+                                        "type": "string"
+                                    },
+                                    "postalCode": {
+                                        "type": ["string", "null"]
+                                    },
+                                    "txid": {
+                                        "type": ["string", "null"]
+                                    },
+                                    "crc": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        ]
+                    }
+                },
+                "if": {
+                    "properties": {
+                        "valid": {
+                            "const": true
+                        }
+                    }
+                },
+                "then": {
+                    "not": {
+                        "required": ["reason"]
+                    }
+                },
+                "else": {
+                    "required": ["reason"],
+                    "not": {
+                        "required": ["meta"]
+                    },
+                    "properties": {
+                        "details": {
+                            "type": "null"
+                        }
+                    }
+                }
+            }
+        },
+        "buildCases": {
+            "type": "array",
+            "description": "build() cases: options (TypeScript object, PHP named arguments) and the code it returns, or error when it throws.",
+            "items": {
+                "type": "object",
+                "required": ["options"],
+                "additionalProperties": false,
+                "properties": {
+                    "options": {
+                        "type": "object",
+                        "required": ["key", "merchantName", "merchantCity"],
+                        "additionalProperties": false,
+                        "properties": {
+                            "key": {
+                                "type": "string"
+                            },
+                            "merchantName": {
+                                "type": "string"
+                            },
+                            "merchantCity": {
+                                "type": "string"
+                            },
+                            "amountInCents": {
+                                "type": "integer"
+                            },
+                            "txid": {
+                                "type": "string"
+                            },
+                            "infoAdicional": {
+                                "type": "string"
+                            },
+                            "postalCode": {
+                                "type": "string"
+                            },
+                            "merchantCategoryCode": {
+                                "type": "string"
+                            },
+                            "unique": {
+                                "type": "boolean"
+                            }
+                        }
+                    },
+                    "output": {
+                        "type": "string"
+                    },
+                    "error": {
+                        "const": true
+                    }
+                },
+                "oneOf": [
+                    {
+                        "required": ["output"]
+                    },
+                    {
+                        "required": ["error"]
+                    }
+                ]
+            }
+        }
+    }
+}
