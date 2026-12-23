@@ -4,7 +4,10 @@
     "type": "module",
     "description": "Monorepo tooling for the Capibr br packages",
     "workspaces": [
-        "packages/js/*"
+        "packages/js/core",
+        "packages/js/cpf",
+        "packages/js/cnpj",
+        "packages/js/pix"
     ],
     "scripts": {
         "build": "npm run build --workspaces",
