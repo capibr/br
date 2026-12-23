@@ -289,7 +289,10 @@ public final class Cnpj extends AbstractValidatableDocument {
         return value.chars().anyMatch(c -> c > '9');
     }
 
-    /** True when every character of {@code value} is the same (000..., 111..., and so on). */
+    /**
+     * Verdadeiro quando todo caractere de {@code value} é o mesmo (000..., 111... e assim por
+     * diante).
+     */
     private static boolean isRepeated(String value) {
         return value.chars().distinct().count() == 1;
     }
