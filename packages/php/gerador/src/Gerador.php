@@ -244,8 +244,9 @@ final class Gerador
     /**
      * Roda $fn com todo sorteio dos geradores da Capibr tirado da sequência de $seed, para que a
      * mesma semente dê os mesmos dados em todas as linguagens. A fonte de números de
-     * {@see Random} é trocada enquanto $fn roda e devolvida depois, mesmo quando $fn lança
-     * exceção (uma fonte que um teste definiu por Random::useSource() não é devolvida).
+     * {@see Random} é trocada enquanto $fn roda e a que havia antes volta depois, mesmo quando
+     * $fn lança exceção (inclusive a de `CapibrProvider::withFaker()` ou a que um teste
+     * instalou com Random::useSource()).
      *
      * @template T
      *

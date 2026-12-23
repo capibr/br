@@ -378,6 +378,16 @@ describe('Gerador::withSeed()', function () {
         expect(Random::randomInt(0, 4294967295))->not->toBe($second);
     });
 
+    it('puts back a source installed outside it, as TypeScript puts back Math.random', function () {
+        Random::useSource(static fn (int $min, int $max): int => $max);
+        Gerador::withSeed(5, static fn (): int => Random::randomInt(0, 9));
+        expect(Random::randomInt(0, 9))->toBe(9);
+        expect(fn () => Gerador::withSeed(5, static function (): never {
+            throw new RuntimeException('boom');
+        }))->toThrow(RuntimeException::class, 'boom');
+        expect(Random::randomInt(0, 7))->toBe(7);
+    });
+
     it('lets a seeded call inside go on with the outer sequence afterwards', function () {
         $outer = Gerador::withSeed(9, static fn (): array => [
             Gerador::cartao()->toArray(),

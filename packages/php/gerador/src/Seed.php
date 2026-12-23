@@ -20,9 +20,6 @@ final class Seed
     /** O maior inteiro que uma semente pode ser: além dele, um número JavaScript perde dígitos. */
     public const MAX = 9007199254740991;
 
-    /** A fonte instalada pelo {@see run()} mais interno em andamento, se houver. */
-    private static ?\Closure $current = null;
-
     /**
      * Mulberry32: devolve a closure que produz o próximo número de 32 bits sem sinal da
      * sequência iniciada por $seed (tomada módulo 2^32).
@@ -44,7 +41,9 @@ final class Seed
 
     /**
      * Roda $fn com todo sorteio de {@see Random::randomInt()} tirado da sequência de $seed e
-     * restaura a fonte que havia antes (a de uma execução externa, ou nenhuma).
+     * restaura a fonte que havia antes (a de uma execução externa, a de
+     * `CapibrProvider::withFaker()`, a que um teste instalou, ou nenhuma), como o TypeScript
+     * restaura o `Math.random` que encontrou.
      *
      * @template T
      *
@@ -66,15 +65,28 @@ final class Seed
         // com Math.random() sendo o próximo número dividido por 2^32.
         $source = static fn (int $min, int $max): int => $min + (int) floor($next() / 4294967296 * ($max - $min + 1));
 
-        $previous = self::$current;
-        self::$current = $source;
+        $previous = self::installedSource();
         Random::useSource($source);
         try {
             return $fn();
         } finally {
-            self::$current = $previous;
             Random::useSource($previous);
         }
+    }
+
+    /**
+     * A fonte que {@see Random::useSource()} instalou por último, ou null quando os sorteios vêm
+     * de random_int(). O core não a expõe, então ela é lida por reflexão, como o
+     * capibr/faker-provider faz.
+     *
+     * @return (\Closure(int, int): int)|null
+     */
+    private static function installedSource(): ?\Closure
+    {
+        /** @var (\Closure(int, int): int)|null $source */
+        $source = (new \ReflectionProperty(Random::class, 'source'))->getValue();
+
+        return $source;
     }
 
     /** Multiplicação de 32 bits módulo 2^32, sem estourar um inteiro de 64 bits. */
