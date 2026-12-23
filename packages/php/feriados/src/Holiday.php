@@ -11,7 +11,7 @@ use DateTimeImmutable;
  *
  * @api
  */
-final class Holiday
+final readonly class Holiday
 {
     /**
      * @param string $date A data de calendário, Y-m-d.
@@ -19,11 +19,11 @@ final class Holiday
      * @param string $law O fundamento legal, como a fonte oficial o nomeia.
      */
     public function __construct(
-        public readonly string $date,
-        public readonly string $name,
-        public readonly HolidayType $type,
-        public readonly ?string $uf,
-        public readonly string $law,
+        public string $date,
+        public string $name,
+        public HolidayType $type,
+        public ?string $uf,
+        public string $law,
     ) {
     }
 
