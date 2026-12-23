@@ -11,15 +11,16 @@ use Capibr\Core\Contracts\ValidationResult;
 use Capibr\Core\Support\Random;
 
 /**
- * Validates Brazilian CNPJ (Cadastro Nacional da Pessoa Jurídica) numbers.
+ * Valida números de CNPJ (Cadastro Nacional da Pessoa Jurídica).
  *
- * Accepts the numeric CNPJ and the alphanumeric CNPJ that Receita Federal issues from
- * July 2026: the first 12 positions may be digits or letters A-Z, the last two (the
- * check digits) are always digits. Both use the same Mod-11 algorithm, with each
- * character valued at its ASCII code minus 48 ('0'-'9' are 0-9, 'A'-'Z' are 17-42).
+ * Aceita o CNPJ numérico e o CNPJ alfanumérico que a Receita Federal emite a partir de
+ * julho de 2026: as 12 primeiras posições podem ser dígitos ou letras A-Z e as duas
+ * últimas (os dígitos verificadores) são sempre dígitos. Os dois usam o mesmo algoritmo
+ * de módulo 11, com cada caractere valendo seu código ASCII menos 48 ('0'-'9' valem
+ * 0-9, 'A'-'Z' valem 17-42).
  *
- * Use it as an object (`(new Cnpj($value))->validate()`, with allow and deny lists)
- * or through the static shortcuts, which mirror the TypeScript helpers:
+ * Use como objeto (`(new Cnpj($value))->validate()`, com listas de permissão e de bloqueio)
+ * ou pelos atalhos estáticos, que espelham os auxiliares do TypeScript:
  *
  * | PHP                                         | TypeScript       |
  * | ------------------------------------------- | ---------------- |
@@ -33,40 +34,40 @@ use Capibr\Core\Support\Random;
  */
 final class Cnpj extends AbstractValidatableDocument
 {
-    /** Characters of the alphanumeric CNPJ body, in the order the generator draws them. */
+    /** Caracteres do corpo do CNPJ alfanumérico, na ordem em que o gerador os sorteia. */
     private const ALPHABET = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
-    /** Validates $value and returns the rich result (valid, reason, normalized, meta). */
+    /** Valida $value e devolve o resultado completo (valid, reason, normalized, meta). */
     public static function validateValue(string $value): ValidationResult
     {
         return (new self($value))->validate();
     }
 
-    /** True when $value is a valid CNPJ (numeric or alphanumeric), masked or not. */
+    /** True quando $value é um CNPJ válido (numérico ou alfanumérico), com ou sem máscara. */
     public static function isValidValue(string $value): bool
     {
         return (new self($value))->isValid();
     }
 
-    /** Applies the mask 00.000.000/0000-00 (best-effort: a value that does not fit is returned stripped). */
+    /** Aplica a máscara 00.000.000/0000-00 (melhor esforço: um valor que não cabe nela volta limpo). */
     public static function formatValue(string $value): string
     {
         return (new self($value))->format();
     }
 
-    /** Removes the separators (whitespace, '.', '/', '-') and uppercases the letters. */
+    /** Remove os separadores (espaços em branco, '.', '/', '-') e põe as letras em maiúsculas. */
     public static function stripValue(string $value): string
     {
         return (new self($value))->strip();
     }
 
     /**
-     * Generates a valid CNPJ.
+     * Gera um CNPJ válido.
      *
-     * @param bool $formatted When true, returns the masked form (00.000.000/0000-00).
-     * @param bool $alphanumeric When true, the first 12 positions are drawn from 0-9 and A-Z
-     *                           and hold at least one letter; otherwise they are digits only.
-     * @return string A number that always passes {@see validate()}.
+     * @param bool $formatted Quando true, devolve a forma com máscara (00.000.000/0000-00).
+     * @param bool $alphanumeric Quando true, as 12 primeiras posições são sorteadas entre 0-9 e A-Z
+     *                           e têm ao menos uma letra; senão, são só dígitos.
+     * @return string Um número que sempre passa em {@see validate()}.
      */
     public static function generate(bool $formatted = false, bool $alphanumeric = false): string
     {
@@ -86,9 +87,9 @@ final class Cnpj extends AbstractValidatableDocument
     }
 
     /**
-     * CNPJ keeps letters, so it cannot strip to digits only: removes the separators
-     * (ASCII whitespace, '.', '/' and '-') and uppercases ASCII letters. Any other
-     * character is kept so that validation reports it as invalid_format.
+     * O CNPJ mantém letras, então não dá para reduzi-lo a dígitos: remove os separadores
+     * (espaços em branco ASCII, '.', '/' e '-') e põe as letras ASCII em maiúsculas. Qualquer
+     * outro caractere é mantido, para que a validação o aponte como invalid_format.
      */
     protected function sanitize(string $value): string
     {
@@ -99,20 +100,21 @@ final class Cnpj extends AbstractValidatableDocument
     {
         $value = $this->sanitize($this->raw());
 
-        // A CNPJ has exactly 14 characters (strlen() counts bytes, as the TypeScript side does).
+        // Um CNPJ tem exatamente 14 caracteres (strlen() conta bytes, como faz o lado TypeScript).
         if (strlen($value) !== 14) {
             return ReasonCode::WrongLength;
         }
 
-        // The first 12 positions are [0-9A-Z]; the check digits (positions 13 and 14) are digits.
+        // As 12 primeiras posições são [0-9A-Z]; os verificadores (posições 13 e 14) são dígitos.
         $body = substr($value, 0, 12);
         $checkDigits = substr($value, 12);
         if (preg_match('/[^0-9A-Z]/', $body) === 1 || preg_match('/\D/', $checkDigits) === 1) {
             return ReasonCode::InvalidFormat;
         }
 
-        // Receita Federal reserves the 14-same-digit sequences (00.000.000/0000-00 and so on).
-        // The check digits are digits, so only an all-digit value can repeat one character.
+        // A Receita Federal reserva as sequências de 14 dígitos iguais (00.000.000/0000-00 e
+        // assim por diante). Os dígitos verificadores são dígitos, então só um valor todo
+        // numérico pode repetir um caractere.
         if (self::isRepeated($value)) {
             return ReasonCode::KnownInvalid;
         }
@@ -124,8 +126,8 @@ final class Cnpj extends AbstractValidatableDocument
     }
 
     /**
-     * Headquarters (the order number in positions 9 to 12 is 0001) and whether the
-     * number uses the alphanumeric format (any letter present).
+     * Matriz (o número de ordem, nas posições 9 a 12, é 0001) e se o número usa o
+     * formato alfanumérico (alguma letra presente).
      */
     protected function extractMeta(string $normalized): DocumentMeta
     {
@@ -135,7 +137,7 @@ final class Cnpj extends AbstractValidatableDocument
         );
     }
 
-    /** Canonical CNPJ mask: XX.XXX.XXX/XXXX-00, with letters allowed in the first 12 positions. */
+    /** Máscara canônica do CNPJ: XX.XXX.XXX/XXXX-00, com letras permitidas nas 12 primeiras posições. */
     protected function mask(string $stripped): string
     {
         return preg_replace(
@@ -145,7 +147,7 @@ final class Cnpj extends AbstractValidatableDocument
         ) ?? $stripped;
     }
 
-    /** Twelve characters drawn from 0-9 and A-Z. */
+    /** Doze caracteres sorteados entre 0-9 e A-Z. */
     private static function randomBody(): string
     {
         $body = '';
@@ -156,16 +158,16 @@ final class Cnpj extends AbstractValidatableDocument
         return $body;
     }
 
-    /** True when every character of $value is the same (000..., 111..., and so on). */
+    /** True quando todos os caracteres de $value são iguais (000..., 111... e assim por diante). */
     private static function isRepeated(string $value): bool
     {
         return count(array_unique(str_split($value))) === 1;
     }
 
     /**
-     * Mod-11 check digit over $chars. Weights run 2, 3, ..., 9 from the rightmost
-     * character and start again at 2 (for DV1 over 12 characters: 5 4 3 2 9 8 7 6 5 4 3 2).
-     * A remainder below 2 gives 0, otherwise 11 - remainder.
+     * Dígito verificador de módulo 11 sobre $chars. Os pesos vão 2, 3, ..., 9 a partir do
+     * caractere mais à direita e recomeçam em 2 (no DV1, sobre 12 caracteres: 5 4 3 2 9 8 7 6 5 4 3 2).
+     * Resto menor que 2 dá 0; senão, 11 - resto.
      */
     private static function checkDigit(string $chars): int
     {

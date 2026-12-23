@@ -6,8 +6,8 @@ use Capibr\Cnpj\Cnpj;
 use Capibr\Core\Support\Random;
 
 /**
- * Makes Random::randomInt() return $numbers in order, then fall back to random_int().
- * Returns the list of [min, max] ranges it was asked for.
+ * Faz Random::randomInt() devolver $numbers em ordem e depois voltar a random_int().
+ * Devolve a lista dos intervalos [min, max] pedidos.
  *
  * @param list<int> $numbers
  * @return ArrayObject<int, array{int, int}>
@@ -27,7 +27,7 @@ function cnpjDraw(array $numbers): ArrayObject
 }
 
 /**
- * Index of each character of $chars in 0-9A-Z.
+ * Índice de cada caractere de $chars em 0-9A-Z.
  *
  * @return list<int>
  */
