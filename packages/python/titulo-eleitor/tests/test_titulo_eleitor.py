@@ -26,7 +26,7 @@ def test_rich_result_has_no_meta() -> None:
 def test_a_check_digit_of_10_gives_0() -> None:
     assert reason("000000060400") is None  # DV1: 6 * 8 = 48, 48 % 11 = 4
     assert reason("100000000124") is None
-    assert reason("100000002720") is None  # DV2 of 10 gives 0
+    assert reason("100000002720") is None  # DV2 igual a 10 dá 0
     assert reason("000000000108") is None
 
 
