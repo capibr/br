@@ -36,11 +36,17 @@ correção sair ou de passarem os 90 dias.
 **Dentro do escopo**:
 
 - Execução de código ou injeção durante a validação ou a formatação.
-- Negação de serviço (consumo excessivo de recursos ou travamentos).
+- Negação de serviço: uma entrada que faz a validação demorar ou consumir memória fora do
+  proporcional ao tamanho dela (por exemplo, uma expressão regular com backtracking).
+- Uma entrada que faz uma linguagem dar resposta diferente da outra de um jeito que permita
+  burlar uma validação.
 - Exposição indevida de dados.
+- Problemas na cadeia de publicação (workflows, releases, pacotes publicados no npm).
 
 **Fora do escopo**:
 
-- Bugs sem impacto de segurança (resultado errado sem risco).
+- Bugs sem impacto de segurança (resultado errado sem risco): abra uma issue comum.
+- O fato de `generate()` produzir números que podem coincidir com documentos reais: ele serve
+  para dados de teste e não usa fonte criptográfica, como os READMEs avisam.
 - Pedidos de funcionalidade ou problemas de usabilidade.
 - Problemas em `devDependencies` ou `require-dev`.

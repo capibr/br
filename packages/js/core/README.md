@@ -1,19 +1,13 @@
+<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+
 # @capibr/core
 
-Base compartilhada dos pacotes Capibr para JavaScript e TypeScript. Você só precisa dela
-diretamente se for escrever um validador novo; os pacotes de documento (como
-[`@capibr/cpf`](../cpf)) já a instalam como dependência.
+Base compartilhada dos pacotes Capibr para TypeScript e JavaScript. Você só precisa dela
+diretamente para escrever um validador novo; os pacotes de documento (como
+[`@capibr/cpf`](../cpf)) já a instalam como dependência. A mesma base existe em PHP, no pacote
+[`capibr/core`](https://github.com/capibr/br/tree/main/packages/php/core).
 
-O que tem aqui:
-
-- `ReasonCode`: os códigos estáveis de motivo (`invalid_format`, `wrong_length`,
-  `bad_check_digit`, `unknown_uf`, `known_invalid`, `denied`).
-- `ValidationResult` e `DocumentMeta` (com o helper `documentMeta()`).
-- `ValidatableDocument` (contrato) e `AbstractValidatableDocument` (classe base com
-  `validate()`, `isValid()`, `validateOrFail()`, `allowList()`, `denyList()`, `raw()`,
-  `strip()` e `format()`).
-- `ValidationException`, lançada por `validateOrFail()`.
-- `randomInt()` e `randomDigits()`, usados pelos geradores de documentos de teste.
+**Documentação: [capibr.github.io](https://capibr.github.io)**
 
 ## Instalação
 
@@ -21,9 +15,13 @@ O que tem aqui:
 npm install @capibr/core
 ```
 
-Node.js 22 ou mais recente. Pacote só ESM, sem dependências.
+Node.js 22 ou mais recente. Pacote ESM com tipos incluídos e sem dependências; em CommonJS,
+`require('@capibr/core')` funciona a partir do Node.js 22.12.
 
 ## Uso
+
+Um validador estende `AbstractValidatableDocument` e implementa `doValidate()`, que devolve
+`null` quando o valor é válido ou o `ReasonCode` que se aplica:
 
 ```ts
 import { AbstractValidatableDocument, ReasonCode } from '@capibr/core';
@@ -42,9 +40,26 @@ new Placa('ABC-1234').validate();
 // { valid: false, reason: 'wrong_length', normalized: '1234', meta: null }
 ```
 
-Uma entrada que não é string (`null`, número, objeto) nunca lança erro: o resultado é
-`invalid_format`.
+A classe base cuida das listas de permissão e de bloqueio, de `isValid()`, de
+`validateOrFail()` e da montagem do resultado. Uma entrada que não é string (`null`, número,
+objeto) nunca lança erro: o resultado é `invalid_format`.
+
+## API
+
+| Exportação                       | Tipo          | O que é                                                                                                                          |
+| -------------------------------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `AbstractValidatableDocument`    | classe        | Base dos validadores: `validate()`, `isValid()`, `validateOrFail()`, `allowList()`, `denyList()`, `raw()`, `strip()`, `format()` |
+| `ValidatableDocument`            | tipo          | O contrato que a classe base implementa                                                                                          |
+| `ReasonCode`                     | objeto e tipo | Os códigos de motivo: `invalid_format`, `wrong_length`, `bad_check_digit`, `unknown_uf`, `known_invalid`, `denied`               |
+| `ValidationResult`               | tipo          | `{ valid, reason, normalized, meta }`                                                                                            |
+| `DocumentMeta`, `documentMeta()` | tipo e função | Os metadados (`uf`, `type`, `brand`, `keyType`, `isMatriz`, `isAlphanumeric`, `pattern`), sempre com todos os campos             |
+| `ValidationException`            | classe        | Lançada por `validateOrFail()`, com `document`, `reason` e `normalized`                                                          |
+| `randomInt()`, `randomDigits()`  | funções       | Aleatórios para os geradores de documentos de teste (sem fonte criptográfica)                                                    |
+
+O que uma subclasse pode sobrescrever: `doValidate()` e `documentName()` (obrigatórios),
+`extractMeta()`, `sanitize()` (por padrão tira tudo o que não é dígito) e `mask()` (por padrão
+não aplica máscara).
 
 ## Licença
 
-MIT
+[MIT](LICENSE)

@@ -1,75 +1,132 @@
-# Capibr br
+<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capibr"></p>
 
-Ferramentas abertas para resolver coisas do Brasil, com a mesma API em várias linguagens.
-Este repositório reúne os pacotes de documentos brasileiros da organização
-[Capibr](https://github.com/capibr), em TypeScript e PHP.
+<h1 align="center">Capibr br</h1>
 
-Tudo funciona offline, sem dependências de produção além da própria base (`core`), e cada
-linguagem dá a mesma resposta para a mesma entrada: os casos de teste compartilhados ficam em
-[`spec/`](spec/).
+<p align="center">
+  Validação, formatação e geração de documentos brasileiros, com a mesma API em TypeScript e PHP.
+</p>
+
+<p align="center">
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://github.com/capibr/br/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-blue" alt="Licença MIT"></a>
+  <a href="https://capibr.github.io"><img src="https://img.shields.io/badge/site-capibr.github.io-2f855a" alt="Site"></a>
+  <a href="https://www.npmjs.com/org/capibr"><img src="https://img.shields.io/badge/npm-%40capibr-cb3837?logo=npm" alt="npm @capibr"></a>
+</p>
+
+Os pacotes de documentos da organização [Capibr](https://github.com/capibr): ferramentas
+abertas para resolver coisas do Brasil. Tudo roda offline, sem dependências de produção além da
+própria base (`core`), e cada linguagem dá **a mesma resposta para a mesma entrada**, conferida
+por um conjunto de casos compartilhado em [`spec/`](spec/).
+
+**Documentação completa: [capibr.github.io](https://capibr.github.io)** (o CPF fica em
+[capibr.github.io/bibliotecas/cpf](https://capibr.github.io/bibliotecas/cpf)).
 
 ## Pacotes
 
-| Pacote | JavaScript / TypeScript                       | PHP                                       | O que faz                                                         |
-| ------ | --------------------------------------------- | ----------------------------------------- | ----------------------------------------------------------------- |
-| core   | [`@capibr/core`](packages/js/core) (Node 22+) | [`capibr/core`](packages/php/core) (8.3+) | Base comum: códigos de motivo, resultado, classe base, aleatórios |
-| cpf    | [`@capibr/cpf`](packages/js/cpf) (Node 22+)   | [`capibr/cpf`](packages/php/cpf) (8.3+)   | Valida, formata e gera CPF                                        |
+| Pacote | TypeScript / JavaScript                       | PHP                                       | Status         | O que faz                                                         |
+| ------ | --------------------------------------------- | ----------------------------------------- | -------------- | ----------------------------------------------------------------- |
+| cpf    | [`@capibr/cpf`](packages/js/cpf) (Node 22+)   | [`capibr/cpf`](packages/php/cpf) (8.3+)   | pré-lançamento | Valida, formata e gera CPF, e informa a região fiscal             |
+| core   | [`@capibr/core`](packages/js/core) (Node 22+) | [`capibr/core`](packages/php/core) (8.3+) | pré-lançamento | Base comum: códigos de motivo, resultado, classe base, aleatórios |
 
-## Instalação
+Pré-lançamento quer dizer que a API ainda pode mudar antes da versão 1.0. Os próximos documentos
+entram como pacotes novos, sempre nas duas linguagens.
+
+## Início rápido
 
 ```sh
-# JavaScript / TypeScript
-npm install @capibr/cpf
-
-# PHP
-composer require capibr/cpf
+npm install @capibr/cpf        # TypeScript / JavaScript
+composer require capibr/cpf    # PHP
 ```
 
-O pacote `core` vem junto como dependência; instale-o sozinho só para escrever um validador
-novo.
-
-## Exemplo rápido
+**TypeScript**
 
 ```ts
-import { isValid, format } from '@capibr/cpf';
+import { format, generate, isValid, validate } from '@capibr/cpf';
 
 isValid('529.982.247-25'); // true
 format('52998224725'); // '529.982.247-25'
+generate(true); // um CPF válido e com máscara, para testes
+
+validate('529.982.247-24');
+// { valid: false, reason: 'bad_check_digit', normalized: '52998224724', meta: null }
 ```
+
+**PHP**
 
 ```php
 use Capibr\Cpf\Cpf;
 
 Cpf::isValidValue('529.982.247-25'); // true
 Cpf::formatValue('52998224725');     // '529.982.247-25'
+Cpf::generate(true);                 // um CPF válido e com máscara, para testes
+
+$result = Cpf::validateValue('529.982.247-24');
+$result->valid;          // false
+$result->reason?->value; // 'bad_check_digit'
 ```
 
-Cada validação devolve um resultado com `valid`, `reason` (um código estável como
-`bad_check_digit`), `normalized` e `meta`. Os códigos de motivo e a ordem em que são
-verificados estão em [`spec/schema/reasons.json`](spec/schema/reasons.json).
+## O resultado de uma validação
 
-## Casos de teste compartilhados (`spec/`)
+`validate()` devolve o mesmo formato nas duas linguagens:
 
-[`spec/cpf.json`](spec/cpf.json) lista entradas, se cada uma é válida e, para as inválidas, o
-motivo. Os testes de paridade das duas linguagens leem esse mesmo arquivo; um caso novo entra
-ali, nunca nos testes de uma linguagem só. O formato segue
+| Campo        | O que traz                                                                   |
+| ------------ | ---------------------------------------------------------------------------- |
+| `valid`      | `true` ou `false`                                                            |
+| `reason`     | Por que é inválido, num código estável; `null` quando é válido               |
+| `normalized` | A entrada sem a máscara (`52998224725`)                                      |
+| `meta`       | O que dá para saber pelo próprio número (no CPF, a região fiscal), ou `null` |
+
+Os códigos de `reason`, na ordem de [`spec/schema/reasons.json`](spec/schema/reasons.json):
+
+| Código            | Quando                                                                   |
+| ----------------- | ------------------------------------------------------------------------ |
+| `invalid_format`  | Caracteres ou formato errados (no JavaScript, também entrada não string) |
+| `wrong_length`    | Tipo de caractere certo, quantidade errada                               |
+| `bad_check_digit` | Os dígitos verificadores não batem                                       |
+| `unknown_uf`      | O estado (UF) indicado não existe                                        |
+| `known_invalid`   | Sequência reservada que nunca é emitida (`111.111.111-11`)               |
+| `denied`          | O valor está numa lista de bloqueio passada por você                     |
+
+Quando mais de um motivo caberia, a resposta é a mesma nas duas linguagens: as listas que você
+passa vêm antes de tudo (um valor na lista de permissão é sempre válido, e um na lista de
+bloqueio é sempre `denied`), e depois cada documento faz as próprias verificações e devolve a
+primeira que falhar. Nem todo documento usa todos os códigos. No CPF, qualquer caractere que não é dígito é
+descartado antes da validação, então `invalid_format` só aparece no JavaScript, para uma entrada
+que não é string (`null`, número, objeto).
+
+Os códigos são feitos para o seu código tratar e para servir de chave de tradução: nunca mudam
+de nome.
+
+## Como a spec funciona
+
+[`spec/`](spec/) é o contrato entre as linguagens. Cada documento tem um arquivo
+(`spec/cpf.json`) com entradas e o que se espera de cada uma: se é válida, o motivo, o valor
+normalizado, o valor formatado e os metadados. O formato do arquivo é descrito por
 [`spec/schema/document.schema.json`](spec/schema/document.schema.json).
 
-## Regras do repositório
+Os testes de paridade de cada linguagem leem o mesmo arquivo
+([`parity.test.ts`](packages/js/cpf/tests/parity.test.ts) e
+[`ParityTest.php`](packages/php/cpf/tests/Unit/ParityTest.php)). Um caso novo entra na spec,
+nunca nos testes de uma linguagem só: assim uma linguagem não tem como divergir da outra sem o
+CI acusar.
 
-- **Mesmo comportamento nas duas linguagens.** Uma mudança em `packages/js/<pacote>` vai para
-  `packages/php/<pacote>` no mesmo pull request, com os casos em `spec/`.
-- **Cobertura de 100%** (linhas, branches, funções e statements) em todos os pacotes.
-- **Testes de mutação**: Stryker com limite mínimo de 90 no JavaScript e Infection com MSI
-  100 no PHP.
-- **Tipos e estilo**: TypeScript `strict` com ESLint; PHPStan nível 9 (bleeding edge) e
-  php-cs-fixer (PSR-12); Prettier em todo o repositório (4 espaços, aspas simples, 100
-  colunas).
-- **Commits e títulos de PR** em Conventional Commits, com escopo `core`, `cpf`, `js`, `php`,
-  `ci`, `deps`, `docs` ou `spec`.
+## Qualidade
 
-Os detalhes, com os comandos de cada verificação, estão em [`AGENTS.md`](AGENTS.md).
-Vulnerabilidades: veja [`SECURITY.md`](SECURITY.md).
+- Cobertura de 100% (linhas, branches, funções e statements) em todos os pacotes.
+- Testes de mutação: Stryker no TypeScript e Infection no PHP, os dois em 100% hoje.
+- TypeScript `strict` com ESLint; PHPStan nível 9 e php-cs-fixer (PSR-12).
+- CI em Node 22, 24 e 26 e em PHP 8.3, 8.4 e 8.5.
+
+## Contribuindo
+
+Contribuições são bem-vindas: correções, documentos novos, outras linguagens. Comece pelo
+[CONTRIBUTING.md](CONTRIBUTING.md), que traz o ambiente, os comandos e o passo a passo para um
+documento novo. Quem trabalha com um agente de IA encontra as regras do repositório no
+[AGENTS.md](AGENTS.md). Participar implica seguir o [Código de Conduta](CODE_OF_CONDUCT.md).
+
+Encontrou uma falha de segurança? Não abra issue pública: veja o [SECURITY.md](SECURITY.md).
+
+Se o projeto te ajuda, considere [apoiar o mantenedor](https://github.com/sponsors/felipesauer).
 
 ## Licença
 
