@@ -1,6 +1,6 @@
 /**
  * A regra de dígito verificador de cada banco suportado. Interno: as funções públicas de
- * `conta-bancaria.ts` a leem.
+ * `bank-account.ts` a leem.
  *
  * Cada regra abaixo vem de um documento publicado pelo próprio banco; veja no README os
  * documentos e as datas. Um banco só entra quando a regra dele está escrita num deles.
@@ -18,12 +18,12 @@ export interface BankRule {
      * Os dígitos verificadores aceitos de uma agência de 4 dígitos, ou `null` quando a agência do
      * banco não tem.
      */
-    readonly agencyDv: ((agency: string) => readonly string[]) | null;
+    readonly branchDv: ((branch: string) => readonly string[]) | null;
     /**
      * Os dígitos verificadores aceitos de uma conta, dados a agência e a conta completada com
      * zeros.
      */
-    readonly accountDv: (agency: string, account: string) => readonly string[];
+    readonly accountDv: (branch: string, account: string) => readonly string[];
 }
 
 /**
@@ -93,8 +93,8 @@ const SANTANDER_WEIGHTS = [9, 7, 3, 1, 0, 0, 9, 7, 1, 3, 1, 9, 7, 3];
  *
  * @internal
  */
-export function santander(agency: string, account: string): string {
-    const digits = `${agency}00${account}`;
+export function santander(branch: string, account: string): string {
+    const digits = `${branch}00${account}`;
     let sum = 0;
     SANTANDER_WEIGHTS.forEach((weight, i) => {
         sum += (Number(digits[i]) * weight) % 10;
@@ -109,8 +109,8 @@ export const RULES: ReadonlyMap<string, BankRule> = new Map<string, BankRule>([
         {
             accountLength: 8,
             letter: 'X',
-            agencyDv: (agency) => [mod11BancoDoBrasil(agency)],
-            accountDv: (_agency, account) => [mod11BancoDoBrasil(account)],
+            branchDv: (branch) => [mod11BancoDoBrasil(branch)],
+            accountDv: (_branch, account) => [mod11BancoDoBrasil(account)],
         },
     ],
     [
@@ -118,8 +118,8 @@ export const RULES: ReadonlyMap<string, BankRule> = new Map<string, BankRule>([
         {
             accountLength: 8,
             letter: null,
-            agencyDv: null,
-            accountDv: (agency, account) => [santander(agency, account)],
+            branchDv: null,
+            accountDv: (branch, account) => [santander(branch, account)],
         },
     ],
     [
@@ -127,8 +127,8 @@ export const RULES: ReadonlyMap<string, BankRule> = new Map<string, BankRule>([
         {
             accountLength: 7,
             letter: 'P',
-            agencyDv: (agency) => mod11Bradesco(agency),
-            accountDv: (_agency, account) => mod11Bradesco(account),
+            branchDv: (branch) => mod11Bradesco(branch),
+            accountDv: (_branch, account) => mod11Bradesco(account),
         },
     ],
     [
@@ -136,8 +136,8 @@ export const RULES: ReadonlyMap<string, BankRule> = new Map<string, BankRule>([
         {
             accountLength: 5,
             letter: null,
-            agencyDv: null,
-            accountDv: (agency, account) => [mod10Itau(agency + account)],
+            branchDv: null,
+            accountDv: (branch, account) => [mod10Itau(branch + account)],
         },
     ],
 ]);

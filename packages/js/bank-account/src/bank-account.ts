@@ -1,10 +1,10 @@
 import { randomDigits, ReasonCode } from '@capibr/core';
 import { RULES, type BankRule } from './rules.js';
 import type {
-    AgenciaConta,
-    ContaBancariaField,
-    ContaBancariaReason,
-    ContaBancariaResult,
+    BranchAndAccount,
+    BankAccountField,
+    BankAccountReason,
+    BankAccountResult,
 } from './types.js';
 
 /** Uma agência ou conta lida como o banco a organiza: o número e o dígito verificador. */
@@ -44,7 +44,7 @@ function readNumber(
     dv: string | null,
     min: number,
     max: number,
-): Field | ContaBancariaReason {
+): Field | BankAccountReason {
     if (/\D/.test(number)) {
         return ReasonCode.InvalidFormat;
     }
@@ -68,7 +68,7 @@ function readField(
     dvChars: string | null,
     min: number,
     max: number,
-): Field | ContaBancariaReason {
+): Field | BankAccountReason {
     if (dvChars === null) {
         return readNumber(value, null, min, max);
     }
@@ -86,11 +86,11 @@ function dvChars(rule: BankRule): string {
     return `0123456789${rule.letter ?? ''}`;
 }
 
-function readAgency(rule: BankRule, value: string): Field | ContaBancariaReason {
-    return readField(value, rule.agencyDv === null ? null : dvChars(rule), 4, 4);
+function readBranch(rule: BankRule, value: string): Field | BankAccountReason {
+    return readField(value, rule.branchDv === null ? null : dvChars(rule), 4, 4);
 }
 
-function readAccount(rule: BankRule, value: string): Field | ContaBancariaReason {
+function readAccount(rule: BankRule, value: string): Field | BankAccountReason {
     return readField(value, dvChars(rule), 1, rule.accountLength);
 }
 
@@ -119,55 +119,60 @@ export function strip(value: string): string {
  * qual das duas o motivo se refere.
  *
  * @param bank O código COMPE como número (`1`) ou string (`'001'`).
- * @param agencia A agência, com o dígito verificador quando a agência do banco tem um
+ * @param branch A agência, com o dígito verificador quando a agência do banco tem um
  *   (`'1234-3'` no Banco do Brasil, `'1234'` no Itaú).
- * @param conta A conta com o dígito verificador (`'12345-6'`); os zeros à esquerda podem
+ * @param account A conta com o dígito verificador (`'12345-6'`); os zeros à esquerda podem
  *   ficar de fora.
  */
 export function validate(
     bank: string | number,
-    agencia: string,
-    conta: string,
-): ContaBancariaResult {
-    const ag = strip(agencia);
-    const ct = strip(conta);
+    branch: string,
+    account: string,
+): BankAccountResult {
+    const branchText = strip(branch);
+    const accountText = strip(account);
     const code = normalizeBank(bank);
     const result = (
-        reason: ContaBancariaReason | null,
-        field: ContaBancariaField | null,
-    ): ContaBancariaResult => ({
+        reason: BankAccountReason | null,
+        field: BankAccountField | null,
+    ): BankAccountResult => ({
         valid: reason === null,
         reason,
         field,
         bank: code,
-        agencia: ag,
-        conta: ct,
+        branch: branchText,
+        account: accountText,
     });
 
     const rule = ruleOf(bank);
     if (rule === undefined) {
         return result('unsupported_bank', 'bank');
     }
-    const agency = readAgency(rule, ag);
-    if (typeof agency === 'string') {
-        return result(agency, 'agencia');
+    const branchField = readBranch(rule, branchText);
+    if (typeof branchField === 'string') {
+        return result(branchField, 'branch');
     }
-    const account = readAccount(rule, ct);
-    if (typeof account === 'string') {
-        return result(account, 'conta');
+    const accountField = readAccount(rule, accountText);
+    if (typeof accountField === 'string') {
+        return result(accountField, 'account');
     }
-    if (rule.agencyDv !== null && !rule.agencyDv(agency.number).includes(agency.dv as string)) {
-        return result(ReasonCode.BadCheckDigit, 'agencia');
+    if (
+        rule.branchDv !== null &&
+        !rule.branchDv(branchField.number).includes(branchField.dv as string)
+    ) {
+        return result(ReasonCode.BadCheckDigit, 'branch');
     }
-    if (!rule.accountDv(agency.number, account.number).includes(account.dv as string)) {
-        return result(ReasonCode.BadCheckDigit, 'conta');
+    if (
+        !rule.accountDv(branchField.number, accountField.number).includes(accountField.dv as string)
+    ) {
+        return result(ReasonCode.BadCheckDigit, 'account');
     }
     return result(null, null);
 }
 
 /** `true` quando a agência e a conta de `bank` são válidas, dígitos verificadores incluídos. */
-export function isValid(bank: string | number, agencia: string, conta: string): boolean {
-    return validate(bank, agencia, conta).valid;
+export function isValid(bank: string | number, branch: string, account: string): boolean {
+    return validate(bank, branch, account).valid;
 }
 
 /**
@@ -176,18 +181,18 @@ export function isValid(bank: string | number, agencia: string, conta: string): 
  * Melhor esforço, não confere os dígitos: um campo que não dá para ler, ou os dois campos de
  * um banco não suportado, voltam como {@link strip} os devolve.
  */
-export function format(bank: string | number, agencia: string, conta: string): AgenciaConta {
-    const ag = strip(agencia);
-    const ct = strip(conta);
+export function format(bank: string | number, branch: string, account: string): BranchAndAccount {
+    const branchText = strip(branch);
+    const accountText = strip(account);
     const rule = ruleOf(bank);
     if (rule === undefined) {
-        return { agencia: ag, conta: ct };
+        return { branch: branchText, account: accountText };
     }
-    const agency = readAgency(rule, ag);
-    const account = readAccount(rule, ct);
+    const branchField = readBranch(rule, branchText);
+    const accountField = readAccount(rule, accountText);
     return {
-        agencia: typeof agency === 'string' ? ag : mask(agency),
-        conta: typeof account === 'string' ? ct : mask(account),
+        branch: typeof branchField === 'string' ? branchText : mask(branchField),
+        account: typeof accountField === 'string' ? accountText : mask(accountField),
     };
 }
 
@@ -198,16 +203,19 @@ export function format(bank: string | number, agencia: string, conta: string): A
  * @param formatted Quando `true`, devolve como {@link format} as devolve; senão, sem máscara.
  * @throws RangeError Quando o banco não é suportado.
  */
-export function generate(bank: string | number, formatted = false): AgenciaConta {
+export function generate(bank: string | number, formatted = false): BranchAndAccount {
     const rule = ruleOf(bank);
     if (rule === undefined) {
         throw new RangeError(`conta-bancaria: unsupported bank ${JSON.stringify(bank)}`);
     }
-    const agency = randomDigits(4);
-    const account = randomDigits(rule.accountLength);
-    const agencia = rule.agencyDv === null ? agency : agency + (rule.agencyDv(agency)[0] as string);
-    const conta = account + (rule.accountDv(agency, account)[0] as string);
-    return formatted ? format(bank, agencia, conta) : { agencia, conta };
+    const branchNumber = randomDigits(4);
+    const accountNumber = randomDigits(rule.accountLength);
+    const branch =
+        rule.branchDv === null
+            ? branchNumber
+            : branchNumber + (rule.branchDv(branchNumber)[0] as string);
+    const account = accountNumber + (rule.accountDv(branchNumber, accountNumber)[0] as string);
+    return formatted ? format(bank, branch, account) : { branch, account };
 }
 
 /**

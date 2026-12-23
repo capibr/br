@@ -8,10 +8,10 @@ export {
     validate,
 } from './bank-account.js';
 export type {
-    AgenciaConta,
-    ContaBancariaField,
-    ContaBancariaReason,
-    ContaBancariaResult,
+    BranchAndAccount,
+    BankAccountField,
+    BankAccountReason,
+    BankAccountResult,
 } from './types.js';
 
 // Reexportados de @capibr/core para bastar um único import.
