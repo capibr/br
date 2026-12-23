@@ -26,5 +26,5 @@
     "packages/js/cartao": "0.1.0",
     "packages/php/cartao": "0.1.0",
     "packages/js/cep": "0.1.0",
-    "packages/php/cep": "0.1.0"
+    "packages/php/cep": "0.1.1"
 }
