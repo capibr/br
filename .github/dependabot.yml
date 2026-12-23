@@ -36,6 +36,8 @@ updates:
       directories:
           - /packages/php/core
           - /packages/php/cpf
+          - /packages/php/cnpj
+          - /packages/php/pix
       schedule:
           interval: weekly
           day: monday

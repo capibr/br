@@ -18,6 +18,8 @@ body:
           label: Pacote
           options:
               - cpf
+              - cnpj
+              - pix
               - core
               - Outro (diga abaixo)
       validations:

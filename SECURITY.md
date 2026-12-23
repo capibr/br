@@ -8,8 +8,12 @@ Só a versão mais recente de cada pacote recebe correções de segurança.
 | ---------------------- | ------ | :-----: |
 | `@capibr/core` (JS/TS) | 0.x    |   Sim   |
 | `@capibr/cpf` (JS/TS)  | 0.x    |   Sim   |
+| `@capibr/cnpj` (JS/TS) | 0.x    |   Sim   |
+| `@capibr/pix` (JS/TS)  | 0.x    |   Sim   |
 | `capibr/core` (PHP)    | 0.x    |   Sim   |
 | `capibr/cpf` (PHP)     | 0.x    |   Sim   |
+| `capibr/cnpj` (PHP)    | 0.x    |   Sim   |
+| `capibr/pix` (PHP)     | 0.x    |   Sim   |
 
 ## Como reportar uma vulnerabilidade
 

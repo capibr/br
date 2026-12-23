@@ -48,7 +48,7 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                package: ['core', 'cpf']
+                package: ['core', 'cpf', 'cnpj', 'pix']
                 node: ['22', '24', '26']
 
         defaults:
@@ -68,7 +68,8 @@ jobs:
               working-directory: .
               run: npm ci
 
-            # Builds every workspace in order, so cpf finds the built @capibr/core.
+            # Builds every workspace in the order of the root package.json (core, cpf, cnpj,
+            # pix), so each package finds the built packages it depends on.
             - name: Build
               working-directory: .
               run: npm run build
@@ -98,7 +99,7 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                package: ['core', 'cpf']
+                package: ['core', 'cpf', 'cnpj', 'pix']
                 php: ['8.3', '8.4', '8.5']
 
         defaults:

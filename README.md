@@ -18,15 +18,19 @@ abertas para resolver coisas do Brasil. Tudo roda offline, sem dependências de 
 própria base (`core`), e cada linguagem dá **a mesma resposta para a mesma entrada**, conferida
 por um conjunto de casos compartilhado em [`spec/`](spec/).
 
-**Documentação completa: [capibr.github.io](https://capibr.github.io)** (o CPF fica em
-[capibr.github.io/bibliotecas/cpf](https://capibr.github.io/bibliotecas/cpf)).
+**Documentação completa: [capibr.github.io](https://capibr.github.io)** (cada pacote tem a
+sua página: [CPF](https://capibr.github.io/bibliotecas/cpf),
+[CNPJ](https://capibr.github.io/bibliotecas/cnpj) e
+[PIX](https://capibr.github.io/bibliotecas/pix)).
 
 ## Pacotes
 
-| Pacote | TypeScript / JavaScript                       | PHP                                       | Status         | O que faz                                                         |
-| ------ | --------------------------------------------- | ----------------------------------------- | -------------- | ----------------------------------------------------------------- |
-| cpf    | [`@capibr/cpf`](packages/js/cpf) (Node 22+)   | [`capibr/cpf`](packages/php/cpf) (8.3+)   | pré-lançamento | Valida, formata e gera CPF, e informa a região fiscal             |
-| core   | [`@capibr/core`](packages/js/core) (Node 22+) | [`capibr/core`](packages/php/core) (8.3+) | pré-lançamento | Base comum: códigos de motivo, resultado, classe base, aleatórios |
+| Pacote | TypeScript / JavaScript                       | PHP                                       | Status         | O que faz                                                            |
+| ------ | --------------------------------------------- | ----------------------------------------- | -------------- | -------------------------------------------------------------------- |
+| cpf    | [`@capibr/cpf`](packages/js/cpf) (Node 22+)   | [`capibr/cpf`](packages/php/cpf) (8.3+)   | pré-lançamento | Valida, formata e gera CPF, e informa a região fiscal                |
+| cnpj   | [`@capibr/cnpj`](packages/js/cnpj) (Node 22+) | [`capibr/cnpj`](packages/php/cnpj) (8.3+) | pré-lançamento | Valida, formata e gera CNPJ, numérico e alfanumérico (julho de 2026) |
+| pix    | [`@capibr/pix`](packages/js/pix) (Node 22+)   | [`capibr/pix`](packages/php/pix) (8.3+)   | pré-lançamento | Valida e gera chaves PIX (CPF, CNPJ, e-mail, telefone, aleatória)    |
+| core   | [`@capibr/core`](packages/js/core) (Node 22+) | [`capibr/core`](packages/php/core) (8.3+) | pré-lançamento | Base comum: códigos de motivo, resultado, classe base, aleatórios    |
 
 Pré-lançamento quer dizer que a API ainda pode mudar antes da versão 1.0. Os próximos documentos
 entram como pacotes novos, sempre nas duas linguagens.
@@ -69,12 +73,16 @@ $result->reason?->value; // 'bad_check_digit'
 
 `validate()` devolve o mesmo formato nas duas linguagens:
 
-| Campo        | O que traz                                                                   |
-| ------------ | ---------------------------------------------------------------------------- |
-| `valid`      | `true` ou `false`                                                            |
-| `reason`     | Por que é inválido, num código estável; `null` quando é válido               |
-| `normalized` | A entrada sem a máscara (`52998224725`)                                      |
-| `meta`       | O que dá para saber pelo próprio número (no CPF, a região fiscal), ou `null` |
+| Campo        | O que traz                                                       |
+| ------------ | ---------------------------------------------------------------- |
+| `valid`      | `true` ou `false`                                                |
+| `reason`     | Por que é inválido, num código estável; `null` quando é válido   |
+| `normalized` | A entrada sem a máscara (`52998224725`)                          |
+| `meta`       | O que dá para saber pelo próprio número (veja abaixo), ou `null` |
+
+Em `meta`, o CPF traz a região fiscal (`uf`), o CNPJ diz se é matriz (`isMatriz`) e se é
+alfanumérico (`isAlphanumeric`), e o PIX traz o tipo da chave (`keyType`). Os outros campos vêm
+`null`.
 
 Os códigos de `reason`, na ordem de [`spec/schema/reasons.json`](spec/schema/reasons.json):
 
@@ -92,7 +100,8 @@ passa vêm antes de tudo (um valor na lista de permissão é sempre válido, e u
 bloqueio é sempre `denied`), e depois cada documento faz as próprias verificações e devolve a
 primeira que falhar. Nem todo documento usa todos os códigos. No CPF, qualquer caractere que não é dígito é
 descartado antes da validação, então `invalid_format` só aparece no JavaScript, para uma entrada
-que não é string (`null`, número, objeto).
+que não é string (`null`, número, objeto). No CNPJ e no PIX, `invalid_format` também marca
+caracteres ou formatos que o documento não aceita.
 
 Os códigos são feitos para o seu código tratar e para servir de chave de tradução: nunca mudam
 de nome.
@@ -100,9 +109,9 @@ de nome.
 ## Como a spec funciona
 
 [`spec/`](spec/) é o contrato entre as linguagens. Cada documento tem um arquivo
-(`spec/cpf.json`) com entradas e o que se espera de cada uma: se é válida, o motivo, o valor
-normalizado, o valor formatado e os metadados. O formato do arquivo é descrito por
-[`spec/schema/document.schema.json`](spec/schema/document.schema.json).
+(`spec/cpf.json`, `spec/cnpj.json`, `spec/pix.json`) com entradas e o que se espera de cada
+uma: se é válida, o motivo, o valor normalizado, o valor formatado e os metadados. O formato do
+arquivo é descrito por [`spec/schema/document.schema.json`](spec/schema/document.schema.json).
 
 Os testes de paridade de cada linguagem leem o mesmo arquivo
 ([`parity.test.ts`](packages/js/cpf/tests/parity.test.ts) e

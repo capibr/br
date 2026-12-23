@@ -1,6 +1,10 @@
 {
     "packages/js/core": "0.1.0",
     "packages/js/cpf": "0.1.0",
+    "packages/js/cnpj": "0.1.0",
+    "packages/js/pix": "0.1.0",
     "packages/php/core": "0.1.0",
-    "packages/php/cpf": "0.1.0"
+    "packages/php/cpf": "0.1.0",
+    "packages/php/cnpj": "0.1.0",
+    "packages/php/pix": "0.1.0"
 }

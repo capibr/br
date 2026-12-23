@@ -34,6 +34,20 @@
             "changelog-path": "CHANGELOG.md",
             "exclude-paths": ["packages/js/cpf/tests"]
         },
+        "packages/js/cnpj": {
+            "release-type": "node",
+            "component": "cnpj",
+            "package-name": "@capibr/cnpj",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/js/cnpj/tests"]
+        },
+        "packages/js/pix": {
+            "release-type": "node",
+            "component": "pix",
+            "package-name": "@capibr/pix",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/js/pix/tests"]
+        },
         "packages/php/core": {
             "release-type": "php",
             "component": "php-core",
@@ -47,6 +61,20 @@
             "package-name": "capibr/cpf",
             "changelog-path": "CHANGELOG.md",
             "exclude-paths": ["packages/php/cpf/tests"]
+        },
+        "packages/php/cnpj": {
+            "release-type": "php",
+            "component": "php-cnpj",
+            "package-name": "capibr/cnpj",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/php/cnpj/tests"]
+        },
+        "packages/php/pix": {
+            "release-type": "php",
+            "component": "php-pix",
+            "package-name": "capibr/pix",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/php/pix/tests"]
         }
     }
 }

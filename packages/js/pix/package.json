@@ -1,0 +1,81 @@
+{
+    "name": "@capibr/pix",
+    "version": "0.1.0",
+    "description": "Validação e geração de chaves PIX (CPF, CNPJ, e-mail, telefone e chave aleatória), com o tipo da chave.",
+    "license": "MIT",
+    "author": {
+        "name": "Felipe Sauer",
+        "url": "https://github.com/felipesauer"
+    },
+    "homepage": "https://capibr.github.io/bibliotecas/pix",
+    "bugs": {
+        "url": "https://github.com/capibr/br/issues"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/capibr/br",
+        "directory": "packages/js/pix"
+    },
+    "funding": {
+        "type": "github",
+        "url": "https://github.com/sponsors/felipesauer"
+    },
+    "type": "module",
+    "sideEffects": false,
+    "files": [
+        "dist"
+    ],
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
+        },
+        "./package.json": "./package.json"
+    },
+    "keywords": [
+        "capibr",
+        "pix",
+        "chave pix",
+        "pix key",
+        "brasil",
+        "brazil",
+        "validação",
+        "validation",
+        "gerador de chave pix",
+        "pix key generator",
+        "chave aleatória",
+        "evp",
+        "random key",
+        "banco central",
+        "typescript"
+    ],
+    "scripts": {
+        "build": "tsc",
+        "test": "vitest run",
+        "test:coverage": "vitest run --coverage",
+        "test:parity": "vitest run tests/parity.test.ts",
+        "test:mutation": "stryker run",
+        "typecheck": "tsc --noEmit",
+        "lint": "eslint src/ tests/"
+    },
+    "engines": {
+        "node": ">=22"
+    },
+    "publishConfig": {
+        "access": "public"
+    },
+    "dependencies": {
+        "@capibr/core": "^0.1.0",
+        "@capibr/cnpj": "^0.1.0",
+        "@capibr/cpf": "^0.1.0"
+    },
+    "devDependencies": {
+        "@stryker-mutator/core": "^10.1.1",
+        "@stryker-mutator/vitest-runner": "^10.1.1",
+        "@vitest/coverage-v8": "^4.1.12",
+        "typescript": "^7.0.2",
+        "vitest": "^4.1.2"
+    }
+}
