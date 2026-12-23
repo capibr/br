@@ -126,7 +126,7 @@ describe('selection on a pull request', () => {
         const expected = ['chave-nfe', 'cpf', 'gerador', 'pix', 'pix-copia-e-cola', 'rg'];
         assert.deepEqual(sorted(packages.js), expected);
         assert.deepEqual(sorted(packages.php), expected);
-        assert.deepEqual(sorted(packages.python), ['cpf', 'pix']);
+        assert.deepEqual(sorted(packages.python), expected);
     });
 
     it('a schema selects the documents whose spec names it', () => {
@@ -212,8 +212,9 @@ describe('selection on a pull request', () => {
             assert.equal(entry.mutation, entry.php === runtimes.php.primary);
             assert.equal(entry.style, entry.php === runtimes.php.style);
         }
-        assert.deepEqual(packagesOf(matrices.python), ['cep']);
-        assert.equal(matrices.python.include[0].deps, 'core');
+        assert.deepEqual(packagesOf(matrices.python), ['cep', 'gerador']);
+        const cep = matrices.python.include.find((entry) => entry.package === 'cep');
+        assert.equal(cep.deps, 'core');
     });
 });
 
