@@ -10,7 +10,7 @@ import java.util.regex.Pattern;
  * Os Códigos Nacionais (DDD) em vigor no plano de numeração da Anatel, com o estado e as principais
  * cidades de cada um.
  *
- * <p>A tabela vem de {@code packages/js/ddd/scripts/codigos-nacionais.json}, o arquivo de que toda
+ * <p>A tabela vem de {@code packages/js/ddd/scripts/national-codes.json}, o arquivo de que toda
  * linguagem gera a sua. Um código é lido como número ({@code 11}) ou como string com espaços em
  * branco ASCII e parênteses opcionais em volta ({@code " (11) "}) e um prefixo nacional 0 opcional
  * na frente ({@code "011"}).

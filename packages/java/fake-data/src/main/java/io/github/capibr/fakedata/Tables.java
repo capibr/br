@@ -1,4 +1,4 @@
-package io.github.capibr.gerador;
+package io.github.capibr.fakedata;
 
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -8,7 +8,7 @@ import java.util.Map;
 /**
  * Tabelas de dados do gerador (internas). As mesmas tabelas ficam no {@code tables.ts} de
  * TypeScript, no {@code Tables.php} de PHP e no {@code _tables.py} de Python, e no {@code
- * spec/gerador.json} ({@code tables}): os testes de paridade de toda linguagem as comparam, já que
+ * spec/fake-data.json} ({@code tables}): os testes de paridade de toda linguagem as comparam, já que
  * um sorteio com semente só dá o mesmo resultado em toda linguagem quando as listas coincidem.
  *
  * <p>Os nomes são uma lista curta de nomes brasileiros comuns escolhidos para dados de teste: são

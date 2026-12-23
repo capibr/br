@@ -1,4 +1,4 @@
-package io.github.capibr.extenso;
+package io.github.capibr.numbertowords;
 
 import java.math.BigInteger;
 import java.util.ArrayList;

@@ -1,7 +1,7 @@
-package io.github.capibr.diasuteis;
+package io.github.capibr.businessdays;
 
-import io.github.capibr.feriados.Feriados;
-import io.github.capibr.feriados.HolidayOptions;
+import io.github.capibr.holidays.Feriados;
+import io.github.capibr.holidays.HolidayOptions;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.util.Objects;
@@ -9,21 +9,21 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Dias úteis no Brasil: de segunda a sexta, fora dos feriados nacionais de {@code capibr-feriados},
+ * Dias úteis no Brasil: de segunda a sexta, fora dos feriados nacionais de {@code capibr-holidays},
  * dos feriados estaduais de um estado quando informado e, se pedido, dos pontos facultativos
  * federais.
  *
  * <p>As datas são {@link LocalDate}s, ou strings {@code yyyy-mm-dd} lidas como datas do calendário,
- * de 1950 a 9999 (os anos que {@code capibr-feriados} conhece); uma caminhada que sai desses anos
+ * de 1950 a 9999 (os anos que {@code capibr-holidays} conhece); uma caminhada que sai desses anos
  * lança exceção. O estado só é lido num dia de semana: um fim de semana fecha antes, então um
  * estado desconhecido não lança exceção numa data que cai no sábado ou no domingo, como nas outras
  * linguagens.
  */
 public final class DiasUteis {
-    /** Primeiro ano que {@code capibr-feriados} conhece. */
+    /** Primeiro ano que {@code capibr-holidays} conhece. */
     static final int MIN_YEAR = 1950;
 
-    /** Último ano que {@code capibr-feriados} conhece. */
+    /** Último ano que {@code capibr-holidays} conhece. */
     static final int MAX_YEAR = 9999;
 
     /** Uma data do calendário como {@code yyyy-mm-dd}, em dígitos ASCII. */

@@ -1,4 +1,4 @@
-package io.github.capibr.placa;
+package io.github.capibr.licenseplate;
 
 import java.io.FileNotFoundException;
 import java.nio.file.Files;

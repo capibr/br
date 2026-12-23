@@ -1,4 +1,4 @@
-package io.github.capibr.feriados;
+package io.github.capibr.holidays;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -12,7 +12,7 @@ import java.util.regex.Pattern;
  * Feriados nacionais e estaduais do Brasil e os pontos facultativos federais, de 1950 em diante,
  * com o domingo de Páscoa.
  *
- * <p>Os feriados vêm de {@code packages/js/feriados/scripts/regras.json}, a lista de que toda
+ * <p>Os feriados vêm de {@code packages/js/holidays/scripts/rules.json}, a lista de que toda
  * linguagem gera as suas regras; cada regra cita a sua base legal. As datas são {@link LocalDate}s,
  * ou strings {@code yyyy-mm-dd} lidas como datas do calendário, de 1950 a 9999.
  */

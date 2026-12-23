@@ -1,4 +1,4 @@
-package io.github.capibr.placa;
+package io.github.capibr.licenseplate;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -26,13 +26,13 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-/** Paridade: spec/placa.json, lido por toda linguagem. Inclua ou altere casos só nesse JSON. */
+/** Paridade: spec/license-plate.json, lido por toda linguagem. Inclua ou altere casos só nesse JSON. */
 class ParityTest {
     private static final List<String> META_KEYS =
             List.of("uf", "type", "brand", "keyType", "isMatriz", "isAlphanumeric", "pattern");
 
     private static JsonObject spec() throws IOException {
-        Path file = SpecFiles.find("placa.json");
+        Path file = SpecFiles.find("license-plate.json");
         return JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8))
                 .getAsJsonObject();
     }

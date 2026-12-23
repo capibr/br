@@ -1,9 +1,9 @@
 /**
  * Dias úteis no Brasil, contando os feriados nacionais e estaduais e os pontos facultativos: {@link
- * io.github.capibr.diasuteis.DiasUteis}.
+ * io.github.capibr.businessdays.DiasUteis}.
  */
-module io.github.capibr.diasuteis {
-    requires io.github.capibr.feriados;
+module io.github.capibr.businessdays {
+    requires io.github.capibr.holidays;
 
-    exports io.github.capibr.diasuteis;
+    exports io.github.capibr.businessdays;
 }

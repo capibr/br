@@ -58,24 +58,24 @@
         <module>ie</module>
         <module>cnh</module>
         <module>renavam</module>
-        <module>placa</module>
+        <module>license-plate</module>
         <module>pis</module>
         <module>cns</module>
         <module>titulo-eleitor</module>
         <module>certidao</module>
-        <module>cartao</module>
+        <module>payment-card</module>
         <module>cep</module>
         <module>boleto</module>
         <module>pix-copia-e-cola</module>
         <module>chave-nfe</module>
-        <module>feriados</module>
-        <module>dias-uteis</module>
-        <module>extenso</module>
+        <module>holidays</module>
+        <module>business-days</module>
+        <module>number-to-words</module>
         <module>ddd</module>
-        <module>telefone</module>
+        <module>phone</module>
         <module>rg</module>
-        <module>conta-bancaria</module>
-        <module>gerador</module>
+        <module>bank-account</module>
+        <module>fake-data</module>
     </modules>
 
     <properties>

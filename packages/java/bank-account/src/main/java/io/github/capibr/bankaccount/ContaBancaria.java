@@ -1,6 +1,6 @@
-package io.github.capibr.contabancaria;
+package io.github.capibr.bankaccount;
 
-import io.github.capibr.contabancaria.Rules.BankRule;
+import io.github.capibr.bankaccount.Rules.BankRule;
 import io.github.capibr.core.RandomSource;
 import java.util.List;
 import java.util.regex.Pattern;

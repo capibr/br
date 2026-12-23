@@ -1,4 +1,4 @@
-package io.github.capibr.extenso;
+package io.github.capibr.numbertowords;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -24,12 +24,12 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-/** Paridade: spec/extenso.json, lido por toda linguagem. Inclua ou altere casos só nesse JSON. */
+/** Paridade: spec/number-to-words.json, lido por toda linguagem. Inclua ou altere casos só nesse JSON. */
 class ParityTest {
     private static final Gson GSON = new GsonBuilder().serializeNulls().create();
 
     private static JsonObject spec() throws IOException {
-        Path file = SpecFiles.find("extenso.json");
+        Path file = SpecFiles.find("number-to-words.json");
         return JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8))
                 .getAsJsonObject();
     }

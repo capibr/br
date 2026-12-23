@@ -1,4 +1,4 @@
-package io.github.capibr.feriados;
+package io.github.capibr.holidays;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -18,17 +18,17 @@ import java.util.Locale;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/** Rules.java é packages/js/feriados/scripts/regras.json, gerado de novo. */
+/** Rules.java é packages/js/holidays/scripts/rules.json, gerado de novo. */
 class RulesTest {
-    /** Sobe a partir de {@code start} até packages/js/feriados/scripts/regras.json. */
+    /** Sobe a partir de {@code start} até packages/js/holidays/scripts/rules.json. */
     static Path findSource(Path start) throws FileNotFoundException {
         for (Path dir = start.toAbsolutePath(); dir != null; dir = dir.getParent()) {
-            Path candidate = dir.resolve("js/feriados/scripts/regras.json");
+            Path candidate = dir.resolve("js/holidays/scripts/rules.json");
             if (Files.isRegularFile(candidate)) {
                 return candidate;
             }
         }
-        throw new FileNotFoundException("regras.json not found above " + start);
+        throw new FileNotFoundException("rules.json not found above " + start);
     }
 
     private static int number(JsonObject rule, String key) {
@@ -66,6 +66,6 @@ class RulesTest {
     @Test
     void findSourceReportsAMissingFile(@TempDir Path dir) {
         FileNotFoundException e = assertThrows(FileNotFoundException.class, () -> findSource(dir));
-        assertTrue(e.getMessage().startsWith("regras.json not found above "));
+        assertTrue(e.getMessage().startsWith("rules.json not found above "));
     }
 }

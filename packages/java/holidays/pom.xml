@@ -10,11 +10,11 @@
         <version>0</version>
     </parent>
 
-    <artifactId>capibr-feriados</artifactId>
+    <artifactId>capibr-holidays</artifactId>
     <version>0.1.0</version>
     <packaging>jar</packaging>
 
-    <name>capibr-feriados</name>
+    <name>capibr-holidays</name>
     <description>Feriados nacionais e estaduais do Brasil e pontos facultativos federais, de 1950 em diante, com a Páscoa.</description>
-    <url>https://capibr.github.io/bibliotecas/feriados</url>
+    <url>https://capibr.github.io/bibliotecas/holidays</url>
 </project>

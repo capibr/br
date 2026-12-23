@@ -1,4 +1,4 @@
-package io.github.capibr.telefone;
+package io.github.capibr.phone;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -29,7 +29,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-/** Paridade: spec/telefone.json, lido por toda linguagem. Inclua ou altere casos só nesse JSON. */
+/** Paridade: spec/phone.json, lido por toda linguagem. Inclua ou altere casos só nesse JSON. */
 class ParityTest {
     private static final Gson GSON = new GsonBuilder().serializeNulls().create();
 
@@ -37,7 +37,7 @@ class ParityTest {
             List.of("uf", "type", "brand", "keyType", "isMatriz", "isAlphanumeric", "pattern");
 
     private static JsonObject spec() throws IOException {
-        Path file = SpecFiles.find("telefone.json");
+        Path file = SpecFiles.find("phone.json");
         return JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8))
                 .getAsJsonObject();
     }

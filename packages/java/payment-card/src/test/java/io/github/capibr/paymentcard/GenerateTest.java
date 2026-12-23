@@ -1,4 +1,4 @@
-package io.github.capibr.cartao;
+package io.github.capibr.paymentcard;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;

@@ -10,13 +10,13 @@
         <version>0</version>
     </parent>
 
-    <artifactId>capibr-telefone</artifactId>
+    <artifactId>capibr-phone</artifactId>
     <version>0.1.0</version>
     <packaging>jar</packaging>
 
-    <name>capibr-telefone</name>
+    <name>capibr-phone</name>
     <description>Validação, formatação e geração de telefones brasileiros pelo plano de numeração da Anatel: fixo, celular, satélite, não geográficos (0800 e outros) e códigos de utilidade pública.</description>
-    <url>https://capibr.github.io/bibliotecas/telefone</url>
+    <url>https://capibr.github.io/bibliotecas/phone</url>
 
     <dependencies>
         <dependency>

@@ -1,4 +1,4 @@
-package io.github.capibr.contabancaria;
+package io.github.capibr.bankaccount;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -28,14 +28,14 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
 /**
- * Paridade: spec/conta-bancaria.json, lido por toda linguagem. Inclua ou altere casos só nesse
+ * Paridade: spec/bank-account.json, lido por toda linguagem. Inclua ou altere casos só nesse
  * JSON.
  */
 class ParityTest {
     private static final Gson GSON = new GsonBuilder().serializeNulls().create();
 
     private static JsonObject spec() throws IOException {
-        Path file = SpecFiles.find("conta-bancaria.json");
+        Path file = SpecFiles.find("bank-account.json");
         return JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8))
                 .getAsJsonObject();
     }

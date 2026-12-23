@@ -2,9 +2,9 @@
  * Escreve as tabelas de dados dos pacotes de Java a partir dos arquivos JSON de que os pacotes de
  * TypeScript, PHP e Python geram as suas, para que toda linguagem tenha uma só fonte da verdade:
  *
- *   packages/js/feriados/scripts/regras.json -> feriados/.../Rules.java
- *   packages/js/ddd/scripts/codigos-nacionais.json -> ddd/.../Codes.java
- *   packages/js/telefone/scripts/codigos-utilidade-publica.json -> telefone/.../ShortCodes.java
+ *   packages/js/holidays/scripts/rules.json -> feriados/.../Rules.java
+ *   packages/js/ddd/scripts/national-codes.json -> ddd/.../Codes.java
+ *   packages/js/phone/scripts/public-utility-codes.json -> telefone/.../ShortCodes.java
  *
  * Rode em packages/java com `java scripts/GenerateTables.java` (JDK 17+, sem dependências), depois
  * `mvn spotless:apply` e revise o diff. Os testes de cada pacote comparam a tabela gerada com o seu
@@ -28,9 +28,9 @@ public final class GenerateTables {
     public static void main(String[] args) throws IOException {
         Path java = Path.of("").toAbsolutePath();
         Path js = java.resolveSibling("js");
-        feriados(js.resolve("feriados/scripts/regras.json"), java.resolve("feriados/src/main/java/io/github/capibr/feriados/Rules.java"));
-        ddd(js.resolve("ddd/scripts/codigos-nacionais.json"), java.resolve("ddd/src/main/java/io/github/capibr/ddd/Codes.java"));
-        telefone(js.resolve("telefone/scripts/codigos-utilidade-publica.json"), java.resolve("telefone/src/main/java/io/github/capibr/telefone/ShortCodes.java"));
+        feriados(js.resolve("holidays/scripts/rules.json"), java.resolve("holidays/src/main/java/io/github/capibr/holidays/Rules.java"));
+        ddd(js.resolve("ddd/scripts/national-codes.json"), java.resolve("ddd/src/main/java/io/github/capibr/ddd/Codes.java"));
+        telefone(js.resolve("phone/scripts/public-utility-codes.json"), java.resolve("phone/src/main/java/io/github/capibr/phone/ShortCodes.java"));
     }
 
     @SuppressWarnings("unchecked")
@@ -59,14 +59,14 @@ public final class GenerateTables {
         }
         write(target, """
                 // ARQUIVO GERADO, não edite: rode `java scripts/GenerateTables.java` em packages/java.
-                // Fonte: packages/js/feriados/scripts/regras.json, lido destas páginas oficiais em %s:
+                // Fonte: packages/js/holidays/scripts/rules.json, lido destas páginas oficiais em %s:
                 %s
 
-                package io.github.capibr.feriados;
+                package io.github.capibr.holidays;
 
                 import java.util.List;
 
-                /** As regras de feriado (internas), na ordem de regras.json. */
+                /** As regras de feriado (internas), na ordem de rules.json. */
                 final class Rules {
                     /** Todas as regras: um dia fixo do ano, ou um dia contado a partir do domingo de Páscoa. */
                     static final List<Rule> RULES =
@@ -96,7 +96,7 @@ public final class GenerateTables {
         }
         write(target, """
                 // ARQUIVO GERADO, não edite: rode `java scripts/GenerateTables.java` em packages/java.
-                // Fonte: packages/js/ddd/scripts/codigos-nacionais.json (Anatel, Plano Geral de Códigos
+                // Fonte: packages/js/ddd/scripts/national-codes.json (Anatel, Plano Geral de Códigos
                 // Nacionais e Áreas Locais), lido em %s de:
                 %s
 
@@ -127,11 +127,11 @@ public final class GenerateTables {
         }
         write(target, """
                 // ARQUIVO GERADO, não edite: rode `java scripts/GenerateTables.java` em packages/java.
-                // Fonte: packages/js/telefone/scripts/codigos-utilidade-publica.json (Anatel, Serviços de
+                // Fonte: packages/js/phone/scripts/public-utility-codes.json (Anatel, Serviços de
                 // Utilidade Pública e de Emergência), lido em %s de:
                 //   %s
 
-                package io.github.capibr.telefone;
+                package io.github.capibr.phone;
 
                 import java.util.Collections;
                 import java.util.LinkedHashMap;

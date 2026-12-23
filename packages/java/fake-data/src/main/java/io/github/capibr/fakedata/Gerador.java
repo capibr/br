@@ -1,7 +1,7 @@
-package io.github.capibr.gerador;
+package io.github.capibr.fakedata;
 
-import io.github.capibr.cartao.CardBrand;
-import io.github.capibr.cartao.Cartao;
+import io.github.capibr.paymentcard.CardBrand;
+import io.github.capibr.paymentcard.Cartao;
 import io.github.capibr.cep.Cep;
 import io.github.capibr.cnh.Cnh;
 import io.github.capibr.cnpj.Cnpj;
@@ -16,11 +16,11 @@ import io.github.capibr.ie.Ie;
 import io.github.capibr.pis.Pis;
 import io.github.capibr.pix.Pix;
 import io.github.capibr.pix.PixKeyType;
-import io.github.capibr.placa.Placa;
+import io.github.capibr.licenseplate.Placa;
 import io.github.capibr.renavam.Renavam;
 import io.github.capibr.rg.Rg;
-import io.github.capibr.telefone.Telefone;
-import io.github.capibr.telefone.TelefoneType;
+import io.github.capibr.phone.Telefone;
+import io.github.capibr.phone.TelefoneType;
 import io.github.capibr.tituloeleitor.TituloEleitor;
 import java.time.LocalDate;
 import java.time.ZoneOffset;

@@ -1,4 +1,4 @@
-package io.github.capibr.extenso;
+package io.github.capibr.numbertowords;
 
 import java.io.FileNotFoundException;
 import java.nio.file.Files;

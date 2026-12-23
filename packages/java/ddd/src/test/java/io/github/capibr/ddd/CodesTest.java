@@ -14,17 +14,17 @@ import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/** Codes.java é packages/js/ddd/scripts/codigos-nacionais.json, gerado de novo. */
+/** Codes.java é packages/js/ddd/scripts/national-codes.json, gerado de novo. */
 class CodesTest {
-    /** Sobe a partir de {@code start} até packages/js/ddd/scripts/codigos-nacionais.json. */
+    /** Sobe a partir de {@code start} até packages/js/ddd/scripts/national-codes.json. */
     static Path findSource(Path start) throws FileNotFoundException {
         for (Path dir = start.toAbsolutePath(); dir != null; dir = dir.getParent()) {
-            Path candidate = dir.resolve("js/ddd/scripts/codigos-nacionais.json");
+            Path candidate = dir.resolve("js/ddd/scripts/national-codes.json");
             if (Files.isRegularFile(candidate)) {
                 return candidate;
             }
         }
-        throw new FileNotFoundException("codigos-nacionais.json not found above " + start);
+        throw new FileNotFoundException("national-codes.json not found above " + start);
     }
 
     @Test
@@ -40,6 +40,6 @@ class CodesTest {
     @Test
     void findSourceReportsAMissingFile(@TempDir Path dir) {
         FileNotFoundException e = assertThrows(FileNotFoundException.class, () -> findSource(dir));
-        assertTrue(e.getMessage().startsWith("codigos-nacionais.json not found above "));
+        assertTrue(e.getMessage().startsWith("national-codes.json not found above "));
     }
 }

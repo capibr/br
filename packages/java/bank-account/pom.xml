@@ -10,13 +10,13 @@
         <version>0</version>
     </parent>
 
-    <artifactId>capibr-conta-bancaria</artifactId>
+    <artifactId>capibr-bank-account</artifactId>
     <version>0.1.0</version>
     <packaging>jar</packaging>
 
-    <name>capibr-conta-bancaria</name>
+    <name>capibr-bank-account</name>
     <description>Dígitos verificadores de agência e conta dos bancos que publicam a regra: Banco do Brasil, Santander, Bradesco e Itaú.</description>
-    <url>https://capibr.github.io/bibliotecas/conta-bancaria</url>
+    <url>https://capibr.github.io/bibliotecas/bank-account</url>
 
     <dependencies>
         <dependency>

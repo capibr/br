@@ -1,10 +1,10 @@
-package io.github.capibr.feriados;
+package io.github.capibr.holidays;
 
 /**
  * Uma regra de feriado (interna): um dia fixo do ano, ou um dia contado a partir do domingo de
  * Páscoa.
  *
- * @param id o identificador da regra em regras.json
+ * @param id o identificador da regra em rules.json
  * @param name o nome do feriado
  * @param type nacional, estadual ou facultativo
  * @param uf o estado de um feriado estadual; {@code null} nos nacionais

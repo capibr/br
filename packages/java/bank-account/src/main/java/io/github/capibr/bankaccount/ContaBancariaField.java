@@ -1,4 +1,4 @@
-package io.github.capibr.contabancaria;
+package io.github.capibr.bankaccount;
 
 /**
  * A qual entrada uma validação que falhou se refere; {@link #code()} dá a string que as outras

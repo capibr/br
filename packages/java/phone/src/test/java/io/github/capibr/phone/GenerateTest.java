@@ -1,4 +1,4 @@
-package io.github.capibr.telefone;
+package io.github.capibr.phone;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;

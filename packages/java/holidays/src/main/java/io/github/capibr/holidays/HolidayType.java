@@ -1,4 +1,4 @@
-package io.github.capibr.feriados;
+package io.github.capibr.holidays;
 
 /**
  * O tipo de um {@link Holiday}: o {@code HolidayType} das outras linguagens; {@link #code()} dá a

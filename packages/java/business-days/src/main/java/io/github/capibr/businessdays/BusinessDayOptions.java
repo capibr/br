@@ -1,4 +1,4 @@
-package io.github.capibr.diasuteis;
+package io.github.capibr.businessdays;
 
 /**
  * Opções compartilhadas por todas as funções de {@link DiasUteis}: o objeto de opções de

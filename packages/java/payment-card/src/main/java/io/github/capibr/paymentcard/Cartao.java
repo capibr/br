@@ -1,4 +1,4 @@
-package io.github.capibr.cartao;
+package io.github.capibr.paymentcard;
 
 import io.github.capibr.core.AbstractValidatableDocument;
 import io.github.capibr.core.DocumentMeta;

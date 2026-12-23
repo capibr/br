@@ -1,4 +1,4 @@
-package io.github.capibr.feriados;
+package io.github.capibr.holidays;
 
 /**
  * Opções de {@link Feriados#isHoliday(LocalDate, HolidayOptions)} e {@link

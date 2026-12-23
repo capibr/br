@@ -1,4 +1,4 @@
-package io.github.capibr.cartao;
+package io.github.capibr.paymentcard;
 
 /**
  * Bandeiras de cartão que {@link Cartao#generate(CardBrand, boolean)} sabe gerar. É o tipo {@code

@@ -10,13 +10,13 @@
         <version>0</version>
     </parent>
 
-    <artifactId>capibr-cartao</artifactId>
+    <artifactId>capibr-payment-card</artifactId>
     <version>0.1.0</version>
     <packaging>jar</packaging>
 
-    <name>capibr-cartao</name>
+    <name>capibr-payment-card</name>
     <description>Validação, formatação e geração de números de cartão de pagamento (Luhn), com a bandeira.</description>
-    <url>https://capibr.github.io/bibliotecas/cartao</url>
+    <url>https://capibr.github.io/bibliotecas/payment-card</url>
 
     <dependencies>
         <dependency>

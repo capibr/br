@@ -1,6 +1,6 @@
-package io.github.capibr.gerador;
+package io.github.capibr.fakedata;
 
-import io.github.capibr.cartao.CardBrand;
+import io.github.capibr.paymentcard.CardBrand;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;

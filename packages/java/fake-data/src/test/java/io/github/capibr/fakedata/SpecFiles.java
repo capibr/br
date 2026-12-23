@@ -1,4 +1,4 @@
-package io.github.capibr.gerador;
+package io.github.capibr.fakedata;
 
 import java.io.FileNotFoundException;
 import java.nio.file.Files;

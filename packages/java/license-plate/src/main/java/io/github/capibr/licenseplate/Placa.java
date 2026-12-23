@@ -1,4 +1,4 @@
-package io.github.capibr.placa;
+package io.github.capibr.licenseplate;
 
 import io.github.capibr.core.AbstractValidatableDocument;
 import io.github.capibr.core.DocumentMeta;

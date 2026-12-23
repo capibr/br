@@ -1,4 +1,4 @@
-package io.github.capibr.contabancaria;
+package io.github.capibr.bankaccount;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;

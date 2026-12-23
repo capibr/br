@@ -1,4 +1,4 @@
-package io.github.capibr.gerador;
+package io.github.capibr.fakedata;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -11,7 +11,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import io.github.capibr.cartao.CardBrand;
+import io.github.capibr.paymentcard.CardBrand;
 import io.github.capibr.core.ValidationException;
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -32,14 +32,14 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
 /**
- * Paridade: spec/gerador.json, lido por toda linguagem. Inclua ou altere casos só nesse JSON. As
+ * Paridade: spec/fake-data.json, lido por toda linguagem. Inclua ou altere casos só nesse JSON. As
  * saídas são comparadas byte a byte: uma semente dá os mesmos dados em toda linguagem.
  */
 class ParityTest {
     private static final Gson GSON = new GsonBuilder().serializeNulls().create();
 
     private static JsonObject spec() throws IOException {
-        Path file = SpecFiles.find("gerador.json");
+        Path file = SpecFiles.find("fake-data.json");
         return JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8))
                 .getAsJsonObject();
     }

@@ -1,10 +1,10 @@
 // ARQUIVO GERADO, não edite: rode `java scripts/GenerateTables.java` em packages/java.
-// Fonte: packages/js/telefone/scripts/codigos-utilidade-publica.json (Anatel, Serviços de
+// Fonte: packages/js/phone/scripts/public-utility-codes.json (Anatel, Serviços de
 // Utilidade Pública e de Emergência), lido em 2026-12-23 de:
 //
 // https://www.gov.br/anatel/pt-br/regulado/numeracao/codigos-nacionais/servicos-de-utilidade-publica-e-de-emergencia
 
-package io.github.capibr.telefone;
+package io.github.capibr.phone;
 
 import java.util.Collections;
 import java.util.LinkedHashMap;

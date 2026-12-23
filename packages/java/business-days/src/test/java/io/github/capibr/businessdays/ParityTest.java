@@ -1,4 +1,4 @@
-package io.github.capibr.diasuteis;
+package io.github.capibr.businessdays;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -24,13 +24,13 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
 /**
- * Paridade: spec/dias-uteis.json, lido por toda linguagem. Inclua ou altere casos só nesse JSON.
+ * Paridade: spec/business-days.json, lido por toda linguagem. Inclua ou altere casos só nesse JSON.
  */
 class ParityTest {
     private static final Gson GSON = new GsonBuilder().serializeNulls().create();
 
     private static JsonObject spec() throws IOException {
-        Path file = SpecFiles.find("dias-uteis.json");
+        Path file = SpecFiles.find("business-days.json");
         return JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8))
                 .getAsJsonObject();
     }

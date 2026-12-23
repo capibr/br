@@ -1,4 +1,4 @@
-package io.github.capibr.gerador;
+package io.github.capibr.fakedata;
 
 /** Sexo de uma pessoa gerada: o {@code 'F' | 'M'} das outras linguagens. */
 public enum Sex {

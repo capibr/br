@@ -10,18 +10,18 @@
         <version>0</version>
     </parent>
 
-    <artifactId>capibr-dias-uteis</artifactId>
+    <artifactId>capibr-business-days</artifactId>
     <version>0.1.0</version>
     <packaging>jar</packaging>
 
-    <name>capibr-dias-uteis</name>
+    <name>capibr-business-days</name>
     <description>Dias úteis no Brasil, contando os feriados nacionais e estaduais e os pontos facultativos.</description>
-    <url>https://capibr.github.io/bibliotecas/dias-uteis</url>
+    <url>https://capibr.github.io/bibliotecas/business-days</url>
 
     <dependencies>
         <dependency>
             <groupId>io.github.capibr</groupId>
-            <artifactId>capibr-feriados</artifactId>
+            <artifactId>capibr-holidays</artifactId>
             <version>${capibr.range}</version>
         </dependency>
     </dependencies>

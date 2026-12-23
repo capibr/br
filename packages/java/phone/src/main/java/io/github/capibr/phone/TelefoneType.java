@@ -1,4 +1,4 @@
-package io.github.capibr.telefone;
+package io.github.capibr.phone;
 
 /**
  * Tipo de um número de telefone brasileiro, pelo plano de numeração da Anatel. É o {@code

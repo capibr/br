@@ -10,13 +10,13 @@
         <version>0</version>
     </parent>
 
-    <artifactId>capibr-placa</artifactId>
+    <artifactId>capibr-license-plate</artifactId>
     <version>0.1.0</version>
     <packaging>jar</packaging>
 
-    <name>capibr-placa</name>
+    <name>capibr-license-plate</name>
     <description>Validação, formatação e geração de placas de veículos, Mercosul e modelo antigo.</description>
-    <url>https://capibr.github.io/bibliotecas/placa</url>
+    <url>https://capibr.github.io/bibliotecas/license-plate</url>
 
     <dependencies>
         <dependency>

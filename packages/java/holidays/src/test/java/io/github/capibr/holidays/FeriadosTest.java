@@ -1,4 +1,4 @@
-package io.github.capibr.feriados;
+package io.github.capibr.holidays;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;

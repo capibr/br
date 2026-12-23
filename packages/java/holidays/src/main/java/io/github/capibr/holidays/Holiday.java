@@ -1,4 +1,4 @@
-package io.github.capibr.feriados;
+package io.github.capibr.holidays;
 
 import java.time.LocalDate;
 import java.util.Collections;

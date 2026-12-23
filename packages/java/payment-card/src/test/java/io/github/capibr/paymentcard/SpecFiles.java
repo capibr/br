@@ -1,4 +1,4 @@
-package io.github.capibr.cartao;
+package io.github.capibr.paymentcard;
 
 import java.io.FileNotFoundException;
 import java.nio.file.Files;

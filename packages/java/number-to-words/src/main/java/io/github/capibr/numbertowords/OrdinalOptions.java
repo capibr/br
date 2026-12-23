@@ -1,4 +1,4 @@
-package io.github.capibr.extenso;
+package io.github.capibr.numbertowords;
 
 /**
  * Opções de {@link Extenso#ordinal(long, OrdinalOptions)}: o objeto de opções de TypeScript, os

@@ -1,4 +1,4 @@
-package io.github.capibr.telefone;
+package io.github.capibr.phone;
 
 import java.io.FileNotFoundException;
 import java.nio.file.Files;

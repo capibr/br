@@ -1,4 +1,4 @@
-package io.github.capibr.feriados;
+package io.github.capibr.holidays;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -25,12 +25,12 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-/** Paridade: spec/feriados.json, lido por toda linguagem. Inclua ou altere casos só nesse JSON. */
+/** Paridade: spec/holidays.json, lido por toda linguagem. Inclua ou altere casos só nesse JSON. */
 class ParityTest {
     private static final Gson GSON = new GsonBuilder().serializeNulls().create();
 
     private static JsonObject spec() throws IOException {
-        Path file = SpecFiles.find("feriados.json");
+        Path file = SpecFiles.find("holidays.json");
         return JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8))
                 .getAsJsonObject();
     }

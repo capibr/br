@@ -1,4 +1,4 @@
-package io.github.capibr.contabancaria;
+package io.github.capibr.bankaccount;
 
 /**
  * Por que uma conta bancária não validou: um dos valores de {@link

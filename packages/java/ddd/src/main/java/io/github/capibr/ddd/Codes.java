@@ -1,5 +1,5 @@
 // ARQUIVO GERADO, não edite: rode `java scripts/GenerateTables.java` em packages/java.
-// Fonte: packages/js/ddd/scripts/codigos-nacionais.json (Anatel, Plano Geral de Códigos
+// Fonte: packages/js/ddd/scripts/national-codes.json (Anatel, Plano Geral de Códigos
 // Nacionais e Áreas Locais), lido em 2026-12-23 de:
 //   https://informacoes.anatel.gov.br/legislacao/resolucoes/2022/1641-resolucao-749
 //   https://informacoes.anatel.gov.br/legislacao/resolucoes/2022/1745-resolucao-755

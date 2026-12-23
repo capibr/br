@@ -1,7 +1,7 @@
 /**
  * Feriados nacionais e estaduais do Brasil e os pontos facultativos federais: {@link
- * io.github.capibr.feriados.Feriados}.
+ * io.github.capibr.holidays.Feriados}.
  */
-module io.github.capibr.feriados {
-    exports io.github.capibr.feriados;
+module io.github.capibr.holidays {
+    exports io.github.capibr.holidays;
 }

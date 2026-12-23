@@ -1,4 +1,4 @@
-package io.github.capibr.diasuteis;
+package io.github.capibr.businessdays;
 
 import java.io.FileNotFoundException;
 import java.nio.file.Files;

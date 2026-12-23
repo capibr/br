@@ -1,10 +1,10 @@
 /**
  * Dados de teste fictícios e coerentes, montados sobre os pacotes de documentos: {@link
- * io.github.capibr.gerador.Gerador}.
+ * io.github.capibr.fakedata.Gerador}.
  */
-module io.github.capibr.gerador {
+module io.github.capibr.fakedata {
     requires transitive io.github.capibr.core;
-    requires transitive io.github.capibr.cartao;
+    requires transitive io.github.capibr.paymentcard;
     requires io.github.capibr.cep;
     requires io.github.capibr.cnh;
     requires io.github.capibr.cnpj;
@@ -14,11 +14,11 @@ module io.github.capibr.gerador {
     requires io.github.capibr.ie;
     requires io.github.capibr.pis;
     requires io.github.capibr.pix;
-    requires io.github.capibr.placa;
+    requires io.github.capibr.licenseplate;
     requires io.github.capibr.renavam;
     requires io.github.capibr.rg;
-    requires io.github.capibr.telefone;
+    requires io.github.capibr.phone;
     requires io.github.capibr.tituloeleitor;
 
-    exports io.github.capibr.gerador;
+    exports io.github.capibr.fakedata;
 }

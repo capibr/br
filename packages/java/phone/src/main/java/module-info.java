@@ -1,10 +1,10 @@
 /**
  * Validação, formatação e geração de números de telefone brasileiros: {@link
- * io.github.capibr.telefone.Telefone}.
+ * io.github.capibr.phone.Telefone}.
  */
-module io.github.capibr.telefone {
+module io.github.capibr.phone {
     requires transitive io.github.capibr.core;
     requires io.github.capibr.ddd;
 
-    exports io.github.capibr.telefone;
+    exports io.github.capibr.phone;
 }

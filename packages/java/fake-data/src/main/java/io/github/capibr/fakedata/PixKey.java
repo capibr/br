@@ -1,4 +1,4 @@
-package io.github.capibr.gerador;
+package io.github.capibr.fakedata;
 
 import java.util.Collections;
 import java.util.LinkedHashMap;

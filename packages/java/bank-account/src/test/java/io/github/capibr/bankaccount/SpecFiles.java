@@ -1,4 +1,4 @@
-package io.github.capibr.contabancaria;
+package io.github.capibr.bankaccount;
 
 import java.io.FileNotFoundException;
 import java.nio.file.Files;

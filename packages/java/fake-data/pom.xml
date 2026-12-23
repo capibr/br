@@ -10,13 +10,13 @@
         <version>0</version>
     </parent>
 
-    <artifactId>capibr-gerador</artifactId>
+    <artifactId>capibr-fake-data</artifactId>
     <version>0.1.0</version>
     <packaging>jar</packaging>
 
-    <name>capibr-gerador</name>
+    <name>capibr-fake-data</name>
     <description>Dados falsos e coerentes para testes: pessoas, empresas, veículos e cartões, com geração por semente que dá os mesmos dados em todas as linguagens.</description>
-    <url>https://capibr.github.io/bibliotecas/gerador</url>
+    <url>https://capibr.github.io/bibliotecas/fake-data</url>
 
     <dependencies>
         <dependency>
@@ -26,7 +26,7 @@
         </dependency>
         <dependency>
             <groupId>io.github.capibr</groupId>
-            <artifactId>capibr-cartao</artifactId>
+            <artifactId>capibr-payment-card</artifactId>
             <version>${capibr.range}</version>
         </dependency>
         <dependency>
@@ -76,7 +76,7 @@
         </dependency>
         <dependency>
             <groupId>io.github.capibr</groupId>
-            <artifactId>capibr-placa</artifactId>
+            <artifactId>capibr-license-plate</artifactId>
             <version>${capibr.range}</version>
         </dependency>
         <dependency>
@@ -91,7 +91,7 @@
         </dependency>
         <dependency>
             <groupId>io.github.capibr</groupId>
-            <artifactId>capibr-telefone</artifactId>
+            <artifactId>capibr-phone</artifactId>
             <version>${capibr.range}</version>
         </dependency>
         <dependency>

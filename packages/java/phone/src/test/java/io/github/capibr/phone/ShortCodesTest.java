@@ -1,4 +1,4 @@
-package io.github.capibr.telefone;
+package io.github.capibr.phone;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -18,18 +18,18 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 /**
- * ShortCodes.java é packages/js/telefone/scripts/codigos-utilidade-publica.json, gerado de novo.
+ * ShortCodes.java é packages/js/phone/scripts/public-utility-codes.json, gerado de novo.
  */
 class ShortCodesTest {
     /** Sobe a partir de {@code start} até o arquivo JSON. */
     static Path findSource(Path start) throws FileNotFoundException {
         for (Path dir = start.toAbsolutePath(); dir != null; dir = dir.getParent()) {
-            Path candidate = dir.resolve("js/telefone/scripts/codigos-utilidade-publica.json");
+            Path candidate = dir.resolve("js/phone/scripts/public-utility-codes.json");
             if (Files.isRegularFile(candidate)) {
                 return candidate;
             }
         }
-        throw new FileNotFoundException("codigos-utilidade-publica.json not found above " + start);
+        throw new FileNotFoundException("public-utility-codes.json not found above " + start);
     }
 
     @Test
@@ -55,6 +55,6 @@ class ShortCodesTest {
     @Test
     void findSourceReportsAMissingFile(@TempDir Path dir) {
         FileNotFoundException e = assertThrows(FileNotFoundException.class, () -> findSource(dir));
-        assertTrue(e.getMessage().startsWith("codigos-utilidade-publica.json not found above "));
+        assertTrue(e.getMessage().startsWith("public-utility-codes.json not found above "));
     }
 }

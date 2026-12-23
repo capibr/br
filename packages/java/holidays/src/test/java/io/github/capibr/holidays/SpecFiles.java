@@ -1,4 +1,4 @@
-package io.github.capibr.feriados;
+package io.github.capibr.holidays;
 
 import java.io.FileNotFoundException;
 import java.nio.file.Files;

@@ -1,4 +1,4 @@
-package io.github.capibr.gerador;
+package io.github.capibr.fakedata;
 
 /**
  * Tipos de chave PIX que uma pessoa gerada pode receber (uma pessoa não tem CNPJ): o {@code
