@@ -1,6 +1,6 @@
 {
     "name": "@capibr/cartao",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Validação, formatação e geração de número de cartão de pagamento (Luhn), com detecção da bandeira (Visa, Mastercard, Amex, Elo, Hipercard).",
     "license": "MIT",
     "author": {
