@@ -59,6 +59,17 @@ Só a versão mais recente de cada pacote recebe correções de segurança.
 | `capibr-core` (Python)             | 0.x    |   Sim   |
 | `capibr-cpf` (Python)              | 0.x    |   Sim   |
 | `capibr-cnpj` (Python)             | 0.x    |   Sim   |
+| `capibr-pix` (Python)              | 0.x    |   Sim   |
+| `capibr-ie` (Python)               | 0.x    |   Sim   |
+| `capibr-cnh` (Python)              | 0.x    |   Sim   |
+| `capibr-renavam` (Python)          | 0.x    |   Sim   |
+| `capibr-placa` (Python)            | 0.x    |   Sim   |
+| `capibr-pis` (Python)              | 0.x    |   Sim   |
+| `capibr-cns` (Python)              | 0.x    |   Sim   |
+| `capibr-titulo-eleitor` (Python)   | 0.x    |   Sim   |
+| `capibr-certidao` (Python)         | 0.x    |   Sim   |
+| `capibr-cartao` (Python)           | 0.x    |   Sim   |
+| `capibr-cep` (Python)              | 0.x    |   Sim   |
 
 ## Como reportar uma vulnerabilidade
 

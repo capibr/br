@@ -213,6 +213,17 @@ jobs:
                     - core
                     - cpf
                     - cnpj
+                    - ie
+                    - pix
+                    - cnh
+                    - renavam
+                    - placa
+                    - pis
+                    - cns
+                    - titulo-eleitor
+                    - certidao
+                    - cartao
+                    - cep
                 python: ['3.10', '3.11', '3.12', '3.13']
 
         defaults:
@@ -230,13 +241,17 @@ jobs:
                   cache-dependency-path: packages/python/*/pyproject.toml
 
             # pip 25.1 or newer reads [dependency-groups] (PEP 735). The sibling packages come
-            # from this checkout, never from PyPI: core first, then the package under test.
+            # from this checkout, never from PyPI, in dependency order: core first, then the
+            # siblings the package is built on (pix on cpf and cnpj), then the package under test.
             - name: Install dependencies
               env:
                   PACKAGE: ${{ matrix.package }}
               run: |
                   python -m pip install --upgrade 'pip>=25.1'
                   python -m pip install -e ../core
+                  case "$PACKAGE" in
+                      pix) python -m pip install -e ../cpf -e ../cnpj ;;
+                  esac
                   if [ "$PACKAGE" != core ]; then python -m pip install -e .; fi
                   python -m pip install --group dev
 

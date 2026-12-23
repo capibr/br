@@ -51,5 +51,16 @@
     "packages/php/gerador": "0.1.0",
     "packages/python/core": "0.1.0",
     "packages/python/cpf": "0.1.0",
-    "packages/python/cnpj": "0.1.0"
+    "packages/python/cnpj": "0.1.0",
+    "packages/python/ie": "0.1.0",
+    "packages/python/pix": "0.1.0",
+    "packages/python/cnh": "0.1.0",
+    "packages/python/renavam": "0.1.0",
+    "packages/python/placa": "0.1.0",
+    "packages/python/pis": "0.1.0",
+    "packages/python/cns": "0.1.0",
+    "packages/python/titulo-eleitor": "0.1.0",
+    "packages/python/certidao": "0.1.0",
+    "packages/python/cartao": "0.1.0",
+    "packages/python/cep": "0.1.0"
 }

@@ -61,6 +61,17 @@ jobs:
             py_core_released: ${{ steps.release.outputs['packages/python/core--release_created'] }}
             py_cpf_released: ${{ steps.release.outputs['packages/python/cpf--release_created'] }}
             py_cnpj_released: ${{ steps.release.outputs['packages/python/cnpj--release_created'] }}
+            py_ie_released: ${{ steps.release.outputs['packages/python/ie--release_created'] }}
+            py_pix_released: ${{ steps.release.outputs['packages/python/pix--release_created'] }}
+            py_cnh_released: ${{ steps.release.outputs['packages/python/cnh--release_created'] }}
+            py_renavam_released: ${{ steps.release.outputs['packages/python/renavam--release_created'] }}
+            py_placa_released: ${{ steps.release.outputs['packages/python/placa--release_created'] }}
+            py_pis_released: ${{ steps.release.outputs['packages/python/pis--release_created'] }}
+            py_cns_released: ${{ steps.release.outputs['packages/python/cns--release_created'] }}
+            py_titulo_eleitor_released: ${{ steps.release.outputs['packages/python/titulo-eleitor--release_created'] }}
+            py_certidao_released: ${{ steps.release.outputs['packages/python/certidao--release_created'] }}
+            py_cartao_released: ${{ steps.release.outputs['packages/python/cartao--release_created'] }}
+            py_cep_released: ${{ steps.release.outputs['packages/python/cep--release_created'] }}
 
         steps:
             - name: Run Release Please
@@ -272,7 +283,18 @@ jobs:
             vars.PYPI_PUBLISH == 'true' && (
             needs.release-please.outputs.py_core_released == 'true' ||
             needs.release-please.outputs.py_cpf_released == 'true' ||
-            needs.release-please.outputs.py_cnpj_released == 'true')
+            needs.release-please.outputs.py_cnpj_released == 'true' ||
+            needs.release-please.outputs.py_ie_released == 'true' ||
+            needs.release-please.outputs.py_pix_released == 'true' ||
+            needs.release-please.outputs.py_cnh_released == 'true' ||
+            needs.release-please.outputs.py_renavam_released == 'true' ||
+            needs.release-please.outputs.py_placa_released == 'true' ||
+            needs.release-please.outputs.py_pis_released == 'true' ||
+            needs.release-please.outputs.py_cns_released == 'true' ||
+            needs.release-please.outputs.py_titulo_eleitor_released == 'true' ||
+            needs.release-please.outputs.py_certidao_released == 'true' ||
+            needs.release-please.outputs.py_cartao_released == 'true' ||
+            needs.release-please.outputs.py_cep_released == 'true')
         runs-on: ubuntu-latest
         environment: pypi
         permissions:
@@ -305,6 +327,50 @@ jobs:
             - name: Build capibr-cnpj
               if: needs.release-please.outputs.py_cnpj_released == 'true'
               run: python -m build --outdir dist packages/python/cnpj
+
+            - name: Build capibr-ie
+              if: needs.release-please.outputs.py_ie_released == 'true'
+              run: python -m build --outdir dist packages/python/ie
+
+            - name: Build capibr-pix
+              if: needs.release-please.outputs.py_pix_released == 'true'
+              run: python -m build --outdir dist packages/python/pix
+
+            - name: Build capibr-cnh
+              if: needs.release-please.outputs.py_cnh_released == 'true'
+              run: python -m build --outdir dist packages/python/cnh
+
+            - name: Build capibr-renavam
+              if: needs.release-please.outputs.py_renavam_released == 'true'
+              run: python -m build --outdir dist packages/python/renavam
+
+            - name: Build capibr-placa
+              if: needs.release-please.outputs.py_placa_released == 'true'
+              run: python -m build --outdir dist packages/python/placa
+
+            - name: Build capibr-pis
+              if: needs.release-please.outputs.py_pis_released == 'true'
+              run: python -m build --outdir dist packages/python/pis
+
+            - name: Build capibr-cns
+              if: needs.release-please.outputs.py_cns_released == 'true'
+              run: python -m build --outdir dist packages/python/cns
+
+            - name: Build capibr-titulo-eleitor
+              if: needs.release-please.outputs.py_titulo_eleitor_released == 'true'
+              run: python -m build --outdir dist packages/python/titulo-eleitor
+
+            - name: Build capibr-certidao
+              if: needs.release-please.outputs.py_certidao_released == 'true'
+              run: python -m build --outdir dist packages/python/certidao
+
+            - name: Build capibr-cartao
+              if: needs.release-please.outputs.py_cartao_released == 'true'
+              run: python -m build --outdir dist packages/python/cartao
+
+            - name: Build capibr-cep
+              if: needs.release-please.outputs.py_cep_released == 'true'
+              run: python -m build --outdir dist packages/python/cep
 
             - name: Publish to PyPI (trusted publishing)
               uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3

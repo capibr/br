@@ -435,6 +435,83 @@
             "package-name": "capibr-cnpj",
             "changelog-path": "CHANGELOG.md",
             "exclude-paths": ["packages/python/cnpj/tests"]
+        },
+        "packages/python/ie": {
+            "release-type": "python",
+            "component": "py-ie",
+            "package-name": "capibr-ie",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/python/ie/tests"]
+        },
+        "packages/python/pix": {
+            "release-type": "python",
+            "component": "py-pix",
+            "package-name": "capibr-pix",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/python/pix/tests"]
+        },
+        "packages/python/cnh": {
+            "release-type": "python",
+            "component": "py-cnh",
+            "package-name": "capibr-cnh",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/python/cnh/tests"]
+        },
+        "packages/python/renavam": {
+            "release-type": "python",
+            "component": "py-renavam",
+            "package-name": "capibr-renavam",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/python/renavam/tests"]
+        },
+        "packages/python/placa": {
+            "release-type": "python",
+            "component": "py-placa",
+            "package-name": "capibr-placa",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/python/placa/tests"]
+        },
+        "packages/python/pis": {
+            "release-type": "python",
+            "component": "py-pis",
+            "package-name": "capibr-pis",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/python/pis/tests"]
+        },
+        "packages/python/cns": {
+            "release-type": "python",
+            "component": "py-cns",
+            "package-name": "capibr-cns",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/python/cns/tests"]
+        },
+        "packages/python/titulo-eleitor": {
+            "release-type": "python",
+            "component": "py-titulo-eleitor",
+            "package-name": "capibr-titulo-eleitor",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/python/titulo-eleitor/tests"]
+        },
+        "packages/python/certidao": {
+            "release-type": "python",
+            "component": "py-certidao",
+            "package-name": "capibr-certidao",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/python/certidao/tests"]
+        },
+        "packages/python/cartao": {
+            "release-type": "python",
+            "component": "py-cartao",
+            "package-name": "capibr-cartao",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/python/cartao/tests"]
+        },
+        "packages/python/cep": {
+            "release-type": "python",
+            "component": "py-cep",
+            "package-name": "capibr-cep",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/python/cep/tests"]
         }
     }
 }

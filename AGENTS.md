@@ -1,8 +1,9 @@
 # Agent rules for this repository
 
 `capibr/br` holds the Capibr packages for Brazilian documents, one package per document plus a
-shared base, each in TypeScript and PHP with the same API, and in Python for `core`, `cpf` and
-`cnpj` so far (the other packages are planned in Python, and all of them in Java). Today: `core` (the base), `cpf`,
+shared base, each in TypeScript and PHP with the same API, and in Python for `core`, `cpf`,
+`cnpj`, `pix`, `ie`, `cnh`, `renavam`, `placa`, `pis`, `cns`, `titulo-eleitor`, `certidao`,
+`cartao` and `cep` so far (the other packages are planned in Python, and all of them in Java). Today: `core` (the base), `cpf`,
 `cnpj` (numeric and alphanumeric CNPJ), `pix` (PIX keys, built on `cpf` and `cnpj`), `ie`
 (Inscrição Estadual of the 27 states), `cnh` (driver's license number), `renavam` (vehicle
 registry), `placa` (vehicle plates, Mercosul and old layout), `pis` (PIS/PASEP/NIT), `cns`
@@ -144,7 +145,11 @@ enforces it.
     `.github/dependabot.yml`. Its module exposes the class plus `is_valid`, `validate`, `format`,
     `strip` and `generate`, with snake_case names (`allow_list`, `validate_or_fail`,
     `ReasonCode.BAD_CHECK_DIGIT`) and keyword-only boolean options (`generate(formatted=True)`).
-    Check: `mypy`, `ruff check .` and `ruff format --check .` (CI, Python 3.13).
+    A generator with no mask to apply (`cnh`, `renavam`, `titulo-eleitor`, `certidao`) takes no
+    `formatted` flag in Python, even where TypeScript and PHP accept one that changes nothing.
+    The CI install step puts the siblings in dependency order (core, then `cpf` and `cnpj` for
+    `pix`, then the package). Check: `mypy`, `ruff check .` and `ruff format --check .` (CI,
+    Python 3.13).
 
 ## Never
 
@@ -212,8 +217,15 @@ enforces it.
   `ValidatableDocument`), `_errors.py` (`ValidationError`, alias `ValidationException`) and
   `_random.py` (`random_int`, `random_digits`, `use_source`), all exported from `__init__.py`.
   `packages/python/cpf/src/capibr/cpf`: `_cpf.py` (class `Cpf`) and `__init__.py` (the module
-  functions); `cnpj` follows the same layout. `packages/python/scripts/mutation.sh` is the
-  shared mutation gate.
+  functions); `cnpj`, `pix`, `cnh`, `renavam`, `placa`, `pis`, `cns`, `titulo-eleitor` (import
+  package `capibr.titulo_eleitor`), `certidao`, `cartao` and `cep` follow the same layout
+  (`_<module>.py` with the class). `pix` exports the `Literal` `PixKeyType` and takes the key type
+  as `generate(key_type)`; `cartao` exports the `Literal` `CardBrand`; an unknown key type or
+  brand raises `ValueError`. `packages/python/ie/src/capibr/ie`: `_ie.py` (class `Ie`),
+  `_rules.py` (the rule of each state, internal), `_state.py` (`StateEnum`, an `IntEnum`, and
+  state resolution, which trims and uppercases the way PHP's `trim()` and `strtoupper()` do) and
+  `_errors.py` (`InvalidStateRuleError`, alias `InvalidStateRuleException`).
+  `packages/python/scripts/mutation.sh` is the shared mutation gate.
 - `.github/workflows/`: `ci.yml` (format, JS, PHP and Python matrices per package), `commitlint.yml`,
   `release.yml` (Release Please, then npm trusted publishing through OIDC: no `NPM_TOKEN`; PyPI
   trusted publishing too, off until the repository variable `PYPI_PUBLISH` is `true`),

@@ -78,6 +78,17 @@ updates:
           - /packages/python/core
           - /packages/python/cpf
           - /packages/python/cnpj
+          - /packages/python/ie
+          - /packages/python/pix
+          - /packages/python/cnh
+          - /packages/python/renavam
+          - /packages/python/placa
+          - /packages/python/pis
+          - /packages/python/cns
+          - /packages/python/titulo-eleitor
+          - /packages/python/certidao
+          - /packages/python/cartao
+          - /packages/python/cep
       schedule:
           interval: weekly
           day: monday

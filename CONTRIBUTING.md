@@ -65,7 +65,11 @@ npm run build          # compila na ordem do package.json, a começar pelo core
 # Python: um ambiente virtual; os pacotes irmãos vêm deste repositório, o core primeiro
 python -m venv .venv && . .venv/bin/activate
 python -m pip install --upgrade 'pip>=25.1'
-python -m pip install -e packages/python/core -e packages/python/cpf -e packages/python/cnpj
+python -m pip install -e packages/python/core -e packages/python/cpf -e packages/python/cnpj \
+    -e packages/python/pix -e packages/python/ie -e packages/python/cnh \
+    -e packages/python/renavam -e packages/python/placa -e packages/python/pis \
+    -e packages/python/cns -e packages/python/titulo-eleitor -e packages/python/certidao \
+    -e packages/python/cartao -e packages/python/cep
 (cd packages/python/core && python -m pip install --group dev)
 ```
 
@@ -126,6 +130,17 @@ packages/
   python/core           capibr-core               base comum em Python (capibr.core)
   python/cpf            capibr-cpf                CPF em Python (capibr.cpf)
   python/cnpj           capibr-cnpj               CNPJ (numérico e alfanumérico) em Python (capibr.cnpj)
+  python/pix            capibr-pix                chaves PIX em Python (capibr.pix)
+  python/ie             capibr-ie                 Inscrição Estadual em Python (capibr.ie)
+  python/cnh            capibr-cnh                número de registro da CNH em Python (capibr.cnh)
+  python/renavam        capibr-renavam            RENAVAM em Python (capibr.renavam)
+  python/placa          capibr-placa              placas (Mercosul e padrão antigo) em Python (capibr.placa)
+  python/pis            capibr-pis                PIS/PASEP/NIT em Python (capibr.pis)
+  python/cns            capibr-cns                CNS (cartão do SUS) em Python (capibr.cns)
+  python/titulo-eleitor capibr-titulo-eleitor     título de eleitor em Python (capibr.titulo_eleitor)
+  python/certidao       capibr-certidao           matrícula das certidões do registro civil em Python (capibr.certidao)
+  python/cartao         capibr-cartao             número de cartão de pagamento em Python (capibr.cartao)
+  python/cep            capibr-cep                CEP em Python (capibr.cep)
   python/scripts        mutation.sh               o gate de mutação dos pacotes Python
 spec/
   cpf.json                                        casos do CPF, lidos pelas duas linguagens
@@ -195,7 +210,8 @@ e o Infection.
 
 1. **As linguagens se comportam igual.** Uma mudança em `packages/js/<pacote>` vai para
    `packages/php/<pacote>` no mesmo pull request, e para `packages/python/<pacote>` quando o
-   pacote já existe em Python (por enquanto `core`, `cpf` e `cnpj`).
+   pacote já existe em Python (por enquanto `core`, `cpf`, `cnpj`, `pix`, `ie`, `cnh`,
+   `renavam`, `placa`, `pis`, `cns`, `titulo-eleitor`, `certidao`, `cartao` e `cep`).
 2. **A spec é a fonte da verdade.** Um caso novo entra em `spec/<documento>.json`, nunca nos
    testes de uma linguagem só. Nunca remova um caso da spec para um pacote passar: corrija o
    comportamento.
@@ -217,7 +233,9 @@ e o Infection.
    `telefone` e `titulo-eleitor`); o `dias-uteis` depende só do `feriados`, e o `feriados` e o
    `extenso` não dependem de nenhum pacote. Ferramentas
    ficam em `devDependencies` e `require-dev`. Em Python, o pacote depende de
-   `capibr-core>=0.1.0,<0.2` e as ferramentas ficam em `[dependency-groups]` no `pyproject.toml`.
+   `capibr-core>=0.1.0,<0.2` (mais os mesmos irmãos de cima, como o `capibr-pix` de
+   `capibr-cpf` e `capibr-cnpj`) e as ferramentas ficam em `[dependency-groups]` no
+   `pyproject.toml`.
 9. **Python**: `mypy --strict`, ruff (lint e formatação, aspas duplas como manda a convenção do
    Python) e nomes em snake_case (`is_valid`, `allow_list`, `ReasonCode.BAD_CHECK_DIGIT`), com as
    opções booleanas só por nome (`generate(formatted=True)`).
@@ -331,12 +349,14 @@ Sem o passo 2, o job `publish-npm` falha com erro 404 ao publicar.
 
 ### Python no PyPI
 
-Os pacotes Python (`capibr-core`, `capibr-cpf` e `capibr-cnpj`) saem pelo job `publish-pypi`, com
+Os pacotes Python (`capibr-core`, `capibr-cpf`, `capibr-cnpj` e os demais da pasta
+`packages/python`) saem pelo job `publish-pypi`, com
 **trusted publishing** do PyPI: sem token, o PyPI confia no workflow por OIDC. O job fica
 desligado até o mantenedor fazer, uma vez:
 
 1. **Publicador pendente**: em pypi.org, **Your projects**, **Publishing**, **Add a new pending
-   publisher**, para cada pacote: nome do projeto (`capibr-core`, `capibr-cpf`, `capibr-cnpj`),
+   publisher**, para cada pacote: nome do projeto (`capibr-core`, `capibr-cpf`, `capibr-cnpj` e
+   assim por diante, um por pasta de `packages/python`),
    dono `capibr`, repositório `br`, workflow `release.yml`, ambiente `pypi`. O PyPI aceita o
    publicador antes de o projeto existir, então não é preciso publicar nada à mão.
 2. **Ambiente**: em GitHub, **Settings**, **Environments**, crie o ambiente `pypi` (pode exigir
