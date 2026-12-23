@@ -21,11 +21,12 @@ arquivo ou o job do CI que verifica cada uma.
 
 ## Ambiente
 
-| Linguagem  | Requisitos                                                          |
-| ---------- | ------------------------------------------------------------------- |
-| TypeScript | Node.js 22 ou mais recente (o `.nvmrc` aponta a versão do CI) e npm |
-| PHP        | PHP 8.3 ou mais recente, Composer e pcov ou Xdebug para cobertura   |
-| Python     | Python 3.10 ou mais recente e pip 25.1 ou mais recente              |
+| Linguagem  | Requisitos                                                              |
+| ---------- | ----------------------------------------------------------------------- |
+| TypeScript | Node.js 22 ou mais recente (o `.nvmrc` aponta a versão do CI) e npm     |
+| PHP        | PHP 8.3 ou mais recente, Composer e pcov ou Xdebug para cobertura       |
+| Python     | Python 3.10 ou mais recente e pip 25.1 ou mais recente                  |
+| Java       | JDK 17 ou mais recente (21 para Error Prone e o formatador) e Maven 3.9 |
 
 ```sh
 git clone https://github.com/capibr/br.git
@@ -76,6 +77,9 @@ python -m pip install -e packages/python/core -e packages/python/cpf -e packages
     -e packages/python/telefone -e packages/python/rg -e packages/python/conta-bancaria \
     -e packages/python/gerador
 (cd packages/python/core && python -m pip install --group dev)
+
+# Java: um build Maven em packages/java, com um módulo por pacote (core, cpf, cnpj, pix, ie...)
+(cd packages/java && mvn install)
 ```
 
 ## Estrutura
@@ -161,8 +165,35 @@ packages/
   python/conta-bancaria capibr-conta-bancaria     agência e conta com dígito em Python (capibr.conta_bancaria)
   python/gerador        capibr-gerador            dados de teste coerentes, por semente, em Python (capibr.gerador)
   python/scripts        mutation.sh               o gate de mutação dos pacotes Python
+  java/pom.xml          capibr-java-parent        build Maven comum dos pacotes Java (não é publicado)
+  java/core             capibr-core               base comum em Java (io.github.capibr.core)
+  java/cpf              capibr-cpf                CPF em Java (io.github.capibr.cpf)
+  java/cnpj             capibr-cnpj               CNPJ (numérico e alfanumérico) em Java (io.github.capibr.cnpj)
+  java/pix              capibr-pix                chaves PIX em Java (io.github.capibr.pix)
+  java/ie               capibr-ie                 Inscrição Estadual dos 27 estados em Java (io.github.capibr.ie)
+  java/cnh              capibr-cnh                registro da CNH em Java (io.github.capibr.cnh)
+  java/renavam          capibr-renavam            RENAVAM em Java (io.github.capibr.renavam)
+  java/placa            capibr-placa              placas Mercosul e antigas em Java (io.github.capibr.placa)
+  java/pis              capibr-pis                PIS/PASEP/NIT em Java (io.github.capibr.pis)
+  java/cns              capibr-cns                CNS (cartão do SUS) em Java (io.github.capibr.cns)
+  java/titulo-eleitor   capibr-titulo-eleitor     título de eleitor em Java (io.github.capibr.tituloeleitor)
+  java/certidao         capibr-certidao           matrícula das certidões em Java (io.github.capibr.certidao)
+  java/cartao           capibr-cartao             número de cartão (Luhn) em Java (io.github.capibr.cartao)
+  java/cep              capibr-cep                CEP em Java (io.github.capibr.cep)
+  java/boleto           capibr-boleto             boleto bancário e de arrecadação em Java (io.github.capibr.boleto)
+  java/pix-copia-e-cola capibr-pix-copia-e-cola   Pix copia e cola (BR Code) em Java (io.github.capibr.pixcopiaecola)
+  java/chave-nfe        capibr-chave-nfe          chave de acesso da NF-e e afins em Java (io.github.capibr.chavenfe)
+  java/feriados         capibr-feriados           feriados nacionais e estaduais em Java (io.github.capibr.feriados)
+  java/dias-uteis       capibr-dias-uteis         dias úteis em Java (io.github.capibr.diasuteis)
+  java/extenso          capibr-extenso            números e valores por extenso em Java (io.github.capibr.extenso)
+  java/ddd              capibr-ddd                códigos DDD em Java (io.github.capibr.ddd)
+  java/telefone         capibr-telefone           telefones em Java (io.github.capibr.telefone)
+  java/rg               capibr-rg                 RG e CIN em Java (io.github.capibr.rg)
+  java/conta-bancaria   capibr-conta-bancaria     agência e conta com dígito em Java (io.github.capibr.contabancaria)
+  java/gerador          capibr-gerador            dados de teste coerentes em Java (io.github.capibr.gerador)
+  java/scripts          GenerateTables.java       gera as tabelas Java de feriados, ddd e telefone
 spec/
-  cpf.json                                        casos do CPF, lidos pelas duas linguagens
+  cpf.json                                        casos do CPF, lidos por todas as linguagens
   cnpj.json                                       casos do CNPJ
   pix.json                                        casos das chaves PIX
   ie.json                                         casos da IE, com o estado de cada um
@@ -221,6 +252,13 @@ mypy                            # modo strict
 python -m pytest tests/test_parity.py
 ruff check .
 bash ../scripts/mutation.sh     # mutmut, todos os mutantes mortos
+
+# Em packages/java (troque <pacote> pelo módulo, como cpf ou titulo-eleitor; -am constrói
+# junto o core e os irmãos de que ele depende, como o cpf e o cnpj do pix)
+mvn -pl <pacote> -am install    # JUnit com cobertura de 100% (JaCoCo); no JDK 21+ também
+                                # Error Prone e o google-java-format (mvn spotless:apply corrige)
+mvn -pl <pacote> test -Dtest=ParityTest -Djacoco.skip=true
+mvn -pl <pacote> org.pitest:pitest-maven:mutationCoverage  # PIT, todos os mutantes mortos
 ```
 
 Sem pcov nem Xdebug na sua máquina, rode `vendor/bin/pest` sem cobertura; o CI roda a cobertura
@@ -229,15 +267,17 @@ e o Infection.
 ## Regras do repositório
 
 1. **As linguagens se comportam igual.** Uma mudança em `packages/js/<pacote>` vai para
-   `packages/php/<pacote>` no mesmo pull request, e para `packages/python/<pacote>` quando o
-   pacote existe em Python (hoje, todos).
+   `packages/php/<pacote>` no mesmo pull request, e para `packages/python/<pacote>` e
+   `packages/java/<pacote>` quando o pacote existe nessas linguagens (hoje, todos, menos a `cli`,
+   só em JavaScript, e o `faker`, só em JavaScript e PHP).
 2. **A spec é a fonte da verdade.** Um caso novo entra em `spec/<documento>.json`, nunca nos
    testes de uma linguagem só. Nunca remova um caso da spec para um pacote passar: corrija o
    comportamento.
 3. **Cobertura de 100%** em linhas, branches, funções e statements. Não baixe limite nem exclua
    arquivo: escreva o código de forma que todo caminho seja alcançável por um teste.
 4. **Testes de mutação**: Stryker quebra abaixo de 90 (hoje todos os pacotes estão em 100; mantenha
-   assim) e Infection exige MSI 100.
+   assim) e Infection exige MSI 100; no Python o mutmut e no Java o PIT exigem todos os mutantes
+   mortos.
 5. **Tipos e estilo**: TypeScript `strict`; PHPStan nível 9 sem `ignoreErrors`; PSR-12;
    Prettier com 4 espaços, aspas simples e 100 colunas.
 6. **Sem travessão** (o caractere de U+2014) em nenhum arquivo: use vírgula, dois-pontos ou
@@ -264,6 +304,19 @@ e o Infection.
 9. **Python**: `mypy --strict`, ruff (lint e formatação, aspas duplas como manda a convenção do
    Python) e nomes em snake_case (`is_valid`, `allow_list`, `ReasonCode.BAD_CHECK_DIGIT`), com as
    opções booleanas só por nome (`generate(formatted=True)`).
+10. **Java**: Java 17 como mínimo, testado no 17, no 21 e no 25; Error Prone com todo aviso como
+    erro e google-java-format no estilo AOSP (4 espaços, 100 colunas), os dois no JDK 21 ou mais
+    recente. Coordenadas `io.github.capibr:capibr-<doc>`, pacote e módulo `io.github.capibr.<doc>`
+    e dependência só do `capibr-core` (faixa `[0.1.0,0.2)`), mais os irmãos da regra 8. Os nomes
+    seguem o TypeScript em camelCase, com os atalhos como métodos estáticos da classe
+    (`Cpf.isValid(v)`, `Cpf.generate(true)`) e `null` no papel do valor que não é texto
+    (`invalid_format`). O que o TypeScript devolve como `null` numa consulta vem como `Optional`
+    (`Boleto.parse(v)`, `Ddd.info(v)`); um objeto de opções vira um record imutável com
+    `defaults()` e métodos `with...` (`HolidayOptions.defaults().withUf("SP")`); um texto de uma
+    lista fechada vira um enum com `code()` (`BoletoType.ARRECADACAO`); e as datas são
+    `LocalDate`, com a versão que recebe o texto `AAAA-MM-DD`. As tabelas de `feriados`, `ddd` e
+    `telefone` saem do mesmo JSON do TypeScript por `java scripts/GenerateTables.java` (rodado em
+    `packages/java`, seguido de `mvn spotless:apply`).
 
 ## Adicionar um documento novo
 
@@ -282,13 +335,22 @@ O CPF é o modelo. Para um documento `<doc>`:
    `packages/python/<doc>`, troque o nome em `pyproject.toml` (`capibr-<doc>`) e a pasta
    `src/capibr/<doc>`, com a classe e as funções `is_valid`, `validate`, `format`, `strip` e
    `generate`.
-5. **Testes**: o teste de paridade lê a spec; os testes de unidade cobrem o resto até 100% de
+5. **Java** (quando o documento já tiver a versão em Java): copie `packages/java/cpf` para
+   `packages/java/<doc>`, troque o `artifactId` (`capibr-<doc>`), o pacote e o módulo
+   (`io.github.capibr.<doc>`, sem hífen: `titulo-eleitor` vira `tituloeleitor`) e acrescente o
+   módulo no `packages/java/pom.xml`, com a classe e os métodos estáticos `validate`, `isValid`,
+   `format`, `strip` e `generate`.
+6. **Testes**: o teste de paridade lê a spec; os testes de unidade cobrem o resto até 100% de
    cobertura e de mutação.
-6. **Repositório**: o pacote entra no `release-please-config.json`, no `.release-please-manifest.json`, no
+7. **Repositório**: o pacote entra no `release-please-config.json`, no `.release-please-manifest.json`, no
    `.github/dependabot.yml` (diretório do Composer e, em Python, do pip), no escopo do `commitlint.config.js`, na
    tabela do README e na lista `workspaces` do `package.json` da raiz, depois dos pacotes de que
-   ele depende (a ordem da lista é a ordem do build). O CI não precisa de mudança: ele acha o
-   pacote e as dependências dele pelo manifesto (veja "O que o CI roda").
+   ele depende (a ordem da lista é a ordem do build). Em Java, o componente `java-<doc>` do
+   `release-please-config.json` (com o `pom.xml` em `extra-files`), o módulo no
+   `packages/java/pom.xml` e a saída `java_<doc>_released` com a sua linha no job `publish-maven`
+   do `.github/workflows/release.yml`; o Dependabot já lê todos os módulos de `packages/java`. O
+   CI não precisa de mudança: ele acha o pacote e as dependências dele pelo manifesto (veja "O
+   que o CI roda").
 
 ## O que o CI roda
 
@@ -328,7 +390,7 @@ Para economizar minutos do GitHub Actions, o CI roda só o que uma mudança pode
   com um escopo da lista em `commitlint.config.js`: `core`, `cpf`, `cnpj`, `pix`, `ie`, `cnh`,
   `renavam`, `placa`, `pis`, `cns`, `titulo-eleitor`, `certidao`, `cartao`, `cep`, `boleto`,
   `pix-copia-e-cola`, `chave-nfe`, `feriados`, `dias-uteis`, `extenso`, `ddd`, `telefone`, `rg`,
-  `conta-bancaria`, `gerador`, `faker`, `faker-provider`, `cli`, `js`, `php`, `python`, `ci`, `deps`, `docs` ou `spec`. Exemplos: `feat(cpf): ...`, `fix(core): ...`, `docs: ...`.
+  `conta-bancaria`, `gerador`, `faker`, `faker-provider`, `cli`, `js`, `php`, `python`, `java`, `ci`, `deps`, `docs` ou `spec`. Exemplos: `feat(cpf): ...`, `fix(core): ...`, `docs: ...`.
 - O merge é sempre squash, então o título do pull request vira o commit na `main` e decide a
   próxima versão: `feat` sobe a versão, `fix` e `perf` também; `docs`, `test`, `ci` e `chore`
   não geram versão. Uma mudança que quebra a API leva `!` (`feat(cpf)!: ...`).
@@ -344,8 +406,8 @@ As versões saem pelo [Release Please](https://github.com/googleapis/release-ple
    por pacote**, com a versão nova e o CHANGELOG.
 2. Ao fazer o merge desse pull request, ele cria a tag e o release no GitHub. A tag leva o nome
    do pacote: `<pacote>-v0.1.1` para os pacotes JavaScript (`cpf-v0.1.1`),
-   `php-<pacote>-v0.1.1` para os de PHP (`php-cpf-v0.1.1`) e `py-<pacote>-v0.1.1` para os de
-   Python (`py-cpf-v0.1.1`). A lista completa está no
+   `php-<pacote>-v0.1.1` para os de PHP (`php-cpf-v0.1.1`), `py-<pacote>-v0.1.1` para os de
+   Python (`py-cpf-v0.1.1`) e `java-<pacote>-v0.1.1` para os de Java (`java-cpf-v0.1.1`). A lista completa está no
    `release-please-config.json`.
 3. Quando a release é de um pacote JavaScript, o job `publish-npm` publica no npm com
    `npm publish --access public --provenance`, por **trusted publishing**: o npm confia no
@@ -425,6 +487,36 @@ desligado até o mantenedor fazer, uma vez:
 
 Com isso, o merge do pull request de release de um pacote Python (tag `py-<pacote>-v*`)
 constrói o pacote com `python -m build` e publica no PyPI.
+
+### Java no Maven Central
+
+Os pacotes Java (`io.github.capibr:capibr-core`, `capibr-cpf`, `capibr-cnpj` e os demais) saem pelo
+job `publish-maven`, que assina os arquivos com GPG e os envia pelo Central Portal da Sonatype. O
+pull request de release de um pacote Java (tag `java-<pacote>-v*`) atualiza a versão do `pom.xml` do
+pacote. O job fica desligado até o mantenedor fazer, uma vez:
+
+1. **Conta e namespace**: em [central.sonatype.com](https://central.sonatype.com), entre com a
+   conta do GitHub e, em **Namespaces**, registre `io.github.capibr`. O Portal pede um
+   repositório público temporário na organização `capibr` com o nome que ele indicar, para provar
+   que a organização é sua; depois da verificação o repositório pode ser apagado.
+2. **Token do Portal**: em **View Account**, **Generate User Token**. O token tem um usuário e
+   uma senha próprios (não são os da sua conta).
+3. **Chave de assinatura**: crie uma chave GPG só para o projeto
+   (`gpg --quick-gen-key "Capibr <...>" rsa4096 sign 2y`, com senha), publique a parte pública
+   num servidor de chaves (`gpg --keyserver keys.openpgp.org --send-keys <id>`; o Maven Central
+   confere a assinatura por lá) e exporte a parte privada
+   (`gpg --armor --export-secret-keys <id>`).
+4. **Ambiente e segredos**: em GitHub, **Settings**, **Environments**, crie o ambiente
+   `maven-central` (pode exigir aprovação antes de publicar) e, nele, os segredos
+   `MAVEN_CENTRAL_USERNAME` e `MAVEN_CENTRAL_PASSWORD` (o token do passo 2),
+   `MAVEN_GPG_PRIVATE_KEY` (a chave exportada no passo 3) e `MAVEN_GPG_PASSPHRASE` (a senha dela).
+5. **Ligar o job**: em **Settings**, **Secrets and variables**, **Actions**, **Variables**, crie
+   a variável `MAVEN_PUBLISH` com o valor `true`.
+
+Com isso, o merge do pull request de release de um pacote Java roda os gates de novo, gera os
+jars de código-fonte e de Javadoc, assina tudo e publica no Maven Central. O POM publicado não
+aponta para o `capibr-java-parent`, que nunca é publicado: o `flatten-maven-plugin` escreve nele
+os dados herdados.
 
 ### PHP no Packagist
 

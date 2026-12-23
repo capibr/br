@@ -28,6 +28,11 @@ packages/python/*/.ruff_cache/
 __pycache__/
 *.egg-info/
 
+# Java
+packages/java/target/
+packages/java/*/target/
+.flattened-pom.xml
+
 # IDE
 .idea/
 .vscode/

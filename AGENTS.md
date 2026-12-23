@@ -1,9 +1,9 @@
 # Agent rules for this repository
 
 `capibr/br` holds the Capibr packages for Brazilian documents, one package per document plus a
-shared base, each in TypeScript, PHP and Python with the same API (all of them are planned in
-Java). Today: `core` (the base), `cpf`,
-`cnpj` (numeric and alphanumeric CNPJ), `pix` (PIX keys, built on `cpf` and `cnpj`), `ie`
+shared base, each in TypeScript, PHP, Python and Java with the same API. Today: `core` (the
+base), `cpf`, `cnpj` (numeric and alphanumeric CNPJ), `pix` (PIX keys, built on `cpf` and
+`cnpj`), `ie`
 (Inscrição Estadual of the 27 states), `cnh` (driver's license number), `renavam` (vehicle
 registry), `placa` (vehicle plates, Mercosul and old layout), `pis` (PIS/PASEP/NIT), `cns`
 (Cartão Nacional de Saúde), `titulo-eleitor` (voter registration), `certidao` (civil registry
@@ -16,7 +16,7 @@ words), `ddd` (Anatel area codes), `telefone` (phone numbers, built on `ddd`), `
 the CIN, built on `cpf`), `conta-bancaria` (agency and account check digits of the banks that
 publish their rule) and `gerador` (coherent fake test data: people, companies, vehicles and
 payment cards, built on the document packages, with seeded generation that gives the same data
-in both languages), plus `faker`, the Faker integrations: `@capibr/faker`, a plugin for
+in every language), plus `faker`, the Faker integrations: `@capibr/faker`, a plugin for
 `@faker-js/faker`, and `capibr/faker-provider`, a provider for `fakerphp/faker`, both drawing the
 document generators from Faker's own seeded generator. On top of them sits `cli`
 (`@capibr/cli`, JavaScript only): the `capibr` command line over the JS packages.
@@ -26,6 +26,11 @@ workspaces of the root `package.json`; PHP packages live in `packages/php/<name>
 Python packages live in `packages/python/<name>` (distribution `capibr-<name>`, import package
 `capibr.<name>` under the `capibr` namespace package, Python 3.10+, src layout), each with its own
 `pyproject.toml` (hatchling).
+Java packages live in `packages/java/<name>` (Maven `io.github.capibr:capibr-<name>`, Java package
+and JPMS module `io.github.capibr.<name>`, without the hyphen for `titulo-eleitor`:
+`io.github.capibr.tituloeleitor`, Java 17+), modules of one Maven build whose parent,
+`packages/java/pom.xml` (`capibr-java-parent`, never published), holds the plugins and the gates;
+the flatten plugin writes each published POM without the parent.
 Each rule below names where the repository enforces it; "(no check)" means nothing but review
 enforces it.
 
@@ -50,6 +55,14 @@ enforces it.
   (100% line and branch coverage, `fail_under` in `pyproject.toml`), `mypy` (strict),
   `ruff check .`, `ruff format --check .`, `python -m pytest tests/test_parity.py` and
   `bash ../scripts/mutation.sh` (mutmut; fails unless every mutant is killed).
+- Java, from `packages/java` (JDK 17+ and Maven 3.9; JDK 21+ also runs Error Prone and the
+  google-java-format check): `mvn -pl <name> -am install` (JUnit, JaCoCo at 100% of lines,
+  branches and methods in `verify`; `-am` builds `core` first and then the siblings of rule 9,
+  such as `cpf` and `cnpj` for `pix`),
+  `mvn spotless:apply` (fixes the
+  formatting), `mvn -pl <name> test -Dtest=ParityTest -Djacoco.skip=true` and
+  `mvn -pl <name> org.pitest:pitest-maven:mutationCoverage` (PIT; fails unless every mutant is
+  killed). `mvn install` alone runs every package.
 - Formatting, from the repo root: `npm run format:check` (use `npm run format` to fix).
 - Before you commit a change, run the gates of the packages you touched; a change to `core`
   also runs the gates of every package that depends on it. Gates in the order CI runs them:
@@ -59,24 +72,27 @@ enforces it.
 
 1. **Every language keeps the same behavior.** A behavior change in `packages/js/<name>/src` is
    made in `packages/php/<name>/src` in the same pull request, and in
-   `packages/python/<name>/src` when the package exists in Python. The shared ground truth is
+   `packages/python/<name>/src` and `packages/java/<name>/src` when the package exists in Python
+   and Java. The shared ground truth is
    `spec/` at the repository root: `spec/<name>.json` holds a document's cases (read by
-   `packages/js/<name>/tests/parity.test.ts`, `packages/php/<name>/tests/Unit/ParityTest.php` and
-   `packages/python/<name>/tests/test_parity.py`) and `spec/schema/reasons.json` holds the
+   `packages/js/<name>/tests/parity.test.ts`, `packages/php/<name>/tests/Unit/ParityTest.php`,
+   `packages/python/<name>/tests/test_parity.py` and
+   `packages/java/<name>/src/test/java/io/github/capibr/<name>/ParityTest.java`) and `spec/schema/reasons.json` holds the
    reason codes and their order (read by every `core` parity test). Each case gives `input` and `valid`, plus `reason`, `normalized`, `formatted`
    and `meta` (a `meta` field left out is expected to be `null`), as described in
    `spec/schema/document.schema.json`. A package whose API goes beyond `validate()` (`boleto`,
    `pix-copia-e-cola`, `chave-nfe`, `feriados`, `dias-uteis`, `extenso`, `ddd`, `telefone`, `rg`,
    `conta-bancaria`, `gerador`, `faker`) describes its file in its own `spec/schema/<name>.schema.json`,
    named by the file's `$schema`. A new case goes into `spec/`, not into one language's tests.
-   Check: `npm run test:parity`, `composer test:parity` and `python -m pytest tests/test_parity.py`,
-   all in CI.
+   Check: `npm run test:parity`, `composer test:parity`, `python -m pytest tests/test_parity.py`
+   and `mvn -pl <name> test -Dtest=ParityTest`, all in CI.
 2. **Coverage is 100% everywhere.** JS (`vitest.config.ts` in each package): lines, branches,
    functions and statements 100. PHP: `--min=100` with pcov. Python: `fail_under = 100` with
-   `branch = true` (`[tool.coverage]` in each `pyproject.toml`). Do not lower a threshold or exclude
+   `branch = true` (`[tool.coverage]` in each `pyproject.toml`). Java: JaCoCo `check` at 1.00 for
+   lines, branches and methods (`packages/java/pom.xml`). Do not lower a threshold or exclude
    a file to get green; write the code so every branch is reachable instead. Check:
-   `npm run test:coverage`, `vendor/bin/pest --coverage --min=100` and `python -m pytest --cov`
-   (CI).
+   `npm run test:coverage`, `vendor/bin/pest --coverage --min=100`, `python -m pytest --cov` and
+   `mvn install` (CI).
 3. **Mutation floors.** JS Stryker breaks at 90 (`thresholds.break` in each
    `stryker.config.json`; every package scores 100 today, keep it there). PHP `minMsi` and
    `minCoveredMsi` are 100 (`infection.json5` and `scripts/mutation.sh`), and nothing under
@@ -84,8 +100,11 @@ enforces it.
    TypeScript 7 has no JS API for Stryker's tsconfig rewriting, so the rewrite is skipped.
    Python: mutmut through `packages/python/scripts/mutation.sh`, which fails unless every
    mutant is killed (mutmut 3 mutates function bodies only, so module-level constants are pinned
-   by tests). Check: `npm run test:mutation`, `composer test:mutation` and
-   `bash ../scripts/mutation.sh` (CI, Node 24, PHP 8.4 and Python 3.13).
+   by tests). Java: PIT with the `STRONGER` mutators and `mutationThreshold` 100
+   (`packages/java/pom.xml`; a mutant that times out counts as killed, as PIT reports it).
+   Check: `npm run test:mutation`, `composer test:mutation`, `bash ../scripts/mutation.sh` and
+   `mvn -pl <name> org.pitest:pitest-maven:mutationCoverage` (CI, Node 24, PHP 8.4, Python 3.13
+   and Java 21).
 4. **JS types and lint.** `strict`, `noImplicitAny`, `noImplicitReturns`,
    `exactOptionalPropertyTypes` (each package `tsconfig.json`); ESLint from the root
    `eslint.config.js`. Check: `npm run typecheck` and `npm run lint` (CI, Node 24).
@@ -102,7 +121,7 @@ enforces it.
    scope from the `commitlint.config.js` list: every package name (`core`, `cpf`, `cnpj`, `pix`,
    `ie`, `cnh`, `renavam`, `placa`, `pis`, `cns`, `titulo-eleitor`, `certidao`, `cartao`, `cep`,
    `boleto`, `pix-copia-e-cola`, `chave-nfe`, `feriados`, `dias-uteis`, `extenso`, `ddd`,
-   `telefone`, `rg`, `conta-bancaria`, `gerador`, `faker`, `faker-provider`, `cli`) plus `js`, `php`, `python`, `ci`, `deps`, `docs` and `spec` (a scope outside the list is an error, a
+   `telefone`, `rg`, `conta-bancaria`, `gerador`, `faker`, `faker-provider`, `cli`) plus `js`, `php`, `python`, `java`, `ci`, `deps`, `docs` and `spec` (a scope outside the list is an error, a
    missing scope is a warning). Merges are squash-only, so the pull request title becomes the
    commit on `main`. Check: `.github/workflows/commitlint.yml`
    on the PR title (bot PRs are skipped). There are no git hooks in this repository.
@@ -181,6 +200,68 @@ enforces it.
     of `feriados`, `ddd` and `telefone` are generated from the same JSON sources by
     `scripts/generate.py` in each Python package. Check: `mypy`, `ruff check .` and
     `ruff format --check .` (CI, Python 3.13).
+14. **Java.** `release 17` (CI runs 17, 21 and 25), `-Xlint:all -Werror`, Error Prone with every
+    warning an error and google-java-format in AOSP style (4 spaces, 100 columns) through
+    Spotless, both on JDK 21+ only (the `static-analysis` profile; their current releases need
+    JDK 21 to run). A document package depends on `capibr-core` with the range `[0.1.0,0.2)` only
+    (plus the same siblings as in rule 9); test tools (JUnit, Gson for the parity tests) stay in
+    `test` scope and every plugin version is pinned in the parent POM. A Java port gets
+    `packages/java/<name>` with a `module-info.java`, a `<module>` in `packages/java/pom.xml` and a
+    `java-<name>` component (release type `simple`, the POM
+    version in `extra-files`) in `release-please-config.json` and
+    `.release-please-manifest.json` (CI needs no edit: `scripts/ci-select.js` reads the siblings
+    from its `pom.xml`). Its class mirrors the TypeScript API in camelCase, with the
+    helpers as static methods (`Cpf.validate(v)`, `isValid`, `format`, `strip`,
+    `generate(boolean formatted)`), list methods that return the class itself, `null` as the
+    value that is not a string (`invalid_format`), `ReasonCode.BAD_CHECK_DIGIT` with `code()`
+    giving the spec string, records for `ValidationResult` and `DocumentMeta` (`toMap()` gives
+    the TypeScript keys) and the draws of `RandomSource.randomInt` in the TypeScript order. Two
+    positional booleans become named methods (`Cnpj.generateAlphanumeric(formatted)`). As in
+    Python, digits and letters are ASCII only (no `Character.isDigit`, no `toUpperCase()`),
+    masks use `Matcher.matches()` (a `$` would accept a trailing line break) and byte counts are
+    UTF-8 with a lone surrogate counted as 3.
+    As in Python, a generator with no mask to apply (`cnh`, `renavam`, `titulo-eleitor`, `certidao`)
+    takes no `formatted` flag, and neither does `Placa.generate()` (a Mercosul plate has no
+    separator); the old layout is `Placa.generateOld(formatted)`, the
+    `generate(formatted, old: true)` of the other languages. A choice that is a string union
+    elsewhere is an enum whose `code()` gives the string: `PixKeyType` (`Pix.generate(type)`, EVP by
+    default) and `CardBrand` (`Cartao.generate(brand, formatted)`, Visa by default); `null` there
+    throws `IllegalArgumentException` (the `ValueError` of Python). IE: `StateEnum` is an enum with
+    `code()` (the IBGE code) and `resolve(int)` and `resolve(String)` (an `Optional`; a string is
+    trimmed as PHP's `trim()` does and uppercased in ASCII only, as in Python); each `Ie`
+    constructor and static helper takes the state as a `StateEnum`, an `int` or a `String`, and a
+    `null` or unknown state throws `InvalidStateRuleException` (a `ValidationException`; `generate`
+    throws it with `ie` and `""`); `Ie.strip(v)` takes no state. PIX trims what PHP's `trim()`
+    trims, and a pattern writes the vertical tab as `\x0B` (in Java `\v` is every vertical space).
+    A value that TypeScript returns as `T | null` from a lookup comes back as an `Optional<T>`
+    (`Boleto.parse`, `toBarcode`, `toLinhaDigitavel`, `PixCopiaECola.parse`, `ChaveNfe.parse`,
+    `Ddd.info`, `Telefone.info`, `Rg.info`), while a record component stays nullable (`null` where
+    TypeScript has `null`). A TypeScript options object becomes an immutable record with a
+    `defaults()` factory and `withX` methods that return a copy (`HolidayOptions`,
+    `BusinessDayOptions`, `NumeroOptions`, `MoedaOptions`, `OrdinalOptions`, `RgOptions`,
+    `PessoaOptions`, `EmpresaOptions`, `VeiculoOptions`, `CartaoOptions`;
+    `PixCopiaEColaOptions.of(key, merchantName, merchantCity)` for the three required fields), and
+    every static helper also has the overload without it. String unions are enums with `code()`:
+    `BoletoType`, `BrCodeType`, `IssuerType`, `HolidayType`, `TelefoneType`, `RgType`,
+    `ContaBancariaReason`, `ContaBancariaField`, `Sex` and `PessoaPixType`; a `null` there throws
+    `IllegalArgumentException`. A value outside those unions cannot be written in Java, so the
+    `gerador` parity test reads such a case of `spec/` as the `IllegalArgumentException` of
+    looking up the code. Dates are `LocalDate`,
+    in and out (`feriados`, `dias-uteis`, `BoletoInfo.dueDate`, `Pessoa.birthDate`,
+    `Empresa.openingDate`), with a `String` overload for `YYYY-MM-DD` input; `toMap()` gives the
+    `YYYY-MM-DD` and camelCase keys of TypeScript. A value TypeScript takes as `string | number`
+    has a `String` and an `int` overload (`Ddd`, `Telefone.generate`'s area code,
+    `ContaBancaria`'s bank); `extenso` takes `long`, `BigInteger` or `String`. A RangeError of
+    TypeScript is an `IllegalArgumentException`. Positional booleans become named methods, as in
+    `cnpj`: `ChaveNfe.generateAlphanumeric(model, formatted)` and `Rg.generateCin(formatted)`.
+    `feriados` and `extenso` depend on no package, not even `capibr-core`, and `dias-uteis` on
+    `capibr-feriados` only. The data tables of `feriados` (`Rules.java`), `ddd` (`Codes.java`) and
+    `telefone` (`ShortCodes.java`) are generated from the JSON in `packages/js/<name>/scripts` by
+    `java scripts/GenerateTables.java` (run from `packages/java`, then `mvn spotless:apply`), and a
+    test in each package compares the class with that JSON. `gerador` replaces the source with
+    `RandomSource.withSource` and `fromUnitInterval` over Mulberry32 (`Seed.java`), and its
+    `Tables.java` is compared with the tables of `spec/gerador.json`.
+    Check: `mvn install` on JDK 21 (CI).
 
 ## Never
 
@@ -282,19 +363,39 @@ enforces it.
   (Mulberry32 and `with_seed`, which sets the source of `capibr.core.use_source()` and restores
   the previous one), `_dates.py` and `_tables.py` (compared with `spec/gerador.json`).
   `packages/python/scripts/mutation.sh` is the shared mutation gate.
-- `.github/workflows/`: `ci.yml` (select, format, JS, PHP and Python matrices per package, CI
-  result; see "What CI runs"), `commitlint.yml`,
+- `packages/java/core/src/main/java/io/github/capibr/core`: `ReasonCode`, `ValidationResult`,
+  `DocumentMeta` (with its `Builder`), `ValidatableDocument`, `AbstractValidatableDocument`,
+  `ValidationException` and `RandomSource` (`randomInt`, `randomDigits`, `useSource`,
+  `withSource`, `fromUnitInterval`). `packages/java/cpf/src/main/java/io/github/capibr/cpf/Cpf.java`
+  holds the class and its static helpers; `cnpj`, `pix`, `cnh`, `renavam`, `placa`, `pis`, `cns`,
+  `titulo-eleitor` (package `tituloeleitor`), `certidao`, `cartao` and `cep` follow the same layout,
+  `pix` with the enum `PixKeyType` and `cartao` with the enum `CardBrand`. `ie` holds `Ie.java`,
+  `Rules.java` (package-private, the rule of each state), `StateEnum.java` and
+  `InvalidStateRuleException.java`. `boleto`, `pix-copia-e-cola` (package `pixcopiaecola`),
+  `chave-nfe` (`chavenfe`), `telefone` and `rg` follow the document layout, with their info
+  records (`BoletoInfo`, `PixCopiaEColaInfo`, `ChaveNfeInfo`, `TelefoneInfo`, `RgInfo`) and enums
+  beside the class. `feriados`, `dias-uteis` (`diasuteis`), `extenso`, `ddd`, `conta-bancaria`
+  (`contabancaria`) and `gerador` are final classes of static methods (`Feriados`, `DiasUteis`,
+  `Extenso`, `Ddd`, `ContaBancaria`, `Gerador`) with their records, enums and options records;
+  the generated tables are package-private (`feriados/Rules.java`, `ddd/Codes.java`,
+  `telefone/ShortCodes.java`, `gerador/Tables.java`), as are `conta-bancaria/Rules.java` and
+  `gerador/Seed.java`. `packages/java/scripts/GenerateTables.java` writes the first three. Tests sit in
+  `src/test/java` of each package, each with a `SpecFiles` helper that finds `spec/`.
+- `.github/workflows/`: `ci.yml` (select, format, JS, PHP, Python and Java matrices per package,
+  CI result; see "What CI runs"), `commitlint.yml`,
   `release.yml` (Release Please, then npm trusted publishing through OIDC: no `NPM_TOKEN`; PyPI
-  trusted publishing too, off until the repository variable `PYPI_PUBLISH` is `true`),
+  trusted publishing too, off until the repository variable `PYPI_PUBLISH` is `true`; Maven
+  Central through the Central Portal with GPG signing, off until `MAVEN_PUBLISH` is `true`),
   `codeql.yml` and `scorecard.yml` (informational, not required checks). Every action is pinned
   to a full commit SHA with its version in a comment; keep it that way.
 - Releases: `release-please-config.json` and `.release-please-manifest.json` at the root, one
   release pull request per package. Tags: `<name>-v*` for a JS package, `php-<name>-v*` for
-  a PHP one and `py-<name>-v*` for a Python one (`cpf-v*`, `php-cpf-v*`, `py-cpf-v*`), one entry
+  a PHP one, `py-<name>-v*` for a Python one and `java-<name>-v*` for a Java one (`cpf-v*`,
+  `php-cpf-v*`, `py-cpf-v*`, `java-cpf-v*`), one entry
   per package and language in `release-please-config.json`.
   Before 1.0 a breaking change bumps the minor and `feat`/`fix` bump the patch, so the `^0.1`
   ranges between packages keep resolving. The steps the maintainer does by hand (first npm
-  publish, npm trusted publisher, Packagist) are in `CONTRIBUTING.md`, section "Publicação".
+  publish, npm trusted publisher, PyPI, Maven Central, Packagist) are in `CONTRIBUTING.md`, section "Publicação".
 - `.github/`: issue forms, pull request template, `dependabot.yml`, `CODEOWNERS`,
   `FUNDING.yml`.
 

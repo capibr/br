@@ -13,6 +13,12 @@ name: Release
 # token). The publish-pypi job stays off until the maintainer registers the trusted publishers
 # on pypi.org and sets the repository variable PYPI_PUBLISH to "true" (see "Python no PyPI" in
 # CONTRIBUTING.md).
+#
+# The Java packages go to Maven Central (io.github.capibr) through the Central Portal, signed
+# with GPG. The publish-maven job stays off until the maintainer verifies the namespace, creates
+# the Portal token and the signing key, stores them as secrets of the maven-central environment
+# and sets the repository variable MAVEN_PUBLISH to "true" (see "Java no Maven Central" in
+# CONTRIBUTING.md).
 
 on:
     push:
@@ -85,6 +91,31 @@ jobs:
             py_rg_released: ${{ steps.release.outputs['packages/python/rg--release_created'] }}
             py_conta_bancaria_released: ${{ steps.release.outputs['packages/python/conta-bancaria--release_created'] }}
             py_gerador_released: ${{ steps.release.outputs['packages/python/gerador--release_created'] }}
+            java_core_released: ${{ steps.release.outputs['packages/java/core--release_created'] }}
+            java_cpf_released: ${{ steps.release.outputs['packages/java/cpf--release_created'] }}
+            java_cnpj_released: ${{ steps.release.outputs['packages/java/cnpj--release_created'] }}
+            java_pix_released: ${{ steps.release.outputs['packages/java/pix--release_created'] }}
+            java_ie_released: ${{ steps.release.outputs['packages/java/ie--release_created'] }}
+            java_cnh_released: ${{ steps.release.outputs['packages/java/cnh--release_created'] }}
+            java_renavam_released: ${{ steps.release.outputs['packages/java/renavam--release_created'] }}
+            java_placa_released: ${{ steps.release.outputs['packages/java/placa--release_created'] }}
+            java_pis_released: ${{ steps.release.outputs['packages/java/pis--release_created'] }}
+            java_cns_released: ${{ steps.release.outputs['packages/java/cns--release_created'] }}
+            java_titulo_eleitor_released: ${{ steps.release.outputs['packages/java/titulo-eleitor--release_created'] }}
+            java_certidao_released: ${{ steps.release.outputs['packages/java/certidao--release_created'] }}
+            java_cartao_released: ${{ steps.release.outputs['packages/java/cartao--release_created'] }}
+            java_cep_released: ${{ steps.release.outputs['packages/java/cep--release_created'] }}
+            java_boleto_released: ${{ steps.release.outputs['packages/java/boleto--release_created'] }}
+            java_pix_copia_e_cola_released: ${{ steps.release.outputs['packages/java/pix-copia-e-cola--release_created'] }}
+            java_chave_nfe_released: ${{ steps.release.outputs['packages/java/chave-nfe--release_created'] }}
+            java_feriados_released: ${{ steps.release.outputs['packages/java/feriados--release_created'] }}
+            java_dias_uteis_released: ${{ steps.release.outputs['packages/java/dias-uteis--release_created'] }}
+            java_extenso_released: ${{ steps.release.outputs['packages/java/extenso--release_created'] }}
+            java_ddd_released: ${{ steps.release.outputs['packages/java/ddd--release_created'] }}
+            java_telefone_released: ${{ steps.release.outputs['packages/java/telefone--release_created'] }}
+            java_rg_released: ${{ steps.release.outputs['packages/java/rg--release_created'] }}
+            java_conta_bancaria_released: ${{ steps.release.outputs['packages/java/conta-bancaria--release_created'] }}
+            java_gerador_released: ${{ steps.release.outputs['packages/java/gerador--release_created'] }}
 
         steps:
             - name: Run Release Please
@@ -458,3 +489,124 @@ jobs:
               uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
               with:
                   packages-dir: dist
+
+    publish-maven:
+        name: Publish to Maven Central
+        needs: [release-please]
+        # Off until the namespace, the Portal token and the signing key exist: set the repository
+        # variable MAVEN_PUBLISH to "true" to turn it on.
+        if: >-
+            vars.MAVEN_PUBLISH == 'true' && (
+            needs.release-please.outputs.java_core_released == 'true' ||
+            needs.release-please.outputs.java_cpf_released == 'true' ||
+            needs.release-please.outputs.java_cnpj_released == 'true' ||
+            needs.release-please.outputs.java_pix_released == 'true' ||
+            needs.release-please.outputs.java_ie_released == 'true' ||
+            needs.release-please.outputs.java_cnh_released == 'true' ||
+            needs.release-please.outputs.java_renavam_released == 'true' ||
+            needs.release-please.outputs.java_placa_released == 'true' ||
+            needs.release-please.outputs.java_pis_released == 'true' ||
+            needs.release-please.outputs.java_cns_released == 'true' ||
+            needs.release-please.outputs.java_titulo_eleitor_released == 'true' ||
+            needs.release-please.outputs.java_certidao_released == 'true' ||
+            needs.release-please.outputs.java_cartao_released == 'true' ||
+            needs.release-please.outputs.java_cep_released == 'true' ||
+            needs.release-please.outputs.java_boleto_released == 'true' ||
+            needs.release-please.outputs.java_pix_copia_e_cola_released == 'true' ||
+            needs.release-please.outputs.java_chave_nfe_released == 'true' ||
+            needs.release-please.outputs.java_feriados_released == 'true' ||
+            needs.release-please.outputs.java_dias_uteis_released == 'true' ||
+            needs.release-please.outputs.java_extenso_released == 'true' ||
+            needs.release-please.outputs.java_ddd_released == 'true' ||
+            needs.release-please.outputs.java_telefone_released == 'true' ||
+            needs.release-please.outputs.java_rg_released == 'true' ||
+            needs.release-please.outputs.java_conta_bancaria_released == 'true' ||
+            needs.release-please.outputs.java_gerador_released == 'true')
+        runs-on: ubuntu-latest
+        environment: maven-central
+        permissions:
+            contents: read
+
+        defaults:
+            run:
+                working-directory: packages/java
+
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+
+            # Writes the `central` server of ~/.m2/settings.xml from the two env variables below
+            # and imports the signing key into the runner's GPG.
+            - name: Setup Java
+              uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+              with:
+                  distribution: temurin
+                  java-version: '21'
+                  server-id: central
+                  server-username: MAVEN_CENTRAL_USERNAME
+                  server-password: MAVEN_CENTRAL_PASSWORD
+                  gpg-private-key: ${{ secrets.MAVEN_GPG_PRIVATE_KEY }}
+                  gpg-passphrase: MAVEN_GPG_PASSPHRASE
+
+            # One reactor for every released package, so a package released together with core
+            # builds against this core and the Portal gets them in one deployment; a package
+            # released alone resolves core from Maven Central. The full gates run again first.
+            - name: Publish the released packages
+              env:
+                  CORE: ${{ needs.release-please.outputs.java_core_released }}
+                  CPF: ${{ needs.release-please.outputs.java_cpf_released }}
+                  CNPJ: ${{ needs.release-please.outputs.java_cnpj_released }}
+                  PIX: ${{ needs.release-please.outputs.java_pix_released }}
+                  IE: ${{ needs.release-please.outputs.java_ie_released }}
+                  CNH: ${{ needs.release-please.outputs.java_cnh_released }}
+                  RENAVAM: ${{ needs.release-please.outputs.java_renavam_released }}
+                  PLACA: ${{ needs.release-please.outputs.java_placa_released }}
+                  PIS: ${{ needs.release-please.outputs.java_pis_released }}
+                  CNS: ${{ needs.release-please.outputs.java_cns_released }}
+                  TITULO_ELEITOR: ${{ needs.release-please.outputs.java_titulo_eleitor_released }}
+                  CERTIDAO: ${{ needs.release-please.outputs.java_certidao_released }}
+                  CARTAO: ${{ needs.release-please.outputs.java_cartao_released }}
+                  CEP: ${{ needs.release-please.outputs.java_cep_released }}
+                  BOLETO: ${{ needs.release-please.outputs.java_boleto_released }}
+                  PIX_COPIA_E_COLA: ${{ needs.release-please.outputs.java_pix_copia_e_cola_released }}
+                  CHAVE_NFE: ${{ needs.release-please.outputs.java_chave_nfe_released }}
+                  FERIADOS: ${{ needs.release-please.outputs.java_feriados_released }}
+                  DIAS_UTEIS: ${{ needs.release-please.outputs.java_dias_uteis_released }}
+                  EXTENSO: ${{ needs.release-please.outputs.java_extenso_released }}
+                  DDD: ${{ needs.release-please.outputs.java_ddd_released }}
+                  TELEFONE: ${{ needs.release-please.outputs.java_telefone_released }}
+                  RG: ${{ needs.release-please.outputs.java_rg_released }}
+                  CONTA_BANCARIA: ${{ needs.release-please.outputs.java_conta_bancaria_released }}
+                  GERADOR: ${{ needs.release-please.outputs.java_gerador_released }}
+                  MAVEN_CENTRAL_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+                  MAVEN_CENTRAL_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+                  MAVEN_GPG_PASSPHRASE: ${{ secrets.MAVEN_GPG_PASSPHRASE }}
+              run: |
+                  modules=()
+                  if [ "$CORE" = true ]; then modules+=(core); fi
+                  if [ "$CPF" = true ]; then modules+=(cpf); fi
+                  if [ "$CNPJ" = true ]; then modules+=(cnpj); fi
+                  if [ "$PIX" = true ]; then modules+=(pix); fi
+                  if [ "$IE" = true ]; then modules+=(ie); fi
+                  if [ "$CNH" = true ]; then modules+=(cnh); fi
+                  if [ "$RENAVAM" = true ]; then modules+=(renavam); fi
+                  if [ "$PLACA" = true ]; then modules+=(placa); fi
+                  if [ "$PIS" = true ]; then modules+=(pis); fi
+                  if [ "$CNS" = true ]; then modules+=(cns); fi
+                  if [ "$TITULO_ELEITOR" = true ]; then modules+=(titulo-eleitor); fi
+                  if [ "$CERTIDAO" = true ]; then modules+=(certidao); fi
+                  if [ "$CARTAO" = true ]; then modules+=(cartao); fi
+                  if [ "$CEP" = true ]; then modules+=(cep); fi
+                  if [ "$BOLETO" = true ]; then modules+=(boleto); fi
+                  if [ "$PIX_COPIA_E_COLA" = true ]; then modules+=(pix-copia-e-cola); fi
+                  if [ "$CHAVE_NFE" = true ]; then modules+=(chave-nfe); fi
+                  if [ "$FERIADOS" = true ]; then modules+=(feriados); fi
+                  if [ "$DIAS_UTEIS" = true ]; then modules+=(dias-uteis); fi
+                  if [ "$EXTENSO" = true ]; then modules+=(extenso); fi
+                  if [ "$DDD" = true ]; then modules+=(ddd); fi
+                  if [ "$TELEFONE" = true ]; then modules+=(telefone); fi
+                  if [ "$RG" = true ]; then modules+=(rg); fi
+                  if [ "$CONTA_BANCARIA" = true ]; then modules+=(conta-bancaria); fi
+                  if [ "$GERADOR" = true ]; then modules+=(gerador); fi
+                  mvn -B -Prelease -pl "$(IFS=,; echo "${modules[*]}")" deploy

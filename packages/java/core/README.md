@@ -1,0 +1,138 @@
+<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+
+# capibr-core (Java)
+
+Base compartilhada dos pacotes Capibr para Java. Você só precisa dela diretamente para escrever
+um validador novo; os pacotes de documento (como [`capibr-cpf`](../cpf)) já a trazem como
+dependência. A mesma base existe em TypeScript
+([`@capibr/core`](https://github.com/capibr/br/tree/main/packages/js/core)), em PHP
+([`capibr/core`](https://github.com/capibr/br/tree/main/packages/php/core)) e em Python
+([`capibr-core`](https://github.com/capibr/br/tree/main/packages/python/core)).
+
+**Documentação: [capibr.github.io](https://capibr.github.io)**
+
+## Instalação
+
+Maven:
+
+```xml
+<dependency>
+    <groupId>io.github.capibr</groupId>
+    <artifactId>capibr-core</artifactId>
+    <version>0.1.0</version>
+</dependency>
+```
+
+Gradle:
+
+```kotlin
+implementation("io.github.capibr:capibr-core:0.1.0")
+```
+
+Java 17 ou mais recente, sem dependências. O jar é um módulo (`io.github.capibr.core`) e também
+funciona no classpath.
+
+## Uso
+
+Um validador estende `AbstractValidatableDocument` e implementa `doValidate()`, que devolve um
+`Optional` vazio quando o valor é válido ou o `ReasonCode` que se aplica:
+
+```java
+import io.github.capibr.core.AbstractValidatableDocument;
+import io.github.capibr.core.ReasonCode;
+import java.util.Optional;
+
+final class Placa extends AbstractValidatableDocument {
+    Placa(String value) {
+        super(value);
+    }
+
+    @Override
+    protected String documentName() {
+        return "placa";
+    }
+
+    @Override
+    protected Optional<ReasonCode> doValidate() {
+        return strip().length() == 7 ? Optional.empty() : Optional.of(ReasonCode.WRONG_LENGTH);
+    }
+}
+
+new Placa("ABC-1234").validate().reason(); // ReasonCode.WRONG_LENGTH
+```
+
+A classe base cuida das listas de permissão e de bloqueio, de `isValid()`, de `validateOrFail()`
+e da montagem do resultado.
+
+## API
+
+Tudo no pacote `io.github.capibr.core`:
+
+| Nome                          | O que é                                                                                                                                      |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `AbstractValidatableDocument` | Base dos validadores: `validate()`, `isValid()`, `validateOrFail()`, `allowList()`, `denyList()`, `raw()`, `strip()`, `format()`             |
+| `ValidatableDocument`         | O contrato (uma interface) que a classe base cumpre                                                                                          |
+| `ReasonCode`                  | Enum dos motivos; `code()` (e `toString()`) devolve o código da spec: `invalid_format`, `wrong_length`, `bad_check_digit`, `unknown_uf`, ... |
+| `ValidationResult`            | Record imutável com `valid()`, `reason()`, `normalized()` e `meta()`; `toMap()` devolve o mesmo formato do objeto do TypeScript              |
+| `DocumentMeta`                | Record dos metadados (`uf`, `type`, `brand`, `keyType`, `isMatriz`, `isAlphanumeric`, `pattern`), montado com `DocumentMeta.builder()`       |
+| `ValidationException`         | Lançada por `validateOrFail()` (não checada), com `document()`, `reason()` e `normalized()`; a mensagem é `"cpf: bad_check_digit"`           |
+| `RandomSource`                | `randomInt`, `randomDigits` e a fonte dos números: `useSource`, `withSource` e `fromUnitInterval`, para gerar documentos de teste repetíveis |
+
+O que uma subclasse pode sobrescrever: `doValidate()` e `documentName()` (obrigatórios),
+`extractMeta()`, `sanitize()` (por padrão tira tudo o que não é dígito de 0 a 9) e `mask()` (por
+padrão não aplica máscara).
+
+Um valor `null` não lança exceção: `validate()` devolve `invalid_format`, como as outras
+linguagens fazem com um valor que não é texto.
+
+### Geração repetível
+
+Todo gerador sorteia por `RandomSource.randomInt(min, max)`, na mesma ordem e com os mesmos
+intervalos das outras linguagens. Para repetir uma sequência, troque a fonte:
+
+```java
+RandomSource.useSource(RandomSource.fromUnitInterval(new java.util.Random(42)::nextDouble));
+Cpf.generate(); // sempre o mesmo CPF para a semente 42
+RandomSource.useSource(null); // volta ao SecureRandom
+
+// Ou só durante uma chamada, restaurando a fonte anterior no fim:
+var seeded = RandomSource.fromUnitInterval(new java.util.Random(7)::nextDouble);
+String cpf = RandomSource.withSource(seeded, () -> Cpf.generate());
+```
+
+`fromUnitInterval` faz a mesma conta do `randomInt()` do TypeScript
+(`min + floor(x * (max - min + 1))`): alimentado com os mesmos números do `Math.random()`, dá os
+mesmos sorteios. A fonte vale para a JVM inteira, como nas outras linguagens: troque-a em testes,
+não em código de produção concorrente.
+
+## Decisões da versão Java
+
+- **Coordenadas**: `io.github.capibr:capibr-<nome>`, pacotes Java `io.github.capibr.<nome>`,
+  módulo JPMS com o mesmo nome. O groupId `io.github.capibr` é o que o Maven Central deixa
+  verificar pela organização `capibr` do GitHub.
+- **Java 17** como mínimo (`release 17`), testado também no 21 e no 25. Sem dependência em tempo
+  de execução além do `capibr-core`; nos pacotes de documento ela é uma faixa
+  (`[0.1.0,0.2)`), o `^0.1` do npm e do Composer.
+- **Nomes**: os da API do TypeScript, em camelCase (`isValid`, `allowList`, `validateOrFail`),
+  com as constantes do enum em maiúsculas (`ReasonCode.BAD_CHECK_DIGIT`), cujo `code()` é a
+  string da spec.
+- **Métodos estáticos no lugar das funções soltas**: `Cpf.validate(v)`, `Cpf.isValid(v)`,
+  `Cpf.format(v)`, `Cpf.strip(v)` e `Cpf.generate(formatted)`, ao lado dos métodos de instância
+  (`new Cpf(v).allowList(...).validate()`). Os métodos de lista devolvem a própria classe
+  (`Cpf`, `Cnpj`) para encadear.
+- **`null`** faz o papel do "valor que não é texto" das outras linguagens: `invalid_format`.
+  `doValidate()` devolve `Optional<ReasonCode>`; `ValidationResult.reason()` e `meta()` são
+  `null` quando não se aplicam, como na spec.
+- **Unicode**: as mesmas armadilhas do Python. Dígitos e letras são só os ASCII (`0`-`9`,
+  `A`-`Z`), sem `Character.isDigit` nem `toUpperCase()`; as máscaras usam correspondência
+  completa (`Matcher.matches()`, que não aceita a quebra de linha final que `$` aceitaria); onde
+  a spec conta bytes (o tamanho do CNPJ), conta-se em UTF-8, com um surrogate solto valendo 3
+  bytes, como o U+FFFD do `TextEncoder`.
+- **Gates**: JUnit 6 com cobertura de 100% de linhas, branches e métodos (JaCoCo), testes de
+  paridade que leem `spec/` (com Gson, só nos testes), mutação com PIT em 100% de mutantes
+  mortos, Error Prone com todo aviso como erro e google-java-format (estilo AOSP: 4 espaços, 100
+  colunas) pelo Spotless. Error Prone e google-java-format rodam no JDK 21 ou mais recente.
+
+## Licença
+
+[MIT](LICENSE)

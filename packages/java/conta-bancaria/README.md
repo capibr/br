@@ -1,0 +1,100 @@
+<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+
+# capibr-conta-bancaria (Java)
+
+Validação, formatação e geração de agência e conta corrente com dígito verificador para Java, dos
+bancos que publicam a própria regra: Banco do Brasil (001), Santander (033), Bradesco (237) e Itaú
+(341). Um banco cuja regra o pacote não implementa é `unsupported_bank`, nunca válido. A mesma API
+existe em TypeScript
+([`@capibr/conta-bancaria`](https://github.com/capibr/br/tree/main/packages/js/conta-bancaria)), em
+PHP ([`capibr/conta-bancaria`](https://github.com/capibr/br/tree/main/packages/php/conta-bancaria))
+e em Python
+([`capibr-conta-bancaria`](https://github.com/capibr/br/tree/main/packages/python/conta-bancaria)).
+
+**Documentação completa: [capibr.github.io/bibliotecas/conta-bancaria](https://capibr.github.io/bibliotecas/conta-bancaria)**
+
+## Instalação
+
+Maven:
+
+```xml
+<dependency>
+    <groupId>io.github.capibr</groupId>
+    <artifactId>capibr-conta-bancaria</artifactId>
+    <version>0.1.0</version>
+</dependency>
+```
+
+Gradle:
+
+```kotlin
+implementation("io.github.capibr:capibr-conta-bancaria:0.1.0")
+```
+
+Java 17 ou mais recente. Sem dependências além de [`capibr-core`](../core). O jar é o módulo
+`io.github.capibr.contabancaria`, que já traz o `io.github.capibr.core` (`requires transitive`).
+
+## Uso
+
+```java
+import io.github.capibr.contabancaria.ContaBancaria;
+import io.github.capibr.contabancaria.ContaBancariaResult;
+
+ContaBancaria.isValid("001", "1234-3", "12345678-9"); // true
+
+ContaBancariaResult result = ContaBancaria.validate(341, "0057", "72192-1");
+result.reason(); // ContaBancariaReason.BAD_CHECK_DIGIT (code() é "bad_check_digit")
+result.field();  // ContaBancariaField.CONTA (code() é "conta")
+
+ContaBancaria.format("033", "2001", "1038237-7");
+// AgenciaConta[agencia=2001, conta=01038237-7]
+ContaBancaria.supportedBanks();     // [001, 033, 237, 341]
+ContaBancaria.generate("237", true); // uma agência e uma conta válidas do Bradesco
+```
+
+## API
+
+| Java                                           | TypeScript                       | O que faz                                                                                     |
+| ---------------------------------------------- | -------------------------------- | --------------------------------------------------------------------------------------------- |
+| `ContaBancaria.validate(bank, agencia, conta)` | `validate(bank, agencia, conta)` | `ContaBancariaResult` com `valid()`, `reason()`, `field()`, `bank()`, `agencia()` e `conta()` |
+| `ContaBancaria.isValid(bank, agencia, conta)`  | `isValid(bank, agencia, conta)`  | `true` quando agência e conta são válidas, dígitos incluídos                                  |
+| `ContaBancaria.format(bank, agencia, conta)`   | `format(bank, agencia, conta)`   | `AgenciaConta` no leiaute do banco                                                            |
+| `ContaBancaria.strip(value)`                   | `strip(value)`                   | Tira espaços, pontos e hífens e põe as letras ASCII em maiúscula                              |
+| `ContaBancaria.generate(bank, formatted)`      | `generate(bank, formatted)`      | `AgenciaConta` válida, para dados de teste (`generate(bank)` vem sem máscara)                 |
+| `ContaBancaria.supportedBanks()`               | `supportedBanks()`               | Os códigos COMPE dos bancos suportados                                                        |
+| `ContaBancaria.isSupported(bank)`              | `isSupported(bank)`              | `true` para um banco suportado (`1`, `"001"`, `" 341 "`)                                      |
+
+O banco vem como texto (`"001"`, `" 341 "`) ou como `int` (`1`, `341`) em todos os métodos.
+`reason()` é o enum `ContaBancariaReason` (`INVALID_FORMAT`, `WRONG_LENGTH`, `BAD_CHECK_DIGIT` ou
+`UNSUPPORTED_BANK`) e `field()` o enum `ContaBancariaField` (`BANK`, `AGENCIA` ou `CONTA`), os dois
+`null` quando o resultado é válido e com `code()` igual ao texto do TypeScript. `toMap()`, em
+`ContaBancariaResult` e em `AgenciaConta`, dá os nomes e os valores do TypeScript. Um banco não
+suportado em `generate()` lança `IllegalArgumentException`.
+
+## Fontes
+
+Só entram bancos cuja regra está escrita num documento do próprio banco.
+
+- **Banco do Brasil**: _Especificações Técnicas para Confecção de Bloqueto de Cobrança do Banco
+  do Brasil_, versão 1, 30/05/2007, Anexo 9 (módulo 11, usado para o "código do cedente", que é
+  a conta, e para o prefixo da agência; pesos de 9 a 2 da direita para a esquerda, o dígito é o
+  resto da divisão por 11 e o resto 10 vira `X`). Lido na
+  [cópia publicada pela TOTVS](https://tdn.totvs.com/download/attachments/271857827/Doc5175Bloqueto.pdf?api=v2).
+- **Bradesco**: [_Manual de Procedimentos Pag-For Bradesco_](https://banco.bradesco/assets/pessoajuridica/pdf/4008-523-0096-MP-Pag-For-Bradesco-Pagamento-Escritural-a-Fornecedores.pdf),
+  nº 4008-523-0096, versão 15, 16/06/2017, "Cálculo do dígito de controle da agência e C/C
+  Bradesco" (módulo 11 com pesos de 2 a 7; resto 0 dá 0 e resto 1 dá 0 ou `P`; exemplo da
+  agência 9999-6).
+- **Itaú**: [_Cobrança Bancária, Layout de Arquivos CNAB 400_](https://download.itau.com.br/bankline/layout_cobranca_400bytes_cnab_itau.pdf),
+  janeiro de 2017: o campo "DAC [Agência/Conta Corrente]" do código de barras, pelo módulo 10
+  do manual (nota 23: pesos 2 e 1 da direita para a esquerda, soma dos algarismos dos produtos,
+  10 menos o resto da divisão por 10).
+- **Santander**: [_Layout de Arquivo, Débito Automático 150 posições_](https://cms.santander.com.br/sites/WPS/documentos/arq-layout-de-arquivos-download-debito-v5/26-05-19_191016_layout+_+debito-automatico-150-santander-febraban-%28versao-05-de-04-2026%29.pdf),
+  versão 05, abril de 2026, "Cálculo do dígito verificador (DV) da conta corrente" (agência,
+  `00` e conta pelos pesos 9,7,3,1,0,0,9,7,1,3,1,9,7,3; exemplo 2001 / 01038237-7).
+
+A Caixa (104) ficou de fora: não encontramos a regra do dígito da conta num documento da
+própria Caixa.
+
+## Licença
+
+[MIT](LICENSE)

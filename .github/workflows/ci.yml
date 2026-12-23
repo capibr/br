@@ -33,7 +33,8 @@ env:
         {
         "js": { "versions": ["22", "24", "26"], "primary": "24" },
         "php": { "versions": ["8.3", "8.4", "8.5"], "primary": "8.4", "style": "8.3" },
-        "python": { "versions": ["3.10", "3.11", "3.12", "3.13"], "primary": "3.13" }
+        "python": { "versions": ["3.10", "3.11", "3.12", "3.13"], "primary": "3.13" },
+        "java": { "versions": ["17", "21", "25"], "primary": "21" }
         }
 
 jobs:
@@ -47,6 +48,8 @@ jobs:
             php-count: ${{ steps.select.outputs.php-count }}
             python: ${{ steps.select.outputs.python }}
             python-count: ${{ steps.select.outputs.python-count }}
+            java: ${{ steps.select.outputs.java }}
+            java-count: ${{ steps.select.outputs.java-count }}
 
         steps:
             # On a pull request the checkout is the merge commit: its first parent is the tip
@@ -302,13 +305,66 @@ jobs:
               if: matrix.mutation
               run: bash ../scripts/mutation.sh
 
+    java:
+        name: Java ${{ matrix.package }} (Java ${{ matrix.java }})
+        runs-on: ubuntu-latest
+        needs: select
+        if: needs.select.outputs.java-count != '0'
+        strategy:
+            fail-fast: false
+            # Entries: package, java, checks (Error Prone, google-java-format, parity), mutation.
+            matrix: ${{ fromJSON(needs.select.outputs.java) }}
+
+        defaults:
+            run:
+                working-directory: packages/java
+
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+            - name: Setup Java
+              uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+              with:
+                  distribution: temurin
+                  java-version: ${{ matrix.java }}
+                  cache: maven
+
+            # Builds the package and the siblings it depends on (core first) from this checkout,
+            # never from Maven Central, and installs them for the steps below. `verify` runs the
+            # tests with JaCoCo at 100% of lines, branches and methods. The static-analysis
+            # profile (Error Prone, every warning an error, and the google-java-format check)
+            # turns itself on from JDK 21; it runs on the primary version only, so the other
+            # versions turn it off.
+            - name: Build and test (coverage 100%)
+              env:
+                  PACKAGE: ${{ matrix.package }}
+                  CHECKS: ${{ matrix.checks }}
+              run: |
+                  if [ "$CHECKS" = true ]; then
+                      mvn -B -pl "$PACKAGE" -am install
+                  else
+                      mvn -B -pl "$PACKAGE" -am install -P '!static-analysis'
+                  fi
+
+            - name: Cross-parity tests
+              if: matrix.checks
+              env:
+                  PACKAGE: ${{ matrix.package }}
+              run: mvn -B -pl "$PACKAGE" test -Dtest=ParityTest -Djacoco.skip=true
+
+            - name: Mutation tests (all killed)
+              if: matrix.mutation
+              env:
+                  PACKAGE: ${{ matrix.package }}
+              run: mvn -B -pl "$PACKAGE" org.pitest:pitest-maven:mutationCoverage
+
     result:
         name: CI result
         # The one check to require: green when every job the select job picked passed, and when
         # a job was skipped because the change did not need it. Red when anything failed or was
         # cancelled, the select job included.
         if: ${{ !cancelled() }}
-        needs: [select, format, js, php, python]
+        needs: [select, format, js, php, python, java]
         runs-on: ubuntu-latest
 
         steps:
