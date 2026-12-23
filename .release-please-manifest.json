@@ -35,7 +35,7 @@
     "packages/php/chave-nfe": "0.1.0",
     "packages/js/feriados": "0.1.0",
     "packages/php/feriados": "0.1.0",
-    "packages/js/dias-uteis": "0.1.0",
+    "packages/js/dias-uteis": "0.1.1",
     "packages/php/dias-uteis": "0.1.0",
     "packages/js/extenso": "0.1.0",
     "packages/php/extenso": "0.1.0",
