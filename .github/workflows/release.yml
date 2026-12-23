@@ -202,137 +202,137 @@ jobs:
             - name: Publish @capibr/core
               if: needs.release-please.outputs.core_released == 'true'
               working-directory: packages/js/core
-              run: npm publish --access public --provenance
+              run: npm publish --access public
 
             - name: Publish @capibr/cpf
               if: needs.release-please.outputs.cpf_released == 'true'
               working-directory: packages/js/cpf
-              run: npm publish --access public --provenance
+              run: npm publish --access public
 
             - name: Publish @capibr/cnpj
               if: needs.release-please.outputs.cnpj_released == 'true'
               working-directory: packages/js/cnpj
-              run: npm publish --access public --provenance
+              run: npm publish --access public
 
             - name: Publish @capibr/pix
               if: needs.release-please.outputs.pix_released == 'true'
               working-directory: packages/js/pix
-              run: npm publish --access public --provenance
+              run: npm publish --access public
 
             - name: Publish @capibr/ie
               if: needs.release-please.outputs.ie_released == 'true'
               working-directory: packages/js/ie
-              run: npm publish --access public --provenance
+              run: npm publish --access public
 
             - name: Publish @capibr/cnh
               if: needs.release-please.outputs.cnh_released == 'true'
               working-directory: packages/js/cnh
-              run: npm publish --access public --provenance
+              run: npm publish --access public
 
             - name: Publish @capibr/renavam
               if: needs.release-please.outputs.renavam_released == 'true'
               working-directory: packages/js/renavam
-              run: npm publish --access public --provenance
+              run: npm publish --access public
 
             - name: Publish @capibr/placa
               if: needs.release-please.outputs.placa_released == 'true'
               working-directory: packages/js/placa
-              run: npm publish --access public --provenance
+              run: npm publish --access public
 
             - name: Publish @capibr/pis
               if: needs.release-please.outputs.pis_released == 'true'
               working-directory: packages/js/pis
-              run: npm publish --access public --provenance
+              run: npm publish --access public
 
             - name: Publish @capibr/cns
               if: needs.release-please.outputs.cns_released == 'true'
               working-directory: packages/js/cns
-              run: npm publish --access public --provenance
+              run: npm publish --access public
 
             - name: Publish @capibr/titulo-eleitor
               if: needs.release-please.outputs.titulo_eleitor_released == 'true'
               working-directory: packages/js/titulo-eleitor
-              run: npm publish --access public --provenance
+              run: npm publish --access public
 
             - name: Publish @capibr/certidao
               if: needs.release-please.outputs.certidao_released == 'true'
               working-directory: packages/js/certidao
-              run: npm publish --access public --provenance
+              run: npm publish --access public
 
             - name: Publish @capibr/cartao
               if: needs.release-please.outputs.cartao_released == 'true'
               working-directory: packages/js/cartao
-              run: npm publish --access public --provenance
+              run: npm publish --access public
 
             - name: Publish @capibr/cep
               if: needs.release-please.outputs.cep_released == 'true'
               working-directory: packages/js/cep
-              run: npm publish --access public --provenance
+              run: npm publish --access public
 
             - name: Publish @capibr/boleto
               if: needs.release-please.outputs.boleto_released == 'true'
               working-directory: packages/js/boleto
-              run: npm publish --access public --provenance
+              run: npm publish --access public
 
             - name: Publish @capibr/pix-copia-e-cola
               if: needs.release-please.outputs.pix_copia_e_cola_released == 'true'
               working-directory: packages/js/pix-copia-e-cola
-              run: npm publish --access public --provenance
+              run: npm publish --access public
 
             - name: Publish @capibr/chave-nfe
               if: needs.release-please.outputs.chave_nfe_released == 'true'
               working-directory: packages/js/chave-nfe
-              run: npm publish --access public --provenance
+              run: npm publish --access public
 
             - name: Publish @capibr/feriados
               if: needs.release-please.outputs.feriados_released == 'true'
               working-directory: packages/js/feriados
-              run: npm publish --access public --provenance
+              run: npm publish --access public
 
             - name: Publish @capibr/dias-uteis
               if: needs.release-please.outputs.dias_uteis_released == 'true'
               working-directory: packages/js/dias-uteis
-              run: npm publish --access public --provenance
+              run: npm publish --access public
 
             - name: Publish @capibr/extenso
               if: needs.release-please.outputs.extenso_released == 'true'
               working-directory: packages/js/extenso
-              run: npm publish --access public --provenance
+              run: npm publish --access public
 
             - name: Publish @capibr/ddd
               if: needs.release-please.outputs.ddd_released == 'true'
               working-directory: packages/js/ddd
-              run: npm publish --access public --provenance
+              run: npm publish --access public
 
             - name: Publish @capibr/telefone
               if: needs.release-please.outputs.telefone_released == 'true'
               working-directory: packages/js/telefone
-              run: npm publish --access public --provenance
+              run: npm publish --access public
 
             - name: Publish @capibr/rg
               if: needs.release-please.outputs.rg_released == 'true'
               working-directory: packages/js/rg
-              run: npm publish --access public --provenance
+              run: npm publish --access public
 
             - name: Publish @capibr/conta-bancaria
               if: needs.release-please.outputs.conta_bancaria_released == 'true'
               working-directory: packages/js/conta-bancaria
-              run: npm publish --access public --provenance
+              run: npm publish --access public
 
             - name: Publish @capibr/gerador
               if: needs.release-please.outputs.gerador_released == 'true'
               working-directory: packages/js/gerador
-              run: npm publish --access public --provenance
+              run: npm publish --access public
 
             - name: Publish @capibr/faker
               if: needs.release-please.outputs.faker_released == 'true'
               working-directory: packages/js/faker
-              run: npm publish --access public --provenance
+              run: npm publish --access public
 
             - name: Publish @capibr/cli
               if: needs.release-please.outputs.cli_released == 'true'
               working-directory: packages/js/cli
-              run: npm publish --access public --provenance
+              run: npm publish --access public
 
     publish-pypi:
         name: Publish to PyPI
