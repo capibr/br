@@ -9,86 +9,88 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Validates Brazilian PIS/PASEP/NIT (Programa de Integração Social) numbers.
+ * Valida números de PIS/PASEP/NIT (Programa de Integração Social).
  *
- * <p>PIS, PASEP, NIT and NIS share the same 11-digit number and the same Mod-11 check digit, so
- * this class validates all of them. Use it as an object ({@code new Pis(value).validate()}, with
- * allow and deny lists) or through the static methods, which mirror the TypeScript helpers.
+ * <p>PIS, PASEP, NIT e NIS compartilham o mesmo número de 11 dígitos e o mesmo dígito verificador
+ * de módulo 11, então esta classe valida todos eles. Use como objeto ({@code new
+ * Pis(value).validate()}, com listas de permissão e de bloqueio) ou pelos métodos estáticos, que
+ * espelham os auxiliares de TypeScript.
  */
 public final class Pis extends AbstractValidatableDocument {
-    /** Weights of the 10 base digits, left to right. */
+    /** Pesos dos 10 dígitos base, da esquerda para a direita. */
     private static final int[] WEIGHTS = {3, 2, 9, 8, 7, 6, 5, 4, 3, 2};
 
     private static final Pattern MASK = Pattern.compile("([0-9]{3})([0-9]{5})([0-9]{2})([0-9])");
 
     /**
-     * Wraps a value to validate, with or without separators.
+     * Recebe um valor a validar, com ou sem separadores.
      *
-     * @param value the PIS/PASEP as typed; {@code null} is reported as {@code invalid_format}
+     * @param value o PIS/PASEP como digitado; {@code null} é informado como {@code invalid_format}
      */
     public Pis(String value) {
         super(value);
     }
 
     /**
-     * True when {@code value} is a valid PIS/PASEP, with or without separators.
+     * Verdadeiro quando {@code value} é um PIS/PASEP válido, com ou sem separadores.
      *
-     * @param value the PIS/PASEP as typed
-     * @return whether it is valid
+     * @param value o PIS/PASEP como digitado
+     * @return se é válido
      */
     public static boolean isValid(String value) {
         return new Pis(value).isValid();
     }
 
     /**
-     * Validates {@code value} and returns the rich result (valid, reason, normalized, meta).
+     * Valida {@code value} e devolve o resultado completo (valid, reason, normalized, meta).
      *
-     * @param value the PIS/PASEP as typed
-     * @return the result
+     * @param value o PIS/PASEP como digitado
+     * @return o resultado
      */
     public static ValidationResult validate(String value) {
         return new Pis(value).validate();
     }
 
     /**
-     * Applies the mask 000.00000.00-0 (a value that does not fit is returned stripped).
+     * Aplica a máscara 000.00000.00-0 (um valor que não cabe nela é devolvido limpo).
      *
-     * @param value the PIS/PASEP as typed
-     * @return the formatted value
+     * @param value o PIS/PASEP como digitado
+     * @return o valor formatado
      */
     public static String format(String value) {
         return new Pis(value).format();
     }
 
     /**
-     * Removes every character that is not an ASCII digit.
+     * Remove todo caractere que não seja dígito ASCII.
      *
-     * @param value the PIS/PASEP as typed
-     * @return the stripped value
+     * @param value o PIS/PASEP como digitado
+     * @return o valor limpo
      */
     public static String strip(String value) {
         return new Pis(value).strip();
     }
 
     /**
-     * Generates a valid PIS/PASEP, without the mask.
+     * Gera um PIS/PASEP válido, sem máscara.
      *
-     * @return eleven digits that pass {@link #validate(String)}
+     * @return onze dígitos que passam em {@link #validate(String)}
      */
     public static String generate() {
         return generate(false);
     }
 
     /**
-     * Generates a valid PIS/PASEP, for test data: ten digits drawn with {@link
-     * RandomSource#randomInt(int, int)} (again while they are one digit repeated), then the check
-     * digit.
+     * Gera um PIS/PASEP válido, para dados de teste: dez dígitos sorteados com {@link
+     * RandomSource#randomInt(int, int)} (de novo enquanto forem um só dígito repetido) e depois o
+     * dígito verificador.
      *
-     * @param formatted whether to return the masked form (000.00000.00-0)
-     * @return a PIS/PASEP that passes {@link #validate(String)}
+     * @param formatted se devolve a forma com máscara (000.00000.00-0)
+     * @return um PIS/PASEP que passa em {@link #validate(String)}
      */
     public static String generate(boolean formatted) {
-        // 10 random base digits, avoiding the all-same-digit sequence (reserved as invalid).
+        // 10 dígitos base sorteados, evitando a sequência de dígitos iguais (reservada como
+        // inválida).
         String base = RandomSource.randomDigits(10);
         while (isRepeated(base)) {
             base = RandomSource.randomDigits(10);
@@ -131,23 +133,22 @@ public final class Pis extends AbstractValidatableDocument {
     protected Optional<ReasonCode> doValidate() {
         String digits = strip();
 
-        // PIS must have exactly 11 digits.
         if (digits.length() != 11) {
             return Optional.of(ReasonCode.WRONG_LENGTH);
         }
 
-        // Caixa Econômica Federal never issues an 11-same-digit sequence.
+        // A Caixa Econômica Federal nunca emite uma sequência de 11 dígitos iguais.
         if (isRepeated(digits)) {
             return Optional.of(ReasonCode.KNOWN_INVALID);
         }
 
-        // The 11th digit is the check digit of the first 10.
+        // O 11º dígito é o dígito verificador dos 10 primeiros.
         return digits.charAt(10) - '0' == checkDigit(digits)
                 ? Optional.empty()
                 : Optional.of(ReasonCode.BAD_CHECK_DIGIT);
     }
 
-    /** Canonical PIS mask: 000.00000.00-0. */
+    /** Máscara canônica do PIS: 000.00000.00-0. */
     @Override
     protected String mask(String stripped) {
         Matcher m = MASK.matcher(stripped);
@@ -156,7 +157,9 @@ public final class Pis extends AbstractValidatableDocument {
                 : stripped;
     }
 
-    /** Mod-11 check digit over the 10 base digits: 11 - remainder, where 10 and 11 give 0. */
+    /**
+     * Dígito verificador de módulo 11 sobre os 10 dígitos base: 11 - resto, em que 10 e 11 dão 0.
+     */
     private static int checkDigit(String base) {
         int total = 0;
         for (int i = 0; i < WEIGHTS.length; i++) {
@@ -166,7 +169,10 @@ public final class Pis extends AbstractValidatableDocument {
         return dv >= 10 ? 0 : dv;
     }
 
-    /** True when every character of {@code digits} is the same (000..., 111..., and so on). */
+    /**
+     * Verdadeiro quando todo caractere de {@code digits} é o mesmo (000..., 111... e assim por
+     * diante).
+     */
     private static boolean isRepeated(String digits) {
         return digits.chars().distinct().count() == 1;
     }

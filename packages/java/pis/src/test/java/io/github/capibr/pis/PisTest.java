@@ -110,9 +110,9 @@ class PisTest {
     @Test
     void aResultOf10Or11Gives0() {
         assertNull(reason("10000000008")); // 11 - 3 = 8
-        assertNull(reason("40000000000")); // 11 - 1 = 10 gives 0
+        assertNull(reason("40000000000")); // 11 - 1 = 10 dá 0
         assertSame(ReasonCode.BAD_CHECK_DIGIT, reason("40000000001"));
-        assertNull(reason("76000000000")); // 11 - 0 = 11 gives 0
+        assertNull(reason("76000000000")); // 11 - 0 = 11 dá 0
         assertSame(ReasonCode.BAD_CHECK_DIGIT, reason("76000000001"));
         assertNull(reason("00000000019")); // 11 - 2 = 9
     }
