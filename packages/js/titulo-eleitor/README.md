@@ -3,9 +3,10 @@
 # @capibr/titulo-eleitor
 
 Validação e geração de título de eleitor (número de inscrição eleitoral) para TypeScript e
-JavaScript. Funciona offline: confere o tamanho, as sequências reservadas (`1111 1111 1111`) e
-os dois dígitos verificadores (módulo 11), o primeiro sobre o número sequencial e o segundo
-sobre o código da UF seguido do primeiro dígito. A mesma API existe em PHP, no pacote
+JavaScript. Funciona offline: confere o tamanho, as sequências reservadas (`1111 1111 1111`), o
+código da UF (de 01 a 28) e os dois dígitos verificadores (módulo 11), o primeiro sobre o número
+sequencial e o segundo sobre o código da UF seguido do primeiro dígito. A mesma API existe em
+PHP, no pacote
 [`capibr/titulo-eleitor`](https://github.com/capibr/br/tree/main/packages/php/titulo-eleitor).
 
 **Documentação completa: [capibr.github.io/bibliotecas/titulo-eleitor](https://capibr.github.io/bibliotecas/titulo-eleitor)**
@@ -75,11 +76,13 @@ Motivos de rejeição, na ordem em que são verificados (as listas vêm antes do
 | `wrong_length`    | Não sobram 12 dígitos depois de tirar o resto       |
 | `known_invalid`   | Os 12 dígitos são iguais (`0000 0000 0000` e afins) |
 | `bad_check_digit` | Os dígitos verificadores não batem                  |
+| `unknown_uf`      | O código da UF não vai de 01 a 28                   |
 
-Os 12 dígitos são o número sequencial (8), o código da UF onde o título foi emitido (2) e os
-dois dígitos verificadores. O primeiro é a soma dos dígitos do sequencial com pesos 2 a 9, módulo
-11; o segundo é a soma do código da UF e do primeiro dígito com pesos 7, 8 e 9, módulo 11. Nos
-dois, resto 10 vira 0.
+Os 12 dígitos são o número sequencial (8), o código da UF onde o título foi emitido (2, de 01
+para São Paulo a 28 para o exterior) e os dois dígitos verificadores, como manda o art. 36 da
+Resolução TSE nº 23.659/2021. O primeiro dígito é o resto por 11 da soma dos dígitos do
+sequencial com pesos 2 a 9; o segundo é o resto por 11 da soma do código da UF e do primeiro
+dígito com pesos 7, 8 e 9. Nos dois, resto 10 vira 0.
 
 `generate()` serve para dados de teste: os números passam na validação, mas são aleatórios
 (sem fonte criptográfica) e podem coincidir com o título de uma pessoa real.

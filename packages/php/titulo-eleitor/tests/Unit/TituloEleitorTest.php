@@ -44,9 +44,28 @@ describe(TituloEleitor::class, function () {
     });
 
     it('validates voter titles from diverse UF codes to kill weight mutations', function () {
-        foreach (['100000000124', '100000001520', '100000002720', '100000003522', '100000005029'] as $titulo) {
+        foreach (['100000000124', '100000001520', '100000002720', '100000001422', '100000002526'] as $titulo) {
             expect((new TituloEleitor($titulo))->isValid())->toBeTrue();
         }
+    });
+
+    it('accepts every state code from 01 (SP) to 28 (Exterior)', function () {
+        expect((new TituloEleitor('100000000124'))->validate()->valid)->toBeTrue(); // 01
+        expect((new TituloEleitor('100000000221'))->validate()->valid)->toBeTrue(); // 02
+        expect((new TituloEleitor('100000002828'))->validate()->valid)->toBeTrue(); // 28
+        expect((new TituloEleitor('999999992801'))->validate()->valid)->toBeTrue(); // 28
+    });
+
+    it('rejects a state code outside 01-28 with unknown_uf', function () {
+        // Check digits right, state code 00, 29, 30, 35, 50, 90 or 99.
+        foreach (['123456780094', '000000009903', '123456782992', '123456783093', '100000003522', '100000005029', '123456789091', '123456789997'] as $titulo) {
+            expect((new TituloEleitor($titulo))->validate()->reason)->toBe(ReasonCode::UnknownUf);
+        }
+    });
+
+    it('reports bad_check_digit before unknown_uf', function () {
+        expect((new TituloEleitor('123456780095'))->validate()->reason)->toBe(ReasonCode::BadCheckDigit);
+        expect((new TituloEleitor('123456789998'))->validate()->reason)->toBe(ReasonCode::BadCheckDigit);
     });
 
     it('validates titles whose every digit carries weight', function () {

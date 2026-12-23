@@ -5,9 +5,9 @@ import { AbstractValidatableDocument, randomInt, ReasonCode } from '@capibr/core
  * inscrição eleitoral).
  *
  * The 12 digits are an 8-digit sequential number, the 2-digit code of the state
- * where the registration was made, and two Mod-11 check digits: the first over
- * the sequential number, the second over the state code followed by the first
- * check digit.
+ * where the registration was made (01 to 28), and two Mod-11 check digits: the
+ * first over the sequential number, the second over the state code followed by
+ * the first check digit (Resolução TSE nº 23.659/2021, art. 36).
  */
 export class TituloEleitor extends AbstractValidatableDocument {
     protected documentName(): string {
@@ -69,11 +69,19 @@ export class TituloEleitor extends AbstractValidatableDocument {
             return ReasonCode.KnownInvalid;
         }
 
+        const uf = digits.slice(8, 10);
         const dv1 = TituloEleitor.firstCheckDigit(digits.slice(0, 8));
-        const dv2 = TituloEleitor.secondCheckDigit(digits.slice(8, 10), dv1);
+        const dv2 = TituloEleitor.secondCheckDigit(uf, dv1);
 
         if (digits[10] !== String(dv1) || digits[11] !== String(dv2)) {
             return ReasonCode.BadCheckDigit;
+        }
+
+        // The state code runs from 01 (SP) to 28 (Exterior, ZZ): Resolução TSE nº 23.659/2021,
+        // art. 36, sole paragraph, item b.
+        const code = Number(uf);
+        if (code < 1 || code > 28) {
+            return ReasonCode.UnknownUf;
         }
 
         return null;

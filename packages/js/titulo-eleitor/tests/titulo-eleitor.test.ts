@@ -53,8 +53,36 @@ describe(TituloEleitor.name, () => {
         expect(new TituloEleitor('100000000124').isValid()).toBe(true);
         expect(new TituloEleitor('100000001520').isValid()).toBe(true);
         expect(new TituloEleitor('100000002720').isValid()).toBe(true);
-        expect(new TituloEleitor('100000003522').isValid()).toBe(true);
-        expect(new TituloEleitor('100000005029').isValid()).toBe(true);
+        expect(new TituloEleitor('100000001422').isValid()).toBe(true);
+        expect(new TituloEleitor('100000002526').isValid()).toBe(true);
+    });
+
+    it('accepts every state code from 01 (SP) to 28 (Exterior)', () => {
+        expect(new TituloEleitor('100000000124').validate().valid).toBe(true); // 01
+        expect(new TituloEleitor('100000000221').validate().valid).toBe(true); // 02
+        expect(new TituloEleitor('100000002828').validate().valid).toBe(true); // 28
+        expect(new TituloEleitor('999999992801').validate().valid).toBe(true); // 28
+    });
+
+    it('rejects a state code outside 01-28 with unknown_uf', () => {
+        // Check digits right, state code 00, 29, 30, 35, 50, 90 or 99.
+        for (const titulo of [
+            '123456780094',
+            '000000009903',
+            '123456782992',
+            '123456783093',
+            '100000003522',
+            '100000005029',
+            '123456789091',
+            '123456789997',
+        ]) {
+            expect(new TituloEleitor(titulo).validate().reason, titulo).toBe('unknown_uf');
+        }
+    });
+
+    it('reports bad_check_digit before unknown_uf', () => {
+        expect(new TituloEleitor('123456780095').validate().reason).toBe('bad_check_digit');
+        expect(new TituloEleitor('123456789998').validate().reason).toBe('bad_check_digit');
     });
 
     it('validates titles whose every digit carries weight', () => {

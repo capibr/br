@@ -14,9 +14,9 @@ use Capibr\Core\Support\Random;
  * inscrição eleitoral).
  *
  * The 12 digits are an 8-digit sequential number, the 2-digit code of the state
- * where the registration was made, and two Mod-11 check digits: the first over
- * the sequential number, the second over the state code followed by the first
- * check digit.
+ * where the registration was made (01 to 28), and two Mod-11 check digits: the
+ * first over the sequential number, the second over the state code followed by
+ * the first check digit (Resolução TSE nº 23.659/2021, art. 36).
  *
  * Use it as an object (`(new TituloEleitor($value))->validate()`, with allow and
  * deny lists) or through the static shortcuts, which mirror the TypeScript helpers:
@@ -98,11 +98,19 @@ final class TituloEleitor extends AbstractValidatableDocument
             return ReasonCode::KnownInvalid;
         }
 
+        $uf = substr($digits, 8, 2);
         $dv1 = self::firstCheckDigit(substr($digits, 0, 8));
-        $dv2 = self::secondCheckDigit(substr($digits, 8, 2), $dv1);
+        $dv2 = self::secondCheckDigit($uf, $dv1);
 
         if ($digits[10] !== (string) $dv1 || $digits[11] !== (string) $dv2) {
             return ReasonCode::BadCheckDigit;
+        }
+
+        // The state code runs from 01 (SP) to 28 (Exterior, ZZ): Resolução TSE nº 23.659/2021,
+        // art. 36, sole paragraph, item b.
+        $code = intval($uf);
+        if ($code < 1 || $code > 28) {
+            return ReasonCode::UnknownUf;
         }
 
         return null;
