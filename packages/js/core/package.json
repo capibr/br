@@ -3,8 +3,11 @@
     "version": "0.1.0",
     "description": "Base compartilhada dos validadores Capibr: ReasonCode, ValidationResult, contrato e classe base de documentos.",
     "license": "MIT",
-    "author": "Felipe Sauer",
-    "homepage": "https://github.com/capibr/br/tree/main/packages/js/core",
+    "author": {
+        "name": "Felipe Sauer",
+        "url": "https://github.com/felipesauer"
+    },
+    "homepage": "https://capibr.github.io",
     "bugs": {
         "url": "https://github.com/capibr/br/issues"
     },
@@ -12,6 +15,10 @@
         "type": "git",
         "url": "https://github.com/capibr/br",
         "directory": "packages/js/core"
+    },
+    "funding": {
+        "type": "github",
+        "url": "https://github.com/sponsors/felipesauer"
     },
     "type": "module",
     "sideEffects": false,
@@ -31,8 +38,15 @@
         "capibr",
         "brasil",
         "brazil",
+        "validação",
         "validation",
-        "documents"
+        "documentos",
+        "documents",
+        "documentos brasileiros",
+        "brazilian documents",
+        "dígito verificador",
+        "check digit",
+        "typescript"
     ],
     "scripts": {
         "build": "tsc",
