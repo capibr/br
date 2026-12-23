@@ -115,11 +115,8 @@ describe(Cartao::class, function () {
      * character class. A narrowed or negated class stops matching its own boundaries, so
      * these pin the ranges down.
      */
-    it('maps BIN :dataset to its brand', function (string $bin, string $brand) {
-        $result = (new Cartao(cartaoPan($bin)))->validate();
-        expect($result->valid)->toBeTrue()
-            ->and($result->meta?->brand)->toBe($brand);
-    })->with([
+    it('maps the first and last BIN of every brand range to its brand', function () {
+        foreach ([
     ['401178', 'elo'],
     ['401179', 'elo'],
     ['431274', 'elo'],
@@ -207,14 +204,16 @@ describe(Cartao::class, function () {
     ['270000', 'mastercard'],
     ['271900', 'mastercard'],
     ['272000', 'mastercard'],
-    ]);
+            ] as [$bin, $brand]) {
+            $result = (new Cartao(cartaoPan($bin)))->validate();
+            expect($result->valid)->toBeTrue()
+                ->and($result->meta?->brand)->toBe($brand);
+        }
+    });
 
     /* Values just outside each range: none of them is detected as the neighbouring brand. */
-    it('leaves BIN :dataset unmapped', function (string $bin) {
-        $result = (new Cartao(cartaoPan($bin)))->validate();
-        expect($result->valid)->toBeTrue()
-            ->and($result->meta?->brand)->toBeNull();
-    })->with([
+    it('leaves the BINs just outside each range unmapped', function () {
+        foreach ([
     '506698',
     '506779',
     '508999',
@@ -245,15 +244,19 @@ describe(Cartao::class, function () {
     '272100',
     '280000',
     '300000',
-    ]);
+            ] as $bin) {
+            $result = (new Cartao(cartaoPan($bin)))->validate();
+            expect($result->valid)->toBeTrue()
+                ->and($result->meta?->brand)->toBeNull();
+        }
+    });
 
     /*
      * Every BIN rule is anchored at the start. A BIN that merely appears further along the
      * PAN must not decide the brand.
      */
-    it('ignores the BIN :dataset when it is not at the start', function (string $prefix, string $brand) {
-        expect((new Cartao(cartaoPan($prefix)))->validate()->meta?->brand)->toBe($brand);
-    })->with([
+    it('ignores a BIN that appears after the start of the PAN', function () {
+        foreach ([
     ['4401178', 'visa'],
     ['4627780', 'visa'],
     ['4506699', 'visa'],
@@ -264,7 +267,10 @@ describe(Cartao::class, function () {
     ['4651652', 'visa'],
     ['4384100', 'visa'],
     ['4340000', 'visa'],
-    ]);
+            ] as [$prefix, $brand]) {
+            expect((new Cartao(cartaoPan($prefix)))->validate()->meta?->brand)->toBe($brand);
+        }
+    });
 
     it('leaves the brand null when a mastercard range appears mid-PAN', function () {
         // Discover BIN: unmapped. The embedded "51" must not make it a mastercard.
