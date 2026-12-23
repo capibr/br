@@ -9,19 +9,20 @@ use DateTimeInterface;
 use InvalidArgumentException;
 
 /**
- * Calendar dates as integers (days since 1970-01-01, in UTC), so no time zone can move a date.
+ * Datas de calendário como inteiros (dias desde 1970-01-01, em UTC), para que nenhum fuso
+ * horário possa mover uma data.
  *
  * @internal
  */
 final class Dates
 {
-    /** First and last years capibr/feriados knows. */
+    /** Primeiro e último anos que o capibr/feriados conhece. */
     public const MIN_YEAR = 1950;
     public const MAX_YEAR = 9999;
 
     /**
-     * Reads a calendar date from a Y-m-d string or a DateTimeInterface (its own year, month and
-     * day) and returns its day number (days since 1970-01-01).
+     * Lê uma data de calendário de uma string Y-m-d ou de um DateTimeInterface (o próprio ano,
+     * mês e dia) e devolve o número do dia (dias desde 1970-01-01).
      */
     public static function toDayNumber(string|DateTimeInterface $value): int
     {
@@ -44,13 +45,13 @@ final class Dates
         return intdiv((new DateTimeImmutable(sprintf('%04d-%02d-%02d UTC', $year, $month, $day)))->getTimestamp(), 86400);
     }
 
-    /** The Y-m-d date of a day number from year 1000 to 9999. */
+    /** A data Y-m-d de um número de dia, do ano 1000 ao 9999. */
     public static function toIsoDate(int $dayNumber): string
     {
         return (new DateTimeImmutable('@' . $dayNumber * 86400))->format('Y-m-d');
     }
 
-    /** Day of the week of a day number: 0 is Sunday, 6 is Saturday. */
+    /** Dia da semana de um número de dia: 0 é domingo, 6 é sábado. */
     public static function weekday(int $dayNumber): int
     {
         return (int) (new DateTimeImmutable('@' . $dayNumber * 86400))->format('w');

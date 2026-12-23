@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-// Configuração do Pest: os testes deste pacote ficam em tests/Unit e não pedem nenhuma.
+// Configuração do Pest para os testes de tests/Unit.
 
-// Run every test away from UTC, so a calculation that leaked the default time zone would move
-// dates by a day and fail.
+// Roda todos os testes fora de UTC, para que um cálculo que vazasse o fuso horário padrão
+// movesse as datas em um dia e falhasse.
 date_default_timezone_set('Asia/Tokyo');

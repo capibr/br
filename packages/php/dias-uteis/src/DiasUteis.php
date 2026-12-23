@@ -8,21 +8,32 @@ use Capibr\Feriados\Feriados;
 use DateTimeInterface;
 
 /**
- * Business days in Brazil: Monday to Friday, except the national holidays, the state holidays
- * of $uf and, with $optional, the federal optional days off (pontos facultativos). Dates are
- * calendar dates (Y-m-d), years 1950 to 9999.
+ * Dias úteis no Brasil: de segunda a sexta, exceto os feriados nacionais, os feriados
+ * estaduais de $uf e, com $optional, os pontos facultativos federais. As datas são datas de
+ * calendário (Y-m-d), anos de 1950 a 9999.
+ *
+ * Funções estáticas que espelham as do TypeScript:
+ *
+ * | PHP                                                       | TypeScript                                       |
+ * | --------------------------------------------------------- | ------------------------------------------------ |
+ * | `DiasUteis::isBusinessDay($date, $uf, $optional)`         | `isBusinessDay(date, { uf, optional })`          |
+ * | `DiasUteis::addBusinessDays($date, $n, $uf, $optional)`   | `addBusinessDays(date, n, { uf, optional })`     |
+ * | `DiasUteis::businessDaysBetween($a, $b, $uf, $optional)`  | `businessDaysBetween(a, b, { uf, optional })`    |
+ * | `DiasUteis::nextBusinessDay($date, $uf, $optional)`       | `nextBusinessDay(date, { uf, optional })`        |
+ *
+ * @api
  */
 final class DiasUteis
 {
-    /** True when $date (a Y-m-d string or a DateTimeInterface) is a business day. */
+    /** True quando $date (uma string Y-m-d ou um DateTimeInterface) é dia útil. */
     public static function isBusinessDay(string|DateTimeInterface $date, ?string $uf = null, bool $optional = false): bool
     {
         return self::isOpen(Dates::toDayNumber($date), $uf, $optional);
     }
 
     /**
-     * The date $amount business days after $date (before it when $amount is negative); $date
-     * itself is never counted, so $amount 0 returns $date unchanged.
+     * A data $amount dias úteis depois de $date (antes dela quando $amount é negativo); a própria
+     * $date nunca é contada, então $amount 0 devolve $date sem alteração.
      */
     public static function addBusinessDays(
         string|DateTimeInterface $date,
@@ -43,9 +54,9 @@ final class DiasUteis
     }
 
     /**
-     * Business days from $start to $end: walks from $start towards $end and counts the business
-     * days it steps on, leaving $start out and counting $end. The count is negative when $end
-     * comes before $start. So businessDaysBetween($d, addBusinessDays($d, $n)) is $n for any $n.
+     * Dias úteis de $start a $end: anda de $start em direção a $end e conta os dias úteis em que
+     * pisa, deixando $start de fora e contando $end. A contagem é negativa quando $end vem antes
+     * de $start. Assim, businessDaysBetween($d, addBusinessDays($d, $n)) é $n para qualquer $n.
      */
     public static function businessDaysBetween(
         string|DateTimeInterface $start,
@@ -67,7 +78,7 @@ final class DiasUteis
         return $count;
     }
 
-    /** The first business day after $date (the date itself is not included). */
+    /** O primeiro dia útil depois de $date (a própria data não entra). */
     public static function nextBusinessDay(string|DateTimeInterface $date, ?string $uf = null, bool $optional = false): string
     {
         return self::addBusinessDays($date, 1, $uf, $optional);
