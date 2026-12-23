@@ -5,21 +5,22 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * Metadata extracted from a valid document, offline, from the number itself.
+ * Metadados extraídos de um documento válido, offline, a partir do próprio número.
  *
- * <p>Every component may be {@code null}, and only the ones meaningful to a given document carry a
- * value ({@code uf} for CPF, {@code isMatriz} and {@code isAlphanumeric} for CNPJ, {@code type} for
- * CNS and so on). The components mirror the TypeScript {@code DocumentMeta}, the PHP {@code
- * DocumentMeta} and the Python {@code DocumentMeta}; {@link #toMap()} gives the camelCase keys the
- * other languages (and {@code spec/}) use. Build one with {@link #builder()}.
+ * <p>Todo componente pode ser {@code null}, e só os que fazem sentido para cada documento trazem
+ * valor ({@code uf} no CPF, {@code isMatriz} e {@code isAlphanumeric} no CNPJ, {@code type} no CNS
+ * e assim por diante). Os componentes espelham o {@code DocumentMeta} de TypeScript, PHP e Python;
+ * {@link #toMap()} dá as chaves em camelCase que as outras linguagens (e o {@code spec/}) usam.
+ * Crie um com {@link #builder()}.
  *
- * @param uf federative unit (state), e.g. {@code "SP"} (CPF fiscal region, IE)
- * @param type document subtype, e.g. CNS {@code "definitive"} or {@code "provisional"}
- * @param brand card brand inferred from the BIN (best-effort), e.g. {@code "visa"}
- * @param keyType PIX key type, e.g. {@code "cpf"}, {@code "cnpj"}, {@code "email"}
- * @param isMatriz CNPJ: whether it is a headquarters (matriz) rather than a branch
- * @param isAlphanumeric CNPJ: whether the number uses the alphanumeric format
- * @param pattern plate layout, e.g. {@code "mercosul"} or {@code "old"}
+ * @param uf unidade federativa (estado), por exemplo {@code "SP"} (região fiscal do CPF, IE)
+ * @param type subtipo do documento, por exemplo {@code "definitive"} ou {@code "provisional"} no
+ *     CNS
+ * @param brand bandeira do cartão inferida pelo BIN (melhor esforço), por exemplo {@code "visa"}
+ * @param keyType tipo da chave PIX, por exemplo {@code "cpf"}, {@code "cnpj"}, {@code "email"}
+ * @param isMatriz CNPJ: se é matriz e não filial
+ * @param isAlphanumeric CNPJ: se o número usa o formato alfanumérico
+ * @param pattern layout da placa, por exemplo {@code "mercosul"} ou {@code "old"}
  */
 public record DocumentMeta(
         String uf,
@@ -31,20 +32,20 @@ public record DocumentMeta(
         String pattern) {
 
     /**
-     * Starts a {@link DocumentMeta} with every component {@code null}.
+     * Começa um {@link DocumentMeta} com todos os componentes {@code null}.
      *
-     * @return a new builder
+     * @return um novo builder
      */
     public static Builder builder() {
         return new Builder();
     }
 
     /**
-     * Every component, under the camelCase key the TypeScript object and {@code spec/} use, in
-     * declaration order. Absent components map to {@code null}.
+     * Todos os componentes, sob a chave em camelCase que o objeto de TypeScript e o {@code spec/}
+     * usam, na ordem de declaração. Componentes ausentes ficam com {@code null}.
      *
-     * @return an unmodifiable map from {@code "uf"}, {@code "type"}, {@code "brand"}, {@code
-     *     "keyType"}, {@code "isMatriz"}, {@code "isAlphanumeric"} and {@code "pattern"}
+     * @return um mapa imutável com as chaves {@code "uf"}, {@code "type"}, {@code "brand"}, {@code
+     *     "keyType"}, {@code "isMatriz"}, {@code "isAlphanumeric"} e {@code "pattern"}
      */
     public Map<String, Object> toMap() {
         Map<String, Object> map = new LinkedHashMap<>();
@@ -58,7 +59,7 @@ public record DocumentMeta(
         return Collections.unmodifiableMap(map);
     }
 
-    /** Builds a {@link DocumentMeta}, leaving every component not set {@code null}. */
+    /** Monta um {@link DocumentMeta}, deixando {@code null} todo componente não definido. */
     public static final class Builder {
         private String uf;
         private String type;
@@ -71,10 +72,10 @@ public record DocumentMeta(
         private Builder() {}
 
         /**
-         * Sets {@link DocumentMeta#uf()}.
+         * Define {@link DocumentMeta#uf()}.
          *
-         * @param uf the federative unit or fiscal region
-         * @return this builder
+         * @param uf a unidade federativa ou a região fiscal
+         * @return este builder
          */
         public Builder uf(String uf) {
             this.uf = uf;
@@ -82,10 +83,10 @@ public record DocumentMeta(
         }
 
         /**
-         * Sets {@link DocumentMeta#type()}.
+         * Define {@link DocumentMeta#type()}.
          *
-         * @param type the document subtype
-         * @return this builder
+         * @param type o subtipo do documento
+         * @return este builder
          */
         public Builder type(String type) {
             this.type = type;
@@ -93,10 +94,10 @@ public record DocumentMeta(
         }
 
         /**
-         * Sets {@link DocumentMeta#brand()}.
+         * Define {@link DocumentMeta#brand()}.
          *
-         * @param brand the card brand
-         * @return this builder
+         * @param brand a bandeira do cartão
+         * @return este builder
          */
         public Builder brand(String brand) {
             this.brand = brand;
@@ -104,10 +105,10 @@ public record DocumentMeta(
         }
 
         /**
-         * Sets {@link DocumentMeta#keyType()}.
+         * Define {@link DocumentMeta#keyType()}.
          *
-         * @param keyType the PIX key type
-         * @return this builder
+         * @param keyType o tipo da chave PIX
+         * @return este builder
          */
         public Builder keyType(String keyType) {
             this.keyType = keyType;
@@ -115,10 +116,10 @@ public record DocumentMeta(
         }
 
         /**
-         * Sets {@link DocumentMeta#isMatriz()}.
+         * Define {@link DocumentMeta#isMatriz()}.
          *
-         * @param isMatriz whether the CNPJ is a headquarters
-         * @return this builder
+         * @param isMatriz se o CNPJ é de matriz
+         * @return este builder
          */
         public Builder isMatriz(Boolean isMatriz) {
             this.isMatriz = isMatriz;
@@ -126,10 +127,10 @@ public record DocumentMeta(
         }
 
         /**
-         * Sets {@link DocumentMeta#isAlphanumeric()}.
+         * Define {@link DocumentMeta#isAlphanumeric()}.
          *
-         * @param isAlphanumeric whether the CNPJ uses the alphanumeric format
-         * @return this builder
+         * @param isAlphanumeric se o CNPJ usa o formato alfanumérico
+         * @return este builder
          */
         public Builder isAlphanumeric(Boolean isAlphanumeric) {
             this.isAlphanumeric = isAlphanumeric;
@@ -137,10 +138,10 @@ public record DocumentMeta(
         }
 
         /**
-         * Sets {@link DocumentMeta#pattern()}.
+         * Define {@link DocumentMeta#pattern()}.
          *
-         * @param pattern the plate layout
-         * @return this builder
+         * @param pattern o layout da placa
+         * @return este builder
          */
         public Builder pattern(String pattern) {
             this.pattern = pattern;
@@ -148,9 +149,9 @@ public record DocumentMeta(
         }
 
         /**
-         * Builds the metadata.
+         * Monta os metadados.
          *
-         * @return a new {@link DocumentMeta} with the components set so far
+         * @return um novo {@link DocumentMeta} com os componentes definidos até aqui
          */
         public DocumentMeta build() {
             return new DocumentMeta(uf, type, brand, keyType, isMatriz, isAlphanumeric, pattern);

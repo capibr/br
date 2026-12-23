@@ -1,71 +1,71 @@
 package io.github.capibr.core;
 
 /**
- * Contract for document validators.
+ * Contrato dos validadores de documentos.
  *
- * <p>Rich validation, a boolean shortcut, throwing validation, format-agnostic allow and deny
- * lists, and access to the raw input. {@link AbstractValidatableDocument} is the default
- * implementation every Capibr document package extends.
+ * <p>Validação completa, um atalho booleano, validação que lança exceção, listas de permissão e de
+ * bloqueio independentes do formato e acesso à entrada bruta. {@link AbstractValidatableDocument} é
+ * a implementação padrão que todo pacote de documento da Capibr estende.
  */
 public interface ValidatableDocument {
     /**
-     * Validates the current value and returns a rich result.
+     * Valida o valor atual e devolve o resultado completo.
      *
-     * @return the result, never {@code null}
+     * @return o resultado, nunca {@code null}
      */
     ValidationResult validate();
 
     /**
-     * Boolean shortcut for {@link #validate()}.
+     * Atalho booleano de {@link #validate()}.
      *
-     * @return {@code true} when valid
+     * @return {@code true} quando válido
      */
     boolean isValid();
 
     /**
-     * Validates or throws.
+     * Valida ou lança exceção.
      *
-     * @throws ValidationException carrying the reason, when the value is not valid
+     * @throws ValidationException com o motivo, quando o valor não é válido
      */
     void validateOrFail();
 
     /**
-     * Force-rejects the given values regardless of checksum (format-agnostic). Replaces the list
-     * set before; {@code null} entries are ignored.
+     * Rejeita à força os valores dados, seja qual for o dígito verificador (independe do formato).
+     * Substitui a lista definida antes; entradas {@code null} são ignoradas.
      *
-     * @param values the values to reject, masked or not
-     * @return this document
+     * @param values os valores a rejeitar, com ou sem máscara
+     * @return este documento
      */
     ValidatableDocument denyList(Iterable<String> values);
 
     /**
-     * Force-accepts the given values regardless of checksum (format-agnostic). Replaces the list
-     * set before; {@code null} entries are ignored.
+     * Aceita à força os valores dados, seja qual for o dígito verificador (independe do formato).
+     * Substitui a lista definida antes; entradas {@code null} são ignoradas.
      *
-     * @param values the values to accept, masked or not
-     * @return this document
+     * @param values os valores a aceitar, com ou sem máscara
+     * @return este documento
      */
     ValidatableDocument allowList(Iterable<String> values);
 
     /**
-     * Returns the raw (as provided) input value.
+     * Devolve a entrada bruta, como foi informada.
      *
-     * @return the input, or {@code ""} when it was {@code null}
+     * @return a entrada, ou {@code ""} quando ela era {@code null}
      */
     String raw();
 
     /**
-     * Returns the canonical, unformatted value (all mask characters removed).
+     * Devolve o valor canônico, sem formatação (sem nenhum caractere de máscara).
      *
-     * @return the stripped value
+     * @return o valor limpo
      */
     String strip();
 
     /**
-     * Returns the value with its canonical mask applied (best-effort). Presentation helper, does
-     * not validate: a value that does not fit the mask is returned stripped.
+     * Devolve o valor com a máscara canônica aplicada (melhor esforço). Auxiliar de apresentação,
+     * não valida: um valor que não cabe na máscara é devolvido limpo.
      *
-     * @return the formatted value
+     * @return o valor formatado
      */
     String format();
 }

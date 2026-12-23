@@ -6,12 +6,12 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Base implementation for document validators.
+ * Implementação base dos validadores de documentos.
  *
- * <p>Subclasses implement {@link #doValidate()} with document-specific logic, returning an empty
- * {@link Optional} when valid or the {@link ReasonCode} that applies otherwise. This class owns the
- * allow and deny lists, metadata assembly and the validate / isValid / validateOrFail flow. Each
- * Capibr document package extends it, as in TypeScript, PHP and Python.
+ * <p>As subclasses implementam {@link #doValidate()} com a regra do documento, devolvendo um {@link
+ * Optional} vazio quando o valor é válido ou o {@link ReasonCode} que se aplica. Esta classe cuida
+ * das listas de permissão e de bloqueio, da montagem dos metadados e do fluxo de validate / isValid
+ * / validateOrFail. Todo pacote de documento da Capibr a estende, como em TypeScript, PHP e Python.
  */
 public abstract class AbstractValidatableDocument implements ValidatableDocument {
     private final boolean present;
@@ -20,11 +20,11 @@ public abstract class AbstractValidatableDocument implements ValidatableDocument
     private List<String> allowList = List.of();
 
     /**
-     * Keeps {@code value} as typed.
+     * Guarda {@code value} como foi digitado.
      *
-     * @param value the document as typed; {@code null} is kept as an empty raw value and always
-     *     reported as {@code invalid_format} instead of throwing, as the other languages do with a
-     *     value that is not a string
+     * @param value o documento como digitado; {@code null} vira um valor bruto vazio e é sempre
+     *     informado como {@code invalid_format}, sem lançar exceção, como as outras linguagens
+     *     fazem com um valor que não é string
      */
     protected AbstractValidatableDocument(String value) {
         this.present = value != null;
@@ -44,8 +44,8 @@ public abstract class AbstractValidatableDocument implements ValidatableDocument
     /**
      * {@inheritDoc}
      *
-     * <p>Delegates to {@link #mask(String)}, which returns the stripped value unchanged when it
-     * does not fit the mask.
+     * <p>Delega a {@link #mask(String)}, que devolve o valor limpo sem alteração quando ele não
+     * cabe na máscara.
      */
     @Override
     public String format() {
@@ -59,10 +59,10 @@ public abstract class AbstractValidatableDocument implements ValidatableDocument
     }
 
     /**
-     * Varargs form of {@link #denyList(Iterable)}.
+     * Forma varargs de {@link #denyList(Iterable)}.
      *
-     * @param values the values to reject, masked or not
-     * @return this document
+     * @param values os valores a rejeitar, com ou sem máscara
+     * @return este documento
      */
     public AbstractValidatableDocument denyList(String... values) {
         return denyList(Arrays.asList(values));
@@ -75,10 +75,10 @@ public abstract class AbstractValidatableDocument implements ValidatableDocument
     }
 
     /**
-     * Varargs form of {@link #allowList(Iterable)}.
+     * Forma varargs de {@link #allowList(Iterable)}.
      *
-     * @param values the values to accept, masked or not
-     * @return this document
+     * @param values os valores a aceitar, com ou sem máscara
+     * @return este documento
      */
     public AbstractValidatableDocument allowList(String... values) {
         return allowList(Arrays.asList(values));
@@ -88,14 +88,14 @@ public abstract class AbstractValidatableDocument implements ValidatableDocument
     public ValidationResult validate() {
         String normalized = sanitize(raw);
 
-        // A null value is never a document, whatever the lists say.
+        // Um valor nulo nunca é documento, digam o que disserem as listas.
         if (!present) {
             return ValidationResult.failure(ReasonCode.INVALID_FORMAT, normalized);
         }
 
-        // The allow list wins over everything, including the checksum. The value was
-        // force-accepted by the caller, not proven to be a well-formed document, so no
-        // metadata is extracted (extractMeta() assumes a validated shape).
+        // A lista de permissão vence tudo, inclusive o dígito verificador. O valor foi aceito à
+        // força por quem chamou, não provado como documento bem formado, então nenhum metadado é
+        // extraído (extractMeta() supõe um formato já validado).
         if (allowList.contains(normalized)) {
             return ValidationResult.success(normalized);
         }
@@ -126,41 +126,41 @@ public abstract class AbstractValidatableDocument implements ValidatableDocument
     }
 
     /**
-     * Document-specific validation, run after the lists.
+     * Validação própria do documento, executada depois das listas.
      *
-     * @return empty when valid, otherwise the reason that applies (respecting the {@link
-     *     ReasonCode} precedence order)
+     * @return vazio quando válido; caso contrário, o motivo que se aplica (respeitando a ordem de
+     *     precedência de {@link ReasonCode})
      */
     protected abstract Optional<ReasonCode> doValidate();
 
     /**
-     * Short identifier of the document type, used in exceptions ({@code "cpf"}, {@code "cnpj"}).
-     * Must match the TypeScript, PHP and Python counterparts.
+     * Identificador curto do tipo de documento, usado nas exceções ({@code "cpf"}, {@code "cnpj"}).
+     * Deve coincidir com o de TypeScript, PHP e Python.
      *
-     * @return the identifier
+     * @return o identificador
      */
     protected abstract String documentName();
 
     /**
-     * Extracts metadata from a valid, normalized value. Default: no metadata.
+     * Extrai metadados de um valor válido e normalizado. Padrão: nenhum metadado.
      *
-     * @param normalized the sanitized value, already validated
-     * @return the metadata, or {@code null}
+     * @param normalized o valor limpo, já validado
+     * @return os metadados, ou {@code null}
      */
     protected DocumentMeta extractMeta(String normalized) {
         return null;
     }
 
     /**
-     * Normalizes a value for comparison and validation.
+     * Normaliza um valor para comparação e validação.
      *
-     * <p>Default: removes every character that is not an ASCII digit ({@code 0} to {@code 9}).
-     * {@link Character#isDigit(char)} would keep other digits (Arabic-Indic, full-width), which
-     * TypeScript and PHP remove. Validators whose format keeps letters (alphanumeric CNPJ, Mercosul
-     * plate) override this.
+     * <p>Padrão: remove todo caractere que não seja dígito ASCII ({@code 0} a {@code 9}). {@link
+     * Character#isDigit(char)} manteria outros dígitos (arábico-índicos, de largura total), que
+     * TypeScript e PHP removem. Os validadores cujo formato mantém letras (CNPJ alfanumérico, placa
+     * Mercosul) sobrescrevem este método.
      *
-     * @param value the value to normalize
-     * @return the normalized value
+     * @param value o valor a normalizar
+     * @return o valor normalizado
      */
     protected String sanitize(String value) {
         StringBuilder out = new StringBuilder(value.length());
@@ -174,19 +174,19 @@ public abstract class AbstractValidatableDocument implements ValidatableDocument
     }
 
     /**
-     * Applies the document's canonical mask to an already-stripped value.
+     * Aplica a máscara canônica do documento a um valor já limpo.
      *
-     * <p>Default: no mask. Validators with a mask override this and must return the input unchanged
-     * when it does not fit the mask (best-effort).
+     * <p>Padrão: sem máscara. Os validadores com máscara sobrescrevem este método e devem devolver
+     * a entrada sem alteração quando ela não cabe na máscara (melhor esforço).
      *
-     * @param stripped the sanitized value
-     * @return the masked value, or {@code stripped} when it does not fit
+     * @param stripped o valor limpo
+     * @return o valor com máscara, ou {@code stripped} quando não cabe
      */
     protected String mask(String stripped) {
         return stripped;
     }
 
-    /** Sanitizes each non-null entry, so the lists compare format-agnostically. */
+    /** Limpa cada entrada não nula, para que as listas comparem sem depender do formato. */
     private List<String> copy(Iterable<String> values) {
         List<String> out = new ArrayList<>();
         for (String value : values) {

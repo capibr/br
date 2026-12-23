@@ -22,7 +22,7 @@ class RandomSourceTest {
         RandomSource.useSource(null);
     }
 
-    /** A source that returns {@code numbers} in order and records the ranges asked for. */
+    /** Uma fonte que devolve {@code numbers} em ordem e registra os intervalos pedidos. */
     private static List<int[]> draw(int... numbers) {
         List<int[]> calls = new ArrayList<>();
         RandomSource.useSource((min, max) -> {
@@ -173,7 +173,7 @@ class RandomSourceTest {
         assertEquals(3, source.applyAsInt(3, 7));
         assertEquals(5, source.applyAsInt(3, 7));
         assertEquals(7, source.applyAsInt(3, 7));
-        // max - min + 1 is computed without int overflow, as JavaScript numbers do.
+        // max - min + 1 é calculado sem estouro de int, como fazem os números de JavaScript.
         assertEquals(0, source.applyAsInt(Integer.MIN_VALUE, Integer.MAX_VALUE));
         assertEquals(-5, source.applyAsInt(-6, -3));
     }
