@@ -1,4 +1,4 @@
-"""Calendar dates of the generators."""
+"""As datas do calendário dos geradores."""
 
 from __future__ import annotations
 
@@ -7,23 +7,23 @@ import re
 import time
 
 EPOCH = datetime.date(1970, 1, 1)
-"""Day 0 of the UTC clock."""
+"""O dia 0 do relógio UTC."""
 
 ISO_DATE = re.compile("([0-9]{4})-([0-9]{2})-([0-9]{2})")
-"""A calendar date as ``YYYY-MM-DD``."""
+"""Uma data do calendário como ``YYYY-MM-DD``."""
 
 
 def today() -> datetime.date:
-    """Today, in UTC."""
+    """Hoje, em UTC."""
     days, _seconds = divmod(int(time.time()), 86400)
     return EPOCH + datetime.timedelta(days=days)
 
 
 def parse_date(value: datetime.date | str) -> datetime.date:
-    """Reads the reference date: a ``YYYY-MM-DD`` string or a ``datetime.date``, from 1900 on.
+    """Lê a data de referência: um texto ``YYYY-MM-DD`` ou um ``datetime.date``, de 1900 em diante.
 
-    A ``datetime`` is read as its calendar date. Raises :class:`ValueError` for anything
-    else (another shape, a day that does not exist, a year before 1900).
+    Um ``datetime`` vale pela sua data. Lança :class:`ValueError` para qualquer outra
+    coisa (outro formato, um dia que não existe, um ano antes de 1900).
     """
     if isinstance(value, datetime.date):
         day: datetime.date | None = datetime.date(value.year, value.month, value.day)
@@ -37,7 +37,7 @@ def parse_date(value: datetime.date | str) -> datetime.date:
 
 
 def minus_years(day: datetime.date, years: int) -> datetime.date:
-    """The same month and day ``years`` years earlier; 29 February becomes the 28th when needed."""
+    """O mesmo mês e dia ``years`` anos antes; 29 de fevereiro vira 28 quando preciso."""
     year = day.year - years
     try:
         return day.replace(year=year)
@@ -46,7 +46,7 @@ def minus_years(day: datetime.date, years: int) -> datetime.date:
 
 
 def _read_iso(value: object) -> datetime.date | None:
-    """The calendar date of a ``YYYY-MM-DD`` string, or None."""
+    """A data do calendário de um texto ``YYYY-MM-DD``, ou None."""
     match = ISO_DATE.fullmatch(value) if isinstance(value, str) else None
     if match is None:
         return None

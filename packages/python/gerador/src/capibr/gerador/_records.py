@@ -1,4 +1,4 @@
-"""The records the generators return."""
+"""Os registros que os geradores devolvem."""
 
 from __future__ import annotations
 
@@ -9,59 +9,59 @@ from typing import Literal
 from capibr.cartao import CardBrand
 
 Sex = Literal["F", "M"]
-"""Sex of a generated person: ``F`` (feminino) or ``M`` (masculino)."""
+"""Sexo da pessoa gerada: ``F`` (feminino) ou ``M`` (masculino)."""
 
 PessoaPixType = Literal["cpf", "email", "phone", "evp"]
-"""Kinds of PIX key a generated person can get (a person has no CNPJ)."""
+"""Os tipos de chave PIX que uma pessoa gerada pode receber (pessoa não tem CNPJ)."""
 
 
 @dataclass(frozen=True)
 class PixKey:
-    """A PIX key of a generated person."""
+    """Uma chave PIX de uma pessoa gerada."""
 
     type: PessoaPixType
     key: str
-    """The key as PIX takes it, unmasked (a phone key is ``+55`` and the number)."""
+    """A chave como o PIX a aceita, sem máscara (a chave de telefone é ``+55`` e o número)."""
 
     def to_dict(self) -> dict[str, str]:
-        """The fields as plain data, shaped like the TypeScript object."""
+        """Os campos como dados simples, no formato do objeto TypeScript."""
         return {"type": self.type, "key": self.key}
 
 
 @dataclass(frozen=True)
 class Pessoa:
-    """A fake person whose documents agree with each other and with the state.
+    """Uma pessoa fictícia cujos documentos concordam entre si e com o estado.
 
-    Mirrors the TypeScript ``Pessoa`` and the PHP class of the same name; :meth:`to_dict`
-    gives the camelCase keys (and the date as ``YYYY-MM-DD``) the other languages use.
+    Espelha o ``Pessoa`` do TypeScript e a classe de mesmo nome do PHP; :meth:`to_dict` dá
+    as chaves em camelCase (e a data como ``YYYY-MM-DD``) das outras linguagens.
     """
 
     name: str
     sex: Sex
     birth_date: datetime.date
     age: int
-    """Age in whole years on the reference date."""
+    """Idade em anos completos na data de referência."""
     cpf: str
     rg: str
-    """Shape of an RG only: no state publishes a check digit that could be confirmed."""
+    """Só o formato de um RG: nenhum estado publica um dígito verificador que se possa confirmar."""
     cnh: str
     titulo_eleitor: str
-    """Carries the code of ``uf`` in positions 9 and 10."""
+    """Traz o código de ``uf`` nas posições 9 e 10."""
     pis: str
     cns: str
     uf: str
     cep: str
-    """Inside the CEP ranges of ``uf``."""
+    """Dentro das faixas de CEP de ``uf``."""
     phone: str
-    """Landline with an area code of ``uf``."""
+    """Telefone fixo com um DDD de ``uf``."""
     mobile: str
-    """Mobile with the same area code."""
+    """Celular com o mesmo DDD."""
     email: str
-    """Built from the name, on a domain reserved for tests (``example.com``, ``.net``, ``.org``)."""
+    """Montado do nome, num domínio reservado para testes (``example.com``, ``.net``, ``.org``)."""
     pix: PixKey | None
 
     def to_dict(self) -> dict[str, object]:
-        """The fields as plain data, shaped like the TypeScript object."""
+        """Os campos como dados simples, no formato do objeto TypeScript."""
         return {
             "name": self.name,
             "sex": self.sex,
@@ -84,7 +84,7 @@ class Pessoa:
 
 @dataclass(frozen=True)
 class Empresa:
-    """A fake company whose documents agree with each other and with the state."""
+    """Uma empresa fictícia cujos documentos concordam entre si e com o estado."""
 
     legal_name: str
     """Razão social."""
@@ -92,17 +92,17 @@ class Empresa:
     """Nome fantasia."""
     cnpj: str
     ie: str
-    """Inscrição Estadual valid for ``uf``, unmasked."""
+    """Inscrição Estadual válida para ``uf``, sem máscara."""
     uf: str
     opening_date: datetime.date
-    """From 30 days to about 40 years before the reference date."""
+    """De 30 dias a cerca de 40 anos antes da data de referência."""
     cep: str
     phone: str
     email: str
-    """On a subdomain of ``example.com``, reserved for tests."""
+    """Num subdomínio de ``example.com``, reservado para testes."""
 
     def to_dict(self) -> dict[str, str]:
-        """The fields as plain data, shaped like the TypeScript object."""
+        """Os campos como dados simples, no formato do objeto TypeScript."""
         return {
             "legalName": self.legal_name,
             "tradeName": self.trade_name,
@@ -118,27 +118,27 @@ class Empresa:
 
 @dataclass(frozen=True)
 class Veiculo:
-    """A fake vehicle."""
+    """Um veículo fictício."""
 
     placa: str
     renavam: str
     model_year: int
-    """From 20 years before the reference year to the year after it."""
+    """De 20 anos antes do ano de referência até o ano seguinte a ele."""
 
     def to_dict(self) -> dict[str, str | int]:
-        """The fields as plain data, shaped like the TypeScript object."""
+        """Os campos como dados simples, no formato do objeto TypeScript."""
         return {"placa": self.placa, "renavam": self.renavam, "modelYear": self.model_year}
 
 
 @dataclass(frozen=True)
 class CartaoTeste:
-    """A fake payment card, for tests only: it passes Luhn but no issuer ever made it."""
+    """Um cartão de pagamento fictício, só para testes: passa no Luhn, mas nenhum emissor o fez."""
 
     number: str
     brand: CardBrand
     expiry: str
-    """``MM/YY``, one to eight years after the reference date."""
+    """``MM/YY``, de um a oito anos depois da data de referência."""
 
     def to_dict(self) -> dict[str, str]:
-        """The fields as plain data, shaped like the TypeScript object."""
+        """Os campos como dados simples, no formato do objeto TypeScript."""
         return {"number": self.number, "brand": self.brand, "expiry": self.expiry}

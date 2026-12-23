@@ -1,11 +1,12 @@
-"""Data tables of the generator (internal).
+"""As tabelas de dados do gerador (interno).
 
-The same tables live in the TypeScript ``tables.ts``, the PHP ``Tables.php`` and in
-``spec/gerador.json`` (``tables``), and the parity tests of every language compare them,
-since a seeded draw only gives the same result in every language when the lists match.
+As mesmas tabelas estão no ``tables.ts`` do TypeScript, no ``Tables.php`` do PHP e em
+``spec/gerador.json`` (``tables``), e os testes de paridade de toda linguagem as
+comparam, já que um sorteio com semente só dá o mesmo resultado em toda linguagem quando
+as listas são iguais.
 
-The names are a short list of common Brazilian names chosen for test data: they are
-illustrative, not statistics, and carry no frequency.
+Os nomes são uma lista curta de nomes brasileiros comuns escolhidos para dados de teste:
+servem de ilustração, não são estatística e não trazem frequência.
 """
 
 from __future__ import annotations
@@ -14,7 +15,7 @@ from typing import NamedTuple
 
 
 class Activity(NamedTuple):
-    """A line of business: its words in the razão social and in the nome fantasia."""
+    """Um ramo de atividade: as suas palavras na razão social e no nome fantasia."""
 
     legal: str
     trade: str
@@ -49,7 +50,7 @@ UFS: tuple[str, ...] = (
     "SP",
     "TO",
 )
-"""The 27 federative units, in alphabetical order (the order of a random draw)."""
+"""As 27 unidades federativas, em ordem alfabética (a ordem de um sorteio)."""
 
 FIRST_NAMES: dict[str, tuple[str, ...]] = {
     "F": (
@@ -137,7 +138,7 @@ FIRST_NAMES: dict[str, tuple[str, ...]] = {
         "Samuel",
     ),
 }
-"""First names by sex."""
+"""Prenomes por sexo."""
 
 SURNAMES: tuple[str, ...] = (
     "Silva",
@@ -181,7 +182,7 @@ SURNAMES: tuple[str, ...] = (
     "Pinto",
     "Campos",
 )
-"""Surnames."""
+"""Sobrenomes."""
 
 ACTIVITIES: tuple[Activity, ...] = (
     Activity("Comércio de Alimentos", "Alimentos"),
@@ -201,7 +202,7 @@ ACTIVITIES: tuple[Activity, ...] = (
     Activity("Comércio de Peças Automotivas", "Autopeças"),
     Activity("Gráfica e Editora", "Gráfica"),
 )
-"""Lines of business of a company."""
+"""Ramos de atividade de uma empresa."""
 
 COMPANY_SUFFIXES: tuple[str, ...] = (
     "Ltda",
@@ -209,7 +210,7 @@ COMPANY_SUFFIXES: tuple[str, ...] = (
     "Ltda ME",
     "Ltda EPP",
 )
-"""Endings of a razão social."""
+"""Terminações de uma razão social."""
 
 CEP_RANGES: dict[str, tuple[tuple[int, int], ...]] = {
     "AC": ((69900, 69999),),
@@ -249,7 +250,7 @@ CEP_RANGES: dict[str, tuple[tuple[int, int], ...]] = {
     "SP": ((1000, 19999),),
     "TO": ((77000, 77999),),
 }
-"""The five-digit CEP prefixes of each state, as inclusive ranges (Correios)."""
+"""Os prefixos de CEP de cinco dígitos de cada estado, em faixas fechadas (Correios)."""
 
 TITULO_UF_CODES: dict[str, str] = {
     "SP": "01",
@@ -280,9 +281,10 @@ TITULO_UF_CODES: dict[str, str] = {
     "RR": "26",
     "TO": "27",
 }
-"""The state code that the título de eleitor carries in positions 9 and 10.
+"""O código do estado que o título de eleitor traz nas posições 9 e 10.
 
-Resolução TSE nº 23.659/2021; 28 is ZZ, voters abroad, which a person of a state never gets.
+Resolução TSE nº 23.659/2021; 28 é ZZ, eleitores no exterior, que uma pessoa de um estado
+nunca recebe.
 """
 
 EMAIL_DOMAINS: tuple[str, ...] = (
@@ -290,7 +292,7 @@ EMAIL_DOMAINS: tuple[str, ...] = (
     "example.net",
     "example.org",
 )
-"""Domains reserved for documentation and tests (RFC 2606): no mail ever reaches a person."""
+"""Domínios reservados para documentação e testes (RFC 2606): nenhum e-mail chega a uma pessoa."""
 
 FOLD: dict[str, str] = {
     "á": "a",
@@ -305,4 +307,4 @@ FOLD: dict[str, str] = {
     "ú": "u",
     "ç": "c",
 }
-"""Accented letters of the tables above and their ASCII letter, for e-mail addresses."""
+"""As letras acentuadas das tabelas acima e a sua letra ASCII, para endereços de e-mail."""

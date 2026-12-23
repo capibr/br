@@ -1,10 +1,9 @@
-"""Seeded draws.
+"""Sorteios com semente.
 
-Every generator of the Capibr packages draws through ``random_int()`` of ``capibr.core``,
-whose source :func:`with_seed` replaces with the Mulberry32 sequence of the seed, turned
-into a number the same way as the TypeScript ``randomInt()`` and the PHP
-``Random::randomInt()``: one seed gives the same draws, and the same data, in every
-language.
+Todo gerador dos pacotes da Capibr sorteia por ``random_int()`` de ``capibr.core``, cuja
+fonte :func:`with_seed` troca pela sequência Mulberry32 da semente, convertida em número
+do mesmo jeito que o ``randomInt()`` do TypeScript e o ``Random::randomInt()`` do PHP:
+uma semente dá os mesmos sorteios, e os mesmos dados, em toda linguagem.
 """
 
 from __future__ import annotations
@@ -18,16 +17,16 @@ from capibr.core import RandomSource, use_source
 _T = TypeVar("_T")
 
 MAX_SEED = 9_007_199_254_740_991
-"""The largest seed (2^53 - 1): beyond it, a JavaScript number loses digits."""
+"""A maior semente (2^53 - 1): acima dela, um número do JavaScript perde dígitos."""
 
 _current: list[RandomSource | None] = [None]
-"""The source of the :func:`with_seed` call running now, restored when a nested one ends."""
+"""A fonte da chamada de :func:`with_seed` em andamento, restaurada quando uma aninhada termina."""
 
 
 def sequence(seed: int) -> Callable[[], int]:
-    """Mulberry32: the function that yields the next unsigned 32-bit number of ``seed``'s sequence.
+    """Mulberry32: a função que dá o próximo número de 32 bits sem sinal da sequência de ``seed``.
 
-    The seed is taken modulo 2^32, as JavaScript's ``seed >>> 0`` does.
+    A semente é tomada módulo 2^32, como faz o ``seed >>> 0`` do JavaScript.
     """
     state = seed & 0xFFFFFFFF
 
@@ -42,9 +41,9 @@ def sequence(seed: int) -> Callable[[], int]:
 
 
 def check_seed(seed: object) -> int:
-    """``seed`` when it is an ``int`` within ±(2^53 - 1), the range every language holds exactly.
+    """``seed`` quando é um ``int`` dentro de ±(2^53 - 1), a faixa que toda linguagem guarda exata.
 
-    Raises :class:`ValueError` otherwise.
+    Senão, lança :class:`ValueError`.
     """
     if not isinstance(seed, int) or isinstance(seed, bool) or abs(seed) > MAX_SEED:
         raise ValueError(f"gerador: the seed must be an integer from -{MAX_SEED} to {MAX_SEED}")
@@ -52,18 +51,18 @@ def check_seed(seed: object) -> int:
 
 
 def with_seed(seed: int, fn: Callable[[], _T]) -> _T:
-    """Runs ``fn`` with every draw of the Capibr generators taken from the sequence of ``seed``.
+    """Roda ``fn`` com todo sorteio dos geradores da Capibr tirado da sequência de ``seed``.
 
-    The same seed gives the same data, in Python, TypeScript and PHP. The source of
-    ``capibr.core`` is replaced while ``fn`` runs and restored afterwards, even when ``fn``
-    raises (a nested call restores the source of the call around it). Raises
-    :class:`ValueError` when ``seed`` is not an integer within ±(2^53 - 1).
+    A mesma semente dá os mesmos dados em Python, TypeScript e PHP. A fonte de
+    ``capibr.core`` é trocada enquanto ``fn`` roda e restaurada depois, mesmo quando ``fn``
+    lança exceção (uma chamada aninhada restaura a fonte da chamada que a envolve). Lança
+    :class:`ValueError` quando ``seed`` não é um inteiro dentro de ±(2^53 - 1).
     """
     next_number = sequence(check_seed(seed))
 
     def source(minimum: int, maximum: int) -> int:
-        # The steps of the TypeScript randomInt(): min + floor(Math.random() * (max - min + 1)),
-        # with Math.random() being the next number divided by 2^32.
+        # Os passos do randomInt() do TypeScript: min + floor(Math.random() * (max - min + 1)),
+        # sendo Math.random() o próximo número dividido por 2^32.
         return minimum + math.floor(next_number() / 4294967296 * (maximum - minimum + 1))
 
     previous = _current[0]
@@ -77,5 +76,5 @@ def with_seed(seed: int, fn: Callable[[], _T]) -> _T:
 
 
 def _mul32(a: int, b: int) -> int:
-    """32-bit multiplication modulo 2^32, as an unsigned number (JavaScript's ``Math.imul``)."""
+    """Multiplicação de 32 bits módulo 2^32, como número sem sinal (o ``Math.imul`` do JS)."""
     return (a * b) & 0xFFFFFFFF

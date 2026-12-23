@@ -1,7 +1,7 @@
-"""Coherent fake test data of Brazil (people, companies, vehicles and cards), seeded.
+"""Dados de teste coerentes do Brasil (pessoas, empresas, veículos e cartões), com semente.
 
-The same seed gives the same data in Python, TypeScript and PHP. The Python counterpart
-of ``@capibr/gerador`` (TypeScript) and ``capibr/gerador`` (PHP).
+A mesma semente dá os mesmos dados em Python, TypeScript e PHP. A versão Python de
+``@capibr/gerador`` (TypeScript) e ``capibr/gerador`` (PHP).
 """
 
 from capibr.core import ReasonCode, ValidationError, ValidationException
