@@ -36,7 +36,7 @@ def test_accepts_digits_and_letters_in_every_body_position() -> None:
 def test_rejects_bad_check_digits() -> None:
     for value in ("46.543.423/0001-22", "09387424300012", "A0000000000033"):
         assert reason(value) is ReasonCode.BAD_CHECK_DIGIT
-    # Right DV1 with a wrong DV2, and the other way round.
+    # DV1 certo com DV2 errado, e o contrário.
     for value in ("84773274000102", "84773274000113", "84773274000111"):
         assert reason(value) is ReasonCode.BAD_CHECK_DIGIT
 
@@ -87,16 +87,16 @@ def test_uppercases_ascii_letters_only() -> None:
     assert Cnpj("ab.cde.fgh/ijkl-80").is_valid()
     assert Cnpj("é").strip() == "é"
     assert Cnpj("ß").strip() == "ß"
-    assert Cnpj("\u0131").strip() == "\u0131"  # dotless i: str.upper() gives "I"
+    assert Cnpj("\u0131").strip() == "\u0131"  # i sem pingo: str.upper() daria "I"
 
 
 def test_counts_the_length_in_utf8_bytes() -> None:
-    # 'é' is two bytes in UTF-8.
+    # 'é' ocupa dois bytes em UTF-8.
     assert reason("é" + "1" * 12) is ReasonCode.INVALID_FORMAT
     assert reason("é" + "1" * 13) is ReasonCode.WRONG_LENGTH
     assert reason("8477327400010é") is ReasonCode.WRONG_LENGTH
     assert reason("847732740001é") is ReasonCode.INVALID_FORMAT
-    # A lone surrogate is three bytes, as TextEncoder's U+FFFD.
+    # Um surrogate solto ocupa três bytes, como o U+FFFD do TextEncoder.
     assert reason("84773274000\ud800") is ReasonCode.INVALID_FORMAT
     assert reason("847732740001\ud800") is ReasonCode.WRONG_LENGTH
 

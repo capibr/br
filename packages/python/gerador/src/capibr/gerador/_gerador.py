@@ -1,4 +1,4 @@
-"""Coherent fake data for tests: people, companies, vehicles and payment cards."""
+"""Dados fictícios coerentes para testes: pessoas, empresas, veículos e cartões de pagamento."""
 
 from __future__ import annotations
 
@@ -51,16 +51,16 @@ from capibr.titulo_eleitor import TituloEleitor
 _T = TypeVar("_T")
 
 PESSOA_PIX_TYPES: tuple[str, ...] = ("cpf", "email", "phone", "evp")
-"""The kinds of PIX key a person can get."""
+"""Os tipos de chave PIX que uma pessoa pode receber."""
 
 ASCII_UPPER = str.maketrans(string.ascii_lowercase, string.ascii_uppercase)
-"""Uppercases ASCII letters only, as PHP's strtoupper() does."""
+"""Passa para maiúsculas só as letras ASCII, como o strtoupper() do PHP."""
 
 TITULO_DRAWS = 10_000
-"""Títulos drawn at most until one carries the state's code (1 in 28 does, so one always does)."""
+"""Máximo de títulos sorteados até sair o código do estado (1 em 28 o traz, então sempre sai)."""
 
 
-def pessoa(  # noqa: PLR0913 (the options of the generator)
+def pessoa(  # noqa: PLR0913 (as opções do gerador)
     *,
     seed: int | None = None,
     formatted: bool = False,
@@ -71,20 +71,21 @@ def pessoa(  # noqa: PLR0913 (the options of the generator)
     max_age: int = 80,
     pix: PessoaPixType | None = None,
 ) -> Pessoa:
-    """A fake person.
+    """Uma pessoa fictícia.
 
-    Name, sex, birth date and age, CPF, RG, CNH, título de eleitor of the state, PIS,
-    CNS, CEP inside the state's ranges, landline and mobile with an area code of the
-    state, e-mail on a reserved domain and, when ``pix`` names a kind of key, a PIX key
-    built from the same data. Every document passes its own package's validation.
+    Nome, sexo, data de nascimento e idade, CPF, RG, CNH, título de eleitor do estado,
+    PIS, CNS, CEP dentro das faixas do estado, telefone fixo e celular com um DDD do
+    estado, e-mail num domínio reservado e, quando ``pix`` indica um tipo de chave, uma
+    chave PIX montada dos mesmos dados. Todo documento passa na validação do seu pacote.
 
-    ``seed`` (an integer within ±(2^53 - 1)) gives the same data in every language;
-    ``formatted`` masks the documents that have a mask; ``reference_date`` (``YYYY-MM-DD``
-    from 1900 on, or a ``datetime.date``; today in UTC when None) is the day ages are
-    counted from; ``uf`` is the state (any case; drawn when None); ``sex`` is ``F`` or
-    ``M`` (drawn when None); ages go from ``min_age`` to ``max_age`` (18 to 100). Raises
-    :class:`ValidationError` (reason ``unknown_uf``) when ``uf`` is not a Brazilian state,
-    and :class:`ValueError` when another option is out of range.
+    ``seed`` (um inteiro dentro de ±(2^53 - 1)) dá os mesmos dados em toda linguagem;
+    ``formatted`` aplica a máscara nos documentos que têm uma; ``reference_date``
+    (``YYYY-MM-DD`` de 1900 em diante, ou um ``datetime.date``; hoje em UTC quando None) é
+    o dia a partir do qual as idades são contadas; ``uf`` é o estado (em qualquer caixa;
+    sorteado quando None); ``sex`` é ``F`` ou ``M`` (sorteado quando None); as idades vão
+    de ``min_age`` a ``max_age`` (18 a 100). Lança :class:`ValidationError` (motivo
+    ``unknown_uf``) quando ``uf`` não é um estado do Brasil, e :class:`ValueError` quando
+    outra opção está fora da faixa.
     """
     _check_sex(sex)
     _check_age(min_age)
@@ -157,13 +158,14 @@ def empresa(
     uf: str | None = None,
     alphanumeric: bool = False,
 ) -> Empresa:
-    """A fake company.
+    """Uma empresa fictícia.
 
-    Razão social and nome fantasia, CNPJ (numeric or, with ``alphanumeric``,
-    alphanumeric), Inscrição Estadual valid for the state, opening date, CEP and landline
-    of the state and an e-mail on a subdomain of ``example.com``. The options are those of
-    :func:`pessoa`. Raises :class:`ValidationError` (reason ``unknown_uf``) when ``uf`` is
-    not a Brazilian state, and :class:`ValueError` when another option is out of range.
+    Razão social e nome fantasia, CNPJ (numérico ou, com ``alphanumeric``, alfanumérico),
+    Inscrição Estadual válida para o estado, data de abertura, CEP e telefone fixo do
+    estado e um e-mail num subdomínio de ``example.com``. As opções são as de
+    :func:`pessoa`. Lança :class:`ValidationError` (motivo ``unknown_uf``) quando ``uf``
+    não é um estado do Brasil, e :class:`ValueError` quando outra opção está fora da
+    faixa.
     """
     reference = _reference_day(reference_date)
 
@@ -200,9 +202,9 @@ def veiculo(
     reference_date: datetime.date | str | None = None,
     old_plate: bool = False,
 ) -> Veiculo:
-    """A fake vehicle: plate (Mercosul, or the old layout with ``old_plate``), RENAVAM, model year.
+    """Um veículo fictício: placa (Mercosul, ou antiga com ``old_plate``), RENAVAM e ano do modelo.
 
-    Raises :class:`ValueError` when an option is out of range.
+    Lança :class:`ValueError` quando uma opção está fora da faixa.
     """
     year = _reference_day(reference_date).year
 
@@ -223,11 +225,11 @@ def cartao(
     reference_date: datetime.date | str | None = None,
     brand: CardBrand = "visa",
 ) -> CartaoTeste:
-    """A fake payment card for tests: a number of the brand that passes Luhn, and an expiry date.
+    """Um cartão fictício para testes: um número da bandeira que passa no Luhn e uma validade.
 
-    No issuer made it, so it pays for nothing; use it only where a test needs a
-    well-formed number. Raises :class:`ValueError` when ``brand`` is not a supported brand
-    or another option is out of range.
+    Nenhum emissor o fez, então ele não paga nada; use-o só onde um teste precisa de um
+    número bem formado. Lança :class:`ValueError` quando ``brand`` não é uma bandeira
+    suportada ou outra opção está fora da faixa.
     """
     year = _reference_day(reference_date).year
 
@@ -241,25 +243,25 @@ def cartao(
 
 
 def _seeded(seed: int | None, fn: Callable[[], _T]) -> _T:
-    """Runs ``fn`` with the draws of ``seed``, or with fresh draws when there is no seed."""
+    """Roda ``fn`` com os sorteios de ``seed``, ou com sorteios novos quando não há semente."""
     return fn() if seed is None else with_seed(seed, fn)
 
 
 def _pick(items: Sequence[_T]) -> _T:
-    """One item of ``items``, drawn."""
+    """Um item de ``items``, sorteado."""
     return items[random_int(0, len(items) - 1)]
 
 
 def _reference_day(value: datetime.date | str | None) -> datetime.date:
-    """The day dates are counted from: the given date, or today."""
+    """O dia a partir do qual as datas são contadas: a data dada, ou hoje."""
     return today() if value is None else parse_date(value)
 
 
 def _resolve_uf(uf: object) -> str:
-    """The given state, checked, or one drawn."""
+    """O estado dado, conferido, ou um sorteado."""
     if uf is None:
         return _pick(UFS)
-    # ASCII-only uppercasing, as PHP's strtoupper() does.
+    # Maiúsculas só em ASCII, como faz o strtoupper() do PHP.
     value = uf.translate(ASCII_UPPER) if isinstance(uf, str) else str(uf)
     if value not in UFS:
         raise ValidationError("gerador", ReasonCode.UNKNOWN_UF, value)
@@ -267,24 +269,24 @@ def _resolve_uf(uf: object) -> str:
 
 
 def _fold(value: str) -> str:
-    """Lowercase ASCII form of a name of the tables, for e-mail addresses."""
+    """A forma ASCII em minúsculas de um nome das tabelas, para endereços de e-mail."""
     return "".join(FOLD.get(char, char) for char in value.lower())
 
 
 def _cep_for(uf: str, *, formatted: bool) -> str:
-    """A CEP inside the ranges of ``uf``: each five-digit prefix of the ranges is equally likely."""
+    """Um CEP dentro das faixas de ``uf``, com cada prefixo de cinco dígitos igualmente provável."""
     prefixes = [prefix for low, high in CEP_RANGES[uf] for prefix in range(low, high + 1)]
     value = f"{_pick(prefixes):05d}{random_digits(3)}"
     return cep_package.format(value) if formatted else value
 
 
 def _ddds_of(uf: str) -> list[str]:
-    """The area codes whose own state is ``uf`` (61 belongs to DF, though it reaches Goiás too)."""
+    """Os DDDs cujo estado é ``uf`` (o 61 pertence ao DF, embora também chegue a Goiás)."""
     return [entry.ddd for entry in all_ddds() if entry.uf == uf]
 
 
 def _titulo_for(uf: str) -> str:
-    """A título de eleitor issued in ``uf``: drawn until one carries the state's code."""
+    """Um título de eleitor emitido em ``uf``: sorteado até um trazer o código do estado."""
     code = TITULO_UF_CODES[uf]
     titulos = (TituloEleitor.generate() for _ in range(TITULO_DRAWS))
     return next(titulo for titulo in titulos if titulo[8:10] == code)

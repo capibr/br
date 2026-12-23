@@ -1,4 +1,4 @@
-"""The PIX key validator."""
+"""O validador de chaves PIX."""
 
 from __future__ import annotations
 
@@ -16,27 +16,27 @@ from capibr.core import (
 from capibr.cpf import Cpf
 
 PixKeyType = Literal["cpf", "cnpj", "email", "phone", "evp"]
-"""The five PIX key types (Banco Central DICT)."""
+"""Os cinco tipos de chave PIX (DICT do Banco Central)."""
 
 EVP = re.compile("[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}")
-"""Random key (EVP): a UUID in 8-4-4-4-12 hexadecimal groups, any version, any case."""
+"""Chave aleatória (EVP): um UUID em grupos hexadecimais 8-4-4-4-12, qualquer versão e caixa."""
 
 PHONE = re.compile(r"\+[1-9][0-9]{2,14}")
-"""Phone key in E.164: '+', a non-zero leading digit, 3 to 15 digits in all."""
+"""Chave de telefone em E.164: '+', um primeiro dígito diferente de zero, de 3 a 15 dígitos."""
 
 EMAIL = re.compile(r"[^@\t\n\v\f\r ]+@[^@\t\n\v\f\r ]+\.[^@\t\n\v\f\r ]+")
-"""Pragmatic e-mail shape: something, '@', something, '.', something.
+"""Formato prático de e-mail: algo, '@', algo, '.', algo.
 
-No '@' or ASCII whitespace in the parts. The class is spelled out (not ``\\s``)
-because ``\\s`` matches Unicode spaces in Python and JavaScript but only ASCII ones
-in PHP.
+Sem '@' nem espaço em branco ASCII nas partes. A classe é escrita por extenso (e não
+``\\s``) porque ``\\s`` casa espaços Unicode no Python e no JavaScript, mas só os ASCII
+no PHP.
 """
 
 EMAIL_MAX_LENGTH = 77
-"""The DICT caps an e-mail key at 77 characters (counted in UTF-8 bytes)."""
+"""O DICT limita a chave de e-mail a 77 caracteres (contados em bytes UTF-8)."""
 
 TRIMMED = " \t\n\r\0\v"
-"""What PHP's trim() removes: space, tab, line feed, carriage return, NUL and vertical tab."""
+"""O que o trim() do PHP remove: espaço, tab, LF, CR, NUL e tab vertical."""
 
 DDDS: tuple[str, ...] = (
     *("11", "12", "13", "14", "15", "16", "17", "18", "19"),
@@ -49,27 +49,27 @@ DDDS: tuple[str, ...] = (
     *("81", "82", "83", "84", "85", "86", "87", "88", "89"),
     *("91", "92", "93", "94", "95", "96", "97", "98", "99"),
 )
-"""The 67 area codes (DDD) Anatel assigns in Brazil, used by the phone generator."""
+"""Os 67 códigos de área (DDD) que a Anatel atribui no Brasil, usados no gerador de telefone."""
 
 
 class Pix(AbstractValidatableDocument):
-    """Validates PIX keys (Banco Central DICT), a composite of the five key types.
+    """Valida chaves PIX (DICT do Banco Central), um composto dos cinco tipos de chave.
 
-    CPF, CNPJ, e-mail, phone (E.164) and the random key (EVP, a UUID). Validation is
-    format and checksum only (CPF and CNPJ keys go through their own validators); it
-    does not check whether the key is registered in the DICT, which is an online
-    lookup. The detected type is exposed as ``meta.key_type``.
+    CPF, CNPJ, e-mail, telefone (E.164) e a chave aleatória (EVP, um UUID). A validação
+    confere só o formato e o dígito verificador (as chaves CPF e CNPJ passam pelos seus
+    validadores); não consulta se a chave está registrada no DICT, o que exige uma
+    consulta online. O tipo detectado fica em ``meta.key_type``.
     """
 
     @staticmethod
     def generate(key_type: PixKeyType = "evp") -> str:
-        """Generates a valid PIX key of the given type (a random key by default).
+        """Gera uma chave PIX válida do tipo dado (por padrão, uma chave aleatória).
 
-        CPF and CNPJ keys are unmasked; the e-mail uses the reserved ``example.com``
-        domain; the phone is a Brazilian mobile in E.164 (``+55``, a real area code and
-        9 digits starting with 9). For test data only: none of them is registered in
-        the DICT. Raises :class:`ValueError` when ``key_type`` is not one of the
-        :data:`PixKeyType` values.
+        As chaves CPF e CNPJ vêm sem máscara; o e-mail usa o domínio reservado
+        ``example.com``; o telefone é um celular brasileiro em E.164 (``+55``, um DDD
+        real e 9 dígitos começando por 9). Só para dados de teste: nenhuma delas está
+        registrada no DICT. Lança :class:`ValueError` quando ``key_type`` não é um dos
+        valores de :data:`PixKeyType`.
         """
         if key_type == "cpf":
             return Cpf.generate()
@@ -87,10 +87,10 @@ class Pix(AbstractValidatableDocument):
         return "pix"
 
     def _sanitize(self, value: str) -> str:
-        """Removes the surrounding characters that PHP's trim() removes, nothing else.
+        """Remove das pontas os caracteres que o trim() do PHP remove, e nada mais.
 
-        PIX keys are not digit-only: the value is kept as typed, so that every language
-        trims the same way.
+        Chave PIX não é só de dígitos: o valor fica como foi digitado, para que toda
+        linguagem apare as pontas do mesmo jeito.
         """
         return value.strip(TRIMMED)
 
@@ -106,21 +106,21 @@ class Pix(AbstractValidatableDocument):
         return None
 
     def _extract_meta(self, normalized: str) -> DocumentMeta:
-        """The detected key type."""
+        """O tipo de chave detectado."""
         return DocumentMeta(key_type=_detect_type(normalized))
 
 
 def _detect_type(value: str) -> PixKeyType | None:
-    """Classifies the key by its shape.
+    """Classifica a chave pelo formato.
 
-    Order matters: '+' and '@' are unambiguous; a UUID is checked before the
-    digit-only lengths of CPF (11) and CNPJ (14).
+    A ordem importa: '+' e '@' não deixam dúvida; o UUID é verificado antes dos
+    tamanhos só de dígitos do CPF (11) e do CNPJ (14).
     """
     if value.startswith("+"):
         return "phone" if PHONE.fullmatch(value) else None
     if "@" in value:
-        # Counted in UTF-8 bytes, as PHP's strlen() and the TypeScript TextEncoder do (a
-        # lone surrogate counts 3, as TextEncoder's U+FFFD).
+        # Contado em bytes UTF-8, como fazem o strlen() do PHP e o TextEncoder do
+        # TypeScript (um surrogate solto conta 3, como o U+FFFD do TextEncoder).
         length = len(value.encode("utf-8", "surrogatepass"))
         return "email" if length <= EMAIL_MAX_LENGTH and EMAIL.fullmatch(value) else None
     if EVP.fullmatch(value):
@@ -133,11 +133,11 @@ def _detect_type(value: str) -> PixKeyType | None:
 
 
 def _random_uuid() -> str:
-    """A random version-4 UUID in lower case (the variant is drawn first, as in TypeScript)."""
+    """Um UUID versão 4 sorteado, em minúsculas (sorteia a variante antes, como o TypeScript)."""
     variant = "89ab"[random_int(0, 3)]
     return f"{_hex(8)}-{_hex(4)}-4{_hex(3)}-{variant}{_hex(3)}-{_hex(12)}"
 
 
 def _hex(count: int) -> str:
-    """``count`` random lower-case hexadecimal digits."""
+    """``count`` dígitos hexadecimais sorteados, em minúsculas."""
     return "".join(f"{random_int(0, 15):x}" for _ in range(count))

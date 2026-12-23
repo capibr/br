@@ -1,6 +1,6 @@
-"""Reading, validation and generation of the PIX copia e cola (BR Code).
+"""Leitura, validação e geração do PIX copia e cola (BR Code).
 
-The Python counterpart of ``@capibr/pix-copia-e-cola`` (TypeScript) and
+A versão Python de ``@capibr/pix-copia-e-cola`` (TypeScript) e
 ``capibr/pix-copia-e-cola`` (PHP).
 """
 
@@ -16,36 +16,36 @@ from capibr.pix_copia_e_cola._pix_copia_e_cola import BrCodeType, PixCopiaECola,
 
 
 def is_valid(value: str) -> bool:
-    """True when ``value`` is a valid PIX copia e cola (BR Code)."""
+    """Verdadeiro quando ``value`` é um PIX copia e cola (BR Code) válido."""
     return PixCopiaECola(value).is_valid()
 
 
 def validate(value: str) -> ValidationResult:
-    """Validates ``value``; ``meta.type`` is static or dynamic, ``meta.key_type`` the key type."""
+    """Valida ``value``; ``meta.type`` diz se é estático ou dinâmico, ``meta.key_type`` a chave."""
     return PixCopiaECola(value).validate()
 
 
-def format(value: str) -> str:  # noqa: A001 (the name every Capibr language uses)
-    """The BR Code has no mask: returns the code without the surrounding whitespace."""
+def format(value: str) -> str:  # noqa: A001 (o nome usado em toda linguagem da Capibr)
+    """O BR Code não tem máscara: devolve o código sem os espaços em branco das pontas."""
     return PixCopiaECola(value).format()
 
 
 def strip(value: str) -> str:
-    """Removes the surrounding whitespace; the code itself is kept as typed."""
+    """Remove os espaços em branco das pontas; o código em si fica como foi digitado."""
     return PixCopiaECola(value).strip()
 
 
 def generate(key_type: PixKeyType = "evp") -> str:
-    """Generates a valid static BR Code with a generated key of the given type (EVP by default)."""
+    """Gera um BR Code estático válido com uma chave gerada do tipo dado (EVP por padrão)."""
     return PixCopiaECola.generate(key_type)
 
 
 def parse(value: str) -> PixCopiaEColaInfo | None:
-    """The fields of a valid BR Code (key, amount, payee, txid and the others), else None."""
+    """Os campos de um BR Code válido (chave, valor, recebedor, txid e os demais), ou None."""
     return PixCopiaECola(value).parse()
 
 
-def build(  # noqa: PLR0913 (the fields of the BR Code)
+def build(  # noqa: PLR0913 (os campos do BR Code)
     key: str,
     merchant_name: str,
     merchant_city: str,
@@ -57,7 +57,7 @@ def build(  # noqa: PLR0913 (the fields of the BR Code)
     merchant_category_code: str = "0000",
     unique: bool = False,
 ) -> str:
-    """Builds a static BR Code from its fields; raises ValueError when a field does not fit."""
+    """Monta um BR Code estático a partir dos campos; lança ValueError se um campo não cabe."""
     return PixCopiaECola.build(
         key,
         merchant_name,

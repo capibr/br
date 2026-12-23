@@ -25,7 +25,7 @@ D = datetime.date
 
 
 def find_rules_source(start: Path) -> Path:
-    """Walks up from ``start`` to packages/js/feriados/scripts/regras.json."""
+    """Sobe a partir de ``start`` até packages/js/feriados/scripts/regras.json."""
     for directory in (start, *start.parents):
         candidate = directory / "js" / "feriados" / "scripts" / "regras.json"
         if candidate.is_file():
@@ -99,7 +99,7 @@ def test_reads_the_uf_ignoring_case_and_what_trim_removes() -> None:
     assert holidays(2026, uf="Sp") == holidays(2026, uf="SP")
     for uf in UFS:
         assert holidays(2026, uf=uf.lower()) == holidays(2026, uf=uf)
-    # GO, MG, PR and SC have no state holiday of their own.
+    # GO, MG, PR e SC não têm feriado estadual próprio.
     for uf in ("GO", "MG", "PR", "SC"):
         assert holidays(2026, uf=uf) == holidays(2026)
 
@@ -118,11 +118,11 @@ def test_keeps_one_entry_per_date() -> None:
     def on(day: D, uf: str | None = None) -> list[tuple[str, str | None, str]]:
         return [(h.type, h.uf, h.name) for h in holidays(day.year, uf=uf) if h.date == day]
 
-    # A state holiday beats an optional day off (Carnaval on 8 March 2011).
+    # Feriado estadual vence ponto facultativo (Carnaval em 8 de março de 2011).
     assert on(D(2011, 3, 8), "AC") == [("state", "AC", "Dia Internacional da Mulher")]
-    # A national holiday beats another national one listed later (Tiradentes in 2000).
+    # Feriado nacional vence outro nacional listado depois (Tiradentes em 2000).
     assert on(D(2000, 4, 21)) == [("national", None, "Paixão de Cristo (Sexta-feira Santa)")]
-    # A national holiday beats a state one.
+    # Feriado nacional vence o estadual.
     assert on(D(2024, 11, 20), "AP") == [
         ("national", None, "Dia Nacional de Zumbi e da Consciência Negra")
     ]
@@ -146,7 +146,7 @@ def test_applies_every_rule_from_its_first_year_and_not_the_year_before() -> Non
         if rule.since > MIN_YEAR:
             assert not has(rule.since - 1), rule.id
         first = max(rule.since, MIN_YEAR)
-        # Consciência Negra of AP and MT gives way to the national one from 2024 on.
+        # A Consciência Negra de AP e MT dá lugar à nacional a partir de 2024.
         if first < 2024 or rule.id == "consciencia-negra" or (rule.month, rule.day) != (11, 20):
             assert has(first), rule.id
 
@@ -236,7 +236,7 @@ def test_easter() -> None:
 
 def test_easter_matches_python_dateutil_from_1950_to_9999() -> None:
     dates = ",".join(easter(year).isoformat() for year in range(1950, 10000))
-    # sha256 of the same comma-separated list built with python-dateutil 2.9.0.
+    # sha256 da mesma lista separada por vírgulas, montada com o python-dateutil 2.9.0.
     assert hashlib.sha256(dates.encode()).hexdigest() == (
         "2a6394b4bf21b6add8d9aa6d891eb69895a6252e9fc7694a6ef44153c664a46b"
     )

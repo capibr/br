@@ -17,7 +17,7 @@ def _restore_source() -> Iterator[None]:
 
 
 def draw(numbers: list[int]) -> list[tuple[int, int]]:
-    """Makes the random source return ``numbers`` in order; returns the ranges asked for."""
+    """Faz a fonte de sorteio devolver ``numbers`` em ordem; devolve os intervalos pedidos."""
     calls: list[tuple[int, int]] = []
 
     def source(minimum: int, maximum: int) -> int:
@@ -62,7 +62,7 @@ def test_formats_the_generated_number_when_asked() -> None:
 
 
 def test_draws_again_when_the_last_digit_would_be_10() -> None:
-    # 8 * 15 + 1 * 13 = 133, 133 % 11 = 1: the last digit would be 10, so it draws again.
+    # 8 * 15 + 1 * 13 = 133, 133 % 11 = 1: o último dígito seria 10, então sorteia de novo.
     calls = draw([8, 0, 1] + [0] * 11 + [7] + [0] * 13)
     assert generate() == "700000000000005"
     assert len(calls) == 28

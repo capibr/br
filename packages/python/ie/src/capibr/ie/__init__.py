@@ -1,6 +1,6 @@
-"""Validation and generation of IE (Inscrição Estadual) for the 27 Brazilian states.
+"""Validação e geração de IE (Inscrição Estadual) dos 27 estados brasileiros.
 
-The Python counterpart of ``@capibr/ie`` (TypeScript) and ``capibr/ie`` (PHP).
+A versão Python de ``@capibr/ie`` (TypeScript) e ``capibr/ie`` (PHP).
 """
 
 import re
@@ -18,41 +18,41 @@ from capibr.ie._state import StateEnum, StateInput
 
 
 def is_valid(value: str, state: StateInput) -> bool:
-    """True when ``value`` is a valid IE of ``state``, masked or not.
+    """Verdadeiro quando ``value`` é uma IE válida de ``state``, com máscara ou sem.
 
-    Raises :class:`InvalidStateRuleError` when the state is not a Brazilian UF.
+    Lança :class:`InvalidStateRuleError` quando o estado não é uma UF do Brasil.
     """
     return Ie(value, state).is_valid()
 
 
 def validate(value: str, state: StateInput) -> ValidationResult:
-    """Validates ``value`` as an IE of ``state`` and returns the rich result.
+    """Valida ``value`` como IE de ``state`` e devolve o resultado detalhado.
 
-    Raises :class:`InvalidStateRuleError` when the state is not a Brazilian UF.
+    Lança :class:`InvalidStateRuleError` quando o estado não é uma UF do Brasil.
     """
     return Ie(value, state).validate()
 
 
-def format(value: str, state: StateInput) -> str:  # noqa: A001 (the name every Capibr language uses)
-    """Returns the IE without separators (there is no IE mask yet); the state is still checked.
+def format(value: str, state: StateInput) -> str:  # noqa: A001 (o nome usado em toda linguagem da Capibr)
+    """Devolve a IE sem separadores (ainda não há máscara de IE), mas confere o estado.
 
-    Raises :class:`InvalidStateRuleError` when the state is not a Brazilian UF.
+    Lança :class:`InvalidStateRuleError` quando o estado não é uma UF do Brasil.
     """
     return Ie(value, state).format()
 
 
 def strip(value: str) -> str:
-    """Removes every character that is not a digit (the state plays no part, so it is not asked).
+    """Remove todo caractere que não é dígito (o estado não influi, por isso não é pedido).
 
-    A value that is not a ``str`` gives ``''``.
+    Um valor que não é ``str`` dá ``''``.
     """
     return re.sub("[^0-9]", "", value) if isinstance(value, str) else ""
 
 
 def generate(state: StateInput) -> str:
-    """Generates a valid IE for ``state``, unmasked.
+    """Gera uma IE válida de ``state``, sem máscara.
 
-    Raises :class:`InvalidStateRuleError` when the state is not a Brazilian UF.
+    Lança :class:`InvalidStateRuleError` quando o estado não é uma UF do Brasil.
     """
     return Ie.generate(state)
 

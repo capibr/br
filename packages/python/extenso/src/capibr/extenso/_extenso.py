@@ -1,4 +1,4 @@
-"""Numbers, amounts in reais and ordinals written out in Brazilian Portuguese."""
+"""Números, valores em reais e ordinais por extenso, em português do Brasil."""
 
 from __future__ import annotations
 
@@ -16,34 +16,34 @@ from capibr.extenso._words import (
 )
 
 MAX_DIGITS = 18
-"""Up to 999 quatrilhões (18 digits)."""
+"""Até 999 quatrilhões (18 dígitos)."""
 
 MAX_ORDINAL = 1999
-"""Up to 1.999 (milésimo nonagésimo nono): above it the sources consulted give no rule."""
+"""Até 1.999 (milésimo nonagésimo nono): acima disso, as fontes consultadas não dão regra."""
 
 WHOLE = re.compile("(-?)([0-9]+)")
-"""A whole number: an optional minus sign and ASCII digits."""
+"""Um número inteiro: um sinal de menos opcional e dígitos ASCII."""
 
 MONEY = re.compile("(-?)([0-9]+)(?:[.,]([0-9]{1,2}))?")
-"""An amount of reais: a whole number and up to two decimal places after a dot or a comma."""
+"""Um valor em reais: um inteiro e até duas casas decimais depois de ponto ou vírgula."""
 
 
 class _Whole(NamedTuple):
-    """A whole number as its sign and its decimal digits, without leading zeros."""
+    """Um número inteiro como o seu sinal e os seus dígitos decimais, sem zeros à esquerda."""
 
     negative: bool
     digits: str
 
 
 def numero(value: int | str, *, feminino: bool = False, quatorze: bool = False) -> str:
-    """A whole number written out, from zero to 999 quatrilhões (10^18 - 1).
+    """Um número inteiro por extenso, de zero a 999 quatrilhões (10^18 - 1).
 
-    Negative ones with "menos". Takes an ``int`` or a string of ASCII digits with an
-    optional leading minus sign. ``feminino`` gives the feminine forms (uma, duas,
-    duzentas) up to the thousands (millions stay masculine); ``quatorze`` writes 14 as
-    "quatorze" instead of "catorze" (both are correct). Raises :class:`TypeError` for
-    another type and :class:`ValueError` for a string that is not a whole number or a
-    number of more than 18 digits.
+    Os negativos com "menos". Aceita um ``int`` ou um texto de dígitos ASCII com um
+    sinal de menos opcional na frente. ``feminino`` dá as formas femininas (uma, duas,
+    duzentas) até o milhar (os milhões ficam no masculino); ``quatorze`` escreve 14 como
+    "quatorze" em vez de "catorze" (as duas formas estão certas). Lança
+    :class:`TypeError` para outro tipo e :class:`ValueError` para um texto que não é
+    número inteiro ou um número de mais de 18 dígitos.
     """
     whole = _read_whole(value)
     if len(whole.digits) > MAX_DIGITS:
@@ -53,17 +53,17 @@ def numero(value: int | str, *, feminino: bool = False, quatorze: bool = False) 
 
 
 def moeda(value: int | str, *, quatorze: bool = False) -> str:
-    """An amount of money in reais written out.
+    """Um valor em reais por extenso.
 
-    An ``int`` is an amount of centavos (``moeda(150)`` is "um real e cinquenta
-    centavos"); a string is an amount of reais with up to two decimal places after a dot
-    or a comma (``moeda("1.50")``, ``moeda("1,5")``).
+    Um ``int`` é um valor em centavos (``moeda(150)`` é "um real e cinquenta centavos");
+    um texto é um valor em reais com até duas casas decimais depois de ponto ou vírgula
+    (``moeda("1.50")``, ``moeda("1,5")``).
     """
     negative, reais, centavos = _read_money(value)
     parts: list[str] = []
     if reais != "0":
-        # A round million, billion... is a noun: "um milhão de reais". reais has no leading
-        # zeros, so ending in six zeros means a whole number of millions.
+        # Milhão, bilhão... redondos são substantivos: "um milhão de reais". reais não tem
+        # zeros à esquerda, então terminar em seis zeros quer dizer milhões inteiros.
         unit = "real" if reais == "1" else "de reais" if reais.endswith("000000") else "reais"
         parts.append(f"{_cardinal(reais, quatorze=quatorze)} {unit}")
     if centavos != "0":
@@ -74,9 +74,9 @@ def moeda(value: int | str, *, quatorze: bool = False) -> str:
 
 
 def ordinal(value: int | str, *, feminino: bool = False) -> str:
-    """An ordinal number written out, from 1 (primeiro) to 1.999 (milésimo nonagésimo nono).
+    """Um número ordinal por extenso, de 1 (primeiro) a 1.999 (milésimo nonagésimo nono).
 
-    ``feminino`` gives the feminine forms: primeira, vigésima primeira.
+    ``feminino`` dá as formas femininas: primeira, vigésima primeira.
     """
     whole = _read_whole(value)
     n = int(whole.digits)
@@ -92,15 +92,15 @@ def ordinal(value: int | str, *, feminino: bool = False) -> str:
         )
         if word
     ]
-    # Every ordinal word ends in "o"; the feminine ends in "a".
+    # Toda palavra ordinal termina em "o"; a feminina termina em "a".
     return " ".join(f"{word[:-1]}a" if feminino else word for word in words)
 
 
 def _cardinal(digits: str, *, feminino: bool = False, quatorze: bool) -> str:
-    """The words of ``digits``, a whole number without leading zeros."""
+    """As palavras de ``digits``, um número inteiro sem zeros à esquerda."""
     if digits == "0":
         return "zero"
-    # Six classes of three digits, from the quatrilhões down to the units.
+    # Seis classes de três dígitos, dos quatrilhões até as unidades.
     padded = digits.zfill(MAX_DIGITS)
     classes = [padded[i : i + 3] for i in range(0, MAX_DIGITS, 3)]
     words: list[str] = []
@@ -108,7 +108,7 @@ def _cardinal(digits: str, *, feminino: bool = False, quatorze: bool) -> str:
         group = int(text)
         if group == 0:
             continue
-        # 0 for the units, 1 for the thousands, 2 for the millions...
+        # 0 nas unidades, 1 nos milhares, 2 nos milhões...
         scale = len(classes) - 1 - i
         if scale == 0:
             part = _up_to_thousand(group, feminino=feminino, quatorze=quatorze)
@@ -119,9 +119,9 @@ def _cardinal(digits: str, *, feminino: bool = False, quatorze: bool) -> str:
             singular, plural = CLASSES[scale - 2]
             name = singular if group == 1 else plural
             part = f"{_up_to_thousand(group, quatorze=quatorze)} {name}"
-        # "e" before a class that is below one hundred or a round hundred (its hundreds
-        # digit or its last two digits are zero): "mil e cem", "mil e cinquenta", "um milhão
-        # e duzentos mil"; none otherwise: "mil duzentos e um".
+        # "e" antes de uma classe abaixo de cem ou de uma centena redonda (o dígito das
+        # centenas ou os dois últimos dígitos são zero): "mil e cem", "mil e cinquenta", "um
+        # milhão e duzentos mil"; nos outros casos, nada: "mil duzentos e um".
         if words:
             words.append(" e " if text[0] == "0" or text[1:] == "00" else " ")
         words.append(part)
@@ -129,7 +129,7 @@ def _cardinal(digits: str, *, feminino: bool = False, quatorze: bool) -> str:
 
 
 def _up_to_thousand(n: int, *, feminino: bool = False, quatorze: bool) -> str:
-    """1 to 999."""
+    """De 1 a 999."""
     if n == 100:
         return "cem"
     hundreds = n // 100
@@ -137,7 +137,7 @@ def _up_to_thousand(n: int, *, feminino: bool = False, quatorze: bool) -> str:
     words: list[str] = []
     if hundreds > 0:
         word = HUNDREDS[hundreds]
-        # duzentos -> duzentas; cento does not change.
+        # duzentos -> duzentas; cento não muda.
         words.append(f"{word[:-2]}as" if feminino and hundreds > 1 else word)
     if rest > 0:
         words.append(_below_hundred(rest, feminino=feminino, quatorze=quatorze))
@@ -145,7 +145,7 @@ def _up_to_thousand(n: int, *, feminino: bool = False, quatorze: bool) -> str:
 
 
 def _below_hundred(n: int, *, feminino: bool, quatorze: bool) -> str:
-    """1 to 99."""
+    """De 1 a 99."""
     if n < 20:
         return _unit(n, feminino=feminino, quatorze=quatorze)
     tens = TENS[n // 10]
@@ -156,19 +156,19 @@ def _below_hundred(n: int, *, feminino: bool, quatorze: bool) -> str:
 
 
 def _unit(n: int, *, feminino: bool, quatorze: bool) -> str:
-    """1 to 19."""
+    """De 1 a 19."""
     return "quatorze" if quatorze and n == 14 else _digit(n, feminino=feminino)
 
 
 def _digit(n: int, *, feminino: bool) -> str:
-    """1 to 19, with the feminine of one and two."""
+    """De 1 a 19, com o feminino de um e dois."""
     if feminino and n in (1, 2):
         return ("uma", "duas")[n - 1]
     return UNITS[n]
 
 
 def _read_whole(value: int | str) -> _Whole:
-    """Reads a whole number from an ``int`` or a string of ASCII digits."""
+    """Lê um número inteiro de um ``int`` ou de um texto de dígitos ASCII."""
     if isinstance(value, bool) or not isinstance(value, (int, str)):
         raise TypeError("Expected an int or a string of digits.")
     text = str(value)
@@ -179,7 +179,7 @@ def _read_whole(value: int | str) -> _Whole:
 
 
 def _read_money(value: int | str) -> tuple[bool, str, str]:
-    """Reads an amount: its sign, its reais and its centavos, without leading zeros."""
+    """Lê um valor: o sinal, os reais e os centavos, sem zeros à esquerda."""
     if isinstance(value, str):
         match = MONEY.fullmatch(value)
         if match is None:
@@ -188,7 +188,7 @@ def _read_money(value: int | str) -> tuple[bool, str, str]:
     else:
         whole = _read_whole(value)
     padded = whole.digits.zfill(3)
-    # digits has no leading zeros, so neither has reais.
+    # digits não tem zeros à esquerda, então reais também não tem.
     reais = padded[:-2]
     if len(reais) > MAX_DIGITS:
         raise ValueError("Up to 999 quatrilhões de reais (18 digits).")
@@ -196,6 +196,6 @@ def _read_money(value: int | str) -> tuple[bool, str, str]:
 
 
 def _whole(*, negative: bool, raw: str) -> _Whole:
-    """The number without its leading zeros; zero is never negative."""
+    """O número sem os zeros à esquerda; zero nunca é negativo."""
     digits = re.sub("^0+(?=[0-9])", "", raw)
     return _Whole(negative and digits != "0", digits)

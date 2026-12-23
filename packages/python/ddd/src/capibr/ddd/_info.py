@@ -1,4 +1,4 @@
-"""The value object of one Código Nacional."""
+"""O objeto de valor de um Código Nacional."""
 
 from __future__ import annotations
 
@@ -7,34 +7,34 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class DddInfo:
-    """One Código Nacional (DDD) of Anatel's numbering plan.
+    """Um Código Nacional (DDD) do plano de numeração da Anatel.
 
-    Mirrors the TypeScript ``DddInfo`` interface and the PHP ``DddInfo`` class, with
-    tuples for the lists so that the embedded table cannot change; :meth:`to_dict` gives
-    the keys and lists the other languages (and ``spec/``) use.
+    Espelha a interface ``DddInfo`` do TypeScript e a classe ``DddInfo`` do PHP, com
+    tuplas no lugar das listas para que a tabela embutida não mude; :meth:`to_dict` dá as
+    chaves e as listas das outras linguagens (e de ``spec/``).
     """
 
     ddd: str
-    """The two-digit code, e.g. ``'11'``."""
+    """O código de dois dígitos, por exemplo ``'11'``."""
 
     uf: str
-    """The state (UF) the code belongs to, e.g. ``'SP'``."""
+    """O estado (UF) a que o código pertence, por exemplo ``'SP'``."""
 
     ufs: tuple[str, ...]
-    """Every state with a municipality under the code in Anatel's table.
+    """Todos os estados com algum município sob o código na tabela da Anatel.
 
-    Usually just ``uf``; ``'61'`` also covers municipalities of Goiás around Brasília.
+    Em geral só ``uf``; o ``'61'`` também cobre municípios de Goiás em volta de Brasília.
     """
 
     cities: tuple[str, ...]
-    """Municipalities under the code, as read in Anatel's tables.
+    """Municípios sob o código, como lidos nas tabelas da Anatel.
 
-    The state capital first when the code covers it, then other large or regional seats.
-    Not a full list.
+    A capital do estado primeiro, quando o código a cobre, e depois outras cidades
+    grandes ou polos regionais. Não é a lista completa.
     """
 
     def to_dict(self) -> dict[str, str | list[str]]:
-        """The fields as plain data, with lists, shaped like the TypeScript object."""
+        """Os campos como dados simples, com listas, no formato do objeto TypeScript."""
         return {
             "ddd": self.ddd,
             "uf": self.uf,

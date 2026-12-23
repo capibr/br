@@ -1,4 +1,4 @@
-"""Parity: spec/feriados.json, read by every language. Add or change cases only in that JSON."""
+"""Paridade: spec/feriados.json, lido por toda linguagem. Casos novos ou mudados só nesse JSON."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from capibr.feriados import Holiday
 
 
 def find_spec(start: Path, file: str) -> Path:
-    """Walks up from ``start`` to the nearest ``spec/<file>`` (works from ``mutants/`` too)."""
+    """Sobe a partir de ``start`` até o ``spec/<file>`` mais próximo (funciona em ``mutants/``)."""
     for directory in (start, *start.parents):
         candidate = directory / "spec" / file
         if candidate.is_file():
@@ -28,7 +28,7 @@ CASES: list[dict[str, Any]] = SPEC["cases"]
 
 
 def plain(holiday: Holiday) -> dict[str, str | None]:
-    """The holiday as the spec writes it: without the law."""
+    """O feriado como o spec o escreve: sem a lei."""
     data = holiday.to_dict()
     del data["law"]
     return data

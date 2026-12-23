@@ -1,6 +1,6 @@
-"""Validation and generation of PIX keys: CPF, CNPJ, e-mail, phone and random key (EVP).
+"""Validação e geração de chaves PIX: CPF, CNPJ, e-mail, telefone e chave aleatória (EVP).
 
-The Python counterpart of ``@capibr/pix`` (TypeScript) and ``capibr/pix`` (PHP).
+A versão Python de ``@capibr/pix`` (TypeScript) e ``capibr/pix`` (PHP).
 """
 
 from capibr.core import (
@@ -14,27 +14,27 @@ from capibr.pix._pix import Pix, PixKeyType
 
 
 def is_valid(value: str) -> bool:
-    """True when ``value`` is a valid PIX key of any of the five types."""
+    """Verdadeiro quando ``value`` é uma chave PIX válida de qualquer um dos cinco tipos."""
     return Pix(value).is_valid()
 
 
 def validate(value: str) -> ValidationResult:
-    """Validates ``value`` and returns the rich result; ``meta.key_type`` holds the key type."""
+    """Valida ``value`` e devolve o resultado detalhado; ``meta.key_type`` traz o tipo da chave."""
     return Pix(value).validate()
 
 
-def format(value: str) -> str:  # noqa: A001 (the name every Capibr language uses)
-    """PIX keys have no mask: returns the key without the surrounding whitespace."""
+def format(value: str) -> str:  # noqa: A001 (o nome usado em toda linguagem da Capibr)
+    """Chave PIX não tem máscara: devolve a chave sem os espaços em branco das pontas."""
     return Pix(value).format()
 
 
 def strip(value: str) -> str:
-    """Removes the surrounding whitespace; the key itself is kept as typed."""
+    """Remove os espaços em branco das pontas; a chave em si fica como foi digitada."""
     return Pix(value).strip()
 
 
 def generate(key_type: PixKeyType = "evp") -> str:
-    """Generates a valid PIX key of the given type (a random key, EVP, by default)."""
+    """Gera uma chave PIX válida do tipo dado (por padrão, uma chave aleatória, EVP)."""
     return Pix.generate(key_type)
 
 

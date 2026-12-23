@@ -14,7 +14,7 @@ def reason(value: str) -> ReasonCode | None:
 
 
 def luhn(body: str) -> str:
-    """``body`` followed by its Luhn check digit (computed here, independently)."""
+    """``body`` seguido do seu dígito verificador de Luhn (calculado aqui, por conta própria)."""
     total = 0
     for i, char in enumerate(reversed(body)):
         d = int(char) * (2 if i % 2 == 0 else 1)
@@ -81,7 +81,7 @@ def test_brand_rules_are_pinned() -> None:
     ]
 
 
-# One BIN per boundary of every range in BRAND_RULES (the same table as the TypeScript tests).
+# Um BIN por limite de cada faixa de BRAND_RULES (a mesma tabela dos testes do TypeScript).
 @pytest.mark.parametrize(
     ("bin_", "expected"),
     [

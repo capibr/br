@@ -33,7 +33,7 @@ def test_closes_weekends_and_holidays() -> None:
     assert not is_business_day("2026-12-26")
     assert not is_business_day("2026-12-27")
     assert is_business_day("2026-12-28")
-    # Every weekday of an ordinary week, then its weekend.
+    # Cada dia de uma semana comum e depois o seu fim de semana.
     for day in range(2, 9):
         assert is_business_day(D(2026, 3, day)) is (day < 7)
 

@@ -22,11 +22,11 @@ def test_rich_result_has_no_meta() -> None:
 
 
 def test_handles_the_overflow_of_both_check_digits() -> None:
-    assert reason("10005500000") is None  # DV1 overflows (sum1 % 11 == 10)
-    assert reason("00000000994") is None  # DV1 overflows and DV2 wraps to 9
+    assert reason("10005500000") is None  # o DV1 estoura (sum1 % 11 == 10)
+    assert reason("00000000994") is None  # o DV1 estoura e o DV2 dá a volta até 9
     assert reason("90000000049") is None
     assert reason("00000001460") is None
-    assert reason("73000000000") is None  # DV2 of 10 gives 0
+    assert reason("73000000000") is None  # DV2 igual a 10 dá 0
     assert reason("10005500009") is ReasonCode.BAD_CHECK_DIGIT
 
 

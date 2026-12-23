@@ -1,4 +1,4 @@
-"""Parity: spec/gerador.json, read by every language. Add or change cases only in that JSON."""
+"""Paridade: spec/gerador.json, lido por toda linguagem. Casos novos ou mudados só nesse JSON."""
 
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ from capibr.gerador._tables import (
 
 
 def find_spec(start: Path, file: str) -> Path:
-    """Walks up from ``start`` to the nearest ``spec/<file>`` (works from ``mutants/`` too)."""
+    """Sobe a partir de ``start`` até o ``spec/<file>`` mais próximo (funciona em ``mutants/``)."""
     for directory in (start, *start.parents):
         candidate = directory / "spec" / file
         if candidate.is_file():
@@ -43,12 +43,12 @@ ERRORS: list[dict[str, Any]] = SPEC["errors"]
 
 
 def snake(name: str) -> str:
-    """The snake_case keyword of a camelCase option (``referenceDate`` is ``reference_date``)."""
+    """O argumento em snake_case de uma opção camelCase (``referenceDate`` é ``reference_date``)."""
     return re.sub("[A-Z]", lambda m: f"_{m.group().lower()}", name)
 
 
 def call(function: str, options: dict[str, Any]) -> dict[str, Any]:
-    """Calls a generator with the options of the spec and returns its record as plain data."""
+    """Chama um gerador com as opções do spec e devolve o seu registro como dados simples."""
     kwargs = {snake(name): value for name, value in options.items()}
     generator = getattr(gerador, function)
     result: dict[str, Any] = generator(**kwargs).to_dict()
@@ -56,7 +56,7 @@ def call(function: str, options: dict[str, Any]) -> dict[str, Any]:
 
 
 def error_of(function: str, options: dict[str, Any]) -> str:
-    """The error kind the spec names: a reason code, or invalid_argument for a ValueError."""
+    """O tipo de erro que o spec nomeia: um código de motivo, ou invalid_argument num ValueError."""
     try:
         call(function, options)
     except ValidationError as e:

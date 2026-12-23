@@ -29,9 +29,9 @@ def test_weights() -> None:
 def test_a_result_of_10_or_11_gives_0() -> None:
     assert reason("10000000008") is None  # 11 - 3 = 8
     assert reason("12629629637") is None  # 11 - 4 = 7
-    assert reason("10876543210") is None  # 11 - 1 = 10 gives 0
+    assert reason("10876543210") is None  # 11 - 1 = 10 dá 0
     assert reason("10876543211") is ReasonCode.BAD_CHECK_DIGIT
-    assert reason("00100000010") is None  # 11 - 0 = 11 gives 0
+    assert reason("00100000010") is None  # 11 - 0 = 11 dá 0
     assert reason("00100000011") is ReasonCode.BAD_CHECK_DIGIT
 
 

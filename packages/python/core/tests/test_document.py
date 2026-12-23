@@ -15,9 +15,9 @@ from capibr.core import (
 
 
 class FixedDoc(AbstractValidatableDocument):
-    """A document whose own check always answers ``reason``.
+    """Um documento cuja verificação própria sempre responde ``reason``.
 
-    ``_sanitize`` is the identity, so list tests can use plain tokens ('x', 'foo').
+    ``_sanitize`` é a identidade, então os testes das listas usam palavras simples ('x', 'foo').
     """
 
     def __init__(self, value: str, reason: ReasonCode | None) -> None:
@@ -37,7 +37,7 @@ class FixedDoc(AbstractValidatableDocument):
 
 
 class DigitsDoc(AbstractValidatableDocument):
-    """Keeps the default ``_sanitize``, ``_mask`` and ``_extract_meta``."""
+    """Mantém ``_sanitize``, ``_mask`` e ``_extract_meta`` padrão."""
 
     def __init__(self, value: str, reason: ReasonCode | None = None) -> None:
         super().__init__(value)
@@ -165,7 +165,7 @@ def test_default_sanitize_keeps_ascii_digits_only_and_mask_is_the_identity() -> 
 
 
 def test_default_sanitize_removes_other_unicode_digits() -> None:
-    # Arabic-Indic and full-width digits: Python's \\d would keep them, TS and PHP do not.
+    # Dígitos arábico-índicos e de largura total: o \\d do Python os manteria, TS e PHP não.
     assert DigitsDoc("1\u0663\uff122").strip() == "12"
 
 
@@ -193,3 +193,20 @@ def test_satisfies_the_validatable_document_protocol() -> None:
 def test_the_base_class_is_abstract() -> None:
     with pytest.raises(TypeError):
         AbstractValidatableDocument("1")  # type: ignore[abstract]
+
+
+@pytest.mark.parametrize("method", ["allow_list", "deny_list"])
+def test_a_bare_str_is_not_taken_as_a_list(method: str) -> None:
+    doc = DigitsDoc("5")
+    message = r"^the list takes an iterable of values, not a single str$"
+    with pytest.raises(TypeError, match=message):
+        getattr(doc, method)("52998224725")
+    assert doc.validate() == ValidationResult(True, None, "5", None)
+
+
+def test_the_lists_take_any_iterable_and_keep_a_copy() -> None:
+    values = ["5"]
+    doc = DigitsDoc("5", ReasonCode.BAD_CHECK_DIGIT).allow_list(iter(values))
+    values.clear()
+    assert doc.is_valid()
+    assert DigitsDoc("7").deny_list(v for v in ("7",)).validate().reason is ReasonCode.DENIED

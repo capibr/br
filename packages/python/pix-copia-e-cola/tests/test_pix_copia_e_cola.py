@@ -26,7 +26,7 @@ from capibr.pix_copia_e_cola._pix_copia_e_cola import (
     _crc16,
 )
 
-# The static and dynamic examples of the Manual de Padrões para Iniciação do Pix.
+# Os exemplos estático e dinâmico do Manual de Padrões para Iniciação do Pix.
 STATIC = (
     "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-426655440000"
     "5204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D"
@@ -51,7 +51,7 @@ def tlv(object_id: str, value: str) -> str:
 
 
 def code(*objects: str) -> str:
-    """A code made of ``objects`` followed by field 63 with the right CRC."""
+    """Um código feito de ``objects`` seguido do campo 63 com o CRC certo."""
     payload = "".join(objects) + "6304"
     return payload + _crc16(payload)
 
@@ -170,7 +170,7 @@ def test_rejects_a_lone_surrogate() -> None:
     assert reason(f"{STATIC[:40]}\ud800{STATIC[41:]}") is ReasonCode.INVALID_FORMAT
     assert reason(f"{STATIC[:40]}\udc00{STATIC[41:]}") is ReasonCode.INVALID_FORMAT
     assert reason(f"{STATIC[:40]}\udfff{STATIC[41:]}") is ReasonCode.INVALID_FORMAT
-    # In the name, where nothing else would reject it.
+    # No nome, onde nada mais o recusaria.
     assert reason(STATIC.replace("Fulano de Tal", "Fulano\ud800de Tal")) is (
         ReasonCode.INVALID_FORMAT
     )
@@ -209,18 +209,18 @@ def test_not_a_string_is_invalid_format() -> None:
 
 def test_structure() -> None:
     assert reason("") is ReasonCode.INVALID_FORMAT
-    assert reason("0002") is ReasonCode.INVALID_FORMAT  # a length of 0
-    assert reason("000201") is ReasonCode.INVALID_FORMAT  # no 63 at the end
-    assert reason("0003") is ReasonCode.INVALID_FORMAT  # shorter than its length
-    assert reason("00020") is ReasonCode.INVALID_FORMAT  # an incomplete head
+    assert reason("0002") is ReasonCode.INVALID_FORMAT  # tamanho 0
+    assert reason("000201") is ReasonCode.INVALID_FORMAT  # sem 63 no fim
+    assert reason("0003") is ReasonCode.INVALID_FORMAT  # mais curto que o seu tamanho
+    assert reason("00020") is ReasonCode.INVALID_FORMAT  # um cabeçalho incompleto
     assert reason("0A0201") is ReasonCode.INVALID_FORMAT
     assert reason(STATIC + "0") is ReasonCode.INVALID_FORMAT
-    # 00 must come first and 63 last.
+    # 00 tem de vir primeiro e 63 por último.
     assert reason(static(head="")) is ReasonCode.INVALID_FORMAT
     moved = tlv("52", "0000") + tlv("00", "01") + tlv("53", "986")
     assert reason(static(head="", middle=moved)) is ReasonCode.INVALID_FORMAT
     assert reason(STATIC + tlv("64", "x")) is ReasonCode.INVALID_FORMAT
-    # A repeated root object.
+    # Um objeto raiz repetido.
     assert reason(static(middle=tlv("52", "0000") * 2 + tlv("53", "986"))) is (
         ReasonCode.INVALID_FORMAT
     )
@@ -237,7 +237,7 @@ def test_every_mandatory_object(missing: str) -> None:
 def test_the_additional_data_template() -> None:
     assert reason(static(additional="")) is ReasonCode.INVALID_FORMAT
     assert reason(static(additional=tlv("62", "0599"))) is ReasonCode.INVALID_FORMAT
-    # Other objects of 62 are kept; a template without 05 reads as no txid.
+    # Os outros objetos de 62 ficam; um template sem 05 vale como sem txid.
     value = static(additional=tlv("62", tlv("50", "x")))
     info = PixCopiaECola(value).parse()
     assert info is not None
@@ -254,24 +254,24 @@ def test_the_pix_template() -> None:
     )
     no_gui = tlv("27", tlv("01", "x"))
     assert reason(static(mai=no_gui + tlv("26", tlv("00", GUI) + tlv("01", KEY)))) is None
-    # The GUI is compared without case (ASCII letters only).
+    # O GUI é comparado sem diferenciar caixa (só letras ASCII).
     upper = tlv("26", tlv("00", "BR.GOV.BCB.PIX") + tlv("01", KEY))
     assert reason(static(mai=upper)) is None
     dotted = tlv("26", tlv("00", "br.gov.bcb.p\u0130x") + tlv("01", KEY))
     assert reason(static(mai=dotted)) is ReasonCode.INVALID_FORMAT
-    # The first PIX template is the one read; a later one is ignored.
+    # Vale o primeiro template PIX; um posterior é ignorado.
     second = tlv("27", tlv("00", GUI) + tlv("01", "pix@bcb.gov.br"))
     info = PixCopiaECola(static(mai=tlv("26", tlv("00", GUI) + tlv("01", KEY)) + second)).parse()
     assert info is not None
     assert info.key == KEY
-    # Templates live from 26 to 51.
+    # Os templates ficam de 26 a 51.
     for object_id in ("25", "52"):
         outside = tlv(object_id, tlv("00", GUI) + tlv("01", KEY))
         assert reason(static(mai=outside)) is ReasonCode.INVALID_FORMAT
     for object_id in ("26", "51"):
         inside = tlv(object_id, tlv("00", GUI) + tlv("01", KEY))
         assert reason(static(mai=inside)) is None
-    # A key or a URL.
+    # Uma chave ou uma URL.
     assert reason(static(mai=tlv("26", tlv("00", GUI)))) is ReasonCode.INVALID_FORMAT
     assert reason(static(mai=tlv("26", tlv("00", GUI) + tlv("02", "info")))) is (
         ReasonCode.INVALID_FORMAT
@@ -301,7 +301,7 @@ def test_lengths() -> None:
     assert reason(static(mai=fss)) is ReasonCode.WRONG_LENGTH
     assert reason(static(additional=tlv("62", tlv("05", "A" * 25)))) is None
     assert reason(static(additional=tlv("62", tlv("05", "A" * 26)))) is ReasonCode.WRONG_LENGTH
-    # Only the known objects of each template are measured.
+    # Só os objetos conhecidos de cada template são medidos.
     assert reason(static(additional=tlv("62", tlv("05", "A") + tlv("03", "x")))) is None
     long_info = tlv("26", tlv("00", GUI) + tlv("01", KEY) + tlv("05", "x" * 30))
     assert reason(static(mai=long_info)) is None
@@ -317,7 +317,7 @@ def _split(value: str) -> list[str]:
 
 
 def test_crc_length() -> None:
-    assert reason(STATIC[:-1]) is ReasonCode.INVALID_FORMAT  # shorter than its length
+    assert reason(STATIC[:-1]) is ReasonCode.INVALID_FORMAT  # mais curto que o seu tamanho
     payload = STATIC[:-8]
     assert reason(payload + "63031D3") is ReasonCode.WRONG_LENGTH
     assert reason(payload + "63051D3D0") is ReasonCode.WRONG_LENGTH
@@ -407,7 +407,7 @@ def test_the_key() -> None:
     assert reason(with_key("not a key")) is ReasonCode.INVALID_FORMAT
     assert reason(with_key(" pix@bcb.gov.br")) is ReasonCode.INVALID_FORMAT
     assert reason(with_key("pix@bcb.gov.br\0")) is ReasonCode.INVALID_FORMAT
-    # A URL next to the key is a dynamic code that also names the key.
+    # Uma URL junto da chave é um código dinâmico que também traz a chave.
     both = tlv("26", tlv("00", GUI) + tlv("01", KEY) + tlv("25", "pix.example.com/x"))
     info = PixCopiaECola(static(mai=both)).parse()
     assert info is not None

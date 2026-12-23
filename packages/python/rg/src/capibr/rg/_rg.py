@@ -1,4 +1,4 @@
-"""The RG (carteira de identidade) and CIN validator."""
+"""O validador de RG (carteira de identidade) e CIN."""
 
 from __future__ import annotations
 
@@ -11,83 +11,84 @@ from capibr.core import AbstractValidatableDocument, DocumentMeta, ReasonCode, r
 from capibr.cpf import Cpf
 
 RgType = Literal["rg", "cin"]
-"""``cin`` for a Carteira de Identidade Nacional (CPF number), ``rg`` otherwise."""
+"""``cin`` para a Carteira de Identidade Nacional (número do CPF); ``rg`` nos outros casos."""
 
 UFS: tuple[str, ...] = (
     *("AC", "AL", "AM", "AP", "BA", "CE", "DF", "ES", "GO", "MA", "MG", "MS", "MT", "PA"),
     *("PB", "PE", "PI", "PR", "RJ", "RN", "RO", "RR", "RS", "SC", "SE", "SP", "TO"),
 )
-"""The 27 federative units."""
+"""As 27 unidades federativas."""
 
 ASCII_UPPER = str.maketrans(string.ascii_lowercase, string.ascii_uppercase)
-"""Uppercases ASCII letters only, as PHP's strtoupper() does."""
+"""Passa para maiúsculas só as letras ASCII, como o strtoupper() do PHP."""
 
 WHITESPACE = re.compile(r"[\t\n\v\f\r ]")
-"""ASCII whitespace."""
+"""Espaço em branco ASCII."""
 
 SEPARATORS = re.compile(r"[\t\n\v\f\r ./-]")
-"""What an RG drops: ASCII whitespace, dots, hyphens and slashes."""
+"""O que o RG descarta: espaço em branco ASCII, pontos, hífens e barras."""
 
 SHAPE = re.compile("[0-9]*X?")
-"""Digits, optionally ending in X."""
+"""Dígitos, terminando opcionalmente em X."""
 
 
 @dataclass(frozen=True)
 class RgInfo:
-    """What a valid number is, and whether its check digits were verified.
+    """O que um número válido é, e se os seus dígitos verificadores foram conferidos.
 
-    Mirrors the TypeScript ``RgInfo`` interface and the PHP ``RgInfo`` class;
-    :meth:`to_dict` gives the keys the other languages (and ``spec/``) use.
+    Espelha a interface ``RgInfo`` do TypeScript e a classe ``RgInfo`` do PHP;
+    :meth:`to_dict` dá as chaves das outras linguagens (e de ``spec/``).
     """
 
     type: RgType
-    """``cin`` for a Carteira de Identidade Nacional (CPF number), ``rg`` otherwise."""
+    """``cin`` para a Carteira de Identidade Nacional (número do CPF); ``rg`` nos outros casos."""
 
     uf: str | None
-    """The state passed in ``uf``, or None."""
+    """O estado passado em ``uf``, ou None."""
 
     checked: bool
-    """True when check digits were verified (a CIN, through the CPF rule).
+    """Verdadeiro quando os dígitos verificadores foram conferidos (a CIN, pela regra do CPF).
 
-    False for an RG: no state publishes a check-digit rule that could be confirmed in an
-    official source, so only the shape of the number is checked.
+    Falso no RG: nenhum estado publica uma regra de dígito verificador que se possa
+    confirmar numa fonte oficial, então só o formato do número é conferido.
     """
 
     def to_dict(self) -> dict[str, str | bool | None]:
-        """The fields as plain data, shaped like the TypeScript object."""
+        """Os campos como dados simples, no formato do objeto TypeScript."""
         return {"type": self.type, "uf": self.uf, "checked": self.checked}
 
 
 class Rg(AbstractValidatableDocument):
-    """Validates the RG (carteira de identidade) number, and the Carteira de Identidade Nacional.
+    """Valida o número do RG (carteira de identidade) e da Carteira de Identidade Nacional.
 
-    The CIN's number is the CPF. Each state numbers its own RGs (Lei 7.116/1983 leaves
-    the number to the issuing body), and no state publishes a check-digit rule that could
-    be confirmed in an official source. So an RG is checked for its shape only: digits,
-    optionally ending in ``X``, 5 to 14 characters once separators are dropped. With
-    ``cin=True`` the number is a CPF and its check digits are verified.
+    O número da CIN é o CPF. Cada estado numera os seus RGs (a Lei 7.116/1983 deixa o
+    número a cargo do órgão emissor), e nenhum estado publica uma regra de dígito
+    verificador que se possa confirmar numa fonte oficial. Por isso o RG é conferido só
+    pelo formato: dígitos, terminando opcionalmente em ``X``, de 5 a 14 caracteres
+    depois de descartar os separadores. Com ``cin=True`` o número é um CPF e os seus
+    dígitos verificadores são conferidos.
 
-    ``uf`` is the issuing state (UF abbreviation, any case, ASCII whitespace allowed),
-    echoed back in ``meta.uf``; a value that names no state makes the number
+    ``uf`` é o estado emissor (sigla da UF, em qualquer caixa, com espaço em branco ASCII
+    permitido), devolvido em ``meta.uf``; um valor que não é estado faz o número dar
     ``unknown_uf``.
     """
 
     def __init__(self, value: str, *, uf: str | None = None, cin: bool = False) -> None:
-        """Keeps ``value`` as typed, with the issuing state and the kind of number."""
+        """Guarda ``value`` como foi recebido, com o estado emissor e o tipo de número."""
         super().__init__(value)
         code = WHITESPACE.sub("", uf).translate(ASCII_UPPER) if isinstance(uf, str) else None
-        # An unknown state fails validation, so it never reaches meta.
+        # Um estado desconhecido reprova a validação, então nunca chega a meta.
         self._uf_unknown = code is not None and code not in UFS
         self._uf = code
         self._cin = cin is True
 
     @staticmethod
     def generate(*, cin: bool = False, formatted: bool = False) -> str:
-        """Generates a number for test data.
+        """Gera um número para dados de teste.
 
-        A CPF when ``cin`` is true (masked as a CPF, 000.000.000-00, when ``formatted``),
-        otherwise 9 random digits (an RG's shape; no state's check digit is computed, as
-        none could be confirmed).
+        Um CPF quando ``cin`` é verdadeiro (com a máscara do CPF, 000.000.000-00, se
+        ``formatted``); senão, 9 dígitos sorteados (o formato de um RG; nenhum dígito
+        verificador estadual é calculado, já que nenhum pôde ser confirmado).
         """
         return Cpf.generate(formatted=formatted) if cin is True else random_digits(9)
 
@@ -95,11 +96,11 @@ class Rg(AbstractValidatableDocument):
         return "rg"
 
     def _sanitize(self, value: str) -> str:
-        """A CIN keeps the CPF's digits only.
+        """A CIN fica só com os dígitos do CPF.
 
-        An RG drops ASCII whitespace, dots, hyphens and slashes and uppercases ASCII
-        letters; any other character is kept, so that validation reports it as
-        ``invalid_format``.
+        O RG descarta espaço em branco ASCII, pontos, hífens e barras e passa as letras
+        ASCII para maiúsculas; qualquer outro caractere fica, para que a validação o
+        aponte como ``invalid_format``.
         """
         if self._cin:
             return re.sub("[^0-9]", "", value)
@@ -112,28 +113,28 @@ class Rg(AbstractValidatableDocument):
         return ReasonCode.UNKNOWN_UF if self._uf_unknown else None
 
     def _shape_reason(self) -> ReasonCode | None:
-        """Digits, optionally ending in X, 5 to 14 characters."""
+        """Dígitos, terminando opcionalmente em X, de 5 a 14 caracteres."""
         value = self._sanitize(self._raw)
         if not SHAPE.fullmatch(value):
             return ReasonCode.INVALID_FORMAT
         return ReasonCode.WRONG_LENGTH if len(value) < 5 or len(value) > 14 else None
 
     def _extract_meta(self, normalized: str) -> DocumentMeta:
-        """The state passed in, and the kind of number (``rg`` or ``cin``)."""
+        """O estado informado e o tipo de número (``rg`` ou ``cin``)."""
         return DocumentMeta(uf=self._uf, type=self._type())
 
     def _mask(self, stripped: str) -> str:
-        """A CIN takes the CPF mask (000.000.000-00); an RG has no national mask."""
+        """A CIN usa a máscara do CPF (000.000.000-00); o RG não tem máscara nacional."""
         return Cpf(stripped).format() if self._cin else stripped
 
     def info(self) -> RgInfo | None:
-        """Kind, state and whether check digits were verified, for a valid number.
+        """Tipo, estado e se os dígitos verificadores foram conferidos, num número válido.
 
-        None when it is not valid or was accepted by the allow list only.
+        None quando ele não é válido ou só foi aceito pela lista de permissão.
         """
         meta = self.validate().meta
         return None if meta is None else RgInfo(self._type(), meta.uf, self._cin)
 
     def _type(self) -> RgType:
-        """``cin`` or ``rg``."""
+        """``cin`` ou ``rg``."""
         return "cin" if self._cin else "rg"

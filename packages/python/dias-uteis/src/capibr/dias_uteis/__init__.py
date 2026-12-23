@@ -1,6 +1,6 @@
-"""Business days in Brazil, counting the national and state holidays and the optional days off.
+"""Dias úteis no Brasil, contando os feriados nacionais e estaduais e os pontos facultativos.
 
-The Python counterpart of ``@capibr/dias-uteis`` (TypeScript) and ``capibr/dias-uteis`` (PHP).
+A versão Python de ``@capibr/dias-uteis`` (TypeScript) e ``capibr/dias-uteis`` (PHP).
 """
 
 from capibr.dias_uteis._dias_uteis import (

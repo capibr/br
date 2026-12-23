@@ -1,7 +1,7 @@
-"""Agency and account check digits of the Brazilian banks that publish their rule.
+"""Dígitos verificadores de agência e conta dos bancos brasileiros que publicam a sua regra.
 
-Banco do Brasil, Bradesco, Itaú and Santander. The Python counterpart of
-``@capibr/conta-bancaria`` (TypeScript) and ``capibr/conta-bancaria`` (PHP).
+Banco do Brasil, Bradesco, Itaú e Santander. A versão Python de
+``@capibr/conta-bancaria`` (TypeScript) e ``capibr/conta-bancaria`` (PHP).
 """
 
 from capibr.conta_bancaria._conta_bancaria import (
@@ -9,7 +9,7 @@ from capibr.conta_bancaria._conta_bancaria import (
     ContaBancariaField,
     ContaBancariaReason,
     ContaBancariaResult,
-    format,  # noqa: A004 (the name every Capibr language uses)
+    format,  # noqa: A004 (o nome usado em toda linguagem da Capibr)
     generate,
     is_supported,
     is_valid,

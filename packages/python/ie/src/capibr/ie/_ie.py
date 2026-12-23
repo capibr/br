@@ -1,4 +1,4 @@
-"""The IE validator."""
+"""O validador de IE."""
 
 from __future__ import annotations
 
@@ -15,21 +15,22 @@ from capibr.ie._state import StateInput, resolve_uf
 
 
 class Ie(AbstractValidatableDocument):
-    """Validates Brazilian IE (Inscrição Estadual) numbers, with the rule of each of the 27 states.
+    """Valida números de IE (Inscrição Estadual) com a regra de cada um dos 27 estados.
 
-    The state picks the rule: the number of digits, the fixed leading digits some
-    states require, and the check digits. A number that fails any of them is
-    ``bad_check_digit``; a state that is not a Brazilian UF raises
-    :class:`InvalidStateRuleError` (reason ``unknown_uf``).
+    O estado escolhe a regra: a quantidade de dígitos, os dígitos iniciais fixos que
+    alguns estados exigem e os dígitos verificadores. Um número que falha em qualquer
+    um deles é ``bad_check_digit``; um estado que não é UF do Brasil lança
+    :class:`InvalidStateRuleError` (motivo ``unknown_uf``).
     """
 
     def __init__(self, value: str, state: StateInput) -> None:
-        """Keeps ``value`` as typed and resolves ``state``.
+        """Guarda ``value`` como foi recebido e resolve ``state``.
 
-        ``value`` is the IE, masked or not (São Paulo's rural producer IE keeps its
-        leading ``P``). ``state`` is the IBGE code (``35``, ``StateEnum.SP``, ``'35'``)
-        or the UF abbreviation in any case (``'SP'``, ``'sp'``). Raises
-        :class:`InvalidStateRuleError` when the state is not a Brazilian UF.
+        ``value`` é a IE, com máscara ou sem (a IE de produtor rural de São Paulo
+        mantém o ``P`` inicial). ``state`` é o código do IBGE (``35``,
+        ``StateEnum.SP``, ``'35'``) ou a sigla da UF em qualquer caixa (``'SP'``,
+        ``'sp'``). Lança :class:`InvalidStateRuleError` quando o estado não é uma UF do
+        Brasil.
         """
         super().__init__(value)
         uf = resolve_uf(state)
@@ -39,11 +40,12 @@ class Ie(AbstractValidatableDocument):
 
     @staticmethod
     def generate(state: StateInput) -> str:
-        """Generates a valid IE for the given state, unmasked.
+        """Gera uma IE válida do estado dado, sem máscara.
 
-        Draws numbers of one of the state's lengths, with its fixed leading digits,
-        until one passes validation. Meant for test data, not a hot path. Raises
-        :class:`InvalidStateRuleError` when the state is not a Brazilian UF.
+        Sorteia números de um dos tamanhos do estado, com os seus dígitos iniciais
+        fixos, até um passar na validação. Feito para dados de teste, não para trechos
+        de desempenho crítico. Lança :class:`InvalidStateRuleError` quando o estado não
+        é uma UF do Brasil.
         """
         uf = resolve_uf(state)
         if uf is None:
@@ -70,5 +72,5 @@ class Ie(AbstractValidatableDocument):
         return None if valid else ReasonCode.BAD_CHECK_DIGIT
 
     def _extract_meta(self, normalized: str) -> DocumentMeta:
-        """The UF is known upfront (it picks the rule), so it is echoed back as metadata."""
+        """A UF já é conhecida de antemão (ela escolhe a regra), então volta como metadado."""
         return DocumentMeta(uf=self._uf)

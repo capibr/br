@@ -14,7 +14,7 @@ from capibr.ddd._ddd import AROUND, BY_CODE, DDD, WHITESPACE
 
 
 def find_source(start: Path) -> Path:
-    """Walks up from ``start`` to packages/js/ddd/scripts/codigos-nacionais.json."""
+    """Sobe a partir de ``start`` até packages/js/ddd/scripts/codigos-nacionais.json."""
     for directory in (start, *start.parents):
         candidate = directory / "js" / "ddd" / "scripts" / "codigos-nacionais.json"
         if candidate.is_file():
@@ -90,7 +90,7 @@ def test_by_uf() -> None:
     assert by_uf("XX") == []
     assert by_uf("") == []
     assert by_uf("S\u00e3o") == []
-    assert by_uf("\u017fP") == []  # the long s is not an ASCII letter
+    assert by_uf("\u017fP") == []  # o s longo não é letra ASCII
     assert by_uf("SP\u00a0") == []
     assert by_uf(cast(Any, None)) == []
 

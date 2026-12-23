@@ -1,4 +1,4 @@
-"""The exception raised for a state that is not a Brazilian UF."""
+"""A exceção lançada para um estado que não é uma UF do Brasil."""
 
 from __future__ import annotations
 
@@ -6,12 +6,12 @@ from capibr.core import ReasonCode, ValidationError
 
 
 class InvalidStateRuleError(ValidationError):
-    """Raised by :class:`Ie` (constructor and ``generate()``) for a state that is not a UF.
+    """Lançada por :class:`Ie` (construtor e ``generate()``) para um estado que não é UF.
 
-    Always carries the reason ``unknown_uf``. It extends :class:`ValidationError`, so
-    a single ``except`` handles it with every other validation error. It is the
-    ``InvalidStateRuleException`` of the TypeScript and PHP packages, and that name is
-    exported as an alias.
+    Traz sempre o motivo ``unknown_uf``. Estende :class:`ValidationError`, então um
+    único ``except`` a trata junto com os outros erros de validação. É a
+    ``InvalidStateRuleException`` dos pacotes TypeScript e PHP, e esse nome é exportado
+    como apelido.
     """
 
     def __init__(self, document: str = "ie", normalized: str = "") -> None:
@@ -19,4 +19,4 @@ class InvalidStateRuleError(ValidationError):
 
 
 InvalidStateRuleException = InvalidStateRuleError
-"""The name the TypeScript and PHP packages use."""
+"""O nome usado pelos pacotes TypeScript e PHP."""

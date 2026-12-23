@@ -57,7 +57,7 @@ def test_uppercases_ascii_letters_only_and_removes_everything_else() -> None:
     assert Placa("b.r.a-1.a.2.3").strip() == "BRA1A23"
     assert Placa("ß\u0131Á\uff21٣é\u00a0BRA1A23").strip() == "BRA1A23"
     assert reason("ßB1C23") is ReasonCode.WRONG_LENGTH
-    assert reason("\u0131BC1D23") is ReasonCode.WRONG_LENGTH  # dotless i
+    assert reason("\u0131BC1D23") is ReasonCode.WRONG_LENGTH  # i sem pingo
 
 
 def test_lists_override_the_check_and_ignore_mask_and_case() -> None:

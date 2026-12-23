@@ -63,7 +63,7 @@ def _restore_source() -> Iterator[None]:
 
 
 def picks(*numbers: int) -> Callable[[int, int], int]:
-    """A source that returns ``numbers`` in order, then seeded random numbers."""
+    """Uma fonte que devolve ``numbers`` em ordem e depois números sorteados com semente."""
     queue = list(numbers)
     seeded = random.Random(11)
 
@@ -74,7 +74,7 @@ def picks(*numbers: int) -> Callable[[int, int], int]:
 
 
 def at_ends(*ranges: tuple[int, int], highest: bool) -> Callable[[int, int], int]:
-    """A source that draws an end of each of ``ranges``, and seeded numbers for the others."""
+    """Uma fonte que sorteia uma ponta de cada uma de ``ranges`` e, nas outras, com semente."""
     seeded = random.Random(13)
 
     def source(minimum: int, maximum: int) -> int:
@@ -88,7 +88,7 @@ def at_ends(*ranges: tuple[int, int], highest: bool) -> Callable[[int, int], int
 def first_then_ends(
     first: tuple[int, ...], *ranges: tuple[int, int], highest: bool
 ) -> Callable[[int, int], int]:
-    """A source that returns ``first`` in order, then works as :func:`at_ends`."""
+    """Uma fonte que devolve ``first`` em ordem e depois funciona como :func:`at_ends`."""
     queue = list(first)
     rest = at_ends(*ranges, highest=highest)
 
@@ -99,7 +99,7 @@ def first_then_ends(
 
 
 def ends(count: int, *, highest: bool) -> Callable[[int, int], int]:
-    """A source whose first ``count`` draws are an end of their range, then seeded ones."""
+    """Uma fonte cujos ``count`` primeiros sorteios são uma ponta da faixa, e depois com semente."""
     calls = [0]
     seeded = random.Random(12)
 
@@ -191,7 +191,7 @@ def test_pessoa_reaches_both_ends_of_the_ages_and_of_the_birth_window() -> None:
 
 
 def test_pessoa_draws_two_different_surnames() -> None:
-    # middle 5, last 5 → the last skips the middle one.
+    # meio 5, último 5 → o último pula o do meio.
     use_source(picks(0, 0, 0, 5, 5))
     assert pessoa(reference_date=REF).name == "Maria Ferreira Alves"
     use_source(picks(0, 0, 0, 5, 4))
@@ -255,7 +255,7 @@ def test_pessoa_to_dict() -> None:
 
 
 def test_takes_today_in_utc_by_default(monkeypatch: pytest.MonkeyPatch) -> None:
-    # 2026-12-23 23:00 UTC is already the 24th in the east and still the 23rd in the west.
+    # 2026-12-23 23:00 UTC já é dia 24 no leste e ainda dia 23 no oeste.
     monkeypatch.setattr(time, "time", lambda: 1_798_066_800.5)
     assert today() == D(2026, 12, 23)
     p = pessoa(seed=100, sex="F")
@@ -331,7 +331,7 @@ def test_empresa_documents_pass_and_agree_with_the_state() -> None:
 
 
 def test_empresa_reaches_both_ends_of_the_opening_dates() -> None:
-    # The first draws are the state, the surname, the activity and the suffix.
+    # Os primeiros sorteios são o estado, o sobrenome, o ramo e a terminação.
     use_source(first_then_ends((0, 0, 0, 0), (30, 14_600), highest=False))
     assert empresa(reference_date=REF).opening_date == D(2026, 11, 23)
     use_source(first_then_ends((26, 39, 15, 3), (30, 14_600), highest=True))
@@ -420,10 +420,14 @@ def test_with_seed_restores_the_source_even_when_the_callback_raises() -> None:
 
     with pytest.raises(RuntimeError, match="boom"):
         with_seed(1, lambda: (_ for _ in ()).throw(RuntimeError("boom")))
-    assert random_int(0, 9) != -1  # the default source works again
+    assert random_int(0, 9) != -1  # a fonte padrão volta a funcionar
     use_source(fixed)
     assert with_seed(1, lambda: random_int(0, 9)) == with_seed(1, lambda: random_int(0, 9))
-    assert random_int(0, 9) in range(10)
+    # A fonte que quem chamou definiu volta depois da chamada com semente.
+    assert random_int(0, 9) == 7
+    with pytest.raises(RuntimeError, match="boom"):
+        with_seed(1, lambda: (_ for _ in ()).throw(RuntimeError("boom")))
+    assert random_int(0, 9) == 7
 
 
 def test_a_nested_seeded_call_lets_the_outer_sequence_go_on() -> None:

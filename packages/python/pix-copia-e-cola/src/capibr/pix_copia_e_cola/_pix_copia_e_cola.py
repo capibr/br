@@ -1,4 +1,4 @@
-"""The PIX copia e cola (BR Code) reader, validator and builder."""
+"""O leitor, validador e montador do PIX copia e cola (BR Code)."""
 
 from __future__ import annotations
 
@@ -17,101 +17,101 @@ from capibr.core import (
 from capibr.pix import Pix, PixKeyType
 
 BrCodeType = Literal["static", "dynamic"]
-"""A static BR Code carries the PIX key; a dynamic one carries the URL of a payload."""
+"""O BR Code estático traz a chave PIX; o dinâmico traz a URL de um payload."""
 
 GUI = "br.gov.bcb.pix"
-"""The GUI of the PIX arrangement in a Merchant Account Information template."""
+"""O GUI do arranjo PIX num template de Merchant Account Information."""
 
 TRIMMED = " \t\n\r\0\v"
-"""What PHP's trim() removes: space, tab, line feed, carriage return, NUL and vertical tab."""
+"""O que o trim() do PHP remove: espaço, tab, LF, CR, NUL e tab vertical."""
 
 MANDATORY: tuple[str, ...] = ("52", "53", "58", "59", "60", "62")
-"""Root objects every PIX BR Code carries besides 00 (first), 63 (last) and the PIX MAI."""
+"""Objetos raiz que todo BR Code PIX traz além de 00 (o primeiro), 63 (o último) e o MAI PIX."""
 
 ROOT_MAX: dict[str, int] = {"54": 13, "59": 25, "60": 15}
-"""Maximum length of each root object (EMV QRCPS and Manual do BR Code tables)."""
+"""Tamanho máximo de cada objeto raiz (tabelas do EMV QRCPS e do Manual do BR Code)."""
 
 ROOT_FIXED: dict[str, int] = {"00": 2, "01": 2, "52": 4, "53": 3, "58": 2, "63": 4}
-"""Fixed length of each root object that has one."""
+"""Tamanho fixo de cada objeto raiz que tem um."""
 
 SURROGATE = re.compile("[\ud800-\udfff]")
-"""A lone surrogate: a Python ``str`` that is not Unicode text (invalid UTF-8 in PHP)."""
+"""Um surrogate solto: uma ``str`` do Python que não é texto Unicode (UTF-8 inválido no PHP)."""
 
 AMOUNT = re.compile(r"[0-9]+\.?[0-9]*|\.[0-9]+")
-"""An amount as field 54 writes it: digits with an optional decimal point."""
+"""Um valor como o campo 54 o escreve: dígitos com um ponto decimal opcional."""
 
 TXID = re.compile(r"\*\*\*|[A-Za-z0-9]+")
-"""A transaction id: letters and digits, or ``***`` (no id)."""
+"""Um identificador de transação: letras e dígitos, ou ``***`` (sem identificador)."""
 
 URL_PROTOCOL = re.compile("https?://")
-"""The protocol a payload URL must not carry (matched on the URL in lower case)."""
+"""O protocolo que a URL do payload não pode trazer (casado com a URL em minúsculas)."""
 
 ASCII_LOWER = str.maketrans(string.ascii_uppercase, string.ascii_lowercase)
-"""Lower-cases the ASCII letters A to Z only, as the TypeScript and PHP packages do."""
+"""Passa para minúsculas só as letras ASCII de A a Z, como os pacotes TypeScript e PHP."""
 
 KEY_TYPES: dict[str | None, PixKeyType] = {key_type: key_type for key_type in get_args(PixKeyType)}
-"""Each PIX key type, by the name ``meta.key_type`` gives it."""
+"""Cada tipo de chave PIX, pelo nome que ``meta.key_type`` dá a ele."""
 
 
 @dataclass(frozen=True)
 class PixCopiaEColaInfo:
-    """The fields of a valid PIX copia e cola (BR Code), as :meth:`PixCopiaECola.parse` returns.
+    """Os campos de um PIX copia e cola (BR Code) válido, como :meth:`PixCopiaECola.parse` devolve.
 
-    The fields mirror the TypeScript ``PixCopiaEColaInfo`` interface and the PHP class of
-    the same name, in snake_case; :meth:`to_dict` gives the camelCase keys the other
-    languages (and ``spec/``) use.
+    Os campos espelham a interface ``PixCopiaEColaInfo`` do TypeScript e a classe de mesmo
+    nome do PHP, em snake_case; :meth:`to_dict` dá as chaves em camelCase das outras
+    linguagens (e de ``spec/``).
     """
 
     type: BrCodeType
-    """``static`` (a PIX key, field 26-01) or ``dynamic`` (a payload URL, field 26-25)."""
+    """``static`` (uma chave PIX, campo 26-01) ou ``dynamic`` (a URL de um payload, campo 26-25)."""
 
     point_of_initiation_method: str | None
-    """Field 01, Point of Initiation Method: ``11`` (static), ``12`` (single use) or None."""
+    """Campo 01, Point of Initiation Method: ``11`` (estático), ``12`` (uso único) ou None."""
 
     key: str | None
-    """Field 26-01, the PIX key, or None when the code has none."""
+    """Campo 26-01, a chave PIX, ou None quando o código não tem chave."""
 
     key_type: PixKeyType | None
-    """The type of the key (``cpf``, ``cnpj``, ``email``, ``phone`` or ``evp``), or None."""
+    """O tipo da chave (``cpf``, ``cnpj``, ``email``, ``phone`` ou ``evp``), ou None."""
 
     url: str | None
-    """Field 26-25, the payload URL without the protocol, or None."""
+    """Campo 26-25, a URL do payload sem o protocolo, ou None."""
 
     info_adicional: str | None
-    """Field 26-02, the free text for the payer, or None."""
+    """Campo 26-02, o texto livre para quem paga, ou None."""
 
     fss: str | None
-    """Field 26-03, the ISPB of the cash-out facilitator (Pix Saque), or None."""
+    """Campo 26-03, o ISPB do facilitador de saque (Pix Saque), ou None."""
 
     merchant_category_code: str
-    """Field 52, Merchant Category Code (``0000`` when not informed)."""
+    """Campo 52, Merchant Category Code (``0000`` quando não informado)."""
 
     transaction_currency: str
-    """Field 53, Transaction Currency (``986``, the real)."""
+    """Campo 53, Transaction Currency (``986``, o real)."""
 
     amount: str | None
-    """Field 54, Transaction Amount as written in the code (``100.50``), or None."""
+    """Campo 54, Transaction Amount como escrito no código (``100.50``), ou None."""
 
     country_code: str
-    """Field 58, Country Code (``BR``)."""
+    """Campo 58, Country Code (``BR``)."""
 
     merchant_name: str
-    """Field 59, Merchant Name (the payee)."""
+    """Campo 59, Merchant Name (quem recebe)."""
 
     merchant_city: str
-    """Field 60, Merchant City."""
+    """Campo 60, Merchant City."""
 
     postal_code: str | None
-    """Field 61, Postal Code, or None."""
+    """Campo 61, Postal Code, ou None."""
 
     txid: str | None
-    """Field 62-05, the transaction id, or None when absent or ``***`` (no id)."""
+    """Campo 62-05, o identificador da transação, ou None se ausente ou ``***`` (sem txid)."""
 
     crc: str
-    """Field 63, the CRC16 as written in the code."""
+    """Campo 63, o CRC16 como escrito no código."""
 
     def to_dict(self) -> dict[str, str | None]:
-        """Every field, under the camelCase key the TypeScript object and ``spec/`` use."""
+        """Todos os campos, com as chaves em camelCase do objeto TypeScript e de ``spec/``."""
         return {
             "type": self.type,
             "pointOfInitiationMethod": self.point_of_initiation_method,
@@ -133,7 +133,7 @@ class PixCopiaEColaInfo:
 
 
 class _Parsed(NamedTuple):
-    """The parsed objects of a well-formed BR Code."""
+    """Os objetos lidos de um BR Code bem formado."""
 
     root: dict[str, str]
     mai: dict[str, str]
@@ -141,19 +141,19 @@ class _Parsed(NamedTuple):
 
 
 class PixCopiaECola(AbstractValidatableDocument):
-    """Reads, validates and builds the PIX copia e cola.
+    """Lê, valida e monta o PIX copia e cola.
 
-    The BR Code text (EMV QRCPS Merchant-Presented Mode, as the Banco Central adopts it
-    for PIX) that a payer pastes into the bank app. Validation checks the structure (ID,
-    length and value objects, 00 first and 63 last, no repeated object), the mandatory
-    objects, the PIX Merchant Account Information (GUI ``br.gov.bcb.pix`` with a key or a
-    URL), the length and the content of each known object, the PIX key (through
-    ``capibr.pix``) and the CRC16. It works offline: it does not fetch the payload of a
-    dynamic code or look the key up in the DICT.
+    O texto do BR Code (EMV QRCPS Merchant-Presented Mode, como o Banco Central o adota
+    no PIX) que quem paga cola no app do banco. A validação confere a estrutura (objetos
+    de ID, tamanho e valor, 00 primeiro e 63 por último, sem objeto repetido), os
+    objetos obrigatórios, o Merchant Account Information do PIX (GUI ``br.gov.bcb.pix``
+    com uma chave ou uma URL), o tamanho e o conteúdo de cada objeto conhecido, a chave
+    PIX (por ``capibr.pix``) e o CRC16. Funciona sem rede: não busca o payload de um
+    código dinâmico nem consulta a chave no DICT.
     """
 
     @staticmethod
-    def build(  # noqa: PLR0913 (the fields of the BR Code)
+    def build(  # noqa: PLR0913 (os campos do BR Code)
         key: str,
         merchant_name: str,
         merchant_city: str,
@@ -165,12 +165,13 @@ class PixCopiaECola(AbstractValidatableDocument):
         merchant_category_code: str = "0000",
         unique: bool = False,
     ) -> str:
-        """Builds a static BR Code (PIX copia e cola) from its fields.
+        """Monta um BR Code estático (PIX copia e cola) a partir dos seus campos.
 
-        Raises :class:`ValueError` when a field does not fit the BR Code: an amount that is
-        not a positive integer of cents, a value longer than 99 characters, or a code that
-        would not validate (an invalid key, a name over 25 characters, a city over 15, a
-        txid with other characters than letters and digits, and so on).
+        Lança :class:`ValueError` quando um campo não cabe no BR Code: um valor que não é
+        inteiro positivo de centavos, um campo com mais de 99 caracteres ou um código que
+        não passaria na validação (uma chave inválida, um nome com mais de 25
+        caracteres, uma cidade com mais de 15, um txid com algo além de letras e dígitos
+        etc.).
         """
         if amount_in_cents is not None and (
             not isinstance(amount_in_cents, int)
@@ -210,10 +211,10 @@ class PixCopiaECola(AbstractValidatableDocument):
 
     @staticmethod
     def generate(key_type: PixKeyType = "evp") -> str:
-        """Generates a valid static BR Code for test data.
+        """Gera um BR Code estático válido para dados de teste.
 
-        A generated key of the given type (a random key by default), a fictitious payee,
-        a random amount and a random txid.
+        Uma chave gerada do tipo dado (por padrão, uma chave aleatória), um recebedor
+        fictício, um valor sorteado e um txid sorteado.
         """
         return PixCopiaECola.build(
             Pix.generate(key_type),
@@ -227,10 +228,10 @@ class PixCopiaECola(AbstractValidatableDocument):
         return "pix-copia-e-cola"
 
     def _sanitize(self, value: str) -> str:
-        """Removes the surrounding characters that PHP's trim() removes, nothing else.
+        """Remove das pontas os caracteres que o trim() do PHP remove, e nada mais.
 
-        The BR Code is text: the value is kept as typed, so that every language trims the
-        same way.
+        O BR Code é texto: o valor fica como foi digitado, para que toda linguagem apare as
+        pontas do mesmo jeito.
         """
         return value.strip(TRIMMED)
 
@@ -241,9 +242,9 @@ class PixCopiaECola(AbstractValidatableDocument):
             return ReasonCode.INVALID_FORMAT
         root, mai, additional = parsed
 
-        # The key (77), infoAdicional (72) and URL (77) limits of the manual need no check
-        # of their own: they are what the 99-character template leaves next to the
-        # 14-character GUI.
+        # Os limites do manual para a chave (77), o infoAdicional (72) e a URL (77) não
+        # precisam de verificação própria: são o que o template de 99 caracteres deixa ao
+        # lado do GUI de 14 caracteres.
         if (
             _bad_length(root, ROOT_FIXED, ROOT_MAX)
             or _bad_length(mai, {"03": 8}, {})
@@ -251,8 +252,9 @@ class PixCopiaECola(AbstractValidatableDocument):
         ):
             return ReasonCode.WRONG_LENGTH
 
-        # An absent URL reads as '' (a present one has at least 1 character), an absent fss
-        # as '' and an absent txid as '***' (no id), so that each check below reads one value.
+        # Uma URL ausente vale '' (uma presente tem pelo menos 1 caractere), um fss ausente
+        # vale '' e um txid ausente vale '***' (sem identificador), para que cada
+        # verificação abaixo leia um só valor.
         key = mai.get("01")
         url = mai.get("25", "")
         amount = root.get("54")
@@ -280,11 +282,11 @@ class PixCopiaECola(AbstractValidatableDocument):
         return None if _crc16(value[:-4]) == root["63"].upper() else ReasonCode.BAD_CHECK_DIGIT
 
     def parse(self) -> PixCopiaEColaInfo | None:
-        """The parsed fields of a valid code, or None. The allow and deny lists are not read."""
+        """Os campos lidos de um código válido, ou None. As listas não são consultadas."""
         if self._do_validate() is not None:
             return None
         parsed = _structure(self._sanitize(self._raw))
-        assert parsed is not None  # a valid code has its structure
+        assert parsed is not None  # um código válido tem a sua estrutura
         root, mai, additional = parsed
         key = mai.get("01")
         txid = additional.get("05")
@@ -309,25 +311,25 @@ class PixCopiaECola(AbstractValidatableDocument):
         )
 
     def _extract_meta(self, normalized: str) -> DocumentMeta:
-        """Whether the code is static or dynamic, and the type of its PIX key."""
+        """Se o código é estático ou dinâmico, e o tipo da sua chave PIX."""
         info = self.parse()
-        assert info is not None  # only called on a valid value
+        assert info is not None  # só é chamado com um valor válido
         return DocumentMeta(type=info.type, key_type=info.key_type)
 
 
 def _parse_tlv(value: str) -> list[tuple[str, str]] | None:
-    """Splits ``value`` into ID, length and value objects (EMV TLV).
+    """Divide ``value`` em objetos de ID, tamanho e valor (TLV do EMV).
 
-    A two-digit ID, a two-digit length from 01 to 99 counted in characters, then the
-    value. None when it does not split.
+    Um ID de dois dígitos, um tamanho de dois dígitos de 01 a 99 contado em caracteres,
+    e então o valor. None quando não se divide.
     """
     objects: list[tuple[str, str]] = []
     i = 0
-    # Each object takes at least 5 characters, so the loop ends long before this bound.
+    # Cada objeto ocupa pelo menos 5 caracteres, então o laço termina bem antes desse limite.
     for _ in range(len(value)):
         if i >= len(value):
             break
-        # At most 4 characters: the ID and the length, all digits.
+        # No máximo 4 caracteres: o ID e o tamanho, todos dígitos.
         head = value[i : i + 4]
         if not re.fullmatch("[0-9]{4}", head):
             return None
@@ -340,7 +342,7 @@ def _parse_tlv(value: str) -> list[tuple[str, str]] | None:
 
 
 def _tlv(object_id: str, value: str) -> str:
-    """One data object written as ID, two-digit length and value."""
+    """Um objeto de dados escrito como ID, tamanho de dois dígitos e valor."""
     length = len(value)
     if length < 1 or length > 99:
         raise ValueError(f"Field {object_id} must have 1 to 99 characters")
@@ -348,9 +350,9 @@ def _tlv(object_id: str, value: str) -> str:
 
 
 def _crc16(text: str) -> str:
-    """CRC16-CCITT-FALSE (polynomial 0x1021, initial value 0xFFFF) over the UTF-8 bytes.
+    """CRC16-CCITT-FALSE (polinômio 0x1021, valor inicial 0xFFFF) sobre os bytes UTF-8.
 
-    Returned as 4 upper-case hexadecimal digits.
+    Devolvido como 4 dígitos hexadecimais em maiúsculas.
     """
     crc = 0xFFFF
     for byte in text.encode():
@@ -361,18 +363,18 @@ def _crc16(text: str) -> str:
 
 
 def _key_type(key: str) -> PixKeyType:
-    """The type of a valid PIX key."""
+    """O tipo de uma chave PIX válida."""
     meta = Pix(key).validate().meta
-    assert meta is not None  # a valid key has its type
+    assert meta is not None  # uma chave válida tem o seu tipo
     return KEY_TYPES[meta.key_type]
 
 
 def _structure(value: str) -> _Parsed | None:
-    """Splits the code into its objects and finds the PIX template.
+    """Divide o código nos seus objetos e encontra o template PIX.
 
-    None when the text is not Unicode, does not split into objects, repeats a root
-    object, does not start with 00 or end with 63, lacks a mandatory object, has a
-    template that does not split, or has no PIX template.
+    None quando o texto não é Unicode, não se divide em objetos, repete um objeto raiz,
+    não começa com 00 ou não termina com 63, não tem um objeto obrigatório, tem um
+    template que não se divide ou não tem template PIX.
     """
     objects = None if SURROGATE.search(value) else _parse_tlv(value)
     if not objects:
@@ -401,7 +403,7 @@ def _structure(value: str) -> _Parsed | None:
 
 
 def _bad_length(objects: dict[str, str], fixed: dict[str, int], maximum: dict[str, int]) -> bool:
-    """True when an object present in ``objects`` breaks its length in ``fixed`` or ``maximum``."""
+    """Verdadeiro quando um objeto de ``objects`` foge do tamanho de ``fixed`` ou ``maximum``."""
     for object_id, content in objects.items():
         length = len(content)
         if (object_id in fixed and length != fixed[object_id]) or (
@@ -412,10 +414,10 @@ def _bad_length(objects: dict[str, str], fixed: dict[str, int], maximum: dict[st
 
 
 def _has_non_digit(value: str) -> bool:
-    """True when ``value`` has a character that is not an ASCII digit."""
+    """Verdadeiro quando ``value`` tem algum caractere que não é dígito ASCII."""
     return re.search("[^0-9]", value) is not None
 
 
 def _has_nonzero(value: str) -> bool:
-    """True when ``value`` has a digit from 1 to 9 (an amount above zero)."""
+    """Verdadeiro quando ``value`` tem um dígito de 1 a 9 (um valor acima de zero)."""
     return re.search("[1-9]", value) is not None

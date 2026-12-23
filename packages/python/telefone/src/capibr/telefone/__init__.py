@@ -1,6 +1,6 @@
-"""Validation, formatting and generation of Brazilian phone numbers, by Anatel's rules.
+"""Validação, formatação e geração de telefones brasileiros, pelas regras da Anatel.
 
-The Python counterpart of ``@capibr/telefone`` (TypeScript) and ``capibr/telefone`` (PHP).
+A versão Python de ``@capibr/telefone`` (TypeScript) e ``capibr/telefone`` (PHP).
 """
 
 from capibr.core import (
@@ -19,38 +19,38 @@ from capibr.telefone._telefone import (
 
 
 def is_valid(value: str) -> bool:
-    """True when ``value`` is a valid Brazilian phone number, masked or not."""
+    """Verdadeiro quando ``value`` é um telefone brasileiro válido, com máscara ou sem."""
     return Telefone(value).is_valid()
 
 
 def validate(value: str) -> ValidationResult:
-    """Validates ``value`` and returns the rich result (valid, reason, normalized, meta)."""
+    """Valida ``value`` e devolve o resultado detalhado (valid, reason, normalized, meta)."""
     return Telefone(value).validate()
 
 
 def info(value: str) -> TelefoneInfo | None:
-    """Kind, area code and state of a valid number, or None when it is not valid."""
+    """Tipo, DDD e estado de um número válido, ou None quando ele não é válido."""
     return Telefone(value).info()
 
 
-def format(value: str) -> str:  # noqa: A001 (the name every Capibr language uses)
-    """National form: ``(11) 2345-6789``, ``(11) 98765-4321``, ``0800 123 4567``.
+def format(value: str) -> str:  # noqa: A001 (o nome usado em toda linguagem da Capibr)
+    """Forma nacional: ``(11) 2345-6789``, ``(11) 98765-4321``, ``0800 123 4567``.
 
-    Best-effort: a value that fits no mask is returned stripped.
+    Sem validar: um valor que não cabe em nenhuma máscara volta sem máscara.
     """
     return Telefone(value).format()
 
 
 def format_e164(value: str) -> str:
-    """E.164 form (``+5511987654321``) for numbers with an area code; others come stripped."""
+    """Forma E.164 (``+5511987654321``) para números com DDD; os outros voltam sem máscara."""
     return Telefone(value).format_e164()
 
 
 def strip(value: str) -> str:
-    """National form without separators.
+    """Forma nacional sem separadores.
 
-    Drops whitespace, dots, hyphens, parentheses, the country code and the national
-    prefix (with or without a carrier selection code).
+    Descarta espaços em branco, pontos, hífens, parênteses, o código do país e o prefixo
+    nacional (com ou sem código de seleção de prestadora).
     """
     return Telefone(value).strip()
 
@@ -61,7 +61,7 @@ def generate(
     *,
     formatted: bool = False,
 ) -> str:
-    """Generates a valid number of ``telefone_type``, with ``ddd`` when it has an area code."""
+    """Gera um número válido de ``telefone_type``, com ``ddd`` quando o tipo tem DDD."""
     return Telefone.generate(telefone_type, ddd, formatted=formatted)
 
 

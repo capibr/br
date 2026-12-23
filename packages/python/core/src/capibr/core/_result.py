@@ -1,4 +1,4 @@
-"""Result and metadata value objects returned by ``validate()``."""
+"""Os objetos de valor de resultado e de metadados devolvidos por ``validate()``."""
 
 from __future__ import annotations
 
@@ -9,38 +9,37 @@ from capibr.core._reason import ReasonCode
 
 @dataclass(frozen=True)
 class DocumentMeta:
-    """Metadata extracted from a valid document, offline, from the number itself.
+    """Metadados extraídos de um documento válido, sem rede, do próprio número.
 
-    Every field defaults to ``None`` and only the fields meaningful to a given
-    document carry a value (``uf`` for CPF, ``type`` for CNS and so on). The field
-    set mirrors the TypeScript ``DocumentMeta`` and the PHP ``DocumentMeta``; the
-    attributes are snake_case and :meth:`to_dict` gives the camelCase keys the
-    other languages (and ``spec/``) use.
+    Todo campo vale ``None`` por padrão e só os que fazem sentido para o documento
+    recebem valor (``uf`` no CPF, ``type`` no CNS e assim por diante). Os campos são
+    os do ``DocumentMeta`` do TypeScript e do PHP; os atributos estão em snake_case e
+    :meth:`to_dict` dá as chaves em camelCase das outras linguagens (e de ``spec/``).
     """
 
     uf: str | None = None
-    """Federative unit (state), e.g. 'SP' (CPF fiscal region, IE)."""
+    """Unidade federativa, por exemplo 'SP' (região fiscal do CPF, IE)."""
 
     type: str | None = None
-    """Document subtype, e.g. CNS 'definitive' or 'provisional'."""
+    """Subtipo do documento, por exemplo 'definitive' ou 'provisional' no CNS."""
 
     brand: str | None = None
-    """Card brand inferred from the BIN (best-effort), e.g. 'visa'."""
+    """Bandeira do cartão deduzida do BIN (sem garantia), por exemplo 'visa'."""
 
     key_type: str | None = None
-    """PIX key type, e.g. 'cpf', 'cnpj', 'email', 'phone', 'evp'."""
+    """Tipo da chave PIX: 'cpf', 'cnpj', 'email', 'phone' ou 'evp'."""
 
     is_matriz: bool | None = None
-    """CNPJ: whether it is a headquarters (matriz) rather than a branch."""
+    """CNPJ: se é a matriz, e não uma filial."""
 
     is_alphanumeric: bool | None = None
-    """CNPJ: whether the number uses the alphanumeric format."""
+    """CNPJ: se o número usa o formato alfanumérico."""
 
     pattern: str | None = None
-    """Plate layout, e.g. 'mercosul' or 'old'."""
+    """Padrão da placa: 'mercosul' ou 'old'."""
 
     def to_dict(self) -> dict[str, str | bool | None]:
-        """Every field, under the camelCase key the TypeScript object and ``spec/`` use."""
+        """Todos os campos, com as chaves em camelCase do objeto TypeScript e de ``spec/``."""
         return {
             "uf": self.uf,
             "type": self.type,
@@ -54,14 +53,14 @@ class DocumentMeta:
 
 @dataclass(frozen=True)
 class ValidationResult:
-    """Rich outcome of a validation.
+    """Resultado detalhado de uma validação.
 
-    On success ``valid`` is true, ``reason`` is ``None`` and ``meta`` may carry
-    extracted metadata. On failure ``valid`` is false, ``reason`` holds the
-    machine-readable cause and ``meta`` is ``None``. ``normalized`` always reflects
-    the sanitized canonical form of the input, valid or not.
+    No sucesso, ``valid`` é verdadeiro, ``reason`` é ``None`` e ``meta`` pode trazer os
+    metadados extraídos. Na falha, ``valid`` é falso, ``reason`` traz a causa legível
+    por máquina e ``meta`` é ``None``. ``normalized`` é sempre a forma canônica
+    normalizada da entrada, válida ou não.
 
-    Mirrors the TypeScript ``ValidationResult`` and the PHP ``ValidationResult``.
+    Espelha o ``ValidationResult`` do TypeScript e do PHP.
     """
 
     valid: bool
@@ -71,16 +70,16 @@ class ValidationResult:
 
     @classmethod
     def success(cls, normalized: str, meta: DocumentMeta | None = None) -> ValidationResult:
-        """A valid result (``ValidationResult::valid()`` in PHP)."""
+        """Um resultado válido (``ValidationResult::valid()`` no PHP)."""
         return cls(True, None, normalized, meta)
 
     @classmethod
     def failure(cls, reason: ReasonCode, normalized: str) -> ValidationResult:
-        """An invalid result, never with metadata (``ValidationResult::invalid()`` in PHP)."""
+        """Um resultado inválido, nunca com metadados (``ValidationResult::invalid()`` no PHP)."""
         return cls(False, reason, normalized)
 
     def to_dict(self) -> dict[str, object]:
-        """The result as plain data, shaped like the TypeScript object."""
+        """O resultado como dados simples, no formato do objeto TypeScript."""
         return {
             "valid": self.valid,
             "reason": None if self.reason is None else self.reason.value,

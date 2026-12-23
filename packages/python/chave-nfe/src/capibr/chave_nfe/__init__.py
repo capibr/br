@@ -1,6 +1,6 @@
-"""Validation, formatting, reading and generation of the access key of NF-e and other documents.
+"""Validação, formatação, leitura e geração da chave de acesso da NF-e e de outros documentos.
 
-The Python counterpart of ``@capibr/chave-nfe`` (TypeScript) and ``capibr/chave-nfe`` (PHP).
+A versão Python de ``@capibr/chave-nfe`` (TypeScript) e ``capibr/chave-nfe`` (PHP).
 """
 
 from capibr.chave_nfe._chave_nfe import ChaveNfe, ChaveNfeInfo, IssuerType
@@ -14,32 +14,32 @@ from capibr.core import (
 
 
 def is_valid(value: str) -> bool:
-    """True when ``value`` is a valid access key (with or without separators)."""
+    """Verdadeiro quando ``value`` é uma chave de acesso válida (com separadores ou sem)."""
     return ChaveNfe(value).is_valid()
 
 
 def validate(value: str) -> ValidationResult:
-    """Validates ``value``; ``meta`` carries the state, the model and ``is_alphanumeric``."""
+    """Valida ``value``; ``meta`` traz o estado, o modelo e ``is_alphanumeric``."""
     return ChaveNfe(value).validate()
 
 
-def format(value: str) -> str:  # noqa: A001 (the name every Capibr language uses)
-    """Groups the 44 characters in blocks of 4; anything else comes back without separators."""
+def format(value: str) -> str:  # noqa: A001 (o nome usado em toda linguagem da Capibr)
+    """Agrupa os 44 caracteres em blocos de 4; qualquer outra coisa volta sem separadores."""
     return ChaveNfe(value).format()
 
 
 def strip(value: str) -> str:
-    """Removes the separators (spaces, '.', '/' and '-') and uppercases the letters."""
+    """Remove os separadores (espaços, '.', '/' e '-') e passa as letras para maiúsculas."""
     return ChaveNfe(value).strip()
 
 
 def generate(model: str = "55", *, formatted: bool = False, alphanumeric: bool = False) -> str:
-    """Generates a valid access key of the given model (``55``, NF-e, by default)."""
+    """Gera uma chave de acesso válida do modelo dado (por padrão ``55``, NF-e)."""
     return ChaveNfe.generate(model, formatted=formatted, alphanumeric=alphanumeric)
 
 
 def parse(value: str) -> ChaveNfeInfo | None:
-    """The decoded fields of a valid key (state, date, issuer, model, series, number), else None."""
+    """Os campos de uma chave válida (estado, data, emitente, modelo, série, número), ou None."""
     return ChaveNfe(value).parse()
 
 

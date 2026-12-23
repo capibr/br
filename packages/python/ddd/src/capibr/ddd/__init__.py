@@ -1,9 +1,9 @@
-"""Códigos DDD (Códigos Nacionais) of Brazil, with the state and main cities of each one.
+"""Códigos DDD (Códigos Nacionais) do Brasil, com o estado e as principais cidades de cada um.
 
-The Python counterpart of ``@capibr/ddd`` (TypeScript) and ``capibr/ddd`` (PHP).
+A versão Python de ``@capibr/ddd`` (TypeScript) e ``capibr/ddd`` (PHP).
 """
 
-from capibr.ddd._ddd import all, by_uf, info, is_valid  # noqa: A004 (the name every language uses)
+from capibr.ddd._ddd import all, by_uf, info, is_valid  # noqa: A004 (o nome usado em toda linguagem da Capibr)
 from capibr.ddd._info import DddInfo
 
 __all__ = ["DddInfo", "all", "by_uf", "info", "is_valid"]

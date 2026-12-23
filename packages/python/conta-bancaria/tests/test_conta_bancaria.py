@@ -44,7 +44,7 @@ def reason(bank: str | int, agencia: str, conta: str) -> str | None:
 
 
 def sequence(numbers: list[int]) -> Callable[[int, int], int]:
-    """A source that returns ``numbers`` over and over."""
+    """Uma fonte que devolve ``numbers`` de novo e de novo."""
     calls = [0]
 
     def source(_minimum: int, _maximum: int) -> int:
@@ -77,15 +77,15 @@ def test_check_digit_functions() -> None:
     assert mod11_banco_do_brasil("1234") == "3"
     assert mod11_banco_do_brasil("0006") == "X"
     assert mod11_banco_do_brasil("12345678") == "9"
-    assert mod11_banco_do_brasil("100000000") == "9"  # weight 9 again after 2
+    assert mod11_banco_do_brasil("100000000") == "9"  # peso 9 de novo depois do 2
     assert mod11_bradesco("0006") == ("0", "P")
     assert mod11_bradesco("0000") == ("0",)
     assert mod11_bradesco("9999") == ("6",)
-    assert mod11_bradesco("1000000") == ("9",)  # weight 2 again after 7
+    assert mod11_bradesco("1000000") == ("9",)  # peso 2 de novo depois do 7
     assert mod10_itau("005772192") == "0"
-    assert mod10_itau("9") == "1"  # 18 counts 1 + 8
+    assert mod10_itau("9") == "1"  # 18 conta 1 + 8
     assert mod10_itau("0") == "0"
-    assert mod10_itau("50") == "5"  # weight 1 on the second digit
+    assert mod10_itau("50") == "5"  # peso 1 no segundo dígito
     assert santander("2001", "01038237") == "7"
     assert santander("9000", "00000000") == "9"
 
@@ -144,7 +144,7 @@ def test_account_length() -> None:
     assert reason("237", "9999-6", "01234567-4") == "conta:wrong_length"
     assert reason("033", "2001", "001038237-7") == "conta:wrong_length"
     assert reason("001", "1234-3", "012345678-9") == "conta:wrong_length"
-    assert reason("341", "0057", "2-8") is None  # one digit, zero-padded
+    assert reason("341", "0057", "2-8") is None  # um dígito, completado com zeros
 
 
 def test_letter_only_where_the_bank_uses_it() -> None:

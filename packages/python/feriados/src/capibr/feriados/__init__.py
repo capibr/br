@@ -1,6 +1,6 @@
-"""National and state holidays of Brazil and the federal optional days off, from 1950 on.
+"""Feriados nacionais e estaduais do Brasil e os pontos facultativos federais, de 1950 em diante.
 
-The Python counterpart of ``@capibr/feriados`` (TypeScript) and ``capibr/feriados`` (PHP).
+A versão Python de ``@capibr/feriados`` (TypeScript) e ``capibr/feriados`` (PHP).
 """
 
 from capibr.feriados._feriados import (

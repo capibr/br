@@ -1,4 +1,4 @@
-"""The boleto validator, converter and decoder."""
+"""O validador, conversor e decodificador de boletos."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ from capibr.core import (
 )
 
 BoletoType = Literal["bancario", "arrecadacao"]
-"""The two boleto families: bank collection (cobrança) and utility/tax collection (arrecadação)."""
+"""As duas famílias de boleto: cobrança bancária e arrecadação (concessionárias e tributos)."""
 
 SEGMENTS: dict[str, str] = {
     "1": "Prefeituras",
@@ -28,85 +28,86 @@ SEGMENTS: dict[str, str] = {
     "7": "Multas de trânsito",
     "9": "Uso exclusivo do banco",
 }
-"""FEBRABAN segment codes of arrecadação (position 2) and their names."""
+"""Os códigos de segmento da FEBRABAN na arrecadação (posição 2) e os seus nomes."""
 
 SEGMENT_CODES = "12345679"
-"""The segment codes FEBRABAN defines (0 and 8 are not defined)."""
+"""Os códigos de segmento que a FEBRABAN define (0 e 8 não são definidos)."""
 
 VALUE_IDENTIFIERS = "6789"
-"""Value identifiers (position 3): 6 and 7 use module 10, 8 and 9 use module 11."""
+"""Identificadores de valor (posição 3): 6 e 7 usam módulo 10, 8 e 9 usam módulo 11."""
 
 BANK_FIRST_DIGITS = "012345679"
-"""First digits the generator draws for a bank code: anything but 8, which marks arrecadação."""
+"""Primeiros dígitos sorteados para o código do banco: tudo menos o 8, que marca a arrecadação."""
 
 FACTOR_BASE = date(2025, 2, 22)
-"""Day 1000 of the due-date factor cycle that started on 2025-02-22."""
+"""O dia 1000 do ciclo do fator de vencimento que começou em 2025-02-22."""
 
 LINE_47 = re.compile(
     r"([0-9]{5})([0-9]{5})([0-9]{5})([0-9]{6})([0-9]{5})([0-9]{6})([0-9])([0-9]{14})"
 )
-"""The bancário typeable line, split into the groups of its mask."""
+"""A linha digitável do boleto bancário, dividida nos grupos da sua máscara."""
 
 LINE_48 = re.compile(r"([0-9]{11})([0-9])([0-9]{11})([0-9])([0-9]{11})([0-9])([0-9]{11})([0-9])")
-"""The arrecadação typeable line, split into its four fields and their check digits."""
+"""A linha digitável da arrecadação, dividida nos quatro campos e nos seus DVs."""
 
 
 @dataclass(frozen=True)
 class BoletoInfo:
-    """Everything the number itself says about a valid boleto, as :meth:`Boleto.parse` returns it.
+    """Tudo o que o próprio número diz de um boleto válido, como :meth:`Boleto.parse` devolve.
 
-    The fields mirror the TypeScript ``BoletoInfo`` interface and the PHP ``BoletoInfo``
-    class, in snake_case; :meth:`to_dict` gives the camelCase keys the other languages
-    (and ``spec/``) use.
+    Os campos espelham a interface ``BoletoInfo`` do TypeScript e a classe ``BoletoInfo``
+    do PHP, em snake_case; :meth:`to_dict` dá as chaves em camelCase das outras
+    linguagens (e de ``spec/``).
     """
 
     type: BoletoType
-    """``bancario`` (bank collection) or ``arrecadacao`` (utilities, taxes and agreements)."""
+    """``bancario`` (cobrança bancária) ou ``arrecadacao`` (concessionárias, tributos etc.)."""
 
     barcode: str
-    """The 44-digit barcode."""
+    """O código de barras de 44 dígitos."""
 
     linha_digitavel: str
-    """The typeable line, digits only: 47 digits (bancário) or 48 (arrecadação)."""
+    """A linha digitável, só os dígitos: 47 (bancário) ou 48 (arrecadação)."""
 
     bank_code: str | None
-    """Bancário: the 3-digit bank code (barcode positions 1 to 3). None for arrecadação."""
+    """Bancário: o código do banco, de 3 dígitos (posições 1 a 3). None na arrecadação."""
 
     currency_code: str | None
-    """Bancário: the currency code (position 4, 9 is the real). None for arrecadação."""
+    """Bancário: o código da moeda (posição 4; 9 é o real). None na arrecadação."""
 
     due_factor: int | None
-    """Bancário: the due-date factor (positions 6 to 9). None for arrecadação."""
+    """Bancário: o fator de vencimento (posições 6 a 9). None na arrecadação."""
 
     due_date: date | None
-    """Bancário: the due date of the factor in the cycle that started on 2025-02-22.
+    """Bancário: a data de vencimento do fator no ciclo que começou em 2025-02-22.
 
-    None when the factor is below 1000 (0000 means no due date) and for arrecadação.
+    None quando o fator é menor que 1000 (0000 quer dizer sem vencimento) e na
+    arrecadação.
     """
 
     amount_in_cents: int | None
-    """The amount in cents.
+    """O valor em centavos.
 
-    Positions 10 to 19 for bancário; positions 5 to 15 for arrecadação when the value
-    identifier is 6 or 8 (an amount in reais), else None.
+    Posições 10 a 19 no bancário; posições 5 a 15 na arrecadação quando o identificador
+    de valor é 6 ou 8 (valor em reais); senão, None.
     """
 
     segment: int | None
-    """Arrecadação: the segment (position 2). None for bancário."""
+    """Arrecadação: o segmento (posição 2). None no bancário."""
 
     segment_name: str | None
-    """Arrecadação: the segment name as FEBRABAN lists it. None for bancário."""
+    """Arrecadação: o nome do segmento como a FEBRABAN o lista. None no bancário."""
 
     value_identifier: int | None
-    """Arrecadação: the value identifier (position 3: 6, 7, 8 or 9). None for bancário."""
+    """Arrecadação: o identificador de valor (posição 3: 6, 7, 8 ou 9). None no bancário."""
 
     free_field: str | None
-    """Bancário: the free field of the bank (positions 20 to 44). None for arrecadação."""
+    """Bancário: o campo livre do banco (posições 20 a 44). None na arrecadação."""
 
     def to_dict(self) -> dict[str, str | int | None]:
-        """Every field, under the camelCase key the TypeScript object and ``spec/`` use.
+        """Todos os campos, com as chaves em camelCase do objeto TypeScript e de ``spec/``.
 
-        The due date comes as ``YYYY-MM-DD``.
+        A data de vencimento vem como ``YYYY-MM-DD``.
         """
         return {
             "type": self.type,
@@ -125,22 +126,22 @@ class BoletoInfo:
 
 
 class Boleto(AbstractValidatableDocument):
-    """Validates, converts and decodes Brazilian boletos.
+    """Valida, converte e decodifica boletos brasileiros.
 
-    Bancário (bank collection, Banco Central Carta-Circular 2.926): a 44-digit barcode or
-    a 47-digit typeable line (linha digitável), with three module 10 field check digits
-    and a module 11 general check digit. Arrecadação (FEBRABAN collection layout): a
-    44-digit barcode starting with 8 or a 48-digit typeable line, with module 10 or 11
-    check digits chosen by the value identifier.
+    Bancário (cobrança, Carta-Circular 2.926 do Banco Central): código de barras de 44
+    dígitos ou linha digitável de 47, com três DVs de campo em módulo 10 e um DV geral
+    em módulo 11. Arrecadação (leiaute da FEBRABAN): código de barras de 44 dígitos
+    começando com 8 ou linha digitável de 48, com DVs em módulo 10 ou 11 conforme o
+    identificador de valor.
     """
 
     @staticmethod
     def generate(boleto_type: BoletoType = "bancario", *, formatted: bool = False) -> str:
-        """Generates a valid boleto and returns its typeable line.
+        """Gera um boleto válido e devolve a sua linha digitável.
 
-        ``bancario`` (47 digits, the default) or ``arrecadacao`` (48 digits); with
-        separators when ``formatted`` is true. Raises :class:`ValueError` when
-        ``boleto_type`` is not one of the two :data:`BoletoType` values.
+        ``bancario`` (47 dígitos, o padrão) ou ``arrecadacao`` (48 dígitos); com
+        separadores quando ``formatted`` é verdadeiro. Lança :class:`ValueError` quando
+        ``boleto_type`` não é um dos dois valores de :data:`BoletoType`.
         """
         if boleto_type == "bancario":
             bank = BANK_FIRST_DIGITS[random_int(0, len(BANK_FIRST_DIGITS) - 1)]
@@ -170,8 +171,8 @@ class Boleto(AbstractValidatableDocument):
         if length not in (44, 47, 48):
             return ReasonCode.WRONG_LENGTH
         if _type_of(value) == "arrecadacao":
-            # A typeable line of 47 digits is bancário only, and a bank code never takes
-            # the 8 that identifies arrecadação, so such a line cannot convert to a barcode.
+            # Linha digitável de 47 dígitos é só do bancário, e código de banco nunca usa o
+            # 8 que identifica a arrecadação, então essa linha não vira código de barras.
             if (
                 length == 47
                 or value[0] != "8"
@@ -191,10 +192,10 @@ class Boleto(AbstractValidatableDocument):
         return None if _general_check_digit_ok(_barcode_of(value)) else ReasonCode.BAD_CHECK_DIGIT
 
     def parse(self) -> BoletoInfo | None:
-        """Decodes the boleto: type, barcode, typeable line, bank, due date, amount and segment.
+        """Decodifica o boleto: tipo, código de barras, linha, banco, vencimento, valor e segmento.
 
-        Returns None when the value is not a valid boleto. The allow and deny lists are
-        not consulted: this reads the number itself.
+        Devolve None quando o valor não é um boleto válido. As listas de permissão e de
+        bloqueio não são consultadas: aqui se lê o próprio número.
         """
         if self._do_validate() is not None:
             return None
@@ -237,25 +238,25 @@ class Boleto(AbstractValidatableDocument):
         )
 
     def to_barcode(self) -> str | None:
-        """The 44-digit barcode, or None when the value is not a valid boleto."""
+        """O código de barras de 44 dígitos, ou None quando o valor não é um boleto válido."""
         info = self.parse()
         return None if info is None else info.barcode
 
     def to_linha_digitavel(self) -> str | None:
-        """The typeable line (digits only), or None when the value is not a valid boleto."""
+        """A linha digitável (só os dígitos), ou None quando o valor não é um boleto válido."""
         info = self.parse()
         return None if info is None else info.linha_digitavel
 
     def _extract_meta(self, normalized: str) -> DocumentMeta:
-        """The boleto family."""
+        """A família do boleto."""
         return DocumentMeta(type=_type_of(normalized))
 
     def _mask(self, stripped: str) -> str:
-        """Masks of the typeable line.
+        """Máscaras da linha digitável.
 
-        ``00000.00000 00000.000000 00000.000000 0 00000000000000`` (bancário, 47 digits)
-        and ``00000000000-0 00000000000-0 00000000000-0 00000000000-0`` (arrecadação, 48
-        digits). A barcode (44 digits) has no mask.
+        ``00000.00000 00000.000000 00000.000000 0 00000000000000`` (bancário, 47 dígitos)
+        e ``00000000000-0 00000000000-0 00000000000-0 00000000000-0`` (arrecadação, 48
+        dígitos). O código de barras (44 dígitos) não tem máscara.
         """
         match = LINE_47.fullmatch(stripped)
         if match:
@@ -265,10 +266,10 @@ class Boleto(AbstractValidatableDocument):
 
 
 def _mod10(digits: str) -> int:
-    """Module 10 check digit.
+    """Dígito verificador de módulo 10.
 
-    Weights 2, 1, 2, 1, ... from the rightmost digit, the digits of each product added
-    up, and 10 minus the remainder of the sum by 10 (0 when it is 0).
+    Pesos 2, 1, 2, 1, ... a partir do dígito mais à direita, somando os algarismos de
+    cada produto, e 10 menos o resto da soma por 10 (0 quando o resto é 0).
     """
     total = 0
     weight = 2
@@ -281,7 +282,7 @@ def _mod10(digits: str) -> int:
 
 
 def _sum11(digits: str) -> int:
-    """Weighted sum of module 11: weights 2, 3, ..., 9 from the rightmost digit, then 2 again."""
+    """Soma ponderada do módulo 11: pesos 2, 3, ..., 9 a partir da direita, e de novo 2."""
     total = 0
     weight = 2
     for digit in reversed(digits):
@@ -291,45 +292,45 @@ def _sum11(digits: str) -> int:
 
 
 def _mod11_arrecadacao(digits: str) -> int:
-    """Arrecadação module 11: 11 minus the remainder, 0 when the remainder is 0 or 1."""
+    """Módulo 11 da arrecadação: 11 menos o resto, e 0 quando o resto é 0 ou 1."""
     rest = _sum11(digits)
     return 0 if rest < 2 else 11 - rest
 
 
 def _mod11_bancario(digits: str) -> int:
-    """Bancário module 11 (general check digit): 11 minus the remainder, 1 for 0, 10 or 11."""
+    """Módulo 11 do bancário (DV geral): 11 menos o resto, e 1 no lugar de 0, 10 ou 11."""
     rest = _sum11(digits)
     return 1 if rest < 2 else 11 - rest
 
 
 def _type_of(value: str) -> BoletoType:
-    """The boleto family.
+    """A família do boleto.
 
-    A value that starts with 8 (the FEBRABAN product identifier of arrecadação) or has
-    48 digits is arrecadação, anything else is bancário.
+    Um valor que começa com 8 (o identificador de produto da arrecadação na FEBRABAN)
+    ou que tem 48 dígitos é arrecadação; qualquer outro é bancário.
     """
     return "arrecadacao" if value.startswith("8") or len(value) == 48 else "bancario"
 
 
 def _field_check_digit(value: str, field: str) -> int:
-    """Module 10 for value identifiers 6 and 7, module 11 for 8 and 9."""
+    """Módulo 10 para os identificadores de valor 6 e 7, módulo 11 para 8 e 9."""
     return _mod10(field) if value[2] in ("6", "7") else _mod11_arrecadacao(field)
 
 
 def _arrecadacao_check_digit(digits: str) -> int:
-    """The general check digit of an arrecadação barcode, over its 43 other digits."""
+    """O DV geral de um código de barras de arrecadação, sobre os outros 43 dígitos."""
     return _field_check_digit(digits, digits)
 
 
 def _general_check_digit_ok(barcode: str) -> bool:
-    """Whether the general check digit of a 44-digit barcode verifies."""
+    """Se o DV geral de um código de barras de 44 dígitos confere."""
     if barcode[0] == "8":
         return str(_arrecadacao_check_digit(barcode[0:3] + barcode[4:])) == barcode[3]
     return str(_mod11_bancario(barcode[0:4] + barcode[5:])) == barcode[4]
 
 
 def _barcode_of(value: str) -> str:
-    """The 44-digit barcode of a barcode or typeable line (47 or 48 digits)."""
+    """O código de barras de 44 dígitos de um código de barras ou linha digitável (47 ou 48)."""
     if len(value) == 47:
         return value[0:4] + value[32:] + value[4:9] + value[10:20] + value[21:31]
     if len(value) == 48:
@@ -338,7 +339,7 @@ def _barcode_of(value: str) -> str:
 
 
 def _line_of(barcode: str) -> str:
-    """The typeable line (digits only) of a valid 44-digit barcode."""
+    """A linha digitável (só os dígitos) de um código de barras válido de 44 dígitos."""
     if barcode[0] == "8":
         line = ""
         for i in range(0, 44, 11):
