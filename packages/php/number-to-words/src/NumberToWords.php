@@ -11,15 +11,15 @@ use InvalidArgumentException;
  *
  * Funções estáticas que espelham as do TypeScript:
  *
- * | PHP                                          | TypeScript                           |
- * | -------------------------------------------- | ------------------------------------ |
- * | `Extenso::numero($v, $feminino, $quatorze)`  | `numero(v, { feminino, quatorze })`  |
- * | `Extenso::moeda($v, $quatorze)`              | `moeda(v, { quatorze })`             |
- * | `Extenso::ordinal($v, $feminino)`            | `ordinal(v, { feminino })`           |
+ * | PHP                                                          | TypeScript                                     |
+ * | ------------------------------------------------------------ | ---------------------------------------------- |
+ * | `NumberToWords::cardinal($v, $feminine, $alternateFourteen)` | `cardinal(v, { feminine, alternateFourteen })` |
+ * | `NumberToWords::currency($v, $alternateFourteen)`            | `currency(v, { alternateFourteen })`           |
+ * | `NumberToWords::ordinal($v, $feminine)`                      | `ordinal(v, { feminine })`                     |
  *
  * @api
  */
-final class Extenso
+final class NumberToWords
 {
     /** Até 999 quatrilhões (18 dígitos). */
     private const MAX_DIGITS = 18;
@@ -29,7 +29,7 @@ final class Extenso
 
     /**
      * Palavras dos números de 1 a 19 (grafia brasileira: dezesseis, dezessete, dezenove); o
-     * zero é escrito só por cardinal().
+     * zero é escrito só por spellCardinal().
      */
     private const UNITS = [
         '', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez',
@@ -62,32 +62,32 @@ final class Extenso
     /**
      * Um número inteiro por extenso, de zero a 999 quatrilhões (10^18 - 1), os negativos com
      * "menos". Aceita um int ou uma string de dígitos ASCII com um sinal de menos opcional no
-     * início. $feminino dá uma, duas, duzentas até os milhares (os milhões continuam no
-     * masculino); $quatorze escreve 14 como "quatorze" em vez de "catorze" (as duas formas
+     * início. $feminine dá uma, duas, duzentas até os milhares (os milhões continuam no
+     * masculino); $alternateFourteen escreve 14 como "quatorze" em vez de "catorze" (as duas formas
      * estão certas).
      *
      * @throws InvalidArgumentException Quando $value não é inteiro ou passa de 18 dígitos.
      */
-    public static function numero(int|string $value, bool $feminino = false, bool $quatorze = false): string
+    public static function cardinal(int|string $value, bool $feminine = false, bool $alternateFourteen = false): string
     {
         [$negative, $digits] = self::readWhole($value);
         if (strlen($digits) > self::MAX_DIGITS) {
             throw new InvalidArgumentException('Up to 999 quatrilhões (18 digits).');
         }
-        $words = self::cardinal($digits, $feminino, $quatorze);
+        $words = self::spellCardinal($digits, $feminine, $alternateFourteen);
 
         return $negative ? 'menos ' . $words : $words;
     }
 
     /**
-     * Um valor em reais por extenso. Um int é um valor em centavos (moeda(150) é "um real e
+     * Um valor em reais por extenso. Um int é um valor em centavos (currency(150) é "um real e
      * cinquenta centavos"); uma string é um valor em reais com até duas casas decimais depois
      * de ponto ou vírgula ('1.50', '1,5').
      *
      * @throws InvalidArgumentException Quando $value não tem formato de valor ou passa de 18
      *                                  dígitos de reais.
      */
-    public static function moeda(int|string $value, bool $quatorze = false): string
+    public static function currency(int|string $value, bool $alternateFourteen = false): string
     {
         if (is_string($value)) {
             if (preg_match('/^(-?)(\d+)(?:[.,](\d{1,2}))?$/D', $value, $match) !== 1) {
@@ -103,17 +103,17 @@ final class Extenso
         if (strlen($reais) > self::MAX_DIGITS) {
             throw new InvalidArgumentException('Up to 999 quatrilhões de reais (18 digits).');
         }
-        $centavos = (string) (int) substr($padded, -2);
+        $cents = (string) (int) substr($padded, -2);
         $parts = [];
         if ($reais !== '0') {
             // Um milhão, bilhão... redondo é substantivo: "um milhão de reais".
             // $reais não tem zeros à esquerda, então terminar em seis zeros quer dizer milhões
             // inteiros.
             $unit = $reais === '1' ? 'real' : (str_ends_with($reais, '000000') ? 'de reais' : 'reais');
-            $parts[] = self::cardinal($reais, false, $quatorze) . ' ' . $unit;
+            $parts[] = self::spellCardinal($reais, false, $alternateFourteen) . ' ' . $unit;
         }
-        if ($centavos !== '0') {
-            $parts[] = self::cardinal($centavos, false, $quatorze) . ' ' . ($centavos === '1' ? 'centavo' : 'centavos');
+        if ($cents !== '0') {
+            $parts[] = self::spellCardinal($cents, false, $alternateFourteen) . ' ' . ($cents === '1' ? 'centavo' : 'centavos');
         }
         $words = $parts === [] ? 'zero reais' : implode(' e ', $parts);
 
@@ -125,7 +125,7 @@ final class Extenso
      *
      * @throws InvalidArgumentException Quando $value não é inteiro de 1 a 1.999.
      */
-    public static function ordinal(int|string $value, bool $feminino = false): string
+    public static function ordinal(int|string $value, bool $feminine = false): string
     {
         [$negative, $digits] = self::readWhole($value);
         $n = (int) $digits;
@@ -138,7 +138,7 @@ final class Extenso
             self::ORDINAL_TENS[intdiv($n, 10) % 10],
             self::ORDINAL_UNITS[$n % 10],
         ], static fn (string $word): bool => $word !== ''));
-        if ($feminino) {
+        if ($feminine) {
             // Toda palavra ordinal termina em "o"; o feminino termina em "a".
             $words = array_map(static fn (string $word): string => substr($word, 0, -1) . 'a', $words);
         }
@@ -146,7 +146,7 @@ final class Extenso
         return implode(' ', $words);
     }
 
-    private static function cardinal(string $digits, bool $feminino, bool $quatorze): string
+    private static function spellCardinal(string $digits, bool $feminine, bool $alternateFourteen): string
     {
         if ($digits === '0') {
             return 'zero';
@@ -162,9 +162,9 @@ final class Extenso
             // 0 para as unidades, 1 para os milhares, 2 para os milhões...
             $scale = count($classes) - 1 - $i;
             if ($scale === 0) {
-                $part = self::upToThousand($group, $feminino, $quatorze);
+                $part = self::upToThousand($group, $feminine, $alternateFourteen);
             } elseif ($scale === 1) {
-                $part = $group === 1 ? 'mil' : self::upToThousand($group, $feminino, $quatorze) . ' mil';
+                $part = $group === 1 ? 'mil' : self::upToThousand($group, $feminine, $alternateFourteen) . ' mil';
             } else {
                 // Singular e plural das classes 10^6, 10^9, 10^12 e 10^15.
                 [$singular, $plural] = match ($scale) {
@@ -173,7 +173,7 @@ final class Extenso
                     4 => ['trilhão', 'trilhões'],
                     default => ['quatrilhão', 'quatrilhões'],
                 };
-                $part = self::upToThousand($group, false, $quatorze) . ' ' . ($group === 1 ? $singular : $plural);
+                $part = self::upToThousand($group, false, $alternateFourteen) . ' ' . ($group === 1 ? $singular : $plural);
             }
             // "e" antes de uma classe abaixo de cem ou de uma centena redonda (com o algarismo das
             // centenas ou os dois últimos algarismos zero): "mil e cem", "mil e cinquenta", "um milhão
@@ -186,7 +186,7 @@ final class Extenso
     }
 
     /** De 1 a 999. */
-    private static function upToThousand(int $n, bool $feminino, bool $quatorze): string
+    private static function upToThousand(int $n, bool $feminine, bool $alternateFourteen): string
     {
         if ($n === 100) {
             return 'cem';
@@ -197,33 +197,33 @@ final class Extenso
         if ($hundreds > 0) {
             $word = self::HUNDREDS[$hundreds];
             // duzentos -> duzentas; cento não muda.
-            $words[] = $feminino && $hundreds > 1 ? substr($word, 0, -2) . 'as' : $word;
+            $words[] = $feminine && $hundreds > 1 ? substr($word, 0, -2) . 'as' : $word;
         }
         if ($rest > 0) {
-            $words[] = self::belowHundred($rest, $feminino, $quatorze);
+            $words[] = self::belowHundred($rest, $feminine, $alternateFourteen);
         }
 
         return implode(' e ', $words);
     }
 
     /** De 1 a 99. */
-    private static function belowHundred(int $n, bool $feminino, bool $quatorze): string
+    private static function belowHundred(int $n, bool $feminine, bool $alternateFourteen): string
     {
         if ($n < 20) {
-            return self::unit($n, $feminino, $quatorze);
+            return self::unit($n, $feminine, $alternateFourteen);
         }
         $tens = self::TENS[intdiv($n, 10)];
         $units = $n % 10;
 
-        return $units === 0 ? $tens : $tens . ' e ' . self::unit($units, $feminino, $quatorze);
+        return $units === 0 ? $tens : $tens . ' e ' . self::unit($units, $feminine, $alternateFourteen);
     }
 
-    private static function unit(int $n, bool $feminino, bool $quatorze): string
+    private static function unit(int $n, bool $feminine, bool $alternateFourteen): string
     {
-        if ($feminino && ($n === 1 || $n === 2)) {
+        if ($feminine && ($n === 1 || $n === 2)) {
             return $n === 1 ? 'uma' : 'duas';
         }
-        if ($quatorze && $n === 14) {
+        if ($alternateFourteen && $n === 14) {
             return 'quatorze';
         }
 

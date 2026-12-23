@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Capibr\NumberToWords\Extenso;
+use Capibr\NumberToWords\NumberToWords;
 
 /*
  * Paridade entre linguagens: spec/number-to-words.json, na raiz do repositório, é lido por este
@@ -14,7 +14,7 @@ use Capibr\NumberToWords\Extenso;
  * Sobe a partir de $start até o spec/$file mais próximo, para o teste funcionar em
  * qualquer cópia do pacote (o Infection o roda a partir de um diretório temporário).
  */
-function extensoSpecPath(string $start, string $file): string
+function numberToWordsSpecPath(string $start, string $file): string
 {
     $dir = $start;
     while (!is_file($dir . '/spec/' . $file)) {
@@ -29,12 +29,12 @@ function extensoSpecPath(string $start, string $file): string
 }
 
 /** @param array{value: int|string, feminine?: bool, alternateFourteen?: bool} $a */
-function extensoRun(string $function, array $a): string
+function numberToWordsRun(string $function, array $a): string
 {
     return match ($function) {
-        'cardinal' => Extenso::numero($a['value'], $a['feminine'] ?? false, $a['alternateFourteen'] ?? false),
-        'currency' => Extenso::moeda($a['value'], $a['alternateFourteen'] ?? false),
-        'ordinal' => Extenso::ordinal($a['value'], $a['feminine'] ?? false),
+        'cardinal' => NumberToWords::cardinal($a['value'], $a['feminine'] ?? false, $a['alternateFourteen'] ?? false),
+        'currency' => NumberToWords::currency($a['value'], $a['alternateFourteen'] ?? false),
+        'ordinal' => NumberToWords::ordinal($a['value'], $a['feminine'] ?? false),
         default => throw new LogicException("Unknown function {$function}"),
     };
 }
@@ -45,7 +45,7 @@ function extensoRun(string $function, array $a): string
  *     cases: list<array{function: string, args: array{value: int|string, feminine?: bool, alternateFourteen?: bool}, expected?: string, error?: bool}>,
  * } $spec
  */
-$spec = json_decode((string) file_get_contents(extensoSpecPath(__DIR__, 'number-to-words.json')), true, 512, JSON_THROW_ON_ERROR);
+$spec = json_decode((string) file_get_contents(numberToWordsSpecPath(__DIR__, 'number-to-words.json')), true, 512, JSON_THROW_ON_ERROR);
 
 describe('Parity: spec/number-to-words.json, same answers in PHP and TypeScript', function () use ($spec) {
     it('is the number-to-words spec', function () use ($spec) {
@@ -58,9 +58,9 @@ describe('Parity: spec/number-to-words.json, same answers in PHP and TypeScript'
 
         it($name, function () use ($case) {
             if (($case['error'] ?? false) === true) {
-                expect(fn () => extensoRun($case['function'], $case['args']))->toThrow(InvalidArgumentException::class);
+                expect(fn () => numberToWordsRun($case['function'], $case['args']))->toThrow(InvalidArgumentException::class);
             } else {
-                expect(extensoRun($case['function'], $case['args']))->toBe($case['expected']);
+                expect(numberToWordsRun($case['function'], $case['args']))->toBe($case['expected']);
             }
         });
     }
