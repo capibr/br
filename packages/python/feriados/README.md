@@ -16,7 +16,7 @@ com a base legal de cada um. Funciona offline, sem dependências. A mesma API ex
 pip install capibr-feriados
 ```
 
-Python 3.10 ou mais recente. Não depende de nenhum outro pacote. O pacote traz tipos (`py.typed`).
+Python 3.10 ou mais recente. Sem dependências. O pacote traz tipos (`py.typed`).
 
 ## Uso
 

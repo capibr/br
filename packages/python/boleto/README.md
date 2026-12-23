@@ -20,7 +20,7 @@ vencimento, valor e segmento. A mesma API existe em TypeScript
 pip install capibr-boleto
 ```
 
-Python 3.10 ou mais recente. Depende só de [`capibr-core`](../core). O pacote traz tipos
+Python 3.10 ou mais recente. Sem dependências além de [`capibr-core`](../core). O pacote traz tipos
 (`py.typed`).
 
 ## Uso

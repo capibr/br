@@ -17,8 +17,8 @@ nacionais, os estaduais e, quando pedido, os pontos facultativos federais, pelos
 pip install capibr-dias-uteis
 ```
 
-Python 3.10 ou mais recente. Depende só de [`capibr-feriados`](../feriados). O pacote traz tipos
-(`py.typed`).
+Python 3.10 ou mais recente. Sem dependências além de [`capibr-feriados`](../feriados). O pacote
+traz tipos (`py.typed`).
 
 ## Uso
 

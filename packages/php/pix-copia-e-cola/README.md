@@ -22,8 +22,8 @@ e em Java
 composer require capibr/pix-copia-e-cola
 ```
 
-PHP 8.3 ou mais recente. Sem dependências além de [`capibr/core`](../core) e
-[`capibr/pix`](../pix), que classifica a chave.
+PHP 8.3 ou mais recente. Depende de [`capibr/core`](../core) e [`capibr/pix`](../pix), que
+classifica a chave.
 
 ## Uso
 

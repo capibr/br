@@ -19,8 +19,8 @@ devolve cada campo da chave já separado. A mesma API existe em TypeScript
 composer require capibr/chave-nfe
 ```
 
-PHP 8.3 ou mais recente. Sem dependências além de [`capibr/core`](../core),
-[`capibr/cnpj`](../cnpj) e [`capibr/cpf`](../cpf), que conferem o emitente.
+PHP 8.3 ou mais recente. Depende de [`capibr/core`](../core), [`capibr/cpf`](../cpf) e
+[`capibr/cnpj`](../cnpj), que conferem o emitente.
 
 ## Uso
 

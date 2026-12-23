@@ -17,7 +17,7 @@ quatrilhões, com feminino e com a forma `quatorze`, valores em reais com centav
 pip install capibr-extenso
 ```
 
-Python 3.10 ou mais recente. Não depende de nenhum outro pacote. O pacote traz tipos (`py.typed`).
+Python 3.10 ou mais recente. Sem dependências. O pacote traz tipos (`py.typed`).
 
 ## Uso
 

@@ -19,7 +19,7 @@ e em Java
 pip install capibr-conta-bancaria
 ```
 
-Python 3.10 ou mais recente. Depende só de [`capibr-core`](../core). O pacote traz tipos
+Python 3.10 ou mais recente. Sem dependências além de [`capibr-core`](../core). O pacote traz tipos
 (`py.typed`).
 
 ## Uso

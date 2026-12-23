@@ -20,8 +20,8 @@ npm install @capibr/chave-nfe
 ```
 
 Node.js 22 ou mais recente. Pacote ESM com tipos incluídos; em CommonJS,
-`require('@capibr/chave-nfe')` funciona a partir do Node.js 22.12. Sem dependências além de
-[`@capibr/core`](../core), [`@capibr/cnpj`](../cnpj) e [`@capibr/cpf`](../cpf), que conferem o
+`require('@capibr/chave-nfe')` funciona a partir do Node.js 22.12. Depende de
+[`@capibr/core`](../core), [`@capibr/cpf`](../cpf) e [`@capibr/cnpj`](../cnpj), que conferem o
 emitente.
 
 ## Uso

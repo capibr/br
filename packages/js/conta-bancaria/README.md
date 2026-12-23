@@ -20,7 +20,8 @@ em Java
 npm install @capibr/conta-bancaria
 ```
 
-Node.js 22 ou mais recente. Pacote ESM com tipos incluídos. Sem dependências além de
+Node.js 22 ou mais recente. Pacote ESM com tipos incluídos; em CommonJS,
+`require('@capibr/conta-bancaria')` funciona a partir do Node.js 22.12. Sem dependências além de
 [`@capibr/core`](../core).
 
 ## Uso

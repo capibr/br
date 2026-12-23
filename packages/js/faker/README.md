@@ -23,9 +23,10 @@ Funciona offline.
 npm install --save-dev @faker-js/faker @capibr/faker
 ```
 
-Node.js 22 ou mais recente. Pacote ESM com tipos incluídos. O `@faker-js/faker` (versão 10) é
-uma _peer dependency_: instale-o junto. Depende de [`@capibr/core`](../core), do
-[`@capibr/gerador`](../gerador) e dos pacotes dos documentos que gera.
+Node.js 22 ou mais recente. Pacote ESM com tipos incluídos; em CommonJS, `require('@capibr/faker')`
+funciona a partir do Node.js 22.12. O `@faker-js/faker` (versão 10) é uma _peer dependency_:
+instale-o junto. Depende de [`@capibr/core`](../core), do [`@capibr/gerador`](../gerador) e dos
+pacotes dos documentos que gera.
 
 ## Uso
 

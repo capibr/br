@@ -28,7 +28,7 @@ Gradle:
 implementation("io.github.capibr:capibr-feriados:0.1.0")
 ```
 
-Java 17 ou mais recente. Não depende de nenhum outro pacote, nem do `capibr-core`. O jar é o
+Java 17 ou mais recente. Sem dependências. O jar é o
 módulo `io.github.capibr.feriados`.
 
 ## Uso

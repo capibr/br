@@ -23,7 +23,7 @@ npm install @capibr/pix-copia-e-cola
 ```
 
 Node.js 22 ou mais recente. Pacote ESM com tipos incluídos; em CommonJS,
-`require('@capibr/pix-copia-e-cola')` funciona a partir do Node.js 22.12. Sem dependências além de
+`require('@capibr/pix-copia-e-cola')` funciona a partir do Node.js 22.12. Depende de
 [`@capibr/core`](../core) e [`@capibr/pix`](../pix), que classifica a chave.
 
 ## Uso

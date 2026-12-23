@@ -16,7 +16,7 @@ PHP ([`capibr/ddd`](https://github.com/capibr/br/tree/main/packages/php/ddd)) e 
 pip install capibr-ddd
 ```
 
-Python 3.10 ou mais recente. Depende só de [`capibr-core`](../core). O pacote traz tipos
+Python 3.10 ou mais recente. Sem dependências além de [`capibr-core`](../core). O pacote traz tipos
 (`py.typed`).
 
 ## Uso
