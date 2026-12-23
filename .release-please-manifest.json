@@ -44,5 +44,5 @@
     "packages/js/telefone": "0.1.0",
     "packages/php/telefone": "0.1.0",
     "packages/js/rg": "0.1.0",
-    "packages/php/rg": "0.1.0"
+    "packages/php/rg": "0.1.1"
 }
