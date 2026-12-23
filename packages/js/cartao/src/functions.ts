@@ -6,7 +6,9 @@ export function isValid(value: string): boolean {
     return new Cartao(value).isValid();
 }
 
-/** Valida `value` e devolve o resultado detalhado; `meta.brand` traz a bandeira, quando conhecida. */
+/**
+ * Valida `value` e devolve o resultado detalhado; `meta.brand` traz a bandeira, quando conhecida.
+ */
 export function validate(value: string): ValidationResult {
     return new Cartao(value).validate();
 }
@@ -24,7 +26,10 @@ export function strip(value: string): string {
     return new Cartao(value).strip();
 }
 
-/** Gera um número de cartão de teste da bandeira `brand` (Visa por padrão), agrupado quando `formatted` é `true`. */
+/**
+ * Gera um número de cartão de teste da bandeira `brand` (Visa por padrão), agrupado quando
+ * `formatted` é `true`.
+ */
 export function generate(brand: CardBrand = 'visa', formatted = false): string {
     return Cartao.generate(brand, formatted);
 }

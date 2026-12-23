@@ -183,7 +183,9 @@ export abstract class AbstractValidatableDocument implements ValidatableDocument
         return stripped;
     }
 
-    /** A comparação com a lista de bloqueio ignora a máscara: os dois lados são normalizados antes. */
+    /**
+     * A comparação com a lista de bloqueio ignora a máscara: os dois lados são normalizados antes.
+     */
     protected isDenied(value: string): boolean {
         const target = this.sanitize(value);
         return this._denyList.some(
@@ -191,7 +193,9 @@ export abstract class AbstractValidatableDocument implements ValidatableDocument
         );
     }
 
-    /** A comparação com a lista de permissão ignora a máscara: os dois lados são normalizados antes. */
+    /**
+     * A comparação com a lista de permissão ignora a máscara: os dois lados são normalizados antes.
+     */
     protected isAllowed(value: string): boolean {
         const target = this.sanitize(value);
         return this._allowList.some(

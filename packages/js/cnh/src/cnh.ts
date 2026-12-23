@@ -61,7 +61,9 @@ export class Cnh extends AbstractValidatableDocument {
         return `${dv1}${dv2}`;
     }
 
-    /** `true` quando todos os caracteres de `digits` são iguais (000..., 111... e assim por diante). */
+    /**
+     * `true` quando todos os caracteres de `digits` são iguais (000..., 111... e assim por diante).
+     */
     private static isRepeated(digits: string): boolean {
         return new Set(digits).size === 1;
     }

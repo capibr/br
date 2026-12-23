@@ -18,7 +18,10 @@ const luhn = (body: string): string => {
     return body + String((10 - (sum % 10)) % 10);
 };
 
-/** Completa um BIN até um PAN de 16 dígitos: preenche com zeros até 15 dígitos e acrescenta o verificador. */
+/**
+ * Completa um BIN até um PAN de 16 dígitos: preenche com zeros até 15 dígitos e acrescenta o
+ * verificador.
+ */
 const pan = (bin: string): string => luhn(bin.padEnd(15, '0'));
 
 const NULL_META = {

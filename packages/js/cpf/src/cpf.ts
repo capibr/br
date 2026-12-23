@@ -40,7 +40,8 @@ export class Cpf extends AbstractValidatableDocument {
      * @returns Um número que sempre passa em {@link validate}.
      */
     static generate(formatted = false): string {
-        // 9 dígitos-base aleatórios, evitando a sequência de dígitos repetidos (reservada como inválida).
+        // 9 dígitos-base aleatórios, evitando a sequência de dígitos repetidos (reservada como
+        // inválida).
         let base: string;
         do {
             base = randomDigits(9);
@@ -66,7 +67,9 @@ export class Cpf extends AbstractValidatableDocument {
         return rest < 2 ? 0 : 11 - rest;
     }
 
-    /** `true` quando todos os caracteres de `digits` são iguais (000..., 111... e assim por diante). */
+    /**
+     * `true` quando todos os caracteres de `digits` são iguais (000..., 111... e assim por diante).
+     */
     private static isRepeated(digits: string): boolean {
         return new Set(digits).size === 1;
     }

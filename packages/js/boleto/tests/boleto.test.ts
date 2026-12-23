@@ -6,10 +6,10 @@ afterEach(() => {
     vi.restoreAllMocks();
 });
 
-/** Santander's worked example (Cash Management, Código de Barras, Cobrança, v36). */
+/** O exemplo resolvido do Santander (Cash Management, Código de Barras, Cobrança, v36). */
 const SANTANDER_LINE = '03399028270335666124357800201014820460000027371';
 const SANTANDER_BARCODE = '03398204600000273719028203356661245780020101';
-/** Bradesco's worked example (Manual 4008.524.0121, v17). */
+/** O exemplo resolvido do Bradesco (Manual 4008.524.0121, v17). */
 const BRADESCO_LINE = '23790.03102 40031.772003 28009.527905 7 10010000000000';
 
 describe(Boleto.name, () => {

@@ -18,7 +18,9 @@ function drawInts(draws: Array<[value: number, max: number]>) {
     return spy;
 }
 
-/** Os sorteios que generate() faz para `ie`: a faixa do tamanho e depois cada dígito após o prefixo. */
+/**
+ * Os sorteios que generate() faz para `ie`: a faixa do tamanho e depois cada dígito após o prefixo.
+ */
 function drawsFor(
     ie: string,
     prefix: string,

@@ -50,7 +50,10 @@ export type StateInput = StateCode | StateUf | number | (string & {});
 
 const UFS = Object.keys(StateEnum) as StateUf[];
 
-/** O que o trim() do PHP remove: espaço, tabulação, quebra de linha, retorno de carro, NUL e tabulação vertical. */
+/**
+ * O que o trim() do PHP remove: espaço, tabulação, quebra de linha, retorno de carro, NUL e
+ * tabulação vertical.
+ */
 const TRIMMED = new Set([' ', '\t', '\n', '\r', '\0', '\v']);
 
 /**

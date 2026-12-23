@@ -6,7 +6,7 @@ afterEach(() => {
     vi.restoreAllMocks();
 });
 
-/** Makes Math.random() return, in order, the values that draw `indexes` from `size` options. */
+/** Faz Math.random() devolver, em ordem, os valores que sorteiam `indexes` entre `size` opções. */
 function draw(draws: Array<[number, number]>): void {
     const spy = vi.spyOn(Math, 'random');
     for (const [size, i] of draws) {
@@ -14,7 +14,7 @@ function draw(draws: Array<[number, number]>): void {
     }
 }
 
-/** The worked example of the MOC (Manual de Orientação do Contribuinte) of NF-e and NFC-e. */
+/** O exemplo resolvido do MOC (Manual de Orientação do Contribuinte) da NF-e e da NFC-e. */
 const MOC = '52060433009911002506550120000007800267301615';
 const MODELS = ['55', '57', '58', '62', '63', '64', '65', '66', '67', '75', '76', '99'];
 

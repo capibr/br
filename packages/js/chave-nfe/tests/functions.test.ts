@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { format, generate, isValid, parse, strip, validate } from '../src/functions.js';
 
-/** The worked example of the MOC (Manual de Orientação do Contribuinte) of NF-e and NFC-e. */
+/** O exemplo resolvido do MOC (Manual de Orientação do Contribuinte) da NF-e e da NFC-e. */
 const MOC = '52060433009911002506550120000007800267301615';
 
 describe('functional helpers', () => {

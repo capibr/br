@@ -89,7 +89,10 @@ export class Certidao extends AbstractValidatableDocument {
         return dv === 10 ? 1 : dv;
     }
 
-    /** Tipo de certidão pelo dígito do tipo de livro (posição 15); `null` para um dígito sem correspondência. */
+    /**
+     * Tipo de certidão pelo dígito do tipo de livro (posição 15); `null` para um dígito sem
+     * correspondência.
+     */
     protected extractMeta(normalized: string): DocumentMeta {
         return documentMeta({ type: BOOK_TYPES[normalized.charAt(14)] });
     }

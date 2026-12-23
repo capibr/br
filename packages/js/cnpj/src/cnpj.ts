@@ -76,7 +76,9 @@ export class Cnpj extends AbstractValidatableDocument {
         return rest < 2 ? 0 : 11 - rest;
     }
 
-    /** `true` quando todos os caracteres de `value` são iguais (000..., 111... e assim por diante). */
+    /**
+     * `true` quando todos os caracteres de `value` são iguais (000..., 111... e assim por diante).
+     */
     private static isRepeated(value: string): boolean {
         return new Set(value).size === 1;
     }
@@ -99,14 +101,16 @@ export class Cnpj extends AbstractValidatableDocument {
             return ReasonCode.WrongLength;
         }
 
-        // As 12 primeiras posições são [0-9A-Z]; os dígitos verificadores (posições 13 e 14) são dígitos.
+        // As 12 primeiras posições são [0-9A-Z]; os dígitos verificadores (posições 13 e 14) são
+        // dígitos.
         const body = value.slice(0, 12);
         if (/[^0-9A-Z]/.test(body) || /\D/.test(value.slice(12))) {
             return ReasonCode.InvalidFormat;
         }
 
         // A Receita Federal reserva as sequências de 14 dígitos iguais (00.000.000/0000-00 e assim
-        // por diante). Os verificadores são dígitos, então só um valor todo numérico repete um caractere.
+        // por diante). Os verificadores são dígitos, então só um valor todo numérico repete um
+        // caractere.
         if (Cnpj.isRepeated(value)) {
             return ReasonCode.KnownInvalid;
         }
@@ -128,7 +132,10 @@ export class Cnpj extends AbstractValidatableDocument {
         });
     }
 
-    /** Máscara canônica do CNPJ: XX.XXX.XXX/XXXX-00, com letras permitidas nas 12 primeiras posições. */
+    /**
+     * Máscara canônica do CNPJ: XX.XXX.XXX/XXXX-00, com letras permitidas nas 12 primeiras
+     * posições.
+     */
     protected mask(stripped: string): string {
         return stripped.replace(
             /^([0-9A-Z]{2})([0-9A-Z]{3})([0-9A-Z]{3})([0-9A-Z]{4})(\d{2})$/,

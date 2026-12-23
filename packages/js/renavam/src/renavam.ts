@@ -37,7 +37,10 @@ export class Renavam extends AbstractValidatableDocument {
         return base + Renavam.checkDigit(base);
     }
 
-    /** Dígito verificador dos 10 primeiros dígitos de `digits` (a base); qualquer dígito depois é ignorado. */
+    /**
+     * Dígito verificador dos 10 primeiros dígitos de `digits` (a base); qualquer dígito depois é
+     * ignorado.
+     */
     private static checkDigit(digits: string): number {
         let sum = 0;
         for (let i = 0; i < 10; i++) {
@@ -47,7 +50,9 @@ export class Renavam extends AbstractValidatableDocument {
         return dv >= 10 ? 0 : dv;
     }
 
-    /** `true` quando todos os caracteres de `digits` são iguais (000..., 111... e assim por diante). */
+    /**
+     * `true` quando todos os caracteres de `digits` são iguais (000..., 111... e assim por diante).
+     */
     private static isRepeated(digits: string): boolean {
         return new Set(digits).size === 1;
     }

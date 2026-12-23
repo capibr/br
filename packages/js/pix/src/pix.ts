@@ -12,9 +12,14 @@ import { Cpf } from '@capibr/cpf';
 /** Os cinco tipos de chave PIX (DICT do Banco Central). */
 export type PixKeyType = 'cpf' | 'cnpj' | 'email' | 'phone' | 'evp';
 
-/** Chave aleatória (EVP): um UUID em grupos hexadecimais 8-4-4-4-12, de qualquer versão e em qualquer caixa. */
+/**
+ * Chave aleatória (EVP): um UUID em grupos hexadecimais 8-4-4-4-12, de qualquer versão e em
+ * qualquer caixa.
+ */
 const EVP = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-/** Chave telefone em E.164: '+', um primeiro dígito diferente de zero, de 3 a 15 dígitos ao todo. */
+/**
+ * Chave telefone em E.164: '+', um primeiro dígito diferente de zero, de 3 a 15 dígitos ao todo.
+ */
 const PHONE = /^\+[1-9][0-9]\d{1,13}$/;
 /**
  * Formato pragmático de e-mail: algo, '@', algo, '.', algo, sem '@' nem espaço em branco
@@ -24,7 +29,10 @@ const PHONE = /^\+[1-9][0-9]\d{1,13}$/;
 const EMAIL = /^[^@\t\n\v\f\r ]+@[^@\t\n\v\f\r ]+\.[^@\t\n\v\f\r ]+$/;
 /** O DICT limita a chave e-mail a 77 caracteres. */
 const EMAIL_MAX_LENGTH = 77;
-/** O que o trim() do PHP remove: espaço, tabulação, quebra de linha, retorno de carro, NUL e tabulação vertical. */
+/**
+ * O que o trim() do PHP remove: espaço, tabulação, quebra de linha, retorno de carro, NUL e
+ * tabulação vertical.
+ */
 const TRIMMED = new Set([' ', '\t', '\n', '\r', '\0', '\v']);
 /** Os 67 códigos de área (DDD) que a Anatel atribui no Brasil, usados pelo gerador de telefone. */
 const DDDS: readonly string[] = [

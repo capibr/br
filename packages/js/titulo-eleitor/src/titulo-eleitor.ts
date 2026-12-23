@@ -50,7 +50,9 @@ export class TituloEleitor extends AbstractValidatableDocument {
         return dv === 10 ? 0 : dv;
     }
 
-    /** `true` quando todos os caracteres de `digits` são iguais (000..., 111... e assim por diante). */
+    /**
+     * `true` quando todos os caracteres de `digits` são iguais (000..., 111... e assim por diante).
+     */
     private static isRepeated(digits: string): boolean {
         return new Set(digits).size === 1;
     }

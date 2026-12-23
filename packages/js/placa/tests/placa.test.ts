@@ -31,7 +31,8 @@ describe(Placa.name, () => {
     });
 
     it('rejects wrong formats and lengths', () => {
-        // O identum rejeitava 'ABC-1234', que é o layout antigo, válido desde a inclusão da placa antiga.
+        // O identum rejeitava 'ABC-1234', que é o layout antigo, válido desde a inclusão da placa
+        // antiga.
         expect(new Placa('ABC-1234').isValid()).toBe(true);
         expect(new Placa('AB1CD23').isValid()).toBe(false);
         expect(new Placa('ABCD123').isValid()).toBe(false);

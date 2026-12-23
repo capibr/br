@@ -10,7 +10,7 @@ import {
     validate,
 } from '../src/functions.js';
 
-/** Santander's worked example (Cash Management, Código de Barras, Cobrança, v36). */
+/** O exemplo resolvido do Santander (Cash Management, Código de Barras, Cobrança, v36). */
 const SANTANDER = '033990282.7 0335666124.3 5780020101.4 8 20460000027371';
 const SANTANDER_LINE = '03399028270335666124357800201014820460000027371';
 const SANTANDER_BARCODE = '03398204600000273719028203356661245780020101';
