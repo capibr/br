@@ -66,7 +66,7 @@ it('counts days from 1970-01-01 and back', function () {
         ->and(Dates::fromDayNumber(0))->toBe([1970, 1, 1])
         ->and(Dates::fromDayNumber(11016))->toBe([2000, 2, 29])
         ->and(Dates::fromDayNumber(2932896))->toBe([9999, 12, 31]);
-    // Every day of a 400-year cycle round-trips and agrees with PHP's own calendar.
+    // Todo dia de um ciclo de 400 anos faz a ida e volta e concorda com o calendário do PHP.
     $start = Dates::toDayNumber(2000, 1, 1);
     $utc = new DateTimeZone('UTC');
     for ($n = $start; $n < $start + 146097; $n++) {

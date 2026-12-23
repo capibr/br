@@ -9,23 +9,33 @@ use InvalidArgumentException;
 use OutOfRangeException;
 
 /**
- * National and state holidays of Brazil and the federal optional days off (pontos
- * facultativos), for the years 1950 to 9999. Dates are calendar dates (Y-m-d): no time of day
- * and no time zone.
+ * Feriados nacionais e estaduais do Brasil e os pontos facultativos federais, para os anos
+ * de 1950 a 9999. As datas são datas de calendário (Y-m-d): sem hora do dia e sem fuso horário.
+ *
+ * Funções estáticas que espelham as do TypeScript:
+ *
+ * | PHP                                              | TypeScript                                   |
+ * | ------------------------------------------------ | -------------------------------------------- |
+ * | `Feriados::holidays($year, $uf)`                 | `holidays(year, { uf })`                     |
+ * | `Feriados::isHoliday($date, $uf, $optional)`     | `isHoliday(date, { uf, optional })`          |
+ * | `Feriados::nextHoliday($date, $uf, $optional)`   | `nextHoliday(date, { uf, optional })`        |
+ * | `Feriados::easter($year)`                        | `easter(year)`                               |
+ *
+ * @api
  */
 final class Feriados
 {
-    /** The 26 states and the Federal District, in alphabetical order. */
+    /** Os 26 estados e o Distrito Federal, em ordem alfabética. */
     public const UFS = [
         'AC', 'AL', 'AM', 'AP', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MG', 'MS', 'MT', 'PA',
         'PB', 'PE', 'PI', 'PR', 'RJ', 'RN', 'RO', 'RR', 'RS', 'SC', 'SE', 'SP', 'TO',
     ];
 
     /**
-     * Every holiday and optional day off of $year, sorted by date: the national ones, plus the
-     * state ones of $uf when given. One entry per date: when two rules fall on the same day, a
-     * national holiday beats a state one, which beats an optional day off; between two of the
-     * same type, the one listed first in the rules wins.
+     * Todos os feriados e pontos facultativos de $year, em ordem de data: os nacionais, mais os
+     * estaduais de $uf quando informado. Uma entrada por data: quando duas regras caem no mesmo
+     * dia, o feriado nacional vence o estadual, que vence o ponto facultativo; entre dois do
+     * mesmo tipo, vence o que vem primeiro nas regras.
      *
      * @return list<Holiday>
      */
@@ -51,7 +61,7 @@ final class Feriados
                 'rank' => $type->rank(),
             ];
         }
-        // usort() is stable since PHP 8.0, so equal entries keep the order of the rules.
+        // usort() é estável desde o PHP 8.0, então entradas iguais mantêm a ordem das regras.
         usort($found, static fn (array $a, array $b): int => [$a['day'], $a['rank']] <=> [$b['day'], $b['rank']]);
         $result = [];
         $last = null;
@@ -66,8 +76,9 @@ final class Feriados
     }
 
     /**
-     * True when $date (a Y-m-d string or a DateTimeInterface, read as a calendar date) is a
-     * national holiday, or a state holiday of $uf. Optional days off count only with $optional.
+     * True quando $date (uma string Y-m-d ou um DateTimeInterface, lido como data de
+     * calendário) é feriado nacional, ou estadual de $uf. Pontos facultativos só contam com
+     * $optional.
      */
     public static function isHoliday(string|DateTimeInterface $date, ?string $uf = null, bool $optional = false): bool
     {
@@ -83,8 +94,8 @@ final class Feriados
     }
 
     /**
-     * The first holiday after $date (the date itself is not included), with the same rules as
-     * isHoliday(). Throws OutOfRangeException when there is none up to the year 9999.
+     * O primeiro feriado depois de $date (a própria data não entra), com as mesmas regras de
+     * isHoliday(). Lança OutOfRangeException quando não há nenhum até o ano 9999.
      */
     public static function nextHoliday(string|DateTimeInterface $date, ?string $uf = null, bool $optional = false): Holiday
     {
@@ -101,7 +112,7 @@ final class Feriados
         throw new OutOfRangeException(sprintf('No holiday after %s up to the year %d.', $iso, Dates::MAX_YEAR));
     }
 
-    /** Easter Sunday of $year as Y-m-d (years 1950 to 9999). */
+    /** Domingo de Páscoa de $year como Y-m-d (anos de 1950 a 9999). */
     public static function easter(int $year): string
     {
         Dates::assertYear($year);
@@ -115,8 +126,8 @@ final class Feriados
     }
 
     /**
-     * Reads a state code: surrounding whitespace (what trim() removes) and the case of ASCII
-     * letters are ignored. null means no state.
+     * Lê a sigla de um estado: os espaços em branco das pontas (o que trim() remove) e a caixa
+     * das letras ASCII são ignorados. null quer dizer nenhum estado.
      */
     private static function normalizeUf(?string $value): ?string
     {
@@ -124,7 +135,7 @@ final class Feriados
             return null;
         }
         $code = strtoupper(trim($value));
-        // UFS holds letters only, so a loose comparison is a plain string comparison.
+        // UFS só tem letras, então uma comparação frouxa é uma comparação simples de strings.
         if (!in_array($code, self::UFS)) {
             throw new InvalidArgumentException(sprintf('Unknown UF "%s".', $value));
         }

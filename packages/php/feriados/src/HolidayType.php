@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace Capibr\Feriados;
 
 /**
- * National: a national holiday (feriado nacional); State: a state holiday (feriado estadual);
- * Optional: a federal optional day off (ponto facultativo), which is not a holiday.
+ * National: feriado nacional; State: feriado estadual; Optional: ponto facultativo federal,
+ * que não é feriado.
+ *
+ * @api
  */
 enum HolidayType: string
 {
@@ -14,7 +16,7 @@ enum HolidayType: string
     case State = 'state';
     case Optional = 'optional';
 
-    /** When two entries fall on the same date, the lower rank wins. */
+    /** Quando duas entradas caem na mesma data, vence o menor rank. */
     public function rank(): int
     {
         return match ($this) {
