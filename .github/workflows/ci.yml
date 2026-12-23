@@ -72,6 +72,8 @@ jobs:
                     - ddd
                     - telefone
                     - rg
+                    - conta-bancaria
+                    - gerador
                 node: ['22', '24', '26']
 
         defaults:
@@ -146,6 +148,8 @@ jobs:
                     - ddd
                     - telefone
                     - rg
+                    - conta-bancaria
+                    - gerador
                 php: ['8.3', '8.4', '8.5']
 
         defaults:
@@ -198,3 +202,66 @@ jobs:
             - name: Mutation tests (MSI 100%)
               if: matrix.php == '8.4'
               run: bash scripts/mutation.sh
+
+    python:
+        name: Python ${{ matrix.package }} (Python ${{ matrix.python }})
+        runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                package:
+                    - core
+                    - cpf
+                    - cnpj
+                python: ['3.10', '3.11', '3.12', '3.13']
+
+        defaults:
+            run:
+                working-directory: packages/python/${{ matrix.package }}
+
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+            - name: Setup Python
+              uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+              with:
+                  python-version: ${{ matrix.python }}
+                  cache: pip
+                  cache-dependency-path: packages/python/*/pyproject.toml
+
+            # pip 25.1 or newer reads [dependency-groups] (PEP 735). The sibling packages come
+            # from this checkout, never from PyPI: core first, then the package under test.
+            - name: Install dependencies
+              env:
+                  PACKAGE: ${{ matrix.package }}
+              run: |
+                  python -m pip install --upgrade 'pip>=25.1'
+                  python -m pip install -e ../core
+                  if [ "$PACKAGE" != core ]; then python -m pip install -e .; fi
+                  python -m pip install --group dev
+
+            - name: Check formatting
+              if: matrix.python == '3.13'
+              run: ruff format --check .
+
+            - name: Build
+              run: python -m pip wheel --no-deps --wheel-dir dist .
+
+            - name: Run tests (coverage 100%)
+              run: python -m pytest --cov
+
+            - name: Typecheck
+              if: matrix.python == '3.13'
+              run: mypy
+
+            - name: Cross-parity tests
+              if: matrix.python == '3.13'
+              run: python -m pytest tests/test_parity.py
+
+            - name: Lint
+              if: matrix.python == '3.13'
+              run: ruff check .
+
+            - name: Mutation tests (all killed)
+              if: matrix.python == '3.13'
+              run: bash ../scripts/mutation.sh

@@ -39,6 +39,8 @@ body:
               - ddd
               - telefone
               - rg
+              - conta-bancaria
+              - gerador
               - core
               - Outro (diga abaixo)
       validations:

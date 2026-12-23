@@ -44,5 +44,12 @@
     "packages/js/telefone": "0.1.0",
     "packages/php/telefone": "0.1.0",
     "packages/js/rg": "0.1.0",
-    "packages/php/rg": "0.1.0"
+    "packages/php/rg": "0.1.0",
+    "packages/js/conta-bancaria": "0.1.0",
+    "packages/php/conta-bancaria": "0.1.0",
+    "packages/js/gerador": "0.1.0",
+    "packages/php/gerador": "0.1.0",
+    "packages/python/core": "0.1.0",
+    "packages/python/cpf": "0.1.0",
+    "packages/python/cnpj": "0.1.0"
 }

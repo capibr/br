@@ -57,6 +57,8 @@ updates:
           - /packages/php/ddd
           - /packages/php/telefone
           - /packages/php/rg
+          - /packages/php/conta-bancaria
+          - /packages/php/gerador
       schedule:
           interval: weekly
           day: monday
@@ -67,6 +69,25 @@ updates:
           prefix: 'chore(php)'
       groups:
           composer-minor-patch:
+              patterns: ['*']
+              update-types: [minor, patch]
+
+    # Each Python package has its own pyproject.toml (dev tools in [dependency-groups]).
+    - package-ecosystem: pip
+      directories:
+          - /packages/python/core
+          - /packages/python/cpf
+          - /packages/python/cnpj
+      schedule:
+          interval: weekly
+          day: monday
+          time: '09:00'
+          timezone: America/Sao_Paulo
+      open-pull-requests-limit: 5
+      commit-message:
+          prefix: 'chore(python)'
+      groups:
+          pip-minor-patch:
               patterns: ['*']
               update-types: [minor, patch]
 
