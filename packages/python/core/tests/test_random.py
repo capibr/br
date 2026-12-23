@@ -45,6 +45,20 @@ def test_use_source_none_restores_the_default() -> None:
     assert {random_int(0, 1) for _ in range(200)} == {0, 1}
 
 
+def test_use_source_returns_the_source_it_replaces() -> None:
+    def first(_a: int, _b: int) -> int:
+        return 1
+
+    def second(_a: int, _b: int) -> int:
+        return 2
+
+    assert use_source(first) is None
+    assert use_source(second) is first
+    assert random_int(0, 9) == 2
+    assert use_source(None) is second
+    assert use_source(None) is None
+
+
 def test_a_seeded_source_repeats_the_same_numbers() -> None:
     use_source(random.Random(7).randint)
     first = random_digits(20)

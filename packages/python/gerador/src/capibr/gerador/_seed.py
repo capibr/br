@@ -12,15 +12,12 @@ import math
 from collections.abc import Callable
 from typing import TypeVar
 
-from capibr.core import RandomSource, use_source
+from capibr.core import use_source
 
 _T = TypeVar("_T")
 
 MAX_SEED = 9_007_199_254_740_991
 """A maior semente (2^53 - 1): acima dela, um número do JavaScript perde dígitos."""
-
-_current: list[RandomSource | None] = [None]
-"""A fonte da chamada de :func:`with_seed` em andamento, restaurada quando uma aninhada termina."""
 
 
 def sequence(seed: int) -> Callable[[], int]:
@@ -54,8 +51,9 @@ def with_seed(seed: int, fn: Callable[[], _T]) -> _T:
     """Roda ``fn`` com todo sorteio dos geradores da Capibr tirado da sequência de ``seed``.
 
     A mesma semente dá os mesmos dados em Python, TypeScript e PHP. A fonte de
-    ``capibr.core`` é trocada enquanto ``fn`` roda e restaurada depois, mesmo quando ``fn``
-    lança exceção (uma chamada aninhada restaura a fonte da chamada que a envolve). Lança
+    ``capibr.core`` é trocada enquanto ``fn`` roda e depois volta a ser a que estava em
+    uso, mesmo quando ``fn`` lança exceção: a de uma chamada que envolve esta, ou a que
+    quem chamou definiu com ``use_source()``, como no TypeScript e no Java. Lança
     :class:`ValueError` quando ``seed`` não é um inteiro dentro de ±(2^53 - 1).
     """
     next_number = sequence(check_seed(seed))
@@ -65,13 +63,10 @@ def with_seed(seed: int, fn: Callable[[], _T]) -> _T:
         # sendo Math.random() o próximo número dividido por 2^32.
         return minimum + math.floor(next_number() / 4294967296 * (maximum - minimum + 1))
 
-    previous = _current[0]
-    _current[0] = source
-    use_source(source)
+    previous = use_source(source)
     try:
         return fn()
     finally:
-        _current[0] = previous
         use_source(previous)
 
 

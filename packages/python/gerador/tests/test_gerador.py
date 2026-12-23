@@ -423,7 +423,11 @@ def test_with_seed_restores_the_source_even_when_the_callback_raises() -> None:
     assert random_int(0, 9) != -1  # a fonte padrão volta a funcionar
     use_source(fixed)
     assert with_seed(1, lambda: random_int(0, 9)) == with_seed(1, lambda: random_int(0, 9))
-    assert random_int(0, 9) in range(10)
+    # A fonte que quem chamou definiu volta depois da chamada com semente.
+    assert random_int(0, 9) == 7
+    with pytest.raises(RuntimeError, match="boom"):
+        with_seed(1, lambda: (_ for _ in ()).throw(RuntimeError("boom")))
+    assert random_int(0, 9) == 7
 
 
 def test_a_nested_seeded_call_lets_the_outer_sequence_go_on() -> None:
