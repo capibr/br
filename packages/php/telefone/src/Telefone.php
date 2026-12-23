@@ -14,20 +14,20 @@ use Capibr\Ddd\Ddd;
 use Capibr\Ddd\DddInfo;
 
 /**
- * Validates Brazilian phone numbers by Anatel's numbering plan (Resolução Anatel
- * 749/2022): numbers with an area code (landline, mobile, satellite), non-geographic
- * numbers (0300, 0303, 0500, 0800, 0900) and designated short codes (190, 192 and others).
+ * Valida números de telefone brasileiros pelo plano de numeração da Anatel (Resolução
+ * Anatel 749/2022): números com código de área (fixo, celular, satélite), números não
+ * geográficos (0300, 0303, 0500, 0800, 0900) e códigos curtos designados (190, 192 e outros).
  *
- * The input may carry the country code (+55), the national prefix 0, a carrier selection
- * code (0 21 11 ...), ASCII whitespace, dots, hyphens and parentheses.
+ * A entrada pode trazer o código do país (+55), o prefixo nacional 0, um código de seleção
+ * de prestadora (0 21 11 ...), espaços em branco ASCII, pontos, hífens e parênteses.
  *
- * Kinds of number (the `type` of meta and of {@see TelefoneInfo}): landline (8-digit user
- * code starting with 2 to 6), mobile (9 digits starting with 7, 8 or 9), satellite (9
- * digits starting with 700), shared_cost (0300, 0303), donation (0500), toll_free (0800),
- * premium_rate (0900), emergency and public_utility (designated short codes).
+ * Tipos de número (o `type` do meta e de {@see TelefoneInfo}): landline (código de
+ * usuário de 8 dígitos começando com 2 a 6), mobile (9 dígitos começando com 7, 8 ou 9),
+ * satellite (9 dígitos começando com 700), shared_cost (0300, 0303), donation (0500),
+ * toll_free (0800), premium_rate (0900), emergency e public_utility (códigos curtos designados).
  *
- * Use it as an object (`(new Telefone($value))->validate()`, with allow and deny lists)
- * or through the static shortcuts, which mirror the TypeScript helpers:
+ * Use como objeto (`(new Telefone($value))->validate()`, com listas de permissão e de bloqueio)
+ * ou pelos atalhos estáticos, que espelham os auxiliares do TypeScript:
  *
  * | PHP                                          | TypeScript                 |
  * | -------------------------------------------- | -------------------------- |
@@ -43,7 +43,7 @@ use Capibr\Ddd\DddInfo;
  */
 final class Telefone extends AbstractValidatableDocument
 {
-    /** Every kind of number, as `type` names it. */
+    /** Todos os tipos de número, como `type` os nomeia. */
     public const TYPES = [
         'landline',
         'mobile',
@@ -57,8 +57,8 @@ final class Telefone extends AbstractValidatableDocument
     ];
 
     /**
-     * Series of the non-geographic codes (Código Não Geográfico, 10 digits dialled after
-     * the national prefix 0), Resolução Anatel 749/2022, art. 18.
+     * Séries dos códigos não geográficos (Código Não Geográfico, 10 dígitos discados depois do
+     * prefixo nacional 0), Resolução Anatel 749/2022, art. 18.
      */
     private const NON_GEOGRAPHIC = [
         '300' => 'shared_cost',
@@ -68,42 +68,42 @@ final class Telefone extends AbstractValidatableDocument
         '900' => 'premium_rate',
     ];
 
-    /** Validates $value and returns the rich result (valid, reason, normalized, meta). */
+    /** Valida $value e devolve o resultado completo (valid, reason, normalized, meta). */
     public static function validateValue(string $value): ValidationResult
     {
         return (new self($value))->validate();
     }
 
-    /** True when $value is a valid Brazilian phone number, masked or not. */
+    /** True quando $value é um telefone brasileiro válido, com ou sem máscara. */
     public static function isValidValue(string $value): bool
     {
         return (new self($value))->isValid();
     }
 
-    /** Kind, area code and state of a valid number, or null when it is not valid. */
+    /** Tipo, código de área e estado de um número válido, ou null quando não é válido. */
     public static function infoValue(string $value): ?TelefoneInfo
     {
         return (new self($value))->info();
     }
 
     /**
-     * National form: (11) 2345-6789, (11) 98765-4321, 0800 123 4567 (best-effort: a value
-     * that fits no mask is returned stripped).
+     * Forma nacional: (11) 2345-6789, (11) 98765-4321, 0800 123 4567 (melhor esforço: um valor
+     * que não cabe em nenhuma máscara volta limpo).
      */
     public static function formatValue(string $value): string
     {
         return (new self($value))->format();
     }
 
-    /** E.164 form (+5511987654321) for numbers with an area code; others are returned stripped. */
+    /** Forma E.164 (+5511987654321) para números com código de área; os demais voltam limpos. */
     public static function formatE164Value(string $value): string
     {
         return (new self($value))->formatE164();
     }
 
     /**
-     * National form without separators: drops whitespace, dots, hyphens, parentheses, the
-     * country code and the national prefix (with or without a carrier selection code).
+     * Forma nacional sem separadores: remove espaços em branco, pontos, hífens, parênteses, o
+     * código do país e o prefixo nacional (com ou sem código de seleção de prestadora).
      */
     public static function stripValue(string $value): string
     {
@@ -111,17 +111,17 @@ final class Telefone extends AbstractValidatableDocument
     }
 
     /**
-     * Generates a valid number of the given kind, for test data.
+     * Gera um número válido do tipo informado, para dados de teste.
      *
-     * Mobile numbers start with 9 and landlines with 2 to 5, the ranges in use; the plan
-     * also reserves 7 and 8 (mobile) and 6 (landline) for later use.
+     * Celulares começam com 9 e fixos com 2 a 5, as faixas em uso; o plano também reserva
+     * 7 e 8 (celular) e 6 (fixo) para uso futuro.
      *
-     * @param string $type One of {@see self::TYPES} (default 'mobile').
-     * @param int|string|null $ddd The area code for landline, mobile and satellite numbers;
-     *                             a random one when null. Ignored by the other kinds.
-     * @param bool $formatted When true, returns the national form ({@see format()}).
-     * @throws ValidationException (reason unknown_uf) When $ddd is not a Código Nacional in force.
-     * @throws \InvalidArgumentException When $type is not one of {@see self::TYPES}.
+     * @param string $type Um de {@see self::TYPES} (padrão 'mobile').
+     * @param int|string|null $ddd O código de área para fixo, celular e satélite; sorteado
+     *                             quando null. Ignorado pelos outros tipos.
+     * @param bool $formatted Quando true, devolve a forma nacional ({@see format()}).
+     * @throws ValidationException (motivo unknown_uf) Quando $ddd não é um Código Nacional em vigor.
+     * @throws \InvalidArgumentException Quando $type não é um de {@see self::TYPES}.
      */
     public static function generate(string $type = 'mobile', int|string|null $ddd = null, bool $formatted = false): string
     {
@@ -131,8 +131,8 @@ final class Telefone extends AbstractValidatableDocument
     }
 
     /**
-     * Kind, area code and state of a valid number; null when the number is not valid or
-     * was accepted by the allow list only (which proves nothing about its shape).
+     * Tipo, código de área e estado de um número válido; null quando o número não é válido ou
+     * foi aceito só pela lista de permissão (o que não prova nada sobre o formato dele).
      */
     public function info(): ?TelefoneInfo
     {
@@ -151,8 +151,8 @@ final class Telefone extends AbstractValidatableDocument
     }
 
     /**
-     * The number in E.164 form (+5511987654321) when it has an area code; any other value
-     * is returned as {@see strip()} gives it (best-effort, does not validate).
+     * O número na forma E.164 (+5511987654321) quando tem código de área; qualquer outro valor
+     * volta como {@see strip()} o devolve (melhor esforço, não valida).
      */
     public function formatE164(): string
     {
@@ -167,11 +167,11 @@ final class Telefone extends AbstractValidatableDocument
     }
 
     /**
-     * Brings the number to its national form: drops ASCII whitespace, dots, hyphens and
-     * parentheses, then the country code (+55, or 55 before 10 or 11 digits), the national
-     * prefix 0 with a carrier selection code (0 + 2 digits before 10 or 11 digits) or alone
-     * (before 10 or 11 digits). A non-geographic number keeps its 0. Any other character is
-     * kept, so that validation reports it as invalid_format.
+     * Leva o número à forma nacional: remove espaços em branco ASCII, pontos, hífens e
+     * parênteses, depois o código do país (+55, ou 55 antes de 10 ou 11 dígitos), o prefixo
+     * nacional 0 com código de seleção de prestadora (0 + 2 dígitos antes de 10 ou 11 dígitos)
+     * ou sozinho (antes de 10 ou 11 dígitos). Um número não geográfico mantém o 0. Qualquer
+     * outro caractere é mantido, para que a validação o aponte como invalid_format.
      */
     protected function sanitize(string $value): string
     {
@@ -201,18 +201,18 @@ final class Telefone extends AbstractValidatableDocument
             return ReasonCode::InvalidFormat;
         }
 
-        // Short codes: 3 digits (art. 13), some with extension digits (art. 14, § 3).
+        // Códigos curtos: 3 dígitos (art. 13), alguns com dígitos de extensão (art. 14, § 3º).
         if ($length >= 3 && $length <= 5) {
             return self::shortCodeType($n) !== null ? null : ReasonCode::InvalidFormat;
         }
 
-        // A number that still starts with 0 can only be a non-geographic one (art. 18).
+        // Um número que ainda começa com 0 só pode ser não geográfico (art. 18).
         if (str_starts_with($n, '0')) {
             return self::isNonGeographic($n) ? null : ReasonCode::WrongLength;
         }
 
-        // Area code + 8-digit user code starting with 2 to 6 (art. 11), or + 9-digit user
-        // code starting with 7, 8 or 9 (art. 12).
+        // Código de área + código de usuário de 8 dígitos começando com 2 a 6 (art. 11), ou +
+        // código de usuário de 9 dígitos começando com 7, 8 ou 9 (art. 12).
         $pattern = match ($length) {
             10 => '/^[2-6]/',
             11 => '/^[7-9]/',
@@ -228,11 +228,11 @@ final class Telefone extends AbstractValidatableDocument
         return Ddd::info(substr($n, 0, 2)) === null ? ReasonCode::UnknownUf : null;
     }
 
-    /** Kind of a valid number, and the state of its area code when it has one. */
+    /** Tipo de um número válido e o estado do seu código de área, quando tem um. */
     protected function extractMeta(string $normalized): DocumentMeta
     {
         $type = self::typeOf($normalized);
-        // A valid number with an area code has one in force, so info() is not null here.
+        // Um número válido com código de área tem um código em vigor, então info() não é null aqui.
         /** @var DddInfo|null $area */
         $area = self::hasAreaCode($type) ? Ddd::info(substr($normalized, 0, 2)) : null;
 
@@ -240,8 +240,8 @@ final class Telefone extends AbstractValidatableDocument
     }
 
     /**
-     * National form: (11) 2345-6789, (11) 98765-4321, 0800 123 4567; a short code or a value
-     * that fits no mask is returned as {@see strip()} gives it.
+     * Forma nacional: (11) 2345-6789, (11) 98765-4321, 0800 123 4567; um código curto ou um
+     * valor que não cabe em nenhuma máscara volta como {@see strip()} o devolve.
      */
     protected function mask(string $stripped): string
     {
@@ -252,7 +252,7 @@ final class Telefone extends AbstractValidatableDocument
         ) ?? $stripped;
     }
 
-    /** True for 0 + one of the non-geographic series + 7 digits. */
+    /** True para 0 + uma das séries não geográficas + 7 dígitos. */
     private static function isNonGeographic(string $value): bool
     {
         return preg_match('/^0\d{10}$/', $value) === 1 && array_key_exists(substr($value, 1, 3), self::NON_GEOGRAPHIC);
@@ -264,9 +264,9 @@ final class Telefone extends AbstractValidatableDocument
     }
 
     /**
-     * Kind of a valid number. A number with an area code never matches a non-geographic
-     * series at positions 2 to 4: its user code starts with 2 to 9, and every series has a
-     * 0 in the middle.
+     * Tipo de um número válido. Um número com código de área nunca casa com uma série não
+     * geográfica nas posições 2 a 4: seu código de usuário começa com 2 a 9, e toda série
+     * tem um 0 no meio.
      */
     private static function typeOf(string $n): string
     {
@@ -275,7 +275,7 @@ final class Telefone extends AbstractValidatableDocument
             ?? (strlen($n) === 10 ? 'landline' : (substr($n, 2, 3) === '700' ? 'satellite' : 'mobile'));
     }
 
-    /** Kind of a designated short code, or null when $n is none. */
+    /** Tipo de um código curto designado, ou null quando $n não é um. */
     private static function shortCodeType(string $n): ?string
     {
         return in_array($n, ShortCodes::EMERGENCY, true)
@@ -313,7 +313,7 @@ final class Telefone extends AbstractValidatableDocument
             : $area . '700' . Random::randomDigits(6);
     }
 
-    /** The given area code, checked, or a random one in force. */
+    /** O código de área informado, já verificado, ou um sorteado entre os em vigor. */
     private static function areaCode(int|string|null $ddd): string
     {
         if ($ddd === null) {

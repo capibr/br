@@ -24,17 +24,17 @@ use Capibr\Telefone\Telefone;
 use Capibr\TituloEleitor\TituloEleitor;
 
 /**
- * Coherent fake data for tests: people, companies, vehicles and payment cards whose documents
- * pass their own package's validation and agree with the chosen state.
+ * Dados fictícios coerentes para testes: pessoas, empresas, veículos e cartões de pagamento
+ * cujos documentos passam na validação do próprio pacote e concordam com o estado escolhido.
  *
- * Every generator takes $seed (same seed, same data, in PHP and in TypeScript), $formatted
- * (documents with a mask come masked) and $referenceDate (the day dates and ages are counted
- * from, YYYY-MM-DD; today in UTC when null).
+ * Todo gerador aceita $seed (mesma semente, mesmos dados, em todas as linguagens),
+ * $formatted (os documentos com máscara vêm com máscara) e $referenceDate (o dia a partir do
+ * qual datas e idades são contadas, YYYY-MM-DD; hoje em UTC quando null).
  *
- * TypeScript equivalents (package `@capibr/gerador`):
+ * Equivalentes no TypeScript (pacote `@capibr/gerador`):
  *
  * | PHP                         | TypeScript              |
- * |-----------------------------|-------------------------|
+ * | --------------------------- | ----------------------- |
  * | `Gerador::pessoa(...)`      | `pessoa({...})`         |
  * | `Gerador::empresa(...)`     | `empresa({...})`        |
  * | `Gerador::veiculo(...)`     | `veiculo({...})`        |
@@ -48,19 +48,20 @@ final class Gerador
     private const PESSOA_PIX_TYPES = ['cpf', 'email', 'phone', 'evp'];
 
     /**
-     * A fake person: name, sex, birth date and age, CPF, RG, CNH, título de eleitor of the
-     * state, PIS, CNS, CEP inside the state's ranges, landline and mobile with an area code of
-     * the state, e-mail on a reserved domain and, when asked, a PIX key built from the same
-     * data. Every document passes its own package's validation.
+     * Uma pessoa fictícia: nome, sexo, data de nascimento e idade, CPF, RG, CNH, título de
+     * eleitor do estado, PIS, CNS, CEP dentro das faixas do estado, telefone fixo e celular com
+     * DDD do estado, e-mail num domínio reservado e, quando pedida, uma chave PIX montada a
+     * partir dos mesmos dados. Todo documento passa na validação do próprio pacote.
      *
-     * @param string|null $uf State of residence (UF, any case); drawn when null.
-     * @param string|null $sex 'F' or 'M'; drawn when null.
-     * @param int $minAge Youngest age (18 to 100).
-     * @param int $maxAge Oldest age (18 to 100, not below $minAge).
-     * @param string|null $pix Kind of PIX key to add ('cpf', 'email', 'phone' or 'evp'); none when null.
+     * @param string|null $uf Estado de residência (UF, em qualquer caixa); sorteado quando null.
+     * @param string|null $sex 'F' ou 'M'; sorteado quando null.
+     * @param int $minAge Idade mínima (18 a 100).
+     * @param int $maxAge Idade máxima (18 a 100, não menor que $minAge).
+     * @param string|null $pix Tipo de chave PIX a incluir ('cpf', 'email', 'phone' ou 'evp');
+     *                         nenhuma quando null.
      *
-     * @throws ValidationException (reason unknown_uf) When $uf is not a Brazilian state.
-     * @throws \InvalidArgumentException When another argument is out of range.
+     * @throws ValidationException (motivo unknown_uf) Quando $uf não é um estado brasileiro.
+     * @throws \InvalidArgumentException Quando outro argumento está fora do intervalo.
      */
     public static function pessoa(
         ?string $uf = null,
@@ -145,15 +146,15 @@ final class Gerador
     }
 
     /**
-     * A fake company: razão social and nome fantasia, CNPJ (numeric or alphanumeric),
-     * Inscrição Estadual valid for the state, opening date, CEP and landline of the state and
-     * an e-mail on a subdomain of example.com.
+     * Uma empresa fictícia: razão social e nome fantasia, CNPJ (numérico ou alfanumérico),
+     * Inscrição Estadual válida para o estado, data de abertura, CEP e telefone fixo do estado e
+     * um e-mail num subdomínio de example.com.
      *
-     * @param string|null $uf State of the head office (UF, any case); drawn when null.
-     * @param bool $alphanumeric When true, the CNPJ is alphanumeric.
+     * @param string|null $uf Estado da sede (UF, em qualquer caixa); sorteado quando null.
+     * @param bool $alphanumeric Quando true, o CNPJ é alfanumérico.
      *
-     * @throws ValidationException (reason unknown_uf) When $uf is not a Brazilian state.
-     * @throws \InvalidArgumentException When another argument is out of range.
+     * @throws ValidationException (motivo unknown_uf) Quando $uf não é um estado brasileiro.
+     * @throws \InvalidArgumentException Quando outro argumento está fora do intervalo.
      */
     public static function empresa(
         ?string $uf = null,
@@ -191,12 +192,12 @@ final class Gerador
     }
 
     /**
-     * A fake vehicle: plate (Mercosul or old layout), RENAVAM and model year.
+     * Um veículo fictício: placa (layout Mercosul ou antigo), RENAVAM e ano do modelo.
      *
-     * @param bool $oldPlate When true, the plate uses the old layout (ABC1234) instead of
+     * @param bool $oldPlate Quando true, a placa usa o layout antigo (ABC1234) em vez do
      *                       Mercosul (ABC1D23).
      *
-     * @throws \InvalidArgumentException When an argument is out of range.
+     * @throws \InvalidArgumentException Quando um argumento está fora do intervalo.
      */
     public static function veiculo(
         bool $oldPlate = false,
@@ -214,14 +215,14 @@ final class Gerador
     }
 
     /**
-     * A fake payment card for tests: a number of the brand that passes Luhn, and an expiry
-     * date. No issuer made it, so it pays for nothing; use it only where a test needs a
-     * well-formed number.
+     * Um cartão de pagamento fictício para testes: um número da bandeira que passa no Luhn e uma
+     * validade. Nenhum emissor o criou, então não paga nada; use-o só onde um teste precisa de um
+     * número bem formado.
      *
      * @param 'visa'|'mastercard'|'amex'|'elo'|'hipercard' $brand
      *
-     * @throws \InvalidArgumentException When $brand is not a supported brand or another
-     *                                   argument is out of range.
+     * @throws \InvalidArgumentException Quando $brand não é uma bandeira aceita ou outro
+     *                                   argumento está fora do intervalo.
      */
     public static function cartao(
         string $brand = 'visa',
@@ -241,17 +242,18 @@ final class Gerador
     }
 
     /**
-     * Runs $fn with every draw of the Capibr generators taken from the sequence of $seed, so
-     * that the same seed gives the same data, in PHP and in TypeScript. The number source of
-     * {@see Random} is replaced while $fn runs and put back afterwards, even when $fn throws
-     * (a source that a test set through Random::useSource() is not put back).
+     * Roda $fn com todo sorteio dos geradores da Capibr tirado da sequência de $seed, para que a
+     * mesma semente dê os mesmos dados em todas as linguagens. A fonte de números de
+     * {@see Random} é trocada enquanto $fn roda e a que havia antes volta depois, mesmo quando
+     * $fn lança exceção (inclusive a de `CapibrProvider::withFaker()` ou a que um teste
+     * instalou com Random::useSource()).
      *
      * @template T
      *
      * @param \Closure(): T $fn
      * @return T
      *
-     * @throws \InvalidArgumentException When $seed is not within ±(2^53 - 1).
+     * @throws \InvalidArgumentException Quando $seed não está dentro de ±(2^53 - 1).
      */
     public static function withSeed(int $seed, \Closure $fn): mixed
     {
@@ -259,7 +261,7 @@ final class Gerador
     }
 
     /**
-     * Runs $fn with the draws of $seed, or with fresh draws when there is no seed.
+     * Roda $fn com os sorteios de $seed, ou com sorteios novos quando não há semente.
      *
      * @template T
      *
@@ -272,7 +274,7 @@ final class Gerador
     }
 
     /**
-     * One item of $list, drawn.
+     * Um item de $list, sorteado.
      *
      * @template T
      *
@@ -284,19 +286,19 @@ final class Gerador
         return $list[Random::randomInt(0, count($list) - 1)];
     }
 
-    /** The day dates are counted from: the given ISO date, or today. */
+    /** O dia a partir do qual as datas são contadas: a data ISO informada, ou hoje. */
     private static function referenceDay(?string $value): int
     {
         return $value === null ? Dates::today() : Dates::parse($value);
     }
 
-    /** The given state, checked, or one drawn. */
+    /** O estado informado, já verificado, ou um sorteado. */
     private static function resolveUf(?string $uf): string
     {
         if ($uf === null) {
             return self::pick(Tables::UFS);
         }
-        // strtoupper() changes ASCII letters only, as the TypeScript side does.
+        // strtoupper() só muda letras ASCII, como faz o lado TypeScript.
         $value = strtoupper($uf);
         if (!in_array($value, Tables::UFS)) {
             throw new ValidationException('gerador', ReasonCode::UnknownUf, $value);
@@ -305,13 +307,13 @@ final class Gerador
         return $value;
     }
 
-    /** Lowercase ASCII form of a name of the tables, for e-mail addresses. */
+    /** Forma ASCII em minúsculas de um nome das tabelas, para endereços de e-mail. */
     private static function fold(string $value): string
     {
         return strtr(strtolower($value), Tables::FOLD);
     }
 
-    /** A CEP inside the ranges of $uf: each five-digit prefix of the ranges is equally likely. */
+    /** Um CEP dentro das faixas de $uf: cada prefixo de cinco dígitos das faixas tem a mesma chance. */
     private static function cepFor(string $uf, bool $formatted): string
     {
         $ranges = Tables::CEP_RANGES[$uf];
@@ -332,7 +334,7 @@ final class Gerador
     }
 
     /**
-     * The area codes whose own state is $uf (61 belongs to DF, though it reaches Goiás too).
+     * Os DDDs cujo estado próprio é $uf (o 61 pertence ao DF, embora alcance Goiás também).
      *
      * @return list<string>
      */
@@ -348,7 +350,7 @@ final class Gerador
         return $codes;
     }
 
-    /** A título de eleitor issued in $uf: titles are drawn until one carries the state's code. */
+    /** Um título de eleitor emitido em $uf: sorteia títulos até um trazer o código do estado. */
     private static function tituloFor(string $uf): string
     {
         $code = Tables::TITULO_UF_CODES[$uf];

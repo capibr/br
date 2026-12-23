@@ -28,41 +28,43 @@ use Capibr\TituloEleitor\TituloEleitor;
 use Faker\Provider\Base;
 
 /**
- * Brazilian document generators for fakerphp/faker, backed by the Capibr packages. Every value
- * passes its own Capibr validator and is drawn from the Faker generator, so after
- * `$faker->seed($n)` the same calls give the same values:
+ * Geradores de documentos brasileiros para o fakerphp/faker, apoiados nos pacotes da Capibr.
+ * Todo valor passa no próprio validador da Capibr e é sorteado pelo gerador do Faker, então
+ * depois de `$faker->seed($n)` as mesmas chamadas dão os mesmos valores:
  *
  *     $faker = Faker\Factory::create('pt_BR');
  *     $faker->addProvider(new CapibrProvider($faker));
  *     $faker->seed(42);
  *     $faker->cpf(formatted: true);
  *
- * Added after the pt_BR providers, its `cpf()` and `cnpj()` take their place, unmasked by
- * default like every Capibr generator. The options have the same names as in the TypeScript
- * plugin `@capibr/faker`, whose methods take them as an options object.
+ * Adicionado depois dos providers pt_BR, seus `cpf()` e `cnpj()` tomam o lugar deles, sem
+ * máscara por padrão como todo gerador da Capibr. As opções têm os mesmos nomes do plugin
+ * TypeScript `@capibr/faker`, cujos métodos as recebem como objeto de opções.
  *
  * @api
  */
 class CapibrProvider extends Base
 {
-    /** A valid CPF ({@see Cpf::generate()}). */
+    /** Um CPF válido ({@see Cpf::generate()}). */
     public function cpf(bool $formatted = false): string
     {
         return $this->withFaker(static fn (): string => Cpf::generate($formatted));
     }
 
-    /** A valid CNPJ, numeric or alphanumeric ({@see Cnpj::generate()}). */
+    /** Um CNPJ válido, numérico ou alfanumérico ({@see Cnpj::generate()}). */
     public function cnpj(bool $formatted = false, bool $alphanumeric = false): string
     {
         return $this->withFaker(static fn (): string => Cnpj::generate($formatted, $alphanumeric));
     }
 
     /**
-     * A valid Inscrição Estadual of $uf, or of a state drawn among the 27 ({@see Ie::generate()}).
+     * Uma Inscrição Estadual válida de $uf, ou de um estado sorteado entre os 27
+     * ({@see Ie::generate()}).
      *
-     * @param StateEnum|int|string|null $uf UF (any case), IBGE code or {@see StateEnum}; drawn when null.
+     * @param StateEnum|int|string|null $uf UF (em qualquer caixa), código IBGE ou {@see StateEnum};
+     *                                      sorteado quando null.
      *
-     * @throws \Capibr\Ie\InvalidStateRuleException When $uf is not a Brazilian state.
+     * @throws \Capibr\Ie\InvalidStateRuleException Quando $uf não é um estado brasileiro.
      */
     public function ie(StateEnum|int|string|null $uf = null): string
     {
@@ -73,50 +75,50 @@ class CapibrProvider extends Base
         });
     }
 
-    /** A valid CNH registration number, 11 digits ({@see Cnh::generate()}). */
+    /** Um número de registro de CNH válido, 11 dígitos ({@see Cnh::generate()}). */
     public function cnh(): string
     {
         return $this->withFaker(static fn (): string => Cnh::generate());
     }
 
-    /** A valid RENAVAM, 11 digits ({@see Renavam::generate()}). */
+    /** Um RENAVAM válido, 11 dígitos ({@see Renavam::generate()}). */
     public function renavam(): string
     {
         return $this->withFaker(static fn (): string => Renavam::generate());
     }
 
-    /** A valid plate, Mercosul or, with $old, the old layout ({@see Placa::generate()}). */
+    /** Uma placa válida, Mercosul ou, com $old, no layout antigo ({@see Placa::generate()}). */
     public function placa(bool $formatted = false, bool $old = false): string
     {
         return $this->withFaker(static fn (): string => Placa::generate($formatted, $old));
     }
 
-    /** A valid PIS/PASEP/NIT ({@see Pis::generate()}). */
+    /** Um PIS/PASEP/NIT válido ({@see Pis::generate()}). */
     public function pis(bool $formatted = false): string
     {
         return $this->withFaker(static fn (): string => Pis::generate($formatted));
     }
 
-    /** A valid CNS, the Cartão Nacional de Saúde ({@see Cns::generate()}). */
+    /** Um CNS válido, o Cartão Nacional de Saúde ({@see Cns::generate()}). */
     public function cns(bool $formatted = false): string
     {
         return $this->withFaker(static fn (): string => Cns::generate($formatted));
     }
 
-    /** A valid título de eleitor, 12 digits ({@see TituloEleitor::generate()}). */
+    /** Um título de eleitor válido, 12 dígitos ({@see TituloEleitor::generate()}). */
     public function tituloEleitor(): string
     {
         return $this->withFaker(static fn (): string => TituloEleitor::generate());
     }
 
-    /** A valid CEP ({@see Cep::generate()}). */
+    /** Um CEP válido ({@see Cep::generate()}). */
     public function cep(bool $formatted = false): string
     {
         return $this->withFaker(static fn (): string => Cep::generate($formatted));
     }
 
     /**
-     * A valid phone number of $type, a mobile by default, with $ddd when it has an area code
+     * Um telefone válido do tipo $type, celular por padrão, com $ddd quando tem código de área
      * ({@see Telefone::generate()}).
      */
     public function telefone(string $type = 'mobile', int|string|null $ddd = null, bool $formatted = false): string
@@ -124,31 +126,31 @@ class CapibrProvider extends Base
         return $this->withFaker(static fn (): string => Telefone::generate($type, $ddd, $formatted));
     }
 
-    /** The typeable line of a valid boleto, bancário by default ({@see Boleto::generate()}). */
+    /** A linha digitável de um boleto válido, bancário por padrão ({@see Boleto::generate()}). */
     public function boleto(string $type = 'bancario', bool $formatted = false): string
     {
         return $this->withFaker(static fn (): string => Boleto::generate($type, $formatted));
     }
 
-    /** A valid PIX key of $type, a random key (EVP) by default ({@see Pix::generate()}). */
+    /** Uma chave PIX válida do tipo $type, chave aleatória (EVP) por padrão ({@see Pix::generate()}). */
     public function pixKey(string $type = 'evp'): string
     {
         return $this->withFaker(static fn (): string => Pix::generate($type));
     }
 
-    /** A valid access key of an NF-e or another fiscal document ({@see ChaveNfe::generate()}). */
+    /** Uma chave de acesso válida de NF-e ou de outro documento fiscal ({@see ChaveNfe::generate()}). */
     public function chaveNfe(string $model = '55', bool $formatted = false, bool $alphanumeric = false): string
     {
         return $this->withFaker(static fn (): string => ChaveNfe::generate($model, $formatted, $alphanumeric));
     }
 
     /**
-     * A valid agency and account, check digits included, of $bank or of a bank drawn among
-     * {@see ContaBancaria::supportedBanks()}, with the bank's three-digit code.
+     * Uma agência e uma conta válidas, dígitos verificadores incluídos, de $bank ou de um banco
+     * sorteado entre {@see ContaBancaria::supportedBanks()}, com o código de três dígitos do banco.
      *
      * @return array{bank: string, agencia: string, conta: string}
      *
-     * @throws \InvalidArgumentException When $bank is not a supported bank.
+     * @throws \InvalidArgumentException Quando $bank não é um banco suportado.
      */
     public function contaBancaria(int|string|null $bank = null, bool $formatted = false): array
     {
@@ -156,7 +158,7 @@ class CapibrProvider extends Base
             $banks = ContaBancaria::supportedBanks();
             $bank ??= $banks[Random::randomInt(0, count($banks) - 1)];
             $account = ContaBancaria::generate($bank, $formatted);
-            // The three-digit code, as conta-bancaria reads the bank given (1 is '001').
+            // O código de três dígitos, como o conta-bancaria lê o banco informado (1 é '001').
             /** @var string $code */
             $code = ContaBancaria::validate($bank, $account->agencia, $account->conta)->bank;
 
@@ -165,9 +167,9 @@ class CapibrProvider extends Base
     }
 
     /**
-     * A person whose documents agree with each other and with the state
-     * ({@see Gerador::pessoa()}). Ages are counted from $referenceDate, or from today (UTC):
-     * give it for data that does not change over time.
+     * Uma pessoa cujos documentos concordam entre si e com o estado ({@see Gerador::pessoa()}).
+     * As idades são contadas a partir de $referenceDate, ou de hoje (UTC): informe-a para dados
+     * que não mudam com o tempo.
      */
     public function pessoa(
         ?string $uf = null,
@@ -189,7 +191,7 @@ class CapibrProvider extends Base
         ));
     }
 
-    /** A company whose documents agree with each other and with the state ({@see Gerador::empresa()}). */
+    /** Uma empresa cujos documentos concordam entre si e com o estado ({@see Gerador::empresa()}). */
     public function empresa(
         ?string $uf = null,
         bool $alphanumeric = false,
@@ -204,7 +206,7 @@ class CapibrProvider extends Base
         ));
     }
 
-    /** A vehicle: plate, RENAVAM and model year ({@see Gerador::veiculo()}). */
+    /** Um veículo: placa, RENAVAM e ano do modelo ({@see Gerador::veiculo()}). */
     public function veiculo(bool $oldPlate = false, bool $formatted = false, ?string $referenceDate = null): Veiculo
     {
         return $this->withFaker(static fn (): Veiculo => Gerador::veiculo(
@@ -215,11 +217,11 @@ class CapibrProvider extends Base
     }
 
     /**
-     * Runs $fn with every draw of the Capibr generators taken from this Faker generator, so
-     * that `$faker->seed($n)` makes them reproducible: `$faker->withFaker(fn () => Rg::generate())`.
-     * The source of {@see Random::randomInt()} is set to the generator's `numberBetween()` while
-     * $fn runs, and the source that was there before (the one of an outer call or of
-     * `Gerador::withSeed()`, or none) is put back afterwards, even when $fn throws.
+     * Roda $fn com todo sorteio dos geradores da Capibr tirado deste gerador do Faker, para que
+     * `$faker->seed($n)` os torne reproduzíveis: `$faker->withFaker(fn () => Rg::generate())`.
+     * A fonte de {@see Random::randomInt()} passa a ser o `numberBetween()` do gerador enquanto
+     * $fn roda, e a fonte que havia antes (a de uma chamada externa ou de `Gerador::withSeed()`,
+     * ou nenhuma) volta depois, mesmo quando $fn lança exceção.
      *
      * @template T
      *

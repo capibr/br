@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Capibr\Gerador;
 
 /**
- * A fake company whose documents agree with each other and with the state.
+ * Uma empresa fictícia cujos documentos concordam entre si e com o estado.
  *
- * Mirrors the TypeScript `Empresa` shape for parity.
+ * Espelha o formato `Empresa` do TypeScript, para paridade.
  *
  * @api
  */
@@ -16,9 +16,10 @@ final readonly class Empresa
     /**
      * @param string $legalName Razão social.
      * @param string $tradeName Nome fantasia.
-     * @param string $ie Inscrição Estadual valid for $uf, unmasked.
-     * @param string $openingDate YYYY-MM-DD, from 30 days to about 40 years before the reference date.
-     * @param string $email On a subdomain of example.com, reserved for tests.
+     * @param string $ie Inscrição Estadual válida para $uf, sem máscara.
+     * @param string $openingDate YYYY-MM-DD, de 30 dias a cerca de 40 anos antes da data de
+     *                            referência.
+     * @param string $email Num subdomínio de example.com, reservado para testes.
      */
     public function __construct(
         public string $legalName,
@@ -34,7 +35,7 @@ final readonly class Empresa
     }
 
     /**
-     * The fields in the order of the TypeScript object.
+     * Os campos na ordem do objeto TypeScript.
      *
      * @return array{legalName: string, tradeName: string, cnpj: string, ie: string, uf: string, openingDate: string, cep: string, phone: string, email: string}
      */

@@ -57,7 +57,7 @@ describe(TituloEleitor::class, function () {
     });
 
     it('rejects a state code outside 01-28 with unknown_uf', function () {
-        // Check digits right, state code 00, 29, 30, 35, 50, 90 or 99.
+        // Dígitos verificadores certos, código de UF 00, 29, 30, 35, 50, 90 ou 99.
         foreach (['123456780094', '000000009903', '123456782992', '123456783093', '100000003522', '100000005029', '123456789091', '123456789997'] as $titulo) {
             expect((new TituloEleitor($titulo))->validate()->reason)->toBe(ReasonCode::UnknownUf);
         }
@@ -153,8 +153,8 @@ describe(TituloEleitor::class, function () {
     });
 
     it('answers a 1 MB input in linear time, without backtracking', function () {
-        // Guards against a regular expression that backtracks: the run would take minutes
-        // or end in a PCRE backtrack-limit error.
+        // Protege contra uma expressão regular com backtracking: a execução levaria minutos
+        // ou terminaria num erro de limite de backtracking do PCRE.
         $mb = 1024 * 1024;
         foreach ([str_repeat('1', $mb), str_repeat('a', $mb), str_repeat('1 ', $mb / 2), str_repeat("\xff", $mb)] as $value) {
             $titulo = (new TituloEleitor($value))->denyList(['0'])->allowList(['1']);

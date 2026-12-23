@@ -5,19 +5,20 @@ declare(strict_types=1);
 namespace Capibr\ContaBancaria;
 
 /**
- * The check-digit rule of each supported bank. Internal: {@see ContaBancaria} reads it.
+ * A regra de dígito verificador de cada banco suportado. Interna: {@see ContaBancaria} a lê.
  *
- * Every rule below comes from a document published by the bank itself; see the README for
- * the documents and their dates. A bank goes in only when its rule is written down there.
+ * Toda regra abaixo vem de um documento publicado pelo próprio banco; veja no README os
+ * documentos e suas datas. Um banco só entra quando sua regra está escrita lá.
  *
  * @internal
  */
 final class Rules
 {
     /**
-     * The supported banks, by COMPE code (PHP turns '237' and '341' into integer keys): the digits of the account number without its check
-     * digit (shorter numbers are zero-padded), the letter the bank uses as a check digit
-     * besides 0 to 9, and whether its 4-digit agency has a check digit.
+     * Os bancos suportados, por código COMPE (o PHP transforma '237' e '341' em chaves inteiras):
+     * os dígitos do número da conta sem o dígito verificador (números mais curtos são completados
+     * com zeros), a letra que o banco usa como dígito verificador além de 0 a 9 e se a agência
+     * de 4 dígitos tem dígito verificador.
      *
      * @var array<int|string, array{accountLength: int, letter: string|null, agencyHasDv: bool}>
      */
@@ -28,12 +29,12 @@ final class Rules
         '341' => ['accountLength' => 5, 'letter' => null, 'agencyHasDv' => false],
     ];
 
-    /** Santander's weights for agency (4) + 00 + account (8), in order. */
+    /** Pesos do Santander para agência (4) + 00 + conta (8), em ordem. */
     private const SANTANDER_WEIGHTS = [9, 7, 3, 1, 0, 0, 9, 7, 1, 3, 1, 9, 7, 3];
 
     /**
-     * The accepted check digits of a 4-digit agency of a bank whose agency has one
-     * (Banco do Brasil and Bradesco).
+     * Os dígitos verificadores aceitos de uma agência de 4 dígitos de um banco cuja agência tem
+     * um (Banco do Brasil e Bradesco).
      *
      * @return list<string>
      */
@@ -43,7 +44,7 @@ final class Rules
     }
 
     /**
-     * The accepted check digits of an account, given the agency and the zero-padded account.
+     * Os dígitos verificadores aceitos de uma conta, dados a agência e a conta completada com zeros.
      *
      * @return list<string>
      */
@@ -58,9 +59,9 @@ final class Rules
     }
 
     /**
-     * Banco do Brasil's módulo 11: weights 9 down to 2 from the rightmost digit (starting over
-     * at 9 after 2), the check digit is the remainder of the sum by 11, and a remainder of 10
-     * is X. Used for the agency prefix and the account ("código do cedente").
+     * Módulo 11 do Banco do Brasil: pesos de 9 a 2 a partir do dígito mais à direita
+     * (recomeçando em 9 depois do 2); o dígito verificador é o resto da soma por 11, e resto 10
+     * é X. Usado no prefixo da agência e na conta ("código do cedente").
      */
     public static function mod11BancoDoBrasil(string $digits): string
     {
@@ -76,9 +77,9 @@ final class Rules
     }
 
     /**
-     * Bradesco's módulo 11: weights 2 to 7 from the rightmost digit (starting over at 2 after
-     * 7), the check digit is 11 minus the remainder of the sum by 11; a remainder of 0 gives
-     * 0, and a remainder of 1 gives 0 or P (the manual allows both).
+     * Módulo 11 do Bradesco: pesos de 2 a 7 a partir do dígito mais à direita (recomeçando em 2
+     * depois do 7); o dígito verificador é 11 menos o resto da soma por 11; resto 0 dá 0, e
+     * resto 1 dá 0 ou P (o manual aceita os dois).
      *
      * @return list<string>
      */
@@ -99,9 +100,9 @@ final class Rules
     }
 
     /**
-     * Itaú's módulo 10: weights 2 and 1 alternating from the rightmost digit, the digits of
-     * each product are summed, and the check digit is 10 minus the remainder of the sum by 10
-     * (0 when the remainder is 0).
+     * Módulo 10 do Itaú: pesos 2 e 1 alternados a partir do dígito mais à direita, os
+     * algarismos de cada produto somados, e o dígito verificador é 10 menos o resto da soma
+     * por 10 (0 quando o resto é 0).
      */
     public static function mod10Itau(string $digits): string
     {
@@ -117,9 +118,9 @@ final class Rules
     }
 
     /**
-     * Santander's account check digit: agency, 00 and the 8-digit account multiplied by
-     * 9,7,3,1,0,0,9,7,1,3,1,9,7,3, keeping the units of each product; the check digit is 10
-     * minus the units of the total (0 when they are 0).
+     * Dígito verificador da conta no Santander: agência, 00 e a conta de 8 dígitos
+     * multiplicados por 9,7,3,1,0,0,9,7,1,3,1,9,7,3, guardando a unidade de cada produto; o
+     * dígito verificador é 10 menos a unidade do total (0 quando ela é 0).
      */
     public static function santander(string $agency, string $account): string
     {

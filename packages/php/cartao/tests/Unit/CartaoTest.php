@@ -8,8 +8,8 @@ use Capibr\Core\Contracts\ReasonCode;
 use Capibr\Core\Exceptions\ValidationException;
 
 /**
- * Appends the Luhn check digit to $body. Written independently of the validator, so
- * asserting that the result is valid also checks the validator's own Luhn against it.
+ * Acrescenta o dígito verificador do Luhn a $body. Escrito sem depender do validador,
+ * então conferir que o resultado é válido também confere o Luhn do próprio validador.
  */
 function cartaoLuhn(string $body): string
 {
@@ -23,7 +23,7 @@ function cartaoLuhn(string $body): string
     return $body . ((10 - ($sum % 10)) % 10);
 }
 
-/** Completes a BIN into a 16-digit PAN: zero-pads to 15 digits and appends the check digit. */
+/** Completa um BIN num PAN de 16 dígitos: zeros até 15 dígitos e o dígito verificador no fim. */
 function cartaoPan(string $bin): string
 {
     return cartaoLuhn(str_pad($bin, 15, '0'));
@@ -35,7 +35,7 @@ describe(Cartao::class, function () {
         expect((new Cartao('4111111111111111'))->isValid())->toBeTrue()
             ->and((new Cartao('5555555555554444'))->isValid())->toBeTrue()
             ->and((new Cartao('378282246310005'))->isValid())->toBeTrue()  // Amex, 15
-            ->and((new Cartao('79927398713'))->isValid())->toBeTrue();     // classic
+            ->and((new Cartao('79927398713'))->isValid())->toBeTrue();     // clássico
     });
 
     it('ignores spaces and dashes before validating', function () {
@@ -61,7 +61,7 @@ describe(Cartao::class, function () {
     it('detects the brand via BIN (best-effort meta)', function () {
         expect((new Cartao('4111111111111111'))->validate()->meta?->brand)->toBe('visa')
             ->and((new Cartao('5555555555554444'))->validate()->meta?->brand)->toBe('mastercard')
-            ->and((new Cartao('2223003122003222'))->validate()->meta?->brand)->toBe('mastercard') // 2-series
+            ->and((new Cartao('2223003122003222'))->validate()->meta?->brand)->toBe('mastercard') // série 2
             ->and((new Cartao('378282246310005'))->validate()->meta?->brand)->toBe('amex')
             ->and((new Cartao('6362970000457013'))->validate()->meta?->brand)->toBe('elo')
             ->and((new Cartao('6062825624254001'))->validate()->meta?->brand)->toBe('hipercard');
@@ -111,9 +111,9 @@ describe(Cartao::class, function () {
     });
 
     /*
-     * One BIN per boundary of every range in BRAND_RULES: first and last value of each
-     * character class. A narrowed or negated class stops matching its own boundaries, so
-     * these pin the ranges down.
+     * Um BIN por limite de cada faixa de BRAND_RULES: o primeiro e o último valor de cada
+     * classe de caracteres. Uma classe estreitada ou negada deixa de casar com os próprios
+     * limites, então estes casos fixam as faixas.
      */
     it('maps the first and last BIN of every brand range to its brand', function () {
         foreach ([
@@ -211,7 +211,7 @@ describe(Cartao::class, function () {
         }
     });
 
-    /* Values just outside each range: none of them is detected as the neighbouring brand. */
+    /* Valores logo fora de cada faixa: nenhum deles é detectado como a bandeira vizinha. */
     it('leaves the BINs just outside each range unmapped', function () {
         foreach ([
     '506698',
@@ -252,8 +252,8 @@ describe(Cartao::class, function () {
     });
 
     /*
-     * Every BIN rule is anchored at the start. A BIN that merely appears further along the
-     * PAN must not decide the brand.
+     * Toda regra de BIN é ancorada no início. Um BIN que só aparece mais adiante no PAN não
+     * pode decidir a bandeira.
      */
     it('ignores a BIN that appears after the start of the PAN', function () {
         foreach ([
@@ -273,7 +273,7 @@ describe(Cartao::class, function () {
     });
 
     it('leaves the brand null when a mastercard range appears mid-PAN', function () {
-        // Discover BIN: unmapped. The embedded "51" must not make it a mastercard.
+        // BIN da Discover: sem correspondência. O "51" no meio não pode torná-lo mastercard.
         $result = (new Cartao(cartaoPan('6011510')))->validate();
         expect($result->valid)->toBeTrue()
             ->and($result->meta?->brand)->toBeNull();
@@ -283,11 +283,11 @@ describe(Cartao::class, function () {
     });
 
     it('accepts the shortest and longest ISO/IEC 7812 lengths', function () {
-        expect((new Cartao('4111111111111111111'))->validate()->reason)->toBe(ReasonCode::BadCheckDigit) // 19, Luhn fails
+        expect((new Cartao('4111111111111111111'))->validate()->reason)->toBe(ReasonCode::BadCheckDigit) // 19, Luhn falha
             ->and((new Cartao('4111111111111111'))->isValid())->toBeTrue() // 16
-            ->and((new Cartao('12345674'))->isValid())->toBeTrue() // 8, Luhn-valid
+            ->and((new Cartao('12345674'))->isValid())->toBeTrue() // 8, válido no Luhn
             ->and((new Cartao('123456740'))->validate()->reason)->toBe(ReasonCode::BadCheckDigit) // 9
-            ->and((new Cartao(cartaoLuhn('411111111111111111')))->isValid())->toBeTrue(); // 19, Luhn-valid
+            ->and((new Cartao(cartaoLuhn('411111111111111111')))->isValid())->toBeTrue(); // 19, válido no Luhn
     });
 
     it('agrees with an independent Luhn on 1,000 random numbers of every allowed length', function () {
@@ -323,7 +323,7 @@ describe(Cartao::class, function () {
 
     it('removes non-ASCII characters, digits of other scripts included', function () {
         expect((new Cartao("4111\u{00a0}1111\u{00a0}1111\u{00a0}1111"))->validate()->normalized)->toBe('4111111111111111');
-        // U+0664 is ARABIC-INDIC DIGIT FOUR: removed, so 15 ones are left.
+        // U+0664 é ARABIC-INDIC DIGIT FOUR: removido, então sobram 15 uns.
         $result = (new Cartao("\u{0664}111111111111111"))->validate();
         expect($result->reason)->toBe(ReasonCode::KnownInvalid)
             ->and($result->normalized)->toBe('111111111111111');

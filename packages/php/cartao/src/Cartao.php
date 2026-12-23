@@ -11,15 +11,15 @@ use Capibr\Core\Contracts\ValidationResult;
 use Capibr\Core\Support\Random;
 
 /**
- * Validates payment card numbers (PAN) with the Luhn algorithm (Mod-10, ISO/IEC 7812).
+ * Valida números de cartão de pagamento (PAN) pelo algoritmo de Luhn (módulo 10, ISO/IEC 7812).
  *
- * Validation is integrity-only: it proves the number is well-formed and passes the check
- * digit, not that the card exists, is active or was issued. `meta->brand` is a best-effort
- * BIN heuristic ({@see BRAND_RULES}) that can drift as issuers change ranges; do not rely
- * on it for authorization.
+ * A validação é só de integridade: prova que o número é bem formado e passa no dígito
+ * verificador, não que o cartão existe, está ativo ou foi emitido. `meta->brand` é uma
+ * heurística de BIN de melhor esforço ({@see BRAND_RULES}) que pode envelhecer quando os
+ * emissores mudam as faixas; não confie nela para autorização.
  *
- * Use it as an object (`(new Cartao($value))->validate()`, with allow and deny lists)
- * or through the static shortcuts, which mirror the TypeScript helpers:
+ * Use como objeto (`(new Cartao($value))->validate()`, com listas de permissão e de bloqueio)
+ * ou pelos atalhos estáticos, que espelham os auxiliares do TypeScript:
  *
  * | PHP                                    | TypeScript                   |
  * | -------------------------------------- | ---------------------------- |
@@ -34,11 +34,11 @@ use Capibr\Core\Support\Random;
 final class Cartao extends AbstractValidatableDocument
 {
     /**
-     * Brand detection by BIN, evaluated in order. Elo and Hipercard come before Visa,
-     * Mastercard and Amex because their ranges start with 4, 5 or 6 and would otherwise be
-     * shadowed. Each rule is [brand, list of regex over the digits]. The patterns only see
-     * a validated number (8 digits or more), so a range is written with as few digits as
-     * tell it apart: '509' stands for 509000-509999 and '2[3-6]' for 2300-2699.
+     * Detecção da bandeira pelo BIN, avaliada em ordem. Elo e Hipercard vêm antes de Visa,
+     * Mastercard e Amex porque suas faixas começam com 4, 5 ou 6 e ficariam encobertas.
+     * Cada regra é [bandeira, lista de regex sobre os dígitos]. Os padrões só veem um número
+     * já validado (8 dígitos ou mais), então cada faixa é escrita com o mínimo de dígitos que
+     * a distingue: '509' vale por 509000-509999 e '2[3-6]' por 2300-2699.
      *
      * @var list<array{string, list<string>}>
      */
@@ -62,9 +62,9 @@ final class Cartao extends AbstractValidatableDocument
     ];
 
     /**
-     * Generator layout per brand: BIN prefixes and the total length. The prefixes are
-     * picked so the BIN rules above always detect the intended brand (no Visa prefix
-     * overlaps an Elo range, and no prefix is a single repeated digit).
+     * Layout do gerador por bandeira: prefixos de BIN e o tamanho total. Os prefixos são
+     * escolhidos para que as regras de BIN acima sempre detectem a bandeira pretendida
+     * (nenhum prefixo Visa cai numa faixa Elo e nenhum prefixo é um só dígito repetido).
      *
      * @var array<string, array{list<string>, int}>
      */
@@ -76,44 +76,44 @@ final class Cartao extends AbstractValidatableDocument
         'hipercard' => [['606282', '637095'], 16],
     ];
 
-    /** Luhn's doubled value of each digit: 2 x d, minus 9 when that is above 9. */
+    /** Valor dobrado de cada dígito no Luhn: 2 x d, menos 9 quando passa de 9. */
     private const DOUBLED = [0, 2, 4, 6, 8, 1, 3, 5, 7, 9];
 
-    /** Validates $value and returns the rich result; meta->brand holds the brand, if known. */
+    /** Valida $value e devolve o resultado completo; meta->brand traz a bandeira, se conhecida. */
     public static function validateValue(string $value): ValidationResult
     {
         return (new self($value))->validate();
     }
 
-    /** True when $value has 8 to 19 digits and passes Luhn, with or without separators. */
+    /** True quando $value tem de 8 a 19 dígitos e passa no Luhn, com ou sem separadores. */
     public static function isValidValue(string $value): bool
     {
         return (new self($value))->isValid();
     }
 
     /**
-     * Groups the digits as printed on the card (4-6-5 for Amex, 4-6-4 for Diners, groups of
-     * four otherwise; best-effort: a value under 12 or over 19 digits is returned stripped).
+     * Agrupa os dígitos como impressos no cartão (4-6-5 no Amex, 4-6-4 no Diners, grupos de
+     * quatro nos demais; melhor esforço: um valor com menos de 12 ou mais de 19 dígitos volta limpo).
      */
     public static function formatValue(string $value): string
     {
         return (new self($value))->format();
     }
 
-    /** Removes every character that is not a digit. */
+    /** Remove todo caractere que não é dígito. */
     public static function stripValue(string $value): string
     {
         return (new self($value))->strip();
     }
 
     /**
-     * Generates a test card number that passes Luhn and whose BIN is detected as $brand.
-     * For fixtures only: it is not a real card.
+     * Gera um número de cartão de teste que passa no Luhn e cujo BIN é detectado como $brand.
+     * Só para dados de teste: não é um cartão real.
      *
-     * @param 'visa'|'mastercard'|'amex'|'elo'|'hipercard' $brand Visa by default.
-     * @param bool $formatted When true, returns the number grouped as printed on the card.
+     * @param 'visa'|'mastercard'|'amex'|'elo'|'hipercard' $brand Visa por padrão.
+     * @param bool $formatted Quando true, devolve o número agrupado como impresso no cartão.
      *
-     * @throws \InvalidArgumentException When $brand is not one of the supported brands.
+     * @throws \InvalidArgumentException Quando $brand não é uma das bandeiras aceitas.
      */
     public static function generate(string $brand = 'visa', bool $formatted = false): string
     {
@@ -137,14 +137,14 @@ final class Cartao extends AbstractValidatableDocument
     {
         $digits = $this->sanitize($this->raw());
 
-        // ISO/IEC 7812 allows 8 to 19 digits.
+        // A ISO/IEC 7812 permite de 8 a 19 dígitos.
         $len = strlen($digits);
         if ($len < 8 || $len > 19) {
             return ReasonCode::WrongLength;
         }
 
-        // One digit repeated (all zeros, for instance) can pass Luhn but is never a real
-        // PAN, consistent with the other document validators.
+        // Um só dígito repetido (só zeros, por exemplo) pode passar no Luhn, mas nunca é um PAN
+        // real, em linha com os outros validadores de documentos.
         if (preg_match('/^(\d)\1*$/', $digits) === 1) {
             return ReasonCode::KnownInvalid;
         }
@@ -153,10 +153,10 @@ final class Cartao extends AbstractValidatableDocument
     }
 
     /**
-     * Groups the digits the way they are printed on the card: 4-6-5 for a 15-digit
-     * American Express (34, 37), 4-6-4 for a 14-digit Diners Club (30, 36, 38), and groups
-     * of four for anything else from 12 to 19 digits. Shorter or longer values are returned
-     * unchanged.
+     * Agrupa os dígitos do jeito que são impressos no cartão: 4-6-5 num American Express de
+     * 15 dígitos (34, 37), 4-6-4 num Diners Club de 14 dígitos (30, 36, 38) e grupos de
+     * quatro em qualquer outro de 12 a 19 dígitos. Valores mais curtos ou mais longos voltam
+     * sem alteração.
      */
     protected function mask(string $stripped): string
     {
@@ -171,7 +171,7 @@ final class Cartao extends AbstractValidatableDocument
         return $stripped;
     }
 
-    /** Best-effort card brand inferred from the BIN; null when no rule matches. */
+    /** Bandeira do cartão deduzida do BIN (melhor esforço); null quando nenhuma regra casa. */
     protected function extractMeta(string $normalized): DocumentMeta
     {
         foreach (self::BRAND_RULES as [$brand, $patterns]) {
@@ -185,16 +185,17 @@ final class Cartao extends AbstractValidatableDocument
         return new DocumentMeta();
     }
 
-    /** The check digit that makes $body followed by it pass Luhn. */
+    /** O dígito verificador que faz $body seguido dele passar no Luhn. */
     private static function luhnDigit(string $body): int
     {
         return (10 - (self::luhnSum($body, true) % 10)) % 10;
     }
 
     /**
-     * Luhn weighted sum from the rightmost digit, doubling every second digit (a doubled
-     * digit above 9 loses 9, see {@see DOUBLED}). $doubleFirst is true when the check digit
-     * is not part of $digits yet, so the rightmost digit is the first one doubled.
+     * Soma ponderada do Luhn a partir do dígito mais à direita, dobrando um dígito sim, outro
+     * não (um dígito dobrado acima de 9 perde 9, veja {@see DOUBLED}). $doubleFirst é true
+     * quando o dígito verificador ainda não faz parte de $digits, então o dígito mais à
+     * direita é o primeiro dobrado.
      */
     private static function luhnSum(string $digits, bool $doubleFirst): int
     {

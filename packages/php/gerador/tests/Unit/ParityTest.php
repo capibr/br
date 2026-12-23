@@ -8,13 +8,14 @@ use Capibr\Gerador\Seed;
 use Capibr\Gerador\Tables;
 
 /*
- * Cross-language parity: spec/gerador.json at the repository root is read by this file and by
- * packages/js/gerador/tests/parity.test.ts. Add or change cases only in that JSON.
+ * Paridade entre linguagens: spec/gerador.json, na raiz do repositório, é lido por este
+ * arquivo, por packages/js/gerador/tests/parity.test.ts e pelos testes de paridade de Python
+ * e Java. Inclua ou altere casos só nesse JSON.
  */
 
 /**
- * Walks up from $start to the nearest spec/$file, so the test works from any copy of the
- * package (Infection runs it from a temporary directory).
+ * Sobe a partir de $start até o spec/$file mais próximo, para o teste funcionar em
+ * qualquer cópia do pacote (o Infection o roda a partir de um diretório temporário).
  */
 function geradorSpecPath(string $start, string $file): string
 {
@@ -31,7 +32,7 @@ function geradorSpecPath(string $start, string $file): string
 }
 
 /**
- * Calls a generator with the spec's named options and returns its output as an array.
+ * Chama um gerador com as opções nomeadas do spec e devolve a saída como array.
  *
  * @param array<string, mixed> $options
  * @return array<string, mixed>
@@ -45,7 +46,7 @@ function geradorCall(string $function, array $options): array
 }
 
 /**
- * The error kind the spec names: a reason code, or invalid_argument.
+ * O tipo de erro que o spec nomeia: um código de motivo, ou invalid_argument.
  *
  * @param array<string, mixed> $options
  */

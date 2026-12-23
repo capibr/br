@@ -9,16 +9,17 @@ use DateTimeInterface;
 use InvalidArgumentException;
 
 /**
- * Calendar dates as integers (days since 1970-01-01, in UTC), so no time zone can move a date.
+ * Datas de calendário como inteiros (dias desde 1970-01-01, em UTC), para que nenhum fuso
+ * horário possa mover uma data.
  *
  * @internal
  */
 final class Dates
 {
-    /** First year with a full calendar under Lei nº 662/1949, the base of the national holidays. */
+    /** Primeiro ano com calendário completo sob a Lei nº 662/1949, a base dos feriados nacionais. */
     public const MIN_YEAR = 1950;
 
-    /** Last year a Y-m-d date can hold. */
+    /** Último ano que uma data Y-m-d comporta. */
     public const MAX_YEAR = 9999;
 
     public static function isLeapYear(int $year): bool
@@ -48,10 +49,10 @@ final class Dates
     }
 
     /**
-     * Reads a calendar date from a Y-m-d string or a DateTimeInterface, which is read with its
-     * own year, month and day (format('Y-m-d') in its own time zone).
+     * Lê uma data de calendário de uma string Y-m-d ou de um DateTimeInterface, que é lido com
+     * o próprio ano, mês e dia (format('Y-m-d') no próprio fuso horário).
      *
-     * @return array{int, int, int} year, month and day
+     * @return array{int, int, int} ano, mês e dia
      */
     public static function parse(string|DateTimeInterface $value): array
     {
@@ -73,16 +74,16 @@ final class Dates
         return sprintf('%04d-%02d-%02d', $year, $month, $day);
     }
 
-    /** Days since 1970-01-01 of a date of the proleptic Gregorian calendar, in UTC. */
+    /** Dias desde 1970-01-01 de uma data do calendário gregoriano proléptico, em UTC. */
     public static function toDayNumber(int $year, int $month, int $day): int
     {
         return intdiv((new DateTimeImmutable(sprintf('%04d-%02d-%02d UTC', $year, $month, $day)))->getTimestamp(), 86400);
     }
 
     /**
-     * The inverse of toDayNumber().
+     * O inverso de toDayNumber().
      *
-     * @return array{int, int, int} year, month and day
+     * @return array{int, int, int} ano, mês e dia
      */
     public static function fromDayNumber(int $dayNumber): array
     {
@@ -92,11 +93,11 @@ final class Dates
     }
 
     /**
-     * Easter Sunday of the Gregorian calendar: the "anonymous Gregorian algorithm" in Jean Meeus,
-     * Astronomical Algorithms, 2nd ed., chapter 8, with its two steps f = (b + 8) / 25 and
-     * g = (b - f + 1) / 3 folded into the equivalent g = (8b + 13) / 25.
+     * Domingo de Páscoa do calendário gregoriano: o "algoritmo gregoriano anônimo" de Jean Meeus,
+     * Astronomical Algorithms, 2ª ed., capítulo 8, com os dois passos f = (b + 8) / 25 e
+     * g = (b - f + 1) / 3 reunidos no equivalente g = (8b + 13) / 25.
      *
-     * @return array{int, int} month and day
+     * @return array{int, int} mês e dia
      */
     public static function easter(int $year): array
     {

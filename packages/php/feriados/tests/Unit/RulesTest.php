@@ -6,7 +6,7 @@ use Capibr\Feriados\Feriados;
 use Capibr\Feriados\Holiday;
 use Capibr\Feriados\Rules;
 
-/** Finds packages/js/feriados/scripts/regras.json above $start (Infection copies the package). */
+/** Acha packages/js/feriados/scripts/regras.json acima de $start (o Infection copia o pacote). */
 function feriadosRegrasPath(string $start): string
 {
     $dir = $start;
@@ -59,7 +59,7 @@ it('applies every rule from its first year on, and not the year before', functio
             expect($has($rule['since'] - 1))->toBeFalse();
         }
         $first = max($rule['since'], 1950);
-        // Consciência Negra of AP and MT gives way to the national one from 2024 on.
+        // A Consciência Negra de AP e MT cede lugar à nacional a partir de 2024.
         if ($first < 2024 || $rule['id'] === 'consciencia-negra' || $rule['month'] !== 11 || $rule['day'] !== 20) {
             expect($has($first))->toBeTrue();
         }

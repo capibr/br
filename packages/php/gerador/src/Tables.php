@@ -5,18 +5,19 @@ declare(strict_types=1);
 namespace Capibr\Gerador;
 
 /**
- * Data tables of the generator. The same tables live in `packages/js/gerador/src/tables.ts`
- * and in `spec/gerador.json` (`tables`), and the parity tests of both languages compare them,
- * since a seeded draw only gives the same result in both languages when the lists match.
+ * Tabelas de dados do gerador. As mesmas tabelas estão em `packages/js/gerador/src/tables.ts`
+ * e em `spec/gerador.json` (`tables`), e os testes de paridade de todas as linguagens as
+ * comparam, já que um sorteio com semente só dá o mesmo resultado em todas elas quando as
+ * listas são iguais.
  *
- * The names are a short list of common Brazilian names chosen for test data: they are
- * illustrative, not statistics, and carry no frequency.
+ * Os nomes são uma lista curta de nomes brasileiros comuns escolhidos para dados de teste:
+ * são ilustrativos, não estatísticos, e não carregam frequência.
  *
  * @internal
  */
 final class Tables
 {
-    /** The 27 federative units, in alphabetical order (the order of a random draw). */
+    /** As 27 unidades federativas, em ordem alfabética (a ordem de um sorteio). */
     public const UFS = [
         'AC',
         'AL',
@@ -47,7 +48,7 @@ final class Tables
         'TO',
     ];
 
-    /** First names by sex. */
+    /** Primeiros nomes por sexo. */
     public const FIRST_NAMES = [
         'F' => [
             'Maria',
@@ -135,7 +136,7 @@ final class Tables
         ],
     ];
 
-    /** Surnames, for people and for company names. */
+    /** Sobrenomes, para pessoas e para nomes de empresas. */
     public const SURNAMES = [
         'Silva',
         'Santos',
@@ -179,7 +180,7 @@ final class Tables
         'Campos',
     ];
 
-    /** Lines of business: the words of the razão social and of the nome fantasia. */
+    /** Ramos de atividade: as palavras da razão social e do nome fantasia. */
     public const ACTIVITIES = [
         ['legal' => 'Comércio de Alimentos', 'trade' => 'Alimentos'],
         ['legal' => 'Serviços de Informática', 'trade' => 'Tecnologia'],
@@ -199,13 +200,13 @@ final class Tables
         ['legal' => 'Gráfica e Editora', 'trade' => 'Gráfica'],
     ];
 
-    /** Endings of the razão social. */
+    /** Terminações da razão social. */
     public const COMPANY_SUFFIXES = ['Ltda', 'S.A.', 'Ltda ME', 'Ltda EPP'];
 
     /**
-     * CEP ranges of each state, as the first five digits (inclusive bounds), from the ranges
-     * Correios assigns by state. A generated CEP falls inside them; it is not checked against
-     * the street directory.
+     * Faixas de CEP de cada estado, como os cinco primeiros dígitos (limites inclusivos), das
+     * faixas que os Correios atribuem por estado. Um CEP gerado cai dentro delas; não é
+     * conferido com o cadastro de logradouros.
      */
     public const CEP_RANGES = [
         'AC' => [[69900, 69999]],
@@ -238,8 +239,8 @@ final class Tables
     ];
 
     /**
-     * The state code that the título de eleitor carries in positions 9 and 10 (Resolução TSE
-     * nº 23.659/2021; 28 is ZZ, voters abroad, which a person of a state never gets).
+     * O código de estado que o título de eleitor traz nas posições 9 e 10 (Resolução TSE
+     * nº 23.659/2021; 28 é ZZ, eleitores no exterior, que uma pessoa de um estado nunca recebe).
      */
     public const TITULO_UF_CODES = [
         'SP' => '01',
@@ -271,10 +272,10 @@ final class Tables
         'TO' => '27',
     ];
 
-    /** Domains reserved for documentation and tests (RFC 2606): no mail ever reaches a person. */
+    /** Domínios reservados para documentação e testes (RFC 2606): nenhum e-mail chega a uma pessoa. */
     public const EMAIL_DOMAINS = ['example.com', 'example.net', 'example.org'];
 
-    /** Accented letters of the tables above and their ASCII letter, for e-mail addresses. */
+    /** Letras acentuadas das tabelas acima e sua letra ASCII, para endereços de e-mail. */
     public const FOLD = [
         'á' => 'a',
         'â' => 'a',

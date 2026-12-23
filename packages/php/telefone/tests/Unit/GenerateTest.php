@@ -10,7 +10,7 @@ use Capibr\Telefone\ShortCodes;
 use Capibr\Telefone\Telefone;
 
 /**
- * Makes Random::randomInt() return $numbers in order, then fall back to random_int().
+ * Faz Random::randomInt() devolver $numbers em ordem e depois voltar a random_int().
  *
  * @param list<int> $numbers
  */

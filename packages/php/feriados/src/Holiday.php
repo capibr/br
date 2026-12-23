@@ -6,24 +6,28 @@ namespace Capibr\Feriados;
 
 use DateTimeImmutable;
 
-/** A holiday or optional day off on one calendar date. */
-final class Holiday
+/**
+ * Um feriado ou ponto facultativo numa data de calendário.
+ *
+ * @api
+ */
+final readonly class Holiday
 {
     /**
-     * @param string $date The calendar date, Y-m-d.
-     * @param string|null $uf The state of a state holiday; null for the national ones.
-     * @param string $law The legal basis, as the official source names it.
+     * @param string $date A data de calendário, Y-m-d.
+     * @param string|null $uf O estado de um feriado estadual; null nos nacionais.
+     * @param string $law O fundamento legal, como a fonte oficial o nomeia.
      */
     public function __construct(
-        public readonly string $date,
-        public readonly string $name,
-        public readonly HolidayType $type,
-        public readonly ?string $uf,
-        public readonly string $law,
+        public string $date,
+        public string $name,
+        public HolidayType $type,
+        public ?string $uf,
+        public string $law,
     ) {
     }
 
-    /** The date at midnight in the default time zone (the calendar date does not change). */
+    /** A data à meia-noite no fuso horário padrão (a data de calendário não muda). */
     public function dateTime(): DateTimeImmutable
     {
         return new DateTimeImmutable($this->date);

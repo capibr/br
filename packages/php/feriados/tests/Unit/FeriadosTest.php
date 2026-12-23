@@ -117,7 +117,7 @@ it('knows the 27 UFs and accepts each one', function () {
     foreach (Feriados::UFS as $uf) {
         expect(Feriados::holidays(2026, strtolower($uf)))->toEqual(Feriados::holidays(2026, $uf));
     }
-    // GO, MG, PR and SC have no state holiday of their own.
+    // GO, MG, PR e SC não têm feriado estadual próprio.
     foreach (['GO', 'MG', 'PR', 'SC'] as $uf) {
         expect(Feriados::holidays(2026, $uf))->toEqual(Feriados::holidays(2026));
     }

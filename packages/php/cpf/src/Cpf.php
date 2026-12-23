@@ -11,12 +11,12 @@ use Capibr\Core\Contracts\ValidationResult;
 use Capibr\Core\Support\Random;
 
 /**
- * Validates Brazilian CPF (Cadastro de Pessoas Físicas) numbers.
+ * Valida números de CPF (Cadastro de Pessoas Físicas).
  *
- * Applies the Mod-11 check-digit algorithm with two verification digits.
+ * Aplica o algoritmo de módulo 11 com dois dígitos verificadores.
  *
- * Use it as an object (`(new Cpf($value))->validate()`, with allow and deny lists)
- * or through the static shortcuts, which mirror the TypeScript helpers:
+ * Use como objeto (`(new Cpf($value))->validate()`, com listas de permissão e de bloqueio)
+ * ou pelos atalhos estáticos, que espelham os auxiliares do TypeScript:
  *
  * | PHP                         | TypeScript        |
  * | --------------------------- | ----------------- |
@@ -31,8 +31,8 @@ use Capibr\Core\Support\Random;
 final class Cpf extends AbstractValidatableDocument
 {
     /**
-     * Fiscal region by the 9th digit (index 8). Each digit maps to a group of
-     * states, not a single UF, so the value is the region's state list.
+     * Região fiscal pelo 9º dígito (índice 8). Cada dígito corresponde a um grupo de
+     * estados, não a uma única UF, então o valor é a lista de estados da região.
      *
      * @var list<string>
      */
@@ -49,39 +49,40 @@ final class Cpf extends AbstractValidatableDocument
         'PR-SC',
     ];
 
-    /** Validates $value and returns the rich result (valid, reason, normalized, meta). */
+    /** Valida $value e devolve o resultado completo (valid, reason, normalized, meta). */
     public static function validateValue(string $value): ValidationResult
     {
         return (new self($value))->validate();
     }
 
-    /** True when $value is a valid CPF, masked or not. */
+    /** True quando $value é um CPF válido, com ou sem máscara. */
     public static function isValidValue(string $value): bool
     {
         return (new self($value))->isValid();
     }
 
-    /** Applies the mask 000.000.000-00 (best-effort: a value that does not fit is returned stripped). */
+    /** Aplica a máscara 000.000.000-00 (melhor esforço: um valor que não cabe nela volta limpo). */
     public static function formatValue(string $value): string
     {
         return (new self($value))->format();
     }
 
-    /** Removes every character that is not a digit. */
+    /** Remove todo caractere que não é dígito. */
     public static function stripValue(string $value): string
     {
         return (new self($value))->strip();
     }
 
     /**
-     * Generates a valid CPF.
+     * Gera um CPF válido.
      *
-     * @param bool $formatted When true, returns the masked form (000.000.000-00).
-     * @return string A number that always passes {@see validate()}.
+     * @param bool $formatted Quando true, devolve a forma com máscara (000.000.000-00).
+     * @return string Um número que sempre passa em {@see validate()}.
      */
     public static function generate(bool $formatted = false): string
     {
-        // 9 random base digits, avoiding the all-same-digit sequence (reserved as invalid).
+        // 9 dígitos de base sorteados, evitando a sequência de dígitos todos iguais
+        // (reservada como inválida).
         do {
             $base = Random::randomDigits(9);
         } while (self::isRepeated($base));
@@ -102,20 +103,19 @@ final class Cpf extends AbstractValidatableDocument
     {
         $digits = $this->sanitize($this->raw());
 
-        // CPF must have exactly 11 digits.
         if (strlen($digits) !== 11) {
             return ReasonCode::WrongLength;
         }
 
-        // Receita Federal reserves every 11-same-digit sequence (000...000, 111...111)
-        // as invalid: no valid CPF has all digits equal.
+        // A Receita Federal reserva toda sequência de 11 dígitos iguais (000...000, 111...111)
+        // como inválida: nenhum CPF válido tem todos os dígitos iguais.
         if (self::isRepeated($digits)) {
             return ReasonCode::KnownInvalid;
         }
 
-        // DV1: weighted sum of the first 9 digits (weights 10 down to 2), mod 11.
-        // DV2: weighted sum of the first 10 digits, DV1 included (weights 11 down to 2), mod 11.
-        // In both, a remainder below 2 gives 0, otherwise 11 - remainder.
+        // DV1: soma ponderada dos 9 primeiros dígitos (pesos de 10 a 2), módulo 11.
+        // DV2: soma ponderada dos 10 primeiros dígitos, DV1 incluído (pesos de 11 a 2), módulo 11.
+        // Nos dois, resto menor que 2 dá 0; senão, 11 - resto.
         $dv1 = self::checkDigit(substr($digits, 0, 9), 10);
         $dv2 = self::checkDigit(substr($digits, 0, 10), 11);
 
@@ -126,27 +126,27 @@ final class Cpf extends AbstractValidatableDocument
         return null;
     }
 
-    /** Fiscal region (group of states) inferred from the 9th digit. */
+    /** Região fiscal (grupo de estados) deduzida do 9º dígito. */
     protected function extractMeta(string $normalized): DocumentMeta
     {
         return new DocumentMeta(uf: self::FISCAL_REGIONS[intval($normalized[8])]);
     }
 
-    /** Canonical CPF mask: 000.000.000-00. */
+    /** Máscara canônica do CPF: 000.000.000-00. */
     protected function mask(string $stripped): string
     {
         return preg_replace('/^(\d{3})(\d{3})(\d{3})(\d{2})$/', '$1.$2.$3-$4', $stripped) ?? $stripped;
     }
 
-    /** True when every character of $digits is the same (000..., 111..., and so on). */
+    /** True quando todos os caracteres de $digits são iguais (000..., 111... e assim por diante). */
     private static function isRepeated(string $digits): bool
     {
         return count(array_unique(str_split($digits))) === 1;
     }
 
     /**
-     * Mod-11 check digit over $digits with descending weights starting at
-     * $startWeight. Remainder < 2 yields 0 (the CPF convention).
+     * Dígito verificador de módulo 11 sobre $digits, com pesos decrescentes a partir
+     * de $startWeight. Resto menor que 2 dá 0 (a convenção do CPF).
      */
     private static function checkDigit(string $digits, int $startWeight): int
     {

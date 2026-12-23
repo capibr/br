@@ -5,16 +5,16 @@ declare(strict_types=1);
 namespace Capibr\Gerador;
 
 /**
- * A fake vehicle.
+ * Um veículo fictício.
  *
- * Mirrors the TypeScript `Veiculo` shape for parity.
+ * Espelha o formato `Veiculo` do TypeScript, para paridade.
  *
  * @api
  */
 final readonly class Veiculo
 {
     /**
-     * @param int $modelYear From 20 years before the reference year to the year after it.
+     * @param int $modelYear De 20 anos antes do ano de referência ao ano seguinte a ele.
      */
     public function __construct(
         public string $placa,

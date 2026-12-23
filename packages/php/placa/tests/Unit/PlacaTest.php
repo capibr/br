@@ -9,7 +9,7 @@ use Capibr\Placa\Placa;
 
 describe(Placa::class, function () {
 
-    // Ported from identum's PlateMercosulValidation tests.
+    // Portados dos testes PlateMercosulValidation do identum.
     it('validates Mercosul plate masked and unmasked', function () {
         expect((new Placa('BRA1A23'))->isValid())->toBeTrue()
             ->and((new Placa('bra-1a23'))->isValid())->toBeTrue()
@@ -17,7 +17,7 @@ describe(Placa::class, function () {
     });
 
     it('rejects wrong formats and lengths', function () {
-        // identum rejected 'ABC-1234', which is the old layout, valid since the old-plate commit.
+        // O identum rejeitava 'ABC-1234', que é o layout antigo, válido desde o commit da placa antiga.
         expect((new Placa('ABC-1234'))->isValid())->toBeTrue()
             ->and((new Placa('AB1CD23'))->isValid())->toBeFalse()
             ->and((new Placa('ABCD123'))->isValid())->toBeFalse()
@@ -49,7 +49,7 @@ describe(Placa::class, function () {
     it('distinguishes wrong_length from invalid_format', function () {
         expect((new Placa('BRA1A2'))->validate()->reason)->toBe(ReasonCode::WrongLength)
             ->and((new Placa('BRA1A234'))->validate()->reason)->toBe(ReasonCode::WrongLength)
-            // identum answered invalid_format for 'ABC1234', the old layout.
+            // O identum respondia invalid_format para 'ABC1234', o layout antigo.
             ->and((new Placa('ABC1234'))->validate()->reason)->toBeNull()
             ->and((new Placa('ABCD234'))->validate()->reason)->toBe(ReasonCode::InvalidFormat)
             ->and((new Placa('1234567'))->validate()->reason)->toBe(ReasonCode::InvalidFormat);
@@ -69,7 +69,7 @@ describe(Placa::class, function () {
             ->and((new Placa("\tBRA1A23\n"))->strip())->toBe('BRA1A23');
     });
 
-    // Capibr tests.
+    // Testes da Capibr.
     it('checks every position of the Mercosul layout', function () {
         foreach (['1RA1A23', 'B1A1A23', 'BR11A23', 'BRAAA23', 'BRA11A3', 'BRA1AA3', 'BRA1A2A'] as $value) {
             expect((new Placa($value))->validate()->reason)->toBe(ReasonCode::InvalidFormat);

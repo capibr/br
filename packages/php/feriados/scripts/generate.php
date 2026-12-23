@@ -3,9 +3,9 @@
 declare(strict_types=1);
 
 /*
- * Generates src/Rules.php from packages/js/feriados/scripts/regras.json, the single list of
- * holiday rules shared with the TypeScript package. Run with `composer generate`, then
- * `composer format` and review the diff.
+ * Gera src/Rules.php a partir de packages/js/feriados/scripts/regras.json, a lista única de
+ * regras de feriados compartilhada com o pacote TypeScript. Rode com `composer generate`,
+ * depois `composer format`, e revise o diff.
  */
 
 $source = __DIR__ . '/../../../js/feriados/scripts/regras.json';
@@ -48,8 +48,8 @@ declare(strict_types=1);
 namespace Capibr\Feriados;
 
 /**
- * GENERATED FILE, do not edit: run `composer generate` (scripts/generate.php) instead.
- * Source: packages/js/feriados/scripts/regras.json, read from these official pages on {$data['retrieved']}:
+ * ARQUIVO GERADO, não edite: rode `composer generate` (scripts/generate.php) no lugar.
+ * Fonte: packages/js/feriados/scripts/regras.json, lido destas páginas oficiais em {$data['retrieved']}:
 {$header}
  *
  * @internal
@@ -57,9 +57,9 @@ namespace Capibr\Feriados;
 final class Rules
 {
     /**
-     * One rule per holiday: a fixed month and day, or `easter` days after (negative: before)
-     * Easter Sunday, with month and day 0. `since` is the first year the rule applies to, or 0
-     * when it applies to every year.
+     * Uma regra por feriado: um mês e dia fixos, ou `easter` dias depois (negativo: antes) do
+     * Domingo de Páscoa, com mês e dia 0. `since` é o primeiro ano em que a regra vale, ou 0
+     * quando vale para todos os anos.
      *
      * @var list<array{id: string, name: string, type: string, uf: string|null, month: int, day: int, easter: int|null, since: int, law: string}>
      */

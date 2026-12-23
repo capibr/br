@@ -9,7 +9,7 @@ use Capibr\Core\Support\Random;
 use Capibr\PixCopiaECola\PixCopiaECola;
 use Capibr\PixCopiaECola\PixCopiaEColaInfo;
 
-/** The static and dynamic examples of the Manual de Padrões para Iniciação do Pix. */
+/** Os exemplos estático e dinâmico do Manual de Padrões para Iniciação do Pix. */
 const PCC_STATIC = '00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D';
 const PCC_DYNAMIC = '00020101021226700014br.gov.bcb.pix2548pix.example.com/8b3da2f39a4140d1a91abd93113bd4415204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***630464E4';
 const PCC_KEY = '123e4567-e12b-12d1-a456-426655440000';

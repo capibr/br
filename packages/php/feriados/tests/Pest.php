@@ -2,14 +2,8 @@
 
 declare(strict_types=1);
 
-/*
-|--------------------------------------------------------------------------
-| Test Case
-|--------------------------------------------------------------------------
-*/
+// Configuração do Pest para os testes de tests/Unit.
 
-// uses(Tests\TestCase::class)->in('Feature');
-
-// Run every test away from UTC, so a calculation that leaked the default time zone would move
-// dates by a day and fail.
+// Roda todos os testes fora de UTC, para que um cálculo que vazasse o fuso horário padrão
+// movesse as datas em um dia e falhasse.
 date_default_timezone_set('Asia/Tokyo');

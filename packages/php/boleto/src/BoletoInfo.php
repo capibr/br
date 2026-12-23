@@ -5,52 +5,51 @@ declare(strict_types=1);
 namespace Capibr\Boleto;
 
 /**
- * Everything the number itself says about a valid boleto, as {@see Boleto::parse()} returns it.
+ * Tudo o que o próprio número diz de um boleto válido, como {@see Boleto::parse()} devolve.
  *
- * The fields mirror the TypeScript `BoletoInfo` interface; {@see toArray()} gives the same
- * keys and values as the TypeScript object.
+ * Os campos espelham a interface `BoletoInfo` do TypeScript; {@see toArray()} dá as mesmas
+ * chaves e valores do objeto TypeScript.
  *
  * @api
  */
 final readonly class BoletoInfo
 {
     public function __construct(
-        /** 'bancario' (bank collection) or 'arrecadacao' (utilities, taxes and other agreements). */
+        /** 'bancario' (cobrança bancária) ou 'arrecadacao' (concessionárias, tributos e outros convênios). */
         public string $type,
-        /** The 44-digit barcode. */
+        /** O código de barras de 44 dígitos. */
         public string $barcode,
-        /** The typeable line, digits only: 47 digits (bancário) or 48 (arrecadação). */
+        /** A linha digitável, só dígitos: 47 dígitos (bancário) ou 48 (arrecadação). */
         public string $linhaDigitavel,
-        /** Bancário: the 3-digit bank code (barcode positions 1 to 3). Null for arrecadação. */
+        /** Bancário: o código do banco de 3 dígitos (posições 1 a 3 do código de barras). Null na arrecadação. */
         public ?string $bankCode,
-        /** Bancário: the currency code (position 4, 9 is the real). Null for arrecadação. */
+        /** Bancário: o código da moeda (posição 4; 9 é o real). Null na arrecadação. */
         public ?string $currencyCode,
-        /** Bancário: the due-date factor (positions 6 to 9). Null for arrecadação. */
+        /** Bancário: o fator de vencimento (posições 6 a 9). Null na arrecadação. */
         public ?int $dueFactor,
         /**
-         * Bancário: the due date (Y-m-d) of the factor in the cycle that started on
-         * 2025-02-22; null when the factor is below 1000 (0000 means no due date) and for
-         * arrecadação.
+         * Bancário: a data de vencimento (Y-m-d) do fator no ciclo que começou em 2025-02-22;
+         * null quando o fator é menor que 1000 (0000 significa sem vencimento) e na arrecadação.
          */
         public ?string $dueDate,
         /**
-         * The amount in cents: positions 10 to 19 for bancário; positions 5 to 15 for
-         * arrecadação when the value identifier is 6 or 8 (an amount in reais), else null.
+         * O valor em centavos: posições 10 a 19 no bancário; posições 5 a 15 na arrecadação quando
+         * o identificador de valor é 6 ou 8 (um valor em reais); senão, null.
          */
         public ?int $amountInCents,
-        /** Arrecadação: the segment (position 2). Null for bancário. */
+        /** Arrecadação: o segmento (posição 2). Null no bancário. */
         public ?int $segment,
-        /** Arrecadação: the segment name as FEBRABAN lists it. Null for bancário. */
+        /** Arrecadação: o nome do segmento como a FEBRABAN o lista. Null no bancário. */
         public ?string $segmentName,
-        /** Arrecadação: the value identifier (position 3: 6, 7, 8 or 9). Null for bancário. */
+        /** Arrecadação: o identificador de valor (posição 3: 6, 7, 8 ou 9). Null no bancário. */
         public ?int $valueIdentifier,
-        /** Bancário: the free field of the bank (positions 20 to 44). Null for arrecadação. */
+        /** Bancário: o campo livre do banco (posições 20 a 44). Null na arrecadação. */
         public ?string $freeField,
     ) {
     }
 
     /**
-     * The fields as an array with the TypeScript property names.
+     * Os campos como array, com os nomes de propriedade do TypeScript.
      *
      * @return array{
      *     type: string,

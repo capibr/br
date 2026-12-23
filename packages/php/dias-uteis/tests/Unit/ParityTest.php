@@ -5,13 +5,14 @@ declare(strict_types=1);
 use Capibr\DiasUteis\DiasUteis;
 
 /*
- * Cross-language parity: spec/dias-uteis.json at the repository root is read by this file and
- * by packages/js/dias-uteis/tests/parity.test.ts. Add or change cases only in that JSON.
+ * Paridade entre linguagens: spec/dias-uteis.json, na raiz do repositório, é lido por este
+ * arquivo, por packages/js/dias-uteis/tests/parity.test.ts e pelos testes de paridade de Python
+ * e Java. Inclua ou altere casos só nesse JSON.
  */
 
 /**
- * Walks up from $start to the nearest spec/$file, so the test works from any copy of the
- * package (Infection runs it from a temporary directory).
+ * Sobe a partir de $start até o spec/$file mais próximo, para o teste funcionar em
+ * qualquer cópia do pacote (o Infection o roda a partir de um diretório temporário).
  */
 function diasUteisSpecPath(string $start, string $file): string
 {
