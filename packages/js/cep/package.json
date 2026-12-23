@@ -1,6 +1,6 @@
 {
     "name": "@capibr/cep",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Validação, formatação e geração de CEP (Código de Endereçamento Postal).",
     "license": "MIT",
     "author": {
