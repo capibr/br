@@ -94,7 +94,7 @@ class Cartao(AbstractValidatableDocument):
         return Cartao(value).format() if formatted else value
 
     def _document_name(self) -> str:
-        return "cartao"
+        return "payment-card"
 
     def _do_validate(self) -> ReasonCode | None:
         digits = self._sanitize(self._raw)

@@ -1,6 +1,6 @@
 {
     "$schema": "./schema/document.schema.json",
-    "document": "placa",
+    "document": "license-plate",
     "description": "Vehicle plate in the Mercosul layout (LLLNLNN: three letters, a digit, a letter and two digits, no separator) or the old layout (LLLNNNN: three letters and four digits, written ABC-1234).",
     "cases": [
         {

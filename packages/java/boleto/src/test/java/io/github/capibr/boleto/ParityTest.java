@@ -34,7 +34,7 @@ class ParityTest {
     private static final Gson GSON = new GsonBuilder().serializeNulls().create();
 
     private static final List<String> META_KEYS =
-            List.of("uf", "type", "brand", "keyType", "isMatriz", "isAlphanumeric", "pattern");
+            List.of("uf", "type", "brand", "keyType", "isHeadOffice", "isAlphanumeric", "pattern");
 
     private static JsonObject spec() throws IOException {
         Path file = SpecFiles.find("boleto.json");
@@ -118,16 +118,16 @@ class ParityTest {
                     "details");
             assertEquals(info.map(BoletoInfo::barcode), Boleto.toBarcode(input), "toBarcode");
             assertEquals(
-                    info.map(BoletoInfo::linhaDigitavel),
-                    Boleto.toLinhaDigitavel(input),
-                    "toLinhaDigitavel");
+                    info.map(BoletoInfo::digitableLine),
+                    Boleto.toDigitableLine(input),
+                    "toDigitableLine");
             if (!details.isJsonNull()) {
                 assertEquals(
                         details.getAsJsonObject().get("barcode").getAsString(),
                         Boleto.toBarcode(input).orElseThrow());
                 assertEquals(
-                        details.getAsJsonObject().get("linhaDigitavel").getAsString(),
-                        Boleto.toLinhaDigitavel(input).orElseThrow());
+                        details.getAsJsonObject().get("digitableLine").getAsString(),
+                        Boleto.toDigitableLine(input).orElseThrow());
             }
         }
     }

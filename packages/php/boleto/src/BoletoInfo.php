@@ -15,12 +15,12 @@ namespace Capibr\Boleto;
 final readonly class BoletoInfo
 {
     public function __construct(
-        /** 'bancario' (cobrança bancária) ou 'arrecadacao' (concessionárias, tributos e outros convênios). */
+        /** 'bank' (cobrança bancária) ou 'collection' (concessionárias, tributos e outros convênios). */
         public string $type,
         /** O código de barras de 44 dígitos. */
         public string $barcode,
         /** A linha digitável, só dígitos: 47 dígitos (bancário) ou 48 (arrecadação). */
-        public string $linhaDigitavel,
+        public string $digitableLine,
         /** Bancário: o código do banco de 3 dígitos (posições 1 a 3 do código de barras). Null na arrecadação. */
         public ?string $bankCode,
         /** Bancário: o código da moeda (posição 4; 9 é o real). Null na arrecadação. */
@@ -54,7 +54,7 @@ final readonly class BoletoInfo
      * @return array{
      *     type: string,
      *     barcode: string,
-     *     linhaDigitavel: string,
+     *     digitableLine: string,
      *     bankCode: ?string,
      *     currencyCode: ?string,
      *     dueFactor: ?int,
@@ -71,7 +71,7 @@ final readonly class BoletoInfo
         return [
             'type' => $this->type,
             'barcode' => $this->barcode,
-            'linhaDigitavel' => $this->linhaDigitavel,
+            'digitableLine' => $this->digitableLine,
             'bankCode' => $this->bankCode,
             'currencyCode' => $this->currencyCode,
             'dueFactor' => $this->dueFactor,

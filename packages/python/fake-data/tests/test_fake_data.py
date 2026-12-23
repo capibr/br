@@ -9,14 +9,14 @@ from typing import Any, cast, get_args
 
 import pytest
 
-from capibr import cartao as cartao_package
 from capibr import cep as cep_package
 from capibr import cnpj as cnpj_package
 from capibr import cpf as cpf_package
-from capibr import gerador
+from capibr import fake_data
 from capibr import ie as ie_package
-from capibr import placa as placa_package
-from capibr import telefone as telefone_package
+from capibr import license_plate as placa_package
+from capibr import payment_card as cartao_package
+from capibr import phone as telefone_package
 from capibr.cnh import Cnh
 from capibr.cns import Cns
 from capibr.core import random_int, use_source
@@ -273,7 +273,7 @@ def test_rejects_an_unknown_state() -> None:
     for uf in ("XX", "ZZ", " SP", "S\u00e3o", "\u017fP"):
         with pytest.raises(ValidationError) as caught:
             pessoa(uf=uf)
-        assert caught.value.document == "gerador"
+        assert caught.value.document == "fake-data"
         assert caught.value.reason is ReasonCode.UNKNOWN_UF
         assert caught.value.normalized == uf.upper() if uf.isascii() else True
     with pytest.raises(ValidationError) as other:
@@ -378,7 +378,7 @@ def test_veiculo() -> None:
     use_source(None)
     assert veiculo(reference_date=REF) != veiculo(reference_date=REF)
     assert Veiculo("ABC1D23", "00000000191", 2020).to_dict() == {
-        "placa": "ABC1D23",
+        "licensePlate": "ABC1D23",
         "renavam": "00000000191",
         "modelYear": 2020,
     }
@@ -538,7 +538,7 @@ def test_ddd_of_the_phones_belongs_to_the_state() -> None:
 
 
 def test_exports() -> None:
-    assert sorted(gerador.__all__) == sorted(
+    assert sorted(fake_data.__all__) == sorted(
         [
             "CartaoTeste",
             "Empresa",

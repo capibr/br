@@ -1,6 +1,6 @@
 {
-    "$schema": "./schema/telefone.schema.json",
-    "document": "telefone",
+    "$schema": "./schema/phone.schema.json",
+    "document": "phone",
     "description": "Brazilian phone numbers by Anatel's numbering plan (Resolução Anatel 749/2022): area code + 8-digit user code starting with 2 to 6 (landline) or + 9-digit user code starting with 7 to 9 (mobile; 700 is satellite), the non-geographic 0300, 0303, 0500, 0800 and 0900 numbers, and the short codes Anatel designates. The country code, the national prefix 0 and a carrier selection code are dropped.",
     "cases": [
         {

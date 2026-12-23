@@ -21,7 +21,7 @@ public record Veiculo(String placa, String renavam, int modelYear) {
      */
     public Map<String, Object> toMap() {
         Map<String, Object> map = new LinkedHashMap<>();
-        map.put("placa", placa);
+        map.put("licensePlate", placa);
         map.put("renavam", renavam);
         map.put("modelYear", modelYear);
         return Collections.unmodifiableMap(map);

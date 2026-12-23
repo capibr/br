@@ -19,7 +19,7 @@ export interface DocumentMeta {
     /** Tipo da chave PIX, como 'cpf', 'email', 'phone' ou 'evp'. */
     readonly keyType: string | null;
     /** CNPJ: se é a matriz, e não uma filial. */
-    readonly isMatriz: boolean | null;
+    readonly isHeadOffice: boolean | null;
     /** CNPJ: se o número usa o formato alfanumérico. */
     readonly isAlphanumeric: boolean | null;
     /** Layout da placa, como 'mercosul' ou 'old'. */
@@ -37,7 +37,7 @@ export function documentMeta(fields: Partial<DocumentMeta>): DocumentMeta {
         type: fields.type ?? null,
         brand: fields.brand ?? null,
         keyType: fields.keyType ?? null,
-        isMatriz: fields.isMatriz ?? null,
+        isHeadOffice: fields.isHeadOffice ?? null,
         isAlphanumeric: fields.isAlphanumeric ?? null,
         pattern: fields.pattern ?? null,
     };

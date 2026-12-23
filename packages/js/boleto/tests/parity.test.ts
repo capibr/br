@@ -3,7 +3,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, it, expect } from 'vitest';
 import { documentMeta, type DocumentMeta } from '@capibr/core';
-import { format, parse, strip, toBarcode, toLinhaDigitavel, validate } from '../src/functions.js';
+import { format, parse, strip, toBarcode, toDigitableLine, validate } from '../src/functions.js';
 import type { BoletoInfo } from '../src/boleto.js';
 
 interface SpecCase {
@@ -70,7 +70,7 @@ describe('Parity: spec/boleto.json, same answers in every language', () => {
             if (c.details !== undefined) {
                 expect(parse(c.input)).toEqual(c.details);
                 expect(toBarcode(c.input)).toBe(c.details?.barcode ?? null);
-                expect(toLinhaDigitavel(c.input)).toBe(c.details?.linhaDigitavel ?? null);
+                expect(toDigitableLine(c.input)).toBe(c.details?.digitableLine ?? null);
             }
         });
     }

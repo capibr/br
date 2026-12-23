@@ -24,7 +24,7 @@ export interface PixCopiaEColaInfo {
     /** Campo 26-25, a URL do payload sem o protocolo, ou `null`. */
     readonly url: string | null;
     /** Campo 26-02, o texto livre para o pagador, ou `null`. */
-    readonly infoAdicional: string | null;
+    readonly additionalInfo: string | null;
     /** Campo 26-03, o ISPB do facilitador de saque (Pix Saque), ou `null`. */
     readonly fss: string | null;
     /** Campo 52, Merchant Category Code (`0000` quando não informado). */
@@ -66,7 +66,7 @@ export interface PixCopiaEColaOptions {
      */
     readonly txid?: string;
     /** Texto livre exibido ao pagador (campo 26-02). */
-    readonly infoAdicional?: string;
+    readonly additionalInfo?: string;
     /** O CEP do recebedor (campo 61). */
     readonly postalCode?: string;
     /** Merchant Category Code, 4 dígitos (`0000`, o padrão, quando não informado). */
@@ -190,7 +190,7 @@ export class PixCopiaECola extends AbstractValidatableDocument {
         const mai =
             tlv('00', GUI) +
             tlv('01', options.key) +
-            (options.infoAdicional === undefined ? '' : tlv('02', options.infoAdicional));
+            (options.additionalInfo === undefined ? '' : tlv('02', options.additionalInfo));
         const payload =
             tlv('00', '01') +
             (options.unique === true ? tlv('01', '12') : '') +
@@ -319,7 +319,7 @@ export class PixCopiaECola extends AbstractValidatableDocument {
         }
         const { root, mai, additional } = parsed;
 
-        // Os limites do manual para a chave (77), o infoAdicional (72) e a URL (77) não precisam de
+        // Os limites do manual para a chave (77), o additionalInfo (72) e a URL (77) não precisam de
         // verificação própria: são o que o template de 99 caracteres deixa ao lado do GUI de 14.
         if (
             PixCopiaECola.badLength(root, ROOT_FIXED, ROOT_MAX) ||
@@ -387,7 +387,7 @@ export class PixCopiaECola extends AbstractValidatableDocument {
             key,
             keyType: key === null ? null : (new Pix(key).validate().meta?.keyType as PixKeyType),
             url: mai.get('25') ?? null,
-            infoAdicional: mai.get('02') ?? null,
+            additionalInfo: mai.get('02') ?? null,
             fss: mai.get('03') ?? null,
             merchantCategoryCode: root.get('52') as string,
             transactionCurrency: root.get('53') as string,

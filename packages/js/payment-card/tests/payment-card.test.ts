@@ -29,7 +29,7 @@ const NULL_META = {
     type: null,
     brand: null,
     keyType: null,
-    isMatriz: null,
+    isHeadOffice: null,
     isAlphanumeric: null,
     pattern: null,
 };
@@ -106,7 +106,7 @@ describe(Cartao.name, () => {
     it('validateOrFail() throws with the cartao document prefix', () => {
         expect(() => new Cartao('4111111111111112').validateOrFail()).toThrow(ValidationException);
         expect(() => new Cartao('4111111111111112').validateOrFail()).toThrow(
-            'cartao: bad_check_digit',
+            'payment-card: bad_check_digit',
         );
     });
 
@@ -118,7 +118,7 @@ describe(Cartao.name, () => {
         } catch (e) {
             expect(e).toBeInstanceOf(ValidationException);
             const ve = e as ValidationException;
-            expect(ve.document).toBe('cartao');
+            expect(ve.document).toBe('payment-card');
             expect(ve.reason).toBe('bad_check_digit');
             expect(ve.normalized).toBe('4111111111111112');
         }

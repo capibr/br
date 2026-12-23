@@ -135,7 +135,7 @@ class GenerateTest {
                 assertThrows(
                         ValidationException.class,
                         () -> Telefone.generate(TelefoneType.MOBILE, "20", false));
-        assertEquals("telefone", e.document());
+        assertEquals("phone", e.document());
         assertEquals(ReasonCode.UNKNOWN_UF, e.reason());
         assertEquals("20", e.normalized());
         assertEquals(

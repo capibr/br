@@ -10,7 +10,7 @@ const LINHA = '03399028270335666124357800201014820460000027371';
 
 describe('boleto', () => {
     it('shows what a bank slip carries', async () => {
-        const line = boleto.generate('bancario');
+        const line = boleto.generate('bank');
         const info = boleto.parse(line) as boleto.BoletoInfo;
         const amount = info.amountInCents as number;
         const reais = String(Math.trunc(amount / 100)).replace(/\B(?=(\d{3})+$)/g, '.');
@@ -34,7 +34,7 @@ describe('boleto', () => {
         const info = boleto.parse(line) as boleto.BoletoInfo;
         const out = (await cli(['boleto', line])).out;
         expect(out).toContain('tipo:             arrecadação (convênio)\n');
-        expect(out).toContain(`linha digitável:  ${boleto.format(info.linhaDigitavel)}\n`);
+        expect(out).toContain(`linha digitável:  ${boleto.format(info.digitableLine)}\n`);
         expect(out).toContain(`segmento:         ${info.segmentName as string}\n`);
         expect(out).not.toContain('vencimento');
         expect(out).not.toContain('banco:');
@@ -89,7 +89,7 @@ describe('pix', () => {
             merchantCity: 'CUIABA',
             amountInCents: 123450,
             txid: 'PEDIDO42',
-            infoAdicional: 'Pedido 42',
+            additionalInfo: 'Pedido 42',
             postalCode: '78000000',
             unique: true,
         });

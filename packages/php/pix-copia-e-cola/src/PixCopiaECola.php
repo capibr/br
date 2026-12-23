@@ -91,7 +91,7 @@ final class PixCopiaECola extends AbstractValidatableDocument
      * @param string $merchantCity A cidade do recebedor, de 1 a 15 caracteres.
      * @param int|null $amountInCents O valor em centavos (positivo); null deixa o pagador digitá-lo.
      * @param string $txid O identificador da transação: de 1 a 25 letras e dígitos, ou '***' (sem id).
-     * @param string|null $infoAdicional Texto livre mostrado ao pagador (campo 26-02).
+     * @param string|null $additionalInfo Texto livre mostrado ao pagador (campo 26-02).
      * @param string|null $postalCode O CEP do recebedor (campo 61).
      * @param string $merchantCategoryCode Merchant Category Code, 4 dígitos ('0000' quando não informado).
      * @param bool $unique Quando true, escreve o campo 01 como '12': o código paga uma única vez.
@@ -106,7 +106,7 @@ final class PixCopiaECola extends AbstractValidatableDocument
         string $merchantCity,
         ?int $amountInCents = null,
         string $txid = '***',
-        ?string $infoAdicional = null,
+        ?string $additionalInfo = null,
         ?string $postalCode = null,
         string $merchantCategoryCode = '0000',
         bool $unique = false,
@@ -116,7 +116,7 @@ final class PixCopiaECola extends AbstractValidatableDocument
         }
         $mai = self::tlv('00', self::GUI)
             . self::tlv('01', $key)
-            . ($infoAdicional === null ? '' : self::tlv('02', $infoAdicional));
+            . ($additionalInfo === null ? '' : self::tlv('02', $additionalInfo));
         $payload = self::tlv('00', '01')
             . ($unique ? self::tlv('01', '12') : '')
             . self::tlv('26', $mai)
@@ -181,7 +181,7 @@ final class PixCopiaECola extends AbstractValidatableDocument
             key: $key,
             keyType: $key === null ? null : Pix::validateValue($key)->meta?->keyType,
             url: $mai[25] ?? null,
-            infoAdicional: $mai[2] ?? null,
+            additionalInfo: $mai[2] ?? null,
             fss: $mai[3] ?? null,
             merchantCategoryCode: $root[52],
             transactionCurrency: $root[53],
@@ -219,7 +219,7 @@ final class PixCopiaECola extends AbstractValidatableDocument
         }
         ['root' => $root, 'mai' => $mai, 'additional' => $additional] = $parsed;
 
-        // Os limites da chave (77), do infoAdicional (72) e da URL (77) no manual dispensam uma
+        // Os limites da chave (77), do additionalInfo (72) e da URL (77) no manual dispensam uma
         // verificação própria: são o que o template de 99 caracteres deixa ao lado do GUI de 14.
         if (
             self::badLength($root, self::ROOT_FIXED, self::ROOT_MAX)

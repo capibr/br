@@ -1,14 +1,14 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://github.com/capibr/spec/schema/dias-uteis.schema.json",
-    "title": "Test cases for @capibr/dias-uteis and capibr/dias-uteis",
+    "$id": "https://github.com/capibr/spec/schema/business-days.schema.json",
+    "title": "Test cases for @capibr/business-days and capibr/business-days",
     "description": "Each case calls one function with named arguments and pins either its result (expected) or an exception (error: true).",
     "type": "object",
     "required": ["document", "description", "cases"],
     "additionalProperties": false,
     "properties": {
         "$schema": { "type": "string" },
-        "document": { "const": "dias-uteis" },
+        "document": { "const": "business-days" },
         "description": { "type": "string", "minLength": 1 },
         "cases": {
             "type": "array",

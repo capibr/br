@@ -59,8 +59,8 @@ function feriadosRun(string $function, array $args): mixed
 $spec = json_decode((string) file_get_contents(feriadosSpecPath(__DIR__, 'holidays.json')), true, 512, JSON_THROW_ON_ERROR);
 
 describe('Parity: spec/holidays.json, same answers in PHP and TypeScript', function () use ($spec) {
-    it('is the feriados spec', function () use ($spec) {
-        expect($spec['document'])->toBe('feriados')
+    it('is the holidays spec', function () use ($spec) {
+        expect($spec['document'])->toBe('holidays')
             ->and(count($spec['cases']))->toBeGreaterThanOrEqual(30);
     });
 

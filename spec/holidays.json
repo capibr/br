@@ -1,6 +1,6 @@
 {
-    "$schema": "./schema/feriados.schema.json",
-    "document": "feriados",
+    "$schema": "./schema/holidays.schema.json",
+    "document": "holidays",
     "description": "Feriados nacionais e estaduais e pontos facultativos federais: holidays(), isHoliday(), nextHoliday() e easter(), com os argumentos nomeados de cada chamada. Um caso com error: true espera uma exceção (RangeError ou TypeError no TypeScript, InvalidArgumentException ou OutOfRangeException no PHP).",
     "cases": [
         {

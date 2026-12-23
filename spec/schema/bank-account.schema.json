@@ -1,6 +1,6 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://github.com/capibr/spec/schema/conta-bancaria.schema.json",
+    "$id": "https://github.com/capibr/spec/schema/bank-account.schema.json",
     "title": "Test cases for the bank account (agência e conta) package",
     "type": "object",
     "required": ["document", "description", "supportedBanks", "cases"],
@@ -8,17 +8,17 @@
     "$defs": {
         "pair": {
             "type": "object",
-            "required": ["agencia", "conta"],
+            "required": ["branch", "account"],
             "additionalProperties": false,
             "properties": {
-                "agencia": { "type": "string" },
-                "conta": { "type": "string" }
+                "branch": { "type": "string" },
+                "account": { "type": "string" }
             }
         }
     },
     "properties": {
         "$schema": { "type": "string" },
-        "document": { "const": "conta-bancaria" },
+        "document": { "const": "bank-account" },
         "description": { "type": "string", "minLength": 1 },
         "supportedBanks": {
             "type": "array",
@@ -32,12 +32,12 @@
             "description": "What validate(), strip() and format() answer for each bank, agency and account. reason and field are left out of a valid case.",
             "items": {
                 "type": "object",
-                "required": ["bank", "agencia", "conta", "valid", "normalized", "formatted"],
+                "required": ["bank", "branch", "account", "valid", "normalized", "formatted"],
                 "additionalProperties": false,
                 "properties": {
                     "bank": { "type": ["string", "integer"] },
-                    "agencia": { "type": "string" },
-                    "conta": { "type": "string" },
+                    "branch": { "type": "string" },
+                    "account": { "type": "string" },
                     "valid": { "type": "boolean" },
                     "reason": {
                         "enum": [
@@ -47,16 +47,16 @@
                             "unsupported_bank"
                         ]
                     },
-                    "field": { "enum": ["bank", "agencia", "conta"] },
+                    "field": { "enum": ["bank", "branch", "account"] },
                     "normalized": {
                         "type": "object",
-                        "required": ["bank", "agencia", "conta"],
+                        "required": ["bank", "branch", "account"],
                         "additionalProperties": false,
-                        "description": "The bank, agencia and conta of the result: the three-digit code (null when not shaped like one) and the inputs as strip() gives them.",
+                        "description": "The bank, branch and account of the result: the three-digit code (null when not shaped like one) and the inputs as strip() gives them.",
                         "properties": {
                             "bank": { "type": ["string", "null"], "pattern": "^[0-9]{3}$" },
-                            "agencia": { "type": "string" },
-                            "conta": { "type": "string" }
+                            "branch": { "type": "string" },
+                            "account": { "type": "string" }
                         }
                     },
                     "formatted": { "$ref": "#/$defs/pair" }

@@ -1,13 +1,13 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://github.com/capibr/spec/schema/telefone.schema.json",
-    "title": "Test cases for the telefone package",
+    "$id": "https://github.com/capibr/spec/schema/phone.schema.json",
+    "title": "Test cases for the phone package",
     "type": "object",
     "required": ["document", "description", "cases"],
     "additionalProperties": false,
     "properties": {
         "$schema": { "type": "string" },
-        "document": { "const": "telefone" },
+        "document": { "const": "phone" },
         "description": { "type": "string", "minLength": 1 },
         "cases": {
             "type": "array",

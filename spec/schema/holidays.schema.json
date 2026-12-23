@@ -1,7 +1,7 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://github.com/capibr/spec/schema/feriados.schema.json",
-    "title": "Test cases for @capibr/feriados and capibr/feriados",
+    "$id": "https://github.com/capibr/spec/schema/holidays.schema.json",
+    "title": "Test cases for @capibr/holidays and capibr/holidays",
     "description": "Each case calls one function with named arguments and pins either its result (expected) or an exception (error: true).",
     "type": "object",
     "required": ["document", "description", "cases"],
@@ -22,7 +22,7 @@
     },
     "properties": {
         "$schema": { "type": "string" },
-        "document": { "const": "feriados" },
+        "document": { "const": "holidays" },
         "description": { "type": "string", "minLength": 1 },
         "cases": {
             "type": "array",

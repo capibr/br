@@ -132,7 +132,7 @@ final class Cnpj extends AbstractValidatableDocument
     protected function extractMeta(string $normalized): DocumentMeta
     {
         return new DocumentMeta(
-            isMatriz: substr($normalized, 8, 4) === '0001',
+            isHeadOffice: substr($normalized, 8, 4) === '0001',
             isAlphanumeric: preg_match('/[A-Z]/', $normalized) === 1,
         );
     }

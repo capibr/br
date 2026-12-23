@@ -30,7 +30,7 @@
             "calls": [{}]
         },
         {
-            "name": "placa",
+            "name": "licensePlate",
             "calls": [
                 {},
                 { "formatted": true },
@@ -55,7 +55,7 @@
             "calls": [{}, { "formatted": true }]
         },
         {
-            "name": "telefone",
+            "name": "phone",
             "calls": [
                 {},
                 { "formatted": true },
@@ -67,7 +67,7 @@
         },
         {
             "name": "boleto",
-            "calls": [{}, { "formatted": true }, { "type": "arrecadacao" }]
+            "calls": [{}, { "formatted": true }, { "type": "collection" }]
         },
         {
             "name": "pixKey",
@@ -90,7 +90,7 @@
             ]
         },
         {
-            "name": "contaBancaria",
+            "name": "bankAccount",
             "calls": [
                 {},
                 { "formatted": true },
@@ -99,7 +99,7 @@
             ]
         },
         {
-            "name": "pessoa",
+            "name": "person",
             "calls": [
                 {},
                 {
@@ -112,11 +112,11 @@
             ]
         },
         {
-            "name": "empresa",
+            "name": "company",
             "calls": [{}, { "uf": "SP", "formatted": true }, { "alphanumeric": true }]
         },
         {
-            "name": "veiculo",
+            "name": "vehicle",
             "calls": [{}, { "oldPlate": true, "formatted": true }]
         }
     ]

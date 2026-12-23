@@ -52,8 +52,8 @@ function diasUteisRun(string $function, array $a): mixed
 $spec = json_decode((string) file_get_contents(diasUteisSpecPath(__DIR__, 'business-days.json')), true, 512, JSON_THROW_ON_ERROR);
 
 describe('Parity: spec/business-days.json, same answers in PHP and TypeScript', function () use ($spec) {
-    it('is the dias-uteis spec', function () use ($spec) {
-        expect($spec['document'])->toBe('dias-uteis')
+    it('is the business-days spec', function () use ($spec) {
+        expect($spec['document'])->toBe('business-days')
             ->and(count($spec['cases']))->toBeGreaterThanOrEqual(30);
     });
 

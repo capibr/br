@@ -9,8 +9,7 @@ from typing import TypeVar
 
 from capibr import cep as cep_package
 from capibr import cpf as cpf_package
-from capibr import telefone as telefone_package
-from capibr.payment_card import CardBrand, Cartao
+from capibr import phone as telefone_package
 from capibr.cnh import Cnh
 from capibr.cnpj import Cnpj
 from capibr.cns import Cns
@@ -40,12 +39,13 @@ from capibr.fake_data._tables import (
     UFS,
 )
 from capibr.ie import Ie
+from capibr.license_plate import Placa
+from capibr.payment_card import CardBrand, Cartao
+from capibr.phone import Telefone
 from capibr.pis import Pis
 from capibr.pix import Pix
-from capibr.license_plate import Placa
 from capibr.renavam import Renavam
 from capibr.rg import Rg
-from capibr.phone import Telefone
 from capibr.titulo_eleitor import TituloEleitor
 
 _T = TypeVar("_T")
@@ -264,7 +264,7 @@ def _resolve_uf(uf: object) -> str:
     # Maiúsculas só em ASCII, como faz o strtoupper() do PHP.
     value = uf.translate(ASCII_UPPER) if isinstance(uf, str) else str(uf)
     if value not in UFS:
-        raise ValidationError("gerador", ReasonCode.UNKNOWN_UF, value)
+        raise ValidationError("fake-data", ReasonCode.UNKNOWN_UF, value)
     return value
 
 

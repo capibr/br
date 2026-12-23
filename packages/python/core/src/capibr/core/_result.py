@@ -29,7 +29,7 @@ class DocumentMeta:
     key_type: str | None = None
     """Tipo da chave PIX: 'cpf', 'cnpj', 'email', 'phone' ou 'evp'."""
 
-    is_matriz: bool | None = None
+    is_head_office: bool | None = None
     """CNPJ: se é a matriz, e não uma filial."""
 
     is_alphanumeric: bool | None = None
@@ -45,7 +45,7 @@ class DocumentMeta:
             "type": self.type,
             "brand": self.brand,
             "keyType": self.key_type,
-            "isMatriz": self.is_matriz,
+            "isHeadOffice": self.is_head_office,
             "isAlphanumeric": self.is_alphanumeric,
             "pattern": self.pattern,
         }

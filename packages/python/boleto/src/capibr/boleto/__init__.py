@@ -33,7 +33,7 @@ def strip(value: str) -> str:
     return Boleto(value).strip()
 
 
-def generate(boleto_type: BoletoType = "bancario", *, formatted: bool = False) -> str:
+def generate(boleto_type: BoletoType = "bank", *, formatted: bool = False) -> str:
     """Gera um boleto válido e devolve a sua linha digitável (bancário por padrão)."""
     return Boleto.generate(boleto_type, formatted=formatted)
 
@@ -48,9 +48,9 @@ def to_barcode(value: str) -> str | None:
     return Boleto(value).to_barcode()
 
 
-def to_linha_digitavel(value: str) -> str | None:
+def to_digitable_line(value: str) -> str | None:
     """A linha digitável (só os dígitos) de um boleto válido, ou None."""
-    return Boleto(value).to_linha_digitavel()
+    return Boleto(value).to_digitable_line()
 
 
 __all__ = [
@@ -68,6 +68,6 @@ __all__ = [
     "parse",
     "strip",
     "to_barcode",
-    "to_linha_digitavel",
+    "to_digitable_line",
     "validate",
 ]

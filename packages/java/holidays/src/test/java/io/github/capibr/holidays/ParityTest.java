@@ -77,7 +77,7 @@ class ParityTest {
     @Test
     void isTheFeriadosSpec() throws IOException {
         JsonObject spec = spec();
-        assertEquals("feriados", spec.get("document").getAsString());
+        assertEquals("holidays", spec.get("document").getAsString());
         assertTrue(spec.getAsJsonArray("cases").size() >= 30);
     }
 

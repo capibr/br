@@ -47,8 +47,8 @@ function telefoneSpecPath(string $start, string $file): string
 $spec = json_decode((string) file_get_contents(telefoneSpecPath(__DIR__, 'phone.json')), true, 512, JSON_THROW_ON_ERROR);
 
 describe('Parity: spec/phone.json, same answers in PHP and TypeScript', function () use ($spec) {
-    it('is the telefone spec', function () use ($spec) {
-        expect($spec['document'])->toBe('telefone')
+    it('is the phone spec', function () use ($spec) {
+        expect($spec['document'])->toBe('phone')
             ->and($spec['cases'])->not->toBeEmpty();
     });
 

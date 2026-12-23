@@ -73,7 +73,7 @@ class ParityTest {
     @Test
     void isTheDiasUteisSpec() throws IOException {
         JsonObject spec = spec();
-        assertEquals("dias-uteis", spec.get("document").getAsString());
+        assertEquals("business-days", spec.get("document").getAsString());
         assertTrue(spec.getAsJsonArray("cases").size() >= 30);
     }
 

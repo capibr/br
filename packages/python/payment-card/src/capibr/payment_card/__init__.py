@@ -3,7 +3,6 @@
 A versão Python de ``@capibr/payment-card`` (TypeScript) e ``capibr/payment-card`` (PHP).
 """
 
-from capibr.payment_card._payment_card import CardBrand, Cartao
 from capibr.core import (
     DocumentMeta,
     ReasonCode,
@@ -11,6 +10,7 @@ from capibr.core import (
     ValidationException,
     ValidationResult,
 )
+from capibr.payment_card._payment_card import CardBrand, Cartao
 
 
 def is_valid(value: str) -> bool:

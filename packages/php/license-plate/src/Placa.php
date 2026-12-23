@@ -91,7 +91,7 @@ final class Placa extends AbstractValidatableDocument
 
     protected function documentName(): string
     {
-        return 'placa';
+        return 'license-plate';
     }
 
     /**

@@ -130,7 +130,7 @@ final class Cartao extends AbstractValidatableDocument
 
     protected function documentName(): string
     {
-        return 'cartao';
+        return 'payment-card';
     }
 
     protected function doValidate(): ?ReasonCode

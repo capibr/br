@@ -77,7 +77,7 @@ class PixCopiaEColaInfo:
     url: str | None
     """Campo 26-25, a URL do payload sem o protocolo, ou None."""
 
-    info_adicional: str | None
+    additional_info: str | None
     """Campo 26-02, o texto livre para quem paga, ou None."""
 
     fss: str | None
@@ -118,7 +118,7 @@ class PixCopiaEColaInfo:
             "key": self.key,
             "keyType": self.key_type,
             "url": self.url,
-            "infoAdicional": self.info_adicional,
+            "additionalInfo": self.additional_info,
             "fss": self.fss,
             "merchantCategoryCode": self.merchant_category_code,
             "transactionCurrency": self.transaction_currency,
@@ -160,7 +160,7 @@ class PixCopiaECola(AbstractValidatableDocument):
         *,
         amount_in_cents: int | None = None,
         txid: str = "***",
-        info_adicional: str | None = None,
+        additional_info: str | None = None,
         postal_code: str | None = None,
         merchant_category_code: str = "0000",
         unique: bool = False,
@@ -182,7 +182,7 @@ class PixCopiaECola(AbstractValidatableDocument):
         mai = (
             _tlv("00", GUI)
             + _tlv("01", key)
-            + ("" if info_adicional is None else _tlv("02", info_adicional))
+            + ("" if additional_info is None else _tlv("02", additional_info))
         )
         payload = (
             _tlv("00", "01")
@@ -242,7 +242,7 @@ class PixCopiaECola(AbstractValidatableDocument):
             return ReasonCode.INVALID_FORMAT
         root, mai, additional = parsed
 
-        # Os limites do manual para a chave (77), o infoAdicional (72) e a URL (77) não
+        # Os limites do manual para a chave (77), o additionalInfo (72) e a URL (77) não
         # precisam de verificação própria: são o que o template de 99 caracteres deixa ao
         # lado do GUI de 14 caracteres.
         if (
@@ -297,7 +297,7 @@ class PixCopiaECola(AbstractValidatableDocument):
             key=key,
             key_type=None if key is None else _key_type(key),
             url=mai.get("25"),
-            info_adicional=mai.get("02"),
+            additional_info=mai.get("02"),
             fss=mai.get("03"),
             merchant_category_code=root["52"],
             transaction_currency=root["53"],

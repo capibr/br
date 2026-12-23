@@ -141,7 +141,7 @@ describe(Cpf.name, () => {
             type: null,
             brand: null,
             keyType: null,
-            isMatriz: null,
+            isHeadOffice: null,
             isAlphanumeric: null,
             pattern: null,
         });

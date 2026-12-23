@@ -43,7 +43,7 @@ const spec = JSON.parse(readFileSync(findSpec(here, 'license-plate.json'), 'utf-
 
 describe('Parity: spec/license-plate.json, same answers in every language', () => {
     it('is the plate spec', () => {
-        expect(spec.document).toBe('placa');
+        expect(spec.document).toBe('license-plate');
         expect(spec.cases.length).toBeGreaterThan(0);
     });
 

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-use Capibr\PaymentCard\Cartao;
 use Capibr\Core\Contracts\DocumentMeta;
 use Capibr\Core\Contracts\ReasonCode;
 use Capibr\Core\Exceptions\ValidationException;
+use Capibr\PaymentCard\Cartao;
 
 /**
  * Acrescenta o dígito verificador do Luhn a $body. Escrito sem depender do validador,
@@ -95,7 +95,7 @@ describe(Cartao::class, function () {
 
     it('validateOrFail() throws with the cartao document prefix', function () {
         expect(fn () => (new Cartao('4111111111111112'))->validateOrFail())
-            ->toThrow(ValidationException::class, 'cartao: bad_check_digit');
+            ->toThrow(ValidationException::class, 'payment-card: bad_check_digit');
     });
 
     it('validateOrFail() returns void when valid and carries the context when not', function () {
@@ -104,7 +104,7 @@ describe(Cartao::class, function () {
             (new Cartao('4111 1111 1111 1112'))->validateOrFail();
             $this->fail('expected a ValidationException');
         } catch (ValidationException $e) {
-            expect($e->document)->toBe('cartao')
+            expect($e->document)->toBe('payment-card')
                 ->and($e->reason)->toBe(ReasonCode::BadCheckDigit)
                 ->and($e->normalized)->toBe('4111111111111112');
         }

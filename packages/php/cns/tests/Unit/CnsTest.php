@@ -101,7 +101,7 @@ describe(Cns::class, function () {
             ->and($meta?->uf)->toBeNull()
             ->and($meta?->brand)->toBeNull()
             ->and($meta?->keyType)->toBeNull()
-            ->and($meta?->isMatriz)->toBeNull()
+            ->and($meta?->isHeadOffice)->toBeNull()
             ->and($meta?->isAlphanumeric)->toBeNull()
             ->and($meta?->pattern)->toBeNull();
 

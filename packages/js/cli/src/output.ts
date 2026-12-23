@@ -26,7 +26,7 @@ export function metaText(meta: DocumentMeta | null): string {
     if (meta.type !== null) parts.push(`tipo ${meta.type}`);
     if (meta.brand !== null) parts.push(`bandeira ${meta.brand}`);
     if (meta.keyType !== null) parts.push(`chave ${meta.keyType}`);
-    if (meta.isMatriz !== null) parts.push(meta.isMatriz ? 'matriz' : 'filial');
+    if (meta.isHeadOffice !== null) parts.push(meta.isHeadOffice ? 'matriz' : 'filial');
     if (meta.isAlphanumeric !== null) parts.push(meta.isAlphanumeric ? 'alfanumérico' : 'numérico');
     if (meta.pattern !== null) parts.push(`padrão ${meta.pattern}`);
     return parts.join(', ');

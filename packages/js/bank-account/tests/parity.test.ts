@@ -6,13 +6,23 @@ import { format, strip, supportedBanks, validate } from '../src/index.js';
 
 interface SpecCase {
     bank: string | number;
-    agencia: string;
-    conta: string;
+    branch: string;
+    account: string;
     valid: boolean;
     reason?: string;
     field?: string;
-    normalized: { bank: string | null; agencia: string; conta: string };
-    formatted: { agencia: string; conta: string };
+    normalized: { bank: string | null; branch: string; account: string };
+    formatted: { branch: string; account: string };
+}
+
+/** Os nomes do spec (branch, account) para os da API (agencia, conta), até a API ser renomeada. */
+const FIELDS: Readonly<Record<string, string>> = { agencia: 'branch', conta: 'account' };
+
+function inSpecTerms<T extends { agencia: string; conta: string }>(value: T) {
+    const { agencia, conta, ...rest } = value;
+    const field =
+        'field' in rest && typeof rest.field === 'string' ? FIELDS[rest.field] : undefined;
+    return { ...rest, ...(field === undefined ? {} : { field }), branch: agencia, account: conta };
 }
 
 /**
@@ -42,8 +52,8 @@ const spec = JSON.parse(readFileSync(findSpec(here, 'bank-account.json'), 'utf-8
 };
 
 describe('Parity: spec/bank-account.json, same answers in every language', () => {
-    it('is the conta-bancaria spec', () => {
-        expect(spec.document).toBe('conta-bancaria');
+    it('is the bank-account spec', () => {
+        expect(spec.document).toBe('bank-account');
         expect(spec.cases.length).toBeGreaterThan(0);
     });
 
@@ -52,17 +62,17 @@ describe('Parity: spec/bank-account.json, same answers in every language', () =>
     });
 
     for (const [i, c] of spec.cases.entries()) {
-        const label = `${JSON.stringify(c.bank)} ${JSON.stringify(c.agencia)} ${JSON.stringify(c.conta)}`;
+        const label = `${JSON.stringify(c.bank)} ${JSON.stringify(c.branch)} ${JSON.stringify(c.account)}`;
         it(`case ${i} ${c.valid ? 'accepts' : 'rejects'} ${label}`, () => {
-            expect(validate(c.bank, c.agencia, c.conta)).toEqual({
+            expect(inSpecTerms(validate(c.bank, c.branch, c.account))).toEqual({
                 valid: c.valid,
                 reason: c.reason ?? null,
                 field: c.field ?? null,
                 ...c.normalized,
             });
-            expect(strip(c.agencia)).toBe(c.normalized.agencia);
-            expect(strip(c.conta)).toBe(c.normalized.conta);
-            expect(format(c.bank, c.agencia, c.conta)).toEqual(c.formatted);
+            expect(strip(c.branch)).toBe(c.normalized.branch);
+            expect(strip(c.account)).toBe(c.normalized.account);
+            expect(inSpecTerms(format(c.bank, c.branch, c.account))).toEqual(c.formatted);
         });
     }
 });

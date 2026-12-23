@@ -46,7 +46,7 @@ $spec = json_decode((string) file_get_contents(placaSpecPath(__DIR__, 'license-p
 
 describe('Parity: spec/license-plate.json, same answers in PHP and TypeScript', function () use ($spec) {
     it('is the plate spec', function () use ($spec) {
-        expect($spec['document'])->toBe('placa')
+        expect($spec['document'])->toBe('license-plate')
             ->and($spec['cases'])->not->toBeEmpty();
     });
 

@@ -119,7 +119,7 @@ describe('Telefone::generate()', function () {
             Telefone::generate('mobile', '20');
             $this->fail('no exception');
         } catch (ValidationException $e) {
-            expect($e->document)->toBe('telefone')
+            expect($e->document)->toBe('phone')
                 ->and($e->reason)->toBe(ReasonCode::UnknownUf)
                 ->and($e->normalized)->toBe('20');
         }

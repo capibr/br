@@ -4,25 +4,25 @@ declare(strict_types=1);
 
 namespace Capibr\FakerProvider\Tests;
 
+use Capibr\BankAccount\ContaBancaria;
 use Capibr\Boleto\Boleto;
 use Capibr\Cep\Cep;
 use Capibr\ChaveNfe\ChaveNfe;
 use Capibr\Cnh\Cnh;
 use Capibr\Cnpj\Cnpj;
 use Capibr\Cns\Cns;
-use Capibr\BankAccount\ContaBancaria;
 use Capibr\Cpf\Cpf;
 use Capibr\FakeData\Empresa;
 use Capibr\FakeData\Pessoa;
 use Capibr\FakeData\Veiculo;
 use Capibr\Ie\Ie;
 use Capibr\Ie\StateEnum;
+use Capibr\LicensePlate\Placa;
+use Capibr\Phone\Telefone;
 use Capibr\Pis\Pis;
 use Capibr\Pix\Pix;
-use Capibr\LicensePlate\Placa;
 use Capibr\Renavam\Renavam;
 use Capibr\Rg\Rg;
-use Capibr\Phone\Telefone;
 use Capibr\TituloEleitor\TituloEleitor;
 
 /**
@@ -64,7 +64,7 @@ final class Validators
             'telefone' => Telefone::isValidValue($value)
                 && Telefone::infoValue($value)?->type === ($options['type'] ?? 'mobile')
                 && (!isset($options['ddd']) || Telefone::infoValue($value)?->ddd === $options['ddd']),
-            'boleto' => Boleto::validateValue($value)->meta?->type === ($options['type'] ?? 'bancario')
+            'boleto' => Boleto::validateValue($value)->meta?->type === ($options['type'] ?? 'bank')
                 && self::masked($value) === $formatted,
             'pixKey' => Pix::validateValue($value)->meta?->keyType === ($options['type'] ?? 'evp'),
             'chaveNfe' => ChaveNfe::parseValue($value)?->model === ($options['model'] ?? '55')

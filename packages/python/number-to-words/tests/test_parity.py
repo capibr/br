@@ -1,4 +1,7 @@
-"""Paridade: spec/number-to-words.json, lido por toda linguagem. Casos novos ou mudados só nesse JSON."""
+"""Paridade: spec/number-to-words.json, lido por toda linguagem.
+
+Casos novos ou mudados só nesse JSON.
+"""
 
 from __future__ import annotations
 
@@ -8,7 +11,7 @@ from typing import Any
 
 import pytest
 
-from capibr import extenso
+from capibr import number_to_words
 
 
 def find_spec(start: Path, file: str) -> Path:
@@ -26,20 +29,24 @@ SPEC: dict[str, Any] = json.loads(
 CASES: list[dict[str, Any]] = SPEC["cases"]
 
 
+# Os nomes do spec para os argumentos que a API ainda chama em português.
+ARGS = {"feminine": "feminino", "alternateFourteen": "quatorze"}
+
+
 def run(case: dict[str, Any]) -> str:
-    args = dict(case["args"])
-    value = args.pop("value")
+    args = {ARGS[name]: value for name, value in case["args"].items() if name != "value"}
+    value = case["args"]["value"]
     function = case["function"]
-    if function == "numero":
-        return extenso.numero(value, **args)
-    if function == "moeda":
-        return extenso.moeda(value, **args)
+    if function == "cardinal":
+        return number_to_words.numero(value, **args)
+    if function == "currency":
+        return number_to_words.moeda(value, **args)
     assert function == "ordinal"
-    return extenso.ordinal(value, **args)
+    return number_to_words.ordinal(value, **args)
 
 
 def test_is_the_extenso_spec() -> None:
-    assert SPEC["document"] == "extenso"
+    assert SPEC["document"] == "number-to-words"
     assert len(CASES) >= 30
 
 

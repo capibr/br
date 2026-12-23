@@ -5,7 +5,7 @@ from typing import Any, cast
 
 import pytest
 
-from capibr import dias_uteis
+from capibr import business_days
 from capibr.business_days import (
     add_business_days,
     business_days_between,
@@ -146,7 +146,7 @@ def test_parses_dates() -> None:
 
 
 def test_exports() -> None:
-    assert sorted(dias_uteis.__all__) == [
+    assert sorted(business_days.__all__) == [
         "add_business_days",
         "business_days_between",
         "is_business_day",

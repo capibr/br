@@ -68,8 +68,8 @@ function run(c: SpecCase): unknown {
 }
 
 describe('Parity: spec/business-days.json, same answers in every language', () => {
-    it('is the dias-uteis spec', () => {
-        expect(spec.document).toBe('dias-uteis');
+    it('is the business-days spec', () => {
+        expect(spec.document).toBe('business-days');
         expect(spec.cases.length).toBeGreaterThanOrEqual(30);
     });
 

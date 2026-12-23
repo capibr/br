@@ -222,7 +222,7 @@ describe('lists and exceptions', () => {
             expect.unreachable();
         } catch (e) {
             expect(e).toBeInstanceOf(ValidationException);
-            expect((e as ValidationException).document).toBe('telefone');
+            expect((e as ValidationException).document).toBe('phone');
             expect((e as ValidationException).reason).toBe('unknown_uf');
         }
     });
@@ -311,7 +311,7 @@ describe('generate()', () => {
             expect.unreachable();
         } catch (e) {
             expect(e).toBeInstanceOf(ValidationException);
-            expect((e as ValidationException).document).toBe('telefone');
+            expect((e as ValidationException).document).toBe('phone');
             expect((e as ValidationException).reason).toBe('unknown_uf');
             expect((e as ValidationException).normalized).toBe('20');
         }

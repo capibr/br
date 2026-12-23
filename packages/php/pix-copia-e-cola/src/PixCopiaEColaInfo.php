@@ -27,7 +27,7 @@ final readonly class PixCopiaEColaInfo
         /** Campo 26-25, a URL do payload sem o protocolo, ou null. */
         public ?string $url,
         /** Campo 26-02, o texto livre para o pagador, ou null. */
-        public ?string $infoAdicional,
+        public ?string $additionalInfo,
         /** Campo 26-03, o ISPB do facilitador de saque (Pix Saque), ou null. */
         public ?string $fss,
         /** Campo 52, Merchant Category Code ('0000' quando não informado). */
@@ -60,7 +60,7 @@ final readonly class PixCopiaEColaInfo
      *     key: ?string,
      *     keyType: ?string,
      *     url: ?string,
-     *     infoAdicional: ?string,
+     *     additionalInfo: ?string,
      *     fss: ?string,
      *     merchantCategoryCode: string,
      *     transactionCurrency: string,
@@ -81,7 +81,7 @@ final readonly class PixCopiaEColaInfo
             'key' => $this->key,
             'keyType' => $this->keyType,
             'url' => $this->url,
-            'infoAdicional' => $this->infoAdicional,
+            'additionalInfo' => $this->additionalInfo,
             'fss' => $this->fss,
             'merchantCategoryCode' => $this->merchantCategoryCode,
             'transactionCurrency' => $this->transactionCurrency,

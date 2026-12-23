@@ -103,17 +103,17 @@ def test_counts_the_length_in_utf8_bytes() -> None:
 
 def test_rich_result_with_the_cnpj_metadata() -> None:
     assert Cnpj("84.773.274/0001-03").validate() == ValidationResult(
-        True, None, "84773274000103", DocumentMeta(is_matriz=True, is_alphanumeric=False)
+        True, None, "84773274000103", DocumentMeta(is_head_office=True, is_alphanumeric=False)
     )
     assert Cnpj("12.abc.345/01de-35").validate() == ValidationResult(
-        True, None, "12ABC34501DE35", DocumentMeta(is_matriz=False, is_alphanumeric=True)
+        True, None, "12ABC34501DE35", DocumentMeta(is_head_office=False, is_alphanumeric=True)
     )
 
 
-def test_is_matriz_only_for_the_order_number_0001() -> None:
+def test_is_head_office_only_for_the_order_number_0001() -> None:
     def matriz(value: str) -> bool | None:
         meta = Cnpj(value).validate().meta
-        return None if meta is None else meta.is_matriz
+        return None if meta is None else meta.is_head_office
 
     assert matriz("84773274000103") is True
     assert matriz("12ABC34501DE35") is False
@@ -220,7 +220,7 @@ def test_answers_a_1_mb_input_in_linear_time() -> None:
 
 def test_module_functions() -> None:
     assert cnpj.validate("12.ABC.345/01DE-35") == ValidationResult(
-        True, None, "12ABC34501DE35", DocumentMeta(is_matriz=False, is_alphanumeric=True)
+        True, None, "12ABC34501DE35", DocumentMeta(is_head_office=False, is_alphanumeric=True)
     )
     assert cnpj.validate("11.111.111/1111-11").reason is ReasonCode.KNOWN_INVALID
     assert cnpj.is_valid("84.773.274/0001-03") is True

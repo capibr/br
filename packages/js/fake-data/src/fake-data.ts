@@ -67,7 +67,7 @@ function resolveUf(uf: unknown): string {
     const value =
         typeof uf === 'string' ? uf.replace(/[a-z]/g, (c) => c.toUpperCase()) : String(uf);
     if (!UFS.includes(value)) {
-        throw new ValidationException('gerador', ReasonCode.UnknownUf, value);
+        throw new ValidationException('fake-data', ReasonCode.UnknownUf, value);
     }
     return value;
 }
@@ -268,7 +268,7 @@ export function veiculo(options: VeiculoOptions = {}): Veiculo {
     const formatted = options.formatted === true;
 
     return seeded(options.seed, () => ({
-        placa: Placa.generate(formatted, options.oldPlate === true),
+        licensePlate: Placa.generate(formatted, options.oldPlate === true),
         renavam: Renavam.generate(),
         modelYear: randomInt(year - 20, year + 1),
     }));

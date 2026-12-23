@@ -24,7 +24,10 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-/** Paridade: spec/number-to-words.json, lido por toda linguagem. Inclua ou altere casos só nesse JSON. */
+/**
+ * Paridade: spec/number-to-words.json, lido por toda linguagem. Inclua ou altere casos só nesse
+ * JSON.
+ */
 class ParityTest {
     private static final Gson GSON = new GsonBuilder().serializeNulls().create();
 
@@ -52,23 +55,24 @@ class ParityTest {
         JsonObject args = c.getAsJsonObject("args");
         JsonPrimitive value = args.getAsJsonPrimitive("value");
         String function = c.get("function").getAsString();
-        if (function.equals("numero")) {
+        if (function.equals("cardinal")) {
             NumeroOptions options =
                     NumeroOptions.defaults()
-                            .withFeminino(flag(args, "feminino"))
-                            .withQuatorze(flag(args, "quatorze"));
+                            .withFeminino(flag(args, "feminine"))
+                            .withQuatorze(flag(args, "alternateFourteen"));
             return value.isNumber()
                     ? Extenso.numero(value.getAsLong(), options)
                     : Extenso.numero(value.getAsString(), options);
         }
-        if (function.equals("moeda")) {
-            MoedaOptions options = MoedaOptions.defaults().withQuatorze(flag(args, "quatorze"));
+        if (function.equals("currency")) {
+            MoedaOptions options =
+                    MoedaOptions.defaults().withQuatorze(flag(args, "alternateFourteen"));
             return value.isNumber()
                     ? Extenso.moeda(value.getAsLong(), options)
                     : Extenso.moeda(value.getAsString(), options);
         }
         assertEquals("ordinal", function);
-        OrdinalOptions options = OrdinalOptions.defaults().withFeminino(flag(args, "feminino"));
+        OrdinalOptions options = OrdinalOptions.defaults().withFeminino(flag(args, "feminine"));
         return value.isNumber()
                 ? Extenso.ordinal(value.getAsLong(), options)
                 : Extenso.ordinal(value.getAsString(), options);
@@ -77,7 +81,7 @@ class ParityTest {
     @Test
     void isTheExtensoSpec() throws IOException {
         JsonObject spec = spec();
-        assertEquals("extenso", spec.get("document").getAsString());
+        assertEquals("number-to-words", spec.get("document").getAsString());
         assertTrue(spec.getAsJsonArray("cases").size() >= 30);
     }
 

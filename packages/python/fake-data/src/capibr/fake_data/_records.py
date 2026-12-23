@@ -127,7 +127,7 @@ class Veiculo:
 
     def to_dict(self) -> dict[str, str | int]:
         """Os campos como dados simples, no formato do objeto TypeScript."""
-        return {"placa": self.placa, "renavam": self.renavam, "modelYear": self.model_year}
+        return {"licensePlate": self.placa, "renavam": self.renavam, "modelYear": self.model_year}
 
 
 @dataclass(frozen=True)

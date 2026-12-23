@@ -40,6 +40,20 @@ const br = capibr(faker);
 
 type Method = (options: Options) => unknown;
 
+/** Os nomes do spec para os métodos de capibr() que ainda têm nome em português. */
+const API_NAMES: Readonly<Record<string, string>> = {
+    licensePlate: 'placa',
+    phone: 'telefone',
+    bankAccount: 'contaBancaria',
+    person: 'pessoa',
+    company: 'empresa',
+    vehicle: 'veiculo',
+};
+
+function apiName(name: string): string {
+    return API_NAMES[name] ?? name;
+}
+
 describe('spec/faker.json', () => {
     it('is the faker spec', () => {
         expect(spec.document).toBe('faker');
@@ -47,14 +61,17 @@ describe('spec/faker.json', () => {
     });
 
     it('lists exactly the methods of capibr()', () => {
-        expect(spec.methods.map((m) => m.name).sort()).toEqual(Object.keys(br).sort());
+        expect(spec.methods.map((m) => apiName(m.name)).sort()).toEqual(Object.keys(br).sort());
         expect(Object.keys(VALIDATORS).sort()).toEqual(Object.keys(br).sort());
     });
 
     describe.each(spec.methods)('$name', ({ name, calls }) => {
         it.each(calls)('gives values its validator accepts, over every seed: %j', (options) => {
-            const method = br[name as keyof CapibrFaker] as Method;
-            const check = VALIDATORS[name] as (value: unknown, options: Options) => boolean;
+            const method = br[apiName(name) as keyof CapibrFaker] as Method;
+            const check = VALIDATORS[apiName(name)] as (
+                value: unknown,
+                options: Options,
+            ) => boolean;
             for (let seed = 0; seed < spec.seeds; seed++) {
                 faker.seed(seed);
                 const value = method(options);

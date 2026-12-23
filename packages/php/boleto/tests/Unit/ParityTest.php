@@ -80,7 +80,7 @@ describe('Parity: spec/boleto.json, same answers in PHP and TypeScript', functio
                 $details = $case['details'];
                 expect(Boleto::parseValue($case['input'])?->toArray())->toBe($details)
                     ->and(Boleto::toBarcodeValue($case['input']))->toBe($details['barcode'] ?? null)
-                    ->and(Boleto::toLinhaDigitavelValue($case['input']))->toBe($details['linhaDigitavel'] ?? null);
+                    ->and(Boleto::toDigitableLineValue($case['input']))->toBe($details['digitableLine'] ?? null);
             }
         });
     }

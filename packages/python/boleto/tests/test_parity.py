@@ -25,7 +25,7 @@ SPEC: dict[str, Any] = json.loads(
 )
 CASES: list[dict[str, Any]] = SPEC["cases"]
 NULL_META = dict.fromkeys(
-    ("uf", "type", "brand", "keyType", "isMatriz", "isAlphanumeric", "pattern")
+    ("uf", "type", "brand", "keyType", "isHeadOffice", "isAlphanumeric", "pattern")
 )
 
 
@@ -61,6 +61,6 @@ def test_case(case: dict[str, Any]) -> None:
         info = boleto.parse(case["input"])
         assert (None if info is None else info.to_dict()) == details
         assert boleto.to_barcode(case["input"]) == (None if details is None else details["barcode"])
-        assert boleto.to_linha_digitavel(case["input"]) == (
-            None if details is None else details["linhaDigitavel"]
+        assert boleto.to_digitable_line(case["input"]) == (
+            None if details is None else details["digitableLine"]
         )

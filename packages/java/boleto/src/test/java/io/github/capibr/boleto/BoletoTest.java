@@ -57,17 +57,14 @@ class BoletoTest {
     void reportsTheFamilyInMeta() {
         assertEquals(
                 new ValidationResult(
-                        true,
-                        null,
-                        SANTANDER_LINE,
-                        DocumentMeta.builder().type("bancario").build()),
+                        true, null, SANTANDER_LINE, DocumentMeta.builder().type("bank").build()),
                 Boleto.validate(SANTANDER_LINE));
-        assertEquals("bancario", Boleto.validate(SANTANDER_BARCODE).meta().type());
+        assertEquals("bank", Boleto.validate(SANTANDER_BARCODE).meta().type());
         assertEquals(
-                "arrecadacao",
-                Boleto.validate(Boleto.generate(BoletoType.ARRECADACAO)).meta().type());
+                "collection",
+                Boleto.validate(Boleto.generate(BoletoType.COLLECTION)).meta().type());
         assertEquals(
-                "arrecadacao",
+                "collection",
                 Boleto.validate("86620000123456700010000000000000000000000000").meta().type());
     }
 
@@ -117,11 +114,11 @@ class BoletoTest {
     @Test
     void convertsBetweenTheBarcodeAndTheTypeableLine() {
         assertEquals(Optional.of(SANTANDER_BARCODE), Boleto.toBarcode(SANTANDER_LINE));
-        assertEquals(Optional.of(SANTANDER_LINE), Boleto.toLinhaDigitavel(SANTANDER_BARCODE));
-        assertEquals(Optional.of(SANTANDER_LINE), new Boleto(SANTANDER_LINE).toLinhaDigitavel());
+        assertEquals(Optional.of(SANTANDER_LINE), Boleto.toDigitableLine(SANTANDER_BARCODE));
+        assertEquals(Optional.of(SANTANDER_LINE), new Boleto(SANTANDER_LINE).toDigitableLine());
         assertEquals(Optional.of(SANTANDER_BARCODE), new Boleto(SANTANDER_LINE).toBarcode());
         assertEquals(Optional.empty(), Boleto.toBarcode("1"));
-        assertEquals(Optional.empty(), Boleto.toLinhaDigitavel("1"));
+        assertEquals(Optional.empty(), Boleto.toDigitableLine("1"));
         assertEquals(Optional.empty(), Boleto.parse("1"));
     }
 
@@ -130,7 +127,7 @@ class BoletoTest {
         BoletoInfo info = Boleto.parse(SANTANDER_LINE).orElseThrow();
         assertEquals(
                 new BoletoInfo(
-                        BoletoType.BANCARIO,
+                        BoletoType.BANK,
                         SANTANDER_BARCODE,
                         SANTANDER_LINE,
                         "033",
@@ -144,9 +141,9 @@ class BoletoTest {
                         "9028203356661245780020101"),
                 info);
         Map<String, Object> map = new LinkedHashMap<>();
-        map.put("type", "bancario");
+        map.put("type", "bank");
         map.put("barcode", SANTANDER_BARCODE);
-        map.put("linhaDigitavel", SANTANDER_LINE);
+        map.put("digitableLine", SANTANDER_LINE);
         map.put("bankCode", "033");
         map.put("currencyCode", "9");
         map.put("dueFactor", 2046);
@@ -190,7 +187,7 @@ class BoletoTest {
                 Boleto.parse("82820000009999901231234567890123456789012345").orElseThrow();
         assertEquals(
                 new BoletoInfo(
-                        BoletoType.ARRECADACAO,
+                        BoletoType.COLLECTION,
                         "82820000009999901231234567890123456789012345",
                         "828200000099999901231238456789012341567890123457",
                         null,
@@ -203,7 +200,7 @@ class BoletoTest {
                         8,
                         null),
                 info);
-        assertEquals("arrecadacao", info.toMap().get("type"));
+        assertEquals("collection", info.toMap().get("type"));
         // Os identificadores de valor 7 e 9 não trazem valor em reais.
         assertEquals(
                 null,
@@ -334,9 +331,9 @@ class BoletoTest {
 
     @Test
     void boletoTypeCodes() {
-        assertEquals("bancario", BoletoType.BANCARIO.code());
-        assertEquals("arrecadacao", BoletoType.ARRECADACAO.code());
-        assertEquals("bancario", BoletoType.BANCARIO.toString());
-        assertEquals("arrecadacao", BoletoType.ARRECADACAO.toString());
+        assertEquals("bank", BoletoType.BANK.code());
+        assertEquals("collection", BoletoType.COLLECTION.code());
+        assertEquals("bank", BoletoType.BANK.toString());
+        assertEquals("collection", BoletoType.COLLECTION.toString());
     }
 }

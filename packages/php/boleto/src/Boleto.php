@@ -31,7 +31,7 @@ use Capibr\Core\Support\Random;
  * | `Boleto::generate($type, $f)`       | `generate(type, f)`         |
  * | `Boleto::parseValue($v)`            | `parse(v)`                  |
  * | `Boleto::toBarcodeValue($v)`        | `toBarcode(v)`              |
- * | `Boleto::toLinhaDigitavelValue($v)` | `toLinhaDigitavel(v)`       |
+ * | `Boleto::toDigitableLineValue($v)` | `toDigitableLine(v)`       |
  *
  * @api
  */
@@ -95,27 +95,27 @@ final class Boleto extends AbstractValidatableDocument
     }
 
     /** A linha digitável (só dígitos) de um boleto válido, ou null. */
-    public static function toLinhaDigitavelValue(string $value): ?string
+    public static function toDigitableLineValue(string $value): ?string
     {
-        return (new self($value))->toLinhaDigitavel();
+        return (new self($value))->toDigitableLine();
     }
 
     /**
      * Gera um boleto válido e devolve a linha digitável dele.
      *
-     * @param string $type 'bancario' (47 dígitos, o padrão) ou 'arrecadacao' (48 dígitos).
+     * @param string $type 'bank' (47 dígitos, o padrão) ou 'collection' (48 dígitos).
      * @param bool $formatted Quando true, devolve a linha com os separadores.
      *
-     * @throws \InvalidArgumentException Quando $type não é 'bancario' nem 'arrecadacao'.
+     * @throws \InvalidArgumentException Quando $type não é 'bank' nem 'collection'.
      */
-    public static function generate(string $type = 'bancario', bool $formatted = false): string
+    public static function generate(string $type = 'bank', bool $formatted = false): string
     {
-        if ($type === 'bancario') {
+        if ($type === 'bank') {
             $bank = self::BANK_FIRST_DIGITS[Random::randomInt(0, strlen(self::BANK_FIRST_DIGITS) - 1)];
             $rest = Random::randomDigits(3, $bank) . '9';
             $tail = Random::randomInt(1000, 9999) . Random::randomDigits(35);
             $barcode = $rest . self::mod11Bancario($rest . $tail) . $tail;
-        } elseif ($type === 'arrecadacao') {
+        } elseif ($type === 'collection') {
             $head = '8'
                 . self::SEGMENT_CODES[Random::randomInt(0, strlen(self::SEGMENT_CODES) - 1)]
                 . self::VALUE_IDENTIFIERS[Random::randomInt(0, strlen(self::VALUE_IDENTIFIERS) - 1)];
@@ -146,9 +146,9 @@ final class Boleto extends AbstractValidatableDocument
             $identifier = (int) $barcode[2];
 
             return new BoletoInfo(
-                type: 'arrecadacao',
+                type: 'collection',
                 barcode: $barcode,
-                linhaDigitavel: $line,
+                digitableLine: $line,
                 bankCode: null,
                 currencyCode: null,
                 dueFactor: null,
@@ -164,9 +164,9 @@ final class Boleto extends AbstractValidatableDocument
         $dueFactor = (int) substr($barcode, 5, 4);
 
         return new BoletoInfo(
-            type: 'bancario',
+            type: 'bank',
             barcode: $barcode,
-            linhaDigitavel: $line,
+            digitableLine: $line,
             bankCode: substr($barcode, 0, 3),
             currencyCode: $barcode[3],
             dueFactor: $dueFactor,
@@ -190,9 +190,9 @@ final class Boleto extends AbstractValidatableDocument
     }
 
     /** A linha digitável (só dígitos), ou null quando o valor não é um boleto válido. */
-    public function toLinhaDigitavel(): ?string
+    public function toDigitableLine(): ?string
     {
-        return $this->parse()?->linhaDigitavel;
+        return $this->parse()?->digitableLine;
     }
 
     protected function documentName(): string
@@ -208,7 +208,7 @@ final class Boleto extends AbstractValidatableDocument
         if ($length !== 44 && $length !== 47 && $length !== 48) {
             return ReasonCode::WrongLength;
         }
-        if (self::typeOf($value) === 'arrecadacao') {
+        if (self::typeOf($value) === 'collection') {
             // Uma linha digitável de 47 dígitos é só bancária, e um código de banco nunca usa o 8
             // que identifica a arrecadação, então essa linha não vira código de barras.
             if (
@@ -267,11 +267,11 @@ final class Boleto extends AbstractValidatableDocument
      * A família do boleto: um valor que começa com 8 (o identificador de produto da
      * arrecadação na FEBRABAN) ou tem 48 dígitos é arrecadação; qualquer outro é bancário.
      *
-     * @return 'bancario'|'arrecadacao'
+     * @return 'bank'|'collection'
      */
     private static function typeOf(string $value): string
     {
-        return $value[0] === '8' || strlen($value) === 48 ? 'arrecadacao' : 'bancario';
+        return $value[0] === '8' || strlen($value) === 48 ? 'collection' : 'bank';
     }
 
     /**

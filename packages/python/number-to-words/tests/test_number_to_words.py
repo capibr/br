@@ -5,7 +5,7 @@ from typing import Any, cast
 
 import pytest
 
-from capibr import extenso
+from capibr import number_to_words
 from capibr.number_to_words import moeda, numero, ordinal
 from capibr.number_to_words._number_to_words import MAX_DIGITS, MAX_ORDINAL, MONEY, WHOLE
 from capibr.number_to_words._words import (
@@ -290,4 +290,4 @@ def test_ordinal_takes_strings_and_checks_the_range() -> None:
 
 
 def test_exports() -> None:
-    assert sorted(extenso.__all__) == ["moeda", "numero", "ordinal"]
+    assert sorted(number_to_words.__all__) == ["moeda", "numero", "ordinal"]

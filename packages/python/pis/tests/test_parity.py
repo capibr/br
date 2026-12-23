@@ -25,7 +25,7 @@ SPEC: dict[str, Any] = json.loads(
 )
 CASES: list[dict[str, Any]] = SPEC["cases"]
 NULL_META = dict.fromkeys(
-    ("uf", "type", "brand", "keyType", "isMatriz", "isAlphanumeric", "pattern")
+    ("uf", "type", "brand", "keyType", "isHeadOffice", "isAlphanumeric", "pattern")
 )
 
 

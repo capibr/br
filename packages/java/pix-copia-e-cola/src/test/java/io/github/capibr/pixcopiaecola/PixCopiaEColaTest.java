@@ -222,7 +222,7 @@ class PixCopiaEColaTest {
         map.put("key", KEY);
         map.put("keyType", "evp");
         map.put("url", null);
-        map.put("infoAdicional", null);
+        map.put("additionalInfo", null);
         map.put("fss", null);
         map.put("merchantCategoryCode", "0000");
         map.put("transactionCurrency", "986");
@@ -249,7 +249,7 @@ class PixCopiaEColaTest {
                 PixCopiaECola.build(
                         PixCopiaEColaOptions.of("52998224725", "José", "São Paulo")
                                 .withAmountInCents(1L)
-                                .withInfoAdicional("Pedido 42")
+                                .withAdditionalInfo("Pedido 42")
                                 .withPostalCode("01001000")
                                 .withMerchantCategoryCode("5812")
                                 .withTxid("ABC123")
@@ -257,7 +257,7 @@ class PixCopiaEColaTest {
         PixCopiaEColaInfo all = PixCopiaECola.parse(full).orElseThrow();
         assertEquals("12", all.pointOfInitiationMethod());
         assertEquals(PixKeyType.CPF, all.keyType());
-        assertEquals("Pedido 42", all.infoAdicional());
+        assertEquals("Pedido 42", all.additionalInfo());
         assertEquals("01001000", all.postalCode());
         assertEquals("5812", all.merchantCategoryCode());
         assertEquals("0.01", all.amount());
@@ -307,7 +307,7 @@ class PixCopiaEColaTest {
         assertEquals(STATIC, PixCopiaECola.build(base().withMerchantCategoryCode(null)));
         assertEquals(STATIC, PixCopiaECola.build(base().withMerchantCategoryCode("0000")));
         assertEquals(STATIC, PixCopiaECola.build(base().withAmountInCents(null)));
-        assertEquals(STATIC, PixCopiaECola.build(base().withInfoAdicional(null)));
+        assertEquals(STATIC, PixCopiaECola.build(base().withAdditionalInfo(null)));
         assertEquals(STATIC, PixCopiaECola.build(base().withPostalCode(null)));
         assertTrue(PixCopiaECola.build(base().withUnique(true)).startsWith("000201010212"));
     }
@@ -317,7 +317,7 @@ class PixCopiaEColaTest {
         PixCopiaEColaOptions all =
                 base().withAmountInCents(5L)
                         .withTxid("T")
-                        .withInfoAdicional("I")
+                        .withAdditionalInfo("I")
                         .withPostalCode("P")
                         .withMerchantCategoryCode("1234")
                         .withUnique(true);
@@ -331,7 +331,7 @@ class PixCopiaEColaTest {
                 base());
         assertEquals(all, all.withAmountInCents(5L));
         assertEquals(all, all.withTxid("T"));
-        assertEquals(all, all.withInfoAdicional("I"));
+        assertEquals(all, all.withAdditionalInfo("I"));
         assertEquals(all, all.withPostalCode("P"));
         assertEquals(all, all.withMerchantCategoryCode("1234"));
         assertEquals(all, all.withUnique(true));

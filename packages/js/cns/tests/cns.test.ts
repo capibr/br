@@ -117,7 +117,7 @@ describe(Cns.name, () => {
                 type: 'definitive',
                 brand: null,
                 keyType: null,
-                isMatriz: null,
+                isHeadOffice: null,
                 isAlphanumeric: null,
                 pattern: null,
             },

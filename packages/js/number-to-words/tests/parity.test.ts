@@ -5,8 +5,8 @@ import { describe, expect, it } from 'vitest';
 import { moeda, numero, ordinal } from '../src/index.js';
 
 interface SpecCase {
-    function: 'numero' | 'moeda' | 'ordinal';
-    args: { value: number | string; feminino?: boolean; quatorze?: boolean };
+    function: 'cardinal' | 'currency' | 'ordinal';
+    args: { value: number | string; feminine?: boolean; alternateFourteen?: boolean };
     expected?: string;
     error?: true;
 }
@@ -39,20 +39,20 @@ const here = dirname(fileURLToPath(import.meta.url));
 const spec = JSON.parse(readFileSync(findSpec(here, 'number-to-words.json'), 'utf-8')) as SpecFile;
 
 function run(c: SpecCase): string {
-    const { value, feminino, quatorze } = c.args;
+    const { value, feminine, alternateFourteen } = c.args;
     switch (c.function) {
-        case 'numero':
-            return numero(value, { feminino, quatorze });
-        case 'moeda':
-            return moeda(value, { quatorze });
+        case 'cardinal':
+            return numero(value, { feminino: feminine, quatorze: alternateFourteen });
+        case 'currency':
+            return moeda(value, { quatorze: alternateFourteen });
         case 'ordinal':
-            return ordinal(value, { feminino });
+            return ordinal(value, { feminino: feminine });
     }
 }
 
 describe('Parity: spec/number-to-words.json, same answers in every language', () => {
-    it('is the extenso spec', () => {
-        expect(spec.document).toBe('extenso');
+    it('is the number-to-words spec', () => {
+        expect(spec.document).toBe('number-to-words');
         expect(spec.cases.length).toBeGreaterThanOrEqual(30);
     });
 

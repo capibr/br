@@ -189,7 +189,7 @@ public final class Cartao extends AbstractValidatableDocument {
 
     @Override
     protected String documentName() {
-        return "cartao";
+        return "payment-card";
     }
 
     @Override

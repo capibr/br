@@ -19,7 +19,7 @@ import java.util.Map;
  * @param key campo 26-01, a chave PIX, ou {@code null} quando o código não tem
  * @param keyType o tipo da chave, ou {@code null}
  * @param url campo 26-25, a URL do payload sem o protocolo, ou {@code null}
- * @param infoAdicional campo 26-02, o texto livre para o pagador, ou {@code null}
+ * @param additionalInfo campo 26-02, o texto livre para o pagador, ou {@code null}
  * @param fss campo 26-03, o ISPB do facilitador de saque (Pix Saque), ou {@code null}
  * @param merchantCategoryCode campo 52, Merchant Category Code ({@code "0000"} quando não
  *     informado)
@@ -40,7 +40,7 @@ public record PixCopiaEColaInfo(
         String key,
         PixKeyType keyType,
         String url,
-        String infoAdicional,
+        String additionalInfo,
         String fss,
         String merchantCategoryCode,
         String transactionCurrency,
@@ -65,7 +65,7 @@ public record PixCopiaEColaInfo(
         map.put("key", key);
         map.put("keyType", keyType == null ? null : keyType.code());
         map.put("url", url);
-        map.put("infoAdicional", infoAdicional);
+        map.put("additionalInfo", additionalInfo);
         map.put("fss", fss);
         map.put("merchantCategoryCode", merchantCategoryCode);
         map.put("transactionCurrency", transactionCurrency);

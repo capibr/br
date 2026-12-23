@@ -28,13 +28,13 @@ function extensoSpecPath(string $start, string $file): string
     return $dir . '/spec/' . $file;
 }
 
-/** @param array{value: int|string, feminino?: bool, quatorze?: bool} $a */
+/** @param array{value: int|string, feminine?: bool, alternateFourteen?: bool} $a */
 function extensoRun(string $function, array $a): string
 {
     return match ($function) {
-        'numero' => Extenso::numero($a['value'], $a['feminino'] ?? false, $a['quatorze'] ?? false),
-        'moeda' => Extenso::moeda($a['value'], $a['quatorze'] ?? false),
-        'ordinal' => Extenso::ordinal($a['value'], $a['feminino'] ?? false),
+        'cardinal' => Extenso::numero($a['value'], $a['feminine'] ?? false, $a['alternateFourteen'] ?? false),
+        'currency' => Extenso::moeda($a['value'], $a['alternateFourteen'] ?? false),
+        'ordinal' => Extenso::ordinal($a['value'], $a['feminine'] ?? false),
         default => throw new LogicException("Unknown function {$function}"),
     };
 }
@@ -42,14 +42,14 @@ function extensoRun(string $function, array $a): string
 /**
  * @var array{
  *     document: string,
- *     cases: list<array{function: string, args: array{value: int|string, feminino?: bool, quatorze?: bool}, expected?: string, error?: bool}>,
+ *     cases: list<array{function: string, args: array{value: int|string, feminine?: bool, alternateFourteen?: bool}, expected?: string, error?: bool}>,
  * } $spec
  */
 $spec = json_decode((string) file_get_contents(extensoSpecPath(__DIR__, 'number-to-words.json')), true, 512, JSON_THROW_ON_ERROR);
 
 describe('Parity: spec/number-to-words.json, same answers in PHP and TypeScript', function () use ($spec) {
-    it('is the extenso spec', function () use ($spec) {
-        expect($spec['document'])->toBe('extenso')
+    it('is the number-to-words spec', function () use ($spec) {
+        expect($spec['document'])->toBe('number-to-words')
             ->and(count($spec['cases']))->toBeGreaterThanOrEqual(30);
     });
 

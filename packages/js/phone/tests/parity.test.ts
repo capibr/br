@@ -42,8 +42,8 @@ const spec = JSON.parse(readFileSync(findSpec(here, 'phone.json'), 'utf-8')) as 
 };
 
 describe('Parity: spec/phone.json, same answers in every language', () => {
-    it('is the telefone spec', () => {
-        expect(spec.document).toBe('telefone');
+    it('is the phone spec', () => {
+        expect(spec.document).toBe('phone');
         expect(spec.cases.length).toBeGreaterThan(0);
     });
 

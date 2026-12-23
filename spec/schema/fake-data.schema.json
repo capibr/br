@@ -1,7 +1,7 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://github.com/capibr/spec/schema/gerador.schema.json",
-    "title": "Test cases for @capibr/gerador and capibr/gerador",
+    "$id": "https://github.com/capibr/spec/schema/fake-data.schema.json",
+    "title": "Test cases for @capibr/fake-data and capibr/fake-data",
     "description": "The tables both languages draw from, the first numbers of the seeded sequence, seeded calls of each generator with the exact output they must give in both languages, withSeed() sequences and rejected options.",
     "type": "object",
     "required": ["document", "description", "tables", "random", "cases", "sequences", "errors"],
@@ -38,7 +38,7 @@
                 "referenceDate": { "type": "string" }
             }
         },
-        "function": { "enum": ["pessoa", "empresa", "veiculo", "cartao"] },
+        "function": { "enum": ["person", "company", "vehicle", "paymentCard"] },
         "call": {
             "type": "object",
             "required": ["function", "options"],
@@ -55,7 +55,7 @@
     },
     "properties": {
         "$schema": { "type": "string" },
-        "document": { "const": "gerador" },
+        "document": { "const": "fake-data" },
         "description": { "type": "string", "minLength": 1 },
         "tables": {
             "type": "object",

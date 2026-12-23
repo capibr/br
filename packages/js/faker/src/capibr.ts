@@ -11,7 +11,14 @@ import {
     validate as validateConta,
 } from '@capibr/bank-account';
 import { generate as cpf } from '@capibr/cpf';
-import { empresa, pessoa, veiculo, type Empresa, type Pessoa, type Veiculo } from '@capibr/fake-data';
+import {
+    empresa,
+    pessoa,
+    veiculo,
+    type Empresa,
+    type Pessoa,
+    type Veiculo,
+} from '@capibr/fake-data';
 import { generate as ie, StateEnum } from '@capibr/ie';
 import { generate as pis } from '@capibr/pis';
 import { generate as pix } from '@capibr/pix';

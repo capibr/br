@@ -240,18 +240,18 @@ describe(Cnpj.name, () => {
                 type: null,
                 brand: null,
                 keyType: null,
-                isMatriz: true,
+                isHeadOffice: true,
                 isAlphanumeric: false,
                 pattern: null,
             },
         });
     });
 
-    it('meta.isMatriz is true only for the order number 0001', () => {
-        expect(new Cnpj('84773274000103').validate().meta?.isMatriz).toBe(true);
-        expect(new Cnpj('12ABC34501DE35').validate().meta?.isMatriz).toBe(false);
-        expect(new Cnpj('10000765432131').validate().meta?.isMatriz).toBe(false);
-        expect(new Cnpj('00000000000191').validate().meta?.isMatriz).toBe(true);
+    it('meta.isHeadOffice is true only for the order number 0001', () => {
+        expect(new Cnpj('84773274000103').validate().meta?.isHeadOffice).toBe(true);
+        expect(new Cnpj('12ABC34501DE35').validate().meta?.isHeadOffice).toBe(false);
+        expect(new Cnpj('10000765432131').validate().meta?.isHeadOffice).toBe(false);
+        expect(new Cnpj('00000000000191').validate().meta?.isHeadOffice).toBe(true);
     });
 
     it('meta.isAlphanumeric is true when any letter is present', () => {

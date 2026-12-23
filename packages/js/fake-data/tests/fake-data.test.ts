@@ -203,9 +203,9 @@ describe('pessoa()', () => {
             expect(e).toBeInstanceOf(ValidationException);
             expect((e as ValidationException).reason).toBe(ReasonCode.UnknownUf);
             expect((e as ValidationException).normalized).toBe('XX');
-            expect((e as ValidationException).document).toBe('gerador');
+            expect((e as ValidationException).document).toBe('fake-data');
         }
-        expect(() => pessoa({ uf: 35 as unknown as string })).toThrow(/gerador: unknown_uf/);
+        expect(() => pessoa({ uf: 35 as unknown as string })).toThrow(/fake-data: unknown_uf/);
     });
 
     it('rejects options out of range with a RangeError', () => {
@@ -322,7 +322,7 @@ describe('veiculo()', () => {
         for (const seed of SEEDS) {
             const oldPlate = seed % 3 === 0;
             const v = veiculo({ seed, oldPlate, referenceDate: REFERENCE });
-            const placa = validatePlaca(v.placa);
+            const placa = validatePlaca(v.licensePlate);
             expect(placa.valid).toBe(true);
             expect(placa.meta?.pattern).toBe(oldPlate ? 'old' : 'mercosul');
             expect(isValidRenavam(v.renavam)).toBe(true);
@@ -335,10 +335,10 @@ describe('veiculo()', () => {
     });
 
     it('masks the plate when formatted and draws without a seed', () => {
-        expect(veiculo({ seed: 1, formatted: true, oldPlate: true }).placa).toMatch(
+        expect(veiculo({ seed: 1, formatted: true, oldPlate: true }).licensePlate).toMatch(
             /^[A-Z]{3}-\d{4}$/,
         );
-        expect(veiculo().placa).toMatch(/^[A-Z]{3}\d[A-Z]\d{2}$/);
+        expect(veiculo().licensePlate).toMatch(/^[A-Z]{3}\d[A-Z]\d{2}$/);
     });
 });
 

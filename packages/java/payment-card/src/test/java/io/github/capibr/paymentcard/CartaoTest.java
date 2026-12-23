@@ -59,10 +59,10 @@ class CartaoTest {
                 assertThrows(
                         ValidationException.class,
                         () -> new Cartao("4111 1111 1111 1112").validateOrFail());
-        assertEquals("cartao", e.document());
+        assertEquals("payment-card", e.document());
         assertSame(ReasonCode.BAD_CHECK_DIGIT, e.reason());
         assertEquals("4111111111111112", e.normalized());
-        assertEquals("cartao: bad_check_digit", e.getMessage());
+        assertEquals("payment-card: bad_check_digit", e.getMessage());
     }
 
     @Test

@@ -64,8 +64,8 @@ function run(c: SpecCase): unknown {
 }
 
 describe('Parity: spec/holidays.json, same answers in every language', () => {
-    it('is the feriados spec', () => {
-        expect(spec.document).toBe('feriados');
+    it('is the holidays spec', () => {
+        expect(spec.document).toBe('holidays');
         expect(spec.cases.length).toBeGreaterThanOrEqual(30);
     });
 

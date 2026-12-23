@@ -8,7 +8,7 @@ from typing import Any, cast, get_args
 
 import pytest
 
-from capibr import feriados
+from capibr import holidays as holidays_package
 from capibr.holidays import UFS, Holiday, HolidayType, easter, holidays, is_holiday, next_holiday
 from capibr.holidays._holidays import (
     ASCII_UPPER,
@@ -243,6 +243,6 @@ def test_easter_matches_python_dateutil_from_1950_to_9999() -> None:
 
 
 def test_exports() -> None:
-    assert sorted(feriados.__all__) == sorted(
+    assert sorted(holidays_package.__all__) == sorted(
         ["UFS", "Holiday", "HolidayType", "easter", "holidays", "is_holiday", "next_holiday"]
     )

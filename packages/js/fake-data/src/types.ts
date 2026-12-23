@@ -123,7 +123,7 @@ export interface Empresa {
 
 /** Um veículo fictício. */
 export interface Veiculo {
-    readonly placa: string;
+    readonly licensePlate: string;
     readonly renavam: string;
     /** De 20 anos antes do ano de referência até o ano seguinte a ele. */
     readonly modelYear: number;

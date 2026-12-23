@@ -36,15 +36,15 @@ class GenerateTest {
     void generatesValidBoletosOfBothFamilies() {
         for (int i = 0; i < 200; i++) {
             String bancario = Boleto.generate();
-            String arrecadacao = Boleto.generate(BoletoType.ARRECADACAO);
+            String arrecadacao = Boleto.generate(BoletoType.COLLECTION);
             BoletoInfo info = Boleto.parse(bancario).orElseThrow();
-            assertEquals(BoletoType.BANCARIO, info.type());
+            assertEquals(BoletoType.BANK, info.type());
             assertEquals(47, bancario.length());
             assertNotEquals('8', bancario.charAt(0));
             assertTrue(info.dueFactor() >= 1000 && info.dueFactor() <= 9999);
-            assertEquals(BoletoType.ARRECADACAO, Boleto.parse(arrecadacao).orElseThrow().type());
+            assertEquals(BoletoType.COLLECTION, Boleto.parse(arrecadacao).orElseThrow().type());
             assertEquals(48, arrecadacao.length());
-            assertTrue(Boleto.isValid(Boleto.generate(BoletoType.BANCARIO)));
+            assertTrue(Boleto.isValid(Boleto.generate(BoletoType.BANK)));
         }
     }
 
@@ -66,7 +66,7 @@ class GenerateTest {
         calls.clear();
         assertEquals(
                 "816900000000000000000000000000000000000000000000",
-                Boleto.generate(BoletoType.ARRECADACAO));
+                Boleto.generate(BoletoType.COLLECTION));
         expected.clear();
         expected.add(List.of(0, 7));
         expected.add(List.of(0, 3));
@@ -79,13 +79,13 @@ class GenerateTest {
         assertEquals("99999999999999999999099999999990799999999999999", Boleto.generate());
         assertEquals(
                 "899099999994999999999997999999999997999999999997",
-                Boleto.generate(BoletoType.ARRECADACAO));
+                Boleto.generate(BoletoType.COLLECTION));
         assertEquals(
                 "99999.99999 99999.999990 99999.999990 7 99999999999999",
-                Boleto.generate(BoletoType.BANCARIO, true));
+                Boleto.generate(BoletoType.BANK, true));
         assertEquals(
                 "89909999999-4 99999999999-7 99999999999-7 99999999999-7",
-                Boleto.generate(BoletoType.ARRECADACAO, true));
+                Boleto.generate(BoletoType.COLLECTION, true));
     }
 
     @Test
@@ -102,12 +102,12 @@ class GenerateTest {
         for (int i = 0; i < segments.length(); i++) {
             int index = i;
             RandomSource.useSource((min, max) -> max == 7 ? index : 0);
-            assertEquals(segments.charAt(i), Boleto.generate(BoletoType.ARRECADACAO).charAt(1));
+            assertEquals(segments.charAt(i), Boleto.generate(BoletoType.COLLECTION).charAt(1));
         }
         for (int i = 0; i < 4; i++) {
             int index = i;
             RandomSource.useSource((min, max) -> max == 3 ? index : 0);
-            String line = Boleto.generate(BoletoType.ARRECADACAO);
+            String line = Boleto.generate(BoletoType.COLLECTION);
             assertEquals("6789".charAt(i), line.charAt(2));
             assertTrue(Boleto.isValid(line), line);
         }

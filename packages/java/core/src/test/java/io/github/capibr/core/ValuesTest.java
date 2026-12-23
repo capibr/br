@@ -36,7 +36,7 @@ class ValuesTest {
                         .type("definitive")
                         .brand("visa")
                         .keyType("email")
-                        .isMatriz(true)
+                        .isHeadOffice(true)
                         .isAlphanumeric(false)
                         .pattern("mercosul")
                         .build();
@@ -45,7 +45,7 @@ class ValuesTest {
         assertEquals("definitive", meta.type());
         assertEquals("visa", meta.brand());
         assertEquals("email", meta.keyType());
-        assertTrue(meta.isMatriz());
+        assertTrue(meta.isHeadOffice());
         assertFalse(meta.isAlphanumeric());
         assertEquals("mercosul", meta.pattern());
     }
@@ -56,7 +56,14 @@ class ValuesTest {
         Map<String, Object> map = meta.toMap();
 
         assertEquals(
-                List.of("uf", "type", "brand", "keyType", "isMatriz", "isAlphanumeric", "pattern"),
+                List.of(
+                        "uf",
+                        "type",
+                        "brand",
+                        "keyType",
+                        "isHeadOffice",
+                        "isAlphanumeric",
+                        "pattern"),
                 List.copyOf(map.keySet()));
         assertEquals(
                 mapOf(
@@ -64,7 +71,7 @@ class ValuesTest {
                         "type", "t",
                         "brand", "b",
                         "keyType", "cpf",
-                        "isMatriz", true,
+                        "isHeadOffice", true,
                         "isAlphanumeric", false,
                         "pattern", "old"),
                 map);

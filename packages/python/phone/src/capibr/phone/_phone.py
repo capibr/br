@@ -124,7 +124,7 @@ class Telefone(AbstractValidatableDocument):
         return Telefone(value).format() if formatted else value
 
     def _document_name(self) -> str:
-        return "telefone"
+        return "phone"
 
     def _sanitize(self, value: str) -> str:
         """Leva o número à forma nacional.
@@ -246,7 +246,7 @@ def _area_code(ddd: str | int | None) -> str:
         return codes[random_int(0, len(codes) - 1)].ddd
     entry = ddd_info(ddd)
     if entry is None:
-        raise ValidationError("telefone", ReasonCode.UNKNOWN_UF, str(ddd))
+        raise ValidationError("phone", ReasonCode.UNKNOWN_UF, str(ddd))
     return entry.ddd
 
 

@@ -50,6 +50,19 @@ test('spec/faker.json is the faker spec', function (): void {
         ->and(fakerSpec()['seeds'])->toBeGreaterThan(0);
 });
 
+/** O método do provider que um nome do spec ainda chama, até a API ser renomeada. */
+function fakerMethod(string $name): string
+{
+    return [
+        'licensePlate' => 'placa',
+        'phone' => 'telefone',
+        'bankAccount' => 'contaBancaria',
+        'person' => 'pessoa',
+        'company' => 'empresa',
+        'vehicle' => 'veiculo',
+    ][$name] ?? $name;
+}
+
 test('spec/faker.json lists exactly the methods of the provider', function (): void {
     $declared = array_map(
         static fn (ReflectionMethod $m): string => $m->getName(),
@@ -59,7 +72,7 @@ test('spec/faker.json lists exactly the methods of the provider', function (): v
                 && $m->getName() !== 'withFaker',
         ),
     );
-    $names = array_column(fakerSpec()['methods'], 'name');
+    $names = array_map(fakerMethod(...), array_column(fakerSpec()['methods'], 'name'));
     sort($declared);
     sort($names);
     $validators = Validators::NAMES;
@@ -70,7 +83,8 @@ test('spec/faker.json lists exactly the methods of the provider', function (): v
 
 // Um teste por método, não um dataset: o Infection lê o relatório JUnit, em que um dataset
 // aninha os casos de teste um nível abaixo dos outros testes do arquivo.
-foreach (fakerSpec()['methods'] as ['name' => $name, 'calls' => $calls]) {
+foreach (fakerSpec()['methods'] as ['name' => $specName, 'calls' => $calls]) {
+    $name = fakerMethod($specName);
     test("{$name}() gives values its validator accepts, over every seed", function () use ($name, $calls): void {
         $faker = fakerWithProvider();
         $seeds = fakerSpec()['seeds'];

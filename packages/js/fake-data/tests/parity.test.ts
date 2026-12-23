@@ -18,7 +18,7 @@ import {
 } from '../src/tables.js';
 
 type Options = Record<string, unknown>;
-type Fn = 'pessoa' | 'empresa' | 'veiculo' | 'cartao';
+type Fn = 'person' | 'company' | 'vehicle' | 'paymentCard';
 
 interface Call {
     function: Fn;
@@ -57,10 +57,10 @@ const here = dirname(fileURLToPath(import.meta.url));
 const spec = JSON.parse(readFileSync(findSpec(here, 'fake-data.json'), 'utf-8')) as Spec;
 
 const generators: Record<Fn, (options: Options) => unknown> = {
-    pessoa: (options) => pessoa(options),
-    empresa: (options) => empresa(options),
-    veiculo: (options) => veiculo(options),
-    cartao: (options) => cartao(options),
+    person: (options) => pessoa(options),
+    company: (options) => empresa(options),
+    vehicle: (options) => veiculo(options),
+    paymentCard: (options) => cartao(options),
 };
 
 /**
@@ -82,8 +82,8 @@ function errorOf(call: Call): string {
 }
 
 describe('Parity: spec/fake-data.json, same answers in every language', () => {
-    it('is the gerador spec', () => {
-        expect(spec.document).toBe('gerador');
+    it('is the fake-data spec', () => {
+        expect(spec.document).toBe('fake-data');
         expect(spec.cases.length).toBeGreaterThan(0);
     });
 

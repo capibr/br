@@ -57,7 +57,7 @@ describe(Placa::class, function () {
 
     it('prefixes the thrown reason with the document name', function () {
         expect(fn () => (new Placa('ABCD234'))->validateOrFail())
-            ->toThrow(ValidationException::class, 'placa: invalid_format');
+            ->toThrow(ValidationException::class, 'license-plate: invalid_format');
     });
 
     it('exposes the layout via meta->pattern', function () {
@@ -155,7 +155,7 @@ describe(Placa::class, function () {
             (new Placa('abcd-234'))->validateOrFail();
             $this->fail('validateOrFail() did not throw');
         } catch (ValidationException $e) {
-            expect($e->document)->toBe('placa')
+            expect($e->document)->toBe('license-plate')
                 ->and($e->reason)->toBe(ReasonCode::InvalidFormat)
                 ->and($e->normalized)->toBe('ABCD234');
         }

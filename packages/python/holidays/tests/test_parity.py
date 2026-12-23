@@ -8,7 +8,7 @@ from typing import Any
 
 import pytest
 
-from capibr import feriados
+from capibr import holidays
 from capibr.holidays import Holiday
 
 
@@ -39,17 +39,17 @@ def run(case: dict[str, Any]) -> object:
     options = {"uf": args.get("uf"), "optional": args.get("optional", False)}
     function = case["function"]
     if function == "holidays":
-        return [plain(h) for h in feriados.holidays(args["year"], uf=args.get("uf"))]
+        return [plain(h) for h in holidays.holidays(args["year"], uf=args.get("uf"))]
     if function == "isHoliday":
-        return feriados.is_holiday(args["date"], **options)
+        return holidays.is_holiday(args["date"], **options)
     if function == "nextHoliday":
-        return plain(feriados.next_holiday(args["date"], **options))
+        return plain(holidays.next_holiday(args["date"], **options))
     assert function == "easter"
-    return feriados.easter(args["year"]).isoformat()
+    return holidays.easter(args["year"]).isoformat()
 
 
 def test_is_the_feriados_spec() -> None:
-    assert SPEC["document"] == "feriados"
+    assert SPEC["document"] == "holidays"
     assert len(CASES) >= 30
 
 

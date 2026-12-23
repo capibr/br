@@ -84,7 +84,7 @@ public final class Boleto extends AbstractValidatableDocument {
 
     /**
      * Valida {@code value} e devolve o resultado completo; {@code meta().type()} traz a família do
-     * boleto ({@code "bancario"} ou {@code "arrecadacao"}).
+     * boleto ({@code "bank"} ou {@code "collection"}).
      *
      * @param value o boleto como digitado
      * @return o resultado
@@ -141,8 +141,8 @@ public final class Boleto extends AbstractValidatableDocument {
      * @param value o boleto como digitado
      * @return a linha digitável, ou vazio quando o valor não é um boleto válido
      */
-    public static Optional<String> toLinhaDigitavel(String value) {
-        return new Boleto(value).toLinhaDigitavel();
+    public static Optional<String> toDigitableLine(String value) {
+        return new Boleto(value).toDigitableLine();
     }
 
     /**
@@ -151,7 +151,7 @@ public final class Boleto extends AbstractValidatableDocument {
      * @return uma linha digitável que passa em {@link #validate(String)}
      */
     public static String generate() {
-        return generate(BoletoType.BANCARIO, false);
+        return generate(BoletoType.BANK, false);
     }
 
     /**
@@ -166,9 +166,9 @@ public final class Boleto extends AbstractValidatableDocument {
     }
 
     /**
-     * Gera um boleto válido e devolve a sua linha digitável: 47 dígitos para {@code BANCARIO}, 48
-     * para {@code ARRECADACAO}. Sorteia como as outras linguagens, então uma fonte com semente dá o
-     * mesmo boleto.
+     * Gera um boleto válido e devolve a sua linha digitável: 47 dígitos para {@code BANK}, 48 para
+     * {@code COLLECTION}. Sorteia como as outras linguagens, então uma fonte com semente dá o mesmo
+     * boleto.
      *
      * @param type a família
      * @param formatted se aplica a máscara da linha digitável
@@ -177,12 +177,12 @@ public final class Boleto extends AbstractValidatableDocument {
      */
     public static String generate(BoletoType type, boolean formatted) {
         String barcode;
-        if (type == BoletoType.BANCARIO) {
+        if (type == BoletoType.BANK) {
             String bank = String.valueOf(BANK_FIRST_DIGITS.charAt(randomIndex(BANK_FIRST_DIGITS)));
             String rest = RandomSource.randomDigits(3, bank) + "9";
             String tail = RandomSource.randomInt(1000, 9999) + RandomSource.randomDigits(35);
             barcode = rest + mod11Bancario(rest + tail) + tail;
-        } else if (type == BoletoType.ARRECADACAO) {
+        } else if (type == BoletoType.COLLECTION) {
             String head =
                     "8"
                             + SEGMENT_CODES.charAt(randomIndex(SEGMENT_CODES))
@@ -213,7 +213,7 @@ public final class Boleto extends AbstractValidatableDocument {
             int identifier = barcode.charAt(2) - '0';
             return Optional.of(
                     new BoletoInfo(
-                            BoletoType.ARRECADACAO,
+                            BoletoType.COLLECTION,
                             barcode,
                             line,
                             null,
@@ -230,7 +230,7 @@ public final class Boleto extends AbstractValidatableDocument {
         int dueFactor = Integer.parseInt(barcode.substring(5, 9));
         return Optional.of(
                 new BoletoInfo(
-                        BoletoType.BANCARIO,
+                        BoletoType.BANK,
                         barcode,
                         line,
                         barcode.substring(0, 3),
@@ -258,8 +258,8 @@ public final class Boleto extends AbstractValidatableDocument {
      *
      * @return a linha digitável, ou vazio quando o valor não é um boleto válido
      */
-    public Optional<String> toLinhaDigitavel() {
-        return parse().map(BoletoInfo::linhaDigitavel);
+    public Optional<String> toDigitableLine() {
+        return parse().map(BoletoInfo::digitableLine);
     }
 
     @Override
@@ -299,7 +299,7 @@ public final class Boleto extends AbstractValidatableDocument {
         if (length != 44 && length != 47 && length != 48) {
             return Optional.of(ReasonCode.WRONG_LENGTH);
         }
-        if (typeOf(value) == BoletoType.ARRECADACAO) {
+        if (typeOf(value) == BoletoType.COLLECTION) {
             // Uma linha digitável de 47 dígitos é só do bancário, e um código de banco nunca usa o
             // 8 que identifica a arrecadação, então essa linha não pode virar código de barras.
             if (length == 47
@@ -405,8 +405,8 @@ public final class Boleto extends AbstractValidatableDocument {
      */
     private static BoletoType typeOf(String value) {
         return value.charAt(0) == '8' || value.length() == 48
-                ? BoletoType.ARRECADACAO
-                : BoletoType.BANCARIO;
+                ? BoletoType.COLLECTION
+                : BoletoType.BANK;
     }
 
     /** Módulo 10 para os identificadores de valor 6 e 7, módulo 11 para 8 e 9. */

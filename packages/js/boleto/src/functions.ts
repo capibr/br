@@ -25,7 +25,7 @@ export function strip(value: string): string {
 }
 
 /** Gera um boleto válido e devolve a linha digitável (bancário por padrão). */
-export function generate(type: BoletoType = 'bancario', formatted = false): string {
+export function generate(type: BoletoType = 'bank', formatted = false): string {
     return Boleto.generate(type, formatted);
 }
 
@@ -43,6 +43,6 @@ export function toBarcode(value: string): string | null {
 }
 
 /** A linha digitável (só dígitos) de um boleto válido; senão `null`. */
-export function toLinhaDigitavel(value: string): string | null {
-    return new Boleto(value).toLinhaDigitavel();
+export function toDigitableLine(value: string): string | null {
+    return new Boleto(value).toDigitableLine();
 }

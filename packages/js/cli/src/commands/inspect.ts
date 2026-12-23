@@ -49,14 +49,14 @@ async function inspect<T>(
 }
 
 const SEGMENT_TYPES: Readonly<Record<string, string>> = {
-    bancario: 'bancário',
-    arrecadacao: 'arrecadação (convênio)',
+    bank: 'bancário',
+    collection: 'arrecadação (convênio)',
 };
 
 function describeBoleto(info: boleto.BoletoInfo): string {
     return record([
         ['tipo', SEGMENT_TYPES[info.type] as string],
-        ['linha digitável', boleto.format(info.linhaDigitavel)],
+        ['linha digitável', boleto.format(info.digitableLine)],
         ['código de barras', info.barcode],
         ['banco', info.bankCode],
         ['segmento', info.segmentName],
@@ -94,7 +94,7 @@ function describePix(info: pixCopiaECola.PixCopiaEColaInfo): string {
         ['cidade', info.merchantCity],
         ['CEP', info.postalCode],
         ['txid', info.txid],
-        ['informação', info.infoAdicional],
+        ['informação', info.additionalInfo],
         ['uso', info.pointOfInitiationMethod === '12' ? 'único' : null],
     ]);
 }

@@ -24,6 +24,16 @@ const DOCUMENTS = [
     'rg',
 ];
 
+/** O arquivo de spec de um tipo da CLI cujo nome não é o do pacote. */
+const SPEC_FILES: Readonly<Record<string, string>> = {
+    placa: 'license-plate',
+    cartao: 'payment-card',
+    telefone: 'phone',
+};
+
+/** O campo do spec (branch, account) como a API de @capibr/bank-account ainda o chama. */
+const ACCOUNT_FIELDS: Readonly<Record<string, string>> = { branch: 'agencia', account: 'conta' };
+
 interface Case {
     readonly input: unknown;
     readonly valid: boolean;
@@ -54,7 +64,7 @@ function options(c: Case): string[] {
 
 describe('Parity: the CLI answers as the packages do in spec/', () => {
     for (const name of DOCUMENTS) {
-        const { cases } = readSpec<{ cases: Case[] }>(`${name}.json`);
+        const { cases } = readSpec<{ cases: Case[] }>(`${SPEC_FILES[name] ?? name}.json`);
         // Só o que um shell consegue passar: uma string que não é `-` (que lê a entrada).
         const usable = cases.filter((c) => typeof c.input === 'string' && c.input !== '-');
 
@@ -104,12 +114,12 @@ describe('Parity: the CLI answers as the packages do in spec/', () => {
     it('conta-bancaria: the cases a shell can pass', async () => {
         interface Account {
             readonly bank: unknown;
-            readonly agencia: unknown;
-            readonly conta: unknown;
+            readonly branch: unknown;
+            readonly account: unknown;
             readonly valid: boolean;
             readonly reason?: string;
             readonly field?: string;
-            readonly formatted?: { agencia: string; conta: string };
+            readonly formatted?: { branch: string; account: string };
         }
         const { cases } = readSpec<{ cases: Account[] }>('bank-account.json');
         const word = (value: unknown) =>
@@ -117,24 +127,26 @@ describe('Parity: the CLI answers as the packages do in spec/', () => {
         const usable = cases.filter(
             (c) =>
                 (typeof c.bank === 'string' || typeof c.bank === 'number') &&
-                word(c.agencia) &&
-                word(c.conta),
+                word(c.branch) &&
+                word(c.account),
         );
         expect(usable.length).toBeGreaterThan(0);
         for (const c of usable) {
-            const args = ['--banco', String(c.bank), '--', c.agencia as string, c.conta as string];
+            const args = ['--banco', String(c.bank), '--', c.branch as string, c.account as string];
             const label = JSON.stringify(c);
             const io = fakeIo();
             await run(['validar', 'conta-bancaria', '--json', ...args], io);
             const result = JSON.parse(io.out.join('')) as Record<string, unknown>;
             expect(result.valid, label).toBe(c.valid);
             expect(result.reason, label).toBe(c.reason ?? null);
-            expect(result.field, label).toBe(c.field ?? null);
+            expect(result.field, label).toBe(
+                c.field === undefined ? null : (ACCOUNT_FIELDS[c.field] ?? c.field),
+            );
             if (c.formatted !== undefined) {
                 const out = fakeIo();
                 await run(['formatar', 'conta-bancaria', ...args], out);
                 expect(out.out.join(''), label).toBe(
-                    `${c.formatted.agencia} ${c.formatted.conta}\n`,
+                    `${c.formatted.branch} ${c.formatted.account}\n`,
                 );
             }
         }

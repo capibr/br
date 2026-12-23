@@ -1,4 +1,7 @@
-"""Paridade: spec/payment-card.json, lido por toda linguagem. Casos novos ou mudados só nesse JSON."""
+"""Paridade: spec/payment-card.json, lido por toda linguagem.
+
+Casos novos ou mudados só nesse JSON.
+"""
 
 from __future__ import annotations
 
@@ -8,7 +11,7 @@ from typing import Any
 
 import pytest
 
-from capibr import cartao
+from capibr import payment_card
 
 
 def find_spec(start: Path, file: str) -> Path:
@@ -25,12 +28,12 @@ SPEC: dict[str, Any] = json.loads(
 )
 CASES: list[dict[str, Any]] = SPEC["cases"]
 NULL_META = dict.fromkeys(
-    ("uf", "type", "brand", "keyType", "isMatriz", "isAlphanumeric", "pattern")
+    ("uf", "type", "brand", "keyType", "isHeadOffice", "isAlphanumeric", "pattern")
 )
 
 
 def test_is_the_cartao_spec() -> None:
-    assert SPEC["document"] == "cartao"
+    assert SPEC["document"] == "payment-card"
     assert CASES
 
 
@@ -41,15 +44,15 @@ def test_find_spec_reports_a_missing_file(tmp_path: Path) -> None:
 
 @pytest.mark.parametrize("case", CASES, ids=[f"case {i}" for i in range(len(CASES))])
 def test_case(case: dict[str, Any]) -> None:
-    result = cartao.validate(case["input"])
+    result = payment_card.validate(case["input"])
 
     assert result.valid is case["valid"]
     assert (None if result.reason is None else result.reason.value) == case.get("reason")
     if "normalized" in case:
         assert result.normalized == case["normalized"]
-        assert cartao.strip(case["input"]) == case["normalized"]
+        assert payment_card.strip(case["input"]) == case["normalized"]
     if "formatted" in case:
-        assert cartao.format(case["input"]) == case["formatted"]
+        assert payment_card.format(case["input"]) == case["formatted"]
     if not case["valid"]:
         assert result.meta is None
     elif "meta" in case:

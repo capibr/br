@@ -58,10 +58,10 @@ class PlacaTest {
         ValidationException e =
                 assertThrows(
                         ValidationException.class, () -> new Placa("ab1-cd23").validateOrFail());
-        assertEquals("placa", e.document());
+        assertEquals("license-plate", e.document());
         assertSame(ReasonCode.INVALID_FORMAT, e.reason());
         assertEquals("AB1CD23", e.normalized());
-        assertEquals("placa: invalid_format", e.getMessage());
+        assertEquals("license-plate: invalid_format", e.getMessage());
     }
 
     @Test

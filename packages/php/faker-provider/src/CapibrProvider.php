@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace Capibr\FakerProvider;
 
+use Capibr\BankAccount\ContaBancaria;
 use Capibr\Boleto\Boleto;
 use Capibr\Cep\Cep;
 use Capibr\ChaveNfe\ChaveNfe;
 use Capibr\Cnh\Cnh;
 use Capibr\Cnpj\Cnpj;
 use Capibr\Cns\Cns;
-use Capibr\BankAccount\ContaBancaria;
 use Capibr\Core\Support\Random;
 use Capibr\Cpf\Cpf;
 use Capibr\FakeData\Empresa;
@@ -19,11 +19,11 @@ use Capibr\FakeData\Pessoa;
 use Capibr\FakeData\Veiculo;
 use Capibr\Ie\Ie;
 use Capibr\Ie\StateEnum;
+use Capibr\LicensePlate\Placa;
+use Capibr\Phone\Telefone;
 use Capibr\Pis\Pis;
 use Capibr\Pix\Pix;
-use Capibr\LicensePlate\Placa;
 use Capibr\Renavam\Renavam;
-use Capibr\Phone\Telefone;
 use Capibr\TituloEleitor\TituloEleitor;
 use Faker\Provider\Base;
 
@@ -127,7 +127,7 @@ class CapibrProvider extends Base
     }
 
     /** A linha digitável de um boleto válido, bancário por padrão ({@see Boleto::generate()}). */
-    public function boleto(string $type = 'bancario', bool $formatted = false): string
+    public function boleto(string $type = 'bank', bool $formatted = false): string
     {
         return $this->withFaker(static fn (): string => Boleto::generate($type, $formatted));
     }

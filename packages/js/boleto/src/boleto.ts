@@ -8,19 +8,19 @@ import {
 } from '@capibr/core';
 
 /** As duas famílias de boleto: cobrança bancária e arrecadação (concessionárias e tributos). */
-export type BoletoType = 'bancario' | 'arrecadacao';
+export type BoletoType = 'bank' | 'collection';
 
 /** Tudo o que o próprio número diz de um boleto válido. */
 export interface BoletoInfo {
     /**
-     * `bancario` (cobrança bancária) ou `arrecadacao` (concessionárias, tributos e outros
+     * `bank` (cobrança bancária) ou `collection` (concessionárias, tributos e outros
      * convênios).
      */
     readonly type: BoletoType;
     /** O código de barras de 44 dígitos. */
     readonly barcode: string;
     /** A linha digitável, só dígitos: 47 dígitos (bancário) ou 48 (arrecadação). */
-    readonly linhaDigitavel: string;
+    readonly digitableLine: string;
     /**
      * Bancário: o código do banco, 3 dígitos (posições 1 a 3 do código de barras). `null` na
      * arrecadação.
@@ -138,18 +138,18 @@ export class Boleto extends AbstractValidatableDocument {
     /**
      * Gera um boleto válido e devolve a linha digitável.
      *
-     * @param type `bancario` (47 dígitos, o padrão) ou `arrecadacao` (48 dígitos).
+     * @param type `bank` (47 dígitos, o padrão) ou `collection` (48 dígitos).
      * @param formatted Quando `true`, devolve a linha com os separadores.
      * @throws {RangeError} Quando `type` não é um dos dois valores de {@link BoletoType}.
      */
-    static generate(type: BoletoType = 'bancario', formatted = false): string {
+    static generate(type: BoletoType = 'bank', formatted = false): string {
         let barcode: string;
-        if (type === 'bancario') {
+        if (type === 'bank') {
             const bank = BANK_FIRST_DIGITS[randomInt(0, BANK_FIRST_DIGITS.length - 1)] as string;
             const rest = randomDigits(3, bank) + '9';
             const tail = String(randomInt(1000, 9999)) + randomDigits(35);
             barcode = rest + mod11Bancario(rest + tail) + tail;
-        } else if (type === 'arrecadacao') {
+        } else if (type === 'collection') {
             const head =
                 '8' +
                 SEGMENT_CODES[randomInt(0, SEGMENT_CODES.length - 1)] +
@@ -170,7 +170,7 @@ export class Boleto extends AbstractValidatableDocument {
         if (length !== 44 && length !== 47 && length !== 48) {
             return ReasonCode.WrongLength;
         }
-        if (Boleto.typeOf(value) === 'arrecadacao') {
+        if (Boleto.typeOf(value) === 'collection') {
             // Uma linha digitável de 47 dígitos só existe no bancário, e o código de banco nunca
             // usa o 8 que identifica a arrecadação, então essa linha não vira código de barras.
             if (
@@ -211,7 +211,7 @@ export class Boleto extends AbstractValidatableDocument {
      * arrecadação na FEBRABAN) ou tem 48 dígitos é arrecadação; qualquer outro é bancário.
      */
     private static typeOf(value: string): BoletoType {
-        return value[0] === '8' || value.length === 48 ? 'arrecadacao' : 'bancario';
+        return value[0] === '8' || value.length === 48 ? 'collection' : 'bank';
     }
 
     /** Módulo 10 para os identificadores de valor 6 e 7, módulo 11 para 8 e 9. */
@@ -291,14 +291,14 @@ export class Boleto extends AbstractValidatableDocument {
             return null;
         }
         const barcode = Boleto.barcodeOf(this.sanitize(this._raw));
-        const linhaDigitavel = Boleto.lineOf(barcode);
+        const digitableLine = Boleto.lineOf(barcode);
 
         if (barcode[0] === '8') {
             const identifier = Number(barcode[2]);
             return {
-                type: 'arrecadacao',
+                type: 'collection',
                 barcode,
-                linhaDigitavel,
+                digitableLine,
                 bankCode: null,
                 currencyCode: null,
                 dueFactor: null,
@@ -313,9 +313,9 @@ export class Boleto extends AbstractValidatableDocument {
 
         const dueFactor = Number(barcode.slice(5, 9));
         return {
-            type: 'bancario',
+            type: 'bank',
             barcode,
-            linhaDigitavel,
+            digitableLine,
             bankCode: barcode.slice(0, 3),
             currencyCode: barcode[3] as string,
             dueFactor,
@@ -339,8 +339,8 @@ export class Boleto extends AbstractValidatableDocument {
     }
 
     /** A linha digitável (só dígitos), ou `null` quando o valor não é um boleto válido. */
-    toLinhaDigitavel(): string | null {
-        return this.parse()?.linhaDigitavel ?? null;
+    toDigitableLine(): string | null {
+        return this.parse()?.digitableLine ?? null;
     }
 
     /** A família do boleto. */

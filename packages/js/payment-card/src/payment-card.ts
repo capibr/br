@@ -64,7 +64,7 @@ const GENERATE_BRANDS: Readonly<Record<CardBrand, { prefixes: string[]; length: 
  */
 export class Cartao extends AbstractValidatableDocument {
     protected documentName(): string {
-        return 'cartao';
+        return 'payment-card';
     }
 
     /**

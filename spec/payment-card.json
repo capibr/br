@@ -1,6 +1,6 @@
 {
     "$schema": "./schema/document.schema.json",
-    "document": "cartao",
+    "document": "payment-card",
     "description": "Payment card number (PAN): 8 to 19 digits that pass Luhn (ISO/IEC 7812), one repeated digit rejected, the brand inferred from the BIN in meta.brand (best-effort).",
     "cases": [
         {

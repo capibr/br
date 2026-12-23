@@ -42,8 +42,8 @@ const here = dirname(fileURLToPath(import.meta.url));
 const spec = JSON.parse(readFileSync(findSpec(here, 'payment-card.json'), 'utf-8')) as SpecFile;
 
 describe('Parity: spec/payment-card.json, same answers in every language', () => {
-    it('is the cartao spec', () => {
-        expect(spec.document).toBe('cartao');
+    it('is the payment-card spec', () => {
+        expect(spec.document).toBe('payment-card');
         expect(spec.cases.length).toBeGreaterThan(0);
     });
 

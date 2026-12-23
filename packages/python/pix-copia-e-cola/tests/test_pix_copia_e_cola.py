@@ -101,7 +101,7 @@ def test_parses_the_dynamic_example() -> None:
         "key": None,
         "keyType": None,
         "url": "pix.example.com/8b3da2f39a4140d1a91abd93113bd441",
-        "infoAdicional": None,
+        "additionalInfo": None,
         "fss": None,
         "merchantCategoryCode": "0000",
         "transactionCurrency": "986",
@@ -143,7 +143,7 @@ def test_parses_every_field() -> None:
         "key": "pix@bcb.gov.br",
         "keyType": "email",
         "url": None,
-        "infoAdicional": "Pedido",
+        "additionalInfo": "Pedido",
         "fss": "12345678",
         "merchantCategoryCode": "5812",
         "transactionCurrency": "986",
@@ -439,13 +439,13 @@ def test_builds_every_field() -> None:
         CITY,
         amount_in_cents=1050,
         txid="ABC123",
-        info_adicional="Pedido",
+        additional_info="Pedido",
         postal_code="01001000",
         merchant_category_code="5812",
     )
     info = PixCopiaECola(value).parse()
     assert info is not None
-    assert (info.amount, info.txid, info.info_adicional, info.postal_code) == (
+    assert (info.amount, info.txid, info.additional_info, info.postal_code) == (
         "10.50",
         "ABC123",
         "Pedido",
@@ -553,7 +553,7 @@ def test_module_functions() -> None:
         CITY,
         amount_in_cents=1050,
         txid="ABC123",
-        info_adicional="Pedido",
+        additional_info="Pedido",
         postal_code="01001000",
         merchant_category_code="5812",
         unique=True,
@@ -563,7 +563,7 @@ def test_module_functions() -> None:
         CITY,
         amount_in_cents=1050,
         txid="ABC123",
-        info_adicional="Pedido",
+        additional_info="Pedido",
         postal_code="01001000",
         merchant_category_code="5812",
         unique=True,

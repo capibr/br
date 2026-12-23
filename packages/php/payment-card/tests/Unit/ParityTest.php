@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use Capibr\PaymentCard\Cartao;
 use Capibr\Core\Contracts\DocumentMeta;
+use Capibr\PaymentCard\Cartao;
 
 /*
  * Paridade entre linguagens: spec/payment-card.json, na raiz do repositório, é lido por este
@@ -45,8 +45,8 @@ function cartaoSpecPath(string $start, string $file): string
 $spec = json_decode((string) file_get_contents(cartaoSpecPath(__DIR__, 'payment-card.json')), true, 512, JSON_THROW_ON_ERROR);
 
 describe('Parity: spec/payment-card.json, same answers in PHP and TypeScript', function () use ($spec) {
-    it('is the cartao spec', function () use ($spec) {
-        expect($spec['document'])->toBe('cartao')
+    it('is the payment-card spec', function () use ($spec) {
+        expect($spec['document'])->toBe('payment-card')
             ->and($spec['cases'])->not->toBeEmpty();
     });
 

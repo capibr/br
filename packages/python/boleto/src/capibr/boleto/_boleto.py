@@ -15,7 +15,7 @@ from capibr.core import (
     random_int,
 )
 
-BoletoType = Literal["bancario", "arrecadacao"]
+BoletoType = Literal["bank", "collection"]
 """As duas famílias de boleto: cobrança bancária e arrecadação (concessionárias e tributos)."""
 
 SEGMENTS: dict[str, str] = {
@@ -61,12 +61,12 @@ class BoletoInfo:
     """
 
     type: BoletoType
-    """``bancario`` (cobrança bancária) ou ``arrecadacao`` (concessionárias, tributos etc.)."""
+    """``bank`` (cobrança bancária) ou ``collection`` (concessionárias, tributos etc.)."""
 
     barcode: str
     """O código de barras de 44 dígitos."""
 
-    linha_digitavel: str
+    digitable_line: str
     """A linha digitável, só os dígitos: 47 (bancário) ou 48 (arrecadação)."""
 
     bank_code: str | None
@@ -112,7 +112,7 @@ class BoletoInfo:
         return {
             "type": self.type,
             "barcode": self.barcode,
-            "linhaDigitavel": self.linha_digitavel,
+            "digitableLine": self.digitable_line,
             "bankCode": self.bank_code,
             "currencyCode": self.currency_code,
             "dueFactor": self.due_factor,
@@ -136,19 +136,19 @@ class Boleto(AbstractValidatableDocument):
     """
 
     @staticmethod
-    def generate(boleto_type: BoletoType = "bancario", *, formatted: bool = False) -> str:
+    def generate(boleto_type: BoletoType = "bank", *, formatted: bool = False) -> str:
         """Gera um boleto válido e devolve a sua linha digitável.
 
-        ``bancario`` (47 dígitos, o padrão) ou ``arrecadacao`` (48 dígitos); com
+        ``bank`` (47 dígitos, o padrão) ou ``collection`` (48 dígitos); com
         separadores quando ``formatted`` é verdadeiro. Lança :class:`ValueError` quando
         ``boleto_type`` não é um dos dois valores de :data:`BoletoType`.
         """
-        if boleto_type == "bancario":
+        if boleto_type == "bank":
             bank = BANK_FIRST_DIGITS[random_int(0, len(BANK_FIRST_DIGITS) - 1)]
             rest = random_digits(3, bank) + "9"
             tail = str(random_int(1000, 9999)) + random_digits(35)
             barcode = f"{rest}{_mod11_bancario(rest + tail)}{tail}"
-        elif boleto_type == "arrecadacao":
+        elif boleto_type == "collection":
             head = (
                 "8"
                 + SEGMENT_CODES[random_int(0, len(SEGMENT_CODES) - 1)]
@@ -170,7 +170,7 @@ class Boleto(AbstractValidatableDocument):
 
         if length not in (44, 47, 48):
             return ReasonCode.WRONG_LENGTH
-        if _type_of(value) == "arrecadacao":
+        if _type_of(value) == "collection":
             # Linha digitável de 47 dígitos é só do bancário, e código de banco nunca usa o
             # 8 que identifica a arrecadação, então essa linha não vira código de barras.
             if (
@@ -200,14 +200,14 @@ class Boleto(AbstractValidatableDocument):
         if self._do_validate() is not None:
             return None
         barcode = _barcode_of(self._sanitize(self._raw))
-        linha_digitavel = _line_of(barcode)
+        digitable_line = _line_of(barcode)
 
         if barcode[0] == "8":
             identifier = int(barcode[2])
             return BoletoInfo(
-                type="arrecadacao",
+                type="collection",
                 barcode=barcode,
-                linha_digitavel=linha_digitavel,
+                digitable_line=digitable_line,
                 bank_code=None,
                 currency_code=None,
                 due_factor=None,
@@ -221,9 +221,9 @@ class Boleto(AbstractValidatableDocument):
 
         due_factor = int(barcode[5:9])
         return BoletoInfo(
-            type="bancario",
+            type="bank",
             barcode=barcode,
-            linha_digitavel=linha_digitavel,
+            digitable_line=digitable_line,
             bank_code=barcode[0:3],
             currency_code=barcode[3],
             due_factor=due_factor,
@@ -242,10 +242,10 @@ class Boleto(AbstractValidatableDocument):
         info = self.parse()
         return None if info is None else info.barcode
 
-    def to_linha_digitavel(self) -> str | None:
+    def to_digitable_line(self) -> str | None:
         """A linha digitável (só os dígitos), ou None quando o valor não é um boleto válido."""
         info = self.parse()
-        return None if info is None else info.linha_digitavel
+        return None if info is None else info.digitable_line
 
     def _extract_meta(self, normalized: str) -> DocumentMeta:
         """A família do boleto."""
@@ -309,7 +309,7 @@ def _type_of(value: str) -> BoletoType:
     Um valor que começa com 8 (o identificador de produto da arrecadação na FEBRABAN)
     ou que tem 48 dígitos é arrecadação; qualquer outro é bancário.
     """
-    return "arrecadacao" if value.startswith("8") or len(value) == 48 else "bancario"
+    return "collection" if value.startswith("8") or len(value) == 48 else "bank"
 
 
 def _field_check_digit(value: str, field: str) -> int:

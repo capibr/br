@@ -20,7 +20,7 @@ describe('functional helpers', () => {
                 type: 'nfe',
                 brand: null,
                 keyType: null,
-                isMatriz: null,
+                isHeadOffice: null,
                 isAlphanumeric: false,
                 pattern: null,
             },

@@ -28,7 +28,7 @@ const OLD = /[A-Z]{3}\d{4}/;
  */
 export class Placa extends AbstractValidatableDocument {
     protected documentName(): string {
-        return 'placa';
+        return 'license-plate';
     }
 
     /**

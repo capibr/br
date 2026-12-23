@@ -53,8 +53,8 @@ describe('gerar, the documents', () => {
             [['titulo'], () => tituloEleitor.generate(false)],
             [['certidao'], () => certidao.generate()],
             [['cep', '-f'], () => cep.generate(true)],
-            [['boleto'], () => boleto.generate('bancario', false)],
-            [['boleto', '--tipo', 'arrecadacao', '-f'], () => boleto.generate('arrecadacao', true)],
+            [['boleto'], () => boleto.generate('bank', false)],
+            [['boleto', '--tipo', 'collection', '-f'], () => boleto.generate('collection', true)],
             [['pix-copia-e-cola'], () => pixCopiaECola.generate('evp')],
             [['brcode', '--tipo', 'cpf'], () => pixCopiaECola.generate('cpf')],
             [['chave-nfe'], () => chaveNfe.generate('55', false, false)],
@@ -133,7 +133,7 @@ describe('gerar, the documents', () => {
             err: 'capibr gerar: valor inválido para --tipo: x (use cpf, cnpj, email, phone, evp)\n',
         });
         expect((await cli(['gerar', 'boleto', '--tipo', 'x'])).err).toBe(
-            'capibr gerar: valor inválido para --tipo: x (use bancario, arrecadacao)\n',
+            'capibr gerar: valor inválido para --tipo: x (use bank, collection)\n',
         );
         expect((await cli(['gerar', 'brcode', '--tipo', 'x'])).err).toBe(
             'capibr gerar: valor inválido para --tipo: x (use cpf, cnpj, email, phone, evp)\n',
@@ -272,7 +272,7 @@ describe('gerar, the records', () => {
             veiculo({ referenceDate: REFERENCE }),
         ]);
         const block = (v: typeof a) =>
-            `placa:         ${v.placa}\nRENAVAM:       ${v.renavam}\nano do modelo: ${v.modelYear}`;
+            `placa:         ${v.licensePlate}\nRENAVAM:       ${v.renavam}\nano do modelo: ${v.modelYear}`;
         expect(out).toBe(`${block(a)}\n\n${block(b)}\n`);
     });
 

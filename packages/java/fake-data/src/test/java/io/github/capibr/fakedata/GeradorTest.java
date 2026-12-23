@@ -7,8 +7,6 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import io.github.capibr.paymentcard.CardBrand;
-import io.github.capibr.paymentcard.Cartao;
 import io.github.capibr.cep.Cep;
 import io.github.capibr.cnh.Cnh;
 import io.github.capibr.cnpj.Cnpj;
@@ -19,12 +17,14 @@ import io.github.capibr.core.ValidationException;
 import io.github.capibr.cpf.Cpf;
 import io.github.capibr.ddd.Ddd;
 import io.github.capibr.ie.Ie;
+import io.github.capibr.licenseplate.Placa;
+import io.github.capibr.paymentcard.CardBrand;
+import io.github.capibr.paymentcard.Cartao;
+import io.github.capibr.phone.Telefone;
 import io.github.capibr.pis.Pis;
 import io.github.capibr.pix.Pix;
-import io.github.capibr.licenseplate.Placa;
 import io.github.capibr.renavam.Renavam;
 import io.github.capibr.rg.Rg;
-import io.github.capibr.phone.Telefone;
 import io.github.capibr.tituloeleitor.TituloEleitor;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
@@ -253,7 +253,7 @@ class GeradorTest {
                             () -> Gerador.pessoa(pessoa(1).withUf(uf)),
                             uf);
             assertEquals(ReasonCode.UNKNOWN_UF, e.reason());
-            assertEquals("gerador", e.document());
+            assertEquals("fake-data", e.document());
         }
         assertEquals(
                 "XX",
@@ -513,7 +513,7 @@ class GeradorTest {
         assertThrows(UnsupportedOperationException.class, () -> map.put("x", 1));
         Veiculo v = new Veiculo("ABC1D23", "12345678900", 2020);
         Map<String, Object> vehicle = new LinkedHashMap<>();
-        vehicle.put("placa", "ABC1D23");
+        vehicle.put("licensePlate", "ABC1D23");
         vehicle.put("renavam", "12345678900");
         vehicle.put("modelYear", 2020);
         assertEquals(vehicle, v.toMap());

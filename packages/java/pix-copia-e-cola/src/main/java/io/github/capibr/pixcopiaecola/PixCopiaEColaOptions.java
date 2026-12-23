@@ -16,7 +16,7 @@ import java.util.Objects;
  *     digitar o valor
  * @param txid o identificador da transação: de 1 a 25 letras e dígitos, ou {@code ***} (sem
  *     identificador); {@code null} vale {@code ***}
- * @param infoAdicional texto livre mostrado ao pagador (campo 26-02), ou {@code null}
+ * @param additionalInfo texto livre mostrado ao pagador (campo 26-02), ou {@code null}
  * @param postalCode o CEP do recebedor (campo 61), ou {@code null}
  * @param merchantCategoryCode Merchant Category Code, 4 dígitos; {@code null} vale {@code 0000}
  *     (não informado)
@@ -28,7 +28,7 @@ public record PixCopiaEColaOptions(
         String merchantCity,
         Long amountInCents,
         String txid,
-        String infoAdicional,
+        String additionalInfo,
         String postalCode,
         String merchantCategoryCode,
         boolean unique) {
@@ -72,7 +72,7 @@ public record PixCopiaEColaOptions(
                 merchantCity,
                 amountInCents,
                 txid,
-                infoAdicional,
+                additionalInfo,
                 postalCode,
                 merchantCategoryCode,
                 unique);
@@ -91,7 +91,7 @@ public record PixCopiaEColaOptions(
                 merchantCity,
                 amountInCents,
                 txid,
-                infoAdicional,
+                additionalInfo,
                 postalCode,
                 merchantCategoryCode,
                 unique);
@@ -110,7 +110,7 @@ public record PixCopiaEColaOptions(
                 merchantCity,
                 amountInCents,
                 txid,
-                infoAdicional,
+                additionalInfo,
                 postalCode,
                 merchantCategoryCode,
                 unique);
@@ -129,7 +129,7 @@ public record PixCopiaEColaOptions(
                 merchantCity,
                 amountInCents,
                 txid,
-                infoAdicional,
+                additionalInfo,
                 postalCode,
                 merchantCategoryCode,
                 unique);
@@ -148,7 +148,7 @@ public record PixCopiaEColaOptions(
                 merchantCity,
                 amountInCents,
                 txid,
-                infoAdicional,
+                additionalInfo,
                 postalCode,
                 merchantCategoryCode,
                 unique);
@@ -157,17 +157,17 @@ public record PixCopiaEColaOptions(
     /**
      * Uma cópia com o texto livre para o pagador.
      *
-     * @param infoAdicional o texto, ou {@code null} para nenhum
+     * @param additionalInfo o texto, ou {@code null} para nenhum
      * @return as novas opções
      */
-    public PixCopiaEColaOptions withInfoAdicional(String infoAdicional) {
+    public PixCopiaEColaOptions withAdditionalInfo(String additionalInfo) {
         return new PixCopiaEColaOptions(
                 key,
                 merchantName,
                 merchantCity,
                 amountInCents,
                 txid,
-                infoAdicional,
+                additionalInfo,
                 postalCode,
                 merchantCategoryCode,
                 unique);
@@ -186,7 +186,7 @@ public record PixCopiaEColaOptions(
                 merchantCity,
                 amountInCents,
                 txid,
-                infoAdicional,
+                additionalInfo,
                 postalCode,
                 merchantCategoryCode,
                 unique);
@@ -205,7 +205,7 @@ public record PixCopiaEColaOptions(
                 merchantCity,
                 amountInCents,
                 txid,
-                infoAdicional,
+                additionalInfo,
                 postalCode,
                 merchantCategoryCode,
                 unique);
@@ -224,7 +224,7 @@ public record PixCopiaEColaOptions(
                 merchantCity,
                 amountInCents,
                 txid,
-                infoAdicional,
+                additionalInfo,
                 postalCode,
                 merchantCategoryCode,
                 unique);

@@ -70,7 +70,9 @@ describe(Placa.name, () => {
     });
 
     it('prefixes the thrown reason with the document name', () => {
-        expect(() => new Placa('ABCD234').validateOrFail()).toThrow('placa: invalid_format');
+        expect(() => new Placa('ABCD234').validateOrFail()).toThrow(
+            'license-plate: invalid_format',
+        );
     });
 
     it('exposes the layout via meta.pattern', () => {
@@ -181,7 +183,7 @@ describe(Placa.name, () => {
         } catch (e) {
             expect(e).toBeInstanceOf(ValidationException);
             const ve = e as ValidationException;
-            expect(ve.document).toBe('placa');
+            expect(ve.document).toBe('license-plate');
             expect(ve.reason).toBe('invalid_format');
             expect(ve.normalized).toBe('ABCD234');
         }

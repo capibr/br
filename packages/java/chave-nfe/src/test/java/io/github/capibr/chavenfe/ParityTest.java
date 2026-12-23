@@ -33,7 +33,7 @@ class ParityTest {
     private static final Gson GSON = new GsonBuilder().serializeNulls().create();
 
     private static final List<String> META_KEYS =
-            List.of("uf", "type", "brand", "keyType", "isMatriz", "isAlphanumeric", "pattern");
+            List.of("uf", "type", "brand", "keyType", "isHeadOffice", "isAlphanumeric", "pattern");
 
     private static JsonObject spec() throws IOException {
         Path file = SpecFiles.find("chave-nfe.json");

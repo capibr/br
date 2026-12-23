@@ -4,7 +4,7 @@ from typing import Any, cast
 
 import pytest
 
-from capibr import cartao
+from capibr import payment_card
 from capibr.payment_card import Cartao, DocumentMeta, ReasonCode, ValidationError, ValidationResult
 from capibr.payment_card._payment_card import BRAND_RULES, DOUBLED, GENERATE_BRANDS
 
@@ -226,7 +226,7 @@ def test_validate_or_fail() -> None:
     assert Cartao("4111111111111111").validate_or_fail() is None  # type: ignore[func-returns-value]
     with pytest.raises(ValidationError) as caught:
         Cartao("4111 1111 1111 1112").validate_or_fail()
-    assert caught.value.document == "cartao"
+    assert caught.value.document == "payment-card"
     assert caught.value.reason is ReasonCode.BAD_CHECK_DIGIT
     assert caught.value.normalized == "4111111111111112"
 
@@ -238,21 +238,21 @@ def test_raw_and_strip() -> None:
 
 
 def test_module_functions() -> None:
-    assert cartao.validate("5555555555554444").meta == DocumentMeta(brand="mastercard")
-    assert cartao.is_valid("4111111111111111") is True
-    assert cartao.is_valid("4111111111111112") is False
-    assert cartao.format("4111111111111111") == "4111 1111 1111 1111"
-    assert cartao.strip("4111 1111 1111 1111") == "4111111111111111"
+    assert payment_card.validate("5555555555554444").meta == DocumentMeta(brand="mastercard")
+    assert payment_card.is_valid("4111111111111111") is True
+    assert payment_card.is_valid("4111111111111112") is False
+    assert payment_card.format("4111111111111111") == "4111 1111 1111 1111"
+    assert payment_card.strip("4111 1111 1111 1111") == "4111111111111111"
 
 
 def test_a_value_that_is_not_a_str_is_invalid_format() -> None:
-    assert cartao.validate(cast(Any, None)) == ValidationResult(
+    assert payment_card.validate(cast(Any, None)) == ValidationResult(
         False, ReasonCode.INVALID_FORMAT, "", None
     )
 
 
 def test_exports() -> None:
-    assert sorted(cartao.__all__) == sorted(
+    assert sorted(payment_card.__all__) == sorted(
         [
             "CardBrand",
             "Cartao",

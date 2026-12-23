@@ -9,7 +9,7 @@ from typing import Any
 
 import pytest
 
-from capibr import gerador
+from capibr import fake_data
 from capibr.fake_data import ValidationError
 from capibr.fake_data._seed import sequence
 from capibr.fake_data._tables import (
@@ -47,10 +47,19 @@ def snake(name: str) -> str:
     return re.sub("[A-Z]", lambda m: f"_{m.group().lower()}", name)
 
 
+# O nome do spec para a função da API, que ainda tem nome em português.
+FUNCTIONS = {
+    "person": "pessoa",
+    "company": "empresa",
+    "vehicle": "veiculo",
+    "paymentCard": "cartao",
+}
+
+
 def call(function: str, options: dict[str, Any]) -> dict[str, Any]:
     """Chama um gerador com as opções do spec e devolve o seu registro como dados simples."""
     kwargs = {snake(name): value for name, value in options.items()}
-    generator = getattr(gerador, function)
+    generator = getattr(fake_data, FUNCTIONS[function])
     result: dict[str, Any] = generator(**kwargs).to_dict()
     return result
 
@@ -67,7 +76,7 @@ def error_of(function: str, options: dict[str, Any]) -> str:
 
 
 def test_is_the_gerador_spec() -> None:
-    assert SPEC["document"] == "gerador"
+    assert SPEC["document"] == "fake-data"
     assert CASES
 
 
@@ -103,7 +112,7 @@ def test_case(case: dict[str, Any]) -> None:
 
 @pytest.mark.parametrize("case", SEQUENCES, ids=[f"sequence {i}" for i in range(len(SEQUENCES))])
 def test_sequence(case: dict[str, Any]) -> None:
-    outputs = gerador.with_seed(
+    outputs = fake_data.with_seed(
         case["seed"], lambda: [call(c["function"], c["options"]) for c in case["calls"]]
     )
     assert outputs == case["outputs"]

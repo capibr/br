@@ -7,9 +7,9 @@ from typing import Any, cast, get_args
 
 import pytest
 
+from capibr.core import use_source
 from capibr.payment_card import CardBrand, Cartao, generate, validate
 from capibr.payment_card._payment_card import GENERATE_BRANDS
-from capibr.core import use_source
 
 
 @pytest.fixture(autouse=True)

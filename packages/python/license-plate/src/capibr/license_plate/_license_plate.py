@@ -48,7 +48,7 @@ class Placa(AbstractValidatableDocument):
         return Placa(plate).format() if formatted else plate
 
     def _document_name(self) -> str:
-        return "placa"
+        return "license-plate"
 
     def _sanitize(self, value: str) -> str:
         """Passa as letras ASCII para maiúsculas e remove tudo o que não é A-Z ou 0-9.

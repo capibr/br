@@ -17,7 +17,7 @@ describe('functional helpers', () => {
                 type: 'birth',
                 brand: null,
                 keyType: null,
-                isMatriz: null,
+                isHeadOffice: null,
                 isAlphanumeric: null,
                 pattern: null,
             },

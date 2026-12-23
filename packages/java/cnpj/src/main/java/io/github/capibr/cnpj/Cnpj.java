@@ -216,7 +216,7 @@ public final class Cnpj extends AbstractValidatableDocument {
     @Override
     protected DocumentMeta extractMeta(String normalized) {
         return DocumentMeta.builder()
-                .isMatriz(normalized.startsWith("0001", 8))
+                .isHeadOffice(normalized.startsWith("0001", 8))
                 .isAlphanumeric(hasLetter(normalized))
                 .build();
     }

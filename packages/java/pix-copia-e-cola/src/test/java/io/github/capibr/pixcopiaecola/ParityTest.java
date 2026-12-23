@@ -36,7 +36,7 @@ class ParityTest {
     private static final Gson GSON = new GsonBuilder().serializeNulls().create();
 
     private static final List<String> META_KEYS =
-            List.of("uf", "type", "brand", "keyType", "isMatriz", "isAlphanumeric", "pattern");
+            List.of("uf", "type", "brand", "keyType", "isHeadOffice", "isAlphanumeric", "pattern");
 
     private static JsonObject spec() throws IOException {
         Path file = SpecFiles.find("pix-copia-e-cola.json");
@@ -105,7 +105,7 @@ class ParityTest {
                 .withAmountInCents(
                         o.has("amountInCents") ? o.get("amountInCents").getAsLong() : null)
                 .withTxid(text(o, "txid"))
-                .withInfoAdicional(text(o, "infoAdicional"))
+                .withAdditionalInfo(text(o, "additionalInfo"))
                 .withPostalCode(text(o, "postalCode"))
                 .withMerchantCategoryCode(text(o, "merchantCategoryCode"))
                 .withUnique(o.has("unique") && o.get("unique").getAsBoolean());

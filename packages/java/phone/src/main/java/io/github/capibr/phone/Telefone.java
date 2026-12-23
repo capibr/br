@@ -261,7 +261,7 @@ public final class Telefone extends AbstractValidatableDocument {
 
     @Override
     protected String documentName() {
-        return "telefone";
+        return "phone";
     }
 
     /**
@@ -391,7 +391,7 @@ public final class Telefone extends AbstractValidatableDocument {
         }
         return Ddd.info(ddd)
                 .map(DddInfo::ddd)
-                .orElseThrow(() -> new ValidationException("telefone", ReasonCode.UNKNOWN_UF, ddd));
+                .orElseThrow(() -> new ValidationException("phone", ReasonCode.UNKNOWN_UF, ddd));
     }
 
     /** As chaves de {@code map} cujo valor é {@code type}, em ordem. */

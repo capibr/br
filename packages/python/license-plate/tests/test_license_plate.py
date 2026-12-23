@@ -5,7 +5,7 @@ from typing import Any, cast
 
 import pytest
 
-from capibr import placa
+from capibr import license_plate
 from capibr.license_plate import DocumentMeta, Placa, ReasonCode, ValidationError, ValidationResult
 from capibr.license_plate._license_plate import LETTERS, MERCOSUL, OLD
 
@@ -71,7 +71,7 @@ def test_validate_or_fail() -> None:
     assert Placa("BRA1A23").validate_or_fail() is None  # type: ignore[func-returns-value]
     with pytest.raises(ValidationError) as caught:
         Placa("ab1-cd23").validate_or_fail()
-    assert caught.value.document == "placa"
+    assert caught.value.document == "license-plate"
     assert caught.value.reason is ReasonCode.INVALID_FORMAT
     assert caught.value.normalized == "AB1CD23"
 
@@ -89,7 +89,7 @@ def test_raw() -> None:
 
 
 def test_a_value_that_is_not_a_str_is_invalid_format() -> None:
-    assert placa.validate(cast(Any, None)) == ValidationResult(
+    assert license_plate.validate(cast(Any, None)) == ValidationResult(
         False, ReasonCode.INVALID_FORMAT, "", None
     )
 
@@ -101,17 +101,17 @@ def test_answers_a_1_mb_input_in_linear_time() -> None:
 
 
 def test_module_functions() -> None:
-    assert placa.validate("BRA1A23") == ValidationResult(
+    assert license_plate.validate("BRA1A23") == ValidationResult(
         True, None, "BRA1A23", DocumentMeta(pattern="mercosul")
     )
-    assert placa.is_valid("ABC-1234") is True
-    assert placa.is_valid("ABC-123") is False
-    assert placa.format("abc1234") == "ABC-1234"
-    assert placa.strip("bra-1a23") == "BRA1A23"
+    assert license_plate.is_valid("ABC-1234") is True
+    assert license_plate.is_valid("ABC-123") is False
+    assert license_plate.format("abc1234") == "ABC-1234"
+    assert license_plate.strip("bra-1a23") == "BRA1A23"
 
 
 def test_exports() -> None:
-    assert sorted(placa.__all__) == sorted(
+    assert sorted(license_plate.__all__) == sorted(
         [
             "DocumentMeta",
             "Placa",

@@ -54,7 +54,7 @@ describe('help', () => {
                 '  titulo-eleitor    título de eleitor (atalho: titulo)',
                 '  certidao          matrícula de certidão',
                 '  cep               CEP',
-                '  boleto            boleto, com --tipo bancario, arrecadacao',
+                '  boleto            boleto, com --tipo bank, collection',
                 '  pix-copia-e-cola  Pix copia e cola, com --tipo da chave (atalhos: copia-e-cola, brcode)',
                 '  chave-nfe         chave de acesso, com --modelo (atalho: nfe)',
                 '  telefone          telefone, com --tipo e --ddd (atalho: tel)',

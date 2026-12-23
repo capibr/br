@@ -42,7 +42,7 @@ export interface TelefoneOptions extends FormattedOptions {
 
 /** Opções de {@link CapibrFaker.boleto}. */
 export interface BoletoOptions extends FormattedOptions {
-    /** Família do boleto, `bancario` por padrão. */
+    /** Família do boleto, `bank` por padrão. */
     readonly type?: BoletoType;
 }
 

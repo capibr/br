@@ -17,9 +17,7 @@ import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/**
- * ShortCodes.java é packages/js/phone/scripts/public-utility-codes.json, gerado de novo.
- */
+/** ShortCodes.java é packages/js/phone/scripts/public-utility-codes.json, gerado de novo. */
 class ShortCodesTest {
     /** Sobe a partir de {@code start} até o arquivo JSON. */
     static Path findSource(Path start) throws FileNotFoundException {

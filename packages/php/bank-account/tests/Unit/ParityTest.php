@@ -36,21 +36,21 @@ function contaBancariaSpecPath(string $start, string $file): string
  *     supportedBanks: list<string>,
  *     cases: list<array{
  *         bank: int|string,
- *         agencia: string,
- *         conta: string,
+ *         branch: string,
+ *         account: string,
  *         valid: bool,
  *         reason?: string,
  *         field?: string,
- *         normalized: array{bank: string|null, agencia: string, conta: string},
- *         formatted: array{agencia: string, conta: string},
+ *         normalized: array{bank: string|null, branch: string, account: string},
+ *         formatted: array{branch: string, account: string},
  *     }>,
  * } $spec
  */
 $spec = json_decode((string) file_get_contents(contaBancariaSpecPath(__DIR__, 'bank-account.json')), true, 512, JSON_THROW_ON_ERROR);
 
 describe('Parity: spec/bank-account.json, same answers in PHP and TypeScript', function () use ($spec) {
-    it('is the conta-bancaria spec', function () use ($spec) {
-        expect($spec['document'])->toBe('conta-bancaria')
+    it('is the bank-account spec', function () use ($spec) {
+        expect($spec['document'])->toBe('bank-account')
             ->and($spec['cases'])->not->toBeEmpty();
     });
 
@@ -65,25 +65,26 @@ describe('Parity: spec/bank-account.json, same answers in PHP and TypeScript', f
             $i,
             $verb,
             json_encode($case['bank'], JSON_THROW_ON_ERROR),
-            json_encode($case['agencia'], JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE),
-            json_encode($case['conta'], JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE),
+            json_encode($case['branch'], JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE),
+            json_encode($case['account'], JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE),
         );
 
         it($name, function () use ($case) {
             $expected = new ContaBancariaResult(
                 $case['valid'],
                 $case['reason'] ?? null,
-                $case['field'] ?? null,
+                // O campo do spec (branch, account) como a API ainda o chama (agencia, conta).
+                ['branch' => 'agencia', 'account' => 'conta'][$case['field'] ?? ''] ?? $case['field'] ?? null,
                 $case['normalized']['bank'],
-                $case['normalized']['agencia'],
-                $case['normalized']['conta'],
+                $case['normalized']['branch'],
+                $case['normalized']['account'],
             );
 
-            expect(ContaBancaria::validate($case['bank'], $case['agencia'], $case['conta']))->toEqual($expected)
-                ->and(ContaBancaria::strip($case['agencia']))->toBe($case['normalized']['agencia'])
-                ->and(ContaBancaria::strip($case['conta']))->toBe($case['normalized']['conta'])
-                ->and(ContaBancaria::format($case['bank'], $case['agencia'], $case['conta']))
-                ->toEqual(new AgenciaConta($case['formatted']['agencia'], $case['formatted']['conta']));
+            expect(ContaBancaria::validate($case['bank'], $case['branch'], $case['account']))->toEqual($expected)
+                ->and(ContaBancaria::strip($case['branch']))->toBe($case['normalized']['branch'])
+                ->and(ContaBancaria::strip($case['account']))->toBe($case['normalized']['account'])
+                ->and(ContaBancaria::format($case['bank'], $case['branch'], $case['account']))
+                ->toEqual(new AgenciaConta($case['formatted']['branch'], $case['formatted']['account']));
         });
     }
 });

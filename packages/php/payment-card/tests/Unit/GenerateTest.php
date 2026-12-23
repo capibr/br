@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use Capibr\PaymentCard\Cartao;
 use Capibr\Core\Support\Random;
+use Capibr\PaymentCard\Cartao;
 
 /**
  * Faz Random::randomInt() devolver $numbers em ordem e depois voltar a random_int().

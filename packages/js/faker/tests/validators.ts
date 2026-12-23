@@ -77,7 +77,7 @@ function checkEmpresa(e: Empresa, options: Options): boolean {
 
 function checkVeiculo(v: Veiculo, options: Options): boolean {
     return (
-        validatePlaca(v.placa).meta?.pattern ===
+        validatePlaca(v.licensePlate).meta?.pattern ===
             (options['oldPlate'] === true ? 'old' : 'mercosul') &&
         isValidRenavam(v.renavam) &&
         Number.isInteger(v.modelYear)
@@ -124,9 +124,7 @@ export const VALIDATORS: Record<string, Check> = {
             (o['ddd'] === undefined || info.ddd === o['ddd'])
         );
     }),
-    boleto: text(
-        (v, o) => validateBoleto(v).meta?.type === (o['type'] ?? 'bancario') && mask(v, o),
-    ),
+    boleto: text((v, o) => validateBoleto(v).meta?.type === (o['type'] ?? 'bank') && mask(v, o)),
     pixKey: text((v, o) => validatePix(v).meta?.keyType === (o['type'] ?? 'evp')),
     chaveNfe: text((v, o) => {
         const info = parseChaveNfe(v);

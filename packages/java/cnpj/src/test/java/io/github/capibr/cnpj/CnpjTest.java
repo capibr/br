@@ -21,7 +21,7 @@ class CnpjTest {
     }
 
     private static DocumentMeta meta(boolean matriz, boolean alphanumeric) {
-        return DocumentMeta.builder().isMatriz(matriz).isAlphanumeric(alphanumeric).build();
+        return DocumentMeta.builder().isHeadOffice(matriz).isAlphanumeric(alphanumeric).build();
     }
 
     @Test
@@ -188,12 +188,12 @@ class CnpjTest {
     }
 
     @Test
-    void isMatrizOnlyForTheOrderNumber0001() {
-        assertTrue(new Cnpj("84773274000103").validate().meta().isMatriz());
-        assertFalse(new Cnpj("12ABC34501DE35").validate().meta().isMatriz());
-        assertFalse(new Cnpj("10000765432131").validate().meta().isMatriz());
-        assertTrue(new Cnpj("00000000000191").validate().meta().isMatriz());
-        assertFalse(new Cnpj("00010000000253").validate().meta().isMatriz());
+    void isHeadOfficeOnlyForTheOrderNumber0001() {
+        assertTrue(new Cnpj("84773274000103").validate().meta().isHeadOffice());
+        assertFalse(new Cnpj("12ABC34501DE35").validate().meta().isHeadOffice());
+        assertFalse(new Cnpj("10000765432131").validate().meta().isHeadOffice());
+        assertTrue(new Cnpj("00000000000191").validate().meta().isHeadOffice());
+        assertFalse(new Cnpj("00010000000253").validate().meta().isHeadOffice());
     }
 
     @Test

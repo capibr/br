@@ -2,26 +2,26 @@
 
 declare(strict_types=1);
 
+use Capibr\BankAccount\ContaBancaria;
 use Capibr\Boleto\Boleto;
 use Capibr\Cep\Cep;
 use Capibr\ChaveNfe\ChaveNfe;
 use Capibr\Cnh\Cnh;
 use Capibr\Cnpj\Cnpj;
 use Capibr\Cns\Cns;
-use Capibr\BankAccount\ContaBancaria;
 use Capibr\Core\Support\Random;
 use Capibr\Cpf\Cpf;
-use Capibr\FakerProvider\CapibrProvider;
 use Capibr\FakeData\Gerador;
+use Capibr\FakerProvider\CapibrProvider;
 use Capibr\Ie\Ie;
 use Capibr\Ie\InvalidStateRuleException;
 use Capibr\Ie\StateEnum;
+use Capibr\LicensePlate\Placa;
+use Capibr\Phone\Telefone;
 use Capibr\Pis\Pis;
 use Capibr\Pix\Pix;
-use Capibr\LicensePlate\Placa;
 use Capibr\Renavam\Renavam;
 use Capibr\Rg\Rg;
-use Capibr\Phone\Telefone;
 use Capibr\TituloEleitor\TituloEleitor;
 use Faker\Factory;
 use Faker\Generator;

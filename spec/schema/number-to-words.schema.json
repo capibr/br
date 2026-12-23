@@ -1,14 +1,14 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://github.com/capibr/spec/schema/extenso.schema.json",
-    "title": "Test cases for @capibr/extenso and capibr/extenso",
+    "$id": "https://github.com/capibr/spec/schema/number-to-words.schema.json",
+    "title": "Test cases for @capibr/number-to-words and capibr/number-to-words",
     "description": "Each case calls one function with named arguments and pins either the text it returns (expected, with the grammar source) or an exception (error: true).",
     "type": "object",
     "required": ["document", "description", "cases"],
     "additionalProperties": false,
     "properties": {
         "$schema": { "type": "string" },
-        "document": { "const": "extenso" },
+        "document": { "const": "number-to-words" },
         "description": { "type": "string", "minLength": 1 },
         "cases": {
             "type": "array",
@@ -18,18 +18,18 @@
                 "required": ["function", "args"],
                 "additionalProperties": false,
                 "properties": {
-                    "function": { "enum": ["numero", "moeda", "ordinal"] },
+                    "function": { "enum": ["cardinal", "currency", "ordinal"] },
                     "args": {
                         "type": "object",
                         "required": ["value"],
                         "additionalProperties": false,
                         "properties": {
                             "value": {
-                                "description": "An integer (moeda: centavos) or a string.",
+                                "description": "An integer (currency: centavos) or a string.",
                                 "type": ["integer", "string"]
                             },
-                            "feminino": { "type": "boolean" },
-                            "quatorze": { "type": "boolean" }
+                            "feminine": { "type": "boolean" },
+                            "alternateFourteen": { "type": "boolean" }
                         }
                     },
                     "expected": { "type": "string", "minLength": 1 },

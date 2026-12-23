@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use Capibr\PaymentCard\Cartao;
 use Capibr\Cep\Cep;
 use Capibr\Cnh\Cnh;
 use Capibr\Cnpj\Cnpj;
@@ -15,12 +14,13 @@ use Capibr\FakeData\Gerador;
 use Capibr\FakeData\Pessoa;
 use Capibr\FakeData\Tables;
 use Capibr\Ie\Ie;
+use Capibr\LicensePlate\Placa;
+use Capibr\PaymentCard\Cartao;
+use Capibr\Phone\Telefone;
 use Capibr\Pis\Pis;
 use Capibr\Pix\Pix;
-use Capibr\LicensePlate\Placa;
 use Capibr\Renavam\Renavam;
 use Capibr\Rg\Rg;
-use Capibr\Phone\Telefone;
 use Capibr\TituloEleitor\TituloEleitor;
 
 const GERADOR_REFERENCE = '2026-12-23';
@@ -210,7 +210,7 @@ describe('Gerador::pessoa()', function () {
         } catch (ValidationException $e) {
             expect($e->reason)->toBe(ReasonCode::UnknownUf)
                 ->and($e->normalized)->toBe('XX')
-                ->and($e->document)->toBe('gerador');
+                ->and($e->document)->toBe('fake-data');
         }
     });
 

@@ -49,7 +49,7 @@ describe(Pix.name, () => {
                 type: null,
                 brand: null,
                 keyType: 'email',
-                isMatriz: null,
+                isHeadOffice: null,
                 isAlphanumeric: null,
                 pattern: null,
             },

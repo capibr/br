@@ -33,7 +33,7 @@ const NON_GEOGRAPHIC: ReadonlyMap<string, TelefoneType> = new Map<string, Telefo
  */
 export class Telefone extends AbstractValidatableDocument {
     protected documentName(): string {
-        return 'telefone';
+        return 'phone';
     }
 
     /**
@@ -91,7 +91,7 @@ export class Telefone extends AbstractValidatableDocument {
         }
         const entry = dddInfo(ddd);
         if (entry === null) {
-            throw new ValidationException('telefone', ReasonCode.UnknownUf, String(ddd));
+            throw new ValidationException('phone', ReasonCode.UnknownUf, String(ddd));
         }
         return entry.ddd;
     }

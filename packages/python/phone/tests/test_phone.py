@@ -8,7 +8,7 @@ from typing import Any, cast, get_args
 
 import pytest
 
-from capibr import telefone
+from capibr import phone
 from capibr.core import use_source
 from capibr.ddd import all as all_ddds
 from capibr.phone import (
@@ -21,8 +21,8 @@ from capibr.phone import (
     ValidationError,
     ValidationResult,
 )
-from capibr.phone._short_codes import SHORT_CODES
 from capibr.phone._phone import AREA_CODE_TYPES, NON_GEOGRAPHIC, SEPARATORS
+from capibr.phone._short_codes import SHORT_CODES
 
 
 @pytest.fixture(autouse=True)
@@ -254,7 +254,7 @@ def test_lists_and_validate_or_fail() -> None:
     Telefone("11987654321").validate_or_fail()
     with pytest.raises(ValidationError) as caught:
         Telefone("(20) 98765-4321").validate_or_fail()
-    assert caught.value.document == "telefone"
+    assert caught.value.document == "phone"
     assert caught.value.reason is ReasonCode.UNKNOWN_UF
 
 
@@ -345,7 +345,7 @@ def test_formats_when_asked() -> None:
 def test_raises_for_an_area_code_not_in_force() -> None:
     with pytest.raises(ValidationError) as caught:
         Telefone.generate("mobile", "20")
-    assert caught.value.document == "telefone"
+    assert caught.value.document == "phone"
     assert caught.value.reason is ReasonCode.UNKNOWN_UF
     assert caught.value.normalized == "20"
     with pytest.raises(ValidationError) as other:
@@ -359,21 +359,21 @@ def test_raises_for_an_unknown_kind() -> None:
 
 
 def test_module_functions() -> None:
-    assert telefone.is_valid("(11) 98765-4321")
-    assert not telefone.is_valid("(11) 9876-5432")
-    assert telefone.validate("11987654321").meta == DocumentMeta(type="mobile", uf="SP")
-    assert telefone.info("0800 123 4567") == TelefoneInfo("toll_free", None, None)
-    assert telefone.info("120") is None
-    assert telefone.format("11987654321") == "(11) 98765-4321"
-    assert telefone.format_e164("(11) 98765-4321") == "+5511987654321"
-    assert telefone.strip("+55 (11) 98765-4321") == "11987654321"
-    assert re.fullmatch("[1-9]{2}9[0-9]{8}", telefone.generate())
-    assert re.fullmatch("61[2-5][0-9]{7}", telefone.generate("landline", "61"))
-    assert telefone.generate("mobile", 11, formatted=True).startswith("(11) 9")
+    assert phone.is_valid("(11) 98765-4321")
+    assert not phone.is_valid("(11) 9876-5432")
+    assert phone.validate("11987654321").meta == DocumentMeta(type="mobile", uf="SP")
+    assert phone.info("0800 123 4567") == TelefoneInfo("toll_free", None, None)
+    assert phone.info("120") is None
+    assert phone.format("11987654321") == "(11) 98765-4321"
+    assert phone.format_e164("(11) 98765-4321") == "+5511987654321"
+    assert phone.strip("+55 (11) 98765-4321") == "11987654321"
+    assert re.fullmatch("[1-9]{2}9[0-9]{8}", phone.generate())
+    assert re.fullmatch("61[2-5][0-9]{7}", phone.generate("landline", "61"))
+    assert phone.generate("mobile", 11, formatted=True).startswith("(11) 9")
 
 
 def test_exports() -> None:
-    assert sorted(telefone.__all__) == sorted(
+    assert sorted(phone.__all__) == sorted(
         [
             "DocumentMeta",
             "ReasonCode",

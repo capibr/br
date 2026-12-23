@@ -96,12 +96,12 @@ def test_keeps_the_digits_only() -> None:
 
 def test_reports_the_family_in_meta() -> None:
     assert Boleto(SANTANDER_LINE).validate() == ValidationResult(
-        True, None, SANTANDER_LINE, DocumentMeta(type="bancario")
+        True, None, SANTANDER_LINE, DocumentMeta(type="bank")
     )
-    assert Boleto(SANTANDER_BARCODE).validate().meta == DocumentMeta(type="bancario")
-    line = Boleto.generate("arrecadacao")
-    assert Boleto(line).validate().meta == DocumentMeta(type="arrecadacao")
-    assert Boleto(boleto.to_barcode(line) or "").validate().meta == DocumentMeta(type="arrecadacao")
+    assert Boleto(SANTANDER_BARCODE).validate().meta == DocumentMeta(type="bank")
+    line = Boleto.generate("collection")
+    assert Boleto(line).validate().meta == DocumentMeta(type="collection")
+    assert Boleto(boleto.to_barcode(line) or "").validate().meta == DocumentMeta(type="collection")
 
 
 def test_validate_or_fail() -> None:
@@ -130,9 +130,9 @@ def test_parse_reads_the_number_itself() -> None:
 
 def test_parses_a_bancario() -> None:
     assert Boleto(SANTANDER).parse() == BoletoInfo(
-        type="bancario",
+        type="bank",
         barcode=SANTANDER_BARCODE,
-        linha_digitavel=SANTANDER_LINE,
+        digitable_line=SANTANDER_LINE,
         bank_code="033",
         currency_code="9",
         due_factor=2046,
@@ -172,11 +172,11 @@ def test_due_date_of_the_factor() -> None:
 
 def test_parses_an_arrecadacao() -> None:
     use_source(LOWEST)
-    info = Boleto(Boleto.generate("arrecadacao")).parse()
+    info = Boleto(Boleto.generate("collection")).parse()
     assert info == BoletoInfo(
-        type="arrecadacao",
+        type="collection",
         barcode="81690000000" + "0" * 33,
-        linha_digitavel="816900000000000000000000000000000000000000000000",
+        digitable_line="816900000000000000000000000000000000000000000000",
         bank_code=None,
         currency_code=None,
         due_factor=None,
@@ -187,14 +187,14 @@ def test_parses_an_arrecadacao() -> None:
         value_identifier=6,
         free_field=None,
     )
-    assert info.to_dict()["linhaDigitavel"] == info.linha_digitavel
+    assert info.to_dict()["digitableLine"] == info.digitable_line
 
 
 def test_amount_only_for_identifiers_6_and_8() -> None:
     amounts = {}
     for identifier in range(4):
         use_source(identifier_source(identifier, LOWEST))
-        line = Boleto.generate("arrecadacao")
+        line = Boleto.generate("collection")
         info = Boleto(line).parse()
         assert info is not None
         amounts[info.value_identifier] = info.amount_in_cents
@@ -202,7 +202,7 @@ def test_amount_only_for_identifiers_6_and_8() -> None:
 
 
 def test_rejects_an_arrecadacao_shape_that_cannot_convert() -> None:
-    line = Boleto.generate("arrecadacao")
+    line = Boleto.generate("collection")
     assert reason(line[:47]) is ReasonCode.INVALID_FORMAT
     assert reason("7" + line[1:]) is ReasonCode.INVALID_FORMAT  # 48 dígitos sem começar com 8
     assert reason(line[0] + "0" + line[2:]) is ReasonCode.INVALID_FORMAT
@@ -214,7 +214,7 @@ def test_rejects_an_arrecadacao_shape_that_cannot_convert() -> None:
 def test_checks_each_field_of_an_arrecadacao_line() -> None:
     for identifier in range(4):
         use_source(identifier_source(identifier, HIGHEST))
-        line = Boleto.generate("arrecadacao")
+        line = Boleto.generate("collection")
         use_source(None)
         assert Boleto(line).is_valid()
         for position in (11, 23, 35, 47):
@@ -234,17 +234,17 @@ def test_checks_each_field_of_a_bancario_line() -> None:
 def test_checks_the_general_digit_of_barcodes() -> None:
     wrong = SANTANDER_BARCODE[:4] + "9" + SANTANDER_BARCODE[5:]
     assert reason(wrong) is ReasonCode.BAD_CHECK_DIGIT
-    barcode = boleto.to_barcode(Boleto.generate("arrecadacao")) or ""
+    barcode = boleto.to_barcode(Boleto.generate("collection")) or ""
     changed = barcode[:3] + str((int(barcode[3]) + 1) % 10) + barcode[4:]
     assert reason(changed) is ReasonCode.BAD_CHECK_DIGIT
 
 
 def test_converts_between_barcode_and_line() -> None:
     assert Boleto(SANTANDER_LINE).to_barcode() == SANTANDER_BARCODE
-    assert Boleto(SANTANDER_BARCODE).to_linha_digitavel() == SANTANDER_LINE
-    assert Boleto(SANTANDER_LINE).to_linha_digitavel() == SANTANDER_LINE
+    assert Boleto(SANTANDER_BARCODE).to_digitable_line() == SANTANDER_LINE
+    assert Boleto(SANTANDER_LINE).to_digitable_line() == SANTANDER_LINE
     assert Boleto("1").to_barcode() is None
-    assert Boleto("1").to_linha_digitavel() is None
+    assert Boleto("1").to_digitable_line() is None
 
 
 def test_masks_typeable_lines_only() -> None:
@@ -268,29 +268,29 @@ def test_not_a_string_is_invalid_format() -> None:
 def test_generates_valid_boletos_of_both_families() -> None:
     for _ in range(200):
         bancario = Boleto.generate()
-        arrecadacao = Boleto.generate("arrecadacao")
+        arrecadacao = Boleto.generate("collection")
         info = Boleto(bancario).parse()
         assert info is not None
-        assert info.type == "bancario"
+        assert info.type == "bank"
         assert not bancario.startswith("8")
         assert info.due_factor is not None
         assert 1000 <= info.due_factor <= 9999
         other = Boleto(arrecadacao).parse()
         assert other is not None
-        assert other.type == "arrecadacao"
+        assert other.type == "collection"
 
 
 def test_draws_every_part_from_its_range() -> None:
     use_source(LOWEST)
     assert Boleto.generate() == "00090000010000000000000000000000110000000000000"
-    assert Boleto.generate("arrecadacao") == "816900000000000000000000000000000000000000000000"
+    assert Boleto.generate("collection") == "816900000000000000000000000000000000000000000000"
     use_source(HIGHEST)
     assert Boleto.generate() == "99999999999999999999099999999990799999999999999"
-    assert Boleto.generate("arrecadacao") == "899099999994999999999997999999999997999999999997"
-    assert Boleto.generate("bancario", formatted=True) == (
+    assert Boleto.generate("collection") == "899099999994999999999997999999999997999999999997"
+    assert Boleto.generate("bank", formatted=True) == (
         "99999.99999 99999.999990 99999.999990 7 99999999999999"
     )
-    assert Boleto.generate("arrecadacao", formatted=True) == (
+    assert Boleto.generate("collection", formatted=True) == (
         "89909999999-4 99999999999-7 99999999999-7 99999999999-7"
     )
 
@@ -306,7 +306,7 @@ def test_draw_order() -> None:
     Boleto.generate()
     assert calls == [(0, 8), (0, 9), (0, 9), (1000, 9999)] + [(0, 9)] * 35
     calls.clear()
-    Boleto.generate("arrecadacao")
+    Boleto.generate("collection")
     assert calls == [(0, 7), (0, 3)] + [(0, 9)] * 40
 
 
@@ -319,7 +319,7 @@ def test_module_functions() -> None:
     assert boleto.is_valid(SANTANDER)
     assert boleto.is_valid(SANTANDER_BARCODE)
     assert not boleto.is_valid("03399028280335666124357800201014820460000027371")
-    assert boleto.validate(SANTANDER).meta == DocumentMeta(type="bancario")
+    assert boleto.validate(SANTANDER).meta == DocumentMeta(type="bank")
     assert boleto.validate("123").reason is ReasonCode.WRONG_LENGTH
     assert boleto.format(SANTANDER_LINE) == "03399.02827 03356.661243 57800.201014 8 20460000027371"
     assert boleto.format(SANTANDER_BARCODE) == SANTANDER_BARCODE
@@ -329,17 +329,17 @@ def test_module_functions() -> None:
     assert info.amount_in_cents == 27371
     assert boleto.parse("123") is None
     assert boleto.to_barcode(SANTANDER) == SANTANDER_BARCODE
-    assert boleto.to_linha_digitavel(SANTANDER_BARCODE) == SANTANDER_LINE
+    assert boleto.to_digitable_line(SANTANDER_BARCODE) == SANTANDER_LINE
     assert boleto.to_barcode("123") is None
-    assert boleto.to_linha_digitavel("123") is None
+    assert boleto.to_digitable_line("123") is None
     assert re.fullmatch("[0-9]{47}", boleto.generate())
-    assert re.fullmatch("8[0-9]{47}", boleto.generate("arrecadacao"))
+    assert re.fullmatch("8[0-9]{47}", boleto.generate("collection"))
     assert re.fullmatch(
         r"[0-9]{5}\.[0-9]{5} [0-9]{5}\.[0-9]{6} [0-9]{5}\.[0-9]{6} [0-9] [0-9]{14}",
         boleto.generate(formatted=True),
     )
     assert re.fullmatch(
-        r"([0-9]{11}-[0-9] ){3}[0-9]{11}-[0-9]", boleto.generate("arrecadacao", formatted=True)
+        r"([0-9]{11}-[0-9] ){3}[0-9]{11}-[0-9]", boleto.generate("collection", formatted=True)
     )
 
 
@@ -360,7 +360,7 @@ def test_exports() -> None:
             "parse",
             "strip",
             "to_barcode",
-            "to_linha_digitavel",
+            "to_digitable_line",
             "validate",
         ]
     )
@@ -372,7 +372,7 @@ def test_reads_every_digit_of_the_amount() -> None:
     assert info is not None
     assert info.amount_in_cents == 9_999_999_999
     use_source(identifier_source(2, HIGHEST))
-    info = Boleto(Boleto.generate("arrecadacao")).parse()
+    info = Boleto(Boleto.generate("collection")).parse()
     assert info is not None
     assert info.value_identifier == 8
     assert info.amount_in_cents == 99_999_999_999

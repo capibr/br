@@ -1,7 +1,5 @@
 package io.github.capibr.fakedata;
 
-import io.github.capibr.paymentcard.CardBrand;
-import io.github.capibr.paymentcard.Cartao;
 import io.github.capibr.cep.Cep;
 import io.github.capibr.cnh.Cnh;
 import io.github.capibr.cnpj.Cnpj;
@@ -13,14 +11,16 @@ import io.github.capibr.cpf.Cpf;
 import io.github.capibr.ddd.Ddd;
 import io.github.capibr.ddd.DddInfo;
 import io.github.capibr.ie.Ie;
+import io.github.capibr.licenseplate.Placa;
+import io.github.capibr.paymentcard.CardBrand;
+import io.github.capibr.paymentcard.Cartao;
+import io.github.capibr.phone.Telefone;
+import io.github.capibr.phone.TelefoneType;
 import io.github.capibr.pis.Pis;
 import io.github.capibr.pix.Pix;
 import io.github.capibr.pix.PixKeyType;
-import io.github.capibr.licenseplate.Placa;
 import io.github.capibr.renavam.Renavam;
 import io.github.capibr.rg.Rg;
-import io.github.capibr.phone.Telefone;
-import io.github.capibr.phone.TelefoneType;
 import io.github.capibr.tituloeleitor.TituloEleitor;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
@@ -339,7 +339,7 @@ public final class Gerador {
         }
         String code = value.toString();
         if (!Tables.UFS.contains(code)) {
-            throw new ValidationException("gerador", ReasonCode.UNKNOWN_UF, code);
+            throw new ValidationException("fake-data", ReasonCode.UNKNOWN_UF, code);
         }
         return code;
     }

@@ -7,7 +7,7 @@ export {
     parse,
     strip,
     toBarcode,
-    toLinhaDigitavel,
+    toDigitableLine,
     validate,
 } from './functions.js';
 

@@ -1,10 +1,10 @@
 {
-    "$schema": "./schema/extenso.schema.json",
-    "document": "extenso",
-    "description": "Números, valores em reais e ordinais por extenso: numero(), moeda() e ordinal(), com os argumentos nomeados de cada chamada. Em moeda(), um inteiro é um valor em centavos e um texto é um valor em reais com até duas casas decimais. Um caso com error: true espera uma exceção.",
+    "$schema": "./schema/number-to-words.schema.json",
+    "document": "number-to-words",
+    "description": "Números, valores em reais e ordinais por extenso: cardinal(), currency() e ordinal(), com os argumentos nomeados de cada chamada. Em currency(), um inteiro é um valor em centavos e um texto é um valor em reais com até duas casas decimais. Um caso com error: true espera uma exceção.",
     "cases": [
         {
-            "function": "numero",
+            "function": "cardinal",
             "args": {
                 "value": 0
             },
@@ -12,7 +12,7 @@
             "source": "TJMG, \"Uma gota de gramática\" nº 51 (entre o milhar e a centena não se usa \"e\", exceto com centena inteira; ordinais sem hífen): https://bd.tjmg.jus.br/bitstreams/9ef154bc-d001-4ebd-88ee-2ae1aac1b1bd/download"
         },
         {
-            "function": "numero",
+            "function": "cardinal",
             "args": {
                 "value": 28
             },
@@ -20,7 +20,7 @@
             "source": "Câmara Municipal de Belo Horizonte, Guia de Redação, \"Algarismo ou extenso\" (\"e\" entre centenas, dezenas e unidades; \"mil quatrocentos e nove\", \"mil e duzentos\"; \"mil e quarenta e nove\"): https://www.cmbh.mg.gov.br/atividade-legislativa/guia-de-reda%C3%A7%C3%A3o/algarismo-ou-extenso"
         },
         {
-            "function": "numero",
+            "function": "cardinal",
             "args": {
                 "value": 349
             },
@@ -28,7 +28,7 @@
             "source": "Câmara Municipal de Belo Horizonte, Guia de Redação, \"Algarismo ou extenso\" (\"e\" entre centenas, dezenas e unidades; \"mil quatrocentos e nove\", \"mil e duzentos\"; \"mil e quarenta e nove\"): https://www.cmbh.mg.gov.br/atividade-legislativa/guia-de-reda%C3%A7%C3%A3o/algarismo-ou-extenso"
         },
         {
-            "function": "numero",
+            "function": "cardinal",
             "args": {
                 "value": 100
             },
@@ -36,7 +36,7 @@
             "source": "Câmara Municipal de Belo Horizonte, Guia de Redação, \"Algarismo ou extenso\" (\"e\" entre centenas, dezenas e unidades; \"mil quatrocentos e nove\", \"mil e duzentos\"; \"mil e quarenta e nove\"): https://www.cmbh.mg.gov.br/atividade-legislativa/guia-de-reda%C3%A7%C3%A3o/algarismo-ou-extenso"
         },
         {
-            "function": "numero",
+            "function": "cardinal",
             "args": {
                 "value": 101
             },
@@ -44,7 +44,7 @@
             "source": "Câmara Municipal de Belo Horizonte, Guia de Redação, \"Algarismo ou extenso\" (\"e\" entre centenas, dezenas e unidades; \"mil quatrocentos e nove\", \"mil e duzentos\"; \"mil e quarenta e nove\"): https://www.cmbh.mg.gov.br/atividade-legislativa/guia-de-reda%C3%A7%C3%A3o/algarismo-ou-extenso"
         },
         {
-            "function": "numero",
+            "function": "cardinal",
             "args": {
                 "value": 1000
             },
@@ -52,7 +52,7 @@
             "source": "Senado Federal, Manual de Comunicação, \"Números\" (\"Não use 1 mil, use apenas mil\"; \"1,2 milhão de usuários\"): https://www12.senado.leg.br/manualdecomunicacao/estilos/numeros"
         },
         {
-            "function": "numero",
+            "function": "cardinal",
             "args": {
                 "value": 1409
             },
@@ -60,7 +60,7 @@
             "source": "Câmara Municipal de Belo Horizonte, Guia de Redação, \"Algarismo ou extenso\" (\"e\" entre centenas, dezenas e unidades; \"mil quatrocentos e nove\", \"mil e duzentos\"; \"mil e quarenta e nove\"): https://www.cmbh.mg.gov.br/atividade-legislativa/guia-de-reda%C3%A7%C3%A3o/algarismo-ou-extenso"
         },
         {
-            "function": "numero",
+            "function": "cardinal",
             "args": {
                 "value": 1200
             },
@@ -68,7 +68,7 @@
             "source": "Câmara Municipal de Belo Horizonte, Guia de Redação, \"Algarismo ou extenso\" (\"e\" entre centenas, dezenas e unidades; \"mil quatrocentos e nove\", \"mil e duzentos\"; \"mil e quarenta e nove\"): https://www.cmbh.mg.gov.br/atividade-legislativa/guia-de-reda%C3%A7%C3%A3o/algarismo-ou-extenso"
         },
         {
-            "function": "numero",
+            "function": "cardinal",
             "args": {
                 "value": 2400
             },
@@ -76,7 +76,7 @@
             "source": "TJMG, \"Uma gota de gramática\" nº 51 (entre o milhar e a centena não se usa \"e\", exceto com centena inteira; ordinais sem hífen): https://bd.tjmg.jus.br/bitstreams/9ef154bc-d001-4ebd-88ee-2ae1aac1b1bd/download"
         },
         {
-            "function": "numero",
+            "function": "cardinal",
             "args": {
                 "value": 1458
             },
@@ -84,7 +84,7 @@
             "source": "TJMG, \"Uma gota de gramática\" nº 51 (entre o milhar e a centena não se usa \"e\", exceto com centena inteira; ordinais sem hífen): https://bd.tjmg.jus.br/bitstreams/9ef154bc-d001-4ebd-88ee-2ae1aac1b1bd/download"
         },
         {
-            "function": "numero",
+            "function": "cardinal",
             "args": {
                 "value": 672049
             },
@@ -92,7 +92,7 @@
             "source": "Câmara Municipal de Belo Horizonte, Guia de Redação, \"Algarismo ou extenso\" (\"e\" entre centenas, dezenas e unidades; \"mil quatrocentos e nove\", \"mil e duzentos\"; \"mil e quarenta e nove\"): https://www.cmbh.mg.gov.br/atividade-legislativa/guia-de-reda%C3%A7%C3%A3o/algarismo-ou-extenso"
         },
         {
-            "function": "numero",
+            "function": "cardinal",
             "args": {
                 "value": "2856672049"
             },
@@ -100,7 +100,7 @@
             "source": "Câmara Municipal de Belo Horizonte, Guia de Redação, \"Algarismo ou extenso\" (\"e\" entre centenas, dezenas e unidades; \"mil quatrocentos e nove\", \"mil e duzentos\"; \"mil e quarenta e nove\"): https://www.cmbh.mg.gov.br/atividade-legislativa/guia-de-reda%C3%A7%C3%A3o/algarismo-ou-extenso (sem as vírgulas entre as classes, que o pacote não escreve)"
         },
         {
-            "function": "numero",
+            "function": "cardinal",
             "args": {
                 "value": 12464000
             },
@@ -108,7 +108,7 @@
             "source": "TJMG, \"Uma gota de gramática\" nº 51 (entre o milhar e a centena não se usa \"e\", exceto com centena inteira; ordinais sem hífen): https://bd.tjmg.jus.br/bitstreams/9ef154bc-d001-4ebd-88ee-2ae1aac1b1bd/download"
         },
         {
-            "function": "numero",
+            "function": "cardinal",
             "args": {
                 "value": 45989989
             },
@@ -116,7 +116,7 @@
             "source": "Câmara Municipal de Belo Horizonte, Guia de Redação, \"Algarismo ou extenso\" (\"e\" entre centenas, dezenas e unidades; \"mil quatrocentos e nove\", \"mil e duzentos\"; \"mil e quarenta e nove\"): https://www.cmbh.mg.gov.br/atividade-legislativa/guia-de-reda%C3%A7%C3%A3o/algarismo-ou-extenso (sem a vírgula)"
         },
         {
-            "function": "numero",
+            "function": "cardinal",
             "args": {
                 "value": 1000000
             },
@@ -124,7 +124,7 @@
             "source": "Senado Federal, Manual de Comunicação, \"Números\" (\"Não use 1 mil, use apenas mil\"; \"1,2 milhão de usuários\"): https://www12.senado.leg.br/manualdecomunicacao/estilos/numeros"
         },
         {
-            "function": "numero",
+            "function": "cardinal",
             "args": {
                 "value": 1200000
             },
@@ -132,7 +132,7 @@
             "source": "Regra do \"e\" entre classes (TJMG e CMBH) aplicada a cada classe; o mesmo resultado do CLDR/ICU 74 (pt, spellout)"
         },
         {
-            "function": "numero",
+            "function": "cardinal",
             "args": {
                 "value": 2001000000
             },
@@ -140,7 +140,7 @@
             "source": "Regra do \"e\" entre classes (TJMG e CMBH) aplicada a cada classe; o mesmo resultado do CLDR/ICU 74 (pt, spellout)"
         },
         {
-            "function": "numero",
+            "function": "cardinal",
             "args": {
                 "value": 1001200
             },
@@ -148,7 +148,7 @@
             "source": "Regra do \"e\" entre classes (TJMG e CMBH) aplicada a cada classe; o mesmo resultado do CLDR/ICU 74 (pt, spellout)"
         },
         {
-            "function": "numero",
+            "function": "cardinal",
             "args": {
                 "value": "1000000000000000"
             },
@@ -156,7 +156,7 @@
             "source": "Regra do \"e\" entre classes (TJMG e CMBH) aplicada a cada classe; o mesmo resultado do CLDR/ICU 74 (pt, spellout)"
         },
         {
-            "function": "numero",
+            "function": "cardinal",
             "args": {
                 "value": "999999999999999999"
             },
@@ -164,7 +164,7 @@
             "source": "Regra do \"e\" entre classes (TJMG e CMBH) aplicada a cada classe; o mesmo resultado do CLDR/ICU 74 (pt, spellout)"
         },
         {
-            "function": "numero",
+            "function": "cardinal",
             "args": {
                 "value": 14
             },
@@ -172,16 +172,16 @@
             "source": "Dicio, \"Catorze ou quatorze\": as duas formas estão corretas: https://www.dicio.com.br/catorze-ou-quatorze/"
         },
         {
-            "function": "numero",
+            "function": "cardinal",
             "args": {
                 "value": 14,
-                "quatorze": true
+                "alternateFourteen": true
             },
             "expected": "quatorze",
             "source": "Dicio, \"Catorze ou quatorze\": as duas formas estão corretas: https://www.dicio.com.br/catorze-ou-quatorze/"
         },
         {
-            "function": "numero",
+            "function": "cardinal",
             "args": {
                 "value": 16
             },
@@ -189,7 +189,7 @@
             "source": "Regra do \"e\" entre classes (TJMG e CMBH) aplicada a cada classe; o mesmo resultado do CLDR/ICU 74 (pt, spellout)"
         },
         {
-            "function": "numero",
+            "function": "cardinal",
             "args": {
                 "value": -5
             },
@@ -197,7 +197,7 @@
             "source": "Entrada aceita: inteiro (number seguro ou bigint no TypeScript, int no PHP) ou texto só com dígitos ASCII e sinal opcional"
         },
         {
-            "function": "numero",
+            "function": "cardinal",
             "args": {
                 "value": "-0"
             },
@@ -205,7 +205,7 @@
             "source": "Entrada aceita: inteiro (number seguro ou bigint no TypeScript, int no PHP) ou texto só com dígitos ASCII e sinal opcional"
         },
         {
-            "function": "numero",
+            "function": "cardinal",
             "args": {
                 "value": "007"
             },
@@ -213,7 +213,7 @@
             "source": "Entrada aceita: inteiro (number seguro ou bigint no TypeScript, int no PHP) ou texto só com dígitos ASCII e sinal opcional"
         },
         {
-            "function": "numero",
+            "function": "cardinal",
             "args": {
                 "value": "-00"
             },
@@ -221,7 +221,7 @@
             "source": "Entrada aceita: inteiro (number seguro ou bigint no TypeScript, int no PHP) ou texto só com dígitos ASCII e sinal opcional"
         },
         {
-            "function": "numero",
+            "function": "cardinal",
             "args": {
                 "value": "000"
             },
@@ -229,112 +229,112 @@
             "source": "Entrada aceita: inteiro (number seguro ou bigint no TypeScript, int no PHP) ou texto só com dígitos ASCII e sinal opcional"
         },
         {
-            "function": "numero",
+            "function": "cardinal",
             "args": {
                 "value": 2,
-                "feminino": true
+                "feminine": true
             },
             "expected": "duas",
             "source": "Dad Squarisi, Correio Braziliense, \"Duas milhões de vagas? Nãoooo\" (milhão é substantivo masculino; mil concorda: duzentas mil pessoas, duas mil crianças): https://blogs.correiobraziliense.com.br/dad/duas-milhoes-de-vagas-naoooooooooo/"
         },
         {
-            "function": "numero",
+            "function": "cardinal",
             "args": {
                 "value": 2000,
-                "feminino": true
+                "feminine": true
             },
             "expected": "duas mil",
             "source": "Dad Squarisi, Correio Braziliense, \"Duas milhões de vagas? Nãoooo\" (milhão é substantivo masculino; mil concorda: duzentas mil pessoas, duas mil crianças): https://blogs.correiobraziliense.com.br/dad/duas-milhoes-de-vagas-naoooooooooo/"
         },
         {
-            "function": "numero",
+            "function": "cardinal",
             "args": {
                 "value": 200000,
-                "feminino": true
+                "feminine": true
             },
             "expected": "duzentas mil",
             "source": "Dad Squarisi, Correio Braziliense, \"Duas milhões de vagas? Nãoooo\" (milhão é substantivo masculino; mil concorda: duzentas mil pessoas, duas mil crianças): https://blogs.correiobraziliense.com.br/dad/duas-milhoes-de-vagas-naoooooooooo/"
         },
         {
-            "function": "numero",
+            "function": "cardinal",
             "args": {
                 "value": 400000,
-                "feminino": true
+                "feminine": true
             },
             "expected": "quatrocentas mil",
             "source": "Dad Squarisi, Correio Braziliense, \"Duas milhões de vagas? Nãoooo\" (milhão é substantivo masculino; mil concorda: duzentas mil pessoas, duas mil crianças): https://blogs.correiobraziliense.com.br/dad/duas-milhoes-de-vagas-naoooooooooo/"
         },
         {
-            "function": "numero",
+            "function": "cardinal",
             "args": {
                 "value": 2000000,
-                "feminino": true
+                "feminine": true
             },
             "expected": "dois milhões",
             "source": "Dad Squarisi, Correio Braziliense, \"Duas milhões de vagas? Nãoooo\" (milhão é substantivo masculino; mil concorda: duzentas mil pessoas, duas mil crianças): https://blogs.correiobraziliense.com.br/dad/duas-milhoes-de-vagas-naoooooooooo/"
         },
         {
-            "function": "numero",
+            "function": "cardinal",
             "args": {
                 "value": 200000000,
-                "feminino": true
+                "feminine": true
             },
             "expected": "duzentos milhões",
             "source": "Dad Squarisi, Correio Braziliense, \"Duas milhões de vagas? Nãoooo\" (milhão é substantivo masculino; mil concorda: duzentas mil pessoas, duas mil crianças): https://blogs.correiobraziliense.com.br/dad/duas-milhoes-de-vagas-naoooooooooo/"
         },
         {
-            "function": "numero",
+            "function": "cardinal",
             "args": {
                 "value": 21,
-                "feminino": true
+                "feminine": true
             },
             "expected": "vinte e uma",
             "source": "Regra do \"e\" entre classes (TJMG e CMBH) aplicada a cada classe; o mesmo resultado do CLDR/ICU 74 (pt, spellout)"
         },
         {
-            "function": "numero",
+            "function": "cardinal",
             "args": {
                 "value": "1000000000000000000"
             },
             "error": true
         },
         {
-            "function": "numero",
+            "function": "cardinal",
             "args": {
                 "value": "1.000"
             },
             "error": true
         },
         {
-            "function": "numero",
+            "function": "cardinal",
             "args": {
                 "value": "+5"
             },
             "error": true
         },
         {
-            "function": "numero",
+            "function": "cardinal",
             "args": {
                 "value": " 5"
             },
             "error": true
         },
         {
-            "function": "numero",
+            "function": "cardinal",
             "args": {
                 "value": ""
             },
             "error": true
         },
         {
-            "function": "numero",
+            "function": "cardinal",
             "args": {
                 "value": "٥"
             },
             "error": true
         },
         {
-            "function": "moeda",
+            "function": "currency",
             "args": {
                 "value": 100
             },
@@ -342,7 +342,7 @@
             "source": "Embrapa, Manual de Produção Editorial, \"Número\" (unidade monetária por extenso segue o plural; \"3,2 milhões e 5,8 milhões de reais\"): https://www.embrapa.br/en/manual-de-producao-editorial/numero"
         },
         {
-            "function": "moeda",
+            "function": "currency",
             "args": {
                 "value": 200
             },
@@ -350,7 +350,7 @@
             "source": "Embrapa, Manual de Produção Editorial, \"Número\" (unidade monetária por extenso segue o plural; \"3,2 milhões e 5,8 milhões de reais\"): https://www.embrapa.br/en/manual-de-producao-editorial/numero"
         },
         {
-            "function": "moeda",
+            "function": "currency",
             "args": {
                 "value": 145846
             },
@@ -358,7 +358,7 @@
             "source": "TJMG, \"Uma gota de gramática\" nº 51 (entre o milhar e a centena não se usa \"e\", exceto com centena inteira; ordinais sem hífen): https://bd.tjmg.jus.br/bitstreams/9ef154bc-d001-4ebd-88ee-2ae1aac1b1bd/download"
         },
         {
-            "function": "moeda",
+            "function": "currency",
             "args": {
                 "value": "45989989.00"
             },
@@ -366,7 +366,7 @@
             "source": "Câmara Municipal de Belo Horizonte, Guia de Redação, \"Algarismo ou extenso\" (\"e\" entre centenas, dezenas e unidades; \"mil quatrocentos e nove\", \"mil e duzentos\"; \"mil e quarenta e nove\"): https://www.cmbh.mg.gov.br/atividade-legislativa/guia-de-reda%C3%A7%C3%A3o/algarismo-ou-extenso (sem a vírgula)"
         },
         {
-            "function": "moeda",
+            "function": "currency",
             "args": {
                 "value": "1000000"
             },
@@ -374,7 +374,7 @@
             "source": "Senado Federal, Manual de Comunicação, \"Números\" (\"Não use 1 mil, use apenas mil\"; \"1,2 milhão de usuários\"): https://www12.senado.leg.br/manualdecomunicacao/estilos/numeros"
         },
         {
-            "function": "moeda",
+            "function": "currency",
             "args": {
                 "value": "2000000000"
             },
@@ -382,7 +382,7 @@
             "source": "Embrapa, Manual de Produção Editorial, \"Número\" (unidade monetária por extenso segue o plural; \"3,2 milhões e 5,8 milhões de reais\"): https://www.embrapa.br/en/manual-de-producao-editorial/numero"
         },
         {
-            "function": "moeda",
+            "function": "currency",
             "args": {
                 "value": "1500000"
             },
@@ -390,7 +390,7 @@
             "source": "Regra do \"e\" entre classes (TJMG e CMBH) aplicada a cada classe; o mesmo resultado do CLDR/ICU 74 (pt, spellout)"
         },
         {
-            "function": "moeda",
+            "function": "currency",
             "args": {
                 "value": "1000000,01"
             },
@@ -398,7 +398,7 @@
             "source": "Senado Federal, Manual de Comunicação, \"Números\" (\"Não use 1 mil, use apenas mil\"; \"1,2 milhão de usuários\"): https://www12.senado.leg.br/manualdecomunicacao/estilos/numeros"
         },
         {
-            "function": "moeda",
+            "function": "currency",
             "args": {
                 "value": 1
             },
@@ -406,7 +406,7 @@
             "source": "Embrapa, Manual de Produção Editorial, \"Número\" (unidade monetária por extenso segue o plural; \"3,2 milhões e 5,8 milhões de reais\"): https://www.embrapa.br/en/manual-de-producao-editorial/numero"
         },
         {
-            "function": "moeda",
+            "function": "currency",
             "args": {
                 "value": 50
             },
@@ -414,7 +414,7 @@
             "source": "Embrapa, Manual de Produção Editorial, \"Número\" (unidade monetária por extenso segue o plural; \"3,2 milhões e 5,8 milhões de reais\"): https://www.embrapa.br/en/manual-de-producao-editorial/numero"
         },
         {
-            "function": "moeda",
+            "function": "currency",
             "args": {
                 "value": "0,5"
             },
@@ -422,7 +422,7 @@
             "source": "Entrada aceita: inteiro (number seguro ou bigint no TypeScript, int no PHP) ou texto só com dígitos ASCII e sinal opcional"
         },
         {
-            "function": "moeda",
+            "function": "currency",
             "args": {
                 "value": "00,50"
             },
@@ -430,7 +430,7 @@
             "source": "Entrada aceita: inteiro (number seguro ou bigint no TypeScript, int no PHP) ou texto só com dígitos ASCII e sinal opcional"
         },
         {
-            "function": "moeda",
+            "function": "currency",
             "args": {
                 "value": "-000"
             },
@@ -438,7 +438,7 @@
             "source": "Entrada aceita: inteiro (number seguro ou bigint no TypeScript, int no PHP) ou texto só com dígitos ASCII e sinal opcional"
         },
         {
-            "function": "moeda",
+            "function": "currency",
             "args": {
                 "value": "1.5"
             },
@@ -446,7 +446,7 @@
             "source": "Entrada aceita: inteiro (number seguro ou bigint no TypeScript, int no PHP) ou texto só com dígitos ASCII e sinal opcional"
         },
         {
-            "function": "moeda",
+            "function": "currency",
             "args": {
                 "value": 0
             },
@@ -454,7 +454,7 @@
             "source": "Embrapa, Manual de Produção Editorial, \"Número\" (unidade monetária por extenso segue o plural; \"3,2 milhões e 5,8 milhões de reais\"): https://www.embrapa.br/en/manual-de-producao-editorial/numero"
         },
         {
-            "function": "moeda",
+            "function": "currency",
             "args": {
                 "value": -1450
             },
@@ -462,44 +462,44 @@
             "source": "Entrada aceita: inteiro (number seguro ou bigint no TypeScript, int no PHP) ou texto só com dígitos ASCII e sinal opcional"
         },
         {
-            "function": "moeda",
+            "function": "currency",
             "args": {
                 "value": 1450,
-                "quatorze": true
+                "alternateFourteen": true
             },
             "expected": "quatorze reais e cinquenta centavos",
             "source": "Dicio, \"Catorze ou quatorze\": as duas formas estão corretas: https://www.dicio.com.br/catorze-ou-quatorze/"
         },
         {
-            "function": "moeda",
+            "function": "currency",
             "args": {
                 "value": "1.234"
             },
             "error": true
         },
         {
-            "function": "moeda",
+            "function": "currency",
             "args": {
                 "value": "1,"
             },
             "error": true
         },
         {
-            "function": "moeda",
+            "function": "currency",
             "args": {
                 "value": "R$ 1,00"
             },
             "error": true
         },
         {
-            "function": "moeda",
+            "function": "currency",
             "args": {
                 "value": "1000000000000000000"
             },
             "error": true
         },
         {
-            "function": "moeda",
+            "function": "currency",
             "args": {
                 "value": "999999999999999999.99"
             },
@@ -606,7 +606,7 @@
             "function": "ordinal",
             "args": {
                 "value": 21,
-                "feminino": true
+                "feminine": true
             },
             "expected": "vigésima primeira",
             "source": "Dad Squarisi, Correio Braziliense, \"Qual o ordinal de 200? E de 500, 600, 700?\" (lista de ordinais; décimo primeiro, tricentésimo vigésimo quarto, milésimo octogésimo nono): https://blogs.correiobraziliense.com.br/dad/qual-o-ordinal-de-200-e-de-500-600-700/"

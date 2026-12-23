@@ -55,7 +55,7 @@ export const MAX_QTD = 10_000;
 
 export const PIX_TYPES = ['cpf', 'cnpj', 'email', 'phone', 'evp'] as const;
 export const PESSOA_PIX_TYPES = ['cpf', 'email', 'phone', 'evp'] as const;
-export const BOLETO_TYPES = ['bancario', 'arrecadacao'] as const;
+export const BOLETO_TYPES = ['bank', 'collection'] as const;
 export const TELEFONE_TYPES = [
     'mobile',
     'landline',
@@ -209,7 +209,7 @@ export const GENERATORS: readonly Generator[] = [
         `boleto, com --tipo ${BOLETO_TYPES.join(', ')}`,
         ['tipo', 'formatado'],
         (v) => {
-            const type = choice(text(v, 'tipo') ?? 'bancario', '--tipo', BOLETO_TYPES);
+            const type = choice(text(v, 'tipo') ?? 'bank', '--tipo', BOLETO_TYPES);
             return () => boleto.generate(type, formatted(v));
         },
     ),
@@ -306,7 +306,7 @@ export const GENERATORS: readonly Generator[] = [
             return () => {
                 const result = gerador.veiculo(options);
                 const lines = record([
-                    ['placa', result.placa],
+                    ['placa', result.licensePlate],
                     ['RENAVAM', result.renavam],
                     ['ano do modelo', result.modelYear],
                 ]);

@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Capibr\FakeData;
 
-use Capibr\PaymentCard\Cartao;
 use Capibr\Cep\Cep;
 use Capibr\Cnh\Cnh;
 use Capibr\Cnpj\Cnpj;
@@ -15,12 +14,13 @@ use Capibr\Core\Support\Random;
 use Capibr\Cpf\Cpf;
 use Capibr\Ddd\Ddd;
 use Capibr\Ie\Ie;
+use Capibr\LicensePlate\Placa;
+use Capibr\PaymentCard\Cartao;
+use Capibr\Phone\Telefone;
 use Capibr\Pis\Pis;
 use Capibr\Pix\Pix;
-use Capibr\LicensePlate\Placa;
 use Capibr\Renavam\Renavam;
 use Capibr\Rg\Rg;
-use Capibr\Phone\Telefone;
 use Capibr\TituloEleitor\TituloEleitor;
 
 /**
@@ -301,7 +301,7 @@ final class Gerador
         // strtoupper() só muda letras ASCII, como faz o lado TypeScript.
         $value = strtoupper($uf);
         if (!in_array($value, Tables::UFS)) {
-            throw new ValidationException('gerador', ReasonCode::UnknownUf, $value);
+            throw new ValidationException('fake-data', ReasonCode::UnknownUf, $value);
         }
 
         return $value;

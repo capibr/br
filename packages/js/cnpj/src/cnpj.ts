@@ -125,7 +125,7 @@ export class Cnpj extends AbstractValidatableDocument {
      */
     protected extractMeta(normalized: string): DocumentMeta {
         return documentMeta({
-            isMatriz: normalized.slice(8, 12) === '0001',
+            isHeadOffice: normalized.slice(8, 12) === '0001',
             isAlphanumeric: /[A-Z]/.test(normalized),
         });
     }

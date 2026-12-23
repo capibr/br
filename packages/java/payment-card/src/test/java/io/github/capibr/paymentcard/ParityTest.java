@@ -26,10 +26,12 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-/** Paridade: spec/payment-card.json, lido por toda linguagem. Inclua ou altere casos só nesse JSON. */
+/**
+ * Paridade: spec/payment-card.json, lido por toda linguagem. Inclua ou altere casos só nesse JSON.
+ */
 class ParityTest {
     private static final List<String> META_KEYS =
-            List.of("uf", "type", "brand", "keyType", "isMatriz", "isAlphanumeric", "pattern");
+            List.of("uf", "type", "brand", "keyType", "isHeadOffice", "isAlphanumeric", "pattern");
 
     private static JsonObject spec() throws IOException {
         Path file = SpecFiles.find("payment-card.json");
@@ -65,7 +67,7 @@ class ParityTest {
     @Test
     void isTheCartaoSpec() throws IOException {
         JsonObject spec = spec();
-        assertEquals("cartao", spec.get("document").getAsString());
+        assertEquals("payment-card", spec.get("document").getAsString());
         assertFalse(spec.getAsJsonArray("cases").isEmpty());
     }
 

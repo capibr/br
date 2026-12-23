@@ -34,7 +34,7 @@ class ParityTest {
     private static final Gson GSON = new GsonBuilder().serializeNulls().create();
 
     private static final List<String> META_KEYS =
-            List.of("uf", "type", "brand", "keyType", "isMatriz", "isAlphanumeric", "pattern");
+            List.of("uf", "type", "brand", "keyType", "isHeadOffice", "isAlphanumeric", "pattern");
 
     private static JsonObject spec() throws IOException {
         Path file = SpecFiles.find("phone.json");
@@ -70,7 +70,7 @@ class ParityTest {
     @Test
     void isTheTelefoneSpec() throws IOException {
         JsonObject spec = spec();
-        assertEquals("telefone", spec.get("document").getAsString());
+        assertEquals("phone", spec.get("document").getAsString());
         assertFalse(spec.getAsJsonArray("cases").isEmpty());
     }
 

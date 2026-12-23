@@ -23,9 +23,9 @@ final readonly class Veiculo
     ) {
     }
 
-    /** @return array{placa: string, renavam: string, modelYear: int} */
+    /** @return array{licensePlate: string, renavam: string, modelYear: int} */
     public function toArray(): array
     {
-        return ['placa' => $this->placa, 'renavam' => $this->renavam, 'modelYear' => $this->modelYear];
+        return ['licensePlate' => $this->placa, 'renavam' => $this->renavam, 'modelYear' => $this->modelYear];
     }
 }

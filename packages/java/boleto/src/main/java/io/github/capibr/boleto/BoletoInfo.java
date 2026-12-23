@@ -13,10 +13,10 @@ import java.util.Map;
  * outras linguagens (e o {@code spec/}) usam. Um componente que não se aplica à família do boleto é
  * {@code null}.
  *
- * @param type {@code BANCARIO} (cobrança bancária) ou {@code ARRECADACAO} (concessionárias,
- *     tributos e convênios)
+ * @param type {@code BANK} (cobrança bancária) ou {@code COLLECTION} (concessionárias, tributos e
+ *     convênios)
  * @param barcode o código de barras de 44 dígitos
- * @param linhaDigitavel a linha digitável, só dígitos: 47 dígitos (bancário) ou 48 (arrecadação)
+ * @param digitableLine a linha digitável, só dígitos: 47 dígitos (bancário) ou 48 (arrecadação)
  * @param bankCode bancário: o código do banco de 3 dígitos (posições 1 a 3 do código de barras)
  * @param currencyCode bancário: o código da moeda (posição 4; 9 é o real)
  * @param dueFactor bancário: o fator de vencimento (posições 6 a 9)
@@ -32,7 +32,7 @@ import java.util.Map;
 public record BoletoInfo(
         BoletoType type,
         String barcode,
-        String linhaDigitavel,
+        String digitableLine,
         String bankCode,
         String currencyCode,
         Integer dueFactor,
@@ -54,7 +54,7 @@ public record BoletoInfo(
         Map<String, Object> map = new LinkedHashMap<>();
         map.put("type", type.code());
         map.put("barcode", barcode);
-        map.put("linhaDigitavel", linhaDigitavel);
+        map.put("digitableLine", digitableLine);
         map.put("bankCode", bankCode);
         map.put("currencyCode", currencyCode);
         map.put("dueFactor", dueFactor);

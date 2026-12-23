@@ -166,9 +166,9 @@ public final class PixCopiaECola extends AbstractValidatableDocument {
         String mai =
                 tlv("00", GUI)
                         + tlv("01", options.key())
-                        + (options.infoAdicional() == null
+                        + (options.additionalInfo() == null
                                 ? ""
-                                : tlv("02", options.infoAdicional()));
+                                : tlv("02", options.additionalInfo()));
         String txid = options.txid();
         String category = options.merchantCategoryCode();
         String payload =
@@ -313,7 +313,7 @@ public final class PixCopiaECola extends AbstractValidatableDocument {
         Map<String, String> mai = parsed.mai();
         Map<String, String> additional = parsed.additional();
 
-        // Os limites de chave (77), infoAdicional (72) e URL (77) do manual não precisam de
+        // Os limites de chave (77), additionalInfo (72) e URL (77) do manual não precisam de
         // verificação própria: são o que o template de 99 caracteres deixa ao lado do GUI de 14
         // caracteres.
         if (badLength(root, ROOT_FIXED, ROOT_MAX)

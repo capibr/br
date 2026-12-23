@@ -28,7 +28,7 @@ final readonly class DocumentMeta
         /** Tipo da chave PIX, por exemplo 'cpf', 'cnpj', 'email', 'phone', 'evp'. */
         public ?string $keyType = null,
         /** CNPJ: se é a matriz, e não uma filial. */
-        public ?bool $isMatriz = null,
+        public ?bool $isHeadOffice = null,
         /** CNPJ: se o número usa o formato alfanumérico. */
         public ?bool $isAlphanumeric = null,
         /** Layout da placa, por exemplo 'mercosul' ou 'old'. */

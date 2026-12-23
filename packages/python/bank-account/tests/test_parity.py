@@ -8,7 +8,7 @@ from typing import Any
 
 import pytest
 
-from capibr import conta_bancaria
+from capibr import bank_account
 
 
 def find_spec(start: Path, file: str) -> Path:
@@ -27,7 +27,7 @@ CASES: list[dict[str, Any]] = SPEC["cases"]
 
 
 def test_is_the_conta_bancaria_spec() -> None:
-    assert SPEC["document"] == "conta-bancaria"
+    assert SPEC["document"] == "bank-account"
     assert CASES
 
 
@@ -37,19 +37,31 @@ def test_find_spec_reports_a_missing_file(tmp_path: Path) -> None:
 
 
 def test_supported_banks() -> None:
-    assert conta_bancaria.supported_banks() == SPEC["supportedBanks"]
+    assert bank_account.supported_banks() == SPEC["supportedBanks"]
+
+
+# Os nomes do spec (branch, account) para os da API, que ainda diz agencia e conta.
+SPEC_NAMES = {"agencia": "branch", "conta": "account"}
+
+
+def in_spec_terms(data: dict[str, Any]) -> dict[str, Any]:
+    """Um resultado da API com as chaves e o campo nos nomes do spec."""
+    renamed = {SPEC_NAMES.get(key, key): value for key, value in data.items()}
+    if "field" in renamed:
+        renamed["field"] = SPEC_NAMES.get(renamed["field"], renamed["field"])
+    return renamed
 
 
 @pytest.mark.parametrize("case", CASES, ids=[f"case {i}" for i in range(len(CASES))])
 def test_case(case: dict[str, Any]) -> None:
-    result = conta_bancaria.validate(case["bank"], case["agencia"], case["conta"])
-    assert result.to_dict() == {
+    result = bank_account.validate(case["bank"], case["branch"], case["account"])
+    assert in_spec_terms(result.to_dict()) == {
         "valid": case["valid"],
         "reason": case.get("reason"),
         "field": case.get("field"),
         **case["normalized"],
     }
-    assert conta_bancaria.strip(case["agencia"]) == case["normalized"]["agencia"]
-    assert conta_bancaria.strip(case["conta"]) == case["normalized"]["conta"]
-    formatted = conta_bancaria.format(case["bank"], case["agencia"], case["conta"])
-    assert formatted.to_dict() == case["formatted"]
+    assert bank_account.strip(case["branch"]) == case["normalized"]["branch"]
+    assert bank_account.strip(case["account"]) == case["normalized"]["account"]
+    formatted = bank_account.format(case["bank"], case["branch"], case["account"])
+    assert in_spec_terms(formatted.to_dict()) == case["formatted"]

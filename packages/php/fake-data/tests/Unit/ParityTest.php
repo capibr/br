@@ -31,6 +31,12 @@ function geradorSpecPath(string $start, string $file): string
     return $dir . '/spec/' . $file;
 }
 
+/** O método de Gerador que o nome de função do spec ainda chama, até a API ser renomeada. */
+function geradorMethod(string $function): string
+{
+    return ['person' => 'pessoa', 'company' => 'empresa', 'vehicle' => 'veiculo', 'paymentCard' => 'cartao'][$function];
+}
+
 /**
  * Chama um gerador com as opções nomeadas do spec e devolve a saída como array.
  *
@@ -40,7 +46,7 @@ function geradorSpecPath(string $start, string $file): string
 function geradorCall(string $function, array $options): array
 {
     /** @var \Capibr\FakeData\Pessoa|\Capibr\FakeData\Empresa|\Capibr\FakeData\Veiculo|\Capibr\FakeData\CartaoTeste $result */
-    $result = Gerador::{$function}(...$options);
+    $result = Gerador::{geradorMethod($function)}(...$options);
 
     return $result->toArray();
 }
@@ -53,7 +59,7 @@ function geradorCall(string $function, array $options): array
 function geradorError(string $function, array $options): string
 {
     try {
-        Gerador::{$function}(...$options);
+        Gerador::{geradorMethod($function)}(...$options);
     } catch (ValidationException $e) {
         return $e->reason->value;
     } catch (InvalidArgumentException) {
@@ -76,8 +82,8 @@ function geradorError(string $function, array $options): string
 $spec = json_decode((string) file_get_contents(geradorSpecPath(__DIR__, 'fake-data.json')), true, 512, JSON_THROW_ON_ERROR);
 
 describe('Parity: spec/fake-data.json, same answers in PHP and TypeScript', function () use ($spec) {
-    it('is the gerador spec', function () use ($spec) {
-        expect($spec['document'])->toBe('gerador')
+    it('is the fake-data spec', function () use ($spec) {
+        expect($spec['document'])->toBe('fake-data')
             ->and($spec['cases'])->not->toBeEmpty();
     });
 

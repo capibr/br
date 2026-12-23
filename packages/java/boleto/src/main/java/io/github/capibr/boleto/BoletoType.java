@@ -7,13 +7,13 @@ package io.github.capibr.boleto;
  */
 public enum BoletoType {
     /** Cobrança bancária: linha digitável de 47 dígitos (Carta-Circular 2.926). */
-    BANCARIO("bancario"),
+    BANK("bank"),
 
     /**
      * Concessionárias, tributos e outros convênios: linha digitável de 48 dígitos (layout da
      * FEBRABAN).
      */
-    ARRECADACAO("arrecadacao");
+    COLLECTION("collection");
 
     private final String code;
 
@@ -23,7 +23,7 @@ public enum BoletoType {
 
     /**
      * A família como as outras linguagens e {@code meta().type()} a escrevem, por exemplo {@code
-     * "bancario"}.
+     * "bank"}.
      *
      * @return o código em minúsculas
      */

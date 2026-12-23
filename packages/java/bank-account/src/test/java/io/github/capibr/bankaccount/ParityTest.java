@@ -28,11 +28,14 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
 /**
- * Paridade: spec/bank-account.json, lido por toda linguagem. Inclua ou altere casos só nesse
- * JSON.
+ * Paridade: spec/bank-account.json, lido por toda linguagem. Inclua ou altere casos só nesse JSON.
  */
 class ParityTest {
     private static final Gson GSON = new GsonBuilder().serializeNulls().create();
+
+    /** O campo do spec (branch, account) pelo código que a API ainda dá (agencia, conta). */
+    private static final Map<String, String> SPEC_FIELDS =
+            Map.of("agencia", "branch", "conta", "account");
 
     private static JsonObject spec() throws IOException {
         Path file = SpecFiles.find("bank-account.json");
@@ -52,7 +55,7 @@ class ParityTest {
     @Test
     void isTheContaBancariaSpec() throws IOException {
         JsonObject spec = spec();
-        assertEquals("conta-bancaria", spec.get("document").getAsString());
+        assertEquals("bank-account", spec.get("document").getAsString());
         assertFalse(spec.getAsJsonArray("cases").isEmpty());
         assertEquals(spec.get("supportedBanks"), GSON.toJsonTree(ContaBancaria.supportedBanks()));
     }
@@ -68,8 +71,8 @@ class ParityTest {
     @MethodSource("cases")
     void matchesTheSpec(int index, JsonObject c) {
         JsonPrimitive bank = c.getAsJsonPrimitive("bank");
-        String agencia = c.get("agencia").getAsString();
-        String conta = c.get("conta").getAsString();
+        String agencia = c.get("branch").getAsString();
+        String conta = c.get("account").getAsString();
         ContaBancariaResult result =
                 bank.isNumber()
                         ? ContaBancaria.validate(bank.getAsInt(), agencia, conta)
@@ -91,16 +94,21 @@ class ParityTest {
                 "reason");
         assertEquals(
                 c.has("field") ? c.get("field").getAsString() : null,
-                result.field() == null ? null : result.field().code(),
+                result.field() == null
+                        ? null
+                        : SPEC_FIELDS.getOrDefault(result.field().code(), result.field().code()),
                 "field");
         Map<String, Object> normalized = new LinkedHashMap<>();
         normalized.put("bank", result.bank());
-        normalized.put("agencia", result.agencia());
-        normalized.put("conta", result.conta());
+        normalized.put("branch", result.agencia());
+        normalized.put("account", result.conta());
         assertEquals(c.get("normalized"), GSON.toJsonTree(normalized), "normalized");
-        assertEquals(c.get("formatted"), GSON.toJsonTree(formatted.toMap()), "formatted");
+        Map<String, Object> formattedInSpecTerms = new LinkedHashMap<>();
+        formattedInSpecTerms.put("branch", formatted.agencia());
+        formattedInSpecTerms.put("account", formatted.conta());
+        assertEquals(c.get("formatted"), GSON.toJsonTree(formattedInSpecTerms), "formatted");
         assertEquals(
-                c.get("normalized").getAsJsonObject().get("agencia").getAsString(),
+                c.get("normalized").getAsJsonObject().get("branch").getAsString(),
                 ContaBancaria.strip(agencia));
     }
 }

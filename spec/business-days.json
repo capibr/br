@@ -1,7 +1,7 @@
 {
-    "$schema": "./schema/dias-uteis.schema.json",
-    "document": "dias-uteis",
-    "description": "Dias úteis: isBusinessDay(), addBusinessDays(), businessDaysBetween() e nextBusinessDay(), com os argumentos nomeados de cada chamada. Dia útil é de segunda a sexta-feira, fora dos feriados de @capibr/feriados; com optional, os pontos facultativos federais também fecham. businessDaysBetween() anda de start até end e conta os dias úteis em que pisa, sem contar start e contando end (negativo quando end vem antes). Um caso com error: true espera uma exceção.",
+    "$schema": "./schema/business-days.schema.json",
+    "document": "business-days",
+    "description": "Dias úteis: isBusinessDay(), addBusinessDays(), businessDaysBetween() e nextBusinessDay(), com os argumentos nomeados de cada chamada. Dia útil é de segunda a sexta-feira, fora dos feriados de @capibr/holidays; com optional, os pontos facultativos federais também fecham. businessDaysBetween() anda de start até end e conta os dias úteis em que pisa, sem contar start e contando end (negativo quando end vem antes). Um caso com error: true espera uma exceção.",
     "cases": [
         {
             "function": "isBusinessDay",

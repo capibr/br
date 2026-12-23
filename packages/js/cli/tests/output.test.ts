@@ -23,13 +23,13 @@ describe('output', () => {
                     type: 't',
                     brand: 'visa',
                     keyType: 'cpf',
-                    isMatriz: true,
+                    isHeadOffice: true,
                     isAlphanumeric: true,
                     pattern: 'old',
                 }),
             ),
         ).toBe('UF SP, tipo t, bandeira visa, chave cpf, matriz, alfanumérico, padrão old');
-        expect(metaText(documentMeta({ isMatriz: false, isAlphanumeric: false }))).toBe(
+        expect(metaText(documentMeta({ isHeadOffice: false, isAlphanumeric: false }))).toBe(
             'filial, numérico',
         );
     });

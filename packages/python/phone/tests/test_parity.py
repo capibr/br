@@ -8,7 +8,7 @@ from typing import Any
 
 import pytest
 
-from capibr import telefone
+from capibr import phone
 from capibr.phone import DocumentMeta
 
 
@@ -28,7 +28,7 @@ CASES: list[dict[str, Any]] = SPEC["cases"]
 
 
 def test_is_the_telefone_spec() -> None:
-    assert SPEC["document"] == "telefone"
+    assert SPEC["document"] == "phone"
     assert CASES
 
 
@@ -39,14 +39,14 @@ def test_find_spec_reports_a_missing_file(tmp_path: Path) -> None:
 
 @pytest.mark.parametrize("case", CASES, ids=[f"case {i}" for i in range(len(CASES))])
 def test_case(case: dict[str, Any]) -> None:
-    result = telefone.validate(case["input"])
+    result = phone.validate(case["input"])
     assert result.valid is case["valid"]
     assert (None if result.reason is None else result.reason.value) == case.get("reason")
     assert result.normalized == case["normalized"]
-    assert telefone.strip(case["input"]) == case["normalized"]
-    assert telefone.format(case["input"]) == case["formatted"]
-    assert telefone.format_e164(case["input"]) == case["e164"]
-    found = telefone.info(case["input"])
+    assert phone.strip(case["input"]) == case["normalized"]
+    assert phone.format(case["input"]) == case["formatted"]
+    assert phone.format_e164(case["input"]) == case["e164"]
+    found = phone.info(case["input"])
     assert (None if found is None else found.to_dict()) == case.get("info")
     expected = case.get("info")
     assert result.meta == (

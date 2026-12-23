@@ -8,17 +8,17 @@ import java.util.Map;
  * Metadados extraídos de um documento válido, offline, a partir do próprio número.
  *
  * <p>Todo componente pode ser {@code null}, e só os que fazem sentido para cada documento trazem
- * valor ({@code uf} no CPF, {@code isMatriz} e {@code isAlphanumeric} no CNPJ, {@code type} no CNS
- * e assim por diante). Os componentes espelham o {@code DocumentMeta} de TypeScript, PHP e Python;
- * {@link #toMap()} dá as chaves em camelCase que as outras linguagens (e o {@code spec/}) usam.
- * Crie um com {@link #builder()}.
+ * valor ({@code uf} no CPF, {@code isHeadOffice} e {@code isAlphanumeric} no CNPJ, {@code type} no
+ * CNS e assim por diante). Os componentes espelham o {@code DocumentMeta} de TypeScript, PHP e
+ * Python; {@link #toMap()} dá as chaves em camelCase que as outras linguagens (e o {@code spec/})
+ * usam. Crie um com {@link #builder()}.
  *
  * @param uf unidade federativa (estado), por exemplo {@code "SP"} (região fiscal do CPF, IE)
  * @param type subtipo do documento, por exemplo {@code "definitive"} ou {@code "provisional"} no
  *     CNS
  * @param brand bandeira do cartão inferida pelo BIN (melhor esforço), por exemplo {@code "visa"}
  * @param keyType tipo da chave PIX, por exemplo {@code "cpf"}, {@code "cnpj"}, {@code "email"}
- * @param isMatriz CNPJ: se é matriz e não filial
+ * @param isHeadOffice CNPJ: se é matriz e não filial
  * @param isAlphanumeric CNPJ: se o número usa o formato alfanumérico
  * @param pattern layout da placa, por exemplo {@code "mercosul"} ou {@code "old"}
  */
@@ -27,7 +27,7 @@ public record DocumentMeta(
         String type,
         String brand,
         String keyType,
-        Boolean isMatriz,
+        Boolean isHeadOffice,
         Boolean isAlphanumeric,
         String pattern) {
 
@@ -45,7 +45,7 @@ public record DocumentMeta(
      * usam, na ordem de declaração. Componentes ausentes ficam com {@code null}.
      *
      * @return um mapa imutável com as chaves {@code "uf"}, {@code "type"}, {@code "brand"}, {@code
-     *     "keyType"}, {@code "isMatriz"}, {@code "isAlphanumeric"} e {@code "pattern"}
+     *     "keyType"}, {@code "isHeadOffice"}, {@code "isAlphanumeric"} e {@code "pattern"}
      */
     public Map<String, Object> toMap() {
         Map<String, Object> map = new LinkedHashMap<>();
@@ -53,7 +53,7 @@ public record DocumentMeta(
         map.put("type", type);
         map.put("brand", brand);
         map.put("keyType", keyType);
-        map.put("isMatriz", isMatriz);
+        map.put("isHeadOffice", isHeadOffice);
         map.put("isAlphanumeric", isAlphanumeric);
         map.put("pattern", pattern);
         return Collections.unmodifiableMap(map);
@@ -65,7 +65,7 @@ public record DocumentMeta(
         private String type;
         private String brand;
         private String keyType;
-        private Boolean isMatriz;
+        private Boolean isHeadOffice;
         private Boolean isAlphanumeric;
         private String pattern;
 
@@ -116,13 +116,13 @@ public record DocumentMeta(
         }
 
         /**
-         * Define {@link DocumentMeta#isMatriz()}.
+         * Define {@link DocumentMeta#isHeadOffice()}.
          *
-         * @param isMatriz se o CNPJ é de matriz
+         * @param isHeadOffice se o CNPJ é de matriz
          * @return este builder
          */
-        public Builder isMatriz(Boolean isMatriz) {
-            this.isMatriz = isMatriz;
+        public Builder isHeadOffice(Boolean isHeadOffice) {
+            this.isHeadOffice = isHeadOffice;
             return this;
         }
 
@@ -154,7 +154,8 @@ public record DocumentMeta(
          * @return um novo {@link DocumentMeta} com os componentes definidos até aqui
          */
         public DocumentMeta build() {
-            return new DocumentMeta(uf, type, brand, keyType, isMatriz, isAlphanumeric, pattern);
+            return new DocumentMeta(
+                    uf, type, brand, keyType, isHeadOffice, isAlphanumeric, pattern);
         }
     }
 }

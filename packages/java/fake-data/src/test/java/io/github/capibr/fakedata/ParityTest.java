@@ -11,8 +11,8 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import io.github.capibr.paymentcard.CardBrand;
 import io.github.capibr.core.ValidationException;
+import io.github.capibr.paymentcard.CardBrand;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -90,7 +90,7 @@ class ParityTest {
         String referenceDate = o.has("referenceDate") ? o.get("referenceDate").getAsString() : null;
         String uf = o.has("uf") ? o.get("uf").getAsString() : null;
         switch (function) {
-            case "pessoa" -> {
+            case "person" -> {
                 PessoaOptions options =
                         PessoaOptions.defaults()
                                 .withSeed(seed)
@@ -117,7 +117,7 @@ class ParityTest {
                 }
                 return Gerador.pessoa(options).toMap();
             }
-            case "empresa" -> {
+            case "company" -> {
                 return Gerador.empresa(
                                 EmpresaOptions.defaults()
                                         .withSeed(seed)
@@ -129,7 +129,7 @@ class ParityTest {
                                                         && o.get("alphanumeric").getAsBoolean()))
                         .toMap();
             }
-            case "veiculo" -> {
+            case "vehicle" -> {
                 return Gerador.veiculo(
                                 VeiculoOptions.defaults()
                                         .withSeed(seed)
@@ -140,7 +140,7 @@ class ParityTest {
                                                         && o.get("oldPlate").getAsBoolean()))
                         .toMap();
             }
-            case "cartao" -> {
+            case "paymentCard" -> {
                 CartaoOptions options =
                         CartaoOptions.defaults()
                                 .withSeed(seed)
@@ -161,7 +161,7 @@ class ParityTest {
     @Test
     void isTheGeradorSpec() throws IOException {
         JsonObject spec = spec();
-        assertEquals("gerador", spec.get("document").getAsString());
+        assertEquals("fake-data", spec.get("document").getAsString());
         assertFalse(spec.getAsJsonArray("cases").isEmpty());
     }
 
@@ -244,7 +244,7 @@ class ParityTest {
             ValidationException e =
                     assertThrows(ValidationException.class, () -> call(function, options));
             assertEquals(error, e.reason().code());
-            assertEquals("gerador", e.document());
+            assertEquals("fake-data", e.document());
         }
     }
 }

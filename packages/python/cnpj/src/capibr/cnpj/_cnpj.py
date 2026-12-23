@@ -85,7 +85,7 @@ class Cnpj(AbstractValidatableDocument):
     def _extract_meta(self, normalized: str) -> DocumentMeta:
         """Matriz (número de ordem 0001 nas posições 9 a 12) e se o CNPJ é alfanumérico."""
         return DocumentMeta(
-            is_matriz=normalized[8:12] == "0001",
+            is_head_office=normalized[8:12] == "0001",
             is_alphanumeric=re.search("[A-Z]", normalized) is not None,
         )
 

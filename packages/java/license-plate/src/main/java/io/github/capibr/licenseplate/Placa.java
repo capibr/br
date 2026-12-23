@@ -140,7 +140,7 @@ public final class Placa extends AbstractValidatableDocument {
 
     @Override
     protected String documentName() {
-        return "placa";
+        return "license-plate";
     }
 
     /**

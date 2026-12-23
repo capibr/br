@@ -190,14 +190,14 @@ describe(Cnpj::class, function () {
         expect($result->valid)->toBeTrue()
             ->and($result->reason)->toBeNull()
             ->and($result->normalized)->toBe('84773274000103')
-            ->and($result->meta)->toEqual(new DocumentMeta(isMatriz: true, isAlphanumeric: false));
+            ->and($result->meta)->toEqual(new DocumentMeta(isHeadOffice: true, isAlphanumeric: false));
     });
 
-    it('meta.isMatriz is true only for the order number 0001', function () {
-        expect((new Cnpj('84773274000103'))->validate()->meta?->isMatriz)->toBeTrue()
-            ->and((new Cnpj('12ABC34501DE35'))->validate()->meta?->isMatriz)->toBeFalse()
-            ->and((new Cnpj('10000765432131'))->validate()->meta?->isMatriz)->toBeFalse()
-            ->and((new Cnpj('00000000000191'))->validate()->meta?->isMatriz)->toBeTrue();
+    it('meta.isHeadOffice is true only for the order number 0001', function () {
+        expect((new Cnpj('84773274000103'))->validate()->meta?->isHeadOffice)->toBeTrue()
+            ->and((new Cnpj('12ABC34501DE35'))->validate()->meta?->isHeadOffice)->toBeFalse()
+            ->and((new Cnpj('10000765432131'))->validate()->meta?->isHeadOffice)->toBeFalse()
+            ->and((new Cnpj('00000000000191'))->validate()->meta?->isHeadOffice)->toBeTrue();
     });
 
     it('meta.isAlphanumeric is true when any letter is present', function () {
@@ -251,7 +251,7 @@ describe('Cnpj static shortcuts', function () {
         $result = Cnpj::validateValue('12.abc.345/01de-35');
         expect($result->valid)->toBeTrue()
             ->and($result->normalized)->toBe('12ABC34501DE35')
-            ->and($result->meta)->toEqual(new DocumentMeta(isMatriz: false, isAlphanumeric: true))
+            ->and($result->meta)->toEqual(new DocumentMeta(isHeadOffice: false, isAlphanumeric: true))
             ->and(Cnpj::validateValue('11.111.111/1111-11')->reason)->toBe(ReasonCode::KnownInvalid);
     });
 

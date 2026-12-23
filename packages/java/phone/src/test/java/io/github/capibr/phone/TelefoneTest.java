@@ -254,7 +254,7 @@ class TelefoneTest {
                 assertThrows(
                         ValidationException.class,
                         () -> new Telefone("(20) 98765-4321").validateOrFail());
-        assertEquals("telefone", e.document());
+        assertEquals("phone", e.document());
         assertEquals(ReasonCode.UNKNOWN_UF, e.reason());
     }
 

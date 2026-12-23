@@ -1,4 +1,7 @@
-"""Paridade: spec/business-days.json, lido por toda linguagem. Casos novos ou mudados só nesse JSON."""
+"""Paridade: spec/business-days.json, lido por toda linguagem.
+
+Casos novos ou mudados só nesse JSON.
+"""
 
 from __future__ import annotations
 
@@ -8,7 +11,7 @@ from typing import Any
 
 import pytest
 
-from capibr import dias_uteis
+from capibr import business_days
 
 
 def find_spec(start: Path, file: str) -> Path:
@@ -31,17 +34,17 @@ def run(case: dict[str, Any]) -> object:
     options = {"uf": args.get("uf"), "optional": args.get("optional", False)}
     function = case["function"]
     if function == "isBusinessDay":
-        return dias_uteis.is_business_day(args["date"], **options)
+        return business_days.is_business_day(args["date"], **options)
     if function == "addBusinessDays":
-        return dias_uteis.add_business_days(args["date"], args["amount"], **options).isoformat()
+        return business_days.add_business_days(args["date"], args["amount"], **options).isoformat()
     if function == "businessDaysBetween":
-        return dias_uteis.business_days_between(args["start"], args["end"], **options)
+        return business_days.business_days_between(args["start"], args["end"], **options)
     assert function == "nextBusinessDay"
-    return dias_uteis.next_business_day(args["date"], **options).isoformat()
+    return business_days.next_business_day(args["date"], **options).isoformat()
 
 
 def test_is_the_dias_uteis_spec() -> None:
-    assert SPEC["document"] == "dias-uteis"
+    assert SPEC["document"] == "business-days"
     assert len(CASES) >= 30
 
 

@@ -15,7 +15,7 @@ describe('package entry point', () => {
                 'parse',
                 'strip',
                 'toBarcode',
-                'toLinhaDigitavel',
+                'toDigitableLine',
                 'validate',
             ].sort(),
         );

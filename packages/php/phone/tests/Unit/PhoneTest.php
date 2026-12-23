@@ -218,7 +218,7 @@ describe('Telefone lists and exceptions', function () {
             (new Telefone('(20) 98765-4321'))->validateOrFail();
             $this->fail('no exception');
         } catch (ValidationException $e) {
-            expect($e->document)->toBe('telefone')
+            expect($e->document)->toBe('phone')
                 ->and($e->reason)->toBe(ReasonCode::UnknownUf);
         }
     });

@@ -163,7 +163,7 @@ final class Telefone extends AbstractValidatableDocument
 
     protected function documentName(): string
     {
-        return 'telefone';
+        return 'phone';
     }
 
     /**
@@ -323,7 +323,7 @@ final class Telefone extends AbstractValidatableDocument
         }
         $entry = Ddd::info($ddd);
         if ($entry === null) {
-            throw new ValidationException('telefone', ReasonCode::UnknownUf, (string) $ddd);
+            throw new ValidationException('phone', ReasonCode::UnknownUf, (string) $ddd);
         }
 
         return $entry->ddd;

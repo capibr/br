@@ -6,7 +6,7 @@ from typing import Any, cast, get_args
 
 import pytest
 
-from capibr import conta_bancaria
+from capibr import bank_account
 from capibr.bank_account import (
     AgenciaConta,
     ContaBancariaField,
@@ -266,7 +266,7 @@ def test_raises_for_a_bank_that_is_not_supported() -> None:
 
 
 def test_exports() -> None:
-    assert sorted(conta_bancaria.__all__) == sorted(
+    assert sorted(bank_account.__all__) == sorted(
         [
             "AgenciaConta",
             "ContaBancariaField",
