@@ -59,6 +59,17 @@ try {
 }
 ```
 
+## API
+
+| Função ou método         | Devolve            | O que faz                                                                          |
+| ------------------------ | ------------------ | ---------------------------------------------------------------------------------- |
+| `isValid(value)`         | `boolean`          | `true` quando é uma chave PIX válida de algum dos cinco tipos                      |
+| `validate(value)`        | `ValidationResult` | `{ valid, reason, normalized, meta }`, com o tipo em `meta.keyType`                |
+| `format(value)`          | `string`           | A chave sem os espaços em volta (não há máscara)                                   |
+| `strip(value)`           | `string`           | A chave sem os espaços em volta                                                    |
+| `generate(type = 'evp')` | `string`           | Uma chave válida do tipo pedido (`cpf`, `cnpj`, `email`, `phone` ou `evp`)         |
+| `new Pix(value)`         | `Pix`              | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()` |
+
 ## Tipos de chave
 
 O tipo vem do formato, nesta ordem:
@@ -97,17 +108,6 @@ Algumas decisões de formato, iguais nas duas linguagens:
 cadastradas no DICT: CPF e CNPJ sem máscara, e-mail no domínio reservado `example.com`, telefone
 celular brasileiro (`+55`, um DDD que existe e 9 dígitos começando por 9) e UUID versão 4 em
 minúsculas. Um tipo desconhecido lança `RangeError`.
-
-## API
-
-| Função ou método         | Devolve            | O que faz                                                                          |
-| ------------------------ | ------------------ | ---------------------------------------------------------------------------------- |
-| `isValid(value)`         | `boolean`          | `true` quando é uma chave PIX válida de algum dos cinco tipos                      |
-| `validate(value)`        | `ValidationResult` | `{ valid, reason, normalized, meta }`, com o tipo em `meta.keyType`                |
-| `format(value)`          | `string`           | A chave sem os espaços em volta (não há máscara)                                   |
-| `strip(value)`           | `string`           | A chave sem os espaços em volta                                                    |
-| `generate(type = 'evp')` | `string`           | Uma chave válida do tipo pedido (`cpf`, `cnpj`, `email`, `phone` ou `evp`)         |
-| `new Pix(value)`         | `Pix`              | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()` |
 
 ## Licença
 

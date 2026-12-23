@@ -66,17 +66,6 @@ As listas comparam o valor sem máscara e em maiúsculas: `'12.abc.345/01de-35'`
 `'12ABC34501DE35'` são o mesmo valor. A lista de permissão vence tudo, inclusive o dígito
 verificador, e um valor aceito por ela não traz `meta`.
 
-## O CNPJ alfanumérico
-
-A partir de julho de 2026 a Receita Federal passa a emitir CNPJs com letras: as 12 primeiras
-posições (raiz e ordem) aceitam `0-9` e `A-Z`, e as 2 últimas (os dígitos verificadores)
-continuam sendo números. Os CNPJs numéricos já emitidos continuam valendo. O cálculo do dígito
-verificador é o mesmo módulo 11 de sempre, com cada caractere valendo o seu código ASCII menos
-48: `0` a `9` valem 0 a 9 e `A` a `Z` valem 17 a 42.
-
-Letras minúsculas são aceitas e convertidas para maiúsculas (`stripValue()` e `normalized` já
-vêm em maiúsculas).
-
 ## API
 
 | PHP                                                         | TypeScript       | O que faz                                                                                    |
@@ -112,6 +101,17 @@ duas linguagens deem o mesmo motivo quando a entrada tem acentos: `'é'` conta c
 `generate()` serve para dados de teste: os números passam na validação, mas são aleatórios e
 podem coincidir com o CNPJ de uma empresa real. Com `$alphanumeric = true`, o corpo tem pelo
 menos uma letra.
+
+## O CNPJ alfanumérico
+
+A partir de julho de 2026 a Receita Federal passa a emitir CNPJs com letras: as 12 primeiras
+posições (raiz e ordem) aceitam `0-9` e `A-Z`, e as 2 últimas (os dígitos verificadores)
+continuam sendo números. Os CNPJs numéricos já emitidos continuam valendo. O cálculo do dígito
+verificador é o mesmo módulo 11 de sempre, com cada caractere valendo o seu código ASCII menos
+48: `0` a `9` valem 0 a 9 e `A` a `Z` valem 17 a 42.
+
+Letras minúsculas são aceitas e convertidas para maiúsculas (`stripValue()` e `normalized` já
+vêm em maiúsculas).
 
 ## Licença
 

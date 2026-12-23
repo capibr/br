@@ -68,6 +68,23 @@ try {
 
 As listas comparam na forma nacional, sem separadores, sem `+55` e sem o `0` do prefixo.
 
+## API
+
+| Função ou método                                           | Devolve                | O que faz                                                                                           |
+| ---------------------------------------------------------- | ---------------------- | --------------------------------------------------------------------------------------------------- |
+| `isValid(value)`                                           | `boolean`              | `true` quando é um número válido                                                                    |
+| `validate(value)`                                          | `ValidationResult`     | `{ valid, reason, normalized, meta }`; `meta` traz `type` e `uf`                                    |
+| `info(value)`                                              | `TelefoneInfo \| null` | `{ type, ddd, uf }` de um número válido                                                             |
+| `format(value)`                                            | `string`               | Forma nacional; o que não cabe na máscara volta sem separadores                                     |
+| `formatE164(value)`                                        | `string`               | `+55` e o número, para os que têm DDD; os outros voltam sem separadores                             |
+| `strip(value)`                                             | `string`               | Forma nacional sem separadores                                                                      |
+| `generate(type = 'mobile', ddd = null, formatted = false)` | `string`               | Um número válido do tipo pedido, para dados de teste                                                |
+| `new Telefone(value)`                                      | `Telefone`             | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()`, `info()` e `formatE164()` |
+
+`generate()` lança `ValidationException` (motivo `unknown_uf`) para um DDD que não está em
+vigor e `RangeError` para um tipo desconhecido. O DDD é ignorado nos tipos sem DDD. Os números
+gerados são aleatórios e podem coincidir com o de uma pessoa real.
+
 ## O que é aceito
 
 A entrada pode ter espaços, pontos, hífens e parênteses, o código do país (`+55`, ou `55` na
@@ -97,23 +114,6 @@ Motivos de rejeição, na ordem em que são verificados (as listas vêm antes):
 | `invalid_format` | Sobra um caractere que não é dígito, o primeiro dígito do número não cabe no tipo, ou um código de 3 a 5 dígitos não está na lista |
 | `wrong_length`   | O número não tem tamanho de nenhum tipo                                                                                            |
 | `unknown_uf`     | O DDD não é um Código Nacional em vigor (20, 52 e outros)                                                                          |
-
-## API
-
-| Função ou método                                           | Devolve                | O que faz                                                                                           |
-| ---------------------------------------------------------- | ---------------------- | --------------------------------------------------------------------------------------------------- |
-| `isValid(value)`                                           | `boolean`              | `true` quando é um número válido                                                                    |
-| `validate(value)`                                          | `ValidationResult`     | `{ valid, reason, normalized, meta }`; `meta` traz `type` e `uf`                                    |
-| `info(value)`                                              | `TelefoneInfo \| null` | `{ type, ddd, uf }` de um número válido                                                             |
-| `format(value)`                                            | `string`               | Forma nacional; o que não cabe na máscara volta sem separadores                                     |
-| `formatE164(value)`                                        | `string`               | `+55` e o número, para os que têm DDD; os outros voltam sem separadores                             |
-| `strip(value)`                                             | `string`               | Forma nacional sem separadores                                                                      |
-| `generate(type = 'mobile', ddd = null, formatted = false)` | `string`               | Um número válido do tipo pedido, para dados de teste                                                |
-| `new Telefone(value)`                                      | `Telefone`             | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()`, `info()` e `formatE164()` |
-
-`generate()` lança `ValidationException` (motivo `unknown_uf`) para um DDD que não está em
-vigor e `RangeError` para um tipo desconhecido. O DDD é ignorado nos tipos sem DDD. Os números
-gerados são aleatórios e podem coincidir com o de uma pessoa real.
 
 ## Fontes
 

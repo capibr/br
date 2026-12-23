@@ -61,6 +61,19 @@ try {
 As listas comparam só os dígitos. A lista de permissão vence tudo, inclusive o dígito
 verificador, e um valor aceito por ela não traz `meta`.
 
+## API
+
+| Função ou método                              | Devolve            | O que faz                                                                            |
+| --------------------------------------------- | ------------------ | ------------------------------------------------------------------------------------ |
+| `isValid(value)`                              | `boolean`          | `true` quando tem de 8 a 19 dígitos e passa no Luhn, com ou sem separadores          |
+| `validate(value)`                             | `ValidationResult` | `{ valid, reason, normalized, meta }`, com a bandeira em `meta.brand`                |
+| `format(value)`                               | `string`           | Agrupa os dígitos como no cartão; o que não tem de 12 a 19 dígitos volta sem espaços |
+| `strip(value)`                                | `string`           | Tira tudo o que não é dígito                                                         |
+| `generate(brand = 'visa', formatted = false)` | `string`           | Um número de teste da bandeira pedida                                                |
+| `new Cartao(value)`                           | `Cartao`           | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()`   |
+
+O tipo `CardBrand` (`'visa' | 'mastercard' | 'amex' | 'elo' | 'hipercard'`) também é exportado.
+
 ## Bandeira
 
 `meta.brand` vem do começo do número (o BIN), testado nesta ordem: Elo e Hipercard antes, porque
@@ -97,19 +110,6 @@ Motivos de rejeição, na ordem em que são verificados (as listas vêm antes do
 `generate(brand = 'visa', formatted = false)` gera números de teste da bandeira pedida (`visa`,
 `mastercard`, `amex`, `elo` ou `hipercard`), que passam no Luhn e são reconhecidos como dessa
 bandeira, mas não são cartões reais. Uma bandeira desconhecida lança `RangeError`.
-
-## API
-
-| Função ou método                              | Devolve            | O que faz                                                                            |
-| --------------------------------------------- | ------------------ | ------------------------------------------------------------------------------------ |
-| `isValid(value)`                              | `boolean`          | `true` quando tem de 8 a 19 dígitos e passa no Luhn, com ou sem separadores          |
-| `validate(value)`                             | `ValidationResult` | `{ valid, reason, normalized, meta }`, com a bandeira em `meta.brand`                |
-| `format(value)`                               | `string`           | Agrupa os dígitos como no cartão; o que não tem de 12 a 19 dígitos volta sem espaços |
-| `strip(value)`                                | `string`           | Tira tudo o que não é dígito                                                         |
-| `generate(brand = 'visa', formatted = false)` | `string`           | Um número de teste da bandeira pedida                                                |
-| `new Cartao(value)`                           | `Cartao`           | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()`   |
-
-O tipo `CardBrand` (`'visa' | 'mastercard' | 'amex' | 'elo' | 'hipercard'`) também é exportado.
 
 ## Licença
 

@@ -75,18 +75,6 @@ As listas comparam o valor sem máscara e em maiúsculas: `"12.abc.345/01de-35"`
 `"12ABC34501DE35"` são o mesmo valor. A lista de permissão vence tudo, inclusive o dígito
 verificador, e um valor aceito por ela não traz `meta`.
 
-## O CNPJ alfanumérico
-
-A partir de julho de 2026 a Receita Federal passa a emitir CNPJs com letras: as 12 primeiras
-posições (raiz e ordem) aceitam `0-9` e `A-Z`, e as 2 últimas (os dígitos verificadores)
-continuam sendo números. Os CNPJs numéricos já emitidos continuam valendo. O cálculo do dígito
-verificador é o mesmo módulo 11 de sempre, com cada caractere valendo o seu código ASCII menos
-48: `0` a `9` valem 0 a 9 e `A` a `Z` valem 17 a 42.
-
-Letras minúsculas de `a` a `z` são aceitas e convertidas para maiúsculas (`strip()` e
-`normalized()` já vêm em maiúsculas); outras letras, como `é` ou `ı`, ficam como estão e dão
-`invalid_format` (por isso não se usa `toUpperCase()`, que mudaria algumas delas).
-
 ## API
 
 | Java                                   | TypeScript          | O que faz                                                                                    |
@@ -130,6 +118,18 @@ um surrogate solto conta como 3 (o U+FFFD que o `TextEncoder` escreve no lugar d
 coincidir com o CNPJ de uma empresa real. Para uma sequência repetível, passe uma fonte com semente:
 `RandomSource.useSource(RandomSource.fromUnitInterval(new java.util.Random(42)::nextDouble))` (veja
 o [`capibr-core`](../core)).
+
+## O CNPJ alfanumérico
+
+A partir de julho de 2026 a Receita Federal passa a emitir CNPJs com letras: as 12 primeiras
+posições (raiz e ordem) aceitam `0-9` e `A-Z`, e as 2 últimas (os dígitos verificadores)
+continuam sendo números. Os CNPJs numéricos já emitidos continuam valendo. O cálculo do dígito
+verificador é o mesmo módulo 11 de sempre, com cada caractere valendo o seu código ASCII menos
+48: `0` a `9` valem 0 a 9 e `A` a `Z` valem 17 a 42.
+
+Letras minúsculas de `a` a `z` são aceitas e convertidas para maiúsculas (`strip()` e
+`normalized()` já vêm em maiúsculas); outras letras, como `é` ou `ı`, ficam como estão e dão
+`invalid_format` (por isso não se usa `toUpperCase()`, que mudaria algumas delas).
 
 ## Licença
 

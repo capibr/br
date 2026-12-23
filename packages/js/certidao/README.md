@@ -61,6 +61,17 @@ try {
 As listas comparam só os dígitos. A lista de permissão vence tudo, inclusive o dígito
 verificador, e um valor aceito por ela não traz `meta`.
 
+## API
+
+| Função ou método      | Devolve            | O que faz                                                                          |
+| --------------------- | ------------------ | ---------------------------------------------------------------------------------- |
+| `isValid(value)`      | `boolean`          | `true` quando é uma matrícula válida, com ou sem separadores                       |
+| `validate(value)`     | `ValidationResult` | `{ valid, reason, normalized, meta }`, com o tipo de certidão em `meta.type`       |
+| `format(value)`       | `string`           | Só os dígitos (a matrícula não tem máscara)                                        |
+| `strip(value)`        | `string`           | Tira tudo o que não é dígito                                                       |
+| `generate()`          | `string`           | Uma matrícula válida e aleatória, para dados de teste                              |
+| `new Certidao(value)` | `Certidao`         | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()` |
+
 ## A matrícula
 
 São 32 dígitos, nesta ordem:
@@ -110,17 +121,6 @@ verificadores de uma base de zeros são zero.
 `55`, um ano de 1976 a 2025, um dos tipos de livro da tabela, livro, folha e termo aleatórios e
 os dois dígitos verificadores. A matrícula passa na validação, mas não aponta para um registro
 real.
-
-## API
-
-| Função ou método      | Devolve            | O que faz                                                                          |
-| --------------------- | ------------------ | ---------------------------------------------------------------------------------- |
-| `isValid(value)`      | `boolean`          | `true` quando é uma matrícula válida, com ou sem separadores                       |
-| `validate(value)`     | `ValidationResult` | `{ valid, reason, normalized, meta }`, com o tipo de certidão em `meta.type`       |
-| `format(value)`       | `string`           | Só os dígitos (a matrícula não tem máscara)                                        |
-| `strip(value)`        | `string`           | Tira tudo o que não é dígito                                                       |
-| `generate()`          | `string`           | Uma matrícula válida e aleatória, para dados de teste                              |
-| `new Certidao(value)` | `Certidao`         | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()` |
 
 ## Licença
 

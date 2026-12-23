@@ -66,6 +66,24 @@ try {
 
 As listas comparam na forma nacional, sem separadores, sem `+55` e sem o `0` do prefixo.
 
+## API
+
+| Método                                        | Devolve            | O que faz                                                                                           |
+| --------------------------------------------- | ------------------ | --------------------------------------------------------------------------------------------------- |
+| `Telefone::isValidValue($v)`                  | `bool`             | `true` quando é um número válido                                                                    |
+| `Telefone::validateValue($v)`                 | `ValidationResult` | `valid`, `reason`, `normalized` e `meta` (com `type` e `uf`)                                        |
+| `Telefone::infoValue($v)`                     | `?TelefoneInfo`    | `type`, `ddd` e `uf` de um número válido                                                            |
+| `Telefone::formatValue($v)`                   | `string`           | Forma nacional; o que não cabe na máscara volta sem separadores                                     |
+| `Telefone::formatE164Value($v)`               | `string`           | `+55` e o número, para os que têm DDD; os outros voltam sem separadores                             |
+| `Telefone::stripValue($v)`                    | `string`           | Forma nacional sem separadores                                                                      |
+| `Telefone::generate($type, $ddd, $formatted)` | `string`           | Um número válido do tipo pedido (padrão `'mobile'`), para dados de teste                            |
+| `new Telefone($v)`                            | `Telefone`         | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()`, `info()` e `formatE164()` |
+
+Os tipos estão em `Telefone::TYPES`. `generate()` lança `ValidationException` (motivo
+`unknown_uf`) para um DDD que não está em vigor e `InvalidArgumentException` para um tipo
+desconhecido. O DDD é ignorado nos tipos sem DDD. Os números gerados são aleatórios e podem
+coincidir com o de uma pessoa real.
+
 ## O que é aceito
 
 A entrada pode ter espaços, pontos, hífens e parênteses, o código do país (`+55`, ou `55` na
@@ -95,24 +113,6 @@ Motivos de rejeição, na ordem em que são verificados (as listas vêm antes):
 | `invalid_format` | Sobra um caractere que não é dígito, o primeiro dígito do número não cabe no tipo, ou um código de 3 a 5 dígitos não está na lista |
 | `wrong_length`   | O número não tem tamanho de nenhum tipo                                                                                            |
 | `unknown_uf`     | O DDD não é um Código Nacional em vigor (20, 52 e outros)                                                                          |
-
-## API
-
-| Método                                        | Devolve            | O que faz                                                                                           |
-| --------------------------------------------- | ------------------ | --------------------------------------------------------------------------------------------------- |
-| `Telefone::isValidValue($v)`                  | `bool`             | `true` quando é um número válido                                                                    |
-| `Telefone::validateValue($v)`                 | `ValidationResult` | `valid`, `reason`, `normalized` e `meta` (com `type` e `uf`)                                        |
-| `Telefone::infoValue($v)`                     | `?TelefoneInfo`    | `type`, `ddd` e `uf` de um número válido                                                            |
-| `Telefone::formatValue($v)`                   | `string`           | Forma nacional; o que não cabe na máscara volta sem separadores                                     |
-| `Telefone::formatE164Value($v)`               | `string`           | `+55` e o número, para os que têm DDD; os outros voltam sem separadores                             |
-| `Telefone::stripValue($v)`                    | `string`           | Forma nacional sem separadores                                                                      |
-| `Telefone::generate($type, $ddd, $formatted)` | `string`           | Um número válido do tipo pedido (padrão `'mobile'`), para dados de teste                            |
-| `new Telefone($v)`                            | `Telefone`         | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()`, `info()` e `formatE164()` |
-
-Os tipos estão em `Telefone::TYPES`. `generate()` lança `ValidationException` (motivo
-`unknown_uf`) para um DDD que não está em vigor e `InvalidArgumentException` para um tipo
-desconhecido. O DDD é ignorado nos tipos sem DDD. Os números gerados são aleatórios e podem
-coincidir com o de uma pessoa real.
 
 ## Fontes
 

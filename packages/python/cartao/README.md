@@ -53,29 +53,6 @@ As listas comparam só os dígitos. A lista de permissão vence tudo, inclusive 
 um valor aceito por ela não traz `meta`. O tipo `CardBrand` (um `Literal` com `'visa'`,
 `'mastercard'`, `'amex'`, `'elo'` e `'hipercard'`) também é exportado.
 
-## Bandeira
-
-`meta.brand` vem do começo do número (o BIN), testado nesta ordem: Elo e Hipercard antes, porque
-alguns dos seus BINs começam com 4, 5 ou 6 e seriam lidos como Visa ou Mastercard.
-
-| `meta.brand` | BINs                                                                                                        |
-| ------------ | ----------------------------------------------------------------------------------------------------------- |
-| `elo`        | BINs e faixas da Elo, como `401178`, `504175`, `506699` a `506778`, `509xxx`, `636368`, `6500xx` a `6550xx` |
-| `hipercard`  | `384100`, `384140`, `384160`, `606282`, `637095`, `637568`, `637599`, `637609`, `637612`                    |
-| `amex`       | Começa com `34` ou `37`                                                                                     |
-| `visa`       | Começa com `4`                                                                                              |
-| `mastercard` | De `51` a `55` e de `2221` a `2720`                                                                         |
-| `None`       | Nenhuma das anteriores (Diners, Discover, JCB e outras)                                                     |
-
-A bandeira é uma estimativa: as faixas mudam quando os emissores mudam, então não use `meta.brand`
-para autorizar um pagamento.
-
-## Formato
-
-`format()` agrupa os dígitos como no cartão impresso: `4-6-5` para American Express (15 dígitos,
-`34` ou `37`), `4-6-4` para Diners Club (14 dígitos, `30`, `36` ou `38`) e grupos de quatro para os
-demais de 12 a 19 dígitos. Com menos de 12 ou mais de 19 dígitos, devolve só os dígitos.
-
 ## API
 
 | Python                                    | TypeScript       | O que faz                                                                                    |
@@ -103,6 +80,29 @@ cálculo):
 bandeira, mas não são cartões reais. Uma bandeira desconhecida lança `ValueError`. Para uma
 sequência repetível, passe uma fonte com semente:
 `capibr.core.use_source(random.Random(42).randint)`.
+
+## Bandeira
+
+`meta.brand` vem do começo do número (o BIN), testado nesta ordem: Elo e Hipercard antes, porque
+alguns dos seus BINs começam com 4, 5 ou 6 e seriam lidos como Visa ou Mastercard.
+
+| `meta.brand` | BINs                                                                                                        |
+| ------------ | ----------------------------------------------------------------------------------------------------------- |
+| `elo`        | BINs e faixas da Elo, como `401178`, `504175`, `506699` a `506778`, `509xxx`, `636368`, `6500xx` a `6550xx` |
+| `hipercard`  | `384100`, `384140`, `384160`, `606282`, `637095`, `637568`, `637599`, `637609`, `637612`                    |
+| `amex`       | Começa com `34` ou `37`                                                                                     |
+| `visa`       | Começa com `4`                                                                                              |
+| `mastercard` | De `51` a `55` e de `2221` a `2720`                                                                         |
+| `None`       | Nenhuma das anteriores (Diners, Discover, JCB e outras)                                                     |
+
+A bandeira é uma estimativa: as faixas mudam quando os emissores mudam, então não use `meta.brand`
+para autorizar um pagamento.
+
+## Formato
+
+`format()` agrupa os dígitos como no cartão impresso: `4-6-5` para American Express (15 dígitos,
+`34` ou `37`), `4-6-4` para Diners Club (14 dígitos, `30`, `36` ou `38`) e grupos de quatro para os
+demais de 12 a 19 dígitos. Com menos de 12 ou mais de 19 dígitos, devolve só os dígitos.
 
 ## Licença
 

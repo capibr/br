@@ -54,23 +54,6 @@ As listas comparam a chave sem os espaços em volta. A lista de permissão vence
 aceito por ela não traz `meta`. O tipo `PixKeyType` (um `Literal` com `'cpf'`, `'cnpj'`, `'email'`,
 `'phone'` e `'evp'`) também é exportado.
 
-## Tipos de chave
-
-O tipo vem do formato, nesta ordem:
-
-| `meta.key_type` | Formato aceito                                                                                     |
-| --------------- | -------------------------------------------------------------------------------------------------- |
-| `phone`         | Começa com `+`: formato E.164, `+` e de 3 a 15 dígitos, o primeiro diferente de zero               |
-| `email`         | Tem `@`: `algo@algo.algo`, sem outro `@` nem espaço, com até 77 bytes                              |
-| `evp`           | Chave aleatória: um UUID `8-4-4-4-12` em hexadecimal, maiúsculas ou minúsculas, de qualquer versão |
-| `cpf`           | Exatamente 11 dígitos, sem máscara, com dígito verificador válido                                  |
-| `cnpj`          | Exatamente 14 dígitos, sem máscara, com dígito verificador válido                                  |
-
-A chave é comparada como foi digitada, sem os espaços em volta: tiram-se do começo e do fim o
-espaço, a tabulação, a quebra de linha (`\n` e `\r`), o NUL e a tabulação vertical, os mesmos
-caracteres que o `trim()` do PHP tira. A chave não tem máscara, então `format()` devolve o mesmo que
-`strip()`.
-
 ## API
 
 | Python                     | TypeScript       | O que faz                                                                                   |
@@ -105,6 +88,23 @@ cadastradas no DICT: CPF e CNPJ sem máscara, e-mail no domínio reservado `exam
 celular brasileiro (`+55`, um DDD que existe e 9 dígitos começando por 9) e UUID versão 4 em
 minúsculas. Um tipo desconhecido lança `ValueError`. Para uma sequência repetível, passe uma fonte
 com semente: `capibr.core.use_source(random.Random(42).randint)`.
+
+## Tipos de chave
+
+O tipo vem do formato, nesta ordem:
+
+| `meta.key_type` | Formato aceito                                                                                     |
+| --------------- | -------------------------------------------------------------------------------------------------- |
+| `phone`         | Começa com `+`: formato E.164, `+` e de 3 a 15 dígitos, o primeiro diferente de zero               |
+| `email`         | Tem `@`: `algo@algo.algo`, sem outro `@` nem espaço, com até 77 bytes                              |
+| `evp`           | Chave aleatória: um UUID `8-4-4-4-12` em hexadecimal, maiúsculas ou minúsculas, de qualquer versão |
+| `cpf`           | Exatamente 11 dígitos, sem máscara, com dígito verificador válido                                  |
+| `cnpj`          | Exatamente 14 dígitos, sem máscara, com dígito verificador válido                                  |
+
+A chave é comparada como foi digitada, sem os espaços em volta: tiram-se do começo e do fim o
+espaço, a tabulação, a quebra de linha (`\n` e `\r`), o NUL e a tabulação vertical, os mesmos
+caracteres que o `trim()` do PHP tira. A chave não tem máscara, então `format()` devolve o mesmo que
+`strip()`.
 
 ## Licença
 

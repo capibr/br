@@ -73,6 +73,51 @@ As listas comparam a chave sem os separadores e em maiúsculas. A lista de permi
 inclusive o dígito verificador, e um valor aceito por ela não traz `meta`. `parse()` lê a chave em
 si e não consulta as listas.
 
+## API
+
+| Função ou método                                                  | Devolve                | O que faz                                                                          |
+| ----------------------------------------------------------------- | ---------------------- | ---------------------------------------------------------------------------------- |
+| `isValid(value)`                                                  | `boolean`              | `true` quando é uma chave de acesso válida, com ou sem separadores                 |
+| `validate(value)`                                                 | `ValidationResult`     | `{ valid, reason, normalized, meta }`                                              |
+| `format(value)`                                                   | `string`               | Separa os 44 caracteres em blocos de 4; o resto volta só sem os separadores        |
+| `strip(value)`                                                    | `string`               | Tira os separadores (espaços, `.`, `/` e `-`) e passa as letras para maiúsculas    |
+| `parse(value)`                                                    | `ChaveNfeInfo \| null` | Os campos da chave, ou `null` quando ela não é válida                              |
+| `generate(model = '55', formatted = false, alphanumeric = false)` | `string`               | Uma chave válida e aleatória do modelo, para dados de teste                        |
+| `new ChaveNfe(value)`                                             | `ChaveNfe`             | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()` |
+
+`generate()` com um modelo fora da tabela abaixo lança `RangeError`.
+
+Motivos de rejeição, na ordem em que são verificados (as listas vêm antes do cálculo):
+
+| `reason`          | Quando                                                                                |
+| ----------------- | ------------------------------------------------------------------------------------- |
+| `invalid_format`  | A entrada não é string (`null`, número, objeto)                                       |
+| `denied`          | O valor está na lista de bloqueio                                                     |
+| `wrong_length`    | Não sobram 44 caracteres depois de tirar os separadores                               |
+| `invalid_format`  | Uma letra fora das posições 7 a 18 ou um caractere fora de `0-9A-Z`                   |
+| `unknown_uf`      | O `cUF` não é o código IBGE de uma das 27 UFs                                         |
+| `invalid_format`  | O mês não vai de `01` a `12` ou o modelo não está na tabela abaixo                    |
+| `bad_check_digit` | O dígito verificador da chave não bate, ou o emitente não é um CNPJ nem um CPF válido |
+
+O tamanho conta bytes UTF-8, como o `strlen()` do PHP, para que as duas linguagens deem o mesmo
+motivo quando a entrada tem acentos: `'é'` conta como 2.
+
+`meta` traz três campos:
+
+| Campo            | O que diz                                   |
+| ---------------- | ------------------------------------------- |
+| `uf`             | A sigla da UF do emitente, como `SP`        |
+| `type`           | O modelo, como `nfe` (veja a tabela abaixo) |
+| `isAlphanumeric` | `true` quando o CNPJ do emitente tem letras |
+
+`parse()` devolve `uf`, `ufCode`, `year` (2000 mais os dois dígitos do ano), `month`, `issuer` (o
+CNPJ de 14 caracteres ou o CPF de 11 dígitos), `issuerType` (`cnpj` ou `cpf`), `model`,
+`modelName`, `modelType`, `series`, `number`, `emissionType` (`tpEmis`), `site` (`nSiteAutoriz`,
+ou `null`), `issuerKind` (`tpEmit` da DC-e, ou `null`), `numericCode` e `checkDigit`.
+
+`generate()` serve para dados de teste: as chaves passam na validação, mas são aleatórias (sem
+fonte criptográfica) e não correspondem a documento nenhum.
+
 ## A chave de acesso
 
 | Posições | Campo                        | Tamanho |
@@ -117,51 +162,6 @@ Modelos aceitos:
 | `99`  | DC-e      | `dce`       |
 
 A forma de emissão (`tpEmis`) não é conferida: os valores mudam de um documento para outro.
-
-## API
-
-| Função ou método                                                  | Devolve                | O que faz                                                                          |
-| ----------------------------------------------------------------- | ---------------------- | ---------------------------------------------------------------------------------- |
-| `isValid(value)`                                                  | `boolean`              | `true` quando é uma chave de acesso válida, com ou sem separadores                 |
-| `validate(value)`                                                 | `ValidationResult`     | `{ valid, reason, normalized, meta }`                                              |
-| `format(value)`                                                   | `string`               | Separa os 44 caracteres em blocos de 4; o resto volta só sem os separadores        |
-| `strip(value)`                                                    | `string`               | Tira os separadores (espaços, `.`, `/` e `-`) e passa as letras para maiúsculas    |
-| `parse(value)`                                                    | `ChaveNfeInfo \| null` | Os campos da chave, ou `null` quando ela não é válida                              |
-| `generate(model = '55', formatted = false, alphanumeric = false)` | `string`               | Uma chave válida e aleatória do modelo, para dados de teste                        |
-| `new ChaveNfe(value)`                                             | `ChaveNfe`             | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()` |
-
-`generate()` com um modelo fora da tabela lança `RangeError`.
-
-Motivos de rejeição, na ordem em que são verificados (as listas vêm antes do cálculo):
-
-| `reason`          | Quando                                                                                |
-| ----------------- | ------------------------------------------------------------------------------------- |
-| `invalid_format`  | A entrada não é string (`null`, número, objeto)                                       |
-| `denied`          | O valor está na lista de bloqueio                                                     |
-| `wrong_length`    | Não sobram 44 caracteres depois de tirar os separadores                               |
-| `invalid_format`  | Uma letra fora das posições 7 a 18 ou um caractere fora de `0-9A-Z`                   |
-| `unknown_uf`      | O `cUF` não é o código IBGE de uma das 27 UFs                                         |
-| `invalid_format`  | O mês não vai de `01` a `12` ou o modelo não está na tabela                           |
-| `bad_check_digit` | O dígito verificador da chave não bate, ou o emitente não é um CNPJ nem um CPF válido |
-
-O tamanho conta bytes UTF-8, como o `strlen()` do PHP, para que as duas linguagens deem o mesmo
-motivo quando a entrada tem acentos: `'é'` conta como 2.
-
-`meta` traz três campos:
-
-| Campo            | O que diz                                   |
-| ---------------- | ------------------------------------------- |
-| `uf`             | A sigla da UF do emitente, como `SP`        |
-| `type`           | O modelo, como `nfe` (veja a tabela acima)  |
-| `isAlphanumeric` | `true` quando o CNPJ do emitente tem letras |
-
-`parse()` devolve `uf`, `ufCode`, `year` (2000 mais os dois dígitos do ano), `month`, `issuer` (o
-CNPJ de 14 caracteres ou o CPF de 11 dígitos), `issuerType` (`cnpj` ou `cpf`), `model`,
-`modelName`, `modelType`, `series`, `number`, `emissionType` (`tpEmis`), `site` (`nSiteAutoriz`,
-ou `null`), `issuerKind` (`tpEmit` da DC-e, ou `null`), `numericCode` e `checkDigit`.
-
-`generate()` serve para dados de teste: as chaves passam na validação, mas são aleatórias (sem
-fonte criptográfica) e não correspondem a documento nenhum.
 
 ## Fontes
 

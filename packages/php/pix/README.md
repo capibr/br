@@ -60,6 +60,17 @@ try {
 }
 ```
 
+## API
+
+| PHP                            | TypeScript       | O que faz                                                                          |
+| ------------------------------ | ---------------- | ---------------------------------------------------------------------------------- |
+| `Pix::isValidValue($v)`        | `isValid(v)`     | `true` quando é uma chave PIX válida de algum dos cinco tipos                      |
+| `Pix::validateValue($v)`       | `validate(v)`    | `ValidationResult` com `valid`, `reason`, `normalized` e `meta->keyType`           |
+| `Pix::formatValue($v)`         | `format(v)`      | A chave sem os espaços em volta (não há máscara)                                   |
+| `Pix::stripValue($v)`          | `strip(v)`       | A chave sem os espaços em volta                                                    |
+| `Pix::generate($type = 'evp')` | `generate(type)` | Uma chave válida do tipo pedido (`cpf`, `cnpj`, `email`, `phone` ou `evp`)         |
+| `new Pix($v)`                  | `new Pix(v)`     | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()` |
+
 ## Tipos de chave
 
 O tipo vem do formato, nesta ordem:
@@ -98,17 +109,6 @@ Algumas decisões de formato, iguais nas duas linguagens:
 estão cadastradas no DICT: CPF e CNPJ sem máscara, e-mail no domínio reservado `example.com`,
 telefone celular brasileiro (`+55`, um DDD que existe e 9 dígitos começando por 9) e UUID versão
 4 em minúsculas. Um tipo desconhecido lança `InvalidArgumentException`.
-
-## API
-
-| PHP                            | TypeScript       | O que faz                                                                          |
-| ------------------------------ | ---------------- | ---------------------------------------------------------------------------------- |
-| `Pix::isValidValue($v)`        | `isValid(v)`     | `true` quando é uma chave PIX válida de algum dos cinco tipos                      |
-| `Pix::validateValue($v)`       | `validate(v)`    | `ValidationResult` com `valid`, `reason`, `normalized` e `meta->keyType`           |
-| `Pix::formatValue($v)`         | `format(v)`      | A chave sem os espaços em volta (não há máscara)                                   |
-| `Pix::stripValue($v)`          | `strip(v)`       | A chave sem os espaços em volta                                                    |
-| `Pix::generate($type = 'evp')` | `generate(type)` | Uma chave válida do tipo pedido (`cpf`, `cnpj`, `email`, `phone` ou `evp`)         |
-| `new Pix($v)`                  | `new Pix(v)`     | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()` |
 
 ## Licença
 

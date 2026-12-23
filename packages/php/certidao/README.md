@@ -61,6 +61,17 @@ try {
 As listas comparam só os dígitos. A lista de permissão vence tudo, inclusive o dígito
 verificador, e um valor aceito por ela não traz `meta`.
 
+## API
+
+| PHP                           | TypeScript        | O que faz                                                                          |
+| ----------------------------- | ----------------- | ---------------------------------------------------------------------------------- |
+| `Certidao::isValidValue($v)`  | `isValid(v)`      | `true` quando é uma matrícula válida, com ou sem separadores                       |
+| `Certidao::validateValue($v)` | `validate(v)`     | `ValidationResult` com `valid`, `reason`, `normalized` e `meta`                    |
+| `Certidao::formatValue($v)`   | `format(v)`       | Só os dígitos (a matrícula não tem máscara)                                        |
+| `Certidao::stripValue($v)`    | `strip(v)`        | Tira tudo o que não é dígito                                                       |
+| `Certidao::generate()`        | `generate()`      | Uma matrícula válida e aleatória, para dados de teste                              |
+| `new Certidao($v)`            | `new Certidao(v)` | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()` |
+
 ## A matrícula
 
 São 32 dígitos, nesta ordem:
@@ -110,17 +121,6 @@ verificadores de uma base de zeros são zero.
 `55`, um ano de 1976 a 2025, um dos tipos de livro da tabela, livro, folha e termo aleatórios e
 os dois dígitos verificadores. A matrícula passa na validação, mas não aponta para um registro
 real.
-
-## API
-
-| PHP                           | TypeScript        | O que faz                                                                          |
-| ----------------------------- | ----------------- | ---------------------------------------------------------------------------------- |
-| `Certidao::isValidValue($v)`  | `isValid(v)`      | `true` quando é uma matrícula válida, com ou sem separadores                       |
-| `Certidao::validateValue($v)` | `validate(v)`     | `ValidationResult` com `valid`, `reason`, `normalized` e `meta`                    |
-| `Certidao::formatValue($v)`   | `format(v)`       | Só os dígitos (a matrícula não tem máscara)                                        |
-| `Certidao::stripValue($v)`    | `strip(v)`        | Tira tudo o que não é dígito                                                       |
-| `Certidao::generate()`        | `generate()`      | Uma matrícula válida e aleatória, para dados de teste                              |
-| `new Certidao($v)`            | `new Certidao(v)` | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()` |
 
 ## Licença
 

@@ -66,23 +66,6 @@ try {
 As listas comparam a chave sem os espaços em volta. A lista de permissão vence tudo, e um valor
 aceito por ela não traz `meta`.
 
-## Tipos de chave
-
-O tipo vem do formato, nesta ordem:
-
-| `meta().keyType()` | Formato aceito                                                                                     |
-| ------------------ | -------------------------------------------------------------------------------------------------- |
-| `phone`            | Começa com `+`: formato E.164, `+` e de 3 a 15 dígitos, o primeiro diferente de zero               |
-| `email`            | Tem `@`: `algo@algo.algo`, sem outro `@` nem espaço, com até 77 bytes                              |
-| `evp`              | Chave aleatória: um UUID `8-4-4-4-12` em hexadecimal, maiúsculas ou minúsculas, de qualquer versão |
-| `cpf`              | Exatamente 11 dígitos, sem máscara, com dígito verificador válido                                  |
-| `cnpj`             | Exatamente 14 dígitos, sem máscara, com dígito verificador válido                                  |
-
-A chave é comparada como foi digitada, sem os espaços em volta: tiram-se do começo e do fim o
-espaço, a tabulação, a quebra de linha (`\n` e `\r`), o NUL e a tabulação vertical, os mesmos
-caracteres que o `trim()` do PHP tira (o `strip()` e o `trim()` de `String` tiram outros). A chave
-não tem máscara, então `format()` devolve o mesmo que `strip()`.
-
 ## API
 
 | Java                 | TypeScript    | O que faz                                                                                              |
@@ -120,6 +103,23 @@ minúsculas. Um tipo `null` lança `IllegalArgumentException`. Para uma sequênc
 fonte com semente:
 `RandomSource.useSource(RandomSource.fromUnitInterval(new java.util.Random(42)::nextDouble))` (veja
 o [`capibr-core`](../core)).
+
+## Tipos de chave
+
+O tipo vem do formato, nesta ordem:
+
+| `meta().keyType()` | Formato aceito                                                                                     |
+| ------------------ | -------------------------------------------------------------------------------------------------- |
+| `phone`            | Começa com `+`: formato E.164, `+` e de 3 a 15 dígitos, o primeiro diferente de zero               |
+| `email`            | Tem `@`: `algo@algo.algo`, sem outro `@` nem espaço, com até 77 bytes                              |
+| `evp`              | Chave aleatória: um UUID `8-4-4-4-12` em hexadecimal, maiúsculas ou minúsculas, de qualquer versão |
+| `cpf`              | Exatamente 11 dígitos, sem máscara, com dígito verificador válido                                  |
+| `cnpj`             | Exatamente 14 dígitos, sem máscara, com dígito verificador válido                                  |
+
+A chave é comparada como foi digitada, sem os espaços em volta: tiram-se do começo e do fim o
+espaço, a tabulação, a quebra de linha (`\n` e `\r`), o NUL e a tabulação vertical, os mesmos
+caracteres que o `trim()` do PHP tira (o `strip()` e o `trim()` de `String` tiram outros). A chave
+não tem máscara, então `format()` devolve o mesmo que `strip()`.
 
 ## Licença
 
