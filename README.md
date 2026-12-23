@@ -20,8 +20,9 @@ por um conjunto de casos compartilhado em [`spec/`](spec/).
 
 **Documentação completa: [capibr.github.io](https://capibr.github.io)** (cada pacote tem a
 sua página: [CPF](https://capibr.github.io/bibliotecas/cpf),
-[CNPJ](https://capibr.github.io/bibliotecas/cnpj) e
-[PIX](https://capibr.github.io/bibliotecas/pix)).
+[CNPJ](https://capibr.github.io/bibliotecas/cnpj),
+[PIX](https://capibr.github.io/bibliotecas/pix) e
+[IE](https://capibr.github.io/bibliotecas/ie)).
 
 ## Pacotes
 
@@ -30,6 +31,7 @@ sua página: [CPF](https://capibr.github.io/bibliotecas/cpf),
 | cpf    | [`@capibr/cpf`](packages/js/cpf) (Node 22+)   | [`capibr/cpf`](packages/php/cpf) (8.3+)   | pré-lançamento | Valida, formata e gera CPF, e informa a região fiscal                |
 | cnpj   | [`@capibr/cnpj`](packages/js/cnpj) (Node 22+) | [`capibr/cnpj`](packages/php/cnpj) (8.3+) | pré-lançamento | Valida, formata e gera CNPJ, numérico e alfanumérico (julho de 2026) |
 | pix    | [`@capibr/pix`](packages/js/pix) (Node 22+)   | [`capibr/pix`](packages/php/pix) (8.3+)   | pré-lançamento | Valida e gera chaves PIX (CPF, CNPJ, e-mail, telefone, aleatória)    |
+| ie     | [`@capibr/ie`](packages/js/ie) (Node 22+)     | [`capibr/ie`](packages/php/ie) (8.3+)     | pré-lançamento | Valida e gera Inscrição Estadual dos 27 estados                      |
 | core   | [`@capibr/core`](packages/js/core) (Node 22+) | [`capibr/core`](packages/php/core) (8.3+) | pré-lançamento | Base comum: códigos de motivo, resultado, classe base, aleatórios    |
 
 Pré-lançamento quer dizer que a API ainda pode mudar antes da versão 1.0. Os próximos documentos

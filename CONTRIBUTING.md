@@ -32,13 +32,14 @@ cd br
 
 # TypeScript: um npm install na raiz instala todos os workspaces
 npm install
-npm run build          # compila na ordem do package.json: core, cpf, cnpj e pix
+npm run build          # compila na ordem do package.json: core, cpf, cnpj, pix e ie
 
 # PHP: cada pacote tem o próprio composer.json
 (cd packages/php/core && composer install)
 (cd packages/php/cpf && composer install)
 (cd packages/php/cnpj && composer install)
 (cd packages/php/pix && composer install)
+(cd packages/php/ie && composer install)
 ```
 
 ## Estrutura
@@ -49,14 +50,17 @@ packages/
   js/cpf    @capibr/cpf    CPF em TypeScript
   js/cnpj   @capibr/cnpj   CNPJ (numérico e alfanumérico) em TypeScript
   js/pix    @capibr/pix    chaves PIX em TypeScript
+  js/ie     @capibr/ie     Inscrição Estadual em TypeScript
   php/core  capibr/core    base comum em PHP
   php/cpf   capibr/cpf     CPF em PHP
   php/cnpj  capibr/cnpj    CNPJ (numérico e alfanumérico) em PHP
   php/pix   capibr/pix     chaves PIX em PHP
+  php/ie    capibr/ie      Inscrição Estadual em PHP
 spec/
   cpf.json                 casos do CPF, lidos pelas duas linguagens
   cnpj.json                casos do CNPJ
   pix.json                 casos das chaves PIX
+  ie.json                  casos da IE, com o estado de cada um
   schema/                  formato dos arquivos da spec e a lista de motivos
 ```
 
@@ -131,7 +135,7 @@ O CPF é o modelo. Para um documento `<doc>`:
 ## Commits e pull requests
 
 - Commits e títulos de pull request seguem [Conventional Commits](https://www.conventionalcommits.org/pt-br/)
-  com um escopo da lista em `commitlint.config.js`: `core`, `cpf`, `cnpj`, `pix`, `js`, `php`,
+  com um escopo da lista em `commitlint.config.js`: `core`, `cpf`, `cnpj`, `pix`, `ie`, `js`, `php`,
   `ci`, `deps`, `docs` ou `spec`. Exemplos: `feat(cpf): ...`, `fix(core): ...`, `docs: ...`.
 - O merge é sempre squash, então o título do pull request vira o commit na `main` e decide a
   próxima versão: `feat` sobe a versão, `fix` e `perf` também; `docs`, `test`, `ci` e `chore`
@@ -147,8 +151,8 @@ As versões saem pelo [Release Please](https://github.com/googleapis/release-ple
 1. A cada push na `main`, o Release Please lê os commits e mantém **um pull request de release
    por pacote**, com a versão nova e o CHANGELOG.
 2. Ao fazer o merge desse pull request, ele cria a tag e o release no GitHub: `core-v0.1.1`,
-   `cpf-v0.1.1`, `cnpj-v0.1.1` e `pix-v0.1.1` para os pacotes JavaScript, `php-core-v0.1.1`,
-   `php-cpf-v0.1.1`, `php-cnpj-v0.1.1` e `php-pix-v0.1.1` para os de PHP.
+   `cpf-v0.1.1`, `cnpj-v0.1.1`, `pix-v0.1.1` e `ie-v0.1.1` para os pacotes JavaScript, `php-core-v0.1.1`,
+   `php-cpf-v0.1.1`, `php-cnpj-v0.1.1`, `php-pix-v0.1.1` e `php-ie-v0.1.1` para os de PHP.
 3. Quando a release é de um pacote JavaScript, o job `publish-npm` publica no npm com
    `npm publish --access public --provenance`, por **trusted publishing**: o npm confia no
    workflow por OIDC e **não existe `NPM_TOKEN`** no repositório.
@@ -159,7 +163,7 @@ Antes de 1.0, uma mudança que quebra a API sobe a versão menor (0.1.x para 0.2
 ### Passos do mantenedor (uma vez por pacote)
 
 O trusted publishing é configurado no npm, não aqui. Para cada pacote (`@capibr/core`,
-`@capibr/cpf`, `@capibr/cnpj` e `@capibr/pix`):
+`@capibr/cpf`, `@capibr/cnpj`, `@capibr/pix` e `@capibr/ie`):
 
 1. **Primeira publicação**: o npm só deixa configurar o trusted publisher num pacote que já
    existe. Se o pacote ainda não está no npm, publique a versão 0.1.0 à mão, com a sua conta
@@ -171,6 +175,7 @@ O trusted publishing é configurado no npm, não aqui. Para cada pacote (`@capib
     (cd packages/js/cpf && npm publish --access public)
     (cd packages/js/cnpj && npm publish --access public)
     (cd packages/js/pix && npm publish --access public)
+    (cd packages/js/ie && npm publish --access public)
     ```
 
 2. **Trusted publisher**: em npmjs.com, abra o pacote, **Settings**, **Trusted publishing**,
@@ -185,7 +190,7 @@ Sem o passo 2, o job `publish-npm` falha com erro 404 ao publicar.
 
 O Packagist lê um pacote a partir de um repositório com o `composer.json` na raiz, e aqui os
 pacotes PHP ficam em `packages/php/<pacote>`. Para publicar `capibr/core`, `capibr/cpf`,
-`capibr/cnpj` e `capibr/pix` falta decidir e criar a divisão em repositórios só de leitura (um
+`capibr/cnpj`, `capibr/pix` e `capibr/ie` falta decidir e criar a divisão em repositórios só de leitura (um
 por pacote, atualizados por um workflow a cada tag `php-*`) e cadastrá-los no Packagist. Até lá,
-as tags `php-core-v*`, `php-cpf-v*`, `php-cnpj-v*` e `php-pix-v*` marcam as versões, e os
+as tags `php-core-v*`, `php-cpf-v*`, `php-cnpj-v*`, `php-pix-v*` e `php-ie-v*` marcam as versões, e os
 pacotes PHP podem ser usados por um repositório `path` ou `vcs` no Composer.

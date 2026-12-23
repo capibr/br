@@ -48,7 +48,7 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                package: ['core', 'cpf', 'cnpj', 'pix']
+                package: ['core', 'cpf', 'cnpj', 'pix', 'ie']
                 node: ['22', '24', '26']
 
         defaults:
@@ -99,7 +99,7 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                package: ['core', 'cpf', 'cnpj', 'pix']
+                package: ['core', 'cpf', 'cnpj', 'pix', 'ie']
                 php: ['8.3', '8.4', '8.5']
 
         defaults:

@@ -7,7 +7,8 @@
         "packages/js/core",
         "packages/js/cpf",
         "packages/js/cnpj",
-        "packages/js/pix"
+        "packages/js/pix",
+        "packages/js/ie"
     ],
     "scripts": {
         "build": "npm run build --workspaces",

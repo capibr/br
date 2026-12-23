@@ -4,7 +4,7 @@ export default {
         'scope-enum': [
             2,
             'always',
-            ['core', 'cpf', 'cnpj', 'pix', 'js', 'php', 'ci', 'deps', 'docs', 'spec'],
+            ['core', 'cpf', 'cnpj', 'pix', 'ie', 'js', 'php', 'ci', 'deps', 'docs', 'spec'],
         ],
         'scope-empty': [1, 'never'],
     },

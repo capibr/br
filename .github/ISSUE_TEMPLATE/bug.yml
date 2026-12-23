@@ -20,6 +20,7 @@ body:
               - cpf
               - cnpj
               - pix
+              - ie
               - core
               - Outro (diga abaixo)
       validations:
