@@ -1,4 +1,4 @@
-"""The CPF validator."""
+"""O validador de CPF."""
 
 from __future__ import annotations
 
@@ -18,22 +18,22 @@ FISCAL_REGIONS: tuple[str, ...] = (
     "SP",
     "PR-SC",
 )
-"""Fiscal region by the 9th digit (index 8): a group of states, not a single UF."""
+"""Região fiscal pelo 9º dígito (índice 8): um grupo de estados, não uma UF só."""
 
 
 class Cpf(AbstractValidatableDocument):
-    """Validates Brazilian CPF (Cadastro de Pessoas Físicas) numbers.
+    """Valida números de CPF (Cadastro de Pessoas Físicas).
 
-    Applies the Mod-11 check-digit algorithm with two verification digits. Use it as
-    an object (``Cpf(value).validate()``, with allow and deny lists) or through the
-    module functions ``validate``, ``is_valid``, ``format``, ``strip`` and
-    ``generate``, which mirror the TypeScript helpers.
+    Aplica o módulo 11 com dois dígitos verificadores. Use como objeto
+    (``Cpf(value).validate()``, com listas de permissão e de bloqueio) ou pelas funções
+    do módulo ``validate``, ``is_valid``, ``format``, ``strip`` e ``generate``, que
+    espelham as funções do TypeScript.
     """
 
     @staticmethod
     def generate(*, formatted: bool = False) -> str:
-        """Generates a valid CPF, masked (000.000.000-00) when ``formatted`` is true."""
-        # 9 random base digits, avoiding the all-same-digit sequence (reserved as invalid).
+        """Gera um CPF válido, com máscara (000.000.000-00) quando ``formatted`` é verdadeiro."""
+        # 9 dígitos base sorteados, sem a sequência de dígitos iguais (reservada como inválida).
         base = random_digits(9)
         while _is_repeated(base):
             base = random_digits(9)
@@ -49,18 +49,17 @@ class Cpf(AbstractValidatableDocument):
     def _do_validate(self) -> ReasonCode | None:
         digits = self._sanitize(self._raw)
 
-        # CPF must have exactly 11 digits.
         if len(digits) != 11:
             return ReasonCode.WRONG_LENGTH
 
-        # Receita Federal reserves every 11-same-digit sequence (000...000, 111...111)
-        # as invalid: no valid CPF has all digits equal.
+        # A Receita Federal reserva as sequências de 11 dígitos iguais (000...000,
+        # 111...111) como inválidas: nenhum CPF válido tem todos os dígitos iguais.
         if _is_repeated(digits):
             return ReasonCode.KNOWN_INVALID
 
-        # DV1: weighted sum of the first 9 digits (weights 10 down to 2), mod 11.
-        # DV2: weighted sum of the first 10 digits, DV1 included (weights 11 down to 2).
-        # In both, a remainder below 2 gives 0, otherwise 11 - remainder.
+        # DV1: soma ponderada dos 9 primeiros dígitos (pesos de 10 a 2), módulo 11.
+        # DV2: soma ponderada dos 10 primeiros, DV1 incluído (pesos de 11 a 2).
+        # Nos dois, resto menor que 2 dá 0; senão, 11 - resto.
         dv1 = _check_digit(digits[:9], 10)
         dv2 = _check_digit(digits[:10], 11)
 
@@ -70,21 +69,21 @@ class Cpf(AbstractValidatableDocument):
         return None
 
     def _extract_meta(self, normalized: str) -> DocumentMeta:
-        """Fiscal region (group of states) inferred from the 9th digit."""
+        """Região fiscal (grupo de estados) deduzida do 9º dígito."""
         return DocumentMeta(uf=FISCAL_REGIONS[int(normalized[8])])
 
     def _mask(self, stripped: str) -> str:
-        """Canonical CPF mask: 000.000.000-00."""
+        """Máscara canônica do CPF: 000.000.000-00."""
         match = re.fullmatch(r"([0-9]{3})([0-9]{3})([0-9]{3})([0-9]{2})", stripped)
         return match.expand(r"\1.\2.\3-\4") if match else stripped
 
 
 def _check_digit(digits: str, start_weight: int) -> int:
-    """Mod-11 check digit with descending weights from ``start_weight``; rest < 2 gives 0."""
+    """DV do módulo 11 com pesos decrescentes a partir de ``start_weight``; resto < 2 dá 0."""
     rest = sum(int(d) * (start_weight - i) for i, d in enumerate(digits)) % 11
     return 0 if rest < 2 else 11 - rest
 
 
 def _is_repeated(digits: str) -> bool:
-    """True when every character of ``digits`` is the same (000..., 111..., and so on)."""
+    """Verdadeiro quando todos os caracteres de ``digits`` são iguais (000..., 111... etc.)."""
     return len(set(digits)) == 1
