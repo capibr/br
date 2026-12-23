@@ -16,7 +16,9 @@ words), `ddd` (Anatel area codes), `telefone` (phone numbers, built on `ddd`), `
 the CIN, built on `cpf`), `conta-bancaria` (agency and account check digits of the banks that
 publish their rule) and `gerador` (coherent fake test data: people, companies, vehicles and
 payment cards, built on the document packages, with seeded generation that gives the same data
-in both languages).
+in both languages), plus `faker`, the Faker integrations: `@capibr/faker`, a plugin for
+`@faker-js/faker`, and `capibr/faker-provider`, a provider for `fakerphp/faker`, both drawing the
+document generators from Faker's own seeded generator.
 JS packages live in `packages/js/<name>` (`@capibr/<name>`, ESM, Node 22+) and are npm
 workspaces of the root `package.json`; PHP packages live in `packages/php/<name>`
 (`capibr/<name>`, namespace `Capibr\<Name>\`, PHP 8.3+), each with its own `composer.json`;
@@ -33,7 +35,7 @@ enforces it.
   workspace in the order the root `package.json` lists them: `core`, `cpf`, `cnpj`, `pix`, `ie`,
   `cnh`, `renavam`, `placa`, `pis`, `cns`, `titulo-eleitor`, `certidao`, `cartao`, `cep`,
   `boleto`, `pix-copia-e-cola`, `chave-nfe`, `feriados`, `dias-uteis`, `extenso`, `ddd`,
-  `telefone`, `rg`, `conta-bancaria`, `gerador`):
+  `telefone`, `rg`, `conta-bancaria`, `gerador`, `faker`):
   `npm run build`, `npm test`, `npm run test:coverage`, `npm run typecheck`, `npm run lint`,
   `npm run test:parity`, `npm run test:mutation`. The same names at the repo root run them in
   every workspace.
@@ -64,7 +66,7 @@ enforces it.
    and `meta` (a `meta` field left out is expected to be `null`), as described in
    `spec/schema/document.schema.json`. A package whose API goes beyond `validate()` (`boleto`,
    `pix-copia-e-cola`, `chave-nfe`, `feriados`, `dias-uteis`, `extenso`, `ddd`, `telefone`, `rg`,
-   `conta-bancaria`, `gerador`) describes its file in its own `spec/schema/<name>.schema.json`,
+   `conta-bancaria`, `gerador`, `faker`) describes its file in its own `spec/schema/<name>.schema.json`,
    named by the file's `$schema`. A new case goes into `spec/`, not into one language's tests.
    Check: `npm run test:parity`, `composer test:parity` and `python -m pytest tests/test_parity.py`,
    all in CI.
@@ -99,7 +101,7 @@ enforces it.
    scope from the `commitlint.config.js` list: every package name (`core`, `cpf`, `cnpj`, `pix`,
    `ie`, `cnh`, `renavam`, `placa`, `pis`, `cns`, `titulo-eleitor`, `certidao`, `cartao`, `cep`,
    `boleto`, `pix-copia-e-cola`, `chave-nfe`, `feriados`, `dias-uteis`, `extenso`, `ddd`,
-   `telefone`, `rg`, `conta-bancaria`, `gerador`) plus `js`, `php`, `python`, `ci`, `deps`, `docs` and `spec` (a scope outside the list is an error, a
+   `telefone`, `rg`, `conta-bancaria`, `gerador`, `faker`, `faker-provider`) plus `js`, `php`, `python`, `ci`, `deps`, `docs` and `spec` (a scope outside the list is an error, a
    missing scope is a warning). Merges are squash-only, so the pull request title becomes the
    commit on `main`. Check: `.github/workflows/commitlint.yml`
    on the PR title (bot PRs are skipped). There are no git hooks in this repository.
@@ -111,8 +113,11 @@ enforces it.
    it depends on (that list sets the build order). The JS package exports a class named after the
    document plus the helpers `isValid`, `validate`, `format`, `strip`, `generate`; the PHP class
    has the static shortcuts `validateValue`, `isValidValue`, `formatValue`, `stripValue`,
-   `generate`. `feriados`, `dias-uteis`, `extenso`, `ddd`, `conta-bancaria` and `gerador` validate
-   no single-string document and have their own functions instead (see "Where things live"). (no check beyond rule 1)
+   `generate`. `feriados`, `dias-uteis`, `extenso`, `ddd`, `conta-bancaria`, `gerador` and `faker`
+   validate no single-string document and have their own functions instead (see "Where things
+   live"). `faker` is the one package whose PHP directory and name differ from the JS ones:
+   `packages/php/faker-provider` (`capibr/faker-provider`, namespace `Capibr\FakerProvider\`,
+   component and scope `faker-provider`). (no check beyond rule 1)
 9. **Dependencies.** A document package depends on its `core` only (`"@capibr/core": "^0.1.0"`,
    `"capibr/core": "^0.1"`); nothing else goes in `dependencies` / `require`. The exceptions are
    the packages built on other packages, each with the same `^0.1.0` / `^0.1` ranges: `pix`, a
@@ -125,6 +130,15 @@ enforces it.
    replacing `Math.random` for the length of a call, so a change to how `core`'s `randomInt()`
    turns a number into a draw, or to the order of the draws of any `generate()` it uses, changes
    the outputs pinned in `spec/gerador.json`.
+   `faker` depends on `boleto`, `cep`, `chave-nfe`, `cnh`, `cnpj`, `cns`, `conta-bancaria`, `cpf`,
+   `gerador`, `ie`, `pis`, `pix`, `placa`, `renavam`, `telefone` and `titulo-eleitor` (after
+   `gerador` in the `workspaces` list and in the publish order). Faker itself is not a dependency:
+   in TypeScript `@faker-js/faker` is a `peerDependencies` entry (`^10.0.0`, the current major)
+   and a `devDependencies` one for the tests; in PHP `fakerphp/faker` is in `require-dev` and
+   `suggest`, with a `conflict` on `<1.24`. Both draw the other packages' draws from Faker the way
+   `gerador` draws them from a seed: `Math.random` is `faker.number.float()` for the length of a
+   call, and in PHP `Random::useSource()` gets the generator's `numberBetween()` and is then given
+   back the source it had before.
    `dias-uteis` depends on `feriados` only, and `feriados` and `extenso` depend on no package,
    not even `core` (they validate no document). Tooling goes in `devDependencies` / `require-dev`. In development
    the PHP packages load their siblings through Composer `path` repositories (`../core`,
@@ -205,6 +219,14 @@ enforces it.
   domains), `seed.ts` / `Seed.php` (Mulberry32 and the seeded source) and `dates.ts` /
   `Dates.php` must match each other: `spec/gerador.json` carries the tables, the first numbers
   of the sequence and seeded outputs that both parity tests compare byte for byte.
+- `faker`: `packages/js/faker/src` has `capibr.ts` (`capibr(faker)`, which returns the methods
+  bound to one Faker instance), `bridge.ts` (`withFaker`, the draw bridge) and `types.ts`;
+  `packages/php/faker-provider/src/CapibrProvider.php` is the Faker provider with the same
+  methods (named arguments for the options) plus `withFaker()`. The outputs differ between
+  languages, since each Faker has its own generator, so `spec/faker.json` pins no value: it lists
+  the methods both expose and calls whose outputs, over many seeds, must pass their own Capibr
+  validator and come back the same after the same seed (`tests/validators.ts` and
+  `tests/Validators.php` hold the checks).
 - Tests: `packages/js/<name>/tests` and `packages/php/<name>/tests/Unit`.
 - `spec/`: the cross-language cases and their JSON Schema.
 - `packages/python/core/src/capibr/core`: `_reason.py` (`ReasonCode`), `_result.py`

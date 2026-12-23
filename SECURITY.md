@@ -31,6 +31,7 @@ Só a versão mais recente de cada pacote recebe correções de segurança.
 | `@capibr/rg` (JS/TS)               | 0.x    |   Sim   |
 | `@capibr/conta-bancaria` (JS/TS)   | 0.x    |   Sim   |
 | `@capibr/gerador` (JS/TS)          | 0.x    |   Sim   |
+| `@capibr/faker` (JS/TS)            | 0.x    |   Sim   |
 | `capibr/core` (PHP)                | 0.x    |   Sim   |
 | `capibr/cpf` (PHP)                 | 0.x    |   Sim   |
 | `capibr/cnpj` (PHP)                | 0.x    |   Sim   |
@@ -56,6 +57,7 @@ Só a versão mais recente de cada pacote recebe correções de segurança.
 | `capibr/rg` (PHP)                  | 0.x    |   Sim   |
 | `capibr/conta-bancaria` (PHP)      | 0.x    |   Sim   |
 | `capibr/gerador` (PHP)             | 0.x    |   Sim   |
+| `capibr/faker-provider` (PHP)      | 0.x    |   Sim   |
 | `capibr-core` (Python)             | 0.x    |   Sim   |
 | `capibr-cpf` (Python)              | 0.x    |   Sim   |
 | `capibr-cnpj` (Python)             | 0.x    |   Sim   |

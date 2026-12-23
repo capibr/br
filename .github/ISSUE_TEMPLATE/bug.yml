@@ -41,6 +41,8 @@ body:
               - rg
               - conta-bancaria
               - gerador
+              - faker
+              - faker-provider
               - core
               - Outro (diga abaixo)
       validations:

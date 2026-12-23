@@ -53,6 +53,7 @@ sua página: [CPF](https://capibr.github.io/bibliotecas/cpf),
 | rg               | [`@capibr/rg`](packages/js/rg) (Node 22+)                             | [`capibr/rg`](packages/php/rg) (8.3+)                             | planejado                                     | pré-lançamento | Valida, formata e gera RG pelo formato e a CIN (Carteira de Identidade Nacional) pelo CPF        |
 | conta-bancaria   | [`@capibr/conta-bancaria`](packages/js/conta-bancaria) (Node 22+)     | [`capibr/conta-bancaria`](packages/php/conta-bancaria) (8.3+)     | planejado                                     | pré-lançamento | Valida, formata e gera agência e conta com dígito (BB, Santander, Bradesco, Itaú)                |
 | gerador          | [`@capibr/gerador`](packages/js/gerador) (Node 22+)                   | [`capibr/gerador`](packages/php/gerador) (8.3+)                   | planejado                                     | pré-lançamento | Gera dados de teste coerentes (pessoa, empresa, veículo e cartão), reproduzíveis por semente     |
+| faker            | [`@capibr/faker`](packages/js/faker) (Node 22+)                       | [`capibr/faker-provider`](packages/php/faker-provider) (8.3+)     | a definir                                     | pré-lançamento | Plugin do Faker (JS e PHP) com os documentos daqui, reproduzível pela semente do Faker           |
 | core             | [`@capibr/core`](packages/js/core) (Node 22+)                         | [`capibr/core`](packages/php/core) (8.3+)                         | [`capibr-core`](packages/python/core) (3.10+) | pré-lançamento | Base comum: códigos de motivo, resultado, classe base, aleatórios                                |
 
 Pré-lançamento quer dizer que a API ainda pode mudar antes da versão 1.0. Os próximos documentos
@@ -128,8 +129,8 @@ cola traz o tipo do código (`type`) e o da chave (`keyType`), a chave de acesso
 (`type`) e a UF (`uf`) e o RG traz a UF (`uf`) e se é RG ou CIN (`type`). Os outros campos vêm
 `null`.
 
-`feriados`, `dias-uteis`, `extenso`, `ddd` e `gerador` não validam um documento, então não têm
-`validate()`: cada um tem a própria API, descrita no README do pacote.
+`feriados`, `dias-uteis`, `extenso`, `ddd`, `gerador` e `faker` não validam um documento, então
+não têm `validate()`: cada um tem a própria API, descrita no README do pacote.
 
 Os códigos de `reason`, na ordem de [`spec/schema/reasons.json`](spec/schema/reasons.json):
 
@@ -161,8 +162,8 @@ de nome.
 uma: se é válida, o motivo, o valor normalizado, o valor formatado e os metadados. O formato do
 arquivo é descrito por [`spec/schema/document.schema.json`](spec/schema/document.schema.json).
 Os pacotes que respondem mais do que `validate()` (boleto, Pix copia e cola, chave de acesso,
-feriados, dias úteis, extenso, DDD, telefone, RG, conta bancária e gerador) têm um schema
-próprio,
+feriados, dias úteis, extenso, DDD, telefone, RG, conta bancária, gerador e faker) têm um
+schema próprio,
 `spec/schema/<pacote>.schema.json`, apontado pelo `$schema` do arquivo de casos.
 
 Os testes de paridade de cada linguagem leem o mesmo arquivo

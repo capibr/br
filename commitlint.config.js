@@ -30,6 +30,8 @@ export default {
                 'rg',
                 'conta-bancaria',
                 'gerador',
+                'faker',
+                'faker-provider',
                 'js',
                 'php',
                 'python',
