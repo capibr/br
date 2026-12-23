@@ -53,7 +53,7 @@ class StateEnumTest {
     void resolvesATrimmedString() {
         assertEquals(sp(), resolve(" \t\n\r\0\u000Bsp \t\n\r\0\u000B"));
         assertEquals(sp(), resolve(" 35\n"));
-        // Only what PHP's trim() removes: form feed and Unicode spaces stay.
+        // Só o que o trim() de PHP remove: o avanço de página e os espaços Unicode ficam.
         assertEquals(Optional.empty(), resolve("\fSP"));
         assertEquals(Optional.empty(), resolve("\u00a0SP"));
         assertEquals(Optional.empty(), resolve("35\u00a0"));
@@ -66,15 +66,15 @@ class StateEnumTest {
         assertEquals(sp(), resolve("sP"));
         assertEquals(Optional.of(StateEnum.AC), resolve("ac"));
         assertEquals(Optional.of(StateEnum.TO), resolve("tO"));
-        assertEquals(Optional.empty(), resolve("\u017fp")); // long s: toUpperCase() gives "S"
+        assertEquals(Optional.empty(), resolve("\u017fp")); // s longo: toUpperCase() dá "S"
         assertEquals(Optional.empty(), resolve("`P"));
         assertEquals(Optional.empty(), resolve("{P"));
     }
 
     @Test
     void readsAsciiDigitsOnlyAsACode() {
-        assertEquals(Optional.empty(), resolve("\u0663\u0665")); // Arabic-Indic 35
-        assertEquals(Optional.empty(), resolve("\uff13\uff15")); // full-width 35
+        assertEquals(Optional.empty(), resolve("\u0663\u0665")); // 35 em dígitos arábico-índicos
+        assertEquals(Optional.empty(), resolve("\uff13\uff15")); // 35 em largura total
         assertEquals(sp(), resolve("0".repeat(5000) + "35"));
         assertEquals(Optional.empty(), resolve("0"));
         assertEquals(Optional.empty(), resolve("00"));

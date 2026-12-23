@@ -8,26 +8,27 @@ import io.github.capibr.core.ValidationResult;
 import java.util.Optional;
 
 /**
- * Validates Brazilian IE (Inscrição Estadual) numbers, with the rule of each of the 27 states.
+ * Valida números de IE (Inscrição Estadual), com a regra de cada um dos 27 estados.
  *
- * <p>The state picks the rule: the number of digits, the fixed leading digits some states require,
- * and the check digits. A number that fails any of them is {@code bad_check_digit}; a state that is
- * not a Brazilian UF throws {@link InvalidStateRuleException} (reason {@code unknown_uf}).
+ * <p>O estado escolhe a regra: a quantidade de dígitos, os dígitos iniciais fixos que alguns
+ * estados exigem e os dígitos verificadores. Um número que falha em qualquer um deles é {@code
+ * bad_check_digit}; um estado que não é UF brasileira lança {@link InvalidStateRuleException}
+ * (motivo {@code unknown_uf}).
  *
- * <p>The state is the {@link StateEnum} constant, the IBGE code ({@code 35}) or a string with the
- * code ({@code "35"}) or the UF abbreviation in any case ({@code "SP"}, {@code "sp"}), the {@code
- * StateInput} of the other languages. {@code meta().uf()} echoes the abbreviation back.
+ * <p>O estado é a constante de {@link StateEnum}, o código do IBGE ({@code 35}) ou uma string com o
+ * código ({@code "35"}) ou com a sigla da UF em maiúsculas ou minúsculas ({@code "SP"}, {@code
+ * "sp"}), o {@code StateInput} das outras linguagens. {@code meta().uf()} devolve a sigla.
  */
 public final class Ie extends AbstractValidatableDocument {
     private final StateEnum state;
 
     /**
-     * Wraps a value to validate as an IE of {@code state}.
+     * Recebe um valor a validar como IE de {@code state}.
      *
-     * @param value the IE, masked or not (São Paulo's rural producer IE keeps its leading {@code
-     *     P}); {@code null} is reported as {@code invalid_format}
-     * @param state the state
-     * @throws InvalidStateRuleException when {@code state} is {@code null}
+     * @param value a IE, com ou sem máscara (a IE de produtor rural de São Paulo mantém o {@code P}
+     *     inicial); {@code null} é informado como {@code invalid_format}
+     * @param state o estado
+     * @throws InvalidStateRuleException quando {@code state} é {@code null}
      */
     public Ie(String value, StateEnum state) {
         super(value);
@@ -38,155 +39,155 @@ public final class Ie extends AbstractValidatableDocument {
     }
 
     /**
-     * Wraps a value to validate as an IE of the state with the IBGE code {@code state}.
+     * Recebe um valor a validar como IE do estado com o código do IBGE {@code state}.
      *
-     * @param value the IE, masked or not
-     * @param state the IBGE code ({@code 35})
-     * @throws InvalidStateRuleException when no state has that code
+     * @param value a IE, com ou sem máscara
+     * @param state o código do IBGE ({@code 35})
+     * @throws InvalidStateRuleException quando nenhum estado tem esse código
      */
     public Ie(String value, int state) {
         this(value, StateEnum.resolve(state).orElse(null));
     }
 
     /**
-     * Wraps a value to validate as an IE of the state that {@code state} names.
+     * Recebe um valor a validar como IE do estado que {@code state} indica.
      *
-     * @param value the IE, masked or not
-     * @param state the IBGE code ({@code "35"}) or the UF abbreviation in any case ({@code "SP"},
-     *     {@code "sp"}), with surrounding whitespace allowed
-     * @throws InvalidStateRuleException when {@code state} names no Brazilian UF
+     * @param value a IE, com ou sem máscara
+     * @param state o código do IBGE ({@code "35"}) ou a sigla da UF em maiúsculas ou minúsculas
+     *     ({@code "SP"}, {@code "sp"}), com espaços em branco nas pontas permitidos
+     * @throws InvalidStateRuleException quando {@code state} não indica nenhuma UF brasileira
      */
     public Ie(String value, String state) {
         this(value, StateEnum.resolve(state).orElse(null));
     }
 
     /**
-     * True when {@code value} is a valid IE of {@code state}, masked or not.
+     * Verdadeiro quando {@code value} é uma IE válida de {@code state}, com ou sem máscara.
      *
-     * @param value the IE as typed
-     * @param state the state
-     * @return whether it is valid
-     * @throws InvalidStateRuleException when {@code state} is {@code null}
+     * @param value a IE como digitada
+     * @param state o estado
+     * @return se é válida
+     * @throws InvalidStateRuleException quando {@code state} é {@code null}
      */
     public static boolean isValid(String value, StateEnum state) {
         return new Ie(value, state).isValid();
     }
 
     /**
-     * True when {@code value} is a valid IE of the state with the IBGE code {@code state}.
+     * Verdadeiro quando {@code value} é uma IE válida do estado com o código do IBGE {@code state}.
      *
-     * @param value the IE as typed
-     * @param state the IBGE code
-     * @return whether it is valid
-     * @throws InvalidStateRuleException when no state has that code
+     * @param value a IE como digitada
+     * @param state o código do IBGE
+     * @return se é válida
+     * @throws InvalidStateRuleException quando nenhum estado tem esse código
      */
     public static boolean isValid(String value, int state) {
         return new Ie(value, state).isValid();
     }
 
     /**
-     * True when {@code value} is a valid IE of the state that {@code state} names.
+     * Verdadeiro quando {@code value} é uma IE válida do estado que {@code state} indica.
      *
-     * @param value the IE as typed
-     * @param state the IBGE code or the UF abbreviation
-     * @return whether it is valid
-     * @throws InvalidStateRuleException when {@code state} names no Brazilian UF
+     * @param value a IE como digitada
+     * @param state o código do IBGE ou a sigla da UF
+     * @return se é válida
+     * @throws InvalidStateRuleException quando {@code state} não indica nenhuma UF brasileira
      */
     public static boolean isValid(String value, String state) {
         return new Ie(value, state).isValid();
     }
 
     /**
-     * Validates {@code value} as an IE of {@code state} and returns the rich result.
+     * Valida {@code value} como IE de {@code state} e devolve o resultado completo.
      *
-     * @param value the IE as typed
-     * @param state the state
-     * @return the result
-     * @throws InvalidStateRuleException when {@code state} is {@code null}
+     * @param value a IE como digitada
+     * @param state o estado
+     * @return o resultado
+     * @throws InvalidStateRuleException quando {@code state} é {@code null}
      */
     public static ValidationResult validate(String value, StateEnum state) {
         return new Ie(value, state).validate();
     }
 
     /**
-     * Validates {@code value} as an IE of the state with the IBGE code {@code state}.
+     * Valida {@code value} como IE do estado com o código do IBGE {@code state}.
      *
-     * @param value the IE as typed
-     * @param state the IBGE code
-     * @return the result
-     * @throws InvalidStateRuleException when no state has that code
+     * @param value a IE como digitada
+     * @param state o código do IBGE
+     * @return o resultado
+     * @throws InvalidStateRuleException quando nenhum estado tem esse código
      */
     public static ValidationResult validate(String value, int state) {
         return new Ie(value, state).validate();
     }
 
     /**
-     * Validates {@code value} as an IE of the state that {@code state} names.
+     * Valida {@code value} como IE do estado que {@code state} indica.
      *
-     * @param value the IE as typed
-     * @param state the IBGE code or the UF abbreviation
-     * @return the result
-     * @throws InvalidStateRuleException when {@code state} names no Brazilian UF
+     * @param value a IE como digitada
+     * @param state o código do IBGE ou a sigla da UF
+     * @return o resultado
+     * @throws InvalidStateRuleException quando {@code state} não indica nenhuma UF brasileira
      */
     public static ValidationResult validate(String value, String state) {
         return new Ie(value, state).validate();
     }
 
     /**
-     * Returns the IE without separators (there is no IE mask yet); the state is still checked.
+     * Devolve a IE sem separadores (ainda não há máscara de IE); o estado continua sendo conferido.
      *
-     * @param value the IE as typed
-     * @param state the state
-     * @return the digits
-     * @throws InvalidStateRuleException when {@code state} is {@code null}
+     * @param value a IE como digitada
+     * @param state o estado
+     * @return os dígitos
+     * @throws InvalidStateRuleException quando {@code state} é {@code null}
      */
     public static String format(String value, StateEnum state) {
         return new Ie(value, state).format();
     }
 
     /**
-     * Returns the IE without separators; the IBGE code is still checked.
+     * Devolve a IE sem separadores; o código do IBGE continua sendo conferido.
      *
-     * @param value the IE as typed
-     * @param state the IBGE code
-     * @return the digits
-     * @throws InvalidStateRuleException when no state has that code
+     * @param value a IE como digitada
+     * @param state o código do IBGE
+     * @return os dígitos
+     * @throws InvalidStateRuleException quando nenhum estado tem esse código
      */
     public static String format(String value, int state) {
         return new Ie(value, state).format();
     }
 
     /**
-     * Returns the IE without separators; the state is still checked.
+     * Devolve a IE sem separadores; o estado continua sendo conferido.
      *
-     * @param value the IE as typed
-     * @param state the IBGE code or the UF abbreviation
-     * @return the digits
-     * @throws InvalidStateRuleException when {@code state} names no Brazilian UF
+     * @param value a IE como digitada
+     * @param state o código do IBGE ou a sigla da UF
+     * @return os dígitos
+     * @throws InvalidStateRuleException quando {@code state} não indica nenhuma UF brasileira
      */
     public static String format(String value, String state) {
         return new Ie(value, state).format();
     }
 
     /**
-     * Removes every character that is not an ASCII digit (the state plays no part, so it is not
-     * asked).
+     * Remove todo caractere que não seja dígito ASCII (o estado não tem papel aqui, então não é
+     * pedido).
      *
-     * @param value the IE as typed
-     * @return the digits, or {@code ""} for {@code null}
+     * @param value a IE como digitada
+     * @return os dígitos, ou {@code ""} para {@code null}
      */
     public static String strip(String value) {
         return new Ie(value, StateEnum.SP).strip();
     }
 
     /**
-     * Generates a valid IE for {@code state}, unmasked, for test data: draws one of the state's
-     * lengths, then the digits after its fixed leading ones, until the number passes validation.
-     * Meant for test data, not a hot path.
+     * Gera uma IE válida de {@code state}, sem máscara, para dados de teste: sorteia um dos
+     * tamanhos do estado e depois os dígitos que vêm após os iniciais fixos, até que o número passe
+     * na validação. Feito para dados de teste, não para um caminho crítico de desempenho.
      *
-     * @param state the state
-     * @return an IE that passes {@link #validate(String, StateEnum)}
-     * @throws InvalidStateRuleException when {@code state} is {@code null}
+     * @param state o estado
+     * @return uma IE que passa em {@link #validate(String, StateEnum)}
+     * @throws InvalidStateRuleException quando {@code state} é {@code null}
      */
     public static String generate(StateEnum state) {
         if (state == null) {
@@ -201,31 +202,31 @@ public final class Ie extends AbstractValidatableDocument {
     }
 
     /**
-     * Generates a valid IE for the state with the IBGE code {@code state}, unmasked.
+     * Gera uma IE válida do estado com o código do IBGE {@code state}, sem máscara.
      *
-     * @param state the IBGE code
-     * @return an IE that passes validation for that state
-     * @throws InvalidStateRuleException when no state has that code
+     * @param state o código do IBGE
+     * @return uma IE que passa na validação desse estado
+     * @throws InvalidStateRuleException quando nenhum estado tem esse código
      */
     public static String generate(int state) {
         return generate(StateEnum.resolve(state).orElse(null));
     }
 
     /**
-     * Generates a valid IE for the state that {@code state} names, unmasked.
+     * Gera uma IE válida do estado que {@code state} indica, sem máscara.
      *
-     * @param state the IBGE code or the UF abbreviation
-     * @return an IE that passes validation for that state
-     * @throws InvalidStateRuleException when {@code state} names no Brazilian UF
+     * @param state o código do IBGE ou a sigla da UF
+     * @return uma IE que passa na validação desse estado
+     * @throws InvalidStateRuleException quando {@code state} não indica nenhuma UF brasileira
      */
     public static String generate(String state) {
         return generate(StateEnum.resolve(state).orElse(null));
     }
 
     /**
-     * The state whose rule this IE is validated with.
+     * O estado cuja regra valida esta IE.
      *
-     * @return the state
+     * @return o estado
      */
     public StateEnum state() {
         return state;
@@ -272,13 +273,13 @@ public final class Ie extends AbstractValidatableDocument {
         return valid ? Optional.empty() : Optional.of(ReasonCode.BAD_CHECK_DIGIT);
     }
 
-    /** The UF is known upfront (it picks the rule), so it is echoed back as metadata. */
+    /** A UF é conhecida de antemão (ela escolhe a regra), então volta como metadado. */
     @Override
     protected DocumentMeta extractMeta(String normalized) {
         return DocumentMeta.builder().uf(state.name()).build();
     }
 
-    /** One of the rule's lengths, then the digits after its fixed prefix. */
+    /** Um dos tamanhos da regra e depois os dígitos que vêm após o prefixo fixo. */
     private static String draw(Rules.Rule rule) {
         int length = rule.lengths().get(RandomSource.randomInt(0, rule.lengths().size() - 1));
         return RandomSource.randomDigits(length, rule.prefix());

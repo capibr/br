@@ -147,10 +147,10 @@ class IeTest {
     @Test
     void checksLengthPrefixAndRepetitionBeforeTheRule() {
         assertNull(reason("041162765", "AM"));
-        assertSame(ReasonCode.BAD_CHECK_DIGIT, reason("04116276", "AM")); // length
-        assertSame(ReasonCode.BAD_CHECK_DIGIT, reason("0411627650", "AM")); // length
-        assertSame(ReasonCode.BAD_CHECK_DIGIT, reason("051162765", "AM")); // prefix
-        assertSame(ReasonCode.BAD_CHECK_DIGIT, reason("000000000", "CE")); // one digit repeated
+        assertSame(ReasonCode.BAD_CHECK_DIGIT, reason("04116276", "AM")); // tamanho
+        assertSame(ReasonCode.BAD_CHECK_DIGIT, reason("0411627650", "AM")); // tamanho
+        assertSame(ReasonCode.BAD_CHECK_DIGIT, reason("051162765", "AM")); // prefixo
+        assertSame(ReasonCode.BAD_CHECK_DIGIT, reason("000000000", "CE")); // um só dígito repetido
         assertNull(reason("060000015", "CE"));
         assertSame(ReasonCode.BAD_CHECK_DIGIT, reason("", "CE"));
     }
@@ -166,7 +166,7 @@ class IeTest {
         assertNull(reason("110042490114", "SP"));
         assertNull(reason("P110042490114", "SP"));
         assertSame(ReasonCode.BAD_CHECK_DIGIT, reason("P110042491114", "SP"));
-        // A commercial IE whose second check digit fits a wrong first one.
+        // Uma IE comercial cujo segundo dígito verificador combina com um primeiro errado.
         assertSame(ReasonCode.BAD_CHECK_DIGIT, reason("110042491015", "SP"));
     }
 
@@ -175,12 +175,13 @@ class IeTest {
         assertNull(reason("290102278", "TO"));
         assertSame(ReasonCode.BAD_CHECK_DIGIT, reason("290102279", "TO"));
         assertNull(reason("29010227836", "TO"));
-        assertSame(ReasonCode.BAD_CHECK_DIGIT, reason("29040227836", "TO")); // type code 04
+        assertSame(ReasonCode.BAD_CHECK_DIGIT, reason("29040227836", "TO")); // código de tipo 04
     }
 
     @Test
     void checksTheFirstOfTwoCheckDigitsOnItsOwn() {
-        // Only the first check digit is wrong: the last one still matches its own calculation.
+        // Só o primeiro dígito verificador está errado: o último ainda confere com o próprio
+        // cálculo.
         String[][] cases = {
             {"AC", "0100806232010", "0100806232060"},
             {"DF", "0760562873480", "0760562873420"},
