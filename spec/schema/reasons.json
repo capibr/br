@@ -1,0 +1,28 @@
+[
+    {
+        "code": "invalid_format",
+        "order": 1,
+        "meaning": "Characters or shape are wrong: non-digits, bad separators, wrong character set."
+    },
+    {
+        "code": "wrong_length",
+        "order": 2,
+        "meaning": "Right kind of characters, wrong number of them."
+    },
+    {
+        "code": "bad_check_digit",
+        "order": 3,
+        "meaning": "Shape and length are fine, but the check digits do not verify."
+    },
+    {
+        "code": "unknown_uf",
+        "order": 4,
+        "meaning": "The state (UF) the document refers to is not a Brazilian federative unit."
+    },
+    {
+        "code": "known_invalid",
+        "order": 5,
+        "meaning": "A reserved sequence that is never issued, such as 111.111.111-11."
+    },
+    { "code": "denied", "order": 6, "meaning": "The value is on a deny list the caller passed in." }
+]

@@ -1,0 +1,62 @@
+{
+    "name": "@capibr/cpf",
+    "version": "0.1.0",
+    "description": "Validação, formatação e geração de CPF (Cadastro de Pessoas Físicas).",
+    "license": "MIT",
+    "author": "Felipe Sauer",
+    "homepage": "https://github.com/capibr/br/tree/main/packages/js/cpf",
+    "bugs": {
+        "url": "https://github.com/capibr/br/issues"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/capibr/br",
+        "directory": "packages/js/cpf"
+    },
+    "type": "module",
+    "sideEffects": false,
+    "files": [
+        "dist"
+    ],
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        },
+        "./package.json": "./package.json"
+    },
+    "keywords": [
+        "capibr",
+        "cpf",
+        "brasil",
+        "brazil",
+        "validation"
+    ],
+    "scripts": {
+        "build": "tsc",
+        "test": "vitest run",
+        "test:coverage": "vitest run --coverage",
+        "test:parity": "vitest run tests/parity.test.ts",
+        "test:mutation": "stryker run",
+        "typecheck": "tsc --noEmit",
+        "lint": "eslint src/ tests/"
+    },
+    "engines": {
+        "node": ">=22"
+    },
+    "publishConfig": {
+        "access": "public"
+    },
+    "dependencies": {
+        "@capibr/core": "^0.1.0"
+    },
+    "devDependencies": {
+        "@stryker-mutator/core": "^10.1.1",
+        "@stryker-mutator/vitest-runner": "^10.1.1",
+        "@vitest/coverage-v8": "^4.1.12",
+        "typescript": "^7.0.2",
+        "vitest": "^4.1.2"
+    }
+}

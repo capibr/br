@@ -1,0 +1,57 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://github.com/capibr/spec/schema/document.schema.json",
+    "title": "Test cases for one document",
+    "type": "object",
+    "required": ["document", "description", "cases"],
+    "additionalProperties": false,
+    "properties": {
+        "$schema": { "type": "string" },
+        "document": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$",
+            "description": "Package name, same as the file name."
+        },
+        "description": { "type": "string", "minLength": 1 },
+        "cases": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+                "type": "object",
+                "required": ["input", "valid"],
+                "additionalProperties": false,
+                "properties": {
+                    "input": { "type": "string" },
+                    "valid": { "type": "boolean" },
+                    "reason": {
+                        "enum": [
+                            "invalid_format",
+                            "wrong_length",
+                            "bad_check_digit",
+                            "unknown_uf",
+                            "known_invalid",
+                            "denied"
+                        ]
+                    },
+                    "state": { "type": "string", "pattern": "^[A-Z]{2}$" }
+                },
+                "if": { "properties": { "valid": { "const": true } } },
+                "then": { "not": { "required": ["reason"] } }
+            }
+        },
+        "stateCases": {
+            "type": "array",
+            "description": "Only in ie.json: how each way of writing the state resolves to a UF code, or null when it does not.",
+            "items": {
+                "type": "object",
+                "required": ["input", "state", "uf"],
+                "additionalProperties": false,
+                "properties": {
+                    "input": { "type": "string" },
+                    "state": { "type": ["string", "integer"] },
+                    "uf": { "type": ["string", "null"] }
+                }
+            }
+        }
+    }
+}

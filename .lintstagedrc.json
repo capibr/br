@@ -1,0 +1,5 @@
+{
+    "packages/js/**/*.{ts,js}": ["eslint --fix --no-warn-ignored", "prettier --write"],
+    "*.{json,yml,yaml}": ["prettier --write"],
+    "*.md": ["prettier --write"]
+}

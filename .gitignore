@@ -1,0 +1,40 @@
+# PHP
+packages/php/*/vendor/
+packages/php/*/composer.lock
+packages/php/*/.phpunit.cache/
+packages/php/*/.php-cs-fixer.cache
+packages/php/*/.phpstan.cache/
+packages/php/*/coverage/
+packages/php/*/coverage.xml
+packages/php/*/build/
+packages/php/*/.phpunit.result.cache
+
+# JS/TS
+node_modules/
+packages/js/*/dist/
+packages/js/*/coverage/
+packages/js/*/.stryker-tmp/
+packages/js/*/reports/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+*.code-workspace
+.env
+.env.*
+!.env.example
+dist/
+vendor/
+*.log
+coverage/
+.cache/
+tmp/
+.stryker-tmp/

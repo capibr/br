@@ -1,0 +1,35 @@
+{
+    "$schema": "./schema/document.schema.json",
+    "document": "cpf",
+    "description": "CPF, the individual taxpayer number (11 digits).",
+    "cases": [
+        {
+            "input": "529.982.247-25",
+            "valid": true
+        },
+        {
+            "input": "52998224725",
+            "valid": true
+        },
+        {
+            "input": "111.111.111-11",
+            "valid": false,
+            "reason": "known_invalid"
+        },
+        {
+            "input": "000.000.000-00",
+            "valid": false,
+            "reason": "known_invalid"
+        },
+        {
+            "input": "529.982.247-24",
+            "valid": false,
+            "reason": "bad_check_digit"
+        },
+        {
+            "input": "5299822472",
+            "valid": false,
+            "reason": "wrong_length"
+        }
+    ]
+}

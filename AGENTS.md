@@ -1,0 +1,98 @@
+# Agent rules for this repository
+
+`capibr/br` holds the Capibr packages for Brazilian documents, one package per document plus a
+shared base, each in TypeScript and PHP with the same API. Today: `core` (the base) and `cpf`.
+JS packages live in `packages/js/<name>` (`@capibr/<name>`, ESM, Node 22+) and are npm
+workspaces of the root `package.json`; PHP packages live in `packages/php/<name>`
+(`capibr/<name>`, namespace `Capibr\<Name>\`, PHP 8.3+), each with its own `composer.json`.
+Each rule below names where the repository enforces it; "(no check)" means nothing but review
+enforces it.
+
+## Commands
+
+- JS, from `packages/js/<name>` (run `npm install` once at the repo root first; build `core`
+  before `cpf`, or run `npm run build` at the root, which builds every workspace in order):
+  `npm run build`, `npm test`, `npm run test:coverage`, `npm run typecheck`, `npm run lint`,
+  `npm run test:parity`, `npm run test:mutation`. The same names at the repo root run them in
+  every workspace.
+- PHP, from `packages/php/<name>` (`composer install` first): `composer test` (Pest,
+  `--coverage --strict-coverage --min=100`, needs pcov or Xdebug; `composer test:coverage`
+  forces pcov), `composer analyse` (PHPStan), `composer format:check` (php-cs-fixer dry run),
+  `composer test:parity`, `composer test:mutation` (Infection through `scripts/mutation.sh`).
+- Formatting, from the repo root: `npm run format:check` (use `npm run format` to fix).
+- Before you commit a change, run the gates of the packages you touched; a change to `core`
+  also runs the gates of every package that depends on it. Gates in the order CI runs them:
+  format, build, test with coverage, typecheck, parity, lint, mutation.
+
+## Rules
+
+1. **Both languages keep the same behavior.** A behavior change in `packages/js/<name>/src` is
+   made in `packages/php/<name>/src` in the same pull request. The shared ground truth is
+   `spec/` at the repository root: `spec/<name>.json` holds a document's cases (read by
+   `packages/js/<name>/tests/parity.test.ts` and `packages/php/<name>/tests/Unit/ParityTest.php`)
+   and `spec/schema/reasons.json` holds the reason codes and their order (read by both `core`
+   parity tests). A new case goes into `spec/`, not into one language's tests. Check:
+   `npm run test:parity` and `composer test:parity`, both in CI.
+2. **Coverage is 100% everywhere.** JS (`vitest.config.ts` in each package): lines, branches,
+   functions and statements 100. PHP: `--min=100` with pcov. Do not lower a threshold or exclude
+   a file to get green; write the code so every branch is reachable instead. Check: `npm run
+test:coverage` and `vendor/bin/pest --coverage --min=100` (CI).
+3. **Mutation floors.** JS Stryker breaks at 90 (`thresholds.break` in each
+   `stryker.config.json`; every package scores 100 today, keep it there). PHP `minMsi` and
+   `minCoveredMsi` are 100 (`infection.json5` and `scripts/mutation.sh`), and nothing under
+   `src/` is excluded. Stryker's `tsconfigFile` points at a file that does not exist on purpose:
+   TypeScript 7 has no JS API for Stryker's tsconfig rewriting, so the rewrite is skipped.
+   Check: `npm run test:mutation` and `composer test:mutation` (CI, Node 24 and PHP 8.4).
+4. **JS types and lint.** `strict`, `noImplicitAny`, `noImplicitReturns`,
+   `exactOptionalPropertyTypes` (each package `tsconfig.json`); ESLint from the root
+   `eslint.config.js`. Check: `npm run typecheck` and `npm run lint` (CI, Node 24).
+5. **PHP static analysis and style.** PHPStan level 9 with bleeding edge (each package
+   `phpstan.neon`, no `ignoreErrors`: do not add any); PSR-12 through php-cs-fixer
+   (`.php-cs-fixer.dist.php`). PHPUnit fails on warnings, notices and deprecations
+   (`phpunit.xml.dist`). Check: `vendor/bin/phpstan analyse` and
+   `vendor/bin/php-cs-fixer fix --dry-run --diff` (CI, PHP 8.4).
+6. **Formatting.** Prettier, 4 spaces, single quotes, trailing commas, 100 columns
+   (`.prettierrc.json`, `.editorconfig`); the whole repository is checked. No em dash
+   characters anywhere: use commas, colons or parentheses. Check: the `format` job in
+   `.github/workflows/ci.yml` (em dashes: no check).
+7. **Commit messages and PR titles are Conventional Commits.** `<type>(<scope>): <description>`,
+   scope from `core, cpf, js, php, ci, deps, docs, spec` (`commitlint.config.js`: a scope outside
+   the list is an error, a missing scope is a warning). Merges are squash-only, so the pull
+   request title becomes the commit on `main`. Check: `.github/workflows/commitlint.yml` on the PR
+   title (bot PRs are skipped). There are no git hooks in this repository.
+8. **One package per document, in both languages.** A new document gets `packages/js/<name>` and
+   `packages/php/<name>`, a `spec/<name>.json`, and a line in the CI matrices and in the root
+   README table. The JS package exports a class named after the document plus the helpers
+   `isValid`, `validate`, `format`, `strip`, `generate`; the PHP class has the static shortcuts
+   `validateValue`, `isValidValue`, `formatValue`, `stripValue`, `generate`. (no check beyond
+   rule 1)
+9. **Dependencies.** A document package depends on its `core` only (`"@capibr/core": "^0.1.0"`,
+   `"capibr/core": "^0.1"`); nothing else goes in `dependencies` / `require`. Tooling goes in
+   `devDependencies` / `require-dev`. In development the PHP packages load `core` through a
+   Composer `path` repository (`../core`, symlinked); npm workspaces link the JS one. (no check)
+10. **Do not reformat `infection.json5`.** It is in `.prettierignore`. (no check)
+11. **Comments and docs.** Code comments in English; user-facing READMEs and `SECURITY.md` in
+    Portuguese. (no check)
+12. **Branches and pull requests.** Branch from `main` with a descriptive name
+    (`feat/cnpj`); open the pull request against `main`. (no check)
+
+## Never
+
+- Commit secrets, tokens or `.env` files. Security reports go through `SECURITY.md`, not a
+  public issue.
+- Edit `.github/workflows/` to loosen a gate (lower a threshold, drop a step) as part of an
+  unrelated change.
+- Open a pull request with a red gate.
+- Edit one language's tests to make a parity test pass; fix the divergent behavior.
+- Remove a case from `spec/` to make a package pass.
+
+## Where things live
+
+- `packages/js/core/src`: `contracts/` (`reason-code.ts`, `validation-result.ts`,
+  `abstract-validatable-document.ts`), `exceptions/`, `support/random.ts`, `index.ts`.
+- `packages/php/core/src`: `Contracts/`, `Exceptions/`, `Support/Random.php`.
+- `packages/js/cpf/src`: `cpf.ts` (class `Cpf`), `functions.ts` (helpers), `index.ts`.
+  `packages/php/cpf/src/Cpf.php`.
+- Tests: `packages/js/<name>/tests` and `packages/php/<name>/tests/Unit`.
+- `spec/`: the cross-language cases and their JSON Schema.
+- `.github/workflows/`: `ci.yml` (format, JS and PHP matrices per package), `commitlint.yml`.
