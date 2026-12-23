@@ -15,9 +15,9 @@ from capibr.core import (
 
 
 class FixedDoc(AbstractValidatableDocument):
-    """A document whose own check always answers ``reason``.
+    """Um documento cuja verificação própria sempre responde ``reason``.
 
-    ``_sanitize`` is the identity, so list tests can use plain tokens ('x', 'foo').
+    ``_sanitize`` é a identidade, então os testes das listas usam palavras simples ('x', 'foo').
     """
 
     def __init__(self, value: str, reason: ReasonCode | None) -> None:
@@ -37,7 +37,7 @@ class FixedDoc(AbstractValidatableDocument):
 
 
 class DigitsDoc(AbstractValidatableDocument):
-    """Keeps the default ``_sanitize``, ``_mask`` and ``_extract_meta``."""
+    """Mantém ``_sanitize``, ``_mask`` e ``_extract_meta`` padrão."""
 
     def __init__(self, value: str, reason: ReasonCode | None = None) -> None:
         super().__init__(value)
@@ -165,7 +165,7 @@ def test_default_sanitize_keeps_ascii_digits_only_and_mask_is_the_identity() -> 
 
 
 def test_default_sanitize_removes_other_unicode_digits() -> None:
-    # Arabic-Indic and full-width digits: Python's \\d would keep them, TS and PHP do not.
+    # Dígitos arábico-índicos e de largura total: o \\d do Python os manteria, TS e PHP não.
     assert DigitsDoc("1\u0663\uff122").strip() == "12"
 
 

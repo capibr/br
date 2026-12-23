@@ -1,4 +1,4 @@
-"""The validator contract and the base class every document package extends."""
+"""O contrato dos validadores e a classe base que todo pacote de documento estende."""
 
 from __future__ import annotations
 
@@ -16,61 +16,61 @@ _Doc = TypeVar("_Doc", bound="AbstractValidatableDocument")
 
 @runtime_checkable
 class ValidatableDocument(Protocol):
-    """Contract for document validators.
+    """Contrato dos validadores de documento.
 
-    Rich validation, a boolean shortcut, raising validation, format-agnostic
-    allow and deny lists, and access to the raw input.
+    Validação detalhada, um atalho booleano, validação que lança exceção, listas de
+    permissão e de bloqueio que ignoram a máscara e acesso ao valor de entrada.
     """
 
     def validate(self) -> ValidationResult:
-        """Validates the current value and returns a rich result."""
+        """Valida o valor atual e devolve o resultado detalhado."""
         ...
 
     def is_valid(self) -> bool:
-        """Boolean shortcut for :meth:`validate`: true when valid."""
+        """Atalho booleano de :meth:`validate`: verdadeiro quando o valor é válido."""
         ...
 
     def validate_or_fail(self) -> None:
-        """Validates or raises a :class:`ValidationError` carrying the reason."""
+        """Valida ou lança um :class:`ValidationError` com o motivo."""
         ...
 
     def deny_list(self, values: Iterable[str]) -> ValidatableDocument:
-        """Force-rejects the given values regardless of checksum (format-agnostic)."""
+        """Rejeita os valores dados, seja qual for o dígito verificador (ignora a máscara)."""
         ...
 
     def allow_list(self, values: Iterable[str]) -> ValidatableDocument:
-        """Force-accepts the given values regardless of checksum (format-agnostic)."""
+        """Aceita os valores dados, seja qual for o dígito verificador (ignora a máscara)."""
         ...
 
     def raw(self) -> str:
-        """Returns the raw (as provided) input value."""
+        """Devolve o valor de entrada como foi recebido."""
         ...
 
     def strip(self) -> str:
-        """Returns the canonical, unformatted value (all mask characters removed)."""
+        """Devolve o valor canônico, sem nenhum caractere de máscara."""
         ...
 
     def format(self) -> str:
-        """Returns the value with its canonical mask applied (best-effort)."""
+        """Devolve o valor com a máscara canônica aplicada, quando ele cabe nela."""
         ...
 
 
 class AbstractValidatableDocument(ABC):
-    """Base implementation for document validators.
+    """Implementação base dos validadores de documento.
 
-    Subclasses implement :meth:`_do_validate` with document-specific logic,
-    returning ``None`` when valid or the :class:`ReasonCode` that applies
-    otherwise. This class owns the allow and deny lists, metadata assembly and the
-    validate / is_valid / validate_or_fail flow. Each Capibr document package
-    extends it, as in TypeScript and PHP.
+    As subclasses implementam :meth:`_do_validate` com a regra do documento,
+    devolvendo ``None`` quando o valor é válido ou o :class:`ReasonCode` que se
+    aplica. Esta classe cuida das listas de permissão e de bloqueio, dos metadados e
+    do fluxo de validate / is_valid / validate_or_fail. Todo pacote de documento da
+    Capibr a estende, como em TypeScript e PHP.
     """
 
     def __init__(self, value: str) -> None:
-        """Keeps ``value`` as typed.
+        """Guarda ``value`` como foi recebido.
 
-        Python does not enforce the annotation, so a value that is not a ``str``
-        (``None``, a number) is kept as an empty raw value and always reported as
-        ``invalid_format`` instead of raising, the same as the TypeScript package.
+        O Python não impõe a anotação de tipo, então um valor que não é ``str``
+        (``None``, um número) vira um valor vazio e é sempre ``invalid_format``, sem
+        lançar exceção, como no pacote TypeScript.
         """
         self._is_string = isinstance(value, str)
         self._raw = value if isinstance(value, str) else ""
@@ -78,42 +78,42 @@ class AbstractValidatableDocument(ABC):
         self._allow_list: list[str] = []
 
     def raw(self) -> str:
-        """Returns the raw input as originally provided."""
+        """Devolve o valor de entrada como foi recebido."""
         return self._raw
 
     def strip(self) -> str:
-        """Returns the canonical, unformatted value (all mask characters removed)."""
+        """Devolve o valor canônico, sem nenhum caractere de máscara."""
         return self._sanitize(self._raw)
 
     def format(self) -> str:
-        """Returns the value with its canonical mask applied (best-effort).
+        """Devolve o valor com a máscara canônica aplicada, quando ele cabe nela.
 
-        Presentation helper, does not validate. Delegates to :meth:`_mask`, which
-        returns the stripped value unchanged when it does not fit the mask.
+        Serve só para exibir e não valida. Delega a :meth:`_mask`, que devolve o valor
+        sem máscara intacto quando ele não cabe na máscara.
         """
         return self._mask(self._sanitize(self._raw))
 
     def deny_list(self: _Doc, values: Iterable[str]) -> _Doc:
-        """Force-rejects the given values regardless of checksum (format-agnostic)."""
+        """Rejeita os valores dados, seja qual for o dígito verificador (ignora a máscara)."""
         self._deny_list = list(values)
         return self
 
     def allow_list(self: _Doc, values: Iterable[str]) -> _Doc:
-        """Force-accepts the given values regardless of checksum (format-agnostic)."""
+        """Aceita os valores dados, seja qual for o dígito verificador (ignora a máscara)."""
         self._allow_list = list(values)
         return self
 
     def validate(self) -> ValidationResult:
-        """Validates the current value and returns a rich result."""
+        """Valida o valor atual e devolve o resultado detalhado."""
         normalized = self._sanitize(self._raw)
 
-        # A value that is not a str is never a document, whatever the lists say.
+        # Um valor que não é str nunca é documento, digam o que disserem as listas.
         if not self._is_string:
             return ValidationResult.failure(ReasonCode.INVALID_FORMAT, normalized)
 
-        # The allow list wins over everything, including the checksum. The value was
-        # force-accepted by the caller, not proven to be a well-formed document, so
-        # no metadata is extracted (_extract_meta() assumes a validated shape).
+        # A lista de permissão vence tudo, inclusive o dígito verificador. O valor foi
+        # aceito à força por quem chamou, não provado como documento bem formado, então
+        # não há metadados (_extract_meta() supõe um formato já validado).
         if self._is_allowed(self._raw):
             return ValidationResult.success(normalized)
 
@@ -127,61 +127,61 @@ class AbstractValidatableDocument(ABC):
         return ValidationResult.success(normalized, self._extract_meta(normalized))
 
     def is_valid(self) -> bool:
-        """Boolean shortcut for :meth:`validate`: true when valid."""
+        """Atalho booleano de :meth:`validate`: verdadeiro quando o valor é válido."""
         return self.validate().valid
 
     def validate_or_fail(self) -> None:
-        """Validates or raises a :class:`ValidationError` carrying the reason."""
+        """Valida ou lança um :class:`ValidationError` com o motivo."""
         result = self.validate()
         if result.reason is not None:
             raise ValidationError(self._document_name(), result.reason, result.normalized)
 
     @abstractmethod
     def _do_validate(self) -> ReasonCode | None:
-        """Document-specific validation.
+        """Validação própria do documento.
 
-        Returns ``None`` when valid, otherwise the reason that applies (respecting
-        the :class:`ReasonCode` precedence order).
+        Devolve ``None`` quando o valor é válido ou, se não for, o motivo que se aplica
+        (na ordem de precedência de :class:`ReasonCode`).
         """
 
     @abstractmethod
     def _document_name(self) -> str:
-        """Short identifier of the document type, used in exceptions ("cpf", "cnpj").
+        """Identificador curto do tipo de documento, usado nas exceções ("cpf", "cnpj").
 
-        Must match the TypeScript and PHP counterparts.
+        Deve ser igual ao das versões TypeScript e PHP.
         """
 
     def _extract_meta(self, normalized: str) -> DocumentMeta | None:
-        """Extracts metadata from a valid, normalized value. Default: no metadata."""
+        """Extrai os metadados de um valor válido e normalizado. Padrão: nenhum metadado."""
         return None
 
     def _sanitize(self, value: str) -> str:
-        """Normalizes a value for comparison and validation.
+        """Normaliza um valor para comparar e validar.
 
-        Default: removes every character that is not an ASCII digit. A Unicode-aware
-        "not a digit" class would keep other digits (Arabic-Indic, full-width), which
-        TypeScript and PHP remove. Validators whose format keeps letters (alphanumeric
-        CNPJ, Mercosul plate) override this.
+        Padrão: remove todo caractere que não é dígito ASCII. Uma classe "não dígito"
+        com Unicode manteria outros dígitos (arábico-índicos, de largura total), que o
+        TypeScript e o PHP removem. Os validadores cujo formato mantém letras (CNPJ
+        alfanumérico, placa Mercosul) sobrescrevem este método.
         """
         return re.sub(r"[^0-9]", "", value)
 
     def _mask(self, stripped: str) -> str:
-        """Applies the document's canonical mask to an already-stripped value.
+        """Aplica a máscara canônica do documento a um valor já sem máscara.
 
-        Default: no mask. Validators with a mask override this and must return the
-        input unchanged when it does not fit the mask (best-effort).
+        Padrão: nenhuma máscara. Os validadores com máscara sobrescrevem este método e
+        devem devolver a entrada intacta quando ela não cabe na máscara.
         """
         return stripped
 
     def _is_denied(self, value: str) -> bool:
-        """Deny-list comparison is format-agnostic: both sides are sanitized first."""
+        """Compara com a lista de bloqueio sem máscara: os dois lados são normalizados antes."""
         return self._in_list(value, self._deny_list)
 
     def _is_allowed(self, value: str) -> bool:
-        """Allow-list comparison is format-agnostic: both sides are sanitized first."""
+        """Compara com a lista de permissão sem máscara: os dois lados são normalizados antes."""
         return self._in_list(value, self._allow_list)
 
     def _in_list(self, value: str, entries: list[str]) -> bool:
-        """True when a ``str`` entry of ``entries`` sanitizes to the same value as ``value``."""
+        """Verdadeiro quando alguma entrada ``str`` normaliza para o mesmo que ``value``."""
         target = self._sanitize(value)
         return any(isinstance(e, str) and self._sanitize(e) == target for e in entries)
