@@ -35,15 +35,15 @@ const ALIASES: Readonly<Record<string, string>> = {
     tel: 'telefone',
 };
 
-/** The version in the package.json next to the code (src/ in development, dist/ when built). */
+/** A versão do package.json ao lado do código (src/ em desenvolvimento, dist/ depois do build). */
 export function version(): string {
     const pkg = createRequire(import.meta.url)('../package.json') as { version: string };
     return pkg.version;
 }
 
 /**
- * Runs the CLI with `argv` (the arguments after the program name) and returns the exit code:
- * 0 when everything is valid, 1 when a value is invalid, 2 on a usage error.
+ * Roda a CLI com `argv` (os argumentos depois do nome do programa) e devolve o código de
+ * saída: 0 quando tudo é válido, 1 quando algum valor é inválido, 2 em erro de uso.
  */
 export async function run(argv: readonly string[], io: Io): Promise<number> {
     const [first, ...rest] = argv;

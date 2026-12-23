@@ -20,30 +20,30 @@ import * as telefone from '@capibr/telefone';
 import * as tituloEleitor from '@capibr/titulo-eleitor';
 import { flag, text, UsageError, type OptionName, type Values } from './args.js';
 
-/** What `validar` reports for one value: the package's own result, plus the input. */
+/** O que o `validar` informa de um valor: o resultado do próprio pacote, mais a entrada. */
 export interface Check {
     readonly valid: boolean;
     readonly reason: string | null;
     readonly meta?: DocumentMeta | null;
-    /** conta-bancaria: the input the reason refers to. */
+    /** conta-bancaria: a entrada a que o motivo se refere. */
     readonly field?: string | null;
 }
 
-/** A document that `validar`, `formatar` and `limpar` take. */
+/** Um documento que `validar`, `formatar` e `limpar` aceitam. */
 export interface DocumentKind {
     readonly name: string;
     readonly aliases: readonly string[];
     readonly label: string;
-    /** The options these three commands take for it. */
+    /** As opções que esses três comandos aceitam para ele. */
     readonly options: readonly OptionName[];
-    /** How many words one value has: 2 for conta-bancaria (agência and conta). */
+    /** Quantas palavras um valor tem: 2 na conta-bancaria (agência e conta). */
     readonly words: 1 | 2;
     readonly validate: (value: string, values: Values) => Check;
     readonly format: (value: string, values: Values) => string;
     readonly strip: (value: string, values: Values) => string;
 }
 
-/** A plain document: validate, format and strip take the value alone. */
+/** Um documento simples: validate, format e strip recebem só o valor. */
 interface Plain {
     validate(value: string): Check;
     format(value: string): string;
@@ -63,20 +63,22 @@ function plain(name: string, label: string, pkg: Plain, aliases: string[] = []):
     };
 }
 
-/** The state of an IE: a UF (any case) or its IBGE code, as @capibr/ie takes it. */
+/**
+ * O estado de uma IE: uma UF (em qualquer caixa) ou o código IBGE, lido pelo próprio
+ * @capibr/ie, para que a CLI aceite exatamente os estados que a biblioteca aceita.
+ */
 function state(values: Values): string {
     const value = text(values, 'uf');
     if (value === undefined) {
         throw new UsageError('ie precisa de --uf (a UF ou o código IBGE do estado)');
     }
-    const code = value.trim().toUpperCase();
-    const known = Object.entries(ie.StateEnum).some(
-        ([uf, ibge]) => uf === code || String(ibge) === code,
-    );
-    if (!known) {
+    try {
+        // Só o estado conta aqui: o construtor da IE lança exceção num estado desconhecido.
+        ie.format(value, value);
+    } catch {
         throw new UsageError(`UF desconhecida: ${value}`);
     }
-    return code;
+    return value;
 }
 
 function rgOptions(values: Values): rg.RgOptions {
@@ -91,7 +93,7 @@ function bank(values: Values): string {
     return value;
 }
 
-/** Splits `agência conta`: two words separated by whitespace. */
+/** Separa `agência conta`: duas palavras separadas por espaço em branco. */
 function account(value: string): [string, string] {
     const words = value.trim().split(/\s+/);
     if (words.length !== 2) {
@@ -164,7 +166,7 @@ export const DOCUMENTS: readonly DocumentKind[] = [
     },
 ];
 
-/** The document called `name` or one of its aliases. */
+/** O documento chamado `name` ou por um dos seus atalhos. */
 export function findDocument(name: string, command: string): DocumentKind {
     const found = DOCUMENTS.find((kind) => kind.name === name || kind.aliases.includes(name));
     if (found === undefined) {

@@ -1,6 +1,6 @@
 import type { DocumentMeta } from '@capibr/core';
 
-/** The reason codes of the packages, explained in Portuguese. */
+/** Os códigos de motivo dos pacotes, explicados em português. */
 const REASONS: Readonly<Record<string, string>> = {
     invalid_format: 'formato inválido',
     wrong_length: 'tamanho errado',
@@ -11,12 +11,12 @@ const REASONS: Readonly<Record<string, string>> = {
     unsupported_bank: 'banco não suportado',
 };
 
-/** Why a value is not valid, in Portuguese. */
+/** Por que um valor não é válido, em português. */
 export function reasonText(reason: string): string {
     return REASONS[reason] as string;
 }
 
-/** What the metadata of a valid document says, as `UF SP, tipo definitive`, or ''. */
+/** O que os metadados de um documento válido dizem, como `UF SP, tipo definitive`, ou ''. */
 export function metaText(meta: DocumentMeta | null): string {
     if (meta === null) {
         return '';
@@ -32,20 +32,20 @@ export function metaText(meta: DocumentMeta | null): string {
     return parts.join(', ');
 }
 
-/** An amount in cents as Brazilian money: `R$ 1.818,28`. */
+/** Um valor em centavos como dinheiro brasileiro: `R$ 1.818,28`. */
 export function money(cents: number): string {
     const reais = String(Math.trunc(cents / 100)).replace(/\B(?=(\d{3})+$)/g, '.');
     return `R$ ${reais},${String(cents % 100).padStart(2, '0')}`;
 }
 
-/** Label and value pairs as aligned lines; pairs whose value is null are left out. */
+/** Pares de rótulo e valor como linhas alinhadas; os pares com valor null ficam de fora. */
 export function record(pairs: readonly (readonly [string, string | number | null])[]): string {
     const shown = pairs.filter(([, value]) => value !== null);
     const width = Math.max(...shown.map(([label]) => label.length));
     return shown.map(([label, value]) => `${`${label}:`.padEnd(width + 1)} ${value}`).join('\n');
 }
 
-/** JSON as the commands print it: indented with two spaces. */
+/** JSON como os comandos o imprimem: indentado com dois espaços. */
 export function json(value: unknown): string {
     return JSON.stringify(value, null, 2);
 }

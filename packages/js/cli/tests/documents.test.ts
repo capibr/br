@@ -97,6 +97,11 @@ describe('validar', () => {
         );
         expect((await cli(['validar', 'ie', '343173196450', '--uf', ' sp '])).code).toBe(0);
         expect((await cli(['validar', 'ie', '343173196450', '--uf', '35'])).code).toBe(0);
+        // O estado é lido como o @capibr/ie o lê: código IBGE com zero à esquerda, só letras ASCII.
+        expect((await cli(['validar', 'ie', '7908930932562', '--uf', '031'])).code).toBe(0);
+        expect((await cli(['validar', 'ie', '343173196450', '--uf', '\u017fp'])).err).toBe(
+            'capibr validar: UF desconhecida: \u017fp\n',
+        );
         expect((await cli(['validar', 'ie', '343173196450', '--uf', '33'])).code).toBe(1);
         expect(await cli(['validar', 'ie', '343173196450', '--uf', 'XX'])).toEqual({
             code: 2,

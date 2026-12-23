@@ -1,19 +1,19 @@
 import type { CalendarDate } from './types.js';
 
-/** First year with a full calendar under Lei nº 662/1949, the base of the national holidays. */
+/** Primeiro ano com calendário completo sob a Lei nº 662/1949, a base dos feriados nacionais. */
 export const MIN_YEAR = 1950;
 
-/** Last year a yyyy-mm-dd date can hold. */
+/** Último ano que uma data yyyy-mm-dd comporta. */
 export const MAX_YEAR = 9999;
 
 const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
 
-/** True for a leap year of the Gregorian calendar. */
+/** `true` para um ano bissexto do calendário gregoriano. */
 export function isLeapYear(year: number): boolean {
     return year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
 }
 
-/** Number of days in `month` (1 to 12) of `year`. */
+/** Quantidade de dias de `month` (1 a 12) em `year`. */
 export function daysInMonth(year: number, month: number): number {
     if (month === 2) {
         return isLeapYear(year) ? 29 : 28;
@@ -21,7 +21,7 @@ export function daysInMonth(year: number, month: number): number {
     return month === 4 || month === 6 || month === 9 || month === 11 ? 30 : 31;
 }
 
-/** Throws unless `year` is an integer from MIN_YEAR to MAX_YEAR. */
+/** Lança exceção se `year` não for um inteiro de MIN_YEAR a MAX_YEAR. */
 export function assertYear(year: unknown): asserts year is number {
     if (!Number.isInteger(year)) {
         throw new TypeError('The year must be an integer.');
@@ -33,8 +33,9 @@ export function assertYear(year: unknown): asserts year is number {
 }
 
 /**
- * Reads a calendar date from a `yyyy-mm-dd` string or a `Date`. A `Date` is read with its local
- * year, month and day (what `getFullYear()`, `getMonth()` and `getDate()` return), never in UTC.
+ * Lê uma data de calendário de uma string `yyyy-mm-dd` ou de um `Date`. O `Date` é lido com
+ * ano, mês e dia locais (o que `getFullYear()`, `getMonth()` e `getDate()` devolvem), nunca
+ * em UTC.
  */
 export function parseDate(value: unknown): CalendarDate {
     let year: number;
@@ -65,7 +66,7 @@ export function parseDate(value: unknown): CalendarDate {
     return { year, month, day };
 }
 
-/** Formats a date as `yyyy-mm-dd`. */
+/** Escreve uma data como `yyyy-mm-dd`. */
 export function formatDate(date: CalendarDate): string {
     return `${String(date.year).padStart(4, '0')}-${pad(date.month)}-${pad(date.day)}`;
 }
@@ -76,12 +77,12 @@ function pad(value: number): string {
 
 const DAY_MS = 86_400_000;
 
-/** Days since 1970-01-01 of a date of the proleptic Gregorian calendar (no time zone involved). */
+/** Dias desde 1970-01-01 de uma data do calendário gregoriano proléptico (sem fuso horário). */
 export function toDayNumber(date: CalendarDate): number {
     return Date.UTC(date.year, date.month - 1, date.day) / DAY_MS;
 }
 
-/** The inverse of `toDayNumber()`. */
+/** O inverso de `toDayNumber()`. */
 export function fromDayNumber(dayNumber: number): CalendarDate {
     const date = new Date(dayNumber * DAY_MS);
     return { year: date.getUTCFullYear(), month: date.getUTCMonth() + 1, day: date.getUTCDate() };

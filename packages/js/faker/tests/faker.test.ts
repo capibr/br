@@ -12,7 +12,7 @@ afterEach(() => {
     Math.random = ORIGINAL_RANDOM;
 });
 
-/** A stand-in faker whose every draw is `value`. */
+/** Um faker substituto em que todo sorteio dá `value`. */
 function constant(value: number): FakerLike {
     return {
         number: { float: () => value } as unknown as FakerLike['number'],
@@ -21,8 +21,9 @@ function constant(value: number): FakerLike {
 }
 
 /**
- * A stand-in faker whose first draw is `first`, and whose later draws come from a seeded
- * faker (a constant draw forever would make the generators that redraw loop).
+ * Um faker substituto cujo primeiro sorteio é `first` e cujos sorteios seguintes vêm de um
+ * faker com semente (um sorteio constante para sempre deixaria em laço os geradores que
+ * sorteiam de novo).
  */
 function firstThen(first: number): FakerLike {
     const rest = new Faker({ locale: base });
@@ -42,7 +43,7 @@ function firstThen(first: number): FakerLike {
     };
 }
 
-/** A run of calls of every kind, to compare two runs. */
+/** Uma sequência de chamadas de todos os tipos, para comparar duas execuções. */
 function run(br: CapibrFaker): unknown[] {
     return [
         br.cpf(),
@@ -135,7 +136,7 @@ describe('capibr', () => {
         const throwing = (): number => {
             throw new Error('Math.random was read');
         };
-        // Faker seeds a new instance from Math.random: build it first.
+        // O Faker dá a semente de uma instância nova a partir de Math.random: crie-a primeiro.
         const br = capibr(new Faker({ locale: base }));
         Math.random = throwing;
         expect(isValidCpf(br.cpf())).toBe(true);
@@ -213,7 +214,7 @@ describe('capibr', () => {
     it('reads the reference date as a UTC day', () => {
         const faker = new Faker({ locale: base });
         faker.setDefaultRefDate('2010-01-01T23:30:00-03:00');
-        // 2010-01-02 in UTC: a vehicle model year is at most the next year.
+        // 2010-01-02 em UTC: o ano do modelo de um veículo é no máximo o ano seguinte.
         faker.seed(0);
         const years = Array.from({ length: 200 }, () => capibr(faker).veiculo().modelYear);
         expect(Math.max(...years)).toBe(2011);

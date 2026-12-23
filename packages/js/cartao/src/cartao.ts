@@ -8,11 +8,11 @@ import {
 } from '@capibr/core';
 
 /**
- * Brand detection by BIN, evaluated in order. Elo and Hipercard come before Visa,
- * Mastercard and Amex because their ranges start with 4, 5 or 6 and would otherwise be
- * shadowed. Each entry is [brand, patterns over the digits]. The patterns only see a
- * validated number (8 digits or more), so a range is written with as few digits as tell
- * it apart: '509' stands for 509000-509999 and '2[3-6]' for 2300-2699.
+ * Detecção da bandeira pelo BIN, avaliada em ordem. Elo e Hipercard vêm antes de Visa,
+ * Mastercard e Amex porque as faixas delas começam com 4, 5 ou 6 e ficariam encobertas.
+ * Cada entrada é [bandeira, padrões sobre os dígitos]. Os padrões só veem um número já
+ * validado (8 dígitos ou mais), então cada faixa é escrita com o mínimo de dígitos que a
+ * distingue: '509' vale por 509000-509999 e '2[3-6]' por 2300-2699.
  */
 const BRAND_RULES: ReadonlyArray<readonly [string, readonly RegExp[]]> = [
     [
@@ -34,16 +34,16 @@ const BRAND_RULES: ReadonlyArray<readonly [string, readonly RegExp[]]> = [
     ['mastercard', [/^(5[1-5]|222[1-9]|22[3-9]\d|2[3-6]|27[01]\d|2720)/]],
 ];
 
-/** Luhn's doubled value of each digit: 2 x d, minus 9 when that is above 9. */
+/** Valor dobrado de cada dígito no Luhn: 2 x d, menos 9 quando passa de 9. */
 const DOUBLED: readonly number[] = [0, 2, 4, 6, 8, 1, 3, 5, 7, 9];
 
-/** Card brands that {@link Cartao.generate} can produce. */
+/** Bandeiras que {@link Cartao.generate} sabe gerar. */
 export type CardBrand = 'visa' | 'mastercard' | 'amex' | 'elo' | 'hipercard';
 
 /**
- * Generator layout per brand: BIN prefixes and the total length. The prefixes are picked
- * so the BIN rules above always detect the intended brand (no Visa prefix overlaps an Elo
- * range, and no prefix is a single repeated digit).
+ * Layout de geração por bandeira: os prefixos de BIN e o tamanho total. Os prefixos são
+ * escolhidos para que as regras de BIN acima sempre detectem a bandeira pretendida
+ * (nenhum prefixo Visa cai numa faixa Elo e nenhum prefixo é um único dígito repetido).
  */
 const GENERATE_BRANDS: Readonly<Record<CardBrand, { prefixes: string[]; length: number }>> = {
     visa: { prefixes: ['47', '48', '49'], length: 16 },
@@ -54,12 +54,13 @@ const GENERATE_BRANDS: Readonly<Record<CardBrand, { prefixes: string[]; length: 
 };
 
 /**
- * Validates payment card numbers (PAN) with the Luhn algorithm (Mod-10, ISO/IEC 7812).
+ * Valida números de cartão de pagamento (PAN) com o algoritmo de Luhn (módulo 10,
+ * ISO/IEC 7812).
  *
- * Validation is integrity-only: it proves the number is well-formed and passes the check
- * digit, not that the card exists, is active or was issued. `meta.brand` is a best-effort
- * BIN heuristic that can drift as issuers change ranges; do not rely on it for
- * authorization.
+ * A validação é só de integridade: prova que o número é bem formado e passa no dígito
+ * verificador, não que o cartão existe, está ativo ou foi emitido. `meta.brand` é uma
+ * heurística de BIN de melhor esforço, que pode ficar desatualizada quando os emissores
+ * mudam as faixas; não use para autorização.
  */
 export class Cartao extends AbstractValidatableDocument {
     protected documentName(): string {
@@ -67,12 +68,12 @@ export class Cartao extends AbstractValidatableDocument {
     }
 
     /**
-     * Generates a test card number that passes Luhn and whose BIN is detected as `brand`.
-     * For fixtures only: it is not a real card.
+     * Gera um número de cartão de teste que passa no Luhn e cujo BIN é detectado como `brand`.
+     * Só para dados de teste: não é um cartão real.
      *
-     * @param brand One of the {@link CardBrand} values; Visa by default.
-     * @param formatted When true, returns the number grouped as printed on the card.
-     * @throws {RangeError} When `brand` is not one of the {@link CardBrand} values.
+     * @param brand Um dos valores de {@link CardBrand}; Visa por padrão.
+     * @param formatted Quando `true`, devolve o número agrupado como vem impresso no cartão.
+     * @throws {RangeError} Quando `brand` não é um dos valores de {@link CardBrand}.
      */
     static generate(brand: CardBrand = 'visa', formatted = false): string {
         if (!Object.hasOwn(GENERATE_BRANDS, brand)) {
@@ -86,7 +87,7 @@ export class Cartao extends AbstractValidatableDocument {
         return formatted ? new Cartao(value).format() : value;
     }
 
-    /** The check digit that makes `body` followed by it pass Luhn. */
+    /** O dígito verificador que faz `body` seguido dele passar no Luhn. */
     private static luhnDigit(body: string): number {
         return (10 - (Cartao.luhnSum(body, true) % 10)) % 10;
     }
@@ -94,13 +95,13 @@ export class Cartao extends AbstractValidatableDocument {
     protected doValidate(): ReasonCode | null {
         const digits = this.sanitize(this._raw);
 
-        // ISO/IEC 7812 allows 8 to 19 digits.
+        // A ISO/IEC 7812 admite de 8 a 19 dígitos.
         if (digits.length < 8 || digits.length > 19) {
             return ReasonCode.WrongLength;
         }
 
-        // One digit repeated (all zeros, for instance) can pass Luhn but is never a real
-        // PAN, consistent with the other document validators.
+        // Um dígito repetido (só zeros, por exemplo) pode passar no Luhn, mas nunca é um PAN
+        // real, como nos outros validadores de documento.
         if (/^(\d)\1*$/.test(digits)) {
             return ReasonCode.KnownInvalid;
         }
@@ -109,9 +110,10 @@ export class Cartao extends AbstractValidatableDocument {
     }
 
     /**
-     * Luhn weighted sum from the rightmost digit, doubling every second digit (a doubled
-     * digit above 9 loses 9, see {@link DOUBLED}). `doubleFirst` is true when the check digit is not part of
-     * `digits` yet, so the rightmost digit is the first one doubled.
+     * Soma ponderada do Luhn a partir do dígito mais à direita, dobrando um dígito sim, outro
+     * não (um dígito dobrado acima de 9 perde 9, veja {@link DOUBLED}). `doubleFirst` é `true`
+     * quando o dígito verificador ainda não faz parte de `digits`, e então o dígito mais à
+     * direita é o primeiro dobrado.
      */
     private static luhnSum(digits: string, doubleFirst: boolean): number {
         let sum = 0;
@@ -125,10 +127,10 @@ export class Cartao extends AbstractValidatableDocument {
     }
 
     /**
-     * Groups the digits the way they are printed on the card: 4-6-5 for a 15-digit
-     * American Express (34, 37), 4-6-4 for a 14-digit Diners Club (30, 36, 38), and groups
-     * of four for anything else from 12 to 19 digits. Shorter or longer values are returned
-     * unchanged.
+     * Agrupa os dígitos como vêm impressos no cartão: 4-6-5 para o American Express de 15
+     * dígitos (34, 37), 4-6-4 para o Diners Club de 14 dígitos (30, 36, 38) e grupos de quatro
+     * para qualquer outro de 12 a 19 dígitos. Valores mais curtos ou mais longos voltam sem
+     * alteração.
      */
     protected mask(stripped: string): string {
         if (/^(?:3[47]\d{13}|3[068]\d{12})$/.test(stripped)) {
@@ -142,7 +144,7 @@ export class Cartao extends AbstractValidatableDocument {
         return stripped;
     }
 
-    /** Best-effort card brand inferred from the BIN; null when no rule matches. */
+    /** Bandeira deduzida do BIN, por melhor esforço; `null` quando nenhuma regra casa. */
     protected extractMeta(normalized: string): DocumentMeta {
         for (const [brand, patterns] of BRAND_RULES) {
             for (const pattern of patterns) {

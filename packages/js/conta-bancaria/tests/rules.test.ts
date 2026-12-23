@@ -7,7 +7,7 @@ describe('Banco do Brasil módulo 11', () => {
     });
 
     it('weighs from the right with 9 down to 2, starting over after 2', () => {
-        // One digit at each position from the right, weights 9,8,...,2,9.
+        // Um dígito em cada posição a partir da direita, pesos 9,8,...,2,9.
         const weights = [9, 8, 7, 6, 5, 4, 3, 2, 9];
         weights.forEach((weight, position) => {
             const digits = '1' + '0'.repeat(position);
@@ -19,7 +19,7 @@ describe('Banco do Brasil módulo 11', () => {
         expect(mod11BancoDoBrasil('0006')).toBe('X');
         expect(mod11BancoDoBrasil('0000')).toBe('0');
         expect(mod11BancoDoBrasil('')).toBe('0');
-        // 2 * 9 = 18, remainder 7.
+        // 2 * 9 = 18, resto 7.
         expect(mod11BancoDoBrasil('2')).toBe('7');
     });
 });
@@ -39,9 +39,9 @@ describe('Bradesco módulo 11', () => {
 
     it('gives 0 for a remainder of 0, and 0 or P for a remainder of 1', () => {
         expect(mod11Bradesco('0000')).toEqual(['0']);
-        // 6 * 2 = 12, remainder 1.
+        // 6 * 2 = 12, resto 1.
         expect(mod11Bradesco('6')).toEqual(['0', 'P']);
-        // 5 * 2 = 10, remainder 10: 11 - 10 = 1.
+        // 5 * 2 = 10, resto 10: 11 - 10 = 1.
         expect(mod11Bradesco('5')).toEqual(['1']);
     });
 });
@@ -51,7 +51,7 @@ describe('Itaú módulo 10', () => {
         expect(mod10Itau('1')).toBe('8');
         expect(mod10Itau('10')).toBe('9');
         expect(mod10Itau('100')).toBe('8');
-        // 9 * 2 = 18 counts as 1 + 8 = 9: 10 - 9 = 1.
+        // 9 * 2 = 18 conta como 1 + 8 = 9: 10 - 9 = 1.
         expect(mod10Itau('9')).toBe('1');
         expect(mod10Itau('5')).toBe('9');
     });
@@ -68,9 +68,9 @@ describe('Santander', () => {
     });
 
     it('keeps only the units of each product and of the total', () => {
-        // 9 * 9 = 81 counts as 1: 10 - 1 = 9.
+        // 9 * 9 = 81 conta como 1: 10 - 1 = 9.
         expect(santander('9000', '00000000')).toBe('9');
-        // 9*9 + 9*7 = 81 + 63: units 1 + 3 = 4, 10 - 4 = 6.
+        // 9*9 + 9*7 = 81 + 63: unidades 1 + 3 = 4, 10 - 4 = 6.
         expect(santander('9900', '00000000')).toBe('6');
         expect(santander('0000', '00000000')).toBe('0');
         expect(santander('0000', '00000001')).toBe('7');

@@ -3,7 +3,7 @@ import { ReasonCode } from '../src/contracts/reason-code.js';
 import { ValidationException } from '../src/exceptions/validation-exception.js';
 
 describe('ReasonCode', () => {
-    it('holds the six stable codes shared with PHP', () => {
+    it('holds the six stable codes shared by every language', () => {
         expect(ReasonCode).toEqual({
             InvalidFormat: 'invalid_format',
             WrongLength: 'wrong_length',

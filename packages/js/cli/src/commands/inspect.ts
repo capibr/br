@@ -10,7 +10,7 @@ import { help, type HelpTopic } from '../help.js';
 import { inputs, type Io } from '../io.js';
 import { json, money, reasonText, record } from '../output.js';
 
-/** A command that validates a value and, when it is valid, shows what it carries. */
+/** Um comando que valida um valor e, quando ele é válido, mostra o que ele traz. */
 interface Reader<T> {
     readonly validate: (value: string) => ValidationResult;
     readonly read: (value: string) => T;
@@ -65,7 +65,7 @@ function describeBoleto(info: boleto.BoletoInfo): string {
     ]);
 }
 
-/** Runs `boleto`: reads typeable lines or barcodes. */
+/** Roda `boleto`: lê linhas digitáveis ou códigos de barras. */
 export function boletoCommand(args: string[], io: Io): Promise<number> {
     return inspect(
         'boleto',
@@ -79,7 +79,7 @@ export function boletoCommand(args: string[], io: Io): Promise<number> {
     );
 }
 
-/** The amount of a BR Code (`100.5`, `1818.28`, `7`) in cents. */
+/** O valor de um BR Code (`100.5`, `1818.28`, `7`) em centavos. */
 function cents(amount: string): number {
     return Math.round(Number(amount) * 100);
 }
@@ -99,7 +99,7 @@ function describePix(info: pixCopiaECola.PixCopiaEColaInfo): string {
     ]);
 }
 
-/** Runs `pix`: reads Pix copia e cola codes. */
+/** Roda `pix`: lê códigos Pix copia e cola. */
 export function pixCommand(args: string[], io: Io): Promise<number> {
     return inspect(
         'pix',
@@ -130,7 +130,7 @@ function describeNfe(info: chaveNfe.ChaveNfeInfo): string {
     ]);
 }
 
-/** Runs `nfe`: reads access keys of NF-e and the other fiscal documents. */
+/** Roda `nfe`: lê chaves de acesso de NF-e e dos outros documentos fiscais. */
 export function nfeCommand(args: string[], io: Io): Promise<number> {
     return inspect(
         'nfe',
@@ -158,7 +158,7 @@ const PHONE_TYPES: Readonly<Record<string, string>> = {
 
 interface PhoneInfo extends telefone.TelefoneInfo {
     readonly national: string;
-    /** Only for numbers with an area code. */
+    /** Só para números com código de área. */
     readonly e164: string | null;
 }
 
@@ -171,7 +171,7 @@ function describePhone(info: PhoneInfo): string {
     ]);
 }
 
-/** Runs `telefone`: says what a phone number is and gives its national and E.164 forms. */
+/** Roda `telefone`: diz o que é um número de telefone e dá as formas nacional e E.164. */
 export function telefoneCommand(args: string[], io: Io): Promise<number> {
     return inspect(
         'telefone',

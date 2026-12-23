@@ -9,7 +9,7 @@ type Action = 'validar' | 'formatar' | 'limpar';
 const BASE: readonly OptionName[] = ['help', 'json'];
 const ALL: readonly OptionName[] = [...BASE, 'uf', 'cin', 'banco', 'e164'];
 
-/** The values of the command: the arguments after the type, or the lines of the input. */
+/** Os valores do comando: os argumentos depois do tipo, ou as linhas da entrada. */
 async function values(kind: DocumentKind, args: string[], io: Io) {
     if (kind.words === 2 && args.length === 2) {
         return { values: [args.join(' ')], fromStdin: false };
@@ -20,7 +20,9 @@ async function values(kind: DocumentKind, args: string[], io: Io) {
     return inputs(args, io);
 }
 
-/** Runs `validar`, `formatar` or `limpar`: exit 0, or 1 when `validar` finds an invalid value. */
+/**
+ * Roda `validar`, `formatar` ou `limpar`: saída 0, ou 1 quando o `validar` acha um valor inválido.
+ */
 export async function documentCommand(action: Action, args: string[], io: Io): Promise<number> {
     const { positionals, values: options } = parse(args, ALL);
     if (flag(options, 'help')) {

@@ -1,30 +1,35 @@
 import type { ValidationResult } from '@capibr/core';
 import { Cartao, type CardBrand } from './cartao.js';
 
-/** True when `value` has 8 to 19 digits and passes Luhn, with or without separators. */
+/** `true` quando `value` tem de 8 a 19 dígitos e passa no Luhn, com ou sem separadores. */
 export function isValid(value: string): boolean {
     return new Cartao(value).isValid();
 }
 
-/** Validates `value` and returns the rich result; `meta.brand` holds the brand, if known. */
+/**
+ * Valida `value` e devolve o resultado detalhado; `meta.brand` traz a bandeira, quando conhecida.
+ */
 export function validate(value: string): ValidationResult {
     return new Cartao(value).validate();
 }
 
 /**
- * Groups the digits as printed on the card (4-6-5 for Amex, 4-6-4 for Diners, groups of four
- * otherwise; best-effort: a value under 12 or over 19 digits is returned stripped).
+ * Agrupa os dígitos como vêm impressos no cartão (4-6-5 no Amex, 4-6-4 no Diners, grupos de
+ * quatro nos demais; melhor esforço: um valor com menos de 12 ou mais de 19 dígitos volta limpo).
  */
 export function format(value: string): string {
     return new Cartao(value).format();
 }
 
-/** Removes every character that is not a digit. */
+/** Remove todo caractere que não é dígito. */
 export function strip(value: string): string {
     return new Cartao(value).strip();
 }
 
-/** Generates a test card number of `brand` (Visa by default), grouped when `formatted` is true. */
+/**
+ * Gera um número de cartão de teste da bandeira `brand` (Visa por padrão), agrupado quando
+ * `formatted` é `true`.
+ */
 export function generate(brand: CardBrand = 'visa', formatted = false): string {
     return Cartao.generate(brand, formatted);
 }

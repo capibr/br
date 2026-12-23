@@ -43,27 +43,27 @@ import type {
 
 const PESSOA_PIX_TYPES: readonly string[] = ['cpf', 'email', 'phone', 'evp'];
 
-/** Runs `fn` with the draws of `seed`, or with fresh draws when there is no seed. */
+/** Roda `fn` com os sorteios de `seed`, ou com sorteios novos quando não há semente. */
 function seeded<T>(seed: number | undefined, fn: () => T): T {
     return seed === undefined ? fn() : withSeed(seed, fn);
 }
 
-/** One item of `list`, drawn. */
+/** Um item de `list`, sorteado. */
 function pick<T>(list: readonly T[]): T {
     return list[randomInt(0, list.length - 1)] as T;
 }
 
-/** The day dates are counted from: the given ISO date, or today. */
+/** O dia a partir do qual as datas são contadas: a data ISO dada, ou hoje. */
 function referenceDay(value: string | undefined): number {
     return value === undefined ? today() : parseDate(value);
 }
 
-/** The given state, checked, or one drawn. */
+/** O estado dado, conferido, ou um sorteado. */
 function resolveUf(uf: unknown): string {
     if (uf === undefined) {
         return pick(UFS);
     }
-    // ASCII-only uppercasing, as PHP's strtoupper() does.
+    // Maiúscula só nas letras ASCII, como faz o strtoupper() do PHP.
     const value =
         typeof uf === 'string' ? uf.replace(/[a-z]/g, (c) => c.toUpperCase()) : String(uf);
     if (!UFS.includes(value)) {
@@ -72,12 +72,14 @@ function resolveUf(uf: unknown): string {
     return value;
 }
 
-/** Lowercase ASCII form of a name of the tables, for e-mail addresses. */
+/** Forma ASCII em minúsculas de um nome das tabelas, para os endereços de e-mail. */
 function fold(value: string): string {
     return [...value.toLowerCase()].map((c) => FOLD[c] ?? c).join('');
 }
 
-/** A CEP inside the ranges of `uf`: each five-digit prefix of the ranges is equally likely. */
+/**
+ * Um CEP dentro das faixas de `uf`: cada prefixo de cinco dígitos das faixas tem a mesma chance.
+ */
 function cepFor(uf: string, formatted: boolean): string {
     const ranges = CEP_RANGES[uf] as readonly (readonly [number, number])[];
     let offset = randomInt(0, ranges.reduce((total, [low, high]) => total + high - low + 1, 0) - 1);
@@ -92,14 +94,14 @@ function cepFor(uf: string, formatted: boolean): string {
     return formatted ? formatCep(cep) : cep;
 }
 
-/** The area codes whose own state is `uf` (61 belongs to DF, though it reaches Goiás too). */
+/** Os códigos de área cujo estado é `uf` (o 61 é do DF, embora também chegue a Goiás). */
 function dddsOf(uf: string): string[] {
     return allDdds()
         .filter((entry) => entry.uf === uf)
         .map((entry) => entry.ddd);
 }
 
-/** A título de eleitor issued in `uf`: titles are drawn until one carries the state's code. */
+/** Um título de eleitor emitido em `uf`: sorteia títulos até sair um com o código do estado. */
 function tituloFor(uf: string): string {
     const code = TITULO_UF_CODES[uf];
     let titulo: string;
@@ -139,13 +141,13 @@ function checkPix(pix: unknown): PessoaPixType | null {
 }
 
 /**
- * A fake person: name, sex, birth date and age, CPF, RG, CNH, título de eleitor of the
- * state, PIS, CNS, CEP inside the state's ranges, landline and mobile with an area code of
- * the state, e-mail on a reserved domain and, when asked, a PIX key built from the same data.
- * Every document passes its own package's validation.
+ * Uma pessoa fictícia: nome, sexo, data de nascimento e idade, CPF, RG, CNH, título de
+ * eleitor do estado, PIS, CNS, CEP dentro das faixas do estado, telefone fixo e celular com
+ * um código de área do estado, e-mail num domínio reservado e, quando pedida, uma chave PIX
+ * montada com os mesmos dados. Todo documento passa na validação do próprio pacote.
  *
- * @throws {ValidationException} With reason `unknown_uf` when `uf` is not a Brazilian state.
- * @throws {RangeError} When another option is out of range.
+ * @throws {ValidationException} Com motivo `unknown_uf` quando `uf` não é um estado brasileiro.
+ * @throws {RangeError} Quando outra opção está fora da faixa.
  */
 export function pessoa(options: PessoaOptions = {}): Pessoa {
     const sex = checkSex(options.sex);
@@ -219,12 +221,12 @@ export function pessoa(options: PessoaOptions = {}): Pessoa {
 }
 
 /**
- * A fake company: razão social and nome fantasia, CNPJ (numeric or alphanumeric),
- * Inscrição Estadual valid for the state, opening date, CEP and landline of the state and an
- * e-mail on a subdomain of `example.com`.
+ * Uma empresa fictícia: razão social e nome fantasia, CNPJ (numérico ou alfanumérico),
+ * Inscrição Estadual válida para o estado, data de abertura, CEP e telefone fixo do estado e
+ * um e-mail num subdomínio de `example.com`.
  *
- * @throws {ValidationException} With reason `unknown_uf` when `uf` is not a Brazilian state.
- * @throws {RangeError} When another option is out of range.
+ * @throws {ValidationException} Com motivo `unknown_uf` quando `uf` não é um estado brasileiro.
+ * @throws {RangeError} Quando outra opção está fora da faixa.
  */
 export function empresa(options: EmpresaOptions = {}): Empresa {
     const reference = referenceDay(options.referenceDate);
@@ -257,9 +259,9 @@ export function empresa(options: EmpresaOptions = {}): Empresa {
 }
 
 /**
- * A fake vehicle: plate (Mercosul or old layout), RENAVAM and model year.
+ * Um veículo fictício: placa (layout Mercosul ou antigo), RENAVAM e ano do modelo.
  *
- * @throws {RangeError} When an option is out of range.
+ * @throws {RangeError} Quando uma opção está fora da faixa.
  */
 export function veiculo(options: VeiculoOptions = {}): Veiculo {
     const year = yearOf(referenceDay(options.referenceDate));
@@ -273,11 +275,12 @@ export function veiculo(options: VeiculoOptions = {}): Veiculo {
 }
 
 /**
- * A fake payment card for tests: a number of the brand that passes Luhn, and an expiry date.
- * No issuer made it, so it pays for nothing; use it only where a test needs a well-formed
- * number.
+ * Um cartão de pagamento fictício para testes: um número da bandeira que passa no Luhn e uma
+ * data de validade. Nenhum emissor o criou, então não paga nada; use só onde um teste precisa
+ * de um número bem formado.
  *
- * @throws {RangeError} When `brand` is not a supported brand or another option is out of range.
+ * @throws {RangeError} Quando `brand` não é uma bandeira suportada ou outra opção está fora da
+ *   faixa.
  */
 export function cartao(options: CartaoOptions = {}): CartaoTeste {
     const year = yearOf(referenceDay(options.referenceDate));

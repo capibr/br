@@ -14,5 +14,5 @@ export type {
     ContaBancariaResult,
 } from './types.js';
 
-// Re-exported from @capibr/core so callers need a single import.
+// Reexportados de @capibr/core para bastar um único import.
 export { ReasonCode } from '@capibr/core';

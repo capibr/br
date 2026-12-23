@@ -8,42 +8,42 @@ import {
     UNITS,
 } from './words.js';
 
-/** Options of `numero()`. */
+/** Opções de `numero()`. */
 export interface NumeroOptions {
-    /** Feminine forms (uma, duas, duzentas) up to the thousands; millions stay masculine. */
+    /** Formas femininas (uma, duas, duzentas) até os milhares; os milhões ficam no masculino. */
     readonly feminino?: boolean;
-    /** Writes 14 as "quatorze" instead of "catorze" (both are correct). */
+    /** Escreve 14 como "quatorze" em vez de "catorze" (as duas formas estão certas). */
     readonly quatorze?: boolean;
 }
 
-/** Options of `moeda()`. */
+/** Opções de `moeda()`. */
 export interface MoedaOptions {
-    /** Writes 14 as "quatorze" instead of "catorze" (both are correct). */
+    /** Escreve 14 como "quatorze" em vez de "catorze" (as duas formas estão certas). */
     readonly quatorze?: boolean;
 }
 
-/** Options of `ordinal()`. */
+/** Opções de `ordinal()`. */
 export interface OrdinalOptions {
-    /** Feminine forms: primeira, vigésima primeira. */
+    /** Formas femininas: primeira, vigésima primeira. */
     readonly feminino?: boolean;
 }
 
-/** A whole number as its sign and its decimal digits, without leading zeros. */
+/** Um número inteiro como sinal e algarismos decimais, sem zeros à esquerda. */
 interface Whole {
     readonly negative: boolean;
     readonly digits: string;
 }
 
-/** Up to 999 quatrilhões (18 digits). */
+/** Até 999 quatrilhões (18 dígitos). */
 const MAX_DIGITS = 18;
 
-/** Up to 1.999 (milésimo nonagésimo nono): above it the sources consulted give no rule. */
+/** Até 1.999 (milésimo nonagésimo nono): acima disso as fontes consultadas não dão regra. */
 const MAX_ORDINAL = 1999;
 
 /**
- * A whole number written out in Brazilian Portuguese, from zero to 999 quatrilhões (10^18 - 1),
- * negative ones with "menos". Takes a safe integer `number`, a `bigint` or a string of ASCII
- * digits with an optional leading minus sign.
+ * Um número inteiro por extenso em português do Brasil, de zero a 999 quatrilhões
+ * (10^18 - 1), os negativos com "menos". Aceita um `number` inteiro seguro, um `bigint` ou uma
+ * string de dígitos ASCII com um sinal de menos opcional na frente.
  */
 export function numero(value: number | bigint | string, options: NumeroOptions = {}): string {
     const whole = readWhole(value);
@@ -55,17 +55,17 @@ export function numero(value: number | bigint | string, options: NumeroOptions =
 }
 
 /**
- * An amount of money in reais written out. A `number` or `bigint` is an integer amount of
- * centavos (`moeda(150)` is "um real e cinquenta centavos"); a string is an amount of reais with
- * up to two decimal places after a dot or a comma (`moeda('1.50')`, `moeda('1,5')`).
+ * Um valor em reais por extenso. Um `number` ou `bigint` é um valor inteiro em centavos
+ * (`moeda(150)` é "um real e cinquenta centavos"); uma string é um valor em reais com até duas
+ * casas decimais depois de ponto ou vírgula (`moeda('1.50')`, `moeda('1,5')`).
  */
 export function moeda(value: number | bigint | string, options: MoedaOptions = {}): string {
     const { negative, reais, centavos } = readMoney(value);
     const quatorze = options.quatorze === true;
     const parts: string[] = [];
     if (reais !== '0') {
-        // A round million, billion... is a noun: "um milhão de reais". reais has no leading
-        // zeros, so ending in six zeros means a whole number of millions.
+        // Um milhão, bilhão... redondo é substantivo: "um milhão de reais". reais não tem zeros à
+        // esquerda, então terminar em seis zeros quer dizer um número inteiro de milhões.
         const unit = reais === '1' ? 'real' : reais.endsWith('000000') ? 'de reais' : 'reais';
         parts.push(`${cardinal(reais, false, quatorze)} ${unit}`);
     }
@@ -78,7 +78,7 @@ export function moeda(value: number | bigint | string, options: MoedaOptions = {
     return negative ? `menos ${words}` : words;
 }
 
-/** An ordinal number written out, from 1 (primeiro) to 1.999 (milésimo nonagésimo nono). */
+/** Um número ordinal por extenso, de 1 (primeiro) a 1.999 (milésimo nonagésimo nono). */
 export function ordinal(value: number | bigint | string, options: OrdinalOptions = {}): string {
     const whole = readWhole(value);
     const n = Number(whole.digits);
@@ -91,7 +91,7 @@ export function ordinal(value: number | bigint | string, options: OrdinalOptions
         ORDINAL_TENS[Math.floor(n / 10) % 10] as string,
         ORDINAL_UNITS[n % 10] as string,
     ].filter((word) => word !== '');
-    // Every ordinal word ends in "o"; the feminine ends in "a".
+    // Toda palavra ordinal termina em "o"; a feminina termina em "a".
     const gendered =
         options.feminino === true ? words.map((word) => `${word.slice(0, -1)}a`) : words;
     return gendered.join(' ');
@@ -101,7 +101,7 @@ function cardinal(digits: string, feminino: boolean, quatorze: boolean): string 
     if (digits === '0') {
         return 'zero';
     }
-    // Six classes of three digits, from the quatrilhões down to the units.
+    // Seis classes de três dígitos, dos quatrilhões até as unidades.
     const classes = digits.padStart(MAX_DIGITS, '0').match(/\d{3}/g) as string[];
     let words = '';
     classes.forEach((text, i) => {
@@ -109,7 +109,7 @@ function cardinal(digits: string, feminino: boolean, quatorze: boolean): string 
         if (group === 0) {
             return;
         }
-        // 0 for the units, 1 for the thousands, 2 for the millions...
+        // 0 para as unidades, 1 para os milhares, 2 para os milhões...
         const scale = classes.length - 1 - i;
         let part: string;
         if (scale === 0) {
@@ -120,16 +120,16 @@ function cardinal(digits: string, feminino: boolean, quatorze: boolean): string 
             const [singular, plural] = CLASSES[scale - 2] as readonly [string, string];
             part = `${upToThousand(group, false, quatorze)} ${group === 1 ? singular : plural}`;
         }
-        // "e" before a class that is below one hundred or a round hundred (its hundreds digit or
-        // its last two digits are zero): "mil e cem", "mil e cinquenta", "um milhão e duzentos
-        // mil"; none otherwise: "mil duzentos e um".
+        // "e" antes de uma classe menor que cem ou de uma centena redonda (o algarismo das centenas
+        // ou os dois últimos algarismos são zero): "mil e cem", "mil e cinquenta", "um milhão e
+        // duzentos mil"; nos outros casos, nada: "mil duzentos e um".
         const joint = text[0] === '0' || text.slice(1) === '00' ? ' e ' : ' ';
         words = words === '' ? part : words + joint + part;
     });
     return words;
 }
 
-/** 1 to 999. */
+/** De 1 a 999. */
 function upToThousand(n: number, feminino: boolean, quatorze: boolean): string {
     if (n === 100) {
         return 'cem';
@@ -139,7 +139,7 @@ function upToThousand(n: number, feminino: boolean, quatorze: boolean): string {
     const words: string[] = [];
     if (hundreds > 0) {
         const word = HUNDREDS[hundreds] as string;
-        // duzentos -> duzentas; cento does not change.
+        // duzentos -> duzentas; cento não muda.
         words.push(feminino && hundreds > 1 ? `${word.slice(0, -2)}as` : word);
     }
     if (rest > 0) {
@@ -148,7 +148,7 @@ function upToThousand(n: number, feminino: boolean, quatorze: boolean): string {
     return words.join(' e ');
 }
 
-/** 1 to 99. */
+/** De 1 a 99. */
 function belowHundred(n: number, feminino: boolean, quatorze: boolean): string {
     if (n < 20) {
         return unit(n, feminino, quatorze);
@@ -209,7 +209,7 @@ function readMoney(value: unknown): Whole & { reais: string; centavos: string } 
 
 function split(digits: string): { reais: string; centavos: string } {
     const padded = digits.padStart(3, '0');
-    // digits has no leading zeros, so neither has reais.
+    // digits não tem zeros à esquerda, então reais também não tem.
     const reais = padded.slice(0, -2);
     if (reais.length > MAX_DIGITS) {
         throw new RangeError('Up to 999 quatrilhões de reais (18 digits).');

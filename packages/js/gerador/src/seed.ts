@@ -1,22 +1,22 @@
 /**
- * Seeded draws. Every generator of the Capibr packages draws through `randomInt()` of
- * `@capibr/core`, which reads `Math.random()`; the PHP `Random::randomInt()` reads the source
- * set by `Random::useSource()`. Both are fed here by the same Mulberry32 sequence, turned into
- * a number the same way, so one seed gives the same draws, and the same data, in both
- * languages.
+ * Sorteios com semente. Todo gerador dos pacotes da Capibr sorteia por meio do `randomInt()`
+ * de `@capibr/core`, que lê `Math.random()`; no PHP o `Random::randomInt()` lê a fonte
+ * definida por `Random::useSource()`. As duas são alimentadas aqui pela mesma sequência
+ * Mulberry32, transformada em número do mesmo jeito, então uma semente dá os mesmos sorteios,
+ * e os mesmos dados, em todas as linguagens.
  */
 
-/** The largest integer a seed may be: beyond it, a JavaScript number loses digits. */
+/** O maior inteiro que uma semente pode ser: acima dele, um número JavaScript perde dígitos. */
 const MAX_SEED = Number.MAX_SAFE_INTEGER;
 
-/** 32-bit multiplication modulo 2^32, as an unsigned number. */
+/** Multiplicação de 32 bits módulo 2^32, como número sem sinal. */
 function mul32(a: number, b: number): number {
     return Math.imul(a, b) >>> 0;
 }
 
 /**
- * Mulberry32: returns the function that yields the next unsigned 32-bit number of the
- * sequence started by `seed` (taken modulo 2^32).
+ * Mulberry32: devolve a função que produz o próximo número de 32 bits sem sinal da sequência
+ * iniciada por `seed` (tomada módulo 2^32).
  */
 export function sequence(seed: number): () => number {
     let state = seed >>> 0;
@@ -28,7 +28,7 @@ export function sequence(seed: number): () => number {
     };
 }
 
-/** Checks that `seed` is an integer that both languages hold exactly. */
+/** Confere se `seed` é um inteiro que todas as linguagens representam com exatidão. */
 export function checkSeed(seed: unknown): number {
     if (!Number.isInteger(seed) || Math.abs(seed as number) > MAX_SEED) {
         throw new RangeError(
@@ -39,12 +39,12 @@ export function checkSeed(seed: unknown): number {
 }
 
 /**
- * Runs `fn` with every draw of the Capibr generators taken from the sequence of `seed`, so
- * that the same seed gives the same data, in TypeScript and in PHP. `Math.random` is
- * replaced while `fn` runs and restored afterwards, even when `fn` throws; `fn` must be
- * synchronous, since the replacement ends when it returns.
+ * Roda `fn` com todo sorteio dos geradores da Capibr tirado da sequência de `seed`, para que a
+ * mesma semente dê os mesmos dados em todas as linguagens. `Math.random` é substituído
+ * enquanto `fn` roda e restaurado depois, mesmo quando `fn` lança exceção; `fn` tem de ser
+ * síncrona, já que a substituição acaba quando ela retorna.
  *
- * @throws {RangeError} When `seed` is not an integer within ±(2^53 - 1).
+ * @throws {RangeError} Quando `seed` não é um inteiro dentro de ±(2^53 - 1).
  */
 export function withSeed<T>(seed: number, fn: () => T): T {
     const next = sequence(checkSeed(seed));

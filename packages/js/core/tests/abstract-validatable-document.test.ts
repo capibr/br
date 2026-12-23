@@ -8,8 +8,8 @@ import { documentMeta, type DocumentMeta } from '../src/contracts/validation-res
 import { ValidationException } from '../src/exceptions/validation-exception.js';
 
 /**
- * A document whose domain result is fixed to `reason` (null = valid).
- * `sanitize()` is the identity so list tests can use plain tokens ('x', 'foo').
+ * Documento cujo resultado da regra é fixo em `reason` (`null` = válido).
+ * `sanitize()` é a identidade, para que os testes de lista usem valores simples ('x', 'foo').
  */
 class FixedDoc extends AbstractValidatableDocument {
     constructor(
@@ -32,7 +32,7 @@ class FixedDoc extends AbstractValidatableDocument {
     }
 }
 
-/** Keeps the default sanitize (digits only) and mask (identity) of the base class. */
+/** Mantém o sanitize (só dígitos) e o mask (identidade) padrão da classe base. */
 class DigitsDoc extends AbstractValidatableDocument {
     constructor(
         value: string,
@@ -50,7 +50,7 @@ class DigitsDoc extends AbstractValidatableDocument {
     }
 }
 
-/** Overrides extractMeta and mask, like a real document does. */
+/** Sobrescreve extractMeta e mask, como faz um documento de verdade. */
 class MetaDoc extends AbstractValidatableDocument {
     protected documentName(): string {
         return 'meta';

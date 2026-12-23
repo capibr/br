@@ -25,7 +25,9 @@ const ALL: readonly OptionName[] = [
     'referencia',
 ];
 
-/** Runs `gerar`: prints `--qtd` items (one by default), seeded when `--semente` is given. */
+/**
+ * Roda `gerar`: imprime `--qtd` itens (um por padrão), com semente quando `--semente` é passado.
+ */
 export function gerar(args: string[], io: Io): number {
     const { positionals, values } = parse(args, ALL);
     if (flag(values, 'help')) {

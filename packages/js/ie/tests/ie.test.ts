@@ -8,17 +8,19 @@ afterEach(() => {
     vi.restoreAllMocks();
 });
 
-/** Makes Math.random() return, in order, values that randomInt() turns into `draws`. */
+/** Faz Math.random() devolver, em ordem, valores que randomInt() transforma em `draws`. */
 function drawInts(draws: Array<[value: number, max: number]>) {
     const spy = vi.spyOn(Math, 'random');
     for (const [value, max] of draws) {
-        // randomInt(0, max) is floor(r * (max + 1)): the middle of the value's slot.
+        // randomInt(0, max) é floor(r * (max + 1)): o meio da faixa do valor.
         spy.mockReturnValueOnce((value + 0.5) / (max + 1));
     }
     return spy;
 }
 
-/** The draws generate() makes for `ie`: the length slot, then each digit after the prefix. */
+/**
+ * Os sorteios que generate() faz para `ie`: a faixa do tamanho e depois cada dígito após o prefixo.
+ */
 function drawsFor(
     ie: string,
     prefix: string,
@@ -212,7 +214,7 @@ describe('Ie.generate()', () => {
     });
 
     it('builds the number from the drawn length and digits', () => {
-        // RO accepts 9 and 14 digits: the second slot is 14.
+        // RO aceita 9 e 14 dígitos: a segunda faixa é 14.
         const spy = drawInts(drawsFor('00000000625213', '', 1, 2));
         expect(Ie.generate('RO')).toBe('00000000625213');
         expect(spy).toHaveBeenCalledTimes(15);
@@ -225,7 +227,7 @@ describe('Ie.generate()', () => {
     });
 
     it('draws again until the number is valid', () => {
-        // First draw: 343173196451 (bad check digit); second: 343173196450.
+        // Primeiro sorteio: 343173196451 (dígito verificador errado); segundo: 343173196450.
         const spy = drawInts([
             ...drawsFor('343173196451', '', 0, 1),
             ...drawsFor('343173196450', '', 0, 1),

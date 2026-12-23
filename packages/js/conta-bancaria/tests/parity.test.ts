@@ -16,8 +16,8 @@ interface SpecCase {
 }
 
 /**
- * Walks up from `start` to the nearest `spec/<file>`. A fixed relative path breaks when the
- * tests run from a copy of the package, such as the Stryker sandbox under `.stryker-tmp/`.
+ * Sobe a partir de `start` até o `spec/<file>` mais próximo. Um caminho relativo fixo quebra
+ * quando os testes rodam de uma cópia do pacote, como a sandbox do Stryker em `.stryker-tmp/`.
  */
 function findSpec(start: string, file: string): string {
     let dir = start;
@@ -41,7 +41,7 @@ const spec = JSON.parse(readFileSync(findSpec(here, 'conta-bancaria.json'), 'utf
     cases: SpecCase[];
 };
 
-describe('Parity: spec/conta-bancaria.json, same answers in PHP and TypeScript', () => {
+describe('Parity: spec/conta-bancaria.json, same answers in every language', () => {
     it('is the conta-bancaria spec', () => {
         expect(spec.document).toBe('conta-bancaria');
         expect(spec.cases.length).toBeGreaterThan(0);

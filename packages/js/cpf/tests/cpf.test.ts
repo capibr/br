@@ -132,7 +132,7 @@ describe(Cpf.name, () => {
         expect(r.valid).toBe(true);
         expect(r.reason).toBeNull();
         expect(r.normalized).toBe('86460012024');
-        expect(r.meta?.uf).toBe('RS'); // 9th digit (index 8) is 0 -> fiscal region RS
+        expect(r.meta?.uf).toBe('RS'); // 9º dígito (índice 8) é 0 -> região fiscal RS
     });
 
     it('meta has the full fixed shape (all fields present, non-applicable ones null)', () => {
@@ -225,7 +225,7 @@ describe(Cpf.name, () => {
         }
     });
     it('answers a 1 MB input in linear time, without backtracking', () => {
-        // Guards against a regular expression that backtracks: the run would take minutes.
+        // Protege contra uma expressão regular com retrocesso: a execução levaria minutos.
         const MB = 1024 * 1024;
         for (const value of ['1'.repeat(MB), 'a'.repeat(MB), '1.'.repeat(MB / 2)]) {
             const cpf = new Cpf(value).denyList(['0']).allowList(['1']);
@@ -255,7 +255,7 @@ describe('Cpf.generate()', () => {
     });
 
     it('builds the check digits from the random base', () => {
-        // floor(r * 10) gives the digit: 0.55 -> 5, 0.25 -> 2, 0.95 -> 9, ...
+        // floor(r * 10) dá o dígito: 0.55 -> 5, 0.25 -> 2, 0.95 -> 9, ...
         const draws = [0.55, 0.25, 0.95, 0.95, 0.85, 0.25, 0.25, 0.45, 0.75];
         const spy = vi.spyOn(Math, 'random');
         for (const r of draws) {
@@ -275,7 +275,7 @@ describe('Cpf.generate()', () => {
 
     it('draws again when the base is one digit repeated nine times', () => {
         const spy = vi.spyOn(Math, 'random');
-        // First base: 111111111 (rejected). Second base: 529982247.
+        // Primeira base: 111111111 (rejeitada). Segunda base: 529982247.
         for (let i = 0; i < 9; i++) {
             spy.mockReturnValueOnce(0.15);
         }
@@ -288,7 +288,7 @@ describe('Cpf.generate()', () => {
 
     it('keeps a base where only some digits repeat', () => {
         const spy = vi.spyOn(Math, 'random');
-        // 111111112: eight ones and a two is a valid base, so a single draw is enough.
+        // 111111112: oito uns e um dois é uma base válida, então basta um sorteio.
         for (let i = 0; i < 8; i++) {
             spy.mockReturnValueOnce(0.15);
         }

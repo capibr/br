@@ -1,6 +1,6 @@
 /**
- * Words of the numbers 1 to 19 (Brazilian spelling: dezesseis, dezessete, dezenove); zero is
- * written by cardinal() alone.
+ * Palavras dos números de 1 a 19 (grafia brasileira: dezesseis, dezessete, dezenove); o zero é
+ * escrito só por cardinal().
  */
 export const UNITS = [
     '',
@@ -51,7 +51,7 @@ export const HUNDREDS = [
     'novecentos',
 ] as const;
 
-/** Singular and plural of each class above the thousands: 10^6, 10^9, 10^12 and 10^15. */
+/** Singular e plural de cada classe acima dos milhares: 10^6, 10^9, 10^12 e 10^15. */
 export const CLASSES = [
     ['milhão', 'milhões'],
     ['bilhão', 'bilhões'],

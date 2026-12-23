@@ -1,12 +1,12 @@
 import { parseArgs } from 'node:util';
 import { UFS } from '@capibr/feriados';
 
-/** A mistake in how the command was called: reported on stderr with exit code 2. */
+/** Um erro no jeito de chamar o comando: vai para a saída de erro com código de saída 2. */
 export class UsageError extends Error {
     override readonly name = 'UsageError';
 }
 
-/** Every option the commands know; each command accepts only the ones it lists. */
+/** Todas as opções que os comandos conhecem; cada comando aceita só as que lista. */
 export const OPTIONS = {
     help: { type: 'boolean', short: 'h' },
     json: { type: 'boolean', short: 'j' },
@@ -37,7 +37,7 @@ export const OPTIONS = {
 
 export type OptionName = keyof typeof OPTIONS;
 
-/** The options a command got: `true` for a flag, the text for an option with a value. */
+/** As opções que um comando recebeu: `true` para uma flag, o texto para uma opção com valor. */
 export type Values = Partial<Record<OptionName, string | boolean>>;
 
 export interface Parsed {
@@ -46,8 +46,8 @@ export interface Parsed {
 }
 
 /**
- * Marks an argument that looks like a negative number (`-5`), so that parseArgs reads it as a
- * value and not as a short option. The mark is a character no shell argument can hold.
+ * Marca um argumento que parece número negativo (`-5`), para que o parseArgs o leia como valor
+ * e não como opção curta. A marca é um caractere que nenhum argumento de shell consegue conter.
  */
 const MARK = '\u0000';
 
@@ -55,7 +55,7 @@ function unmark(value: string): string {
     return value.startsWith(MARK) ? value.slice(1) : value;
 }
 
-/** Turns an error of parseArgs into a message in Portuguese. */
+/** Transforma um erro do parseArgs numa mensagem em português. */
 function usageMessage(error: Error & { code?: string }): string {
     const option = (/'([^']+)'/.exec(error.message) as RegExpExecArray)[1] as string;
     const name = option.replace(' <value>', '');
@@ -67,7 +67,7 @@ function usageMessage(error: Error & { code?: string }): string {
         : `a opção ${name} precisa de um valor`;
 }
 
-/** Reads `args` with the options in `names`; anything else is a usage error. */
+/** Lê `args` com as opções de `names`; qualquer outra coisa é erro de uso. */
 export function parse(args: readonly string[], names: readonly OptionName[]): Parsed {
     const options = Object.fromEntries(names.map((name) => [name, OPTIONS[name]]));
     let result;
@@ -88,26 +88,29 @@ export function parse(args: readonly string[], names: readonly OptionName[]): Pa
     return { positionals: result.positionals.map(unmark), values };
 }
 
-/** The text of a string option, or `undefined` when it was not given. */
+/** O texto de uma opção de string, ou `undefined` quando ela não foi passada. */
 export function text(values: Values, name: OptionName): string | undefined {
     return values[name] as string | undefined;
 }
 
-/** True when a flag was given. */
+/** `true` quando uma flag foi passada. */
 export function flag(values: Values, name: OptionName): boolean {
     return values[name] === true;
 }
 
-/** A state abbreviation, checked against the 27 UFs (any case, spaces around allowed). */
+/**
+ * A sigla de um estado, conferida contra as 27 UFs (em qualquer caixa, só as letras ASCII, com
+ * espaços em volta permitidos).
+ */
 export function uf(value: string): string {
-    const code = value.trim().toUpperCase();
+    const code = value.trim().replace(/[a-z]/g, (letter) => letter.toUpperCase());
     if (!(UFS as readonly string[]).includes(code)) {
         throw new UsageError(`UF desconhecida: ${value}`);
     }
     return code;
 }
 
-/** A whole number written in decimal, from `min` to `max`. */
+/** Um número inteiro escrito em decimal, de `min` a `max`. */
 export function integer(value: string, option: string, min: number, max: number): number {
     const number = Number(value);
     if (!/^-?\d+$/.test(value) || number < min || number > max) {
@@ -118,7 +121,7 @@ export function integer(value: string, option: string, min: number, max: number)
     return number;
 }
 
-/** One of the values in `choices`. */
+/** Um dos valores de `choices`. */
 export function choice<T extends string>(value: string, option: string, choices: readonly T[]): T {
     if (!(choices as readonly string[]).includes(value)) {
         throw new UsageError(`valor inválido para ${option}: ${value} (use ${choices.join(', ')})`);
@@ -126,7 +129,7 @@ export function choice<T extends string>(value: string, option: string, choices:
     return value as T;
 }
 
-/** A calendar date as `aaaa-mm-dd`, also accepted as `dd/mm/aaaa`. */
+/** Uma data de calendário como `aaaa-mm-dd`, também aceita como `dd/mm/aaaa`. */
 export function isoDate(value: string): string {
     const br = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(value);
     const iso = br === null ? value : `${br[3]}-${br[2]}-${br[1]}`;

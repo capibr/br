@@ -10,7 +10,7 @@ export interface Outcome {
     readonly err: string;
 }
 
-/** An {@link Io} that keeps what is written and serves `stdin` (piped when given). */
+/** Um {@link Io} que guarda o que é escrito e serve `stdin` (por pipe, quando dado). */
 export function fakeIo(stdin?: string): Io & { out: string[]; err: string[] } {
     const out: string[] = [];
     const err: string[] = [];
@@ -24,22 +24,22 @@ export function fakeIo(stdin?: string): Io & { out: string[]; err: string[] } {
     };
 }
 
-/** Runs the CLI in-process with `args` and, when given, `stdin` piped in. */
+/** Roda a CLI no mesmo processo com `args` e, quando dado, `stdin` por pipe. */
 export async function cli(args: readonly string[], stdin?: string): Promise<Outcome> {
     const io = fakeIo(stdin);
     const code = await run(args, io);
     return { code, out: io.out.join(''), err: io.err.join('') };
 }
 
-/** Runs the CLI and parses its standard output as JSON. */
+/** Roda a CLI e lê a saída padrão como JSON. */
 export async function cliJson(args: readonly string[], stdin?: string): Promise<unknown> {
     const { out } = await cli([...args, '--json'], stdin);
     return JSON.parse(out) as unknown;
 }
 
 /**
- * Reads `spec/<file>` from the nearest directory up that has it, so that the tests also run
- * from a copy of the package (the Stryker sandbox under `.stryker-tmp/`).
+ * Lê `spec/<file>` do diretório mais próximo acima que o tenha, para que os testes rodem também
+ * de uma cópia do pacote (a sandbox do Stryker em `.stryker-tmp/`).
  */
 export function readSpec<T>(file: string): T {
     let dir = dirname(fileURLToPath(import.meta.url));
@@ -56,7 +56,7 @@ export function readSpec<T>(file: string): T {
     }
 }
 
-/** The cases of a spec file. */
+/** Os casos de um arquivo do spec. */
 export interface SpecCase {
     readonly input: string;
     readonly valid: boolean;

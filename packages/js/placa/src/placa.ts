@@ -6,25 +6,25 @@ import {
     type DocumentMeta,
 } from '@capibr/core';
 
-/** Letters a plate draws from, in the order the generator draws them. */
+/** Letras que a placa sorteia, na ordem em que o gerador as sorteia. */
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
 /**
- * Layouts of a 7-character plate. Validation and metadata only test a value that already
- * has 7 characters, so a 7-character pattern matches all of it without anchors.
+ * Layouts de uma placa de 7 caracteres. A validação e os metadados só testam um valor que
+ * já tem 7 caracteres, então um padrão de 7 caracteres casa com ele inteiro, sem âncoras.
  */
 const MERCOSUL = /[A-Z]{3}\d[A-Z]\d{2}/;
 const OLD = /[A-Z]{3}\d{4}/;
 
 /**
- * Validates Brazilian vehicle plates in both layouts in use:
+ * Valida placas de veículo brasileiras nos dois layouts em uso:
  *
- * - Mercosul: three letters, a digit, a letter and two digits (LLLNLNN, as in BRA1A23),
- *   written without a separator.
- * - Old (the gray plate, still valid until the vehicle changes plates): three letters and
- *   four digits (LLLNNNN), written with a hyphen (ABC-1234).
+ * - Mercosul: três letras, um dígito, uma letra e dois dígitos (LLLNLNN, como BRA1A23),
+ *   escrita sem separador.
+ * - Antiga (a placa cinza, válida até o veículo trocar de placa): três letras e quatro
+ *   dígitos (LLLNNNN), escrita com hífen (ABC-1234).
  *
- * meta.pattern says which one a valid plate uses: 'mercosul' or 'old'.
+ * meta.pattern diz qual delas uma placa válida usa: 'mercosul' ou 'old'.
  */
 export class Placa extends AbstractValidatableDocument {
     protected documentName(): string {
@@ -32,13 +32,13 @@ export class Placa extends AbstractValidatableDocument {
     }
 
     /**
-     * Generates a valid plate.
+     * Gera uma placa válida.
      *
-     * @param formatted When true, an old plate comes with its hyphen (ABC-1234); a Mercosul
-     *   plate has no separator, so it is the same either way.
-     * @param old When true, the plate uses the old layout (LLLNNNN); otherwise the Mercosul
-     *   layout (LLLNLNN).
-     * @returns A plate that always passes {@link validate}.
+     * @param formatted Quando `true`, a placa antiga vem com o hífen (ABC-1234); a placa
+     *   Mercosul não tem separador, então sai igual de qualquer jeito.
+     * @param old Quando `true`, a placa usa o layout antigo (LLLNNNN); senão, o layout
+     *   Mercosul (LLLNLNN).
+     * @returns Uma placa que sempre passa em {@link validate}.
      */
     static generate(formatted = false, old = false): string {
         const plate =
@@ -53,20 +53,20 @@ export class Placa extends AbstractValidatableDocument {
         return formatted ? new Placa(plate).format() : plate;
     }
 
-    /** One letter from A to Z. */
+    /** Uma letra de A a Z. */
     private static letter(): string {
         return LETTERS[randomInt(0, 25)] as string;
     }
 
-    /** One digit from 0 to 9. */
+    /** Um dígito de 0 a 9. */
     private static digit(): string {
         return String(randomInt(0, 9));
     }
 
     /**
-     * A plate keeps its letters, so it cannot strip to digits only: uppercases ASCII
-     * letters and removes every character that is not A-Z or 0-9 (separators, spaces
-     * and any non-ASCII character).
+     * A placa mantém as letras, então não dá para limpar deixando só dígitos: põe as letras
+     * ASCII em maiúscula e remove todo caractere que não é A-Z nem 0-9 (separadores, espaços
+     * e qualquer caractere fora do ASCII).
      */
     protected sanitize(value: string): string {
         return value.replace(/[a-z]/g, (c) => c.toUpperCase()).replace(/[^A-Z0-9]/g, '');
@@ -75,12 +75,11 @@ export class Placa extends AbstractValidatableDocument {
     protected doValidate(): ReasonCode | null {
         const value = this.sanitize(this._raw);
 
-        // A plate has exactly 7 characters.
         if (value.length !== 7) {
             return ReasonCode.WrongLength;
         }
 
-        // Mercosul (LLLNLNN) or old (LLLNNNN) layout.
+        // Layout Mercosul (LLLNLNN) ou antigo (LLLNNNN).
         if (!MERCOSUL.test(value) && !OLD.test(value)) {
             return ReasonCode.InvalidFormat;
         }
@@ -88,12 +87,12 @@ export class Placa extends AbstractValidatableDocument {
         return null;
     }
 
-    /** Layout of a valid plate in meta.pattern: 'old' or 'mercosul'. */
+    /** Layout de uma placa válida em meta.pattern: 'old' ou 'mercosul'. */
     protected extractMeta(normalized: string): DocumentMeta {
         return documentMeta({ pattern: OLD.test(normalized) ? 'old' : 'mercosul' });
     }
 
-    /** The old plate is written with a hyphen (ABC-1234); the Mercosul plate has none. */
+    /** A placa antiga é escrita com hífen (ABC-1234); a Mercosul não tem separador. */
     protected mask(stripped: string): string {
         return stripped.replace(/^([A-Z]{3})(\d{4})$/, '$1-$2');
     }

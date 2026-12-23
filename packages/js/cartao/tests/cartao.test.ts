@@ -7,8 +7,8 @@ afterEach(() => {
 });
 
 /**
- * Appends the Luhn check digit to `body`. Written independently of the validator, so
- * asserting `valid === true` below also checks the validator's own Luhn against it.
+ * Acrescenta o dígito verificador do Luhn a `body`. Escrito sem depender do validador, então
+ * conferir `valid === true` abaixo também confere o Luhn do validador contra ele.
  */
 const luhn = (body: string): string => {
     const sum = [...body].reverse().reduce((acc, ch, i) => {
@@ -18,7 +18,10 @@ const luhn = (body: string): string => {
     return body + String((10 - (sum % 10)) % 10);
 };
 
-/** Completes a BIN into a 16-digit PAN: zero-pads to 15 digits and appends the check digit. */
+/**
+ * Completa um BIN até um PAN de 16 dígitos: preenche com zeros até 15 dígitos e acrescenta o
+ * verificador.
+ */
 const pan = (bin: string): string => luhn(bin.padEnd(15, '0'));
 
 const NULL_META = {
@@ -36,7 +39,7 @@ describe(Cartao.name, () => {
         expect(new Cartao('4111111111111111').isValid()).toBe(true);
         expect(new Cartao('5555555555554444').isValid()).toBe(true);
         expect(new Cartao('378282246310005').isValid()).toBe(true); // Amex, 15
-        expect(new Cartao('79927398713').isValid()).toBe(true); // classic
+        expect(new Cartao('79927398713').isValid()).toBe(true); // clássico
     });
 
     it('ignores spaces and dashes before validating', () => {
@@ -62,7 +65,7 @@ describe(Cartao.name, () => {
     it('detects the brand via BIN (best-effort meta)', () => {
         expect(new Cartao('4111111111111111').validate().meta?.brand).toBe('visa');
         expect(new Cartao('5555555555554444').validate().meta?.brand).toBe('mastercard');
-        expect(new Cartao('2223003122003222').validate().meta?.brand).toBe('mastercard'); // 2-series
+        expect(new Cartao('2223003122003222').validate().meta?.brand).toBe('mastercard'); // série 2
         expect(new Cartao('378282246310005').validate().meta?.brand).toBe('amex');
         expect(new Cartao('6362970000457013').validate().meta?.brand).toBe('elo');
         expect(new Cartao('6062825624254001').validate().meta?.brand).toBe('hipercard');
@@ -94,7 +97,7 @@ describe(Cartao.name, () => {
     });
 
     it('keeps a number where only some digits repeat', () => {
-        // 0000000018: Luhn-valid, two different digits.
+        // 0000000018: válido no Luhn, dois dígitos diferentes.
         expect(new Cartao('0000000018').isValid()).toBe(true);
         expect(new Cartao('1000000008').isValid()).toBe(true);
         expect(new Cartao('00000001').validate().reason).toBe('bad_check_digit');
@@ -122,12 +125,12 @@ describe(Cartao.name, () => {
     });
 
     /**
-     * One BIN per boundary of every range in BRAND_RULES: first and last value of each
-     * character class. A narrowed or negated class stops matching its own boundaries, so
-     * these pin the ranges down.
+     * Um BIN para cada limite de cada faixa de BRAND_RULES: o primeiro e o último valor de cada
+     * classe de caracteres. Uma classe estreitada ou negada deixa de casar com os próprios
+     * limites, então estes valores fixam as faixas.
      */
     it.each([
-        // Elo: discrete BINs
+        // Elo: BINs avulsos
         ['401178', 'elo'],
         ['401179', 'elo'],
         ['431274', 'elo'],
@@ -213,7 +216,7 @@ describe(Cartao.name, () => {
         // Visa
         ['400000', 'visa'],
         ['499999', 'visa'],
-        // Mastercard: 51-55 and the 2-series
+        // Mastercard: 51-55 e a série 2
         ['510000', 'mastercard'],
         ['550000', 'mastercard'],
         ['222100', 'mastercard'],
@@ -231,7 +234,7 @@ describe(Cartao.name, () => {
         expect(result.meta?.brand).toBe(brand);
     });
 
-    /** Values just outside each range: none of them is detected as the neighbouring brand. */
+    /** Valores logo fora de cada faixa: nenhum deles é detectado como a bandeira vizinha. */
     it.each([
         ['506698', null],
         ['506779', null],
@@ -270,11 +273,11 @@ describe(Cartao.name, () => {
     });
 
     /**
-     * Every BIN rule is anchored at the start. A BIN that merely appears further along the
-     * PAN must not decide the brand.
+     * Toda regra de BIN é ancorada no começo. Um BIN que só aparece mais adiante no PAN não pode
+     * decidir a bandeira.
      */
     it.each([
-        ['4401178', 'visa'], // elo BIN at offset 1
+        ['4401178', 'visa'], // BIN elo na posição 1
         ['4627780', 'visa'],
         ['4506699', 'visa'],
         ['4509000', 'visa'],
@@ -282,14 +285,14 @@ describe(Cartao.name, () => {
         ['4650405', 'visa'],
         ['4650541', 'visa'],
         ['4651652', 'visa'],
-        ['4384100', 'visa'], // hipercard BIN at offset 1
-        ['4340000', 'visa'], // amex prefix at offset 1
+        ['4384100', 'visa'], // BIN hipercard na posição 1
+        ['4340000', 'visa'], // prefixo amex na posição 1
     ])('ignores the BIN %s when it is not at the start (expects %s)', (prefix, brand) => {
         expect(new Cartao(pan(prefix)).validate().meta?.brand).toBe(brand);
     });
 
     it('leaves the brand null when a mastercard range appears mid-PAN', () => {
-        // Discover BIN: unmapped. The embedded "51" must not make it a mastercard.
+        // BIN Discover: sem correspondência. O "51" embutido não pode torná-lo mastercard.
         const result = new Cartao(pan('6011510')).validate();
         expect(result.valid).toBe(true);
         expect(result.meta?.brand).toBeNull();
@@ -299,11 +302,11 @@ describe(Cartao.name, () => {
     });
 
     it('accepts the shortest and longest ISO/IEC 7812 lengths', () => {
-        expect(new Cartao('4111111111111111111').validate().reason).toBe('bad_check_digit'); // 19, Luhn fails
+        expect(new Cartao('4111111111111111111').validate().reason).toBe('bad_check_digit'); // 19, falha no Luhn
         expect(new Cartao('4111111111111111').isValid()).toBe(true); // 16
-        expect(new Cartao('12345674').isValid()).toBe(true); // 8, Luhn-valid
+        expect(new Cartao('12345674').isValid()).toBe(true); // 8, válido no Luhn
         expect(new Cartao('123456740').validate().reason).toBe('bad_check_digit'); // 9
-        expect(new Cartao(luhn('411111111111111111')).isValid()).toBe(true); // 19, Luhn-valid
+        expect(new Cartao(luhn('411111111111111111')).isValid()).toBe(true); // 19, válido no Luhn
     });
 
     it('agrees with an independent Luhn on 1,000 random numbers of every allowed length', () => {
@@ -321,7 +324,7 @@ describe(Cartao.name, () => {
     });
 
     it('doubles a digit above 4 and subtracts 9', () => {
-        // Each digit 0-9 in a doubled position, the rest zero.
+        // Cada dígito de 0 a 9 numa posição dobrada, o resto zero.
         for (let d = 0; d <= 9; d++) {
             const value = luhn(`1000000${d}`);
             expect(new Cartao(value).isValid(), value).toBe(true);
@@ -345,7 +348,7 @@ describe(Cartao.name, () => {
         expect(new Cartao('4111\u00a01111\u00a01111\u00a01111').validate().normalized).toBe(
             '4111111111111111',
         );
-        // U+0664 is ARABIC-INDIC DIGIT FOUR: removed, so 15 ones are left.
+        // U+0664 é ARABIC-INDIC DIGIT FOUR: é removido, então sobram 15 uns.
         expect(new Cartao('\u0664111111111111111').validate()).toEqual({
             valid: false,
             reason: 'known_invalid',
@@ -414,7 +417,7 @@ describe('Cartao.format()', () => {
     });
 });
 
-/** Makes Math.random() return each of `draws` in order. */
+/** Faz Math.random() devolver cada um de `draws`, em ordem. */
 function drawRandom(draws: number[]): ReturnType<typeof vi.spyOn> {
     const spy = vi.spyOn(Math, 'random');
     for (const r of draws) {
@@ -423,7 +426,7 @@ function drawRandom(draws: number[]): ReturnType<typeof vi.spyOn> {
     return spy;
 }
 
-/** A draw that floor(r * n) turns into `k` for a range of `n` values. */
+/** Um sorteio que floor(r * n) transforma em `k` numa faixa de `n` valores. */
 const pick = (k: number, n: number): number => (k + 0.5) / n;
 const digitDraws = (s: string): number[] => [...s].map((d) => pick(Number(d), 10));
 
@@ -475,7 +478,7 @@ describe('Cartao.generate()', () => {
     });
 
     it('builds the number from the random draws', () => {
-        // Prefix index 1 of visa ('48'), then 13 digits, then the check digit.
+        // Prefixo de índice 1 da visa ('48'), depois 13 dígitos e o dígito verificador.
         const spy = drawRandom([pick(1, 3), ...digitDraws('1234567890123')]);
         expect(Cartao.generate()).toBe(luhn('481234567890123'));
         expect(spy).toHaveBeenCalledTimes(14);

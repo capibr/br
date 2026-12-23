@@ -31,8 +31,8 @@ interface SpecFile {
 }
 
 /**
- * Walks up from `start` to the nearest `spec/<file>`. A fixed relative path breaks when the
- * tests run from a copy of the package, such as the Stryker sandbox under `.stryker-tmp/`.
+ * Sobe a partir de `start` até o `spec/<file>` mais próximo. Um caminho relativo fixo quebra
+ * quando os testes rodam de uma cópia do pacote, como a sandbox do Stryker em `.stryker-tmp/`.
  */
 function findSpec(start: string, file: string): string {
     let dir = start;
@@ -67,7 +67,7 @@ function run(c: SpecCase): unknown {
     }
 }
 
-describe('Parity: spec/dias-uteis.json, same answers in PHP and TypeScript', () => {
+describe('Parity: spec/dias-uteis.json, same answers in every language', () => {
     it('is the dias-uteis spec', () => {
         expect(spec.document).toBe('dias-uteis');
         expect(spec.cases.length).toBeGreaterThanOrEqual(30);

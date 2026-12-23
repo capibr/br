@@ -6,7 +6,7 @@ afterEach(() => {
     vi.restoreAllMocks();
 });
 
-/** Makes Math.random() draw `serial` from randomInt(1, 99999999) and `uf` from randomInt(1, 28). */
+/** Faz Math.random() sortear `serial` com randomInt(1, 99999999) e `uf` com randomInt(1, 28). */
 function draw(serial: number, uf: number): ReturnType<typeof vi.spyOn> {
     const spy = vi.spyOn(Math, 'random');
     spy.mockReturnValueOnce((serial - 1 + 0.5) / 99999999);
@@ -65,7 +65,7 @@ describe(TituloEleitor.name, () => {
     });
 
     it('rejects a state code outside 01-28 with unknown_uf', () => {
-        // Check digits right, state code 00, 29, 30, 35, 50, 90 or 99.
+        // Dígitos verificadores certos, código de UF 00, 29, 30, 35, 50, 90 ou 99.
         for (const titulo of [
             '123456780094',
             '000000009903',
@@ -190,7 +190,7 @@ describe(TituloEleitor.name, () => {
     });
 
     it('answers a 1 MB input in linear time, without backtracking', () => {
-        // Guards against a regular expression that backtracks: the run would take minutes.
+        // Protege contra uma expressão regular com retrocesso: a execução levaria minutos.
         const MB = 1024 * 1024;
         for (const value of ['1'.repeat(MB), 'a'.repeat(MB), '1 '.repeat(MB / 2)]) {
             const titulo = new TituloEleitor(value).denyList(['0']).allowList(['1']);

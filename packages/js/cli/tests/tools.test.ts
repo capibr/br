@@ -84,8 +84,8 @@ describe('dias-uteis', () => {
     });
 
     it('closes on the state holidays and the optional days off when asked', async () => {
-        // 2026-11-20 (Friday) is Consciência Negra, national since 2024; the Monday before
-        // Carnival (2026-02-16) is an optional day off.
+        // 2026-11-20 (sexta) é a Consciência Negra, nacional desde 2024; a segunda antes do
+        // Carnaval (2026-02-16) é ponto facultativo.
         expect((await cli(['du', 'somar', '2026-02-13', '1'])).out).toBe('2026-02-16\n');
         expect((await cli(['du', 'somar', '2026-02-13', '1', '--facultativos'])).out).toBe(
             `${addBusinessDays('2026-02-13', 1, { optional: true })}\n`,

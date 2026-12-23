@@ -17,17 +17,23 @@ import {
     type Uf,
 } from './types.js';
 
-/** What PHP's trim() removes: space, tab, line feed, carriage return, NUL and vertical tab. */
+/**
+ * O que o trim() do PHP remove: espaço, tabulação, quebra de linha, retorno de carro, NUL e
+ * tabulação vertical.
+ */
 const TRIMMED = new Set([' ', '\t', '\n', '\r', '\0', '\v']);
 
-/** When two entries fall on the same date, the lower rank wins: a holiday beats a day off. */
+/**
+ * Quando duas entradas caem na mesma data, vence a de menor posição: feriado vence ponto
+ * facultativo.
+ */
 const RANK: Readonly<Record<HolidayType, number>> = { national: 0, state: 1, optional: 2 };
 
 /**
- * Every holiday and federal optional day off (ponto facultativo) of `year`, sorted by date: the
- * national ones, plus the state ones of `options.uf` when given. One entry per date: when two
- * rules fall on the same day, a national holiday beats a state one, which beats an optional day
- * off; between two of the same type, the one listed first in the rules wins.
+ * Todos os feriados e pontos facultativos federais de `year`, em ordem de data: os nacionais
+ * e, quando `options.uf` é dado, os estaduais dessa UF. Uma entrada por data: quando duas
+ * regras caem no mesmo dia, o feriado nacional vence o estadual, que vence o ponto
+ * facultativo; entre dois do mesmo tipo, vence o que vem primeiro nas regras.
  */
 export function holidays(year: number, options: HolidaysOptions = {}): Holiday[] {
     assertYear(year);
@@ -43,7 +49,7 @@ export function holidays(year: number, options: HolidaysOptions = {}): Holiday[]
         const holiday = { date, name: rule.name, type: rule.type, uf: rule.uf, law: rule.law };
         found.push({ holiday, day, rank: RANK[rule.type] });
     }
-    // Array.prototype.sort is stable, so equal entries keep the order of the rules.
+    // Array.prototype.sort é estável, então entradas empatadas mantêm a ordem das regras.
     found.sort((a, b) => a.day - b.day || a.rank - b.rank);
     const result: Holiday[] = [];
     for (const { holiday } of found) {
@@ -55,8 +61,8 @@ export function holidays(year: number, options: HolidaysOptions = {}): Holiday[]
 }
 
 /**
- * True when `date` (a `yyyy-mm-dd` string or a `Date`, read as a calendar date) is a national
- * holiday, or a state holiday of `options.uf`. Optional days off count only with
+ * `true` quando `date` (uma string `yyyy-mm-dd` ou um `Date`, lido como data de calendário) é
+ * feriado nacional ou feriado estadual de `options.uf`. Os pontos facultativos só contam com
  * `options.optional`.
  */
 export function isHoliday(date: string | Date, options: HolidayOptions = {}): boolean {
@@ -68,8 +74,8 @@ export function isHoliday(date: string | Date, options: HolidayOptions = {}): bo
 }
 
 /**
- * The first holiday after `date` (the date itself is not included), with the same rules as
- * `isHoliday()`. Throws a RangeError when there is none up to the year 9999.
+ * O primeiro feriado depois de `date` (a própria data não entra), com as mesmas regras de
+ * `isHoliday()`. Lança RangeError quando não há nenhum até o ano 9999.
  */
 export function nextHoliday(date: string | Date, options: HolidayOptions = {}): Holiday {
     const day = parseDate(date);
@@ -96,9 +102,9 @@ function ruleDay(rule: Rule, year: number, easterDay: number): number {
 }
 
 /**
- * Reads a state code: surrounding whitespace (the characters PHP's trim() removes) and the case
- * of ASCII letters are ignored, so both languages accept the same input. `null` and `undefined`
- * mean no state.
+ * Lê a sigla de um estado: os espaços das pontas (os caracteres que o trim() do PHP remove) e
+ * a caixa das letras ASCII são ignorados, para que todas as linguagens aceitem a mesma
+ * entrada. `null` e `undefined` indicam nenhum estado.
  */
 function normalizeUf(value: unknown): Uf | null {
     if (value === undefined || value === null) {
@@ -116,7 +122,7 @@ function normalizeUf(value: unknown): Uf | null {
 }
 
 function trim(value: string): string {
-    // When the value is all whitespace, end ends below start and slice() returns ''.
+    // Quando o valor é só espaço em branco, end termina abaixo de start e slice() devolve ''.
     let start = 0;
     let end = value.length;
     while (TRIMMED.has(value.charAt(start))) {

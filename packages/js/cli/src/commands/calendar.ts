@@ -20,7 +20,7 @@ function holidayLine(holiday: Holiday): string {
     return `${holiday.date} ${weekday}  ${holiday.name} (${where})`;
 }
 
-/** Runs `feriados <ano>`: the holidays and optional days off of the year. */
+/** Roda `feriados <ano>`: os feriados e pontos facultativos do ano. */
 export function feriados(args: string[], io: Io): number {
     const { positionals, values } = parse(args, ['help', 'json', 'uf']);
     if (flag(values, 'help')) {
@@ -42,7 +42,7 @@ function businessOptions(values: Values): { uf: string | null; optional: boolean
     return { uf: state === undefined ? null : uf(state), optional: flag(values, 'facultativos') };
 }
 
-/** Runs `dias-uteis somar <data> <n>` and `dias-uteis contar <de> <ate>`. */
+/** Roda `dias-uteis somar <data> <n>` e `dias-uteis contar <de> <ate>`. */
 export function diasUteis(args: string[], io: Io): number {
     const { positionals, values } = parse(args, ['help', 'json', 'uf', 'facultativos']);
     if (flag(values, 'help')) {

@@ -35,8 +35,8 @@ interface Spec {
 }
 
 /**
- * Walks up from `start` to the nearest `spec/<file>`. A fixed relative path breaks when the
- * tests run from a copy of the package, such as the Stryker sandbox under `.stryker-tmp/`.
+ * Sobe a partir de `start` até o `spec/<file>` mais próximo. Um caminho relativo fixo quebra
+ * quando os testes rodam de uma cópia do pacote, como a sandbox do Stryker em `.stryker-tmp/`.
  */
 function findSpec(start: string, file: string): string {
     let dir = start;
@@ -63,7 +63,9 @@ const generators: Record<Fn, (options: Options) => unknown> = {
     cartao: (options) => cartao(options),
 };
 
-/** The error kind the spec names: a reason code, or invalid_argument for a RangeError. */
+/**
+ * O tipo de erro que o spec indica: um código de motivo, ou invalid_argument para um RangeError.
+ */
 function errorOf(call: Call): string {
     try {
         generators[call.function](call.options);
@@ -79,7 +81,7 @@ function errorOf(call: Call): string {
     return 'no error';
 }
 
-describe('Parity: spec/gerador.json, same answers in PHP and TypeScript', () => {
+describe('Parity: spec/gerador.json, same answers in every language', () => {
     it('is the gerador spec', () => {
         expect(spec.document).toBe('gerador');
         expect(spec.cases.length).toBeGreaterThan(0);

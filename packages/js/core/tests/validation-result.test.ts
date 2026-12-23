@@ -42,7 +42,7 @@ describe(documentMeta.name, () => {
         expect(meta.isAlphanumeric).toBe(false);
     });
 
-    it('always has the same keys, in the same order as the PHP DocumentMeta', () => {
+    it('always has the same keys, in the same order as the DocumentMeta of the other languages', () => {
         expect(Object.keys(documentMeta({ uf: 'MT' }))).toEqual([
             'uf',
             'type',

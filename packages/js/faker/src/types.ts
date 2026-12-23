@@ -3,77 +3,82 @@ import type { EmpresaOptions, PessoaOptions, VeiculoOptions } from '@capibr/gera
 import type { PixKeyType } from '@capibr/pix';
 import type { TelefoneType } from '@capibr/telefone';
 
-/** The `formatted` option of the documents that have a mask. */
+/** A opção `formatted` dos documentos que têm máscara. */
 export interface FormattedOptions {
-    /** When true, the value comes masked (`123.456.789-09`); unmasked by default. */
+    /** Quando `true`, o valor vem com máscara (`123.456.789-09`); sem máscara por padrão. */
     readonly formatted?: boolean;
 }
 
-/** Options of {@link CapibrFaker.cnpj}. */
+/** Opções de {@link CapibrFaker.cnpj}. */
 export interface CnpjOptions extends FormattedOptions {
-    /** When true, the CNPJ is alphanumeric (the format the Receita Federal issues from 2026). */
+    /**
+     * Quando `true`, o CNPJ é alfanumérico (o formato que a Receita Federal emite a partir de
+     * 2026).
+     */
     readonly alphanumeric?: boolean;
 }
 
-/** Options of {@link CapibrFaker.ie}. */
+/** Opções de {@link CapibrFaker.ie}. */
 export interface IeOptions {
-    /** State whose rule the IE follows (UF, any case, or IBGE code); drawn when left out. */
+    /**
+     * Estado cuja regra a IE segue (UF em qualquer caixa, ou código IBGE); sorteado quando omitido.
+     */
     readonly uf?: string | number;
 }
 
-/** Options of {@link CapibrFaker.placa}. */
+/** Opções de {@link CapibrFaker.placa}. */
 export interface PlacaOptions extends FormattedOptions {
-    /** When true, the plate uses the old layout (ABC1234) instead of Mercosul (ABC1D23). */
+    /** Quando `true`, a placa usa o layout antigo (ABC1234) em vez do Mercosul (ABC1D23). */
     readonly old?: boolean;
 }
 
-/** Options of {@link CapibrFaker.telefone}. */
+/** Opções de {@link CapibrFaker.telefone}. */
 export interface TelefoneOptions extends FormattedOptions {
-    /** Kind of number, `mobile` by default. */
+    /** Tipo de número, `mobile` por padrão. */
     readonly type?: TelefoneType;
-    /** Area code, for the kinds that have one; drawn when left out. */
+    /** Código de área, nos tipos que têm um; sorteado quando omitido. */
     readonly ddd?: string | number | null;
 }
 
-/** Options of {@link CapibrFaker.boleto}. */
+/** Opções de {@link CapibrFaker.boleto}. */
 export interface BoletoOptions extends FormattedOptions {
-    /** Boleto family, `bancario` by default. */
+    /** Família do boleto, `bancario` por padrão. */
     readonly type?: BoletoType;
 }
 
-/** Options of {@link CapibrFaker.pixKey}. */
+/** Opções de {@link CapibrFaker.pixKey}. */
 export interface PixKeyOptions {
-    /** Kind of key, a random key (`evp`) by default. */
+    /** Tipo de chave, chave aleatória (`evp`) por padrão. */
     readonly type?: PixKeyType;
 }
 
-/** Options of {@link CapibrFaker.chaveNfe}. */
+/** Opções de {@link CapibrFaker.chaveNfe}. */
 export interface ChaveNfeOptions extends FormattedOptions {
-    /** Fiscal document model (`55` NF-e, `65` NFC-e and the others), `55` by default. */
+    /** Modelo do documento fiscal (`55` NF-e, `65` NFC-e e os demais), `55` por padrão. */
     readonly model?: string;
-    /** When true, the issuer is an alphanumeric CNPJ. */
+    /** Quando `true`, o emitente é um CNPJ alfanumérico. */
     readonly alphanumeric?: boolean;
 }
 
-/** Options of {@link CapibrFaker.contaBancaria}. */
+/** Opções de {@link CapibrFaker.contaBancaria}. */
 export interface ContaBancariaOptions extends FormattedOptions {
-    /** COMPE code of a supported bank (`'001'`, `341`); drawn among them when left out. */
+    /** Código COMPE de um banco suportado (`'001'`, `341`); sorteado entre eles quando omitido. */
     readonly bank?: string | number;
 }
 
-/** An agency and an account of a bank, as {@link CapibrFaker.contaBancaria} gives them. */
+/** Uma agência e uma conta de um banco, como {@link CapibrFaker.contaBancaria} as devolve. */
 export interface ContaBancariaTeste {
-    /** The bank's three-digit COMPE code. */
+    /** O código COMPE de três dígitos do banco. */
     readonly bank: string;
     readonly agencia: string;
     readonly conta: string;
 }
 
-/** Options of {@link CapibrFaker.pessoa}: those of `pessoa()` of `@capibr/gerador`, but `seed`. */
+/** Opções de {@link CapibrFaker.pessoa}: as de `pessoa()` de `@capibr/gerador`, menos `seed`. */
 export type FakerPessoaOptions = Omit<PessoaOptions, 'seed'>;
 
-/** Options of {@link CapibrFaker.empresa}: those of `empresa()` of `@capibr/gerador`, but `seed`. */
+/** Opções de {@link CapibrFaker.empresa}: as de `empresa()` de `@capibr/gerador`, menos `seed`. */
 export type FakerEmpresaOptions = Omit<EmpresaOptions, 'seed'>;
 
-/** Options of {@link CapibrFaker.veiculo}: those of `veiculo()` of `@capibr/gerador`, but `seed`. */
+/** Opções de {@link CapibrFaker.veiculo}: as de `veiculo()` de `@capibr/gerador`, menos `seed`. */
 export type FakerVeiculoOptions = Omit<VeiculoOptions, 'seed'>;

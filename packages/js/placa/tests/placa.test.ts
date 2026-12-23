@@ -7,8 +7,8 @@ afterEach(() => {
 });
 
 /**
- * Makes Math.random() return, in order, the values that draw each character of `plate`:
- * a letter from A-Z (26 options) or a digit from 0-9 (10 options).
+ * Faz Math.random() devolver, em ordem, os valores que sorteiam cada caractere de `plate`:
+ * uma letra de A-Z (26 opções) ou um dígito de 0-9 (10 opções).
  */
 function draw(plate: string): ReturnType<typeof vi.spyOn> {
     const spy = vi.spyOn(Math, 'random');
@@ -23,7 +23,7 @@ const MERCOSUL = documentMeta({ pattern: 'mercosul' });
 const OLD = documentMeta({ pattern: 'old' });
 
 describe(Placa.name, () => {
-    // Ported from identum's PlateMercosulValidation tests.
+    // Portados dos testes PlateMercosulValidation do identum.
     it('validates Mercosul plate masked and unmasked', () => {
         expect(new Placa('BRA1A23').isValid()).toBe(true);
         expect(new Placa('bra-1a23').isValid()).toBe(true);
@@ -31,7 +31,7 @@ describe(Placa.name, () => {
     });
 
     it('rejects wrong formats and lengths', () => {
-        // identum rejected 'ABC-1234', which is the old layout, valid since the old-plate commit.
+        // O identum rejeitava 'ABC-1234', o layout antigo, que a Capibr passou a aceitar.
         expect(new Placa('ABC-1234').isValid()).toBe(true);
         expect(new Placa('AB1CD23').isValid()).toBe(false);
         expect(new Placa('ABCD123').isValid()).toBe(false);
@@ -63,7 +63,7 @@ describe(Placa.name, () => {
     it('distinguishes wrong_length from invalid_format', () => {
         expect(new Placa('BRA1A2').validate().reason).toBe('wrong_length');
         expect(new Placa('BRA1A234').validate().reason).toBe('wrong_length');
-        // identum answered invalid_format for 'ABC1234', the old layout.
+        // O identum respondia invalid_format para 'ABC1234', o layout antigo.
         expect(new Placa('ABC1234').validate().reason).toBeNull();
         expect(new Placa('ABCD234').validate().reason).toBe('invalid_format');
         expect(new Placa('1234567').validate().reason).toBe('invalid_format');
@@ -82,7 +82,7 @@ describe(Placa.name, () => {
         expect(new Placa('\tBRA1A23\n').strip()).toBe('BRA1A23');
     });
 
-    // Capibr tests.
+    // Testes da Capibr.
     it('checks every position of the Mercosul layout', () => {
         expect(new Placa('1RA1A23').validate().reason).toBe('invalid_format');
         expect(new Placa('B1A1A23').validate().reason).toBe('invalid_format');
@@ -132,7 +132,7 @@ describe(Placa.name, () => {
     });
 
     it('removes non-ASCII characters instead of uppercasing them, as PHP does', () => {
-        // 'ß'.toUpperCase() is 'SS' in JavaScript; PHP's strtoupper() leaves it alone.
+        // Em JavaScript 'ß'.toUpperCase() é 'SS'; o strtoupper() do PHP não mexe nele.
         expect(new Placa('ßB1C23').strip()).toBe('B1C23');
         expect(new Placa('ßB1C23').validate().reason).toBe('wrong_length');
         expect(new Placa('ıBC1D23').strip()).toBe('BC1D23');

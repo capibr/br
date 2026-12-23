@@ -1,11 +1,10 @@
 /**
- * `national`: a national holiday (feriado nacional); `state`: a state holiday (feriado
- * estadual); `optional`: a federal optional day off (ponto facultativo), which is not a
- * holiday.
+ * `national`: feriado nacional; `state`: feriado estadual; `optional`: ponto facultativo
+ * federal, que não é feriado.
  */
 export type HolidayType = 'national' | 'state' | 'optional';
 
-/** The 26 states and the Federal District, in alphabetical order. */
+/** Os 26 estados e o Distrito Federal, em ordem alfabética. */
 export const UFS = [
     'AC',
     'AL',
@@ -38,31 +37,31 @@ export const UFS = [
 
 export type Uf = (typeof UFS)[number];
 
-/** A holiday or optional day off on one calendar date. */
+/** Um feriado ou ponto facultativo numa data do calendário. */
 export interface Holiday {
-    /** The calendar date, `yyyy-mm-dd`. */
+    /** A data do calendário, `yyyy-mm-dd`. */
     readonly date: string;
     readonly name: string;
     readonly type: HolidayType;
-    /** The state of a state holiday; `null` for the national ones. */
+    /** O estado de um feriado estadual; `null` nos nacionais. */
     readonly uf: Uf | null;
-    /** The legal basis, as the official source names it. */
+    /** A base legal, como a fonte oficial a nomeia. */
     readonly law: string;
 }
 
-/** Options of `holidays()`. */
+/** Opções de `holidays()`. */
 export interface HolidaysOptions {
-    /** Adds the holidays of this state (case and surrounding spaces are ignored). */
+    /** Inclui os feriados deste estado (caixa e espaços das pontas são ignorados). */
     readonly uf?: string | null;
 }
 
-/** Options of `isHoliday()` and `nextHoliday()`. */
+/** Opções de `isHoliday()` e `nextHoliday()`. */
 export interface HolidayOptions extends HolidaysOptions {
-    /** Also counts the federal optional days off (pontos facultativos). Default `false`. */
+    /** Também conta os pontos facultativos federais. Padrão `false`. */
     readonly optional?: boolean;
 }
 
-/** A calendar date split into its parts. */
+/** Uma data de calendário separada em partes. */
 export interface CalendarDate {
     readonly year: number;
     readonly month: number;
