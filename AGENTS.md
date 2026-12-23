@@ -1,8 +1,8 @@
 # Agent rules for this repository
 
 `capibr/br` holds the Capibr packages for Brazilian documents, one package per document plus a
-shared base, each in TypeScript and PHP with the same API, and in Python for `core`, `cpf` and
-`cnpj` so far (the other packages are planned in Python, and all of them in Java). Today: `core` (the base), `cpf`,
+shared base, each in TypeScript and PHP with the same API, and in Python and Java for `core`,
+`cpf` and `cnpj` so far (the other packages are planned in both). Today: `core` (the base), `cpf`,
 `cnpj` (numeric and alphanumeric CNPJ), `pix` (PIX keys, built on `cpf` and `cnpj`), `ie`
 (Inscrição Estadual of the 27 states), `cnh` (driver's license number), `renavam` (vehicle
 registry), `placa` (vehicle plates, Mercosul and old layout), `pis` (PIS/PASEP/NIT), `cns`
@@ -23,6 +23,10 @@ workspaces of the root `package.json`; PHP packages live in `packages/php/<name>
 Python packages live in `packages/python/<name>` (distribution `capibr-<name>`, import package
 `capibr.<name>` under the `capibr` namespace package, Python 3.10+, src layout), each with its own
 `pyproject.toml` (hatchling).
+Java packages live in `packages/java/<name>` (Maven `io.github.capibr:capibr-<name>`, Java package
+and JPMS module `io.github.capibr.<name>`, Java 17+), modules of one Maven build whose parent,
+`packages/java/pom.xml` (`capibr-java-parent`, never published), holds the plugins and the gates;
+the flatten plugin writes each published POM without the parent.
 Each rule below names where the repository enforces it; "(no check)" means nothing but review
 enforces it.
 
@@ -47,6 +51,12 @@ enforces it.
   (100% line and branch coverage, `fail_under` in `pyproject.toml`), `mypy` (strict),
   `ruff check .`, `ruff format --check .`, `python -m pytest tests/test_parity.py` and
   `bash ../scripts/mutation.sh` (mutmut; fails unless every mutant is killed).
+- Java, from `packages/java` (JDK 17+ and Maven 3.9; JDK 21+ also runs Error Prone and the
+  google-java-format check): `mvn -pl <name> -am install` (JUnit, JaCoCo at 100% of lines,
+  branches and methods in `verify`; `-am` builds `core` first), `mvn spotless:apply` (fixes the
+  formatting), `mvn -pl <name> test -Dtest=ParityTest -Djacoco.skip=true` and
+  `mvn -pl <name> org.pitest:pitest-maven:mutationCoverage` (PIT; fails unless every mutant is
+  killed). `mvn install` alone runs every package.
 - Formatting, from the repo root: `npm run format:check` (use `npm run format` to fix).
 - Before you commit a change, run the gates of the packages you touched; a change to `core`
   also runs the gates of every package that depends on it. Gates in the order CI runs them:
@@ -56,24 +66,27 @@ enforces it.
 
 1. **Every language keeps the same behavior.** A behavior change in `packages/js/<name>/src` is
    made in `packages/php/<name>/src` in the same pull request, and in
-   `packages/python/<name>/src` when the package exists in Python. The shared ground truth is
+   `packages/python/<name>/src` and `packages/java/<name>/src` when the package exists in Python
+   and Java. The shared ground truth is
    `spec/` at the repository root: `spec/<name>.json` holds a document's cases (read by
-   `packages/js/<name>/tests/parity.test.ts`, `packages/php/<name>/tests/Unit/ParityTest.php` and
-   `packages/python/<name>/tests/test_parity.py`) and `spec/schema/reasons.json` holds the
+   `packages/js/<name>/tests/parity.test.ts`, `packages/php/<name>/tests/Unit/ParityTest.php`,
+   `packages/python/<name>/tests/test_parity.py` and
+   `packages/java/<name>/src/test/java/io/github/capibr/<name>/ParityTest.java`) and `spec/schema/reasons.json` holds the
    reason codes and their order (read by every `core` parity test). Each case gives `input` and `valid`, plus `reason`, `normalized`, `formatted`
    and `meta` (a `meta` field left out is expected to be `null`), as described in
    `spec/schema/document.schema.json`. A package whose API goes beyond `validate()` (`boleto`,
    `pix-copia-e-cola`, `chave-nfe`, `feriados`, `dias-uteis`, `extenso`, `ddd`, `telefone`, `rg`,
    `conta-bancaria`, `gerador`) describes its file in its own `spec/schema/<name>.schema.json`,
    named by the file's `$schema`. A new case goes into `spec/`, not into one language's tests.
-   Check: `npm run test:parity`, `composer test:parity` and `python -m pytest tests/test_parity.py`,
-   all in CI.
+   Check: `npm run test:parity`, `composer test:parity`, `python -m pytest tests/test_parity.py`
+   and `mvn -pl <name> test -Dtest=ParityTest`, all in CI.
 2. **Coverage is 100% everywhere.** JS (`vitest.config.ts` in each package): lines, branches,
    functions and statements 100. PHP: `--min=100` with pcov. Python: `fail_under = 100` with
-   `branch = true` (`[tool.coverage]` in each `pyproject.toml`). Do not lower a threshold or exclude
+   `branch = true` (`[tool.coverage]` in each `pyproject.toml`). Java: JaCoCo `check` at 1.00 for
+   lines, branches and methods (`packages/java/pom.xml`). Do not lower a threshold or exclude
    a file to get green; write the code so every branch is reachable instead. Check:
-   `npm run test:coverage`, `vendor/bin/pest --coverage --min=100` and `python -m pytest --cov`
-   (CI).
+   `npm run test:coverage`, `vendor/bin/pest --coverage --min=100`, `python -m pytest --cov` and
+   `mvn install` (CI).
 3. **Mutation floors.** JS Stryker breaks at 90 (`thresholds.break` in each
    `stryker.config.json`; every package scores 100 today, keep it there). PHP `minMsi` and
    `minCoveredMsi` are 100 (`infection.json5` and `scripts/mutation.sh`), and nothing under
@@ -81,8 +94,11 @@ enforces it.
    TypeScript 7 has no JS API for Stryker's tsconfig rewriting, so the rewrite is skipped.
    Python: mutmut through `packages/python/scripts/mutation.sh`, which fails unless every
    mutant is killed (mutmut 3 mutates function bodies only, so module-level constants are pinned
-   by tests). Check: `npm run test:mutation`, `composer test:mutation` and
-   `bash ../scripts/mutation.sh` (CI, Node 24, PHP 8.4 and Python 3.13).
+   by tests). Java: PIT with the `STRONGER` mutators and `mutationThreshold` 100
+   (`packages/java/pom.xml`; a mutant that times out counts as killed, as PIT reports it).
+   Check: `npm run test:mutation`, `composer test:mutation`, `bash ../scripts/mutation.sh` and
+   `mvn -pl <name> org.pitest:pitest-maven:mutationCoverage` (CI, Node 24, PHP 8.4, Python 3.13
+   and Java 21).
 4. **JS types and lint.** `strict`, `noImplicitAny`, `noImplicitReturns`,
    `exactOptionalPropertyTypes` (each package `tsconfig.json`); ESLint from the root
    `eslint.config.js`. Check: `npm run typecheck` and `npm run lint` (CI, Node 24).
@@ -99,7 +115,7 @@ enforces it.
    scope from the `commitlint.config.js` list: every package name (`core`, `cpf`, `cnpj`, `pix`,
    `ie`, `cnh`, `renavam`, `placa`, `pis`, `cns`, `titulo-eleitor`, `certidao`, `cartao`, `cep`,
    `boleto`, `pix-copia-e-cola`, `chave-nfe`, `feriados`, `dias-uteis`, `extenso`, `ddd`,
-   `telefone`, `rg`, `conta-bancaria`, `gerador`) plus `js`, `php`, `python`, `ci`, `deps`, `docs` and `spec` (a scope outside the list is an error, a
+   `telefone`, `rg`, `conta-bancaria`, `gerador`) plus `js`, `php`, `python`, `java`, `ci`, `deps`, `docs` and `spec` (a scope outside the list is an error, a
    missing scope is a warning). Merges are squash-only, so the pull request title becomes the
    commit on `main`. Check: `.github/workflows/commitlint.yml`
    on the PR title (bot PRs are skipped). There are no git hooks in this repository.
@@ -145,6 +161,25 @@ enforces it.
     `strip` and `generate`, with snake_case names (`allow_list`, `validate_or_fail`,
     `ReasonCode.BAD_CHECK_DIGIT`) and keyword-only boolean options (`generate(formatted=True)`).
     Check: `mypy`, `ruff check .` and `ruff format --check .` (CI, Python 3.13).
+14. **Java.** `release 17` (CI runs 17, 21 and 25), `-Xlint:all -Werror`, Error Prone with every
+    warning an error and google-java-format in AOSP style (4 spaces, 100 columns) through
+    Spotless, both on JDK 21+ only (the `static-analysis` profile; their current releases need
+    JDK 21 to run). A document package depends on `capibr-core` with the range `[0.1.0,0.2)` only
+    (plus the same siblings as in rule 9); test tools (JUnit, Gson for the parity tests) stay in
+    `test` scope and every plugin version is pinned in the parent POM. A Java port gets
+    `packages/java/<name>` with a `module-info.java`, a `<module>` in `packages/java/pom.xml`, a
+    line in the Java CI matrix and a `java-<name>` component (release type `simple`, the POM
+    version in `extra-files`) in `release-please-config.json` and
+    `.release-please-manifest.json`. Its class mirrors the TypeScript API in camelCase, with the
+    helpers as static methods (`Cpf.validate(v)`, `isValid`, `format`, `strip`,
+    `generate(boolean formatted)`), list methods that return the class itself, `null` as the
+    value that is not a string (`invalid_format`), `ReasonCode.BAD_CHECK_DIGIT` with `code()`
+    giving the spec string, records for `ValidationResult` and `DocumentMeta` (`toMap()` gives
+    the TypeScript keys) and the draws of `RandomSource.randomInt` in the TypeScript order. Two
+    positional booleans become named methods (`Cnpj.generateAlphanumeric(formatted)`). As in
+    Python, digits and letters are ASCII only (no `Character.isDigit`, no `toUpperCase()`),
+    masks use `Matcher.matches()` (a `$` would accept a trailing line break) and byte counts are
+    UTF-8 with a lone surrogate counted as 3. Check: `mvn install` on JDK 21 (CI).
 
 ## Never
 
@@ -214,18 +249,26 @@ enforces it.
   `packages/python/cpf/src/capibr/cpf`: `_cpf.py` (class `Cpf`) and `__init__.py` (the module
   functions); `cnpj` follows the same layout. `packages/python/scripts/mutation.sh` is the
   shared mutation gate.
-- `.github/workflows/`: `ci.yml` (format, JS, PHP and Python matrices per package), `commitlint.yml`,
+- `packages/java/core/src/main/java/io/github/capibr/core`: `ReasonCode`, `ValidationResult`,
+  `DocumentMeta` (with its `Builder`), `ValidatableDocument`, `AbstractValidatableDocument`,
+  `ValidationException` and `RandomSource` (`randomInt`, `randomDigits`, `useSource`,
+  `withSource`, `fromUnitInterval`). `packages/java/cpf/src/main/java/io/github/capibr/cpf/Cpf.java`
+  holds the class and its static helpers; `cnpj` follows the same layout. Tests sit in
+  `src/test/java` of each package, each with a `SpecFiles` helper that finds `spec/`.
+- `.github/workflows/`: `ci.yml` (format, JS, PHP, Python and Java matrices per package), `commitlint.yml`,
   `release.yml` (Release Please, then npm trusted publishing through OIDC: no `NPM_TOKEN`; PyPI
-  trusted publishing too, off until the repository variable `PYPI_PUBLISH` is `true`),
+  trusted publishing too, off until the repository variable `PYPI_PUBLISH` is `true`; Maven
+  Central through the Central Portal with GPG signing, off until `MAVEN_PUBLISH` is `true`),
   `codeql.yml` and `scorecard.yml` (informational, not required checks). Every action is pinned
   to a full commit SHA with its version in a comment; keep it that way.
 - Releases: `release-please-config.json` and `.release-please-manifest.json` at the root, one
   release pull request per package. Tags: `<name>-v*` for a JS package, `php-<name>-v*` for
-  a PHP one and `py-<name>-v*` for a Python one (`cpf-v*`, `php-cpf-v*`, `py-cpf-v*`), one entry
+  a PHP one, `py-<name>-v*` for a Python one and `java-<name>-v*` for a Java one (`cpf-v*`,
+  `php-cpf-v*`, `py-cpf-v*`, `java-cpf-v*`), one entry
   per package and language in `release-please-config.json`.
   Before 1.0 a breaking change bumps the minor and `feat`/`fix` bump the patch, so the `^0.1`
   ranges between packages keep resolving. The steps the maintainer does by hand (first npm
-  publish, npm trusted publisher, Packagist) are in `CONTRIBUTING.md`, section "Publicação".
+  publish, npm trusted publisher, PyPI, Maven Central, Packagist) are in `CONTRIBUTING.md`, section "Publicação".
 - `.github/`: issue forms, pull request template, `dependabot.yml`, `CODEOWNERS`,
   `FUNDING.yml`.
 

@@ -54,6 +54,8 @@ body:
           options:
               - TypeScript / JavaScript (npm)
               - PHP (Composer)
+              - Python (pip)
+              - Java (Maven)
       validations:
           required: true
 
@@ -90,5 +92,5 @@ body:
       id: ambiente
       attributes:
           label: Ambiente
-          description: Versão do Node.js ou do PHP e sistema operacional.
-          placeholder: Node 24.1 no Linux, PHP 8.4 no macOS
+          description: Versão do Node.js, do PHP, do Python ou do Java e sistema operacional.
+          placeholder: Node 24.1 no Linux, PHP 8.4 no macOS, Java 21 no Windows
