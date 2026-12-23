@@ -32,8 +32,8 @@ function ieSpecPath(string $start, string $file): string
 }
 
 /**
- * validate() as the spec reads it: an unknown state throws InvalidStateRuleException from
- * the constructor, and its reason and normalized value stand in for the result.
+ * validate() como o spec o lê: um estado desconhecido lança InvalidStateRuleException no
+ * construtor, e o motivo e o valor normalizado dela fazem as vezes do resultado.
  */
 function ieOutcome(string $input, string $state): ValidationResult
 {
