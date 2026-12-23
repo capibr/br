@@ -335,15 +335,14 @@ O CPF é o modelo. Para um documento `<doc>`:
    `validate`, `format`, `strip` e `generate`.
 3. **PHP**: copie `packages/php/cpf` para `packages/php/<doc>`, com a classe e os atalhos
    estáticos `validateValue`, `isValidValue`, `formatValue`, `stripValue` e `generate`.
-4. **Python** (quando o documento já tiver a versão em Python): copie `packages/python/cpf` para
-   `packages/python/<doc>`, troque o nome em `pyproject.toml` (`capibr-<doc>`) e a pasta
-   `src/capibr/<doc>`, com a classe e as funções `is_valid`, `validate`, `format`, `strip` e
-   `generate`.
-5. **Java** (quando o documento já tiver a versão em Java): copie `packages/java/cpf` para
-   `packages/java/<doc>`, troque o `artifactId` (`capibr-<doc>`), o pacote e o módulo
-   (`io.github.capibr.<doc>`, sem hífen: `titulo-eleitor` vira `tituloeleitor`) e acrescente o
-   módulo no `packages/java/pom.xml`, com a classe e os métodos estáticos `validate`, `isValid`,
+4. **Python**: copie `packages/python/cpf` para `packages/python/<doc>`, troque o nome em
+   `pyproject.toml` (`capibr-<doc>`) e a pasta `src/capibr/<doc>` (com `_` no lugar do hífen:
+   `titulo-eleitor` vira `titulo_eleitor`), com a classe e as funções `is_valid`, `validate`,
    `format`, `strip` e `generate`.
+5. **Java**: copie `packages/java/cpf` para `packages/java/<doc>`, troque o `artifactId`
+   (`capibr-<doc>`), o pacote e o módulo (`io.github.capibr.<doc>`, sem hífen: `titulo-eleitor`
+   vira `tituloeleitor`) e acrescente o módulo no `packages/java/pom.xml`, com a classe e os
+   métodos estáticos `validate`, `isValid`, `format`, `strip` e `generate`.
 6. **Testes**: o teste de paridade lê a spec; os testes de unidade cobrem o resto até 100% de
    cobertura e de mutação.
 7. **Repositório**: o pacote entra no `release-please-config.json` e no
