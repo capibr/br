@@ -41,7 +41,7 @@ function findSpec(start: string, file: string): string {
 const here = dirname(fileURLToPath(import.meta.url));
 const spec = JSON.parse(readFileSync(findSpec(here, 'pis.json'), 'utf-8')) as SpecFile;
 
-describe('Parity: spec/pis.json, same answers in PHP and TypeScript', () => {
+describe('Parity: spec/pis.json, same answers in every language', () => {
     it('is the PIS spec', () => {
         expect(spec.document).toBe('pis');
         expect(spec.cases.length).toBeGreaterThan(0);

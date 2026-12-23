@@ -50,7 +50,7 @@ function run(c: SpecCase): string {
     }
 }
 
-describe('Parity: spec/extenso.json, same answers in PHP and TypeScript', () => {
+describe('Parity: spec/extenso.json, same answers in every language', () => {
     it('is the extenso spec', () => {
         expect(spec.document).toBe('extenso');
         expect(spec.cases.length).toBeGreaterThanOrEqual(30);

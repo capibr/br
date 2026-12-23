@@ -41,7 +41,7 @@ function findSpec(start: string, file: string): string {
 const here = dirname(fileURLToPath(import.meta.url));
 const spec = JSON.parse(readFileSync(findSpec(here, 'cep.json'), 'utf-8')) as SpecFile;
 
-describe('Parity: spec/cep.json, same answers in PHP and TypeScript', () => {
+describe('Parity: spec/cep.json, same answers in every language', () => {
     it('is the CEP spec', () => {
         expect(spec.document).toBe('cep');
         expect(spec.cases.length).toBeGreaterThan(0);

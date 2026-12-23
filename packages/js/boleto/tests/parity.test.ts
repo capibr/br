@@ -43,7 +43,7 @@ function findSpec(start: string, file: string): string {
 const here = dirname(fileURLToPath(import.meta.url));
 const spec = JSON.parse(readFileSync(findSpec(here, 'boleto.json'), 'utf-8')) as SpecFile;
 
-describe('Parity: spec/boleto.json, same answers in PHP and TypeScript', () => {
+describe('Parity: spec/boleto.json, same answers in every language', () => {
     it('is the boleto spec', () => {
         expect(spec.document).toBe('boleto');
         expect(spec.cases.length).toBeGreaterThan(0);

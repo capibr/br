@@ -81,7 +81,7 @@ function errorOf(call: Call): string {
     return 'no error';
 }
 
-describe('Parity: spec/gerador.json, same answers in PHP and TypeScript', () => {
+describe('Parity: spec/gerador.json, same answers in every language', () => {
     it('is the gerador spec', () => {
         expect(spec.document).toBe('gerador');
         expect(spec.cases.length).toBeGreaterThan(0);

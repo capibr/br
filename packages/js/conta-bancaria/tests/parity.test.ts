@@ -41,7 +41,7 @@ const spec = JSON.parse(readFileSync(findSpec(here, 'conta-bancaria.json'), 'utf
     cases: SpecCase[];
 };
 
-describe('Parity: spec/conta-bancaria.json, same answers in PHP and TypeScript', () => {
+describe('Parity: spec/conta-bancaria.json, same answers in every language', () => {
     it('is the conta-bancaria spec', () => {
         expect(spec.document).toBe('conta-bancaria');
         expect(spec.cases.length).toBeGreaterThan(0);

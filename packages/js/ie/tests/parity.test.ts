@@ -65,7 +65,7 @@ function outcome(input: string, state: string) {
 const here = dirname(fileURLToPath(import.meta.url));
 const spec = JSON.parse(readFileSync(findSpec(here, 'ie.json'), 'utf-8')) as SpecFile;
 
-describe('Parity: spec/ie.json, same answers in PHP and TypeScript', () => {
+describe('Parity: spec/ie.json, same answers in every language', () => {
     it('is the IE spec', () => {
         expect(spec.document).toBe('ie');
         expect(spec.cases.length).toBeGreaterThan(0);

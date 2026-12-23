@@ -63,7 +63,7 @@ function run(c: SpecCase): unknown {
     }
 }
 
-describe('Parity: spec/feriados.json, same answers in PHP and TypeScript', () => {
+describe('Parity: spec/feriados.json, same answers in every language', () => {
     it('is the feriados spec', () => {
         expect(spec.document).toBe('feriados');
         expect(spec.cases.length).toBeGreaterThanOrEqual(30);

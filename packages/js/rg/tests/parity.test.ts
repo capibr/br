@@ -42,7 +42,7 @@ const spec = JSON.parse(readFileSync(findSpec(here, 'rg.json'), 'utf-8')) as {
     cases: SpecCase[];
 };
 
-describe('Parity: spec/rg.json, same answers in PHP and TypeScript', () => {
+describe('Parity: spec/rg.json, same answers in every language', () => {
     it('is the RG spec', () => {
         expect(spec.document).toBe('rg');
         expect(spec.cases.length).toBeGreaterThan(0);

@@ -41,7 +41,7 @@ function findSpec(start: string, file: string): string {
 const here = dirname(fileURLToPath(import.meta.url));
 const spec = JSON.parse(readFileSync(findSpec(here, 'renavam.json'), 'utf-8')) as SpecFile;
 
-describe('Parity: spec/renavam.json, same answers in PHP and TypeScript', () => {
+describe('Parity: spec/renavam.json, same answers in every language', () => {
     it('is the RENAVAM spec', () => {
         expect(spec.document).toBe('renavam');
         expect(spec.cases.length).toBeGreaterThan(0);

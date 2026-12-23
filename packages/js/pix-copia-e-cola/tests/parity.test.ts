@@ -50,7 +50,7 @@ function findSpec(start: string, file: string): string {
 const here = dirname(fileURLToPath(import.meta.url));
 const spec = JSON.parse(readFileSync(findSpec(here, 'pix-copia-e-cola.json'), 'utf-8')) as SpecFile;
 
-describe('Parity: spec/pix-copia-e-cola.json, same answers in PHP and TypeScript', () => {
+describe('Parity: spec/pix-copia-e-cola.json, same answers in every language', () => {
     it('is the PIX copia e cola spec', () => {
         expect(spec.document).toBe('pix-copia-e-cola');
         expect(spec.cases.length).toBeGreaterThan(0);

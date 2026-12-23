@@ -43,7 +43,7 @@ function findSpec(start: string, file: string): string {
 const here = dirname(fileURLToPath(import.meta.url));
 const spec = JSON.parse(readFileSync(findSpec(here, 'chave-nfe.json'), 'utf-8')) as SpecFile;
 
-describe('Parity: spec/chave-nfe.json, same answers in PHP and TypeScript', () => {
+describe('Parity: spec/chave-nfe.json, same answers in every language', () => {
     it('is the access key spec', () => {
         expect(spec.document).toBe('chave-nfe');
         expect(spec.cases.length).toBeGreaterThan(0);

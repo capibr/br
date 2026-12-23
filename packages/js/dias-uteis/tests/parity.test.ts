@@ -67,7 +67,7 @@ function run(c: SpecCase): unknown {
     }
 }
 
-describe('Parity: spec/dias-uteis.json, same answers in PHP and TypeScript', () => {
+describe('Parity: spec/dias-uteis.json, same answers in every language', () => {
     it('is the dias-uteis spec', () => {
         expect(spec.document).toBe('dias-uteis');
         expect(spec.cases.length).toBeGreaterThanOrEqual(30);

@@ -41,7 +41,7 @@ function findSpec(start: string, file: string): string {
 const here = dirname(fileURLToPath(import.meta.url));
 const spec = JSON.parse(readFileSync(findSpec(here, 'cnpj.json'), 'utf-8')) as SpecFile;
 
-describe('Parity: spec/cnpj.json, same answers in PHP and TypeScript', () => {
+describe('Parity: spec/cnpj.json, same answers in every language', () => {
     it('is the CNPJ spec', () => {
         expect(spec.document).toBe('cnpj');
         expect(spec.cases.length).toBeGreaterThan(0);
