@@ -30,6 +30,7 @@ updates:
             update-types: ['version-update:semver-major']
           - dependency-name: '@vitest/*'
             update-types: ['version-update:semver-major']
+          - dependency-name: '@capibr/*'
 
     # Each PHP package has its own composer.json.
     - package-ecosystem: composer
@@ -72,6 +73,8 @@ updates:
           composer-minor-patch:
               patterns: ['*']
               update-types: [minor, patch]
+      ignore:
+          - dependency-name: 'capibr/*'
 
     # Each Python package has its own pyproject.toml (dev tools in [dependency-groups]).
     - package-ecosystem: pip
@@ -113,6 +116,8 @@ updates:
           pip-minor-patch:
               patterns: ['*']
               update-types: [minor, patch]
+      ignore:
+          - dependency-name: 'capibr-*'
 
     # The Java packages are modules of one Maven build (packages/java/pom.xml). The Capibr
     # siblings use a version range ([0.1.0,0.2), the ^0.1 of npm and Composer) that a release
