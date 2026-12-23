@@ -4,18 +4,36 @@
 
 Só a versão mais recente de cada pacote recebe correções de segurança.
 
-| Pacote                 | Versão | Suporte |
-| ---------------------- | ------ | :-----: |
-| `@capibr/core` (JS/TS) | 0.x    |   Sim   |
-| `@capibr/cpf` (JS/TS)  | 0.x    |   Sim   |
-| `@capibr/cnpj` (JS/TS) | 0.x    |   Sim   |
-| `@capibr/pix` (JS/TS)  | 0.x    |   Sim   |
-| `@capibr/ie` (JS/TS)   | 0.x    |   Sim   |
-| `capibr/core` (PHP)    | 0.x    |   Sim   |
-| `capibr/cpf` (PHP)     | 0.x    |   Sim   |
-| `capibr/cnpj` (PHP)    | 0.x    |   Sim   |
-| `capibr/pix` (PHP)     | 0.x    |   Sim   |
-| `capibr/ie` (PHP)      | 0.x    |   Sim   |
+| Pacote                           | Versão | Suporte |
+| -------------------------------- | ------ | :-----: |
+| `@capibr/core` (JS/TS)           | 0.x    |   Sim   |
+| `@capibr/cpf` (JS/TS)            | 0.x    |   Sim   |
+| `@capibr/cnpj` (JS/TS)           | 0.x    |   Sim   |
+| `@capibr/pix` (JS/TS)            | 0.x    |   Sim   |
+| `@capibr/ie` (JS/TS)             | 0.x    |   Sim   |
+| `@capibr/cnh` (JS/TS)            | 0.x    |   Sim   |
+| `@capibr/renavam` (JS/TS)        | 0.x    |   Sim   |
+| `@capibr/placa` (JS/TS)          | 0.x    |   Sim   |
+| `@capibr/pis` (JS/TS)            | 0.x    |   Sim   |
+| `@capibr/cns` (JS/TS)            | 0.x    |   Sim   |
+| `@capibr/titulo-eleitor` (JS/TS) | 0.x    |   Sim   |
+| `@capibr/certidao` (JS/TS)       | 0.x    |   Sim   |
+| `@capibr/cartao` (JS/TS)         | 0.x    |   Sim   |
+| `@capibr/cep` (JS/TS)            | 0.x    |   Sim   |
+| `capibr/core` (PHP)              | 0.x    |   Sim   |
+| `capibr/cpf` (PHP)               | 0.x    |   Sim   |
+| `capibr/cnpj` (PHP)              | 0.x    |   Sim   |
+| `capibr/pix` (PHP)               | 0.x    |   Sim   |
+| `capibr/ie` (PHP)                | 0.x    |   Sim   |
+| `capibr/cnh` (PHP)               | 0.x    |   Sim   |
+| `capibr/renavam` (PHP)           | 0.x    |   Sim   |
+| `capibr/placa` (PHP)             | 0.x    |   Sim   |
+| `capibr/pis` (PHP)               | 0.x    |   Sim   |
+| `capibr/cns` (PHP)               | 0.x    |   Sim   |
+| `capibr/titulo-eleitor` (PHP)    | 0.x    |   Sim   |
+| `capibr/certidao` (PHP)          | 0.x    |   Sim   |
+| `capibr/cartao` (PHP)            | 0.x    |   Sim   |
+| `capibr/cep` (PHP)               | 0.x    |   Sim   |
 
 ## Como reportar uma vulnerabilidade
 

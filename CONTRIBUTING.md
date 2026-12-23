@@ -32,7 +32,7 @@ cd br
 
 # TypeScript: um npm install na raiz instala todos os workspaces
 npm install
-npm run build          # compila na ordem do package.json: core, cpf, cnpj, pix e ie
+npm run build          # compila na ordem do package.json, a começar pelo core
 
 # PHP: cada pacote tem o próprio composer.json
 (cd packages/php/core && composer install)
@@ -40,28 +40,64 @@ npm run build          # compila na ordem do package.json: core, cpf, cnpj, pix 
 (cd packages/php/cnpj && composer install)
 (cd packages/php/pix && composer install)
 (cd packages/php/ie && composer install)
+(cd packages/php/cnh && composer install)
+(cd packages/php/renavam && composer install)
+(cd packages/php/placa && composer install)
+(cd packages/php/pis && composer install)
+(cd packages/php/cns && composer install)
+(cd packages/php/titulo-eleitor && composer install)
+(cd packages/php/certidao && composer install)
+(cd packages/php/cartao && composer install)
+(cd packages/php/cep && composer install)
 ```
 
 ## Estrutura
 
 ```text
 packages/
-  js/core   @capibr/core   base comum em TypeScript
-  js/cpf    @capibr/cpf    CPF em TypeScript
-  js/cnpj   @capibr/cnpj   CNPJ (numérico e alfanumérico) em TypeScript
-  js/pix    @capibr/pix    chaves PIX em TypeScript
-  js/ie     @capibr/ie     Inscrição Estadual em TypeScript
-  php/core  capibr/core    base comum em PHP
-  php/cpf   capibr/cpf     CPF em PHP
-  php/cnpj  capibr/cnpj    CNPJ (numérico e alfanumérico) em PHP
-  php/pix   capibr/pix     chaves PIX em PHP
-  php/ie    capibr/ie      Inscrição Estadual em PHP
+  js/core             @capibr/core            base comum em TypeScript
+  js/cpf              @capibr/cpf             CPF em TypeScript
+  js/cnpj             @capibr/cnpj            CNPJ (numérico e alfanumérico) em TypeScript
+  js/pix              @capibr/pix             chaves PIX em TypeScript
+  js/ie               @capibr/ie              Inscrição Estadual em TypeScript
+  js/cnh              @capibr/cnh             número de registro da CNH em TypeScript
+  js/renavam          @capibr/renavam         RENAVAM em TypeScript
+  js/placa            @capibr/placa           placas (Mercosul e padrão antigo) em TypeScript
+  js/pis              @capibr/pis             PIS/PASEP/NIT em TypeScript
+  js/cns              @capibr/cns             CNS (cartão do SUS) em TypeScript
+  js/titulo-eleitor   @capibr/titulo-eleitor  título de eleitor em TypeScript
+  js/certidao         @capibr/certidao        matrícula das certidões do registro civil em TypeScript
+  js/cartao           @capibr/cartao          número de cartão de pagamento em TypeScript
+  js/cep              @capibr/cep             CEP em TypeScript
+  php/core            capibr/core             base comum em PHP
+  php/cpf             capibr/cpf              CPF em PHP
+  php/cnpj            capibr/cnpj             CNPJ (numérico e alfanumérico) em PHP
+  php/pix             capibr/pix              chaves PIX em PHP
+  php/ie              capibr/ie               Inscrição Estadual em PHP
+  php/cnh             capibr/cnh              número de registro da CNH em PHP
+  php/renavam         capibr/renavam          RENAVAM em PHP
+  php/placa           capibr/placa            placas (Mercosul e padrão antigo) em PHP
+  php/pis             capibr/pis              PIS/PASEP/NIT em PHP
+  php/cns             capibr/cns              CNS (cartão do SUS) em PHP
+  php/titulo-eleitor  capibr/titulo-eleitor   título de eleitor em PHP
+  php/certidao        capibr/certidao         matrícula das certidões do registro civil em PHP
+  php/cartao          capibr/cartao           número de cartão de pagamento em PHP
+  php/cep             capibr/cep              CEP em PHP
 spec/
-  cpf.json                 casos do CPF, lidos pelas duas linguagens
-  cnpj.json                casos do CNPJ
-  pix.json                 casos das chaves PIX
-  ie.json                  casos da IE, com o estado de cada um
-  schema/                  formato dos arquivos da spec e a lista de motivos
+  cpf.json                                    casos do CPF, lidos pelas duas linguagens
+  cnpj.json                                   casos do CNPJ
+  pix.json                                    casos das chaves PIX
+  ie.json                                     casos da IE, com o estado de cada um
+  cnh.json                                    casos da CNH
+  renavam.json                                casos do RENAVAM
+  placa.json                                  casos das placas
+  pis.json                                    casos do PIS/PASEP
+  cns.json                                    casos do CNS
+  titulo-eleitor.json                         casos do título de eleitor
+  certidao.json                               casos da matrícula das certidões
+  cartao.json                                 casos do cartão de pagamento
+  cep.json                                    casos do CEP
+  schema/                                     formato dos arquivos da spec e a lista de motivos
 ```
 
 ## Antes de abrir o pull request
@@ -135,7 +171,8 @@ O CPF é o modelo. Para um documento `<doc>`:
 ## Commits e pull requests
 
 - Commits e títulos de pull request seguem [Conventional Commits](https://www.conventionalcommits.org/pt-br/)
-  com um escopo da lista em `commitlint.config.js`: `core`, `cpf`, `cnpj`, `pix`, `ie`, `js`, `php`,
+  com um escopo da lista em `commitlint.config.js`: `core`, `cpf`, `cnpj`, `pix`, `ie`, `cnh`,
+  `renavam`, `placa`, `pis`, `cns`, `titulo-eleitor`, `certidao`, `cartao`, `cep`, `js`, `php`,
   `ci`, `deps`, `docs` ou `spec`. Exemplos: `feat(cpf): ...`, `fix(core): ...`, `docs: ...`.
 - O merge é sempre squash, então o título do pull request vira o commit na `main` e decide a
   próxima versão: `feat` sobe a versão, `fix` e `perf` também; `docs`, `test`, `ci` e `chore`
@@ -150,9 +187,10 @@ As versões saem pelo [Release Please](https://github.com/googleapis/release-ple
 
 1. A cada push na `main`, o Release Please lê os commits e mantém **um pull request de release
    por pacote**, com a versão nova e o CHANGELOG.
-2. Ao fazer o merge desse pull request, ele cria a tag e o release no GitHub: `core-v0.1.1`,
-   `cpf-v0.1.1`, `cnpj-v0.1.1`, `pix-v0.1.1` e `ie-v0.1.1` para os pacotes JavaScript, `php-core-v0.1.1`,
-   `php-cpf-v0.1.1`, `php-cnpj-v0.1.1`, `php-pix-v0.1.1` e `php-ie-v0.1.1` para os de PHP.
+2. Ao fazer o merge desse pull request, ele cria a tag e o release no GitHub. A tag leva o nome
+   do pacote: `<pacote>-v0.1.1` para os pacotes JavaScript (`cpf-v0.1.1`) e
+   `php-<pacote>-v0.1.1` para os de PHP (`php-cpf-v0.1.1`). A lista completa está no
+   `release-please-config.json`.
 3. Quando a release é de um pacote JavaScript, o job `publish-npm` publica no npm com
    `npm publish --access public --provenance`, por **trusted publishing**: o npm confia no
    workflow por OIDC e **não existe `NPM_TOKEN`** no repositório.
@@ -163,7 +201,9 @@ Antes de 1.0, uma mudança que quebra a API sobe a versão menor (0.1.x para 0.2
 ### Passos do mantenedor (uma vez por pacote)
 
 O trusted publishing é configurado no npm, não aqui. Para cada pacote (`@capibr/core`,
-`@capibr/cpf`, `@capibr/cnpj`, `@capibr/pix` e `@capibr/ie`):
+`@capibr/cpf`, `@capibr/cnpj`, `@capibr/pix`, `@capibr/ie`, `@capibr/cnh`, `@capibr/renavam`,
+`@capibr/placa`, `@capibr/pis`, `@capibr/cns`, `@capibr/titulo-eleitor`, `@capibr/certidao`,
+`@capibr/cartao` e `@capibr/cep`):
 
 1. **Primeira publicação**: o npm só deixa configurar o trusted publisher num pacote que já
    existe. Se o pacote ainda não está no npm, publique a versão 0.1.0 à mão, com a sua conta
@@ -176,6 +216,15 @@ O trusted publishing é configurado no npm, não aqui. Para cada pacote (`@capib
     (cd packages/js/cnpj && npm publish --access public)
     (cd packages/js/pix && npm publish --access public)
     (cd packages/js/ie && npm publish --access public)
+    (cd packages/js/cnh && npm publish --access public)
+    (cd packages/js/renavam && npm publish --access public)
+    (cd packages/js/placa && npm publish --access public)
+    (cd packages/js/pis && npm publish --access public)
+    (cd packages/js/cns && npm publish --access public)
+    (cd packages/js/titulo-eleitor && npm publish --access public)
+    (cd packages/js/certidao && npm publish --access public)
+    (cd packages/js/cartao && npm publish --access public)
+    (cd packages/js/cep && npm publish --access public)
     ```
 
 2. **Trusted publisher**: em npmjs.com, abra o pacote, **Settings**, **Trusted publishing**,
@@ -189,8 +238,8 @@ Sem o passo 2, o job `publish-npm` falha com erro 404 ao publicar.
 ### PHP no Packagist
 
 O Packagist lê um pacote a partir de um repositório com o `composer.json` na raiz, e aqui os
-pacotes PHP ficam em `packages/php/<pacote>`. Para publicar `capibr/core`, `capibr/cpf`,
-`capibr/cnpj`, `capibr/pix` e `capibr/ie` falta decidir e criar a divisão em repositórios só de leitura (um
-por pacote, atualizados por um workflow a cada tag `php-*`) e cadastrá-los no Packagist. Até lá,
-as tags `php-core-v*`, `php-cpf-v*`, `php-cnpj-v*`, `php-pix-v*` e `php-ie-v*` marcam as versões, e os
-pacotes PHP podem ser usados por um repositório `path` ou `vcs` no Composer.
+pacotes PHP ficam em `packages/php/<pacote>`. Para publicar os pacotes PHP (`capibr/core`,
+`capibr/cpf` e os demais) falta decidir e criar a divisão em repositórios só de leitura (um por
+pacote, atualizados por um workflow a cada tag `php-*`) e cadastrá-los no Packagist. Até lá, as
+tags `php-<pacote>-v*` (`php-cpf-v*`, por exemplo) marcam as versões, e os pacotes PHP podem
+ser usados por um repositório `path` ou `vcs` no Composer.
