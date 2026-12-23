@@ -16,6 +16,7 @@
 
     <name>capibr-gerador</name>
     <description>Dados falsos e coerentes para testes: pessoas, empresas, veículos e cartões, com geração por semente que dá os mesmos dados em todas as linguagens.</description>
+    <url>https://capibr.github.io/bibliotecas/gerador</url>
 
     <dependencies>
         <dependency>

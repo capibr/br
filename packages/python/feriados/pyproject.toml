@@ -40,6 +40,7 @@ classifiers = [
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Typing :: Typed",
 ]
 
@@ -91,7 +92,7 @@ files = ["src", "tests"]
 line-length = 100
 target-version = "py310"
 src = ["src", "tests"]
-# Markdown belongs to Prettier, like the rest of the repository.
+# O Markdown fica com o Prettier, como no resto do repositório.
 extend-exclude = ["*.md"]
 
 [tool.ruff.lint]
@@ -103,7 +104,7 @@ known-first-party = ["capibr"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["D", "PLR0913"]
-# Generated from regras.json: a law is written whole, however long.
+# Gerado a partir do regras.json: uma lei vem inteira, por mais longa que seja.
 "src/capibr/feriados/_rules.py" = ["E501"]
 
 [tool.ruff.format]

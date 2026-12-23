@@ -16,6 +16,7 @@
 
     <name>capibr-pis</name>
     <description>Validação, formatação e geração de PIS/PASEP/NIT (Programa de Integração Social).</description>
+    <url>https://capibr.github.io/bibliotecas/pis</url>
 
     <dependencies>
         <dependency>

@@ -16,6 +16,7 @@
 
     <name>capibr-rg</name>
     <description>Validação, formatação e geração do RG (carteira de identidade) e da Carteira de Identidade Nacional (CIN), cujo número é o CPF.</description>
+    <url>https://capibr.github.io/bibliotecas/rg</url>
 
     <dependencies>
         <dependency>

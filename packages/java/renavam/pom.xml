@@ -16,6 +16,7 @@
 
     <name>capibr-renavam</name>
     <description>Validação e geração de RENAVAM (Registro Nacional de Veículos Automotores).</description>
+    <url>https://capibr.github.io/bibliotecas/renavam</url>
 
     <dependencies>
         <dependency>

@@ -16,6 +16,7 @@
 
     <name>capibr-pix</name>
     <description>Validação e geração de chaves PIX: CPF, CNPJ, e-mail, telefone e chave aleatória (EVP).</description>
+    <url>https://capibr.github.io/bibliotecas/pix</url>
 
     <dependencies>
         <dependency>

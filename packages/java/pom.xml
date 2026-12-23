@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-    Parent and aggregator of the Java packages of capibr/br. It holds the shared build (Java 17
-    baseline, the gates and the Maven Central release profile) and is never published: the
-    flatten plugin writes each package's POM without the parent before it is installed or
-    deployed, so a published capibr-<name> stands on its own.
+    Pai e agregador dos pacotes Java do capibr/br. Guarda o build comum (Java 17 como base, os
+    gates e o perfil de release do Maven Central) e nunca é publicado: o plugin flatten escreve
+    o POM de cada pacote sem o pai antes de instalá-lo ou publicá-lo, então um capibr-<nome>
+    publicado se sustenta sozinho.
 -->
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -81,11 +81,11 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-        <!-- The lowest supported Java; CI also runs 21 and 25. -->
+        <!-- O menor Java suportado; o CI também roda o 21 e o 25. -->
         <maven.compiler.release>17</maven.compiler.release>
-        <!-- Reproducible builds: the jars carry this fixed timestamp. -->
+        <!-- Builds reprodutíveis: os jars levam este horário fixo. -->
         <project.build.outputTimestamp>2026-01-01T00:00:00Z</project.build.outputTimestamp>
-        <!-- The range every package uses for its Capibr siblings, the ^0.1 of npm and Composer. -->
+        <!-- A faixa que todo pacote usa para os irmãos Capibr, o ^0.1 do npm e do Composer. -->
         <capibr.range>[0.1.0,0.2)</capibr.range>
 
         <junit.version>6.1.3</junit.version>
@@ -109,14 +109,14 @@
         </dependencies>
     </dependencyManagement>
 
-    <!-- Test tools only: no package has a runtime dependency other than capibr-core. -->
+    <!-- Só ferramentas de teste: as dependências de runtime ficam no POM de cada pacote. -->
     <dependencies>
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
             <scope>test</scope>
         </dependency>
-        <!-- The parity tests read spec/*.json. -->
+        <!-- Os testes de paridade leem o spec/*.json. -->
         <dependency>
             <groupId>com.google.code.gson</groupId>
             <artifactId>gson</artifactId>
@@ -190,8 +190,8 @@
                     <version>0.12.0</version>
                 </plugin>
                 <!--
-                    Mutation testing: `mvn test-compile org.pitest:pitest-maven:mutationCoverage`
-                    fails unless every mutant is killed (AGENTS.md rule 3).
+                    Testes de mutação: `mvn test-compile org.pitest:pitest-maven:mutationCoverage`
+                    falha a menos que todo mutante seja morto (regra 3 do AGENTS.md).
                 -->
                 <plugin>
                     <groupId>org.pitest</groupId>
@@ -214,7 +214,7 @@
                         <mutators>
                             <mutator>STRONGER</mutator>
                         </mutators>
-                        <!-- Line and branch coverage are JaCoCo's gate (100% in verify). -->
+                        <!-- Cobertura de linhas e branches é o gate do JaCoCo (100% no verify). -->
                         <mutationThreshold>100</mutationThreshold>
                         <timestampedReports>false</timestampedReports>
                         <outputFormats>
@@ -227,7 +227,7 @@
         </pluginManagement>
 
         <plugins>
-            <!-- The published POM stands alone: no parent, the inherited metadata written in. -->
+            <!-- O POM publicado se sustenta sozinho: sem o pai, com os metadados herdados. -->
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>flatten-maven-plugin</artifactId>
@@ -279,7 +279,7 @@
                 </executions>
             </plugin>
 
-            <!-- Coverage is 100% (AGENTS.md rule 2): lines and branches, checked in verify. -->
+            <!-- Cobertura de 100% (regra 2 do AGENTS.md): linhas, branches e métodos. -->
             <plugin>
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
@@ -336,11 +336,11 @@
 
     <profiles>
         <!--
-            Static analysis and formatting, on by default on JDK 21 or newer: Error Prone (every
-            warning an error) at compile time and google-java-format (AOSP style: 4 spaces, 100
-            columns, as the rest of the repository) through Spotless in verify. Recent Error Prone
-            and google-java-format releases need JDK 21 to run, so the JDK 17 build compiles and
-            tests without them; the code still targets Java 17 (release 17).
+            Análise estática e formatação, ligadas por padrão no JDK 21 ou mais novo: Error Prone
+            (todo aviso como erro) na compilação e google-java-format (estilo AOSP: 4 espaços, 100
+            colunas, como o resto do repositório) pelo Spotless no verify. As versões recentes do
+            Error Prone e do google-java-format precisam do JDK 21 para rodar, então o build no
+            JDK 17 compila e testa sem eles; o código continua mirando o Java 17 (release 17).
         -->
         <profile>
             <id>static-analysis</id>
@@ -396,10 +396,9 @@
         </profile>
 
         <!--
-            Maven Central release: sources and Javadoc jars, GPG signatures and the upload
-            through the Central Portal. Used only by the publish-maven job of release.yml, with
-            the key and the Portal token the maintainer creates (CONTRIBUTING.md, "Java no Maven
-            Central").
+            Release no Maven Central: jars de fontes e de Javadoc, assinaturas GPG e o envio pelo
+            Central Portal. Usado só pelo job publish-maven do release.yml, com a chave e o token
+            do Portal que o mantenedor cria (CONTRIBUTING.md, "Java no Maven Central").
         -->
         <profile>
             <id>release</id>

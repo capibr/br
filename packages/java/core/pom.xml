@@ -16,4 +16,5 @@
 
     <name>capibr-core</name>
     <description>Base compartilhada dos validadores Capibr: ReasonCode, ValidationResult, contrato e classe base de documentos.</description>
+    <url>https://capibr.github.io/bibliotecas/core</url>
 </project>

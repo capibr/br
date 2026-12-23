@@ -2,7 +2,7 @@
     "private": true,
     "name": "capibr-br-monorepo",
     "type": "module",
-    "description": "Monorepo tooling for the Capibr br packages",
+    "description": "Ferramentas do monorepo dos pacotes Capibr br",
     "workspaces": [
         "packages/js/core",
         "packages/js/cpf",

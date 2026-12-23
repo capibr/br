@@ -16,6 +16,7 @@
 
     <name>capibr-cnpj</name>
     <description>Validação, formatação e geração de CNPJ, numérico e alfanumérico.</description>
+    <url>https://capibr.github.io/bibliotecas/cnpj</url>
 
     <dependencies>
         <dependency>

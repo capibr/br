@@ -16,6 +16,7 @@
 
     <name>capibr-cpf</name>
     <description>Validação, formatação e geração de CPF (Cadastro de Pessoas Físicas).</description>
+    <url>https://capibr.github.io/bibliotecas/cpf</url>
 
     <dependencies>
         <dependency>

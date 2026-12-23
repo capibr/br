@@ -16,6 +16,7 @@
 
     <name>capibr-boleto</name>
     <description>Validação, conversão e geração de boletos: bancário (linha digitável de 47 dígitos) e arrecadação (48 dígitos), com o código de barras de 44.</description>
+    <url>https://capibr.github.io/bibliotecas/boleto</url>
 
     <dependencies>
         <dependency>

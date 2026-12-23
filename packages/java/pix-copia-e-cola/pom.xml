@@ -16,6 +16,7 @@
 
     <name>capibr-pix-copia-e-cola</name>
     <description>Leitura, validação, montagem e geração do PIX copia e cola (BR Code).</description>
+    <url>https://capibr.github.io/bibliotecas/pix-copia-e-cola</url>
 
     <dependencies>
         <dependency>

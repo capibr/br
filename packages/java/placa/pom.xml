@@ -16,6 +16,7 @@
 
     <name>capibr-placa</name>
     <description>Validação, formatação e geração de placas de veículos, Mercosul e modelo antigo.</description>
+    <url>https://capibr.github.io/bibliotecas/placa</url>
 
     <dependencies>
         <dependency>

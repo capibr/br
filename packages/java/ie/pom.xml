@@ -16,6 +16,7 @@
 
     <name>capibr-ie</name>
     <description>Validação e geração de IE (Inscrição Estadual) dos 27 estados.</description>
+    <url>https://capibr.github.io/bibliotecas/ie</url>
 
     <dependencies>
         <dependency>
