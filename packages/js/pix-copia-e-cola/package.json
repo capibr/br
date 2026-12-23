@@ -1,0 +1,83 @@
+{
+    "name": "@capibr/pix-copia-e-cola",
+    "version": "0.1.0",
+    "description": "Leitura, validação e geração do Pix copia e cola (BR Code): campos, chave, valor, txid e CRC16.",
+    "license": "MIT",
+    "author": {
+        "name": "Felipe Sauer",
+        "url": "https://github.com/felipesauer"
+    },
+    "homepage": "https://capibr.github.io/bibliotecas/pix-copia-e-cola",
+    "bugs": {
+        "url": "https://github.com/capibr/br/issues"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/capibr/br",
+        "directory": "packages/js/pix-copia-e-cola"
+    },
+    "funding": {
+        "type": "github",
+        "url": "https://github.com/sponsors/felipesauer"
+    },
+    "type": "module",
+    "sideEffects": false,
+    "files": [
+        "dist"
+    ],
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
+        },
+        "./package.json": "./package.json"
+    },
+    "keywords": [
+        "capibr",
+        "pix",
+        "pix copia e cola",
+        "br code",
+        "brcode",
+        "qr code pix",
+        "emv",
+        "emv qrcps",
+        "crc16",
+        "banco central",
+        "brasil",
+        "brazil",
+        "validação",
+        "validation",
+        "parser",
+        "gerador de pix",
+        "pix generator",
+        "typescript"
+    ],
+    "scripts": {
+        "build": "tsc",
+        "test": "vitest run",
+        "test:coverage": "vitest run --coverage",
+        "test:parity": "vitest run tests/parity.test.ts",
+        "test:mutation": "stryker run",
+        "typecheck": "tsc --noEmit",
+        "lint": "eslint src/ tests/"
+    },
+    "engines": {
+        "node": ">=22"
+    },
+    "publishConfig": {
+        "access": "public"
+    },
+    "dependencies": {
+        "@capibr/core": "^0.1.0",
+        "@capibr/pix": "^0.1.0"
+    },
+    "devDependencies": {
+        "@stryker-mutator/core": "^10.1.1",
+        "@stryker-mutator/vitest-runner": "^10.1.1",
+        "@vitest/coverage-v8": "^4.1.12",
+        "typescript": "^7.0.2",
+        "vitest": "^4.1.2"
+    }
+}
