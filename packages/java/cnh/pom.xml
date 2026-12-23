@@ -16,6 +16,7 @@
 
     <name>capibr-cnh</name>
     <description>Validação e geração do número de registro da CNH (Carteira Nacional de Habilitação).</description>
+    <url>https://capibr.github.io/bibliotecas/cnh</url>
 
     <dependencies>
         <dependency>

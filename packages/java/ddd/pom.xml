@@ -16,6 +16,7 @@
 
     <name>capibr-ddd</name>
     <description>Códigos DDD (Códigos Nacionais) do Brasil, com o estado e as principais cidades de cada um.</description>
+    <url>https://capibr.github.io/bibliotecas/ddd</url>
 
     <dependencies>
         <dependency>

@@ -16,6 +16,7 @@
 
     <name>capibr-certidao</name>
     <description>Validação e geração da matrícula das certidões do registro civil (nascimento, casamento e óbito).</description>
+    <url>https://capibr.github.io/bibliotecas/certidao</url>
 
     <dependencies>
         <dependency>

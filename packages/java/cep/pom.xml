@@ -16,6 +16,7 @@
 
     <name>capibr-cep</name>
     <description>Validação, formatação e geração de CEP (Código de Endereçamento Postal).</description>
+    <url>https://capibr.github.io/bibliotecas/cep</url>
 
     <dependencies>
         <dependency>

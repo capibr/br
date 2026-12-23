@@ -16,6 +16,7 @@
 
     <name>capibr-conta-bancaria</name>
     <description>Dígitos verificadores de agência e conta dos bancos que publicam a regra: Banco do Brasil, Santander, Bradesco e Itaú.</description>
+    <url>https://capibr.github.io/bibliotecas/conta-bancaria</url>
 
     <dependencies>
         <dependency>

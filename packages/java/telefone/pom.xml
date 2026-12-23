@@ -16,6 +16,7 @@
 
     <name>capibr-telefone</name>
     <description>Validação, formatação e geração de telefones brasileiros pelo plano de numeração da Anatel: fixo, celular, satélite, não geográficos (0800 e outros) e códigos de utilidade pública.</description>
+    <url>https://capibr.github.io/bibliotecas/telefone</url>
 
     <dependencies>
         <dependency>

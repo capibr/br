@@ -16,6 +16,7 @@
 
     <name>capibr-dias-uteis</name>
     <description>Dias úteis no Brasil, contando os feriados nacionais e estaduais e os pontos facultativos.</description>
+    <url>https://capibr.github.io/bibliotecas/dias-uteis</url>
 
     <dependencies>
         <dependency>

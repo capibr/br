@@ -16,6 +16,7 @@
 
     <name>capibr-chave-nfe</name>
     <description>Validação, formatação, leitura e geração da chave de acesso de 44 posições da NF-e, NFC-e, CT-e, MDF-e e demais documentos fiscais eletrônicos.</description>
+    <url>https://capibr.github.io/bibliotecas/chave-nfe</url>
 
     <dependencies>
         <dependency>

@@ -16,6 +16,7 @@
 
     <name>capibr-cns</name>
     <description>Validação, formatação e geração de CNS (Cartão Nacional de Saúde).</description>
+    <url>https://capibr.github.io/bibliotecas/cns</url>
 
     <dependencies>
         <dependency>

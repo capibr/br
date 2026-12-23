@@ -16,6 +16,7 @@
 
     <name>capibr-titulo-eleitor</name>
     <description>Validação e geração de título de eleitor (número de inscrição eleitoral).</description>
+    <url>https://capibr.github.io/bibliotecas/titulo-eleitor</url>
 
     <dependencies>
         <dependency>
