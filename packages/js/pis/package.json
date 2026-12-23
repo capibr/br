@@ -1,6 +1,6 @@
 {
     "name": "@capibr/pis",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Validação, formatação e geração de PIS/PASEP/NIT (Programa de Integração Social).",
     "license": "MIT",
     "author": {
