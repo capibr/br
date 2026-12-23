@@ -1,0 +1,115 @@
+<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+
+# @capibr/cartao
+
+Validação, formatação e geração de número de cartão de pagamento para TypeScript e JavaScript.
+Funciona offline: confere o tamanho (8 a 19 dígitos, como na ISO/IEC 7812) e o dígito
+verificador pelo algoritmo de Luhn, e tenta identificar a bandeira pelo BIN (Visa, Mastercard,
+American Express, Elo e Hipercard). Não diz se o cartão existe, está ativo ou tem limite. A
+mesma API existe em PHP, no pacote
+[`capibr/cartao`](https://github.com/capibr/br/tree/main/packages/php/cartao).
+
+**Documentação completa: [capibr.github.io/bibliotecas/cartao](https://capibr.github.io/bibliotecas/cartao)**
+
+## Instalação
+
+```sh
+npm install @capibr/cartao
+```
+
+Node.js 22 ou mais recente. Pacote ESM com tipos incluídos; em CommonJS,
+`require('@capibr/cartao')` funciona a partir do Node.js 22.12. Sem dependências além de
+[`@capibr/core`](../core).
+
+## Uso
+
+```ts
+import { format, generate, isValid, strip, validate } from '@capibr/cartao';
+
+isValid('4111 1111 1111 1111'); // true
+isValid('4111 1111 1111 1112'); // false
+format('4111111111111111'); // '4111 1111 1111 1111'
+format('378282246310005'); // '3782 822463 10005' (Amex)
+strip('4111-1111-1111-1111'); // '4111111111111111'
+generate(); // um número Visa de teste, sem espaços
+generate('elo'); // um número Elo de teste
+generate('amex', true); // um número Amex de teste, agrupado
+
+validate('4111111111111112');
+// { valid: false, reason: 'bad_check_digit', normalized: '4111111111111112', meta: null }
+
+validate('6362970000457013').meta?.brand; // 'elo'
+```
+
+Com a classe você tem listas de permissão e de bloqueio e a versão que lança exceção:
+
+```ts
+import { Cartao, ValidationException } from '@capibr/cartao';
+
+new Cartao('4111111111111111').denyList(['4111 1111 1111 1111']).validate().reason; // 'denied'
+
+try {
+    new Cartao('0000 0000 0000 0000').validateOrFail();
+} catch (e) {
+    if (e instanceof ValidationException) {
+        e.reason; // 'known_invalid'
+    }
+}
+```
+
+As listas comparam só os dígitos. A lista de permissão vence tudo, inclusive o dígito
+verificador, e um valor aceito por ela não traz `meta`.
+
+## Bandeira
+
+`meta.brand` vem do começo do número (o BIN), testado nesta ordem: Elo e Hipercard antes, porque
+alguns dos seus BINs começam com 4, 5 ou 6 e seriam lidos como Visa ou Mastercard.
+
+| `meta.brand` | BINs                                                                                                        |
+| ------------ | ----------------------------------------------------------------------------------------------------------- |
+| `elo`        | BINs e faixas da Elo, como `401178`, `504175`, `506699` a `506778`, `509xxx`, `636368`, `6500xx` a `6550xx` |
+| `hipercard`  | `384100`, `384140`, `384160`, `606282`, `637095`, `637568`, `637599`, `637609`, `637612`                    |
+| `amex`       | Começa com `34` ou `37`                                                                                     |
+| `visa`       | Começa com `4`                                                                                              |
+| `mastercard` | De `51` a `55` e de `2221` a `2720`                                                                         |
+| `null`       | Nenhuma das anteriores (Diners, Discover, JCB e outras)                                                     |
+
+A bandeira é uma estimativa: as faixas mudam quando os emissores mudam, então não use
+`meta.brand` para autorizar um pagamento.
+
+## Formato
+
+`format()` agrupa os dígitos como no cartão impresso: `4-6-5` para American Express (15 dígitos,
+`34` ou `37`), `4-6-4` para Diners Club (14 dígitos, `30`, `36` ou `38`) e grupos de quatro para
+os demais de 12 a 19 dígitos. Com menos de 12 ou mais de 19 dígitos, devolve só os dígitos.
+
+Motivos de rejeição, na ordem em que são verificados (as listas vêm antes do cálculo):
+
+| `reason`          | Quando                                                           |
+| ----------------- | ---------------------------------------------------------------- |
+| `invalid_format`  | A entrada não é string (`null`, número, objeto)                  |
+| `denied`          | O valor está na lista de bloqueio                                |
+| `wrong_length`    | Sobram menos de 8 ou mais de 19 dígitos depois de tirar o resto  |
+| `known_invalid`   | Todos os dígitos são iguais (`0000 0000 0000 0000`, por exemplo) |
+| `bad_check_digit` | O número não passa no algoritmo de Luhn                          |
+
+`generate(brand = 'visa', formatted = false)` gera números de teste da bandeira pedida (`visa`,
+`mastercard`, `amex`, `elo` ou `hipercard`), que passam no Luhn e são reconhecidos como dessa
+bandeira, mas não são cartões reais. Uma bandeira desconhecida lança `RangeError`.
+
+## API
+
+| Função ou método                              | Devolve            | O que faz                                                                            |
+| --------------------------------------------- | ------------------ | ------------------------------------------------------------------------------------ |
+| `isValid(value)`                              | `boolean`          | `true` quando tem de 8 a 19 dígitos e passa no Luhn, com ou sem separadores          |
+| `validate(value)`                             | `ValidationResult` | `{ valid, reason, normalized, meta }`, com a bandeira em `meta.brand`                |
+| `format(value)`                               | `string`           | Agrupa os dígitos como no cartão; o que não tem de 12 a 19 dígitos volta sem espaços |
+| `strip(value)`                                | `string`           | Tira tudo o que não é dígito                                                         |
+| `generate(brand = 'visa', formatted = false)` | `string`           | Um número de teste da bandeira pedida                                                |
+| `new Cartao(value)`                           | `Cartao`           | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()`   |
+
+O tipo `CardBrand` (`'visa' | 'mastercard' | 'amex' | 'elo' | 'hipercard'`) também é exportado.
+
+## Licença
+
+[MIT](LICENSE)
