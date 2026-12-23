@@ -42,7 +42,7 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://capibr.github.io"
+Homepage = "https://capibr.github.io/bibliotecas/core"
 Source = "https://github.com/capibr/br/tree/main/packages/python/core"
 Issues = "https://github.com/capibr/br/issues"
 Funding = "https://github.com/sponsors/felipesauer"
