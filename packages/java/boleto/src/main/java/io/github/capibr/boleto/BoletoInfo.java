@@ -6,27 +6,28 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * Everything the number itself says about a valid boleto, as {@link Boleto#parse()} returns it.
+ * Tudo o que o próprio número diz de um boleto válido, como {@link Boleto#parse()} o devolve.
  *
- * <p>The components mirror the TypeScript {@code BoletoInfo} interface, the PHP {@code BoletoInfo}
- * class and the Python dataclass; {@link #toMap()} gives the camelCase keys the other languages
- * (and {@code spec/}) use. A component that does not apply to the boleto's family is {@code null}.
+ * <p>Os componentes espelham a interface {@code BoletoInfo} de TypeScript, a classe {@code
+ * BoletoInfo} de PHP e a dataclass de Python; {@link #toMap()} dá as chaves em camelCase que as
+ * outras linguagens (e o {@code spec/}) usam. Um componente que não se aplica à família do boleto é
+ * {@code null}.
  *
- * @param type {@code BANCARIO} (bank collection) or {@code ARRECADACAO} (utilities, taxes and
- *     agreements)
- * @param barcode the 44-digit barcode
- * @param linhaDigitavel the typeable line, digits only: 47 digits (bancário) or 48 (arrecadação)
- * @param bankCode bancário: the 3-digit bank code (barcode positions 1 to 3)
- * @param currencyCode bancário: the currency code (position 4, 9 is the real)
- * @param dueFactor bancário: the due-date factor (positions 6 to 9)
- * @param dueDate bancário: the due date of the factor in the cycle that started on 2025-02-22;
- *     {@code null} when the factor is below 1000 (0000 means no due date)
- * @param amountInCents the amount in cents: positions 10 to 19 for bancário; positions 5 to 15 for
- *     arrecadação when the value identifier is 6 or 8 (an amount in reais), else {@code null}
- * @param segment arrecadação: the segment (position 2)
- * @param segmentName arrecadação: the segment name as FEBRABAN lists it
- * @param valueIdentifier arrecadação: the value identifier (position 3: 6, 7, 8 or 9)
- * @param freeField bancário: the free field of the bank (positions 20 to 44)
+ * @param type {@code BANCARIO} (cobrança bancária) ou {@code ARRECADACAO} (concessionárias,
+ *     tributos e convênios)
+ * @param barcode o código de barras de 44 dígitos
+ * @param linhaDigitavel a linha digitável, só dígitos: 47 dígitos (bancário) ou 48 (arrecadação)
+ * @param bankCode bancário: o código do banco de 3 dígitos (posições 1 a 3 do código de barras)
+ * @param currencyCode bancário: o código da moeda (posição 4; 9 é o real)
+ * @param dueFactor bancário: o fator de vencimento (posições 6 a 9)
+ * @param dueDate bancário: o vencimento do fator no ciclo que começou em 2025-02-22; {@code null}
+ *     quando o fator é menor que 1000 (0000 indica sem vencimento)
+ * @param amountInCents o valor em centavos: posições 10 a 19 no bancário; posições 5 a 15 na
+ *     arrecadação quando o identificador de valor é 6 ou 8 (um valor em reais), senão {@code null}
+ * @param segment arrecadação: o segmento (posição 2)
+ * @param segmentName arrecadação: o nome do segmento como a FEBRABAN o lista
+ * @param valueIdentifier arrecadação: o identificador de valor (posição 3: 6, 7, 8 ou 9)
+ * @param freeField bancário: o campo livre do banco (posições 20 a 44)
  */
 public record BoletoInfo(
         BoletoType type,
@@ -43,10 +44,11 @@ public record BoletoInfo(
         String freeField) {
 
     /**
-     * Every component, under the camelCase key the TypeScript object and {@code spec/} use, in
-     * declaration order: the type as its code and the due date as {@code YYYY-MM-DD}.
+     * Todos os componentes, sob a chave em camelCase que o objeto de TypeScript e o {@code spec/}
+     * usam, na ordem de declaração: o tipo como o seu código e o vencimento como {@code
+     * YYYY-MM-DD}.
      *
-     * @return an unmodifiable map
+     * @return um mapa imutável
      */
     public Map<String, Object> toMap() {
         Map<String, Object> map = new LinkedHashMap<>();

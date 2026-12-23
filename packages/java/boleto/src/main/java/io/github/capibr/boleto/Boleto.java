@@ -12,15 +12,16 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Validates, converts and decodes Brazilian boletos.
+ * Valida, converte e decodifica boletos brasileiros.
  *
- * <p>Bancário (bank collection, Banco Central Carta-Circular 2.926): a 44-digit barcode or a
- * 47-digit typeable line (linha digitável), with three module 10 field check digits and a module 11
- * general check digit. Arrecadação (FEBRABAN collection layout): a 44-digit barcode starting with 8
- * or a 48-digit typeable line, with module 10 or 11 check digits chosen by the value identifier.
+ * <p>Bancário (cobrança bancária, Carta-Circular 2.926 do Banco Central): código de barras de 44
+ * dígitos ou linha digitável de 47 dígitos, com três dígitos verificadores de campo de módulo 10 e
+ * um dígito verificador geral de módulo 11. Arrecadação (layout de arrecadação da FEBRABAN): código
+ * de barras de 44 dígitos começando com 8 ou linha digitável de 48 dígitos, com dígitos
+ * verificadores de módulo 10 ou 11 escolhidos pelo identificador de valor.
  */
 public final class Boleto extends AbstractValidatableDocument {
-    /** FEBRABAN segment codes of arrecadação (position 2) and their names. */
+    /** Códigos de segmento da arrecadação na FEBRABAN (posição 2) e os seus nomes. */
     private static final Map<Character, String> SEGMENTS =
             Map.of(
                     '1', "Prefeituras",
@@ -32,142 +33,147 @@ public final class Boleto extends AbstractValidatableDocument {
                     '7', "Multas de trânsito",
                     '9', "Uso exclusivo do banco");
 
-    /** The segment codes FEBRABAN defines (0 and 8 are not defined). */
+    /** Os códigos de segmento que a FEBRABAN define (0 e 8 não são definidos). */
     private static final String SEGMENT_CODES = "12345679";
 
-    /** Value identifiers (position 3): 6 and 7 use module 10, 8 and 9 use module 11. */
+    /** Identificadores de valor (posição 3): 6 e 7 usam módulo 10; 8 e 9 usam módulo 11. */
     private static final String VALUE_IDENTIFIERS = "6789";
 
     /**
-     * First digits the generator draws for a bank code: anything but 8, which marks arrecadação.
+     * Primeiros dígitos que o gerador sorteia para um código de banco: qualquer um menos 8, que
+     * marca a arrecadação.
      */
     private static final String BANK_FIRST_DIGITS = "012345679";
 
-    /** Day 1000 of the due-date factor cycle that started on 2025-02-22. */
+    /** Dia 1000 do ciclo do fator de vencimento que começou em 2025-02-22. */
     private static final LocalDate FACTOR_BASE = LocalDate.of(2025, 2, 22);
 
-    /** The bancário typeable line, split into the groups of its mask. */
+    /** A linha digitável do bancário, dividida nos grupos da sua máscara. */
     private static final Pattern LINE_47 =
             Pattern.compile(
                     "([0-9]{5})([0-9]{5})([0-9]{5})([0-9]{6})([0-9]{5})([0-9]{6})([0-9])([0-9]{14})");
 
-    /** The arrecadação typeable line, split into its four fields and their check digits. */
+    /**
+     * A linha digitável da arrecadação, dividida nos seus quatro campos e nos dígitos verificadores
+     * deles.
+     */
     private static final Pattern LINE_48 =
             Pattern.compile(
                     "([0-9]{11})([0-9])([0-9]{11})([0-9])([0-9]{11})([0-9])([0-9]{11})([0-9])");
 
     /**
-     * Wraps a boleto to validate: a barcode (44 digits) or a typeable line (47 or 48), with or
-     * without separators.
+     * Recebe um boleto a validar: código de barras (44 dígitos) ou linha digitável (47 ou 48), com
+     * ou sem separadores.
      *
-     * @param value the boleto as typed; {@code null} is reported as {@code invalid_format}
+     * @param value o boleto como digitado; {@code null} é informado como {@code invalid_format}
      */
     public Boleto(String value) {
         super(value);
     }
 
     /**
-     * True when {@code value} is a valid boleto: a barcode (44 digits) or a typeable line (47 or
-     * 48).
+     * Verdadeiro quando {@code value} é um boleto válido: código de barras (44 dígitos) ou linha
+     * digitável (47 ou 48).
      *
-     * @param value the boleto as typed
-     * @return whether it is valid
+     * @param value o boleto como digitado
+     * @return se é válido
      */
     public static boolean isValid(String value) {
         return new Boleto(value).isValid();
     }
 
     /**
-     * Validates {@code value} and returns the rich result; {@code meta().type()} holds the boleto
-     * family ({@code "bancario"} or {@code "arrecadacao"}).
+     * Valida {@code value} e devolve o resultado completo; {@code meta().type()} traz a família do
+     * boleto ({@code "bancario"} ou {@code "arrecadacao"}).
      *
-     * @param value the boleto as typed
-     * @return the result
+     * @param value o boleto como digitado
+     * @return o resultado
      */
     public static ValidationResult validate(String value) {
         return new Boleto(value).validate();
     }
 
     /**
-     * Applies the mask of the typeable line (47 or 48 digits); a barcode, or anything else, is
-     * returned stripped.
+     * Aplica a máscara da linha digitável (47 ou 48 dígitos); um código de barras, ou qualquer
+     * outra coisa, é devolvido limpo.
      *
-     * @param value the boleto as typed
-     * @return the formatted value
+     * @param value o boleto como digitado
+     * @return o valor formatado
      */
     public static String format(String value) {
         return new Boleto(value).format();
     }
 
     /**
-     * Removes every character that is not an ASCII digit.
+     * Remove todo caractere que não seja dígito ASCII.
      *
-     * @param value the boleto as typed
-     * @return the digits
+     * @param value o boleto como digitado
+     * @return os dígitos
      */
     public static String strip(String value) {
         return new Boleto(value).strip();
     }
 
     /**
-     * Decodes a valid boleto: type, barcode, typeable line, bank, due date, amount and segment.
+     * Decodifica um boleto válido: tipo, código de barras, linha digitável, banco, vencimento,
+     * valor e segmento.
      *
-     * @param value the boleto as typed
-     * @return the decoded fields, or empty when the value is not a valid boleto
+     * @param value o boleto como digitado
+     * @return os campos decodificados, ou vazio quando o valor não é um boleto válido
      */
     public static Optional<BoletoInfo> parse(String value) {
         return new Boleto(value).parse();
     }
 
     /**
-     * The 44-digit barcode of a valid boleto.
+     * O código de barras de 44 dígitos de um boleto válido.
      *
-     * @param value the boleto as typed
-     * @return the barcode, or empty when the value is not a valid boleto
+     * @param value o boleto como digitado
+     * @return o código de barras, ou vazio quando o valor não é um boleto válido
      */
     public static Optional<String> toBarcode(String value) {
         return new Boleto(value).toBarcode();
     }
 
     /**
-     * The typeable line (digits only) of a valid boleto.
+     * A linha digitável (só dígitos) de um boleto válido.
      *
-     * @param value the boleto as typed
-     * @return the typeable line, or empty when the value is not a valid boleto
+     * @param value o boleto como digitado
+     * @return a linha digitável, ou vazio quando o valor não é um boleto válido
      */
     public static Optional<String> toLinhaDigitavel(String value) {
         return new Boleto(value).toLinhaDigitavel();
     }
 
     /**
-     * Generates a valid bancário boleto and returns its typeable line (47 digits), unmasked.
+     * Gera um boleto bancário válido e devolve a sua linha digitável (47 dígitos), sem máscara.
      *
-     * @return a typeable line that passes {@link #validate(String)}
+     * @return uma linha digitável que passa em {@link #validate(String)}
      */
     public static String generate() {
         return generate(BoletoType.BANCARIO, false);
     }
 
     /**
-     * Generates a valid boleto of {@code type} and returns its typeable line, unmasked.
+     * Gera um boleto válido do tipo {@code type} e devolve a sua linha digitável, sem máscara.
      *
-     * @param type the family
-     * @return a typeable line that passes {@link #validate(String)}
-     * @throws IllegalArgumentException when {@code type} is {@code null}
+     * @param type a família
+     * @return uma linha digitável que passa em {@link #validate(String)}
+     * @throws IllegalArgumentException quando {@code type} é {@code null}
      */
     public static String generate(BoletoType type) {
         return generate(type, false);
     }
 
     /**
-     * Generates a valid boleto and returns its typeable line: 47 digits for {@code BANCARIO}, 48
-     * for {@code ARRECADACAO}. Draws as the other languages do, so a seeded source gives the same
-     * boleto.
+     * Gera um boleto válido e devolve a sua linha digitável: 47 dígitos para {@code BANCARIO}, 48
+     * para {@code ARRECADACAO}. Sorteia como as outras linguagens, então uma fonte com semente dá o
+     * mesmo boleto.
      *
-     * @param type the family
-     * @param formatted whether to apply the mask of the typeable line
-     * @return a typeable line that passes {@link #validate(String)}
-     * @throws IllegalArgumentException when {@code type} is {@code null}
+     * @param type a família
+     * @param formatted se aplica a máscara da linha digitável
+     * @return uma linha digitável que passa em {@link #validate(String)}
+     * @throws IllegalArgumentException quando {@code type} é {@code null}
      */
     public static String generate(BoletoType type, boolean formatted) {
         String barcode;
@@ -191,10 +197,10 @@ public final class Boleto extends AbstractValidatableDocument {
     }
 
     /**
-     * Decodes the boleto: type, barcode, typeable line, bank, due date, amount and segment. The
-     * allow and deny lists are not consulted: this reads the number itself.
+     * Decodifica o boleto: tipo, código de barras, linha digitável, banco, vencimento, valor e
+     * segmento. As listas de permissão e de bloqueio não são consultadas: isto lê o próprio número.
      *
-     * @return the decoded fields, or empty when the value is not a valid boleto
+     * @return os campos decodificados, ou vazio quando o valor não é um boleto válido
      */
     public Optional<BoletoInfo> parse() {
         if (doValidate().isPresent()) {
@@ -239,18 +245,18 @@ public final class Boleto extends AbstractValidatableDocument {
     }
 
     /**
-     * The 44-digit barcode.
+     * O código de barras de 44 dígitos.
      *
-     * @return the barcode, or empty when the value is not a valid boleto
+     * @return o código de barras, ou vazio quando o valor não é um boleto válido
      */
     public Optional<String> toBarcode() {
         return parse().map(BoletoInfo::barcode);
     }
 
     /**
-     * The typeable line, digits only.
+     * A linha digitável, só dígitos.
      *
-     * @return the typeable line, or empty when the value is not a valid boleto
+     * @return a linha digitável, ou vazio quando o valor não é um boleto válido
      */
     public Optional<String> toLinhaDigitavel() {
         return parse().map(BoletoInfo::linhaDigitavel);
@@ -294,8 +300,8 @@ public final class Boleto extends AbstractValidatableDocument {
             return Optional.of(ReasonCode.WRONG_LENGTH);
         }
         if (typeOf(value) == BoletoType.ARRECADACAO) {
-            // A typeable line of 47 digits is bancário only, and a bank code never takes the 8
-            // that identifies arrecadação, so such a line cannot convert to a barcode.
+            // Uma linha digitável de 47 dígitos é só do bancário, e um código de banco nunca usa o
+            // 8 que identifica a arrecadação, então essa linha não pode virar código de barras.
             if (length == 47
                     || value.charAt(0) != '8'
                     || SEGMENT_CODES.indexOf(value.charAt(1)) < 0
@@ -321,16 +327,16 @@ public final class Boleto extends AbstractValidatableDocument {
                 : Optional.of(ReasonCode.BAD_CHECK_DIGIT);
     }
 
-    /** The boleto family. */
+    /** A família do boleto. */
     @Override
     protected DocumentMeta extractMeta(String normalized) {
         return DocumentMeta.builder().type(typeOf(normalized).code()).build();
     }
 
     /**
-     * Masks of the typeable line: {@code 00000.00000 00000.000000 00000.000000 0 00000000000000}
-     * (bancário, 47 digits) and {@code 00000000000-0 00000000000-0 00000000000-0 00000000000-0}
-     * (arrecadação, 48 digits). A barcode (44 digits) has no mask.
+     * Máscaras da linha digitável: {@code 00000.00000 00000.000000 00000.000000 0 00000000000000}
+     * (bancário, 47 dígitos) e {@code 00000000000-0 00000000000-0 00000000000-0 00000000000-0}
+     * (arrecadação, 48 dígitos). O código de barras (44 dígitos) não tem máscara.
      */
     @Override
     protected String mask(String stripped) {
@@ -342,19 +348,19 @@ public final class Boleto extends AbstractValidatableDocument {
         return line48.matches() ? line48.replaceFirst("$1-$2 $3-$4 $5-$6 $7-$8") : stripped;
     }
 
-    /** A random position of {@code chars}. */
+    /** Uma posição sorteada de {@code chars}. */
     private static int randomIndex(String chars) {
         return RandomSource.randomInt(0, chars.length() - 1);
     }
 
-    /** Whether the module 10 check digit at {@code end} of a bancário field fails. */
+    /** Se o dígito verificador de módulo 10 em {@code end} de um campo do bancário falha. */
     private static boolean fieldFails(String value, int start, int end) {
         return mod10(value.substring(start, end)) != value.charAt(end) - '0';
     }
 
     /**
-     * Module 10 check digit: weights 2, 1, 2, 1, ... from the rightmost digit, the digits of each
-     * product added up, and 10 minus the remainder of the sum by 10 (0 when it is 0).
+     * Dígito verificador de módulo 10: pesos 2, 1, 2, 1, ... a partir do dígito mais à direita, os
+     * algarismos de cada produto somados, e 10 menos o resto da soma por 10 (0 quando o resto é 0).
      */
     private static int mod10(String digits) {
         int sum = 0;
@@ -367,7 +373,10 @@ public final class Boleto extends AbstractValidatableDocument {
         return (10 - sum % 10) % 10;
     }
 
-    /** Weighted sum of module 11: weights 2, 3, ..., 9 from the rightmost digit, then 2 again. */
+    /**
+     * Soma ponderada do módulo 11: pesos 2, 3, ..., 9 a partir do dígito mais à direita, depois 2
+     * de novo.
+     */
     private static int sum11(String digits) {
         int sum = 0;
         int weight = 2;
@@ -378,21 +387,21 @@ public final class Boleto extends AbstractValidatableDocument {
         return sum % 11;
     }
 
-    /** Arrecadação module 11: 11 minus the remainder, 0 when the remainder is 0 or 1. */
+    /** Módulo 11 da arrecadação: 11 menos o resto, 0 quando o resto é 0 ou 1. */
     private static int mod11Arrecadacao(String digits) {
         int rest = sum11(digits);
         return rest < 2 ? 0 : 11 - rest;
     }
 
-    /** Bancário module 11 (general check digit): 11 minus the remainder, 1 for 0, 10 or 11. */
+    /** Módulo 11 do bancário (dígito verificador geral): 11 menos o resto, 1 para 0, 10 ou 11. */
     private static int mod11Bancario(String digits) {
         int rest = sum11(digits);
         return rest < 2 ? 1 : 11 - rest;
     }
 
     /**
-     * The boleto family: a value that starts with 8 (the FEBRABAN product identifier of
-     * arrecadação) or has 48 digits is arrecadação, anything else is bancário.
+     * A família do boleto: um valor que começa com 8 (o identificador de produto da arrecadação na
+     * FEBRABAN) ou tem 48 dígitos é arrecadação; qualquer outro é bancário.
      */
     private static BoletoType typeOf(String value) {
         return value.charAt(0) == '8' || value.length() == 48
@@ -400,17 +409,20 @@ public final class Boleto extends AbstractValidatableDocument {
                 : BoletoType.BANCARIO;
     }
 
-    /** Module 10 for value identifiers 6 and 7, module 11 for 8 and 9. */
+    /** Módulo 10 para os identificadores de valor 6 e 7, módulo 11 para 8 e 9. */
     private static int fieldCheckDigit(String value, String field) {
         return value.charAt(2) < '8' ? mod10(field) : mod11Arrecadacao(field);
     }
 
-    /** The general check digit of an arrecadação barcode, over its 43 other digits. */
+    /**
+     * O dígito verificador geral de um código de barras de arrecadação, sobre os seus outros 43
+     * dígitos.
+     */
     private static int arrecadacaoCheckDigit(String digits) {
         return fieldCheckDigit(digits, digits);
     }
 
-    /** Whether the general check digit of a 44-digit barcode verifies. */
+    /** Se o dígito verificador geral de um código de barras de 44 dígitos confere. */
     private static boolean generalCheckDigitOk(String barcode) {
         if (barcode.charAt(0) == '8') {
             String rest = barcode.substring(0, 3) + barcode.substring(4);
@@ -420,7 +432,10 @@ public final class Boleto extends AbstractValidatableDocument {
                 == barcode.charAt(4) - '0';
     }
 
-    /** The 44-digit barcode of a barcode or typeable line (47 or 48 digits). */
+    /**
+     * O código de barras de 44 dígitos de um código de barras ou de uma linha digitável (47 ou 48
+     * dígitos).
+     */
     private static String barcodeOf(String value) {
         if (value.length() == 47) {
             return value.substring(0, 4)
@@ -438,7 +453,7 @@ public final class Boleto extends AbstractValidatableDocument {
         return value;
     }
 
-    /** The typeable line (digits only) of a valid 44-digit barcode. */
+    /** A linha digitável (só dígitos) de um código de barras válido de 44 dígitos. */
     private static String lineOf(String barcode) {
         if (barcode.charAt(0) == '8') {
             StringBuilder line = new StringBuilder(48);

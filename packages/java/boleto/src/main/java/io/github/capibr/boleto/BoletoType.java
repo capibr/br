@@ -1,15 +1,18 @@
 package io.github.capibr.boleto;
 
 /**
- * The two boleto families: bank collection (cobrança) and utility and tax collection (arrecadação).
- * The {@code BoletoType} of the other languages; {@link #code()} gives its string, the one {@code
- * meta().type()} carries.
+ * As duas famílias de boleto: cobrança bancária e arrecadação (concessionárias e tributos). É o
+ * {@code BoletoType} das outras linguagens; {@link #code()} dá a sua string, a mesma que {@code
+ * meta().type()} traz.
  */
 public enum BoletoType {
-    /** Bank collection: a 47-digit typeable line (Carta-Circular 2.926). */
+    /** Cobrança bancária: linha digitável de 47 dígitos (Carta-Circular 2.926). */
     BANCARIO("bancario"),
 
-    /** Utilities, taxes and other agreements: a 48-digit typeable line (FEBRABAN layout). */
+    /**
+     * Concessionárias, tributos e outros convênios: linha digitável de 48 dígitos (layout da
+     * FEBRABAN).
+     */
     ARRECADACAO("arrecadacao");
 
     private final String code;
@@ -19,16 +22,16 @@ public enum BoletoType {
     }
 
     /**
-     * The family as the other languages and {@code meta().type()} write it, e.g. {@code
+     * A família como as outras linguagens e {@code meta().type()} a escrevem, por exemplo {@code
      * "bancario"}.
      *
-     * @return the lower-case code
+     * @return o código em minúsculas
      */
     public String code() {
         return code;
     }
 
-    /** Returns {@link #code()}. */
+    /** Devolve {@link #code()}. */
     @Override
     public String toString() {
         return code;
