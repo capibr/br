@@ -287,6 +287,17 @@ jobs:
                     - certidao
                     - cartao
                     - cep
+                    - boleto
+                    - pix-copia-e-cola
+                    - chave-nfe
+                    - feriados
+                    - dias-uteis
+                    - extenso
+                    - ddd
+                    - telefone
+                    - rg
+                    - conta-bancaria
+                    - gerador
                 java: ['17', '21', '25']
 
         defaults:

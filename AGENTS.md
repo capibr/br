@@ -2,8 +2,7 @@
 
 `capibr/br` holds the Capibr packages for Brazilian documents, one package per document plus a
 shared base, each in TypeScript and PHP with the same API, in Python for `core`, `cpf` and `cnpj`
-so far, and in Java for those and for `pix`, `ie`, `cnh`, `renavam`, `placa`, `pis`, `cns`,
-`titulo-eleitor`, `certidao`, `cartao` and `cep` (the other packages are planned in both). Today:
+so far (the other packages are planned there), and in Java for all of them. Today:
 `core` (the base), `cpf`,
 `cnpj` (numeric and alphanumeric CNPJ), `pix` (PIX keys, built on `cpf` and `cnpj`), `ie`
 (Inscrição Estadual of the 27 states), `cnh` (driver's license number), `renavam` (vehicle
@@ -18,7 +17,7 @@ words), `ddd` (Anatel area codes), `telefone` (phone numbers, built on `ddd`), `
 the CIN, built on `cpf`), `conta-bancaria` (agency and account check digits of the banks that
 publish their rule) and `gerador` (coherent fake test data: people, companies, vehicles and
 payment cards, built on the document packages, with seeded generation that gives the same data
-in both languages).
+in every language).
 JS packages live in `packages/js/<name>` (`@capibr/<name>`, ESM, Node 22+) and are npm
 workspaces of the root `package.json`; PHP packages live in `packages/php/<name>`
 (`capibr/<name>`, namespace `Capibr\<Name>\`, PHP 8.3+), each with its own `composer.json`;
@@ -56,7 +55,8 @@ enforces it.
   `bash ../scripts/mutation.sh` (mutmut; fails unless every mutant is killed).
 - Java, from `packages/java` (JDK 17+ and Maven 3.9; JDK 21+ also runs Error Prone and the
   google-java-format check): `mvn -pl <name> -am install` (JUnit, JaCoCo at 100% of lines,
-  branches and methods in `verify`; `-am` builds `core` first, and `cpf` and `cnpj` for `pix`),
+  branches and methods in `verify`; `-am` builds `core` first and then the siblings of rule 9,
+  such as `cpf` and `cnpj` for `pix`),
   `mvn spotless:apply` (fixes the
   formatting), `mvn -pl <name> test -Dtest=ParityTest -Djacoco.skip=true` and
   `mvn -pl <name> org.pitest:pitest-maven:mutationCoverage` (PIT; fails unless every mutant is
@@ -197,6 +197,34 @@ enforces it.
     `null` or unknown state throws `InvalidStateRuleException` (a `ValidationException`; `generate`
     throws it with `ie` and `""`); `Ie.strip(v)` takes no state. PIX trims what PHP's `trim()`
     trims, and a pattern writes the vertical tab as `\x0B` (in Java `\v` is every vertical space).
+    A value that TypeScript returns as `T | null` from a lookup comes back as an `Optional<T>`
+    (`Boleto.parse`, `toBarcode`, `toLinhaDigitavel`, `PixCopiaECola.parse`, `ChaveNfe.parse`,
+    `Ddd.info`, `Telefone.info`, `Rg.info`), while a record component stays nullable (`null` where
+    TypeScript has `null`). A TypeScript options object becomes an immutable record with a
+    `defaults()` factory and `withX` methods that return a copy (`HolidayOptions`,
+    `BusinessDayOptions`, `NumeroOptions`, `MoedaOptions`, `OrdinalOptions`, `RgOptions`,
+    `PessoaOptions`, `EmpresaOptions`, `VeiculoOptions`, `CartaoOptions`;
+    `PixCopiaEColaOptions.of(key, merchantName, merchantCity)` for the three required fields), and
+    every static helper also has the overload without it. String unions are enums with `code()`:
+    `BoletoType`, `BrCodeType`, `IssuerType`, `HolidayType`, `TelefoneType`, `RgType`,
+    `ContaBancariaReason`, `ContaBancariaField`, `Sex` and `PessoaPixType`; a `null` there throws
+    `IllegalArgumentException`. A value outside those unions cannot be written in Java, so the
+    `gerador` parity test reads such a case of `spec/` as the `IllegalArgumentException` of
+    looking up the code. Dates are `LocalDate`,
+    in and out (`feriados`, `dias-uteis`, `BoletoInfo.dueDate`, `Pessoa.birthDate`,
+    `Empresa.openingDate`), with a `String` overload for `YYYY-MM-DD` input; `toMap()` gives the
+    `YYYY-MM-DD` and camelCase keys of TypeScript. A value TypeScript takes as `string | number`
+    has a `String` and an `int` overload (`Ddd`, `Telefone.generate`'s area code,
+    `ContaBancaria`'s bank); `extenso` takes `long`, `BigInteger` or `String`. A RangeError of
+    TypeScript is an `IllegalArgumentException`. Positional booleans become named methods, as in
+    `cnpj`: `ChaveNfe.generateAlphanumeric(model, formatted)` and `Rg.generateCin(formatted)`.
+    `feriados` and `extenso` depend on no package, not even `capibr-core`, and `dias-uteis` on
+    `capibr-feriados` only. The data tables of `feriados` (`Rules.java`), `ddd` (`Codes.java`) and
+    `telefone` (`ShortCodes.java`) are generated from the JSON in `packages/js/<name>/scripts` by
+    `java scripts/GenerateTables.java` (run from `packages/java`, then `mvn spotless:apply`), and a
+    test in each package compares the class with that JSON. `gerador` replaces the source with
+    `RandomSource.withSource` and `fromUnitInterval` over Mulberry32 (`Seed.java`), and its
+    `Tables.java` is compared with the tables of `spec/gerador.json`.
     Check: `mvn install` on JDK 21 (CI).
 
 ## Never
@@ -275,7 +303,15 @@ enforces it.
   `titulo-eleitor` (package `tituloeleitor`), `certidao`, `cartao` and `cep` follow the same layout,
   `pix` with the enum `PixKeyType` and `cartao` with the enum `CardBrand`. `ie` holds `Ie.java`,
   `Rules.java` (package-private, the rule of each state), `StateEnum.java` and
-  `InvalidStateRuleException.java`. Tests sit in
+  `InvalidStateRuleException.java`. `boleto`, `pix-copia-e-cola` (package `pixcopiaecola`),
+  `chave-nfe` (`chavenfe`), `telefone` and `rg` follow the document layout, with their info
+  records (`BoletoInfo`, `PixCopiaEColaInfo`, `ChaveNfeInfo`, `TelefoneInfo`, `RgInfo`) and enums
+  beside the class. `feriados`, `dias-uteis` (`diasuteis`), `extenso`, `ddd`, `conta-bancaria`
+  (`contabancaria`) and `gerador` are final classes of static methods (`Feriados`, `DiasUteis`,
+  `Extenso`, `Ddd`, `ContaBancaria`, `Gerador`) with their records, enums and options records;
+  the generated tables are package-private (`feriados/Rules.java`, `ddd/Codes.java`,
+  `telefone/ShortCodes.java`, `gerador/Tables.java`), as are `conta-bancaria/Rules.java` and
+  `gerador/Seed.java`. `packages/java/scripts/GenerateTables.java` writes the first three. Tests sit in
   `src/test/java` of each package, each with a `SpecFiles` helper that finds `spec/`.
 - `.github/workflows/`: `ci.yml` (format, JS, PHP, Python and Java matrices per package), `commitlint.yml`,
   `release.yml` (Release Please, then npm trusted publishing through OIDC: no `NPM_TOKEN`; PyPI

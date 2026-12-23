@@ -146,6 +146,18 @@ packages/
   java/certidao         capibr-certidao           matrícula das certidões em Java (io.github.capibr.certidao)
   java/cartao           capibr-cartao             número de cartão (Luhn) em Java (io.github.capibr.cartao)
   java/cep              capibr-cep                CEP em Java (io.github.capibr.cep)
+  java/boleto           capibr-boleto             boleto bancário e de arrecadação em Java (io.github.capibr.boleto)
+  java/pix-copia-e-cola capibr-pix-copia-e-cola   Pix copia e cola (BR Code) em Java (io.github.capibr.pixcopiaecola)
+  java/chave-nfe        capibr-chave-nfe          chave de acesso da NF-e e afins em Java (io.github.capibr.chavenfe)
+  java/feriados         capibr-feriados           feriados nacionais e estaduais em Java (io.github.capibr.feriados)
+  java/dias-uteis       capibr-dias-uteis         dias úteis em Java (io.github.capibr.diasuteis)
+  java/extenso          capibr-extenso            números e valores por extenso em Java (io.github.capibr.extenso)
+  java/ddd              capibr-ddd                códigos DDD em Java (io.github.capibr.ddd)
+  java/telefone         capibr-telefone           telefones em Java (io.github.capibr.telefone)
+  java/rg               capibr-rg                 RG e CIN em Java (io.github.capibr.rg)
+  java/conta-bancaria   capibr-conta-bancaria     agência e conta com dígito em Java (io.github.capibr.contabancaria)
+  java/gerador          capibr-gerador            dados de teste coerentes em Java (io.github.capibr.gerador)
+  java/scripts          GenerateTables.java       gera as tabelas Java de feriados, ddd e telefone
 spec/
   cpf.json                                        casos do CPF, lidos por todas as linguagens
   cnpj.json                                       casos do CNPJ
@@ -222,8 +234,7 @@ e o Infection.
 1. **As linguagens se comportam igual.** Uma mudança em `packages/js/<pacote>` vai para
    `packages/php/<pacote>` no mesmo pull request, e para `packages/python/<pacote>` e
    `packages/java/<pacote>` quando o pacote já existe nessas linguagens (em Python, por enquanto
-   `core`, `cpf` e `cnpj`; em Java, também `pix`, `ie`, `cnh`, `renavam`, `placa`, `pis`, `cns`,
-   `titulo-eleitor`, `certidao`, `cartao` e `cep`).
+   `core`, `cpf` e `cnpj`; em Java, todos).
 2. **A spec é a fonte da verdade.** Um caso novo entra em `spec/<documento>.json`, nunca nos
    testes de uma linguagem só. Nunca remova um caso da spec para um pacote passar: corrija o
    comportamento.
@@ -253,9 +264,16 @@ e o Infection.
 10. **Java**: Java 17 como mínimo, testado no 17, no 21 e no 25; Error Prone com todo aviso como
     erro e google-java-format no estilo AOSP (4 espaços, 100 colunas), os dois no JDK 21 ou mais
     recente. Coordenadas `io.github.capibr:capibr-<doc>`, pacote e módulo `io.github.capibr.<doc>`
-    e dependência só do `capibr-core` (faixa `[0.1.0,0.2)`). Os nomes seguem o TypeScript em
-    camelCase, com os atalhos como métodos estáticos da classe (`Cpf.isValid(v)`,
-    `Cpf.generate(true)`) e `null` no papel do valor que não é texto (`invalid_format`).
+    e dependência só do `capibr-core` (faixa `[0.1.0,0.2)`), mais os irmãos da regra 8. Os nomes
+    seguem o TypeScript em camelCase, com os atalhos como métodos estáticos da classe
+    (`Cpf.isValid(v)`, `Cpf.generate(true)`) e `null` no papel do valor que não é texto
+    (`invalid_format`). O que o TypeScript devolve como `null` numa consulta vem como `Optional`
+    (`Boleto.parse(v)`, `Ddd.info(v)`); um objeto de opções vira um record imutável com
+    `defaults()` e métodos `with...` (`HolidayOptions.defaults().withUf("SP")`); um texto de uma
+    lista fechada vira um enum com `code()` (`BoletoType.ARRECADACAO`); e as datas são
+    `LocalDate`, com a versão que recebe o texto `AAAA-MM-DD`. As tabelas de `feriados`, `ddd` e
+    `telefone` saem do mesmo JSON do TypeScript por `java scripts/GenerateTables.java` (rodado em
+    `packages/java`, seguido de `mvn spotless:apply`).
 
 ## Adicionar um documento novo
 

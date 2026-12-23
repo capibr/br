@@ -65,6 +65,17 @@
         <module>certidao</module>
         <module>cartao</module>
         <module>cep</module>
+        <module>boleto</module>
+        <module>pix-copia-e-cola</module>
+        <module>chave-nfe</module>
+        <module>feriados</module>
+        <module>dias-uteis</module>
+        <module>extenso</module>
+        <module>ddd</module>
+        <module>telefone</module>
+        <module>rg</module>
+        <module>conta-bancaria</module>
+        <module>gerador</module>
     </modules>
 
     <properties>
