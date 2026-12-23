@@ -26,19 +26,19 @@ use Capibr\Telefone\Telefone;
 use Capibr\TituloEleitor\TituloEleitor;
 
 /**
- * The validator of each method's output: the method's own Capibr package. Mirrors
+ * O validador da saída de cada método: o próprio pacote da Capibr do método. Espelha
  * packages/js/faker/tests/validators.ts.
  */
 final class Validators
 {
-    /** The names of the methods, as {@see check()} knows them. */
+    /** Os nomes dos métodos, como {@see check()} os conhece. */
     public const NAMES = [
         'cpf', 'cnpj', 'ie', 'cnh', 'renavam', 'placa', 'pis', 'cns', 'tituloEleitor', 'cep',
         'telefone', 'boleto', 'pixKey', 'chaveNfe', 'contaBancaria', 'pessoa', 'empresa', 'veiculo',
     ];
 
     /**
-     * True when $value is what $method must give for $options.
+     * True quando $value é o que $method deve dar para $options.
      *
      * @param array<string, mixed> $options
      */
@@ -79,7 +79,7 @@ final class Validators
         };
     }
 
-    /** True when $value holds a character other than a letter or a digit. */
+    /** True quando $value tem algum caractere que não é letra nem dígito. */
     private static function masked(string $value): bool
     {
         return preg_match('/[^0-9A-Z]/i', $value) === 1;

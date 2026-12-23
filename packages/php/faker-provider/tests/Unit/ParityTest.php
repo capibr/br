@@ -7,7 +7,7 @@ use Capibr\FakerProvider\Tests\Validators;
 use Faker\Factory;
 use Faker\Generator;
 
-/** Walks up from $start to the nearest spec/$file, as the JS parity test does. */
+/** Sobe a partir de $start até o spec/$file mais próximo, como faz o teste de paridade do JS. */
 function fakerSpecPath(string $start, string $file): string
 {
     $dir = $start;
@@ -39,7 +39,7 @@ function fakerWithProvider(): Generator
     return $faker;
 }
 
-/** The value as it compares between two runs. */
+/** O valor na forma em que é comparado entre duas execuções. */
 function comparable(mixed $value): mixed
 {
     return is_object($value) && method_exists($value, 'toArray') ? $value->toArray() : $value;
@@ -68,8 +68,8 @@ test('spec/faker.json lists exactly the methods of the provider', function (): v
     expect($names)->toBe($declared)->and($validators)->toBe($declared);
 });
 
-// One test per method, not a dataset: Infection reads the JUnit report, where a dataset nests
-// the test cases one level deeper than the other tests of the file.
+// Um teste por método, não um dataset: o Infection lê o relatório JUnit, em que um dataset
+// aninha os casos de teste um nível abaixo dos outros testes do arquivo.
 foreach (fakerSpec()['methods'] as ['name' => $name, 'calls' => $calls]) {
     test("{$name}() gives values its validator accepts, over every seed", function () use ($name, $calls): void {
         $faker = fakerWithProvider();
@@ -80,7 +80,7 @@ foreach (fakerSpec()['methods'] as ['name' => $name, 'calls' => $calls]) {
                 $value = $faker->{$name}(...$options);
                 $context = json_encode($options) . " seed {$seed}: " . json_encode(comparable($value));
                 expect(Validators::check($name, $value, $options))->toBeTrue($context);
-                // The same seed gives the same value.
+                // A mesma semente dá o mesmo valor.
                 $faker->seed($seed);
                 expect(comparable($faker->{$name}(...$options)))->toBe(comparable($value));
             }

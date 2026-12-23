@@ -39,9 +39,9 @@ function newFaker(string $locale = Factory::DEFAULT_LOCALE): Generator
 }
 
 /**
- * A generator whose first numberBetween() gives $first ('min' or 'max' of the range asked),
- * and whose later draws are the usual ones (a draw fixed forever would make the generators
- * that redraw loop).
+ * Um gerador cujo primeiro numberBetween() dá $first ('min' ou 'max' do intervalo pedido) e
+ * cujos sorteios seguintes são os de sempre (um sorteio fixo para sempre faria os geradores
+ * que sorteiam de novo entrarem em laço).
  */
 function firstDraw(string $first): Generator
 {
@@ -110,6 +110,19 @@ test('inside Gerador::withSeed(), the seeded sequence goes on after a faker call
     [$a, $b] = Gerador::withSeed(5, static fn (): array => [Cpf::generate(), Cpf::generate()]);
 
     expect($first)->toBe($a)->and($third)->toBe($b);
+});
+
+test('inside withFaker, the Faker draws go on after a seeded Gerador call', function (): void {
+    $faker = newFaker();
+    $run = static fn (): array => $faker->withFaker(static fn (): array => [
+        Gerador::cartao(seed: 1)->number,
+        Cpf::generate(),
+    ]);
+    $faker->seed(7);
+    $first = $run();
+    $faker->seed(7);
+
+    expect($run())->toBe($first);
 });
 
 test('gives the same values after the same seed, and others after another seed', function (): void {
