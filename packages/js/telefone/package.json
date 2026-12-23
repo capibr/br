@@ -1,6 +1,6 @@
 {
     "name": "@capibr/telefone",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Validação, formatação e geração de números de telefone do Brasil (fixo, celular, 0800 e serviços de utilidade pública) pelas regras de numeração da Anatel.",
     "license": "MIT",
     "author": {
@@ -72,7 +72,7 @@
     },
     "dependencies": {
         "@capibr/core": "^0.1.0",
-        "@capibr/ddd": "^0.1.0"
+        "@capibr/ddd": "^0.1.1"
     },
     "devDependencies": {
         "@stryker-mutator/core": "^10.1.1",
