@@ -19,7 +19,7 @@
     "packages/php/pis": "0.1.0",
     "packages/js/cns": "0.1.0",
     "packages/php/cns": "0.1.0",
-    "packages/js/titulo-eleitor": "0.1.0",
+    "packages/js/titulo-eleitor": "0.1.1",
     "packages/php/titulo-eleitor": "0.1.0",
     "packages/js/certidao": "0.1.0",
     "packages/php/certidao": "0.1.0",
