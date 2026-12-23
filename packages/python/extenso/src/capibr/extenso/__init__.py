@@ -1,6 +1,6 @@
-"""Numbers, amounts in reais and ordinals written out in Brazilian Portuguese.
+"""Números, valores em reais e ordinais por extenso, em português do Brasil.
 
-The Python counterpart of ``@capibr/extenso`` (TypeScript) and ``capibr/extenso`` (PHP).
+A versão Python de ``@capibr/extenso`` (TypeScript) e ``capibr/extenso`` (PHP).
 """
 
 from capibr.extenso._extenso import moeda, numero, ordinal

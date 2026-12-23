@@ -1,4 +1,4 @@
-"""The words the numbers are written with (internal)."""
+"""As palavras com que os números são escritos (interno)."""
 
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ UNITS: tuple[str, ...] = (
     "dezoito",
     "dezenove",
 )
-"""Words of the numbers 1 to 19 (Brazilian spelling); zero is written by the cardinal alone."""
+"""Palavras dos números de 1 a 19 (grafia brasileira); o zero é escrito só pelo cardinal."""
 
 TENS: tuple[str, ...] = (
     "",
@@ -38,7 +38,7 @@ TENS: tuple[str, ...] = (
     "oitenta",
     "noventa",
 )
-"""Words of the tens, by their digit."""
+"""Palavras das dezenas, pelo seu dígito."""
 
 HUNDREDS: tuple[str, ...] = (
     "",
@@ -52,7 +52,7 @@ HUNDREDS: tuple[str, ...] = (
     "oitocentos",
     "novecentos",
 )
-"""Words of the hundreds, by their digit."""
+"""Palavras das centenas, pelo seu dígito."""
 
 CLASSES: tuple[tuple[str, str], ...] = (
     ("milhão", "milhões"),
@@ -60,7 +60,7 @@ CLASSES: tuple[tuple[str, str], ...] = (
     ("trilhão", "trilhões"),
     ("quatrilhão", "quatrilhões"),
 )
-"""Singular and plural of each class above the thousands: 10^6, 10^9, 10^12 and 10^15."""
+"""Singular e plural de cada classe acima do milhar: 10^6, 10^9, 10^12 e 10^15."""
 
 ORDINAL_UNITS: tuple[str, ...] = (
     "",
@@ -74,7 +74,7 @@ ORDINAL_UNITS: tuple[str, ...] = (
     "oitavo",
     "nono",
 )
-"""Ordinal words of the units."""
+"""Palavras ordinais das unidades."""
 
 ORDINAL_TENS: tuple[str, ...] = (
     "",
@@ -88,7 +88,7 @@ ORDINAL_TENS: tuple[str, ...] = (
     "octogésimo",
     "nonagésimo",
 )
-"""Ordinal words of the tens."""
+"""Palavras ordinais das dezenas."""
 
 ORDINAL_HUNDREDS: tuple[str, ...] = (
     "",
@@ -102,4 +102,4 @@ ORDINAL_HUNDREDS: tuple[str, ...] = (
     "octingentésimo",
     "noningentésimo",
 )
-"""Ordinal words of the hundreds."""
+"""Palavras ordinais das centenas."""
