@@ -1,4 +1,4 @@
-"""Parity: spec/telefone.json, read by every language. Add or change cases only in that JSON."""
+"""Paridade: spec/telefone.json, lido por toda linguagem. Casos novos ou mudados só nesse JSON."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from capibr.telefone import DocumentMeta
 
 
 def find_spec(start: Path, file: str) -> Path:
-    """Walks up from ``start`` to the nearest ``spec/<file>`` (works from ``mutants/`` too)."""
+    """Sobe a partir de ``start`` até o ``spec/<file>`` mais próximo (funciona em ``mutants/``)."""
     for directory in (start, *start.parents):
         candidate = directory / "spec" / file
         if candidate.is_file():

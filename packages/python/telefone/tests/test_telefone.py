@@ -32,7 +32,7 @@ def _restore_source() -> Iterator[None]:
 
 
 def find_source(start: Path) -> Path:
-    """Walks up from ``start`` to packages/js/telefone/scripts/codigos-utilidade-publica.json."""
+    """Sobe desde ``start`` até packages/js/telefone/scripts/codigos-utilidade-publica.json."""
     for directory in (start, *start.parents):
         candidate = directory / "js" / "telefone" / "scripts" / "codigos-utilidade-publica.json"
         if candidate.is_file():
@@ -50,7 +50,7 @@ def kind(value: str) -> str | None:
 
 
 def picks(*indexes: int) -> Callable[[int, int], int]:
-    """A source that returns ``indexes`` in order, then the lowest number of each range."""
+    """Uma fonte que devolve ``indexes`` em ordem e depois o menor número de cada faixa."""
     queue = list(indexes)
 
     def source(minimum: int, _maximum: int) -> int:
