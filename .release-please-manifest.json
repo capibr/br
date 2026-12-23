@@ -40,7 +40,7 @@
     "packages/js/extenso": "0.1.0",
     "packages/php/extenso": "0.1.0",
     "packages/js/ddd": "0.1.0",
-    "packages/php/ddd": "0.1.0",
+    "packages/php/ddd": "0.1.1",
     "packages/js/telefone": "0.1.0",
     "packages/php/telefone": "0.1.0",
     "packages/js/rg": "0.1.0",
