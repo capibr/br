@@ -189,10 +189,16 @@ export const GENERATORS: readonly Generator[] = [
     }),
     simple('cnh', 'CNH', [], () => () => cnh.generate()),
     simple('renavam', 'RENAVAM', ['formatado'], (v) => () => renavam.generate(formatted(v))),
-    simple('placa', 'placa, com --antiga no padrão antigo', ['formatado', 'antiga'], (v) => {
-        const old = flag(v, 'antiga');
-        return () => placa.generate(formatted(v), old);
-    }),
+    simple(
+        'placa',
+        'placa, com --antiga no padrão antigo',
+        ['formatado', 'antiga'],
+        (v) => {
+            const old = flag(v, 'antiga');
+            return () => placa.generate(formatted(v), old);
+        },
+        ['license-plate'],
+    ),
     simple('pis', 'PIS/PASEP', ['formatado'], (v) => () => pis.generate(formatted(v))),
     simple('cns', 'CNS', ['formatado'], (v) => () => cns.generate(formatted(v))),
     simple(
@@ -243,7 +249,7 @@ export const GENERATORS: readonly Generator[] = [
             const ddd = text(v, 'ddd') ?? null;
             return () => telefone.generate(type, ddd, formatted(v));
         },
-        ['tel'],
+        ['tel', 'phone'],
     ),
     simple('rg', 'RG, ou CIN com --cin', ['cin', 'formatado'], (v) => {
         const options = { cin: flag(v, 'cin'), formatted: formatted(v) };
@@ -251,7 +257,7 @@ export const GENERATORS: readonly Generator[] = [
     }),
     {
         name: 'conta-bancaria',
-        aliases: ['conta'],
+        aliases: ['conta', 'bank-account'],
         label: 'agência e conta, com --banco',
         options: ['banco', 'formatado'],
         prepare: (v) => {
@@ -268,7 +274,7 @@ export const GENERATORS: readonly Generator[] = [
     },
     {
         name: 'pessoa',
-        aliases: [],
+        aliases: ['person'],
         label: 'pessoa com documentos coerentes',
         options: ['uf', 'sexo', 'idade-min', 'idade-max', 'pix', 'formatado', 'referencia'],
         prepare: (v) => {
@@ -281,7 +287,7 @@ export const GENERATORS: readonly Generator[] = [
     },
     {
         name: 'empresa',
-        aliases: [],
+        aliases: ['company'],
         label: 'empresa com CNPJ, IE e endereço da mesma UF',
         options: ['uf', 'alfanumerico', 'formatado', 'referencia'],
         prepare: (v) => {
@@ -298,7 +304,7 @@ export const GENERATORS: readonly Generator[] = [
     },
     {
         name: 'veiculo',
-        aliases: [],
+        aliases: ['vehicle'],
         label: 'veículo com placa, RENAVAM e ano',
         options: ['antiga', 'formatado', 'referencia'],
         prepare: (v) => {
@@ -316,7 +322,7 @@ export const GENERATORS: readonly Generator[] = [
     },
     {
         name: 'cartao',
-        aliases: [],
+        aliases: ['payment-card'],
         label: 'cartão de teste com bandeira e validade',
         options: ['bandeira', 'formatado', 'referencia'],
         prepare: (v) => {

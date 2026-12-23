@@ -398,7 +398,9 @@ describe('gerar, the usage', () => {
         expect(result.code).toBe(0);
         expect(result.out).toContain('Uso: capibr gerar <tipo> [opções]');
         expect(result.out).toContain(`quantos gerar (1 por padrão, até ${MAX_QTD})`);
-        expect(result.out).toContain('  pessoa            pessoa com documentos coerentes\n');
+        expect(result.out).toContain(
+            '  pessoa            pessoa com documentos coerentes (atalho: person)\n',
+        );
         expect(result.out).toContain('  titulo-eleitor    título de eleitor (atalho: titulo)\n');
         expect(result.out).toContain(
             '  pix-copia-e-cola  Pix copia e cola, com --tipo da chave (atalhos: copia-e-cola, brcode)\n',

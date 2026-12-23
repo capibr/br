@@ -120,12 +120,12 @@ export const DOCUMENTS: readonly DocumentKind[] = [
     },
     plain('cnh', 'CNH', cnh),
     plain('renavam', 'RENAVAM', renavam),
-    plain('placa', 'placa (Mercosul ou antiga)', placa),
+    plain('placa', 'placa (Mercosul ou antiga)', placa, ['license-plate']),
     plain('pis', 'PIS/PASEP/NIT', pis),
     plain('cns', 'CNS (cartão do SUS)', cns),
     plain('titulo-eleitor', 'título de eleitor', tituloEleitor, ['titulo']),
     plain('certidao', 'matrícula de certidão', certidao),
-    plain('cartao', 'número de cartão (Luhn)', cartao),
+    plain('cartao', 'número de cartão (Luhn)', cartao, ['payment-card']),
     plain('cep', 'CEP', cep),
     plain('boleto', 'boleto (linha digitável ou código de barras)', boleto),
     plain('pix-copia-e-cola', 'Pix copia e cola, o BR Code', pixCopiaECola, [
@@ -136,6 +136,7 @@ export const DOCUMENTS: readonly DocumentKind[] = [
     {
         ...plain('telefone', 'telefone fixo, celular, 0800 ou de utilidade pública', telefone, [
             'tel',
+            'phone',
         ]),
         options: ['e164'],
         format: (value, values) =>
@@ -153,7 +154,7 @@ export const DOCUMENTS: readonly DocumentKind[] = [
     },
     {
         name: 'conta-bancaria',
-        aliases: ['conta'],
+        aliases: ['conta', 'bank-account'],
         label: 'agência e conta, com --banco',
         options: ['banco'],
         words: 2,
