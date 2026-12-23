@@ -1,17 +1,17 @@
 package io.github.capibr.contabancaria;
 
 /**
- * Which input a failed validation refers to; {@link #code()} gives the string the other languages
- * use.
+ * A qual entrada uma validação que falhou se refere; {@link #code()} dá a string que as outras
+ * linguagens usam.
  */
 public enum ContaBancariaField {
-    /** The bank code. */
+    /** O código do banco. */
     BANK("bank"),
 
-    /** The agency. */
+    /** A agência. */
     AGENCIA("agencia"),
 
-    /** The account. */
+    /** A conta. */
     CONTA("conta");
 
     private final String code;
@@ -21,15 +21,15 @@ public enum ContaBancariaField {
     }
 
     /**
-     * The code shared by every language and by {@code spec/}, e.g. {@code "bank"}.
+     * O código compartilhado por toda linguagem e pelo {@code spec/}, por exemplo {@code "bank"}.
      *
-     * @return the snake_case code
+     * @return o código em minúsculas
      */
     public String code() {
         return code;
     }
 
-    /** Returns {@link #code()}. */
+    /** Devolve {@link #code()}. */
     @Override
     public String toString() {
         return code;

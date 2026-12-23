@@ -28,7 +28,8 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
 /**
- * Parity: spec/conta-bancaria.json, read by every language. Add or change cases only in that JSON.
+ * Paridade: spec/conta-bancaria.json, lido por toda linguagem. Inclua ou altere casos só nesse
+ * JSON.
  */
 class ParityTest {
     private static final Gson GSON = new GsonBuilder().serializeNulls().create();

@@ -6,38 +6,39 @@ import java.util.List;
 import java.util.regex.Pattern;
 
 /**
- * Agency and account check digits of the banks that publish their rule: Banco do Brasil (001),
- * Santander (033), Bradesco (237) and Itaú (341).
+ * Dígitos verificadores de agência e conta dos bancos que publicam a sua regra: Banco do Brasil
+ * (001), Santander (033), Bradesco (237) e Itaú (341).
  *
- * <p>The bank picks the rule (see {@link #supportedBanks()}); a bank whose rule this package does
- * not implement is {@code unsupported_bank}, never valid. The bank is a COMPE code given as a
- * number ({@code 1}) or a string of 1 to 3 digits with optional ASCII whitespace around it ({@code
- * "001"}, {@code " 1 "}).
+ * <p>O banco escolhe a regra (veja {@link #supportedBanks()}); um banco cuja regra este pacote não
+ * implementa é {@code unsupported_bank}, nunca válido. O banco é um código COMPE dado como número
+ * ({@code 1}) ou como string de 1 a 3 dígitos com espaços em branco ASCII opcionais em volta
+ * ({@code "001"}, {@code " 1 "}).
  */
 public final class ContaBancaria {
-    /** What an agency or an account drops: ASCII whitespace, dots and hyphens. */
+    /** O que uma agência ou uma conta descarta: espaços em branco ASCII, pontos e hifens. */
     private static final Pattern SEPARATORS = Pattern.compile("[\\t\\n\\x0B\\f\\r .-]");
 
-    /** ASCII whitespace, which a bank code drops. */
+    /** Espaços em branco ASCII, que um código de banco descarta. */
     private static final Pattern WHITESPACE = Pattern.compile("[\\t\\n\\x0B\\f\\r ]");
 
-    /** A bank code: 1 to 3 ASCII digits. */
+    /** Um código de banco: de 1 a 3 dígitos ASCII. */
     private static final Pattern BANK = Pattern.compile("[0-9]{1,3}");
 
-    /** A character that is not an ASCII digit. */
+    /** Um caractere que não é dígito ASCII. */
     private static final Pattern NON_DIGIT = Pattern.compile("[^0-9]");
 
-    /** The ASCII letters a to z. */
+    /** As letras ASCII de a a z. */
     private static final String LOWER = "abcdefghijklmnopqrstuvwxyz";
 
-    /** The upper case of each letter of {@link #LOWER}. */
+    /** A maiúscula de cada letra de {@link #LOWER}. */
     private static final String UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
     private ContaBancaria() {}
 
     /**
-     * An agency or an account read as the bank lays it out: the number (zero-padded) and its check
-     * digit ({@code null} when the field has none), or the reason it cannot be read.
+     * Uma agência ou uma conta lida como o banco a organiza: o número (completado com zeros) e o
+     * seu dígito verificador ({@code null} quando o campo não tem), ou o motivo de não poder ser
+     * lida.
      */
     private record Field(String number, String dv, ContaBancariaReason reason) {
         static Field failure(ContaBancariaReason reason) {
@@ -50,12 +51,12 @@ public final class ContaBancaria {
     }
 
     /**
-     * Drops ASCII whitespace, dots and hyphens and upper-cases ASCII letters ({@code "1234-x"}
-     * gives {@code "1234X"}). Any other character is kept, so that validation reports it as {@code
-     * invalid_format}.
+     * Descarta espaços em branco ASCII, pontos e hifens e passa as letras ASCII para maiúscula
+     * ({@code "1234-x"} dá {@code "1234X"}). Qualquer outro caractere é mantido, para que a
+     * validação o informe como {@code invalid_format}.
      *
-     * @param value the agency or the account as typed; {@code null} gives {@code ""}
-     * @return the stripped value
+     * @param value a agência ou a conta como digitada; {@code null} dá {@code ""}
+     * @return o valor limpo
      */
     public static String strip(String value) {
         if (value == null) {
@@ -72,16 +73,16 @@ public final class ContaBancaria {
     }
 
     /**
-     * Validates an agency and an account of a bank, check digits included. The agency is checked
-     * first, then the account, each for its format, its length and then its check digit; {@code
-     * field()} says which one the reason refers to.
+     * Valida uma agência e uma conta de um banco, dígitos verificadores incluídos. A agência é
+     * conferida primeiro e depois a conta, cada uma pelo formato, pelo tamanho e depois pelo dígito
+     * verificador; {@code field()} diz a qual delas o motivo se refere.
      *
-     * @param bank the COMPE code, e.g. {@code "001"}
-     * @param agencia the agency, with its check digit when the bank's agency has one ({@code
-     *     "1234-3"} at Banco do Brasil, {@code "1234"} at Itaú)
-     * @param conta the account with its check digit ({@code "12345-6"}); leading zeros may be left
-     *     out
-     * @return the result
+     * @param bank o código COMPE, por exemplo {@code "001"}
+     * @param agencia a agência, com o dígito verificador quando a agência do banco tem um ({@code
+     *     "1234-3"} no Banco do Brasil, {@code "1234"} no Itaú)
+     * @param conta a conta com o dígito verificador ({@code "12345-6"}); os zeros à esquerda podem
+     *     ser omitidos
+     * @return o resultado
      */
     public static ContaBancariaResult validate(String bank, String agencia, String conta) {
         String ag = strip(agencia);
@@ -113,51 +114,53 @@ public final class ContaBancaria {
     }
 
     /**
-     * Validates an agency and an account of a bank given as a number.
+     * Valida uma agência e uma conta de um banco dado como número.
      *
-     * @param bank the COMPE code, e.g. {@code 1}
-     * @param agencia the agency, with its check digit when the bank's agency has one
-     * @param conta the account with its check digit
-     * @return the result
+     * @param bank o código COMPE, por exemplo {@code 1}
+     * @param agencia a agência, com o dígito verificador quando a agência do banco tem um
+     * @param conta a conta com o dígito verificador
+     * @return o resultado
      */
     public static ContaBancariaResult validate(int bank, String agencia, String conta) {
         return validate(Integer.toString(bank), agencia, conta);
     }
 
     /**
-     * True when the agency and the account of {@code bank} are valid, check digits included.
+     * Verdadeiro quando a agência e a conta de {@code bank} são válidas, dígitos verificadores
+     * incluídos.
      *
-     * @param bank the COMPE code, e.g. {@code "001"}
-     * @param agencia the agency
-     * @param conta the account
-     * @return whether they are valid
+     * @param bank o código COMPE, por exemplo {@code "001"}
+     * @param agencia a agência
+     * @param conta a conta
+     * @return se são válidas
      */
     public static boolean isValid(String bank, String agencia, String conta) {
         return validate(bank, agencia, conta).valid();
     }
 
     /**
-     * True when the agency and the account of {@code bank} are valid, check digits included.
+     * Verdadeiro quando a agência e a conta de {@code bank} são válidas, dígitos verificadores
+     * incluídos.
      *
-     * @param bank the COMPE code, e.g. {@code 1}
-     * @param agencia the agency
-     * @param conta the account
-     * @return whether they are valid
+     * @param bank o código COMPE, por exemplo {@code 1}
+     * @param agencia a agência
+     * @param conta a conta
+     * @return se são válidas
      */
     public static boolean isValid(int bank, String agencia, String conta) {
         return validate(bank, agencia, conta).valid();
     }
 
     /**
-     * The agency and the account in the bank's layout: the number zero-padded to the bank's length,
-     * then a hyphen and the check digit ({@code 1234-3} and {@code 00012345-5}). Best-effort, does
-     * not check the digits: a field that cannot be read, or both fields of a bank that is not
-     * supported, are returned as {@link #strip(String)} gives them.
+     * A agência e a conta no layout do banco: o número completado com zeros até o tamanho do banco,
+     * depois um hífen e o dígito verificador ({@code 1234-3} e {@code 00012345-5}). Melhor esforço,
+     * não confere os dígitos: um campo que não pode ser lido, ou os dois campos de um banco não
+     * suportado, são devolvidos como {@link #strip(String)} os dá.
      *
-     * @param bank the COMPE code, e.g. {@code "001"}
-     * @param agencia the agency
-     * @param conta the account
-     * @return the formatted agency and account
+     * @param bank o código COMPE, por exemplo {@code "001"}
+     * @param agencia a agência
+     * @param conta a conta
+     * @return a agência e a conta formatadas
      */
     public static AgenciaConta format(String bank, String agencia, String conta) {
         String ag = strip(agencia);
@@ -175,60 +178,60 @@ public final class ContaBancaria {
     }
 
     /**
-     * The agency and the account in the bank's layout, for a bank given as a number.
+     * A agência e a conta no layout do banco, para um banco dado como número.
      *
-     * @param bank the COMPE code, e.g. {@code 1}
-     * @param agencia the agency
-     * @param conta the account
-     * @return the formatted agency and account
+     * @param bank o código COMPE, por exemplo {@code 1}
+     * @param agencia a agência
+     * @param conta a conta
+     * @return a agência e a conta formatadas
      */
     public static AgenciaConta format(int bank, String agencia, String conta) {
         return format(Integer.toString(bank), agencia, conta);
     }
 
     /**
-     * Generates a valid agency and account of a supported bank, unmasked.
+     * Gera uma agência e uma conta válidas de um banco suportado, sem máscara.
      *
-     * @param bank the COMPE code, e.g. {@code "237"}
-     * @return the agency and the account
-     * @throws IllegalArgumentException when the bank is not supported
+     * @param bank o código COMPE, por exemplo {@code "237"}
+     * @return a agência e a conta
+     * @throws IllegalArgumentException quando o banco não é suportado
      */
     public static AgenciaConta generate(String bank) {
         return generate(bank, false);
     }
 
     /**
-     * Generates a valid agency and account of a supported bank given as a number, unmasked.
+     * Gera uma agência e uma conta válidas de um banco suportado dado como número, sem máscara.
      *
-     * @param bank the COMPE code, e.g. {@code 237}
-     * @return the agency and the account
-     * @throws IllegalArgumentException when the bank is not supported
+     * @param bank o código COMPE, por exemplo {@code 237}
+     * @return a agência e a conta
+     * @throws IllegalArgumentException quando o banco não é suportado
      */
     public static AgenciaConta generate(int bank) {
         return generate(Integer.toString(bank), false);
     }
 
     /**
-     * Generates a valid agency and account of a supported bank given as a number.
+     * Gera uma agência e uma conta válidas de um banco suportado dado como número.
      *
-     * @param bank the COMPE code, e.g. {@code 237}
-     * @param formatted whether to return them as {@link #format(int, String, String)} gives them
-     * @return the agency and the account
-     * @throws IllegalArgumentException when the bank is not supported
+     * @param bank o código COMPE, por exemplo {@code 237}
+     * @param formatted se as devolve como {@link #format(int, String, String)} as dá
+     * @return a agência e a conta
+     * @throws IllegalArgumentException quando o banco não é suportado
      */
     public static AgenciaConta generate(int bank, boolean formatted) {
         return generate(Integer.toString(bank), formatted);
     }
 
     /**
-     * Generates a valid agency and account of a supported bank, for test data. A Bradesco check
-     * digit that may be {@code 0} or {@code P} is given as {@code 0}. Draws the agency, then the
-     * account, as the other languages do.
+     * Gera uma agência e uma conta válidas de um banco suportado, para dados de teste. Um dígito
+     * verificador do Bradesco que pode ser {@code 0} ou {@code P} é dado como {@code 0}. Sorteia a
+     * agência e depois a conta, como as outras linguagens.
      *
-     * @param bank the COMPE code, e.g. {@code "237"}
-     * @param formatted whether to return them as {@link #format(String, String, String)} gives them
-     * @return the agency and the account
-     * @throws IllegalArgumentException when the bank is not supported
+     * @param bank o código COMPE, por exemplo {@code "237"}
+     * @param formatted se as devolve como {@link #format(String, String, String)} as dá
+     * @return a agência e a conta
+     * @throws IllegalArgumentException quando o banco não é suportado
      */
     public static AgenciaConta generate(String bank, boolean formatted) {
         String code = normalizeBank(bank);
@@ -245,29 +248,31 @@ public final class ContaBancaria {
     }
 
     /**
-     * The COMPE codes of the banks whose check digits this package checks, in ascending order.
+     * Os códigos COMPE dos bancos cujos dígitos verificadores este pacote confere, em ordem
+     * crescente.
      *
-     * @return {@code ["001", "033", "237", "341"]}, an unmodifiable list
+     * @return {@code ["001", "033", "237", "341"]}, numa lista imutável
      */
     public static List<String> supportedBanks() {
         return List.copyOf(Rules.RULES.keySet());
     }
 
     /**
-     * True when {@code bank} is one of {@link #supportedBanks()} ({@code "001"}, {@code " 341 "}).
+     * Verdadeiro quando {@code bank} é um de {@link #supportedBanks()} ({@code "001"}, {@code " 341
+     * "}).
      *
-     * @param bank the COMPE code as a string
-     * @return whether it is supported
+     * @param bank o código COMPE como string
+     * @return se é suportado
      */
     public static boolean isSupported(String bank) {
         return Rules.RULES.containsKey(normalizeBank(bank));
     }
 
     /**
-     * True when {@code bank} is one of {@link #supportedBanks()} ({@code 1}, {@code 341}).
+     * Verdadeiro quando {@code bank} é um de {@link #supportedBanks()} ({@code 1}, {@code 341}).
      *
-     * @param bank the COMPE code as a number
-     * @return whether it is supported
+     * @param bank o código COMPE como número
+     * @return se é suportado
      */
     public static boolean isSupported(int bank) {
         return isSupported(Integer.toString(bank));
@@ -283,8 +288,9 @@ public final class ContaBancaria {
     }
 
     /**
-     * Reads a bank code as typed: 1 to 3 digits with optional ASCII whitespace around them. Returns
-     * the zero-padded three-digit code, or {@code null} when the value is not shaped like one.
+     * Lê um código de banco como digitado: de 1 a 3 dígitos com espaços em branco ASCII opcionais
+     * em volta. Devolve o código de três dígitos completado com zeros, ou {@code null} quando o
+     * valor não tem esse formato.
      */
     private static String normalizeBank(String bank) {
         if (bank == null) {
@@ -302,23 +308,23 @@ public final class ContaBancaria {
         return readField(value, dvChars(rule), 1, rule.accountLength());
     }
 
-    /** The characters a check digit of the bank may be: the digits, and the bank's letter. */
+    /** Os caracteres que um dígito verificador do banco pode ser: os dígitos e a letra do banco. */
     private static String dvChars(BankRule rule) {
         return "0123456789" + rule.letter();
     }
 
     /**
-     * Splits a stripped agency or account into its number (zero-padded to {@code max} digits) and
-     * its check digit, or gives the reason it cannot be read: {@code wrong_length} when it is empty
-     * or the number has fewer than {@code min} or more than {@code max} digits, {@code
-     * invalid_format} when the number has a character that is not a digit or the check digit is not
-     * one of {@code dvChars}.
+     * Divide uma agência ou uma conta já limpa no seu número (completado com zeros até {@code max}
+     * dígitos) e no seu dígito verificador, ou dá o motivo de não poder ser lida: {@code
+     * wrong_length} quando está vazia ou o número tem menos de {@code min} ou mais de {@code max}
+     * dígitos, {@code invalid_format} quando o número tem um caractere que não é dígito ou o dígito
+     * verificador não é um de {@code dvChars}.
      */
     private static Field readField(String value, String dvChars, int min, int max) {
         String number = value;
         String dv = null;
         if (dvChars != null) {
-            // An empty value has no check digit: the empty number is then wrong_length.
+            // Um valor vazio não tem dígito verificador: o número vazio então é wrong_length.
             dv = value.isEmpty() ? "" : value.substring(value.length() - 1);
             if (!dvChars.contains(dv)) {
                 return Field.failure(ContaBancariaReason.INVALID_FORMAT);

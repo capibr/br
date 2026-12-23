@@ -1,25 +1,28 @@
 package io.github.capibr.contabancaria;
 
 /**
- * Why a bank account did not validate: one of the {@link io.github.capibr.core.ReasonCode} values
- * that apply to an agency or an account, or {@code unsupported_bank}, this package's own, when the
- * bank code is not one whose check-digit rule it implements (the account is then never reported as
- * valid). {@link #code()} gives the string the other languages use.
+ * Por que uma conta bancária não validou: um dos valores de {@link
+ * io.github.capibr.core.ReasonCode} que se aplicam a uma agência ou a uma conta, ou {@code
+ * unsupported_bank}, próprio deste pacote, quando o código do banco não é de um banco cuja regra de
+ * dígito verificador ele implementa (a conta então nunca é informada como válida). {@link #code()}
+ * dá a string que as outras linguagens usam.
  */
 public enum ContaBancariaReason {
     /**
-     * The agency or the account has a character that is not a digit, or a check digit the bank does
-     * not use.
+     * A agência ou a conta tem um caractere que não é dígito, ou um dígito verificador que o banco
+     * não usa.
      */
     INVALID_FORMAT("invalid_format"),
 
-    /** The agency or the account is empty, or its number is too short or too long for the bank. */
+    /** A agência ou a conta está vazia, ou o seu número é curto ou longo demais para o banco. */
     WRONG_LENGTH("wrong_length"),
 
-    /** The check digit of the agency or the account does not verify. */
+    /** O dígito verificador da agência ou da conta não confere. */
     BAD_CHECK_DIGIT("bad_check_digit"),
 
-    /** The bank code is not one whose check-digit rule this package implements. */
+    /**
+     * O código do banco não é de um banco cuja regra de dígito verificador este pacote implementa.
+     */
     UNSUPPORTED_BANK("unsupported_bank");
 
     private final String code;
@@ -29,15 +32,16 @@ public enum ContaBancariaReason {
     }
 
     /**
-     * The code shared by every language and by {@code spec/}, e.g. {@code "invalid_format"}.
+     * O código compartilhado por toda linguagem e pelo {@code spec/}, por exemplo {@code
+     * "invalid_format"}.
      *
-     * @return the snake_case code
+     * @return o código em snake_case
      */
     public String code() {
         return code;
     }
 
-    /** Returns {@link #code()}. */
+    /** Devolve {@link #code()}. */
     @Override
     public String toString() {
         return code;
