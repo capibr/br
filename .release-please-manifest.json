@@ -21,7 +21,7 @@
     "packages/php/cns": "0.1.0",
     "packages/js/titulo-eleitor": "0.1.0",
     "packages/php/titulo-eleitor": "0.1.0",
-    "packages/js/certidao": "0.1.0",
+    "packages/js/certidao": "0.1.1",
     "packages/php/certidao": "0.1.0",
     "packages/js/cartao": "0.1.0",
     "packages/php/cartao": "0.1.0",
