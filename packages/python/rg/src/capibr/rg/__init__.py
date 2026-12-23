@@ -28,7 +28,7 @@ def info(value: str, *, uf: str | None = None, cin: bool = False) -> RgInfo | No
     return Rg(value, uf=uf, cin=cin).info()
 
 
-def format(value: str, *, cin: bool = False) -> str:  # noqa: A001 (o nome de toda linguagem)
+def format(value: str, *, cin: bool = False) -> str:  # noqa: A001 (o nome usado em toda linguagem da Capibr)
     """A CIN recebe a máscara do CPF; o RG volta sem separadores (não há máscara nacional)."""
     return Rg(value, cin=cin).format()
 

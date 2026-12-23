@@ -144,7 +144,7 @@ def is_valid(bank: str | int, agencia: str, conta: str) -> bool:
     return validate(bank, agencia, conta).valid
 
 
-def format(bank: str | int, agencia: str, conta: str) -> AgenciaConta:  # noqa: A001
+def format(bank: str | int, agencia: str, conta: str) -> AgenciaConta:  # noqa: A001 (o nome usado em toda linguagem da Capibr)
     """A agência e a conta no leiaute do banco.
 
     O número completado com zeros até o tamanho do banco, depois um hífen e o dígito
