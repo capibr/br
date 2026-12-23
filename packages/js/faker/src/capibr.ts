@@ -106,8 +106,7 @@ function referenceDate(faker: FakerLike): string {
  */
 export function capibr(faker: FakerLike): CapibrFaker {
     const run = <T>(fn: () => T): T => withFaker(faker, fn);
-    // Sorteia as datas do gerador a partir da data de referência da instância, salvo se uma for
-    // dada.
+    // As datas do gerador partem da data de referência da instância, salvo se outra for dada.
     const dated = <O extends { readonly referenceDate?: string }>(options: O): O => ({
         referenceDate: referenceDate(faker),
         ...options,

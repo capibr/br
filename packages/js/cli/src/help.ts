@@ -17,7 +17,7 @@ export type HelpTopic =
     | 'ddd'
     | 'telefone';
 
-/** Name and description of each type, one per line, aligned, with the aliases at the end. */
+/** Nome e descrição de cada tipo, um por linha, alinhados, com os atalhos no fim. */
 function typeList(kinds: readonly { name: string; aliases: readonly string[]; label: string }[]) {
     const width = Math.max(...kinds.map((kind) => kind.name.length));
     return kinds
@@ -230,7 +230,7 @@ ${EXIT}
 `,
 };
 
-/** The help text of a command (or of the whole CLI, `capibr`). */
+/** O texto de ajuda de um comando (ou da CLI inteira, `capibr`). */
 export function help(topic: HelpTopic): string {
     return TOPICS[topic]();
 }

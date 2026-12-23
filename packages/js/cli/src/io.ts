@@ -1,14 +1,14 @@
 import { UsageError } from './args.js';
 
-/** Where a run reads and writes: the process streams in the binary, fakes in the tests. */
+/** Onde uma execução lê e escreve: os fluxos do processo no binário, substitutos nos testes. */
 export interface Io {
-    /** Writes to standard output. */
+    /** Escreve na saída padrão. */
     readonly stdout: (text: string) => void;
-    /** Writes to standard error. */
+    /** Escreve na saída de erro. */
     readonly stderr: (text: string) => void;
-    /** True when standard input is a terminal (nothing piped in). */
+    /** `true` quando a entrada padrão é um terminal (nada chega por pipe). */
     readonly stdinIsTTY: boolean;
-    /** Reads the whole of standard input. */
+    /** Lê a entrada padrão inteira. */
     readonly readStdin: () => Promise<string>;
 }
 
@@ -18,10 +18,10 @@ interface Streams {
     readonly stderr: NodeJS.WritableStream;
 }
 
-/** The {@link Io} of a process: its standard streams by default. */
+/** O {@link Io} de um processo: os fluxos padrão dele, por padrão. */
 export function nodeIo(streams: Streams = process): Io {
-    // A reader that stops early (`capibr gerar cpf -n 1000 | head -1`) closes the pipe: the
-    // rest of the output has nowhere to go, which is not an error of the command.
+    // Quem lê e para antes do fim (`capibr gerar cpf -n 1000 | head -1`) fecha o pipe: o resto da
+    // saída não tem para onde ir, o que não é erro do comando.
     streams.stdout.on('error', (error: NodeJS.ErrnoException) => {
         if (error.code !== 'EPIPE') {
             throw error;
@@ -42,9 +42,9 @@ export function nodeIo(streams: Streams = process): Io {
 }
 
 /**
- * The values a command works on: the arguments, or the lines of standard input when the only
- * argument is `-` or when there is none and something is piped in. Blank lines are skipped and
- * a trailing carriage return is dropped. `fromStdin` tells whether they came from the input.
+ * Os valores com que um comando trabalha: os argumentos, ou as linhas da entrada padrão quando
+ * o único argumento é `-` ou quando não há argumento e algo chega por pipe. Linhas em branco
+ * são puladas e um retorno de carro no fim é descartado. `fromStdin` diz se vieram da entrada.
  */
 export async function inputs(
     args: readonly string[],

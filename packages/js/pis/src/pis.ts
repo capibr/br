@@ -21,8 +21,7 @@ export class Pis extends AbstractValidatableDocument {
      * @returns Um número que sempre passa em {@link validate}.
      */
     static generate(formatted = false): string {
-        // 10 dígitos-base aleatórios, evitando a sequência de dígitos repetidos (reservada como
-        // inválida).
+        // 10 dígitos-base aleatórios, sem a sequência de dígitos repetidos (reservada, inválida).
         let base: string;
         do {
             base = randomDigits(10);
@@ -60,8 +59,7 @@ export class Pis extends AbstractValidatableDocument {
             return ReasonCode.WrongLength;
         }
 
-        // A Caixa Econômica Federal nunca emite uma sequência de 11 dígitos iguais (000...000,
-        // 111...111).
+        // A Caixa Econômica Federal nunca emite 11 dígitos iguais (000...000, 111...111).
         if (Pis.isRepeated(digits)) {
             return ReasonCode.KnownInvalid;
         }

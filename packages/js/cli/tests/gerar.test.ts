@@ -24,7 +24,7 @@ import { cli, cliJson } from './helpers.js';
 
 const REFERENCE = '2026-12-23';
 
-/** The output of `gerar` with `--semente 7`, as one string. */
+/** A saída do `gerar` com `--semente 7`, como uma única string. */
 async function seeded(args: string[]): Promise<string> {
     const result = await cli(['gerar', ...args, '--semente', '7']);
     expect(result.err).toBe('');

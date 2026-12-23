@@ -114,7 +114,7 @@ describe(Cnpj.name, () => {
     });
 
     it('counts the length in UTF-8 bytes, as PHP does', () => {
-        // 'é' is one UTF-16 unit but two UTF-8 bytes.
+        // 'é' é uma unidade UTF-16, mas dois bytes UTF-8.
         expect(new Cnpj('é' + '1'.repeat(12)).validate().reason).toBe('invalid_format');
         expect(new Cnpj('é' + '1'.repeat(13)).validate().reason).toBe('wrong_length');
         expect(new Cnpj('8477327400010é').validate().reason).toBe('wrong_length');

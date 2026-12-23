@@ -4,7 +4,7 @@ import { help } from '../help.js';
 import { inputs, type Io } from '../io.js';
 import { json, record } from '../output.js';
 
-/** A code as people read it: its state, the other states it reaches and its cities. */
+/** Um código como as pessoas o leem: o estado, os outros estados a que chega e as cidades. */
 export function describeDdd(entry: DddInfo): string {
     const others = entry.ufs.filter((state) => state !== entry.uf);
     return record([
@@ -15,7 +15,7 @@ export function describeDdd(entry: DddInfo): string {
     ]);
 }
 
-/** Runs `ddd <codigo>` (exit 1 when a code is not in force) or `ddd --uf XX`. */
+/** Roda `ddd <codigo>` (saída 1 quando um código não está em vigor) ou `ddd --uf XX`. */
 export async function ddd(args: string[], io: Io): Promise<number> {
     const { positionals, values } = parse(args, ['help', 'json', 'uf']);
     if (flag(values, 'help')) {

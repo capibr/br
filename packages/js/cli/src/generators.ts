@@ -30,24 +30,27 @@ import {
 } from './args.js';
 import { record } from './output.js';
 
-/** One generated item: what `--json` prints and what a person reads. */
+/** Um item gerado: o que `--json` imprime e o que uma pessoa lê. */
 export interface Generated {
     readonly json: unknown;
     readonly text: string;
 }
 
-/** Something `gerar` makes. */
+/** Algo que o `gerar` produz. */
 export interface Generator {
     readonly name: string;
     readonly aliases: readonly string[];
     readonly label: string;
-    /** The options it takes besides --qtd, --semente and --json. */
+    /** As opções que ele aceita além de --qtd, --semente e --json. */
     readonly options: readonly OptionName[];
-    /** Checks the options once; the function it returns makes one item. */
+    /** Confere as opções uma vez; a função que devolve produz um item. */
     readonly prepare: (values: Values) => () => Generated;
 }
 
-/** The largest --qtd: enough for a fixture file, small enough to answer at once. */
+/**
+ * O maior --qtd: o bastante para um arquivo de dados de teste, pouco o bastante para responder na
+ * hora.
+ */
 export const MAX_QTD = 10_000;
 
 export const PIX_TYPES = ['cpf', 'cnpj', 'email', 'phone', 'evp'] as const;
@@ -70,7 +73,7 @@ function plainText(value: string): Generated {
     return { json: value, text: value };
 }
 
-/** A generator of one string, from the options. */
+/** Um gerador de uma string, a partir das opções. */
 function simple(
     name: string,
     label: string,
@@ -102,7 +105,7 @@ function required(values: Values, option: OptionName, kind: string, hint: string
     return value;
 }
 
-/** The options the four records of @capibr/gerador share. */
+/** As opções que os quatro registros do @capibr/gerador compartilham. */
 function common(values: Values): { formatted: boolean; referenceDate?: string } {
     const reference = text(values, 'referencia');
     return reference === undefined
@@ -332,7 +335,7 @@ export const GENERATORS: readonly Generator[] = [
     },
 ];
 
-/** The generator called `name` or one of its aliases. */
+/** O gerador chamado `name` ou por um dos seus atalhos. */
 export function findGenerator(name: string): Generator {
     const found = GENERATORS.find((kind) => kind.name === name || kind.aliases.includes(name));
     if (found === undefined) {

@@ -255,8 +255,7 @@ export class PixCopiaECola extends AbstractValidatableDocument {
      * não tem um objeto obrigatório, tem um template que não se divide ou não tem template do PIX.
      */
     private static structure(value: string): Parsed | null {
-        // Um surrogate isolado é uma string JavaScript que não é texto Unicode (UTF-8 inválido no
-        // PHP).
+        // Um surrogate isolado torna a string um texto não Unicode (no PHP, UTF-8 inválido).
         const objects = /\p{Cs}/u.test(value) ? null : parseTlv(value);
         if (objects === null) {
             return null;

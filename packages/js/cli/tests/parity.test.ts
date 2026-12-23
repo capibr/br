@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { run } from '../src/cli.js';
 import { fakeIo, readSpec } from './helpers.js';
 
-/** The files of spec/ whose cases are one value each, by the name of the CLI type. */
+/** Os arquivos de spec/ cujos casos são um valor cada, pelo nome do tipo na CLI. */
 const DOCUMENTS = [
     'cpf',
     'cnpj',
@@ -36,14 +36,14 @@ interface Case {
     readonly cin?: boolean;
 }
 
-/** Runs the CLI with `--json`, the value after `--` so that it is never read as an option. */
+/** Roda a CLI com `--json`, o valor depois de `--` para nunca ser lido como opção. */
 async function json(args: string[], value: string): Promise<Record<string, unknown>> {
     const io = fakeIo();
     await run([...args, '--json', '--', value], io);
     return JSON.parse(io.out.join('')) as Record<string, unknown>;
 }
 
-/** The options a case asks for: the state of an IE, the UF and the CIN flag of an RG. */
+/** As opções que um caso pede: o estado de uma IE, a UF e a flag CIN de um RG. */
 function options(c: Case): string[] {
     return [
         ...(c.state === undefined ? [] : ['--uf', String(c.state)]),
@@ -55,7 +55,7 @@ function options(c: Case): string[] {
 describe('Parity: the CLI answers as the packages do in spec/', () => {
     for (const name of DOCUMENTS) {
         const { cases } = readSpec<{ cases: Case[] }>(`${name}.json`);
-        // Only what a shell can pass: a string that is not `-` (which reads the input).
+        // Só o que um shell consegue passar: uma string que não é `-` (que lê a entrada).
         const usable = cases.filter((c) => typeof c.input === 'string' && c.input !== '-');
 
         it(`${name}: ${usable.length} cases`, async () => {
@@ -64,8 +64,9 @@ describe('Parity: the CLI answers as the packages do in spec/', () => {
                 const input = c.input as string;
                 const label = `${name} ${JSON.stringify(input)}`;
                 if (name === 'ie' && c.reason === 'unknown_uf') {
-                    // @capibr/ie throws on a state it does not know; the CLI calls that a
-                    // usage error, as it does for every other --uf.
+                    // O @capibr/ie lança exceção num estado que não conhece; a CLI chama isso de
+                    // erro de uso,
+                    // como faz para qualquer outro --uf.
                     const io = fakeIo();
                     expect(
                         await run(['validar', 'ie', ...options(c), '--', input], io),

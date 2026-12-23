@@ -176,8 +176,7 @@ export class ChaveNfe extends AbstractValidatableDocument {
             return ReasonCode.WrongLength;
         }
         // As posições 7 a 18 (o corpo do CNPJ) podem ter letras; todas as outras são dígitos.
-        // O valor tem 44 bytes, então um casamento destes 44 caracteres ASCII cobre o valor
-        // inteiro.
+        // O valor tem 44 bytes, então casar estes 44 caracteres ASCII cobre o valor todo.
         if (!/\d{6}[0-9A-Z]{12}\d{26}/.test(value)) {
             return ReasonCode.InvalidFormat;
         }

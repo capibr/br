@@ -101,16 +101,14 @@ export class Cnpj extends AbstractValidatableDocument {
             return ReasonCode.WrongLength;
         }
 
-        // As 12 primeiras posições são [0-9A-Z]; os dígitos verificadores (posições 13 e 14) são
-        // dígitos.
+        // As 12 primeiras posições são [0-9A-Z]; os verificadores (posições 13 e 14) são dígitos.
         const body = value.slice(0, 12);
         if (/[^0-9A-Z]/.test(body) || /\D/.test(value.slice(12))) {
             return ReasonCode.InvalidFormat;
         }
 
-        // A Receita Federal reserva as sequências de 14 dígitos iguais (00.000.000/0000-00 e assim
-        // por diante). Os verificadores são dígitos, então só um valor todo numérico repete um
-        // caractere.
+        // A Receita Federal reserva as sequências de 14 dígitos iguais (00.000.000/0000-00 etc.).
+        // Os verificadores são dígitos, então só um valor todo numérico repete um caractere.
         if (Cnpj.isRepeated(value)) {
             return ReasonCode.KnownInvalid;
         }

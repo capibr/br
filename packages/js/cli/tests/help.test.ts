@@ -3,7 +3,7 @@ import { DOCUMENTS } from '../src/documents.js';
 import { GENERATORS } from '../src/generators.js';
 import { help } from '../src/help.js';
 
-/** The lines of a help text from `Tipos:` to the blank line after the list. */
+/** As linhas de um texto de ajuda de `Tipos:` até a linha em branco depois da lista. */
 function types(text: string): string {
     const start = text.indexOf('Tipos:\n');
     return text.slice(start, text.indexOf('\n\n', start));

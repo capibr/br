@@ -4,7 +4,7 @@ import { help } from '../help.js';
 import { inputs, type Io } from '../io.js';
 import { json } from '../output.js';
 
-/** Runs `extenso`: numbers, amounts in reais (--reais) and ordinals (--ordinal) in words. */
+/** Roda `extenso`: números, valores em reais (--reais) e ordinais (--ordinal) por extenso. */
 export async function extenso(args: string[], io: Io): Promise<number> {
     const { positionals, values } = parse(args, [
         'help',

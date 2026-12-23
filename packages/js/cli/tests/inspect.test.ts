@@ -5,7 +5,7 @@ import * as pixCopiaECola from '@capibr/pix-copia-e-cola';
 import * as telefone from '@capibr/telefone';
 import { cli, cliJson, readSpec, type SpecCase } from './helpers.js';
 
-/** A bank slip of spec/boleto.json: bank 033, due 2028-01-04, R$ 273,71. */
+/** Um boleto bancário de spec/boleto.json: banco 033, vencimento 2028-01-04, R$ 273,71. */
 const LINHA = '03399028270335666124357800201014820460000027371';
 
 describe('boleto', () => {

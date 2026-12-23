@@ -69,6 +69,8 @@ describe('the readers of values', () => {
     it('checks a UF', () => {
         expect(uf(' mt ')).toBe('MT');
         expect(() => uf('XX')).toThrow(new UsageError('UF desconhecida: XX'));
+        // Só as letras ASCII mudam de caixa, como nas bibliotecas: 'ſ' não vira 'S'.
+        expect(() => uf('\u017fp')).toThrow(new UsageError('UF desconhecida: \u017fp'));
     });
 
     it('checks a whole number in a range', () => {

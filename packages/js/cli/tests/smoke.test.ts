@@ -2,7 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
-// The built binary, as npm links it; `npm run build` runs before the tests (in CI too).
+// O binário compilado, como o npm o liga; `npm run build` roda antes dos testes (no CI também).
 const BIN = fileURLToPath(new URL('../dist/bin.js', import.meta.url));
 
 function capibr(args: string[], input?: string) {
