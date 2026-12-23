@@ -1710,14 +1710,22 @@
             }
         },
         {
-            "input": "16622857667318",
+            "input": "18.1.001.0000004-9",
             "state": "PE",
             "valid": true,
-            "normalized": "16622857667318",
-            "formatted": "16622857667318",
+            "normalized": "18100100000049",
+            "formatted": "18100100000049",
             "meta": {
                 "uf": "PE"
             }
+        },
+        {
+            "input": "16622857667318",
+            "state": "PE",
+            "valid": false,
+            "reason": "bad_check_digit",
+            "normalized": "16622857667318",
+            "formatted": "16622857667318"
         },
         {
             "input": "055976506",
@@ -1742,12 +1750,10 @@
         {
             "input": "32753541965640",
             "state": "PE",
-            "valid": true,
+            "valid": false,
+            "reason": "bad_check_digit",
             "normalized": "32753541965640",
-            "formatted": "32753541965640",
-            "meta": {
-                "uf": "PE"
-            }
+            "formatted": "32753541965640"
         },
         {
             "input": "16622857667319",
@@ -1800,32 +1806,26 @@
         {
             "input": "00000000016000",
             "state": "PE",
-            "valid": true,
+            "valid": false,
+            "reason": "bad_check_digit",
             "normalized": "00000000016000",
-            "formatted": "00000000016000",
-            "meta": {
-                "uf": "PE"
-            }
+            "formatted": "00000000016000"
         },
         {
             "input": "00000000004000",
             "state": "PE",
-            "valid": true,
+            "valid": false,
+            "reason": "bad_check_digit",
             "normalized": "00000000004000",
-            "formatted": "00000000004000",
-            "meta": {
-                "uf": "PE"
-            }
+            "formatted": "00000000004000"
         },
         {
             "input": "00000000000109",
             "state": "PE",
-            "valid": true,
+            "valid": false,
+            "reason": "bad_check_digit",
             "normalized": "00000000000109",
-            "formatted": "00000000000109",
-            "meta": {
-                "uf": "PE"
-            }
+            "formatted": "00000000000109"
         },
         {
             "input": "000000191",
@@ -1868,21 +1868,21 @@
             }
         },
         {
-            "input": "15121413150193",
+            "input": "83005754304211",
             "state": "PE",
             "valid": true,
-            "normalized": "15121413150193",
-            "formatted": "15121413150193",
+            "normalized": "83005754304211",
+            "formatted": "83005754304211",
             "meta": {
                 "uf": "PE"
             }
         },
         {
-            "input": "66177936625492",
+            "input": "39913149931659",
             "state": "PE",
             "valid": true,
-            "normalized": "66177936625492",
-            "formatted": "66177936625492",
+            "normalized": "39913149931659",
+            "formatted": "39913149931659",
             "meta": {
                 "uf": "PE"
             }
@@ -1994,21 +1994,21 @@
             "formatted": "250000040"
         },
         {
-            "input": "244304211",
-            "state": "AL",
-            "valid": true,
-            "normalized": "244304211",
-            "formatted": "244304211",
-            "meta": {
-                "uf": "AL"
-            }
-        },
-        {
             "input": "245319034",
             "state": "AL",
             "valid": true,
             "normalized": "245319034",
             "formatted": "245319034",
+            "meta": {
+                "uf": "AL"
+            }
+        },
+        {
+            "input": "245306030",
+            "state": "AL",
+            "valid": true,
+            "normalized": "245306030",
+            "formatted": "245306030",
             "meta": {
                 "uf": "AL"
             }
@@ -2096,44 +2096,70 @@
             "formatted": "4961232890"
         },
         {
-            "input": "139419594",
+            "input": "591728338",
             "state": "SE",
             "valid": true,
-            "normalized": "139419594",
-            "formatted": "139419594",
+            "normalized": "591728338",
+            "formatted": "591728338",
             "meta": {
                 "uf": "SE"
             }
         },
         {
-            "input": "126451435",
+            "input": "476384109",
             "state": "SE",
             "valid": true,
-            "normalized": "126451435",
-            "formatted": "126451435",
+            "normalized": "476384109",
+            "formatted": "476384109",
             "meta": {
                 "uf": "SE"
+            }
+        },
+        {
+            "input": "123456-63",
+            "state": "BA",
+            "valid": true,
+            "normalized": "12345663",
+            "formatted": "12345663",
+            "meta": {
+                "uf": "BA"
+            }
+        },
+        {
+            "input": "612345-57",
+            "state": "BA",
+            "valid": true,
+            "normalized": "61234557",
+            "formatted": "61234557",
+            "meta": {
+                "uf": "BA"
+            }
+        },
+        {
+            "input": "1000003-06",
+            "state": "BA",
+            "valid": true,
+            "normalized": "100000306",
+            "formatted": "100000306",
+            "meta": {
+                "uf": "BA"
             }
         },
         {
             "input": "153189458",
             "state": "BA",
-            "valid": true,
+            "valid": false,
+            "reason": "bad_check_digit",
             "normalized": "153189458",
-            "formatted": "153189458",
-            "meta": {
-                "uf": "BA"
-            }
+            "formatted": "153189458"
         },
         {
             "input": "827282694",
             "state": "BA",
-            "valid": true,
+            "valid": false,
+            "reason": "bad_check_digit",
             "normalized": "827282694",
-            "formatted": "827282694",
-            "meta": {
-                "uf": "BA"
-            }
+            "formatted": "827282694"
         },
         {
             "input": "873570662",
@@ -2200,41 +2226,41 @@
             }
         },
         {
-            "input": "89980325",
+            "input": "95604450",
             "state": "BA",
             "valid": true,
-            "normalized": "89980325",
-            "formatted": "89980325",
+            "normalized": "95604450",
+            "formatted": "95604450",
             "meta": {
                 "uf": "BA"
             }
         },
         {
-            "input": "54861229",
+            "input": "07757572",
             "state": "BA",
             "valid": true,
-            "normalized": "54861229",
-            "formatted": "54861229",
+            "normalized": "07757572",
+            "formatted": "07757572",
             "meta": {
                 "uf": "BA"
             }
         },
         {
-            "input": "460622652",
+            "input": "918234049",
             "state": "BA",
             "valid": true,
-            "normalized": "460622652",
-            "formatted": "460622652",
+            "normalized": "918234049",
+            "formatted": "918234049",
             "meta": {
                 "uf": "BA"
             }
         },
         {
-            "input": "887523588",
+            "input": "317514036",
             "state": "BA",
             "valid": true,
-            "normalized": "887523588",
-            "formatted": "887523588",
+            "normalized": "317514036",
+            "formatted": "317514036",
             "meta": {
                 "uf": "BA"
             }
@@ -2330,21 +2356,21 @@
             "formatted": "79089309325620"
         },
         {
-            "input": "7270937505886",
+            "input": "4800299156332",
             "state": "MG",
             "valid": true,
-            "normalized": "7270937505886",
-            "formatted": "7270937505886",
+            "normalized": "4800299156332",
+            "formatted": "4800299156332",
             "meta": {
                 "uf": "MG"
             }
         },
         {
-            "input": "4666475329906",
+            "input": "4765501959166",
             "state": "MG",
             "valid": true,
-            "normalized": "4666475329906",
-            "formatted": "4666475329906",
+            "normalized": "4765501959166",
+            "formatted": "4765501959166",
             "meta": {
                 "uf": "MG"
             }
@@ -2432,21 +2458,21 @@
             "formatted": "8980216500"
         },
         {
-            "input": "315086300",
+            "input": "671060660",
             "state": "ES",
             "valid": true,
-            "normalized": "315086300",
-            "formatted": "315086300",
+            "normalized": "671060660",
+            "formatted": "671060660",
             "meta": {
                 "uf": "ES"
             }
         },
         {
-            "input": "249085879",
+            "input": "832576964",
             "state": "ES",
             "valid": true,
-            "normalized": "249085879",
-            "formatted": "249085879",
+            "normalized": "832576964",
+            "formatted": "832576964",
             "meta": {
                 "uf": "ES"
             }
@@ -2534,21 +2560,21 @@
             "formatted": "871448360"
         },
         {
-            "input": "58970280",
+            "input": "77236104",
             "state": "RJ",
             "valid": true,
-            "normalized": "58970280",
-            "formatted": "58970280",
+            "normalized": "77236104",
+            "formatted": "77236104",
             "meta": {
                 "uf": "RJ"
             }
         },
         {
-            "input": "45830802",
+            "input": "74113249",
             "state": "RJ",
             "valid": true,
-            "normalized": "45830802",
-            "formatted": "45830802",
+            "normalized": "74113249",
+            "formatted": "74113249",
             "meta": {
                 "uf": "RJ"
             }
@@ -2746,21 +2772,21 @@
             }
         },
         {
-            "input": "622736041525",
+            "input": "618207758490",
             "state": "SP",
             "valid": true,
-            "normalized": "622736041525",
-            "formatted": "622736041525",
+            "normalized": "618207758490",
+            "formatted": "618207758490",
             "meta": {
                 "uf": "SP"
             }
         },
         {
-            "input": "023052521036",
+            "input": "993454005839",
             "state": "SP",
             "valid": true,
-            "normalized": "023052521036",
-            "formatted": "023052521036",
+            "normalized": "993454005839",
+            "formatted": "993454005839",
             "meta": {
                 "uf": "SP"
             }
@@ -2864,21 +2890,21 @@
             "formatted": "56147140100"
         },
         {
-            "input": "4201995545",
+            "input": "1934391957",
             "state": "PR",
             "valid": true,
-            "normalized": "4201995545",
-            "formatted": "4201995545",
+            "normalized": "1934391957",
+            "formatted": "1934391957",
             "meta": {
                 "uf": "PR"
             }
         },
         {
-            "input": "4973804303",
+            "input": "8773457000",
             "state": "PR",
             "valid": true,
-            "normalized": "4973804303",
-            "formatted": "4973804303",
+            "normalized": "8773457000",
+            "formatted": "8773457000",
             "meta": {
                 "uf": "PR"
             }
@@ -2966,34 +2992,42 @@
             "formatted": "1442609130"
         },
         {
-            "input": "076871738",
+            "input": "985660082",
             "state": "SC",
             "valid": true,
-            "normalized": "076871738",
-            "formatted": "076871738",
+            "normalized": "985660082",
+            "formatted": "985660082",
             "meta": {
                 "uf": "SC"
             }
         },
         {
-            "input": "888139624",
+            "input": "664753299",
             "state": "SC",
             "valid": true,
-            "normalized": "888139624",
-            "formatted": "888139624",
+            "normalized": "664753299",
+            "formatted": "664753299",
             "meta": {
                 "uf": "SC"
+            }
+        },
+        {
+            "input": "224/3658792",
+            "state": "RS",
+            "valid": true,
+            "normalized": "2243658792",
+            "formatted": "2243658792",
+            "meta": {
+                "uf": "RS"
             }
         },
         {
             "input": "2556206567",
             "state": "RS",
-            "valid": true,
+            "valid": false,
+            "reason": "bad_check_digit",
             "normalized": "2556206567",
-            "formatted": "2556206567",
-            "meta": {
-                "uf": "RS"
-            }
+            "formatted": "2556206567"
         },
         {
             "input": "2556206568",
@@ -3022,32 +3056,26 @@
         {
             "input": "0000000160",
             "state": "RS",
-            "valid": true,
+            "valid": false,
+            "reason": "bad_check_digit",
             "normalized": "0000000160",
-            "formatted": "0000000160",
-            "meta": {
-                "uf": "RS"
-            }
+            "formatted": "0000000160"
         },
         {
             "input": "0000000040",
             "state": "RS",
-            "valid": true,
+            "valid": false,
+            "reason": "bad_check_digit",
             "normalized": "0000000040",
-            "formatted": "0000000040",
-            "meta": {
-                "uf": "RS"
-            }
+            "formatted": "0000000040"
         },
         {
             "input": "0000000089",
             "state": "RS",
-            "valid": true,
+            "valid": false,
+            "reason": "bad_check_digit",
             "normalized": "0000000089",
-            "formatted": "0000000089",
-            "meta": {
-                "uf": "RS"
-            }
+            "formatted": "0000000089"
         },
         {
             "input": "25562065670",
@@ -3058,21 +3086,21 @@
             "formatted": "25562065670"
         },
         {
-            "input": "7834453360",
+            "input": "4305000805",
             "state": "RS",
             "valid": true,
-            "normalized": "7834453360",
-            "formatted": "7834453360",
+            "normalized": "4305000805",
+            "formatted": "4305000805",
             "meta": {
                 "uf": "RS"
             }
         },
         {
-            "input": "0862631220",
+            "input": "1442765876",
             "state": "RS",
             "valid": true,
-            "normalized": "0862631220",
-            "formatted": "0862631220",
+            "normalized": "1442765876",
+            "formatted": "1442765876",
             "meta": {
                 "uf": "RS"
             }
@@ -3176,21 +3204,21 @@
             "formatted": "291234569"
         },
         {
-            "input": "285280430",
+            "input": "281923612",
             "state": "MS",
             "valid": true,
-            "normalized": "285280430",
-            "formatted": "285280430",
+            "normalized": "281923612",
+            "formatted": "281923612",
             "meta": {
                 "uf": "MS"
             }
         },
         {
-            "input": "284262579",
+            "input": "281558930",
             "state": "MS",
             "valid": true,
-            "normalized": "284262579",
-            "formatted": "284262579",
+            "normalized": "281558930",
+            "formatted": "281558930",
             "meta": {
                 "uf": "MS"
             }
@@ -3278,21 +3306,21 @@
             "formatted": "496022251600"
         },
         {
-            "input": "04886074692",
+            "input": "63878881504",
             "state": "MT",
             "valid": true,
-            "normalized": "04886074692",
-            "formatted": "04886074692",
+            "normalized": "63878881504",
+            "formatted": "63878881504",
             "meta": {
                 "uf": "MT"
             }
         },
         {
-            "input": "01368313296",
+            "input": "81918284984",
             "state": "MT",
             "valid": true,
-            "normalized": "01368313296",
-            "formatted": "01368313296",
+            "normalized": "81918284984",
+            "formatted": "81918284984",
             "meta": {
                 "uf": "MT"
             }
@@ -3446,21 +3474,21 @@
             "formatted": "101199970"
         },
         {
-            "input": "183396219",
+            "input": "739809423",
             "state": "GO",
             "valid": true,
-            "normalized": "183396219",
-            "formatted": "183396219",
+            "normalized": "739809423",
+            "formatted": "739809423",
             "meta": {
                 "uf": "GO"
             }
         },
         {
-            "input": "207422494",
+            "input": "773919848",
             "state": "GO",
             "valid": true,
-            "normalized": "207422494",
-            "formatted": "207422494",
+            "normalized": "773919848",
+            "formatted": "773919848",
             "meta": {
                 "uf": "GO"
             }
@@ -3598,21 +3626,21 @@
             "formatted": "0830000100172"
         },
         {
-            "input": "0770502708757",
+            "input": "0703858722258",
             "state": "DF",
             "valid": true,
-            "normalized": "0770502708757",
-            "formatted": "0770502708757",
+            "normalized": "0703858722258",
+            "formatted": "0703858722258",
             "meta": {
                 "uf": "DF"
             }
         },
         {
-            "input": "0713459504521",
+            "input": "0787307357767",
             "state": "DF",
             "valid": true,
-            "normalized": "0713459504521",
-            "formatted": "0713459504521",
+            "normalized": "0787307357767",
+            "formatted": "0787307357767",
             "meta": {
                 "uf": "DF"
             }
@@ -3652,7 +3680,7 @@
             "uf": "SP"
         },
         {
-            "input": "153189458",
+            "input": "100000306",
             "state": "ba",
             "uf": "BA"
         },
@@ -3842,7 +3870,7 @@
             "uf": "SE"
         },
         {
-            "input": "153189458",
+            "input": "12345663",
             "state": 29,
             "uf": "BA"
         },
@@ -3877,7 +3905,7 @@
             "uf": "SC"
         },
         {
-            "input": "2556206567",
+            "input": "2243658792",
             "state": 43,
             "uf": "RS"
         },

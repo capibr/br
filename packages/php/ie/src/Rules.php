@@ -56,14 +56,11 @@ final class Rules
      */
     private const MG_WEIGHTS = [1, 2, 1, 1, 2, 1, 2, 1, 2, 1, 2];
 
-    /** @var list<int> PE, 14-digit format (old CACEPE). */
-    private const PE_OLD_WEIGHTS = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2, 9];
+    /** @var list<int> PE, 14-digit format (old CACEPE): weights 1 to 9 from the right, starting at 2. */
+    private const PE_OLD_WEIGHTS = [5, 4, 3, 2, 1, 9, 8, 7, 6, 5, 4, 3, 2];
 
     /** @var list<int> RR: the weighted sum module 9. */
     private const RR_WEIGHTS = [1, 2, 3, 4, 5, 6, 7, 8];
-
-    /** @var list<int> */
-    private const RS_WEIGHTS = [3, 2, 9, 8, 7, 6, 5, 4, 3];
 
     /** @var list<int> SP, first check digit. */
     private const SP_WEIGHTS = [1, 3, 4, 5, 6, 7, 8, 10];
@@ -100,7 +97,8 @@ final class Rules
             StateEnum::RJ => self::lastMod11($digits, self::cyclic(7, 7)),
             StateEnum::RO => self::ro($digits),
             StateEnum::RR => self::endsWith($digits, self::weightedSum($digits, self::RR_WEIGHTS) % 9),
-            StateEnum::RS => self::lastMod11($digits, self::RS_WEIGHTS),
+            // RS: module 11 over the first 9 digits, weights 2, 9, 8, 7, 6, 5, 4, 3, 2.
+            StateEnum::RS => self::lastMod11($digits, self::cyclic(9, 9)),
             StateEnum::SP => self::sp($digits, $raw),
             StateEnum::TO => self::to($digits),
             default => self::singleMod11($digits),
@@ -123,7 +121,7 @@ final class Rules
     }
 
     /**
-     * Like {@see weightedSum()}, but adds the digits of each product (12 counts as 1 + 2).
+     * Like {@see weightedSum()}, but adds the digits of each product (12 counts as 1 + 2): MG.
      *
      * @param list<int> $weights
      */
@@ -170,6 +168,12 @@ final class Rules
         $rest = $sum % 11;
 
         return $rest < 2 ? 0 : 11 - $rest;
+    }
+
+    /** 11 minus the remainder by 11, dropping the ten (10 gives 0, 11 gives 1). */
+    private static function mod11DropTen(int $sum): int
+    {
+        return (11 - $sum % 11) % 10;
     }
 
     /** Module 10: 10 minus the remainder, and 0 when the remainder is 0. */
@@ -233,16 +237,17 @@ final class Rules
 
     /**
      * BA: 8 or 9 digits, two check digits; the second one is computed first and the first
-     * one over the body plus the second. The second digit of the number picks the module:
-     * 6, 7 or 9 is module 11, anything else module 10 (over the digits of each product).
+     * one over the body plus the second. The first digit (8-digit IE) or the second (9-digit
+     * IE) picks the module: 6, 7 or 9 is module 11, anything else module 10. Source:
+     * SINTEGRA, roteiro de crítica da IE da Bahia.
      */
     private static function ba(string $digits): bool
     {
         $length = strlen($digits);
-        $useMod11 = str_contains('679', $digits[1]);
+        $useMod11 = str_contains('679', $digits[$length - 8]);
         $check = static fn (string $value, array $weights): int => $useMod11
             ? self::mod11(self::weightedSum($value, $weights))
-            : self::mod10(self::weightedDigitSum($value, $weights));
+            : self::mod10(self::weightedSum($value, $weights));
         $dv2 = $check($digits, self::descending($length - 2));
         $dv1 = $check(substr($digits, 0, $length - 2) . $dv2, self::descending($length - 1));
 
@@ -276,11 +281,15 @@ final class Rules
         );
     }
 
-    /** PE: 14 digits with one check digit, or 9 digits (eFisco) with two module 11 ones. */
+    /**
+     * PE: 9 digits (eFisco) with two module 11 check digits, or the old 14 digits with one,
+     * where a result above 9 drops the ten. Source: SINTEGRA, roteiro de crítica da IE de
+     * Pernambuco.
+     */
     private static function pe(string $digits): bool
     {
         if (strlen($digits) === 14) {
-            return self::lastMod11($digits, self::PE_OLD_WEIGHTS);
+            return self::endsWith($digits, self::mod11DropTen(self::weightedSum($digits, self::PE_OLD_WEIGHTS)));
         }
 
         return self::endsWith(
@@ -310,7 +319,7 @@ final class Rules
             return self::lastMod11($digits, self::cyclic(13, 9));
         }
 
-        return self::endsWith($digits, (11 - self::weightedSum(substr($digits, 3), self::descending(5)) % 11) % 10);
+        return self::endsWith($digits, self::mod11DropTen(self::weightedSum(substr($digits, 3), self::descending(5))));
     }
 
     /** SP: the remainder of the sum by 11 is the check digit, and 10 gives 0. */

@@ -26,7 +26,7 @@ function weightedSum(digits: string, weights: readonly number[]): number {
     return sum;
 }
 
-/** Like {@link weightedSum}, but adds the digits of each product (12 counts as 1 + 2). */
+/** Like {@link weightedSum}, but adds the digits of each product (12 counts as 1 + 2): MG. */
 function weightedDigitSum(digits: string, weights: readonly number[]): number {
     let sum = 0;
     for (let i = 0; i < weights.length; i++) {
@@ -53,6 +53,11 @@ function cyclic(count: number, max: number): number[] {
 function mod11(sum: number): number {
     const rest = sum % 11;
     return rest < 2 ? 0 : 11 - rest;
+}
+
+/** 11 minus the remainder by 11, dropping the ten (10 gives 0, 11 gives 1). */
+function mod11DropTen(sum: number): number {
+    return (11 - (sum % 11)) % 10;
 }
 
 /** Module 10: 10 minus the remainder, and 0 when the remainder is 0. */
@@ -104,15 +109,15 @@ function ap(digits: string): boolean {
 
 /**
  * BA: 8 or 9 digits, two check digits; the second one is computed first and the
- * first one over the body plus the second. The second digit of the number picks
- * the module: 6, 7 or 9 is module 11, anything else module 10 (over the digits of
- * each product).
+ * first one over the body plus the second. The first digit (8-digit IE) or the
+ * second (9-digit IE) picks the module: 6, 7 or 9 is module 11, anything else
+ * module 10. Source: SINTEGRA, roteiro de crítica da IE da Bahia.
  */
 function ba(digits: string): boolean {
     const length = digits.length;
-    const useMod11 = '679'.includes(digits[1]);
+    const useMod11 = '679'.includes(digits[length - 8]);
     const check = (value: string, weights: readonly number[]): number =>
-        useMod11 ? mod11(weightedSum(value, weights)) : mod10(weightedDigitSum(value, weights));
+        (useMod11 ? mod11 : mod10)(weightedSum(value, weights));
     const dv2 = check(digits, descending(length - 2));
     const dv1 = check(digits.slice(0, length - 2) + String(dv2), descending(length - 1));
     return endsWith(digits, dv1, dv2);
@@ -145,13 +150,17 @@ function mg(digits: string): boolean {
     );
 }
 
-/** PE, 14-digit format (old CACEPE). */
-const PE_OLD_WEIGHTS = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2, 9];
+/** PE, 14-digit format (old CACEPE): weights 1 to 9 from the right, starting at 2. */
+const PE_OLD_WEIGHTS = [5, 4, 3, 2, 1, 9, 8, 7, 6, 5, 4, 3, 2];
 
-/** PE: 14 digits with one check digit, or 9 digits (eFisco) with two module 11 ones. */
+/**
+ * PE: 9 digits (eFisco) with two module 11 check digits, or the old 14 digits with
+ * one, where a result above 9 drops the ten. Source: SINTEGRA, roteiro de crítica
+ * da IE de Pernambuco.
+ */
 function pe(digits: string): boolean {
     if (digits.length === 14) {
-        return lastMod11(digits, PE_OLD_WEIGHTS);
+        return endsWith(digits, mod11DropTen(weightedSum(digits, PE_OLD_WEIGHTS)));
     }
     return endsWith(
         digits,
@@ -177,7 +186,7 @@ function ro(digits: string): boolean {
     if (digits.length === 14) {
         return lastMod11(digits, cyclic(13, 9));
     }
-    return endsWith(digits, (11 - (weightedSum(digits.slice(3), descending(5)) % 11)) % 10);
+    return endsWith(digits, mod11DropTen(weightedSum(digits.slice(3), descending(5))));
 }
 
 /** RR: the weighted sum (weights 1 to 8) module 9. */
@@ -186,8 +195,6 @@ const RR_WEIGHTS = [1, 2, 3, 4, 5, 6, 7, 8];
 function rr(digits: string): boolean {
     return endsWith(digits, weightedSum(digits, RR_WEIGHTS) % 9);
 }
-
-const RS_WEIGHTS = [3, 2, 9, 8, 7, 6, 5, 4, 3];
 
 /** SP: the remainder of the sum by 11 is the check digit, and 10 gives 0. */
 function spDigit(sum: number): number {
@@ -247,7 +254,8 @@ export const RULES: Readonly<Record<StateUf, StateRule>> = {
     SP: { lengths: [12], prefix: '', check: sp },
     PR: { lengths: [10], prefix: '', check: pr },
     SC: { lengths: [9], prefix: '', check: singleMod11 },
-    RS: { lengths: [10], prefix: '', check: (digits) => lastMod11(digits, RS_WEIGHTS) },
+    // RS: module 11 over the first 9 digits, weights 2, 9, 8, 7, 6, 5, 4, 3, 2.
+    RS: { lengths: [10], prefix: '', check: (digits) => lastMod11(digits, cyclic(9, 9)) },
     MS: { lengths: [9], prefix: '28', check: singleMod11 },
     MT: { lengths: [11], prefix: '', check: (digits) => lastMod11(digits, cyclic(10, 9)) },
     GO: { lengths: [9], prefix: '', check: go },

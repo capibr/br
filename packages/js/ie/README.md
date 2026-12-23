@@ -94,35 +94,35 @@ Motivos de rejeição, na ordem em que são verificados (as listas vêm antes do
 
 ## Regra de cada estado
 
-| UF  | Dígitos | Começa com | Observação                                                                      |
-| --- | ------- | ---------- | ------------------------------------------------------------------------------- |
-| AC  | 13      | `01`       | Dois dígitos verificadores, módulo 11                                           |
-| AL  | 9       | `24`       | Soma vezes 10, módulo 11                                                        |
-| AM  | 9       | `04`       | Módulo 11                                                                       |
-| AP  | 9       | `03`       | Módulo 11 com constantes por faixa (03000001 a 03017000 e 03017001 a 03019022)  |
-| BA  | 8 ou 9  |            | Dois dígitos; o segundo dígito do número escolhe módulo 10 ou 11                |
-| CE  | 9       |            | Módulo 11                                                                       |
-| DF  | 13      | `07`       | Dois dígitos verificadores, módulo 11                                           |
-| ES  | 9       |            | Módulo 11                                                                       |
-| GO  | 9       |            | Módulo 11; resto 1 vale 1 na faixa 10103105 a 10119997                          |
-| MA  | 9       | `12`       | Módulo 11                                                                       |
-| MG  | 13      |            | Primeiro dígito módulo 10, segundo módulo 11                                    |
-| MS  | 9       | `28`       | Módulo 11                                                                       |
-| MT  | 11      |            | Módulo 11                                                                       |
-| PA  | 9       | `15`       | Módulo 11                                                                       |
-| PB  | 9       |            | Módulo 11                                                                       |
-| PE  | 9 ou 14 |            | 9 dígitos (eFisco) com dois verificadores; 14 dígitos (formato antigo) com um   |
-| PI  | 9       |            | Módulo 11                                                                       |
-| PR  | 10      |            | Dois dígitos verificadores, módulo 11                                           |
-| RJ  | 8       |            | Módulo 11                                                                       |
-| RN  | 9 ou 10 | `20`       | Módulo 11                                                                       |
-| RO  | 9 ou 14 |            | 14 dígitos (atual) ou 9 (formato antigo, só os dígitos 4 a 8 entram no cálculo) |
-| RR  | 9       |            | Soma módulo 9                                                                   |
-| RS  | 10      |            | Módulo 11                                                                       |
-| SC  | 9       |            | Módulo 11                                                                       |
-| SE  | 9       |            | Módulo 11                                                                       |
-| SP  | 12      |            | Dois verificadores; o produtor rural (`P` na frente) tem só o primeiro          |
-| TO  | 9 ou 11 |            | Com 11 dígitos, o 3º e o 4º são o tipo (`01`, `02`, `03` ou `99`)               |
+| UF  | Dígitos | Começa com | Observação                                                                        |
+| --- | ------- | ---------- | --------------------------------------------------------------------------------- |
+| AC  | 13      | `01`       | Dois dígitos verificadores, módulo 11                                             |
+| AL  | 9       | `24`       | Soma vezes 10, módulo 11                                                          |
+| AM  | 9       | `04`       | Módulo 11                                                                         |
+| AP  | 9       | `03`       | Módulo 11 com constantes por faixa (03000001 a 03017000 e 03017001 a 03019022)    |
+| BA  | 8 ou 9  |            | Dois dígitos; o 1º dígito (8 dígitos) ou o 2º (9 dígitos) escolhe módulo 10 ou 11 |
+| CE  | 9       |            | Módulo 11                                                                         |
+| DF  | 13      | `07`       | Dois dígitos verificadores, módulo 11                                             |
+| ES  | 9       |            | Módulo 11                                                                         |
+| GO  | 9       |            | Módulo 11; resto 1 vale 1 na faixa 10103105 a 10119997                            |
+| MA  | 9       | `12`       | Módulo 11                                                                         |
+| MG  | 13      |            | Primeiro dígito módulo 10, segundo módulo 11                                      |
+| MS  | 9       | `28`       | Módulo 11                                                                         |
+| MT  | 11      |            | Módulo 11                                                                         |
+| PA  | 9       | `15`       | Módulo 11                                                                         |
+| PB  | 9       |            | Módulo 11                                                                         |
+| PE  | 9 ou 14 |            | 9 dígitos (eFisco) com dois verificadores; 14 dígitos (formato antigo) com um     |
+| PI  | 9       |            | Módulo 11                                                                         |
+| PR  | 10      |            | Dois dígitos verificadores, módulo 11                                             |
+| RJ  | 8       |            | Módulo 11                                                                         |
+| RN  | 9 ou 10 | `20`       | Módulo 11                                                                         |
+| RO  | 9 ou 14 |            | 14 dígitos (atual) ou 9 (formato antigo, só os dígitos 4 a 8 entram no cálculo)   |
+| RR  | 9       |            | Soma módulo 9                                                                     |
+| RS  | 10      |            | Módulo 11                                                                         |
+| SC  | 9       |            | Módulo 11                                                                         |
+| SE  | 9       |            | Módulo 11                                                                         |
+| SP  | 12      |            | Dois verificadores; o produtor rural (`P` na frente) tem só o primeiro            |
+| TO  | 9 ou 11 |            | Com 11 dígitos, o 3º e o 4º são o tipo (`01`, `02`, `03` ou `99`)                 |
 
 A validação confere a forma do número, não se a inscrição existe ou está ativa: para isso, só a
 consulta na SEFAZ do estado ou no Sintegra.
