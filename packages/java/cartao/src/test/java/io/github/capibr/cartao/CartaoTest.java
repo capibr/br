@@ -97,7 +97,7 @@ class CartaoTest {
         assertEquals("4111111111111111", Cartao.strip(" 4111-1111-1111-1111 "));
     }
 
-    /** {@code body} followed by the digit that makes it pass Luhn. */
+    /** {@code body} seguido do dígito que o faz passar em Luhn. */
     private static String luhn(String body) {
         for (int d = 0; d <= 9; d++) {
             if (Cartao.isValid(body + d)) {
@@ -154,7 +154,8 @@ class CartaoTest {
 
     @Test
     void doublesEverySecondDigitFromTheRight() {
-        // One non-zero digit d before the check digit: it is doubled, 2 x d minus 9 above 9.
+        // Um só dígito d diferente de zero antes do dígito verificador: ele é dobrado, 2 x d menos
+        // 9 acima de 9.
         for (int d = 1; d <= 9; d++) {
             int doubled = 2 * d > 9 ? 2 * d - 9 : 2 * d;
             String value = "0000000" + d + (10 - doubled) % 10;
