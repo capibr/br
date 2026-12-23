@@ -1,40 +1,41 @@
 package io.github.capibr.extenso;
 
 /**
- * Options of {@link Extenso#numero(long, NumeroOptions)}: the options object of TypeScript, the
- * named arguments of PHP and the keyword arguments of Python. Start with {@link #defaults()} and
- * change a field with the {@code with} methods, each of which returns a new record.
+ * Opções de {@link Extenso#numero(long, NumeroOptions)}: o objeto de opções de TypeScript, os
+ * argumentos nomeados de PHP e os argumentos nomeados de Python. Comece com {@link #defaults()} e
+ * mude um campo com os métodos {@code with}, cada um devolvendo um novo record.
  *
- * @param feminino feminine forms (uma, duas, duzentas) up to the thousands; millions stay masculine
- * @param quatorze writes 14 as "quatorze" instead of "catorze" (both are correct)
+ * @param feminino formas femininas (uma, duas, duzentas) até o milhar; os milhões ficam no
+ *     masculino
+ * @param quatorze escreve 14 como "quatorze" em vez de "catorze" (as duas formas são corretas)
  */
 public record NumeroOptions(boolean feminino, boolean quatorze) {
     private static final NumeroOptions DEFAULTS = new NumeroOptions(false, false);
 
     /**
-     * Masculine forms and "catorze".
+     * Formas masculinas e "catorze".
      *
-     * @return the options
+     * @return as opções
      */
     public static NumeroOptions defaults() {
         return DEFAULTS;
     }
 
     /**
-     * A copy with the feminine forms, or without them.
+     * Uma cópia com as formas femininas, ou sem elas.
      *
-     * @param feminino whether to write uma, duas, duzentas and so on
-     * @return the new options
+     * @param feminino se escreve uma, duas, duzentas e assim por diante
+     * @return as novas opções
      */
     public NumeroOptions withFeminino(boolean feminino) {
         return new NumeroOptions(feminino, quatorze);
     }
 
     /**
-     * A copy that writes 14 as "quatorze", or as "catorze".
+     * Uma cópia que escreve 14 como "quatorze", ou como "catorze".
      *
-     * @param quatorze whether to write "quatorze"
-     * @return the new options
+     * @param quatorze se escreve "quatorze"
+     * @return as novas opções
      */
     public NumeroOptions withQuatorze(boolean quatorze) {
         return new NumeroOptions(feminino, quatorze);
