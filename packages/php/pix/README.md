@@ -41,7 +41,7 @@ $result->valid;          // false
 $result->reason?->value; // 'invalid_format'
 
 Pix::generate();        // uma chave aleatória (EVP)
-Pix::generate('email'); // 'pix12345678@example.com'
+Pix::generate('email'); // como 'pix12345678@example.com'
 Pix::generate('phone'); // '+55' . DDD . celular
 ```
 
@@ -97,7 +97,7 @@ listas vêm antes do formato):
 | `invalid_format`  | O formato não é de nenhum dos cinco tipos                |
 | `bad_check_digit` | Tem 11 ou 14 dígitos, mas não é um CPF ou um CNPJ válido |
 
-Algumas decisões de formato, iguais nas duas linguagens:
+Algumas decisões de formato, iguais em todas as linguagens:
 
 - CPF e CNPJ entram só com dígitos, como o DICT guarda: `'529.982.247-25'` é `invalid_format`. Um
   CPF ou CNPJ com todos os dígitos iguais é `bad_check_digit`.

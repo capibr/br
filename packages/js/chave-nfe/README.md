@@ -99,7 +99,7 @@ Motivos de rejeição, na ordem em que são verificados (as listas vêm antes do
 | `invalid_format`  | O mês não vai de `01` a `12` ou o modelo não está na tabela abaixo                    |
 | `bad_check_digit` | O dígito verificador da chave não bate, ou o emitente não é um CNPJ nem um CPF válido |
 
-O tamanho conta bytes UTF-8, como o `strlen()` do PHP, para que as duas linguagens deem o mesmo
+O tamanho conta bytes UTF-8, como o `strlen()` do PHP, para que todas as linguagens deem o mesmo
 motivo quando a entrada tem acentos: `'é'` conta como 2.
 
 `meta` traz três campos:

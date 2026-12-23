@@ -95,8 +95,8 @@ Motivos de rejeição, na ordem em que são verificados (as listas vêm antes do
 | `invalid_format`  | O mês não vai de `01` a `12` ou o modelo não está na tabela abaixo                    |
 | `bad_check_digit` | O dígito verificador da chave não bate, ou o emitente não é um CNPJ nem um CPF válido |
 
-O tamanho conta bytes, como o `strlen()`: `'é'` conta como 2. O pacote TypeScript conta do mesmo
-jeito, para que as duas linguagens deem o mesmo motivo.
+O tamanho conta bytes, como o `strlen()`: `'é'` conta como 2. As outras linguagens contam do mesmo
+jeito (bytes UTF-8), para que todas deem o mesmo motivo.
 
 `meta` traz três campos:
 

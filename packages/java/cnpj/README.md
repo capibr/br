@@ -61,8 +61,8 @@ meta.isAlphanumeric();                // true
 Com o objeto você tem listas de permissão e de bloqueio e a versão que lança exceção:
 
 ```java
-new Cnpj("84.773.274/0001-03").denyList("84773274000103").validate().reason(); // DENIED
-new Cnpj("11.111.111/1111-11").allowList("11111111111111").isValid();         // true
+new Cnpj("84.773.274/0001-03").denyList("84773274000103").validate().reason(); // ReasonCode.DENIED
+new Cnpj("11.111.111/1111-11").allowList("11111111111111").isValid();          // true
 
 try {
     new Cnpj("11.111.111/1111-11").validateOrFail();

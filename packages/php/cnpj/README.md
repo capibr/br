@@ -88,8 +88,8 @@ listas vêm antes do cálculo):
 | `known_invalid`   | Os 14 dígitos são iguais (`00.000.000/0000-00` a `99.999.999/9999-99`)              |
 | `bad_check_digit` | Os dígitos verificadores não batem                                                  |
 
-O tamanho conta bytes (`strlen()`), e o pacote TypeScript conta do mesmo jeito, para que as
-duas linguagens deem o mesmo motivo quando a entrada tem acentos: `'é'` conta como 2.
+O tamanho conta bytes (`strlen()`), e as outras linguagens contam do mesmo jeito (bytes UTF-8), para
+que todas deem o mesmo motivo quando a entrada tem acentos: `'é'` conta como 2.
 
 `meta` traz dois campos:
 

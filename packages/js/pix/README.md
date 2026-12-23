@@ -39,7 +39,7 @@ validate('529.982.247-25');
 // { valid: false, reason: 'invalid_format', normalized: '529.982.247-25', meta: null }
 
 generate(); // uma chave aleatória (EVP)
-generate('email'); // 'pix12345678@example.com'
+generate('email'); // como 'pix12345678@example.com'
 generate('phone'); // '+55' + DDD + celular
 ```
 
@@ -96,7 +96,7 @@ Motivos de rejeição, na ordem em que são verificados (as listas vêm antes do
 | `invalid_format`  | O formato não é de nenhum dos cinco tipos                |
 | `bad_check_digit` | Tem 11 ou 14 dígitos, mas não é um CPF ou um CNPJ válido |
 
-Algumas decisões de formato, iguais nas duas linguagens:
+Algumas decisões de formato, iguais em todas as linguagens:
 
 - CPF e CNPJ entram só com dígitos, como o DICT guarda: `'529.982.247-25'` é `invalid_format`. Um
   CPF ou CNPJ com todos os dígitos iguais é `bad_check_digit`.

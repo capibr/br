@@ -44,7 +44,7 @@ br.ie({ uf: 'MT' }); // uma IE válida para MT
 br.placa(); // 'FBI3H83'
 br.telefone({ type: 'landline', ddd: 65, formatted: true }); // '(65) 3518-0971'
 br.contaBancaria({ bank: '341', formatted: true });
-// { bank: '341', agencia: '8630', conta: '33768-4' }
+// { bank: '341', agencia: '0877', conta: '70318-1' }
 
 faker.seed(42);
 br.cpf({ formatted: true }); // '397.511.086-40' de novo

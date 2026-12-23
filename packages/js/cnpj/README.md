@@ -86,10 +86,9 @@ Motivos de rejeição, na ordem em que são verificados (as listas vêm antes do
 | `known_invalid`   | Os 14 dígitos são iguais (`00.000.000/0000-00` a `99.999.999/9999-99`)              |
 | `bad_check_digit` | Os dígitos verificadores não batem                                                  |
 
-O tamanho é conferido antes dos caracteres: `'A@0000000000032'` (15 caracteres) é
-`wrong_length`, e `'A@000000000032'` (14) é `invalid_format`. O tamanho conta bytes UTF-8, como o
-`strlen()` do PHP, para que as duas linguagens deem o mesmo motivo quando a entrada tem
-acentos: `'é'` conta como 2.
+O tamanho é conferido antes dos caracteres: `'A@0000000000032'` (15 caracteres) é `wrong_length`, e
+`'A@000000000032'` (14) é `invalid_format`. O tamanho conta bytes UTF-8, como o `strlen()` do PHP,
+para que todas as linguagens deem o mesmo motivo quando a entrada tem acentos: `'é'` conta como 2.
 
 `meta` traz dois campos:
 
