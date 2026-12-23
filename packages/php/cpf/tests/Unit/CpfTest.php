@@ -21,7 +21,7 @@ describe(Cpf::class, function () {
         expect($result->valid)->toBeTrue();
         expect($result->reason)->toBeNull();
         expect($result->normalized)->toBe('86460012024');
-        expect($result->meta?->uf)->toBe('RS'); // 9th digit (index 8) is 0 -> fiscal region RS
+        expect($result->meta?->uf)->toBe('RS'); // 9º dígito (índice 8) é 0 -> região fiscal RS
     });
 
     it('meta has the full fixed shape (all fields present, non-applicable ones null)', function () {
@@ -58,8 +58,8 @@ describe(Cpf::class, function () {
     });
 
     it('allow-listed values are valid but carry no metadata (meta is null)', function () {
-        // The value was force-accepted, not proven a real document, so no meta is extracted
-        // (and this must not trip the extractMeta index access on a short value).
+        // O valor foi aceito à força, não provado como documento real, então nenhum meta é extraído
+        // (e isso não pode disparar o acesso por índice de extractMeta num valor curto).
         $result = (new Cpf('123'))->allowList(['123'])->validate();
         expect($result->valid)->toBeTrue()
             ->and($result->meta)->toBeNull();
@@ -182,8 +182,8 @@ describe(Cpf::class, function () {
     });
 
     it('answers a 1 MB input in linear time, without backtracking', function () {
-        // Guards against a regular expression that backtracks: the run would take minutes
-        // or end in a PCRE backtrack-limit error.
+        // Protege contra uma expressão regular com backtracking: a execução levaria minutos
+        // ou terminaria num erro de limite de backtracking do PCRE.
         $mb = 1024 * 1024;
         foreach ([str_repeat('1', $mb), str_repeat('a', $mb), str_repeat('1.', $mb / 2), str_repeat("\xff", $mb)] as $value) {
             $cpf = (new Cpf($value))->denyList(['0'])->allowList(['1']);
