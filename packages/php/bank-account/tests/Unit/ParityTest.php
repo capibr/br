@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use Capibr\BankAccount\AgenciaConta;
-use Capibr\BankAccount\ContaBancaria;
-use Capibr\BankAccount\ContaBancariaResult;
+use Capibr\BankAccount\BankAccount;
+use Capibr\BankAccount\BankAccountResult;
+use Capibr\BankAccount\BranchAndAccount;
 
 /*
  * Paridade entre linguagens: spec/bank-account.json, na raiz do repositório, é lido por este
@@ -16,7 +16,7 @@ use Capibr\BankAccount\ContaBancariaResult;
  * Sobe a partir de $start até o spec/$file mais próximo, para o teste funcionar em
  * qualquer cópia do pacote (o Infection o roda a partir de um diretório temporário).
  */
-function contaBancariaSpecPath(string $start, string $file): string
+function bankAccountSpecPath(string $start, string $file): string
 {
     $dir = $start;
     while (!is_file($dir . '/spec/' . $file)) {
@@ -46,7 +46,7 @@ function contaBancariaSpecPath(string $start, string $file): string
  *     }>,
  * } $spec
  */
-$spec = json_decode((string) file_get_contents(contaBancariaSpecPath(__DIR__, 'bank-account.json')), true, 512, JSON_THROW_ON_ERROR);
+$spec = json_decode((string) file_get_contents(bankAccountSpecPath(__DIR__, 'bank-account.json')), true, 512, JSON_THROW_ON_ERROR);
 
 describe('Parity: spec/bank-account.json, same answers in PHP and TypeScript', function () use ($spec) {
     it('is the bank-account spec', function () use ($spec) {
@@ -55,7 +55,7 @@ describe('Parity: spec/bank-account.json, same answers in PHP and TypeScript', f
     });
 
     it('lists the supported banks', function () use ($spec) {
-        expect(ContaBancaria::supportedBanks())->toBe($spec['supportedBanks']);
+        expect(BankAccount::supportedBanks())->toBe($spec['supportedBanks']);
     });
 
     foreach ($spec['cases'] as $i => $case) {
@@ -70,21 +70,20 @@ describe('Parity: spec/bank-account.json, same answers in PHP and TypeScript', f
         );
 
         it($name, function () use ($case) {
-            $expected = new ContaBancariaResult(
+            $expected = new BankAccountResult(
                 $case['valid'],
                 $case['reason'] ?? null,
-                // O campo do spec (branch, account) como a API ainda o chama (agencia, conta).
-                ['branch' => 'agencia', 'account' => 'conta'][$case['field'] ?? ''] ?? $case['field'] ?? null,
+                $case['field'] ?? null,
                 $case['normalized']['bank'],
                 $case['normalized']['branch'],
                 $case['normalized']['account'],
             );
 
-            expect(ContaBancaria::validate($case['bank'], $case['branch'], $case['account']))->toEqual($expected)
-                ->and(ContaBancaria::strip($case['branch']))->toBe($case['normalized']['branch'])
-                ->and(ContaBancaria::strip($case['account']))->toBe($case['normalized']['account'])
-                ->and(ContaBancaria::format($case['bank'], $case['branch'], $case['account']))
-                ->toEqual(new AgenciaConta($case['formatted']['branch'], $case['formatted']['account']));
+            expect(BankAccount::validate($case['bank'], $case['branch'], $case['account']))->toEqual($expected)
+                ->and(BankAccount::strip($case['branch']))->toBe($case['normalized']['branch'])
+                ->and(BankAccount::strip($case['account']))->toBe($case['normalized']['account'])
+                ->and(BankAccount::format($case['bank'], $case['branch'], $case['account']))
+                ->toEqual(new BranchAndAccount($case['formatted']['branch'], $case['formatted']['account']));
         });
     }
 });

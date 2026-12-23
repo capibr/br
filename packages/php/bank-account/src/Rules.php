@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Capibr\BankAccount;
 
 /**
- * A regra de dígito verificador de cada banco suportado. Interna: {@see ContaBancaria} a lê.
+ * A regra de dígito verificador de cada banco suportado. Interna: {@see BankAccount} a lê.
  *
  * Toda regra abaixo vem de um documento publicado pelo próprio banco; veja no README os
  * documentos e suas datas. Um banco só entra quando sua regra está escrita lá.
@@ -20,13 +20,13 @@ final class Rules
      * com zeros), a letra que o banco usa como dígito verificador além de 0 a 9 e se a agência
      * de 4 dígitos tem dígito verificador.
      *
-     * @var array<int|string, array{accountLength: int, letter: string|null, agencyHasDv: bool}>
+     * @var array<int|string, array{accountLength: int, letter: string|null, branchHasDv: bool}>
      */
     public const BANKS = [
-        '001' => ['accountLength' => 8, 'letter' => 'X', 'agencyHasDv' => true],
-        '033' => ['accountLength' => 8, 'letter' => null, 'agencyHasDv' => false],
-        '237' => ['accountLength' => 7, 'letter' => 'P', 'agencyHasDv' => true],
-        '341' => ['accountLength' => 5, 'letter' => null, 'agencyHasDv' => false],
+        '001' => ['accountLength' => 8, 'letter' => 'X', 'branchHasDv' => true],
+        '033' => ['accountLength' => 8, 'letter' => null, 'branchHasDv' => false],
+        '237' => ['accountLength' => 7, 'letter' => 'P', 'branchHasDv' => true],
+        '341' => ['accountLength' => 5, 'letter' => null, 'branchHasDv' => false],
     ];
 
     /** Pesos do Santander para agência (4) + 00 + conta (8), em ordem. */
@@ -38,9 +38,9 @@ final class Rules
      *
      * @return list<string>
      */
-    public static function agencyDv(string $bank, string $agency): array
+    public static function branchDv(string $bank, string $branch): array
     {
-        return $bank === '001' ? [self::mod11BancoDoBrasil($agency)] : self::mod11Bradesco($agency);
+        return $bank === '001' ? [self::mod11BancoDoBrasil($branch)] : self::mod11Bradesco($branch);
     }
 
     /**
@@ -48,13 +48,13 @@ final class Rules
      *
      * @return list<string>
      */
-    public static function accountDv(string $bank, string $agency, string $account): array
+    public static function accountDv(string $bank, string $branch, string $account): array
     {
         return match ($bank) {
             '001' => [self::mod11BancoDoBrasil($account)],
-            '033' => [self::santander($agency, $account)],
+            '033' => [self::santander($branch, $account)],
             '237' => self::mod11Bradesco($account),
-            default => [self::mod10Itau($agency . $account)],
+            default => [self::mod10Itau($branch . $account)],
         };
     }
 
@@ -122,9 +122,9 @@ final class Rules
      * multiplicados por 9,7,3,1,0,0,9,7,1,3,1,9,7,3, guardando a unidade de cada produto; o
      * dígito verificador é 10 menos a unidade do total (0 quando ela é 0).
      */
-    public static function santander(string $agency, string $account): string
+    public static function santander(string $branch, string $account): string
     {
-        $digits = $agency . '00' . $account;
+        $digits = $branch . '00' . $account;
         $sum = 0;
         foreach (self::SANTANDER_WEIGHTS as $i => $weight) {
             $sum += (intval($digits[$i]) * $weight) % 10;
