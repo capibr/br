@@ -1,4 +1,4 @@
-"""Lookups in the table of Códigos Nacionais."""
+"""Consultas na tabela de Códigos Nacionais."""
 
 from __future__ import annotations
 
@@ -9,56 +9,56 @@ from capibr.ddd._codes import CODES
 from capibr.ddd._info import DddInfo
 
 BY_CODE: dict[str | None, DddInfo] = {entry.ddd: entry for entry in CODES}
-"""Every entry, by its code."""
+"""Todas as entradas, pelo código."""
 
 AROUND = re.compile(r"[\t\n\v\f\r ()]")
-"""What may surround or split a DDD as typed: ASCII whitespace and parentheses."""
+"""O que pode cercar ou dividir um DDD digitado: espaço em branco ASCII e parênteses."""
 
 DDD = re.compile("0?([0-9]{2})")
-"""Two digits, with an optional leading national prefix 0."""
+"""Dois dígitos, com o prefixo nacional 0 opcional na frente."""
 
 WHITESPACE = re.compile(r"[\t\n\v\f\r ]")
-"""ASCII whitespace."""
+"""Espaço em branco ASCII."""
 
 ASCII_UPPER = str.maketrans(string.ascii_lowercase, string.ascii_uppercase)
-"""Uppercases a to z only, as PHP's strtoupper() does (the long s must not turn into 'S')."""
+"""Passa só a-z para maiúsculas, como o strtoupper() do PHP (o s longo não pode virar 'S')."""
 
 
 def info(ddd: str | int) -> DddInfo | None:
-    """The code's entry, or None when it is not a Código Nacional in force.
+    """A entrada do código, ou None quando ele não é um Código Nacional em vigor.
 
-    ``ddd`` is an ``int`` (``11``) or a string (``'11'``, ``'(11)'``, ``'011'``).
+    ``ddd`` é um ``int`` (``11``) ou um texto (``'11'``, ``'(11)'``, ``'011'``).
     """
     return BY_CODE.get(_normalize(ddd))
 
 
 def is_valid(ddd: str | int) -> bool:
-    """True when ``ddd`` is a Código Nacional in force (``'11'``, ``'(61)'``, ``'011'``, ``11``)."""
+    """Verdadeiro se ``ddd`` é Código Nacional em vigor (``'11'``, ``'(61)'``, ``'011'``)."""
     return info(ddd) is not None
 
 
 def by_uf(uf: str) -> list[str]:
-    """The codes used in a state, in ascending order.
+    """Os códigos usados num estado, em ordem crescente.
 
-    Every code with a municipality of the state in Anatel's table (``by_uf('GO')``
-    includes ``'61'``). The UF is read in any case, ASCII whitespace allowed; an unknown
-    state gives ``[]``.
+    Todo código com algum município do estado na tabela da Anatel (``by_uf('GO')`` inclui
+    ``'61'``). A UF é lida em qualquer caixa, com espaço em branco ASCII permitido; um
+    estado desconhecido dá ``[]``.
     """
     target = WHITESPACE.sub("", uf).translate(ASCII_UPPER) if isinstance(uf, str) else None
     return [entry.ddd for entry in CODES if target in entry.ufs]
 
 
-def all() -> list[DddInfo]:  # noqa: A001 (the name every Capibr language uses)
-    """Every Código Nacional in force, in ascending order of the code."""
+def all() -> list[DddInfo]:  # noqa: A001 (o nome usado em toda linguagem da Capibr)
+    """Todos os Códigos Nacionais em vigor, em ordem crescente do código."""
     return list(CODES)
 
 
 def _normalize(ddd: object) -> str | None:
-    """Reads a DDD as typed.
+    """Lê um DDD como digitado.
 
-    An ``int``, or a string with optional ASCII whitespace and parentheses around it
-    (``' (11) '``) and an optional leading national prefix ``0`` (``'011'``). Returns the
-    two digits, or None when the value is not shaped like a DDD.
+    Um ``int``, ou um texto com espaço em branco ASCII e parênteses opcionais em volta
+    (``' (11) '``) e o prefixo nacional ``0`` opcional na frente (``'011'``). Devolve os
+    dois dígitos, ou None quando o valor não tem formato de DDD.
     """
     if not isinstance(ddd, (int, str)):
         return None
