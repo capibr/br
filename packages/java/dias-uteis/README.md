@@ -1,0 +1,93 @@
+<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+
+# capibr-dias-uteis (Java)
+
+Dias úteis no Brasil para Java: confere, soma e conta dias úteis considerando os feriados
+nacionais, os estaduais e, quando pedido, os pontos facultativos federais, pelos dados do
+[`capibr-feriados`](../feriados). A mesma API existe em TypeScript
+([`@capibr/dias-uteis`](https://github.com/capibr/br/tree/main/packages/js/dias-uteis)), em PHP
+([`capibr/dias-uteis`](https://github.com/capibr/br/tree/main/packages/php/dias-uteis)) e em Python
+([`capibr-dias-uteis`](https://github.com/capibr/br/tree/main/packages/python/dias-uteis)).
+
+**Documentação completa: [capibr.github.io/bibliotecas/dias-uteis](https://capibr.github.io/bibliotecas/dias-uteis)**
+
+## Instalação
+
+Maven:
+
+```xml
+<dependency>
+    <groupId>io.github.capibr</groupId>
+    <artifactId>capibr-dias-uteis</artifactId>
+    <version>0.1.0</version>
+</dependency>
+```
+
+Gradle:
+
+```kotlin
+implementation("io.github.capibr:capibr-dias-uteis:0.1.0")
+```
+
+Java 17 ou mais recente. Depende só de [`capibr-feriados`](../feriados). O jar é o módulo
+`io.github.capibr.diasuteis`.
+
+## Uso
+
+```java
+import io.github.capibr.diasuteis.BusinessDayOptions;
+import io.github.capibr.diasuteis.DiasUteis;
+
+DiasUteis.isBusinessDay("2026-12-25");      // false (Natal)
+DiasUteis.addBusinessDays("2026-12-23", 2); // LocalDate 2026-12-28
+DiasUteis.addBusinessDays("2026-07-08", 1, BusinessDayOptions.defaults().withUf("SP"));
+// LocalDate 2026-07-10
+DiasUteis.businessDaysBetween("2026-01-01", "2026-12-31"); // 252
+DiasUteis.nextBusinessDay("2026-02-13", BusinessDayOptions.defaults().withOptional(true));
+// LocalDate 2026-02-18
+```
+
+## API
+
+| Java                                                 | TypeScript                                 | O que faz                                              |
+| ---------------------------------------------------- | ------------------------------------------ | ------------------------------------------------------ |
+| `DiasUteis.isBusinessDay(date, options)`             | `isBusinessDay(date, options)`             | `true` quando é dia útil                               |
+| `DiasUteis.addBusinessDays(date, amount, options)`   | `addBusinessDays(date, amount, options)`   | A data `amount` dias úteis depois (antes, se negativo) |
+| `DiasUteis.businessDaysBetween(start, end, options)` | `businessDaysBetween(start, end, options)` | Os dias úteis de `start` até `end`                     |
+| `DiasUteis.nextBusinessDay(date, options)`           | `nextBusinessDay(date, options)`           | O primeiro dia útil depois da data                     |
+
+As datas de entrada são um `LocalDate` ou um texto `AAAA-MM-DD` (cada método tem as duas versões,
+com e sem `options`); as de saída são `LocalDate`. As opções são o record
+`BusinessDayOptions(uf, optional)`: `BusinessDayOptions.defaults()` é sem UF e sem pontos
+facultativos, e `withUf()` e `withOptional()` devolvem uma cópia com o campo trocado. Uma data
+`null`, uma data que não existe ou não está no formato, um ano fora de 1950 a 9999 (também no meio
+da soma) e uma UF desconhecida lançam `IllegalArgumentException`.
+
+## Regras
+
+- **Dia útil** é de segunda a sexta-feira, fora dos feriados nacionais e, com `uf`, dos feriados
+  do estado. Com `optional`, os pontos facultativos federais (segunda e terça de Carnaval e Corpus
+  Christi) também deixam de ser dias úteis. Os feriados vêm do `capibr-feriados`, com as mesmas
+  regras, fontes e limites: anos de 1950 a 9999, sem feriados
+  municipais.
+- **Somar** `n` dias úteis anda dia a dia a partir de `date`, sem contar `date`, e para no `n`-ésimo
+  dia útil; com `n` negativo, anda para trás. `n = 0` devolve `date` como veio, mesmo num sábado.
+- **Contar** de `start` até `end` anda de `start` em direção a `end` e conta os dias úteis em que
+  pisa, sem contar `start` e contando `end`; para trás, o resultado é negativo. Assim
+  `businessDaysBetween(d, addBusinessDays(d, n))` é sempre `n`.
+- As datas são datas de calendário (sem hora e sem fuso): as contas usam `LocalDate`, então o fuso
+  da máquina nunca muda o dia. A virada do ano e os anos bissextos seguem o calendário gregoriano.
+
+Este pacote não decide prazos processuais nem bancários: cada tribunal e o Banco Central têm
+calendários próprios, com recessos e feriados que não estão aqui.
+
+## Fontes
+
+- Os feriados e as fontes de cada um estão em
+  [@capibr/feriados](https://github.com/capibr/br/tree/main/packages/js/feriados#fontes).
+- Calendário federal de 2026 (Portaria MGI nº 11.460/2025), usado nos casos de teste de 2026:
+  <https://agenciagov.ebc.com.br/noticias/202512/confira-o-calendario-oficial-de-feriados-nacionais-e-pontos-facultativos-em-2026>.
+
+## Licença
+
+[MIT](LICENSE)
