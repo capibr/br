@@ -1,0 +1,83 @@
+<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+
+# capibr-rg
+
+Validação, formatação e geração de RG (carteira de identidade) e da Carteira de Identidade Nacional
+(CIN), que usa o número do CPF, para Python. A mesma API existe em TypeScript, no pacote
+[`@capibr/rg`](https://github.com/capibr/br/tree/main/packages/js/rg), e em PHP, no pacote
+[`capibr/rg`](https://github.com/capibr/br/tree/main/packages/php/rg).
+
+**Documentação completa: [capibr.github.io/bibliotecas/rg](https://capibr.github.io/bibliotecas/rg)**
+
+## Instalação
+
+```sh
+pip install capibr-rg
+```
+
+Python 3.10 ou mais recente. Depende de [`capibr-core`](../core) e [`capibr-cpf`](../cpf). O pacote traz tipos (`py.typed`).
+
+## Uso
+
+```python
+from capibr import rg
+
+rg.is_valid("12.345.678-9")  # True (só o formato)
+rg.validate("12.345.678-9", uf="sp").meta.uf  # 'SP'
+rg.info("529.982.247-25", cin=True)  # RgInfo(type='cin', uf=None, checked=True)
+rg.validate("529.982.247-24", cin=True).reason  # ReasonCode.BAD_CHECK_DIGIT
+rg.format("52998224725", cin=True)  # '529.982.247-25'
+rg.generate()  # 9 dígitos
+rg.generate(cin=True, formatted=True)  # um CPF com máscara
+```
+
+## API
+
+| Python                                 | TypeScript             | O que faz                                                                    |
+| -------------------------------------- | ---------------------- | ---------------------------------------------------------------------------- |
+| `is_valid(v, uf=None, cin=False)`      | `isValid(v, options)`  | `True` quando o RG (ou a CIN, com `cin=True`) é válido                       |
+| `validate(v, uf=None, cin=False)`      | `validate(v, options)` | `ValidationResult`; `meta` traz `uf` e `type` (`rg` ou `cin`)                |
+| `info(v, uf=None, cin=False)`          | `info(v, options)`     | `RgInfo` com `type`, `uf` e `checked`, ou `None`                             |
+| `format(v, cin=False)`                 | `format(v, options)`   | A CIN ganha a máscara do CPF; o RG volta sem separadores                     |
+| `strip(v, cin=False)`                  | `strip(v, options)`    | Tira os separadores                                                          |
+| `generate(cin=False, formatted=False)` | `generate(options)`    | 9 dígitos, ou um CPF com `cin=True`, para dados de teste                     |
+| `Rg(v, uf=None, cin=False)`            | `new Rg(v, options)`   | Mesmo comportamento, com `allow_list()`, `deny_list()`, `validate_or_fail()` |
+
+`format()` e `strip()` não recebem `uf`, que em TypeScript e PHP eles aceitam e ignoram.
+
+## O que é conferido, e o que não é
+
+Leia esta parte antes de usar o pacote.
+
+- **RG: só o formato.** Cada estado numera as próprias carteiras (a Lei nº 7.116/1983, art. 3º,
+  alínea d, manda a carteira trazer o registro geral no órgão emitente, sem fixar formato nem
+  dígito verificador), e nenhum
+  estado publica uma regra de dígito verificador que pudéssemos confirmar numa fonte oficial.
+  A regra de São Paulo (módulo 11 com `X`) circula em geradores e validadores na internet, mas
+  não encontramos documento oficial que a descreva; RJ, MG e os demais estados também não.
+  Por isso um RG é aceito quando, sem separadores, tem de 5 a 14 caracteres, todos dígitos,
+  com um `X` opcional no fim. Esse intervalo é uma escolha do pacote para barrar o que
+  claramente não é RG, não uma regra oficial. Um RG aceito pode não existir, e `checked` vem
+  `False`.
+- **CIN: o dígito verificador do CPF.** O número da Carteira de Identidade Nacional é o CPF
+  (Decreto nº 10.977/2022, art. 3º; Lei nº 7.116/1983, art. 3º, § 1º, na redação da Lei
+  nº 14.534/2023). Com `cin=True` o número é validado pelo
+  [`capibr-cpf`](../cpf), com os dois dígitos verificadores, e `checked` vem `True`.
+- **Estado.** A UF emissora é opcional. Quando vem, é devolvida em `meta.uf`; uma sigla que não
+  é de estado torna o número `unknown_uf`. A UF não muda a regra, já que nenhuma foi confirmada.
+
+## Fontes
+
+- [Lei nº 7.116, de 29 de agosto de 1983](https://www.planalto.gov.br/ccivil_03/leis/1980-1988/l7116.htm):
+  art. 3º, alínea d (a carteira traz o registro geral no órgão emitente, sem formato fixado em
+  lei), alínea h e § 1º, na redação da Lei nº 14.534/2023 (o número de inscrição no CPF é o
+  registro geral dos documentos novos).
+- [Decreto nº 10.977, de 23 de fevereiro de 2022](https://planalto.gov.br/ccivil_03/_Ato2019-2022/2022/Decreto/D10977.htm):
+  art. 3º (o número de inscrição no CPF é o registro geral nacional da Carteira de Identidade),
+  art. 11, IV, e art. 25 (as carteiras antigas valem por dez anos da entrada em vigor do
+  decreto).
+- A validação do CPF segue o [`capibr-cpf`](../cpf), que cita as próprias fontes.
+
+## Licença
+
+[MIT](LICENSE)
