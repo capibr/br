@@ -7,8 +7,8 @@ from typing import Any, cast, get_args
 
 import pytest
 
-from capibr.cartao import CardBrand, Cartao, generate, validate
-from capibr.cartao._cartao import GENERATE_BRANDS
+from capibr.payment_card import CardBrand, Cartao, generate, validate
+from capibr.payment_card._payment_card import GENERATE_BRANDS
 from capibr.core import use_source
 
 

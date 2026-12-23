@@ -3,7 +3,7 @@ requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
-name = "capibr-telefone"
+name = "capibr-phone"
 version = "0.1.0"
 description = "Validação, formatação e geração de números de telefone do Brasil (fixo, celular, 0800 e serviços de utilidade pública) pelas regras de numeração da Anatel."
 readme = "README.md"
@@ -49,8 +49,8 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://capibr.github.io/bibliotecas/telefone"
-Source = "https://github.com/capibr/br/tree/main/packages/python/telefone"
+Homepage = "https://capibr.github.io/bibliotecas/phone"
+Source = "https://github.com/capibr/br/tree/main/packages/python/phone"
 Issues = "https://github.com/capibr/br/issues"
 Funding = "https://github.com/sponsors/felipesauer"
 
@@ -76,7 +76,7 @@ filterwarnings = ["error"]
 
 [tool.coverage.run]
 branch = true
-source = ["capibr.telefone"]
+source = ["capibr.phone"]
 
 [tool.coverage.report]
 fail_under = 100

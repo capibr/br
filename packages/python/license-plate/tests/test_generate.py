@@ -7,7 +7,7 @@ from collections.abc import Iterator
 import pytest
 
 from capibr.core import use_source
-from capibr.placa import Placa, generate, validate
+from capibr.license_plate import Placa, generate, validate
 
 
 @pytest.fixture(autouse=True)

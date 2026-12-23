@@ -1,5 +1,5 @@
 # Gerado por scripts/generate.py a partir de
-# packages/js/telefone/scripts/codigos-utilidade-publica.json. Não edite.
+# packages/js/phone/scripts/public-utility-codes.json. Não edite.
 #
 # Fonte: Anatel, Serviços de Utilidade Pública e de Emergência, consultados em
 # 2026-12-23 em:

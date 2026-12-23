@@ -1,10 +1,10 @@
 """Dígitos verificadores de agência e conta dos bancos brasileiros que publicam a sua regra.
 
 Banco do Brasil, Bradesco, Itaú e Santander. A versão Python de
-``@capibr/conta-bancaria`` (TypeScript) e ``capibr/conta-bancaria`` (PHP).
+``@capibr/bank-account`` (TypeScript) e ``capibr/bank-account`` (PHP).
 """
 
-from capibr.conta_bancaria._conta_bancaria import (
+from capibr.bank_account._bank_account import (
     AgenciaConta,
     ContaBancariaField,
     ContaBancariaReason,

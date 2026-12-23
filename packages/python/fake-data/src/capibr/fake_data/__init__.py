@@ -1,12 +1,12 @@
 """Dados de teste coerentes do Brasil (pessoas, empresas, veículos e cartões), com semente.
 
 A mesma semente dá os mesmos dados em Python, TypeScript e PHP. A versão Python de
-``@capibr/gerador`` (TypeScript) e ``capibr/gerador`` (PHP).
+``@capibr/fake-data`` (TypeScript) e ``capibr/fake-data`` (PHP).
 """
 
 from capibr.core import ReasonCode, ValidationError, ValidationException
-from capibr.gerador._gerador import cartao, empresa, pessoa, veiculo
-from capibr.gerador._records import (
+from capibr.fake_data._fake_data import cartao, empresa, pessoa, veiculo
+from capibr.fake_data._records import (
     CartaoTeste,
     Empresa,
     Pessoa,
@@ -15,7 +15,7 @@ from capibr.gerador._records import (
     Sex,
     Veiculo,
 )
-from capibr.gerador._seed import with_seed
+from capibr.fake_data._seed import with_seed
 
 __all__ = [
     "CartaoTeste",

@@ -6,7 +6,7 @@ import datetime
 from dataclasses import dataclass
 from typing import Literal
 
-from capibr.cartao import CardBrand
+from capibr.payment_card import CardBrand
 
 Sex = Literal["F", "M"]
 """Sexo da pessoa gerada: ``F`` (feminino) ou ``M`` (masculino)."""

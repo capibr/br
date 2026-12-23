@@ -5,8 +5,8 @@ from typing import Any, cast
 import pytest
 
 from capibr import cartao
-from capibr.cartao import Cartao, DocumentMeta, ReasonCode, ValidationError, ValidationResult
-from capibr.cartao._cartao import BRAND_RULES, DOUBLED, GENERATE_BRANDS
+from capibr.payment_card import Cartao, DocumentMeta, ReasonCode, ValidationError, ValidationResult
+from capibr.payment_card._payment_card import BRAND_RULES, DOUBLED, GENERATE_BRANDS
 
 
 def reason(value: str) -> ReasonCode | None:

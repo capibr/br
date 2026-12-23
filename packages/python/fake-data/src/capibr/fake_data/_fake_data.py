@@ -10,15 +10,15 @@ from typing import TypeVar
 from capibr import cep as cep_package
 from capibr import cpf as cpf_package
 from capibr import telefone as telefone_package
-from capibr.cartao import CardBrand, Cartao
+from capibr.payment_card import CardBrand, Cartao
 from capibr.cnh import Cnh
 from capibr.cnpj import Cnpj
 from capibr.cns import Cns
 from capibr.core import ReasonCode, ValidationError, random_digits, random_int
 from capibr.cpf import Cpf
 from capibr.ddd import all as all_ddds
-from capibr.gerador._dates import minus_years, parse_date, today
-from capibr.gerador._records import (
+from capibr.fake_data._dates import minus_years, parse_date, today
+from capibr.fake_data._records import (
     CartaoTeste,
     Empresa,
     Pessoa,
@@ -27,8 +27,8 @@ from capibr.gerador._records import (
     Sex,
     Veiculo,
 )
-from capibr.gerador._seed import with_seed
-from capibr.gerador._tables import (
+from capibr.fake_data._seed import with_seed
+from capibr.fake_data._tables import (
     ACTIVITIES,
     CEP_RANGES,
     COMPANY_SUFFIXES,
@@ -42,10 +42,10 @@ from capibr.gerador._tables import (
 from capibr.ie import Ie
 from capibr.pis import Pis
 from capibr.pix import Pix
-from capibr.placa import Placa
+from capibr.license_plate import Placa
 from capibr.renavam import Renavam
 from capibr.rg import Rg
-from capibr.telefone import Telefone
+from capibr.phone import Telefone
 from capibr.titulo_eleitor import TituloEleitor
 
 _T = TypeVar("_T")

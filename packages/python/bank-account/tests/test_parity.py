@@ -1,4 +1,4 @@
-"""Paridade: spec/conta-bancaria.json, lido por toda linguagem. Casos mudados só nesse JSON."""
+"""Paridade: spec/bank-account.json, lido por toda linguagem. Casos mudados só nesse JSON."""
 
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ def find_spec(start: Path, file: str) -> Path:
 
 
 SPEC: dict[str, Any] = json.loads(
-    find_spec(Path(__file__).parent, "conta-bancaria.json").read_text(encoding="utf-8")
+    find_spec(Path(__file__).parent, "bank-account.json").read_text(encoding="utf-8")
 )
 CASES: list[dict[str, Any]] = SPEC["cases"]
 

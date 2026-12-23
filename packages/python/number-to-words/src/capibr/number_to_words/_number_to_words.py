@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from typing import NamedTuple
 
-from capibr.extenso._words import (
+from capibr.number_to_words._words import (
     CLASSES,
     HUNDREDS,
     ORDINAL_HUNDREDS,

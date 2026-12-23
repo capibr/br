@@ -1,6 +1,6 @@
 """Validação, formatação e geração de placas de veículos brasileiros, Mercosul e antigas.
 
-A versão Python de ``@capibr/placa`` (TypeScript) e ``capibr/placa`` (PHP).
+A versão Python de ``@capibr/license-plate`` (TypeScript) e ``capibr/license-plate`` (PHP).
 """
 
 from capibr.core import (
@@ -10,7 +10,7 @@ from capibr.core import (
     ValidationException,
     ValidationResult,
 )
-from capibr.placa._placa import Placa
+from capibr.license_plate._license_plate import Placa
 
 
 def is_valid(value: str) -> bool:

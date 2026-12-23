@@ -3,7 +3,7 @@ requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
-name = "capibr-placa"
+name = "capibr-license-plate"
 version = "0.1.0"
 description = "Validação, formatação e geração de placas de veículos, Mercosul e modelo antigo."
 readme = "README.md"
@@ -41,8 +41,8 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://capibr.github.io/bibliotecas/placa"
-Source = "https://github.com/capibr/br/tree/main/packages/python/placa"
+Homepage = "https://capibr.github.io/bibliotecas/license-plate"
+Source = "https://github.com/capibr/br/tree/main/packages/python/license-plate"
 Issues = "https://github.com/capibr/br/issues"
 Funding = "https://github.com/sponsors/felipesauer"
 
@@ -68,7 +68,7 @@ filterwarnings = ["error"]
 
 [tool.coverage.run]
 branch = true
-source = ["capibr.placa"]
+source = ["capibr.license_plate"]
 
 [tool.coverage.report]
 fail_under = 100

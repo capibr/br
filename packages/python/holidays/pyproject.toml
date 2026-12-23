@@ -3,7 +3,7 @@ requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
-name = "capibr-feriados"
+name = "capibr-holidays"
 version = "0.1.0"
 description = "Feriados nacionais e estaduais do Brasil e pontos facultativos federais, para qualquer ano a partir de 1950."
 readme = "README.md"
@@ -45,8 +45,8 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://capibr.github.io/bibliotecas/feriados"
-Source = "https://github.com/capibr/br/tree/main/packages/python/feriados"
+Homepage = "https://capibr.github.io/bibliotecas/holidays"
+Source = "https://github.com/capibr/br/tree/main/packages/python/holidays"
 Issues = "https://github.com/capibr/br/issues"
 Funding = "https://github.com/sponsors/felipesauer"
 
@@ -72,7 +72,7 @@ filterwarnings = ["error"]
 
 [tool.coverage.run]
 branch = true
-source = ["capibr.feriados"]
+source = ["capibr.holidays"]
 
 [tool.coverage.report]
 fail_under = 100
@@ -104,8 +104,8 @@ known-first-party = ["capibr"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["D", "PLR0913"]
-# Gerado a partir do regras.json: uma lei vem inteira, por mais longa que seja.
-"src/capibr/feriados/_rules.py" = ["E501"]
+# Gerado a partir do rules.json: uma lei vem inteira, por mais longa que seja.
+"src/capibr/holidays/_rules.py" = ["E501"]
 
 [tool.ruff.format]
 quote-style = "double"

@@ -3,7 +3,7 @@ requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
-name = "capibr-gerador"
+name = "capibr-fake-data"
 version = "0.1.0"
 description = "Gerador de dados de teste coerentes do Brasil (pessoa, empresa, veículo e cartão), com documentos válidos, UF consistente e geração determinística por semente, igual em TypeScript e PHP."
 readme = "README.md"
@@ -13,7 +13,7 @@ authors = [{ name = "Felipe Sauer" }]
 requires-python = ">=3.10"
 dependencies = [
     "capibr-core>=0.1.0,<0.2",
-    "capibr-cartao>=0.1.0,<0.2",
+    "capibr-payment-card>=0.1.0,<0.2",
     "capibr-cep>=0.1.0,<0.2",
     "capibr-cnh>=0.1.0,<0.2",
     "capibr-cnpj>=0.1.0,<0.2",
@@ -23,10 +23,10 @@ dependencies = [
     "capibr-ie>=0.1.0,<0.2",
     "capibr-pis>=0.1.0,<0.2",
     "capibr-pix>=0.1.0,<0.2",
-    "capibr-placa>=0.1.0,<0.2",
+    "capibr-license-plate>=0.1.0,<0.2",
     "capibr-renavam>=0.1.0,<0.2",
     "capibr-rg>=0.1.0,<0.2",
-    "capibr-telefone>=0.1.0,<0.2",
+    "capibr-phone>=0.1.0,<0.2",
     "capibr-titulo-eleitor>=0.1.0,<0.2",
 ]
 keywords = [
@@ -63,8 +63,8 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://capibr.github.io/bibliotecas/gerador"
-Source = "https://github.com/capibr/br/tree/main/packages/python/gerador"
+Homepage = "https://capibr.github.io/bibliotecas/fake-data"
+Source = "https://github.com/capibr/br/tree/main/packages/python/fake-data"
 Issues = "https://github.com/capibr/br/issues"
 Funding = "https://github.com/sponsors/felipesauer"
 
@@ -90,7 +90,7 @@ filterwarnings = ["error"]
 
 [tool.coverage.run]
 branch = true
-source = ["capibr.gerador"]
+source = ["capibr.fake_data"]
 
 [tool.coverage.report]
 fail_under = 100

@@ -1,9 +1,9 @@
 """Feriados nacionais e estaduais do Brasil e os pontos facultativos federais, de 1950 em diante.
 
-A versão Python de ``@capibr/feriados`` (TypeScript) e ``capibr/feriados`` (PHP).
+A versão Python de ``@capibr/holidays`` (TypeScript) e ``capibr/holidays`` (PHP).
 """
 
-from capibr.feriados._feriados import (
+from capibr.holidays._holidays import (
     UFS,
     Holiday,
     HolidayType,

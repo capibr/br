@@ -14,12 +14,12 @@ from capibr.ddd._ddd import AROUND, BY_CODE, DDD, WHITESPACE
 
 
 def find_source(start: Path) -> Path:
-    """Sobe a partir de ``start`` até packages/js/ddd/scripts/codigos-nacionais.json."""
+    """Sobe a partir de ``start`` até packages/js/ddd/scripts/national-codes.json."""
     for directory in (start, *start.parents):
-        candidate = directory / "js" / "ddd" / "scripts" / "codigos-nacionais.json"
+        candidate = directory / "js" / "ddd" / "scripts" / "national-codes.json"
         if candidate.is_file():
             return candidate
-    raise FileNotFoundError(f"codigos-nacionais.json not found above {start}")
+    raise FileNotFoundError(f"national-codes.json not found above {start}")
 
 
 def test_codes_are_the_json_regenerated() -> None:
@@ -28,7 +28,7 @@ def test_codes_are_the_json_regenerated() -> None:
 
 
 def test_find_source_reports_a_missing_file(tmp_path: Path) -> None:
-    with pytest.raises(FileNotFoundError, match=r"codigos-nacionais\.json not found above"):
+    with pytest.raises(FileNotFoundError, match=r"national-codes\.json not found above"):
         find_source(tmp_path)
 
 

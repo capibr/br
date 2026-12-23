@@ -1,9 +1,9 @@
-"""Escreve src/capibr/telefone/_short_codes.py a partir do JSON dos códigos curtos.
+"""Escreve src/capibr/phone/_short_codes.py a partir do JSON dos códigos curtos.
 
-A fonte é packages/js/telefone/scripts/codigos-utilidade-publica.json, os códigos de
+A fonte é packages/js/phone/scripts/public-utility-codes.json, os códigos de
 acesso a Serviços de Utilidade Pública transcritos da página da Anatel, com a URL e a
 data da consulta (o mesmo arquivo que os pacotes TypeScript e PHP leem). Rode em
-packages/python/telefone com ``python scripts/generate.py``, depois ``ruff format .``, e
+packages/python/phone com ``python scripts/generate.py``, depois ``ruff format .``, e
 revise o diff.
 """
 
@@ -13,8 +13,8 @@ import json
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SOURCE = HERE.parents[2] / "js" / "telefone" / "scripts" / "codigos-utilidade-publica.json"
-TARGET = HERE.parent / "src" / "capibr" / "telefone" / "_short_codes.py"
+SOURCE = HERE.parents[2] / "js" / "phone" / "scripts" / "public-utility-codes.json"
+TARGET = HERE.parent / "src" / "capibr" / "phone" / "_short_codes.py"
 
 
 def main() -> None:
@@ -24,7 +24,7 @@ def main() -> None:
         "\n".join(
             [
                 "# Gerado por scripts/generate.py a partir de",
-                "# packages/js/telefone/scripts/codigos-utilidade-publica.json. Não edite.",
+                "# packages/js/phone/scripts/public-utility-codes.json. Não edite.",
                 "#",
                 "# Fonte: Anatel, Serviços de Utilidade Pública e de Emergência, consultados em",
                 f"# {source['retrieved']} em:",

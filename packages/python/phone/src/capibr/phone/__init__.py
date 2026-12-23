@@ -1,6 +1,6 @@
 """Validação, formatação e geração de telefones brasileiros, pelas regras da Anatel.
 
-A versão Python de ``@capibr/telefone`` (TypeScript) e ``capibr/telefone`` (PHP).
+A versão Python de ``@capibr/phone`` (TypeScript) e ``capibr/phone`` (PHP).
 """
 
 from capibr.core import (
@@ -10,7 +10,7 @@ from capibr.core import (
     ValidationException,
     ValidationResult,
 )
-from capibr.telefone._telefone import (
+from capibr.phone._phone import (
     ShortCodeType,
     Telefone,
     TelefoneInfo,

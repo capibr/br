@@ -8,7 +8,7 @@ import string
 from dataclasses import dataclass
 from typing import Literal
 
-from capibr.feriados._rules import RULES, Rule
+from capibr.holidays._rules import RULES, Rule
 
 HolidayType = Literal["national", "state", "optional"]
 """``national`` (feriado nacional), ``state`` (feriado estadual) ou ``optional``.

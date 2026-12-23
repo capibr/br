@@ -11,7 +11,7 @@ import pytest
 from capibr import telefone
 from capibr.core import use_source
 from capibr.ddd import all as all_ddds
-from capibr.telefone import (
+from capibr.phone import (
     DocumentMeta,
     ReasonCode,
     ShortCodeType,
@@ -21,8 +21,8 @@ from capibr.telefone import (
     ValidationError,
     ValidationResult,
 )
-from capibr.telefone._short_codes import SHORT_CODES
-from capibr.telefone._telefone import AREA_CODE_TYPES, NON_GEOGRAPHIC, SEPARATORS
+from capibr.phone._short_codes import SHORT_CODES
+from capibr.phone._phone import AREA_CODE_TYPES, NON_GEOGRAPHIC, SEPARATORS
 
 
 @pytest.fixture(autouse=True)
@@ -32,12 +32,12 @@ def _restore_source() -> Iterator[None]:
 
 
 def find_source(start: Path) -> Path:
-    """Sobe desde ``start`` até packages/js/telefone/scripts/codigos-utilidade-publica.json."""
+    """Sobe desde ``start`` até packages/js/phone/scripts/public-utility-codes.json."""
     for directory in (start, *start.parents):
-        candidate = directory / "js" / "telefone" / "scripts" / "codigos-utilidade-publica.json"
+        candidate = directory / "js" / "phone" / "scripts" / "public-utility-codes.json"
         if candidate.is_file():
             return candidate
-    raise FileNotFoundError(f"codigos-utilidade-publica.json not found above {start}")
+    raise FileNotFoundError(f"public-utility-codes.json not found above {start}")
 
 
 def reason(value: str) -> ReasonCode | None:
@@ -65,7 +65,7 @@ def test_short_codes_are_the_json_regenerated() -> None:
 
 
 def test_find_source_reports_a_missing_file(tmp_path: Path) -> None:
-    with pytest.raises(FileNotFoundError, match=r"codigos-utilidade-publica\.json not found"):
+    with pytest.raises(FileNotFoundError, match=r"public-utility-codes\.json not found"):
         find_source(tmp_path)
 
 

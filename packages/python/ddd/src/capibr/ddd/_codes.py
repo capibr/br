@@ -1,5 +1,5 @@
 # Gerado por scripts/generate.py a partir de
-# packages/js/ddd/scripts/codigos-nacionais.json. Não edite.
+# packages/js/ddd/scripts/national-codes.json. Não edite.
 #
 # Fonte: Anatel, Plano Geral de Códigos Nacionais (PGCN) e Áreas Locais, consultados em
 # 2026-12-23 em:

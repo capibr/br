@@ -16,7 +16,7 @@ from capibr.core import (
 )
 from capibr.ddd import all as all_ddds
 from capibr.ddd import info as ddd_info
-from capibr.telefone._short_codes import SHORT_CODES
+from capibr.phone._short_codes import SHORT_CODES
 
 ShortCodeType = Literal["emergency", "public_utility"]
 """Tipo de um código curto designado (código de acesso a Serviço de Utilidade Pública)."""

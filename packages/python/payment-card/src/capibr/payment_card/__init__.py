@@ -1,9 +1,9 @@
 """Validação, formatação e geração de números de cartão de pagamento (Luhn), com a bandeira.
 
-A versão Python de ``@capibr/cartao`` (TypeScript) e ``capibr/cartao`` (PHP).
+A versão Python de ``@capibr/payment-card`` (TypeScript) e ``capibr/payment-card`` (PHP).
 """
 
-from capibr.cartao._cartao import CardBrand, Cartao
+from capibr.payment_card._payment_card import CardBrand, Cartao
 from capibr.core import (
     DocumentMeta,
     ReasonCode,

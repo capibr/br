@@ -1,4 +1,4 @@
-"""Paridade: spec/gerador.json, lido por toda linguagem. Casos novos ou mudados só nesse JSON."""
+"""Paridade: spec/fake-data.json, lido por toda linguagem. Casos novos ou mudados só nesse JSON."""
 
 from __future__ import annotations
 
@@ -10,9 +10,9 @@ from typing import Any
 import pytest
 
 from capibr import gerador
-from capibr.gerador import ValidationError
-from capibr.gerador._seed import sequence
-from capibr.gerador._tables import (
+from capibr.fake_data import ValidationError
+from capibr.fake_data._seed import sequence
+from capibr.fake_data._tables import (
     ACTIVITIES,
     CEP_RANGES,
     COMPANY_SUFFIXES,
@@ -35,7 +35,7 @@ def find_spec(start: Path, file: str) -> Path:
 
 
 SPEC: dict[str, Any] = json.loads(
-    find_spec(Path(__file__).parent, "gerador.json").read_text(encoding="utf-8")
+    find_spec(Path(__file__).parent, "fake-data.json").read_text(encoding="utf-8")
 )
 CASES: list[dict[str, Any]] = SPEC["cases"]
 SEQUENCES: list[dict[str, Any]] = SPEC["sequences"]

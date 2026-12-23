@@ -7,7 +7,7 @@ import string
 from dataclasses import dataclass
 from typing import Literal, NamedTuple
 
-from capibr.conta_bancaria._rules import RULES, BankRule
+from capibr.bank_account._rules import RULES, BankRule
 from capibr.core import ReasonCode, random_digits
 
 ContaBancariaReason = Literal[

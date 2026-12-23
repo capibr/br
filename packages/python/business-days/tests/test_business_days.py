@@ -6,13 +6,13 @@ from typing import Any, cast
 import pytest
 
 from capibr import dias_uteis
-from capibr.dias_uteis import (
+from capibr.business_days import (
     add_business_days,
     business_days_between,
     is_business_day,
     next_business_day,
 )
-from capibr.dias_uteis._dias_uteis import (
+from capibr.business_days._business_days import (
     ISO_DATE,
     MAX_YEAR,
     MIN_YEAR,

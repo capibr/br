@@ -1,4 +1,4 @@
-"""Dias úteis: de segunda a sexta, fora os feriados de ``capibr.feriados``."""
+"""Dias úteis: de segunda a sexta, fora os feriados de ``capibr.holidays``."""
 
 from __future__ import annotations
 
@@ -7,13 +7,13 @@ import itertools
 import math
 import re
 
-from capibr.feriados import is_holiday
+from capibr.holidays import is_holiday
 
 MIN_YEAR = 1950
-"""Primeiro ano que ``capibr.feriados`` conhece."""
+"""Primeiro ano que ``capibr.holidays`` conhece."""
 
 MAX_YEAR = 9999
-"""Último ano que ``capibr.feriados`` conhece."""
+"""Último ano que ``capibr.holidays`` conhece."""
 
 ISO_DATE = re.compile("([0-9]{4})-([0-9]{2})-([0-9]{2})")
 """Uma data do calendário como ``yyyy-mm-dd``."""

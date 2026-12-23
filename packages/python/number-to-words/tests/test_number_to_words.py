@@ -6,9 +6,9 @@ from typing import Any, cast
 import pytest
 
 from capibr import extenso
-from capibr.extenso import moeda, numero, ordinal
-from capibr.extenso._extenso import MAX_DIGITS, MAX_ORDINAL, MONEY, WHOLE
-from capibr.extenso._words import (
+from capibr.number_to_words import moeda, numero, ordinal
+from capibr.number_to_words._number_to_words import MAX_DIGITS, MAX_ORDINAL, MONEY, WHOLE
+from capibr.number_to_words._words import (
     CLASSES,
     HUNDREDS,
     ORDINAL_HUNDREDS,

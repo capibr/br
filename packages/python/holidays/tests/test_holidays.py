@@ -9,8 +9,8 @@ from typing import Any, cast, get_args
 import pytest
 
 from capibr import feriados
-from capibr.feriados import UFS, Holiday, HolidayType, easter, holidays, is_holiday, next_holiday
-from capibr.feriados._feriados import (
+from capibr.holidays import UFS, Holiday, HolidayType, easter, holidays, is_holiday, next_holiday
+from capibr.holidays._holidays import (
     ASCII_UPPER,
     ISO_DATE,
     MAX_YEAR,
@@ -19,18 +19,18 @@ from capibr.feriados._feriados import (
     TRIMMED,
     _parse_date,
 )
-from capibr.feriados._rules import RULES, Rule
+from capibr.holidays._rules import RULES, Rule
 
 D = datetime.date
 
 
 def find_rules_source(start: Path) -> Path:
-    """Sobe a partir de ``start`` até packages/js/feriados/scripts/regras.json."""
+    """Sobe a partir de ``start`` até packages/js/holidays/scripts/rules.json."""
     for directory in (start, *start.parents):
-        candidate = directory / "js" / "feriados" / "scripts" / "regras.json"
+        candidate = directory / "js" / "holidays" / "scripts" / "rules.json"
         if candidate.is_file():
             return candidate
-    raise FileNotFoundError(f"regras.json not found above {start}")
+    raise FileNotFoundError(f"rules.json not found above {start}")
 
 
 def test_constants() -> None:
@@ -64,7 +64,7 @@ def test_rules_are_regras_json_regenerated() -> None:
 
 
 def test_find_rules_source_reports_a_missing_file(tmp_path: Path) -> None:
-    with pytest.raises(FileNotFoundError, match=r"regras\.json not found above"):
+    with pytest.raises(FileNotFoundError, match=r"rules\.json not found above"):
         find_rules_source(tmp_path)
 
 

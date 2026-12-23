@@ -3,7 +3,7 @@ requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
-name = "capibr-conta-bancaria"
+name = "capibr-bank-account"
 version = "0.1.0"
 description = "Validação, formatação e geração de agência e conta corrente com dígito verificador dos bancos brasileiros cuja regra é publicada pelo próprio banco (Banco do Brasil, Bradesco, Itaú e Santander)."
 readme = "README.md"
@@ -46,8 +46,8 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://capibr.github.io/bibliotecas/conta-bancaria"
-Source = "https://github.com/capibr/br/tree/main/packages/python/conta-bancaria"
+Homepage = "https://capibr.github.io/bibliotecas/bank-account"
+Source = "https://github.com/capibr/br/tree/main/packages/python/bank-account"
 Issues = "https://github.com/capibr/br/issues"
 Funding = "https://github.com/sponsors/felipesauer"
 
@@ -73,7 +73,7 @@ filterwarnings = ["error"]
 
 [tool.coverage.run]
 branch = true
-source = ["capibr.conta_bancaria"]
+source = ["capibr.bank_account"]
 
 [tool.coverage.report]
 fail_under = 100

@@ -1,4 +1,4 @@
-"""Paridade: spec/feriados.json, lido por toda linguagem. Casos novos ou mudados só nesse JSON."""
+"""Paridade: spec/holidays.json, lido por toda linguagem. Casos novos ou mudados só nesse JSON."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from typing import Any
 import pytest
 
 from capibr import feriados
-from capibr.feriados import Holiday
+from capibr.holidays import Holiday
 
 
 def find_spec(start: Path, file: str) -> Path:
@@ -22,7 +22,7 @@ def find_spec(start: Path, file: str) -> Path:
 
 
 SPEC: dict[str, Any] = json.loads(
-    find_spec(Path(__file__).parent, "feriados.json").read_text(encoding="utf-8")
+    find_spec(Path(__file__).parent, "holidays.json").read_text(encoding="utf-8")
 )
 CASES: list[dict[str, Any]] = SPEC["cases"]
 

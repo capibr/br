@@ -1,7 +1,7 @@
 """As tabelas de dados do gerador (interno).
 
 As mesmas tabelas estão no ``tables.ts`` do TypeScript, no ``Tables.php`` do PHP e em
-``spec/gerador.json`` (``tables``), e os testes de paridade de toda linguagem as
+``spec/fake-data.json`` (``tables``), e os testes de paridade de toda linguagem as
 comparam, já que um sorteio com semente só dá o mesmo resultado em toda linguagem quando
 as listas são iguais.
 

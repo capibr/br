@@ -21,7 +21,7 @@ from capibr.cnh import Cnh
 from capibr.cns import Cns
 from capibr.core import random_int, use_source
 from capibr.ddd import info as ddd_info
-from capibr.gerador import (
+from capibr.fake_data import (
     CartaoTeste,
     Empresa,
     Pessoa,
@@ -37,16 +37,16 @@ from capibr.gerador import (
     veiculo,
     with_seed,
 )
-from capibr.gerador._dates import EPOCH, ISO_DATE, minus_years, parse_date, today
-from capibr.gerador._gerador import (
+from capibr.fake_data._dates import EPOCH, ISO_DATE, minus_years, parse_date, today
+from capibr.fake_data._fake_data import (
     PESSOA_PIX_TYPES,
     TITULO_DRAWS,
     _cep_for,
     _fold,
     _titulo_for,
 )
-from capibr.gerador._seed import MAX_SEED, check_seed, sequence
-from capibr.gerador._tables import CEP_RANGES, FOLD, TITULO_UF_CODES, UFS
+from capibr.fake_data._seed import MAX_SEED, check_seed, sequence
+from capibr.fake_data._tables import CEP_RANGES, FOLD, TITULO_UF_CODES, UFS
 from capibr.pis import Pis
 from capibr.renavam import Renavam
 from capibr.rg import Rg

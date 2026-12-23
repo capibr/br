@@ -7,7 +7,7 @@ from typing import Any, cast, get_args
 import pytest
 
 from capibr import conta_bancaria
-from capibr.conta_bancaria import (
+from capibr.bank_account import (
     AgenciaConta,
     ContaBancariaField,
     ContaBancariaReason,
@@ -21,7 +21,7 @@ from capibr.conta_bancaria import (
     supported_banks,
     validate,
 )
-from capibr.conta_bancaria._rules import (
+from capibr.bank_account._rules import (
     RULES,
     SANTANDER_WEIGHTS,
     mod10_itau,

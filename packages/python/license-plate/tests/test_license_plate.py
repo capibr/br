@@ -6,8 +6,8 @@ from typing import Any, cast
 import pytest
 
 from capibr import placa
-from capibr.placa import DocumentMeta, Placa, ReasonCode, ValidationError, ValidationResult
-from capibr.placa._placa import LETTERS, MERCOSUL, OLD
+from capibr.license_plate import DocumentMeta, Placa, ReasonCode, ValidationError, ValidationResult
+from capibr.license_plate._license_plate import LETTERS, MERCOSUL, OLD
 
 
 def reason(value: str) -> ReasonCode | None:

@@ -1,4 +1,4 @@
-"""Escreve src/capibr/ddd/_codes.py a partir de packages/js/ddd/scripts/codigos-nacionais.json.
+"""Escreve src/capibr/ddd/_codes.py a partir de packages/js/ddd/scripts/national-codes.json.
 
 O JSON traz os Códigos Nacionais (DDD) transcritos das tabelas da Anatel, com as URLs
 das fontes e a data da consulta (o mesmo arquivo que os pacotes TypeScript e PHP leem).
@@ -12,7 +12,7 @@ import json
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SOURCE = HERE.parents[2] / "js" / "ddd" / "scripts" / "codigos-nacionais.json"
+SOURCE = HERE.parents[2] / "js" / "ddd" / "scripts" / "national-codes.json"
 TARGET = HERE.parent / "src" / "capibr" / "ddd" / "_codes.py"
 
 
@@ -32,7 +32,7 @@ def main() -> None:
     source = json.loads(SOURCE.read_text(encoding="utf-8"))
     header = [
         "# Gerado por scripts/generate.py a partir de",
-        "# packages/js/ddd/scripts/codigos-nacionais.json. Não edite.",
+        "# packages/js/ddd/scripts/national-codes.json. Não edite.",
         "#",
         "# Fonte: Anatel, Plano Geral de Códigos Nacionais (PGCN) e Áreas Locais, consultados em",
         f"# {source['retrieved']} em:",

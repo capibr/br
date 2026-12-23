@@ -1,7 +1,7 @@
-"""Gera src/capibr/feriados/_rules.py a partir de packages/js/feriados/scripts/regras.json.
+"""Gera src/capibr/holidays/_rules.py a partir de packages/js/holidays/scripts/rules.json.
 
 A lista única de regras de feriado, compartilhada com os pacotes TypeScript e PHP. Rode
-em packages/python/feriados com ``python scripts/generate.py``, depois ``ruff format .``,
+em packages/python/holidays com ``python scripts/generate.py``, depois ``ruff format .``,
 e revise o diff.
 """
 
@@ -11,8 +11,8 @@ import json
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SOURCE = HERE.parents[2] / "js" / "feriados" / "scripts" / "regras.json"
-TARGET = HERE.parent / "src" / "capibr" / "feriados" / "_rules.py"
+SOURCE = HERE.parents[2] / "js" / "holidays" / "scripts" / "rules.json"
+TARGET = HERE.parent / "src" / "capibr" / "holidays" / "_rules.py"
 
 
 def main() -> None:
@@ -35,7 +35,7 @@ def main() -> None:
         rows.append(f"    Rule({', '.join(fields)}),")
     header = "\n".join(
         [
-            "# Fonte: packages/js/feriados/scripts/regras.json, lido destas páginas oficiais"
+            "# Fonte: packages/js/holidays/scripts/rules.json, lido destas páginas oficiais"
             f" em {data['retrieved']}:",
             *(f"# - {url}" for url in urls),
         ]

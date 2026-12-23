@@ -3,7 +3,7 @@ requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
-name = "capibr-cartao"
+name = "capibr-payment-card"
 version = "0.1.0"
 description = "Validação, formatação e geração de números de cartão de pagamento (Luhn), com a bandeira."
 readme = "README.md"
@@ -43,8 +43,8 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://capibr.github.io/bibliotecas/cartao"
-Source = "https://github.com/capibr/br/tree/main/packages/python/cartao"
+Homepage = "https://capibr.github.io/bibliotecas/payment-card"
+Source = "https://github.com/capibr/br/tree/main/packages/python/payment-card"
 Issues = "https://github.com/capibr/br/issues"
 Funding = "https://github.com/sponsors/felipesauer"
 
@@ -70,7 +70,7 @@ filterwarnings = ["error"]
 
 [tool.coverage.run]
 branch = true
-source = ["capibr.cartao"]
+source = ["capibr.payment_card"]
 
 [tool.coverage.report]
 fail_under = 100
