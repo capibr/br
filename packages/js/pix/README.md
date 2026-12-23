@@ -1,0 +1,112 @@
+<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+
+# @capibr/pix
+
+Validação e geração de chaves PIX para TypeScript e JavaScript: CPF, CNPJ, e-mail, telefone e
+chave aleatória (EVP). Funciona offline: descobre o tipo da chave pelo formato, confere o dígito
+verificador das chaves CPF e CNPJ e devolve o tipo em `meta.keyType`. Não consulta o DICT do
+Banco Central, então não diz se a chave está cadastrada. A mesma API existe em PHP, no pacote
+[`capibr/pix`](https://github.com/capibr/br/tree/main/packages/php/pix).
+
+**Documentação completa: [capibr.github.io/bibliotecas/pix](https://capibr.github.io/bibliotecas/pix)**
+
+## Instalação
+
+```sh
+npm install @capibr/pix
+```
+
+Node.js 22 ou mais recente. Pacote ESM com tipos incluídos; em CommonJS, `require('@capibr/pix')`
+funciona a partir do Node.js 22.12. Depende de [`@capibr/core`](../core),
+[`@capibr/cpf`](../cpf) e [`@capibr/cnpj`](../cnpj), que validam as chaves CPF e CNPJ.
+
+## Uso
+
+```ts
+import { generate, isValid, strip, validate } from '@capibr/pix';
+
+isValid('pix@bcb.gov.br'); // true
+isValid('52998224725'); // true (CPF)
+isValid('52998224724'); // false (dígito verificador errado)
+strip('  pix@bcb.gov.br '); // 'pix@bcb.gov.br'
+
+validate('+5511987654321').meta?.keyType; // 'phone'
+validate('550e8400-e29b-41d4-a716-446655440000').meta?.keyType; // 'evp'
+
+validate('529.982.247-25');
+// { valid: false, reason: 'invalid_format', normalized: '529.982.247-25', meta: null }
+
+generate(); // uma chave aleatória (EVP)
+generate('email'); // 'pix12345678@example.com'
+generate('phone'); // '+55' + DDD + celular
+```
+
+Com a classe você tem listas de permissão e de bloqueio e a versão que lança exceção:
+
+```ts
+import { Pix, ValidationException } from '@capibr/pix';
+
+new Pix('pix@bcb.gov.br').denyList(['pix@bcb.gov.br']).validate().reason; // 'denied'
+
+try {
+    new Pix('abc').validateOrFail();
+} catch (e) {
+    if (e instanceof ValidationException) {
+        e.reason; // 'invalid_format'
+    }
+}
+```
+
+## Tipos de chave
+
+O tipo vem do formato, nesta ordem:
+
+| `meta.keyType` | Formato aceito                                                                                     |
+| -------------- | -------------------------------------------------------------------------------------------------- |
+| `phone`        | Começa com `+`: formato E.164, `+` e de 3 a 15 dígitos, o primeiro diferente de zero               |
+| `email`        | Tem `@`: `algo@algo.algo`, sem outro `@` nem espaço, com até 77 bytes                              |
+| `evp`          | Chave aleatória: um UUID `8-4-4-4-12` em hexadecimal, maiúsculas ou minúsculas, de qualquer versão |
+| `cpf`          | Exatamente 11 dígitos, sem máscara, com dígito verificador válido                                  |
+| `cnpj`         | Exatamente 14 dígitos, sem máscara, com dígito verificador válido                                  |
+
+A chave é comparada como foi digitada, sem os espaços em volta: tiram-se do começo e do fim o
+espaço, a tabulação, a quebra de linha (`\n` e `\r`), o NUL e a tabulação vertical, os mesmos
+caracteres que o `trim()` do PHP tira. A chave não tem máscara, então `format()` devolve o mesmo
+que `strip()`.
+
+Motivos de rejeição, na ordem em que são verificados (as listas vêm antes do formato):
+
+| `reason`          | Quando                                                   |
+| ----------------- | -------------------------------------------------------- |
+| `invalid_format`  | A entrada não é string (`null`, número, objeto)          |
+| `denied`          | O valor está na lista de bloqueio                        |
+| `invalid_format`  | O formato não é de nenhum dos cinco tipos                |
+| `bad_check_digit` | Tem 11 ou 14 dígitos, mas não é um CPF ou um CNPJ válido |
+
+Algumas decisões de formato, iguais nas duas linguagens:
+
+- CPF e CNPJ entram só com dígitos, como o DICT guarda: `'529.982.247-25'` é `invalid_format`. Um
+  CPF ou CNPJ com todos os dígitos iguais é `bad_check_digit`.
+- O CNPJ alfanumérico ainda não é aceito como chave: só 14 dígitos contam como CNPJ.
+- O telefone segue o E.164 em geral, sem exigir o `+55`.
+- O limite de 77 do e-mail conta bytes UTF-8, como o `strlen()` do PHP: `'é'` conta como 2.
+
+`generate(type = 'evp')` gera chaves para dados de teste, que passam na validação mas não estão
+cadastradas no DICT: CPF e CNPJ sem máscara, e-mail no domínio reservado `example.com`, telefone
+celular brasileiro (`+55`, um DDD que existe e 9 dígitos começando por 9) e UUID versão 4 em
+minúsculas. Um tipo desconhecido lança `RangeError`.
+
+## API
+
+| Função ou método         | Devolve            | O que faz                                                                          |
+| ------------------------ | ------------------ | ---------------------------------------------------------------------------------- |
+| `isValid(value)`         | `boolean`          | `true` quando é uma chave PIX válida de algum dos cinco tipos                      |
+| `validate(value)`        | `ValidationResult` | `{ valid, reason, normalized, meta }`, com o tipo em `meta.keyType`                |
+| `format(value)`          | `string`           | A chave sem os espaços em volta (não há máscara)                                   |
+| `strip(value)`           | `string`           | A chave sem os espaços em volta                                                    |
+| `generate(type = 'evp')` | `string`           | Uma chave válida do tipo pedido (`cpf`, `cnpj`, `email`, `phone` ou `evp`)         |
+| `new Pix(value)`         | `Pix`              | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()` |
+
+## Licença
+
+[MIT](LICENSE)
