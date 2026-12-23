@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Capibr\BusinessDays;
 
-use Capibr\Holidays\Feriados;
+use Capibr\Holidays\Holidays;
 use DateTimeInterface;
 
 /**
@@ -91,6 +91,6 @@ final class DiasUteis
             return false;
         }
 
-        return !Feriados::isHoliday(Dates::toIsoDate($day), $uf, $optional);
+        return !Holidays::isHoliday(Dates::toIsoDate($day), $uf, $optional);
     }
 }
