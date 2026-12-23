@@ -477,6 +477,160 @@
                 }
             ],
             "exclude-paths": ["packages/java/cnpj/src/test"]
+        },
+        "packages/java/pix": {
+            "release-type": "simple",
+            "component": "java-pix",
+            "package-name": "io.github.capibr:capibr-pix",
+            "changelog-path": "CHANGELOG.md",
+            "extra-files": [
+                {
+                    "type": "xml",
+                    "path": "pom.xml",
+                    "xpath": "/*[local-name()='project']/*[local-name()='version']"
+                }
+            ],
+            "exclude-paths": ["packages/java/pix/src/test"]
+        },
+        "packages/java/ie": {
+            "release-type": "simple",
+            "component": "java-ie",
+            "package-name": "io.github.capibr:capibr-ie",
+            "changelog-path": "CHANGELOG.md",
+            "extra-files": [
+                {
+                    "type": "xml",
+                    "path": "pom.xml",
+                    "xpath": "/*[local-name()='project']/*[local-name()='version']"
+                }
+            ],
+            "exclude-paths": ["packages/java/ie/src/test"]
+        },
+        "packages/java/cnh": {
+            "release-type": "simple",
+            "component": "java-cnh",
+            "package-name": "io.github.capibr:capibr-cnh",
+            "changelog-path": "CHANGELOG.md",
+            "extra-files": [
+                {
+                    "type": "xml",
+                    "path": "pom.xml",
+                    "xpath": "/*[local-name()='project']/*[local-name()='version']"
+                }
+            ],
+            "exclude-paths": ["packages/java/cnh/src/test"]
+        },
+        "packages/java/renavam": {
+            "release-type": "simple",
+            "component": "java-renavam",
+            "package-name": "io.github.capibr:capibr-renavam",
+            "changelog-path": "CHANGELOG.md",
+            "extra-files": [
+                {
+                    "type": "xml",
+                    "path": "pom.xml",
+                    "xpath": "/*[local-name()='project']/*[local-name()='version']"
+                }
+            ],
+            "exclude-paths": ["packages/java/renavam/src/test"]
+        },
+        "packages/java/placa": {
+            "release-type": "simple",
+            "component": "java-placa",
+            "package-name": "io.github.capibr:capibr-placa",
+            "changelog-path": "CHANGELOG.md",
+            "extra-files": [
+                {
+                    "type": "xml",
+                    "path": "pom.xml",
+                    "xpath": "/*[local-name()='project']/*[local-name()='version']"
+                }
+            ],
+            "exclude-paths": ["packages/java/placa/src/test"]
+        },
+        "packages/java/pis": {
+            "release-type": "simple",
+            "component": "java-pis",
+            "package-name": "io.github.capibr:capibr-pis",
+            "changelog-path": "CHANGELOG.md",
+            "extra-files": [
+                {
+                    "type": "xml",
+                    "path": "pom.xml",
+                    "xpath": "/*[local-name()='project']/*[local-name()='version']"
+                }
+            ],
+            "exclude-paths": ["packages/java/pis/src/test"]
+        },
+        "packages/java/cns": {
+            "release-type": "simple",
+            "component": "java-cns",
+            "package-name": "io.github.capibr:capibr-cns",
+            "changelog-path": "CHANGELOG.md",
+            "extra-files": [
+                {
+                    "type": "xml",
+                    "path": "pom.xml",
+                    "xpath": "/*[local-name()='project']/*[local-name()='version']"
+                }
+            ],
+            "exclude-paths": ["packages/java/cns/src/test"]
+        },
+        "packages/java/titulo-eleitor": {
+            "release-type": "simple",
+            "component": "java-titulo-eleitor",
+            "package-name": "io.github.capibr:capibr-titulo-eleitor",
+            "changelog-path": "CHANGELOG.md",
+            "extra-files": [
+                {
+                    "type": "xml",
+                    "path": "pom.xml",
+                    "xpath": "/*[local-name()='project']/*[local-name()='version']"
+                }
+            ],
+            "exclude-paths": ["packages/java/titulo-eleitor/src/test"]
+        },
+        "packages/java/certidao": {
+            "release-type": "simple",
+            "component": "java-certidao",
+            "package-name": "io.github.capibr:capibr-certidao",
+            "changelog-path": "CHANGELOG.md",
+            "extra-files": [
+                {
+                    "type": "xml",
+                    "path": "pom.xml",
+                    "xpath": "/*[local-name()='project']/*[local-name()='version']"
+                }
+            ],
+            "exclude-paths": ["packages/java/certidao/src/test"]
+        },
+        "packages/java/cartao": {
+            "release-type": "simple",
+            "component": "java-cartao",
+            "package-name": "io.github.capibr:capibr-cartao",
+            "changelog-path": "CHANGELOG.md",
+            "extra-files": [
+                {
+                    "type": "xml",
+                    "path": "pom.xml",
+                    "xpath": "/*[local-name()='project']/*[local-name()='version']"
+                }
+            ],
+            "exclude-paths": ["packages/java/cartao/src/test"]
+        },
+        "packages/java/cep": {
+            "release-type": "simple",
+            "component": "java-cep",
+            "package-name": "io.github.capibr:capibr-cep",
+            "changelog-path": "CHANGELOG.md",
+            "extra-files": [
+                {
+                    "type": "xml",
+                    "path": "pom.xml",
+                    "xpath": "/*[local-name()='project']/*[local-name()='version']"
+                }
+            ],
+            "exclude-paths": ["packages/java/cep/src/test"]
         }
     }
 }

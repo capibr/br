@@ -54,6 +54,17 @@
         <module>core</module>
         <module>cpf</module>
         <module>cnpj</module>
+        <module>pix</module>
+        <module>ie</module>
+        <module>cnh</module>
+        <module>renavam</module>
+        <module>placa</module>
+        <module>pis</module>
+        <module>cns</module>
+        <module>titulo-eleitor</module>
+        <module>certidao</module>
+        <module>cartao</module>
+        <module>cep</module>
     </modules>
 
     <properties>

@@ -70,6 +70,17 @@ jobs:
             java_core_released: ${{ steps.release.outputs['packages/java/core--release_created'] }}
             java_cpf_released: ${{ steps.release.outputs['packages/java/cpf--release_created'] }}
             java_cnpj_released: ${{ steps.release.outputs['packages/java/cnpj--release_created'] }}
+            java_pix_released: ${{ steps.release.outputs['packages/java/pix--release_created'] }}
+            java_ie_released: ${{ steps.release.outputs['packages/java/ie--release_created'] }}
+            java_cnh_released: ${{ steps.release.outputs['packages/java/cnh--release_created'] }}
+            java_renavam_released: ${{ steps.release.outputs['packages/java/renavam--release_created'] }}
+            java_placa_released: ${{ steps.release.outputs['packages/java/placa--release_created'] }}
+            java_pis_released: ${{ steps.release.outputs['packages/java/pis--release_created'] }}
+            java_cns_released: ${{ steps.release.outputs['packages/java/cns--release_created'] }}
+            java_titulo_eleitor_released: ${{ steps.release.outputs['packages/java/titulo-eleitor--release_created'] }}
+            java_certidao_released: ${{ steps.release.outputs['packages/java/certidao--release_created'] }}
+            java_cartao_released: ${{ steps.release.outputs['packages/java/cartao--release_created'] }}
+            java_cep_released: ${{ steps.release.outputs['packages/java/cep--release_created'] }}
 
         steps:
             - name: Run Release Please
@@ -329,7 +340,18 @@ jobs:
             vars.MAVEN_PUBLISH == 'true' && (
             needs.release-please.outputs.java_core_released == 'true' ||
             needs.release-please.outputs.java_cpf_released == 'true' ||
-            needs.release-please.outputs.java_cnpj_released == 'true')
+            needs.release-please.outputs.java_cnpj_released == 'true' ||
+            needs.release-please.outputs.java_pix_released == 'true' ||
+            needs.release-please.outputs.java_ie_released == 'true' ||
+            needs.release-please.outputs.java_cnh_released == 'true' ||
+            needs.release-please.outputs.java_renavam_released == 'true' ||
+            needs.release-please.outputs.java_placa_released == 'true' ||
+            needs.release-please.outputs.java_pis_released == 'true' ||
+            needs.release-please.outputs.java_cns_released == 'true' ||
+            needs.release-please.outputs.java_titulo_eleitor_released == 'true' ||
+            needs.release-please.outputs.java_certidao_released == 'true' ||
+            needs.release-please.outputs.java_cartao_released == 'true' ||
+            needs.release-please.outputs.java_cep_released == 'true')
         runs-on: ubuntu-latest
         environment: maven-central
         permissions:
@@ -365,6 +387,17 @@ jobs:
                   CORE: ${{ needs.release-please.outputs.java_core_released }}
                   CPF: ${{ needs.release-please.outputs.java_cpf_released }}
                   CNPJ: ${{ needs.release-please.outputs.java_cnpj_released }}
+                  PIX: ${{ needs.release-please.outputs.java_pix_released }}
+                  IE: ${{ needs.release-please.outputs.java_ie_released }}
+                  CNH: ${{ needs.release-please.outputs.java_cnh_released }}
+                  RENAVAM: ${{ needs.release-please.outputs.java_renavam_released }}
+                  PLACA: ${{ needs.release-please.outputs.java_placa_released }}
+                  PIS: ${{ needs.release-please.outputs.java_pis_released }}
+                  CNS: ${{ needs.release-please.outputs.java_cns_released }}
+                  TITULO_ELEITOR: ${{ needs.release-please.outputs.java_titulo_eleitor_released }}
+                  CERTIDAO: ${{ needs.release-please.outputs.java_certidao_released }}
+                  CARTAO: ${{ needs.release-please.outputs.java_cartao_released }}
+                  CEP: ${{ needs.release-please.outputs.java_cep_released }}
                   MAVEN_CENTRAL_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
                   MAVEN_CENTRAL_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
                   MAVEN_GPG_PASSPHRASE: ${{ secrets.MAVEN_GPG_PASSPHRASE }}
@@ -373,4 +406,15 @@ jobs:
                   if [ "$CORE" = true ]; then modules+=(core); fi
                   if [ "$CPF" = true ]; then modules+=(cpf); fi
                   if [ "$CNPJ" = true ]; then modules+=(cnpj); fi
+                  if [ "$PIX" = true ]; then modules+=(pix); fi
+                  if [ "$IE" = true ]; then modules+=(ie); fi
+                  if [ "$CNH" = true ]; then modules+=(cnh); fi
+                  if [ "$RENAVAM" = true ]; then modules+=(renavam); fi
+                  if [ "$PLACA" = true ]; then modules+=(placa); fi
+                  if [ "$PIS" = true ]; then modules+=(pis); fi
+                  if [ "$CNS" = true ]; then modules+=(cns); fi
+                  if [ "$TITULO_ELEITOR" = true ]; then modules+=(titulo-eleitor); fi
+                  if [ "$CERTIDAO" = true ]; then modules+=(certidao); fi
+                  if [ "$CARTAO" = true ]; then modules+=(cartao); fi
+                  if [ "$CEP" = true ]; then modules+=(cep); fi
                   mvn -B -Prelease -pl "$(IFS=,; echo "${modules[*]}")" deploy

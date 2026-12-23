@@ -54,5 +54,16 @@
     "packages/python/cnpj": "0.1.0",
     "packages/java/core": "0.1.0",
     "packages/java/cpf": "0.1.0",
-    "packages/java/cnpj": "0.1.0"
+    "packages/java/cnpj": "0.1.0",
+    "packages/java/pix": "0.1.0",
+    "packages/java/ie": "0.1.0",
+    "packages/java/cnh": "0.1.0",
+    "packages/java/renavam": "0.1.0",
+    "packages/java/placa": "0.1.0",
+    "packages/java/pis": "0.1.0",
+    "packages/java/cns": "0.1.0",
+    "packages/java/titulo-eleitor": "0.1.0",
+    "packages/java/certidao": "0.1.0",
+    "packages/java/cartao": "0.1.0",
+    "packages/java/cep": "0.1.0"
 }

@@ -1,8 +1,10 @@
 # Agent rules for this repository
 
 `capibr/br` holds the Capibr packages for Brazilian documents, one package per document plus a
-shared base, each in TypeScript and PHP with the same API, and in Python and Java for `core`,
-`cpf` and `cnpj` so far (the other packages are planned in both). Today: `core` (the base), `cpf`,
+shared base, each in TypeScript and PHP with the same API, in Python for `core`, `cpf` and `cnpj`
+so far, and in Java for those and for `pix`, `ie`, `cnh`, `renavam`, `placa`, `pis`, `cns`,
+`titulo-eleitor`, `certidao`, `cartao` and `cep` (the other packages are planned in both). Today:
+`core` (the base), `cpf`,
 `cnpj` (numeric and alphanumeric CNPJ), `pix` (PIX keys, built on `cpf` and `cnpj`), `ie`
 (Inscrição Estadual of the 27 states), `cnh` (driver's license number), `renavam` (vehicle
 registry), `placa` (vehicle plates, Mercosul and old layout), `pis` (PIS/PASEP/NIT), `cns`
@@ -24,7 +26,8 @@ Python packages live in `packages/python/<name>` (distribution `capibr-<name>`, 
 `capibr.<name>` under the `capibr` namespace package, Python 3.10+, src layout), each with its own
 `pyproject.toml` (hatchling).
 Java packages live in `packages/java/<name>` (Maven `io.github.capibr:capibr-<name>`, Java package
-and JPMS module `io.github.capibr.<name>`, Java 17+), modules of one Maven build whose parent,
+and JPMS module `io.github.capibr.<name>`, without the hyphen for `titulo-eleitor`:
+`io.github.capibr.tituloeleitor`, Java 17+), modules of one Maven build whose parent,
 `packages/java/pom.xml` (`capibr-java-parent`, never published), holds the plugins and the gates;
 the flatten plugin writes each published POM without the parent.
 Each rule below names where the repository enforces it; "(no check)" means nothing but review
@@ -53,7 +56,8 @@ enforces it.
   `bash ../scripts/mutation.sh` (mutmut; fails unless every mutant is killed).
 - Java, from `packages/java` (JDK 17+ and Maven 3.9; JDK 21+ also runs Error Prone and the
   google-java-format check): `mvn -pl <name> -am install` (JUnit, JaCoCo at 100% of lines,
-  branches and methods in `verify`; `-am` builds `core` first), `mvn spotless:apply` (fixes the
+  branches and methods in `verify`; `-am` builds `core` first, and `cpf` and `cnpj` for `pix`),
+  `mvn spotless:apply` (fixes the
   formatting), `mvn -pl <name> test -Dtest=ParityTest -Djacoco.skip=true` and
   `mvn -pl <name> org.pitest:pitest-maven:mutationCoverage` (PIT; fails unless every mutant is
   killed). `mvn install` alone runs every package.
@@ -179,7 +183,21 @@ enforces it.
     positional booleans become named methods (`Cnpj.generateAlphanumeric(formatted)`). As in
     Python, digits and letters are ASCII only (no `Character.isDigit`, no `toUpperCase()`),
     masks use `Matcher.matches()` (a `$` would accept a trailing line break) and byte counts are
-    UTF-8 with a lone surrogate counted as 3. Check: `mvn install` on JDK 21 (CI).
+    UTF-8 with a lone surrogate counted as 3.
+    As in Python, a generator with no mask to apply (`cnh`, `renavam`, `titulo-eleitor`, `certidao`)
+    takes no `formatted` flag, and neither does `Placa.generate()` (a Mercosul plate has no
+    separator); the old layout is `Placa.generateOld(formatted)`, the
+    `generate(formatted, old: true)` of the other languages. A choice that is a string union
+    elsewhere is an enum whose `code()` gives the string: `PixKeyType` (`Pix.generate(type)`, EVP by
+    default) and `CardBrand` (`Cartao.generate(brand, formatted)`, Visa by default); `null` there
+    throws `IllegalArgumentException` (the `ValueError` of Python). IE: `StateEnum` is an enum with
+    `code()` (the IBGE code) and `resolve(int)` and `resolve(String)` (an `Optional`; a string is
+    trimmed as PHP's `trim()` does and uppercased in ASCII only, as in Python); each `Ie`
+    constructor and static helper takes the state as a `StateEnum`, an `int` or a `String`, and a
+    `null` or unknown state throws `InvalidStateRuleException` (a `ValidationException`; `generate`
+    throws it with `ie` and `""`); `Ie.strip(v)` takes no state. PIX trims what PHP's `trim()`
+    trims, and a pattern writes the vertical tab as `\x0B` (in Java `\v` is every vertical space).
+    Check: `mvn install` on JDK 21 (CI).
 
 ## Never
 
@@ -253,7 +271,11 @@ enforces it.
   `DocumentMeta` (with its `Builder`), `ValidatableDocument`, `AbstractValidatableDocument`,
   `ValidationException` and `RandomSource` (`randomInt`, `randomDigits`, `useSource`,
   `withSource`, `fromUnitInterval`). `packages/java/cpf/src/main/java/io/github/capibr/cpf/Cpf.java`
-  holds the class and its static helpers; `cnpj` follows the same layout. Tests sit in
+  holds the class and its static helpers; `cnpj`, `pix`, `cnh`, `renavam`, `placa`, `pis`, `cns`,
+  `titulo-eleitor` (package `tituloeleitor`), `certidao`, `cartao` and `cep` follow the same layout,
+  `pix` with the enum `PixKeyType` and `cartao` with the enum `CardBrand`. `ie` holds `Ie.java`,
+  `Rules.java` (package-private, the rule of each state), `StateEnum.java` and
+  `InvalidStateRuleException.java`. Tests sit in
   `src/test/java` of each package, each with a `SpecFiles` helper that finds `spec/`.
 - `.github/workflows/`: `ci.yml` (format, JS, PHP, Python and Java matrices per package), `commitlint.yml`,
   `release.yml` (Release Please, then npm trusted publishing through OIDC: no `NPM_TOKEN`; PyPI

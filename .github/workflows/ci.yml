@@ -276,6 +276,17 @@ jobs:
                     - core
                     - cpf
                     - cnpj
+                    - pix
+                    - ie
+                    - cnh
+                    - renavam
+                    - placa
+                    - pis
+                    - cns
+                    - titulo-eleitor
+                    - certidao
+                    - cartao
+                    - cep
                 java: ['17', '21', '25']
 
         defaults:

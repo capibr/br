@@ -69,7 +69,7 @@ python -m pip install --upgrade 'pip>=25.1'
 python -m pip install -e packages/python/core -e packages/python/cpf -e packages/python/cnpj
 (cd packages/python/core && python -m pip install --group dev)
 
-# Java: um build Maven em packages/java, com core, cpf e cnpj como módulos
+# Java: um build Maven em packages/java, com um módulo por pacote (core, cpf, cnpj, pix, ie...)
 (cd packages/java && mvn install)
 ```
 
@@ -135,6 +135,17 @@ packages/
   java/core             capibr-core               base comum em Java (io.github.capibr.core)
   java/cpf              capibr-cpf                CPF em Java (io.github.capibr.cpf)
   java/cnpj             capibr-cnpj               CNPJ (numérico e alfanumérico) em Java (io.github.capibr.cnpj)
+  java/pix              capibr-pix                chaves PIX em Java (io.github.capibr.pix)
+  java/ie               capibr-ie                 Inscrição Estadual dos 27 estados em Java (io.github.capibr.ie)
+  java/cnh              capibr-cnh                registro da CNH em Java (io.github.capibr.cnh)
+  java/renavam          capibr-renavam            RENAVAM em Java (io.github.capibr.renavam)
+  java/placa            capibr-placa              placas Mercosul e antigas em Java (io.github.capibr.placa)
+  java/pis              capibr-pis                PIS/PASEP/NIT em Java (io.github.capibr.pis)
+  java/cns              capibr-cns                CNS (cartão do SUS) em Java (io.github.capibr.cns)
+  java/titulo-eleitor   capibr-titulo-eleitor     título de eleitor em Java (io.github.capibr.tituloeleitor)
+  java/certidao         capibr-certidao           matrícula das certidões em Java (io.github.capibr.certidao)
+  java/cartao           capibr-cartao             número de cartão (Luhn) em Java (io.github.capibr.cartao)
+  java/cep              capibr-cep                CEP em Java (io.github.capibr.cep)
 spec/
   cpf.json                                        casos do CPF, lidos por todas as linguagens
   cnpj.json                                       casos do CNPJ
@@ -195,7 +206,8 @@ python -m pytest tests/test_parity.py
 ruff check .
 bash ../scripts/mutation.sh     # mutmut, todos os mutantes mortos
 
-# Em packages/java (troque <pacote> por core, cpf ou cnpj; -am constrói o core junto)
+# Em packages/java (troque <pacote> pelo módulo, como cpf ou titulo-eleitor; -am constrói
+# junto o core e os irmãos de que ele depende, como o cpf e o cnpj do pix)
 mvn -pl <pacote> -am install    # JUnit com cobertura de 100% (JaCoCo); no JDK 21+ também
                                 # Error Prone e o google-java-format (mvn spotless:apply corrige)
 mvn -pl <pacote> test -Dtest=ParityTest -Djacoco.skip=true
@@ -209,8 +221,9 @@ e o Infection.
 
 1. **As linguagens se comportam igual.** Uma mudança em `packages/js/<pacote>` vai para
    `packages/php/<pacote>` no mesmo pull request, e para `packages/python/<pacote>` e
-   `packages/java/<pacote>` quando o pacote já existe em Python e em Java (por enquanto `core`,
-   `cpf` e `cnpj`).
+   `packages/java/<pacote>` quando o pacote já existe nessas linguagens (em Python, por enquanto
+   `core`, `cpf` e `cnpj`; em Java, também `pix`, `ie`, `cnh`, `renavam`, `placa`, `pis`, `cns`,
+   `titulo-eleitor`, `certidao`, `cartao` e `cep`).
 2. **A spec é a fonte da verdade.** Um caso novo entra em `spec/<documento>.json`, nunca nos
    testes de uma linguagem só. Nunca remova um caso da spec para um pacote passar: corrija o
    comportamento.
@@ -263,8 +276,9 @@ O CPF é o modelo. Para um documento `<doc>`:
    `generate`.
 5. **Java** (quando o documento já tiver a versão em Java): copie `packages/java/cpf` para
    `packages/java/<doc>`, troque o `artifactId` (`capibr-<doc>`), o pacote e o módulo
-   (`io.github.capibr.<doc>`) e acrescente o módulo no `packages/java/pom.xml`, com a classe e os
-   métodos estáticos `validate`, `isValid`, `format`, `strip` e `generate`.
+   (`io.github.capibr.<doc>`, sem hífen: `titulo-eleitor` vira `tituloeleitor`) e acrescente o
+   módulo no `packages/java/pom.xml`, com a classe e os métodos estáticos `validate`, `isValid`,
+   `format`, `strip` e `generate`.
 6. **Testes**: o teste de paridade lê a spec; os testes de unidade cobrem o resto até 100% de
    cobertura e de mutação.
 7. **Repositório**: o pacote entra nas matrizes do `.github/workflows/ci.yml`, no
@@ -272,8 +286,9 @@ O CPF é o modelo. Para um documento `<doc>`:
    `.github/dependabot.yml` (diretório do Composer e, em Python, do pip), no escopo do `commitlint.config.js`, na
    tabela do README e na lista `workspaces` do `package.json` da raiz, depois dos pacotes de que
    ele depende (a ordem da lista é a ordem do build). Em Java, o componente `java-<doc>` do
-   `release-please-config.json` (com o `pom.xml` em `extra-files`) e o módulo no
-   `packages/java/pom.xml`; o Dependabot já lê todos os módulos de `packages/java`.
+   `release-please-config.json` (com o `pom.xml` em `extra-files`), o módulo no
+   `packages/java/pom.xml` e a saída `java_<doc>_released` com a sua linha no job `publish-maven`
+   do `.github/workflows/release.yml`; o Dependabot já lê todos os módulos de `packages/java`.
 
 ## Commits e pull requests
 
@@ -377,10 +392,10 @@ constrói o pacote com `python -m build` e publica no PyPI.
 
 ### Java no Maven Central
 
-Os pacotes Java (`io.github.capibr:capibr-core`, `capibr-cpf` e `capibr-cnpj`) saem pelo job
-`publish-maven`, que assina os arquivos com GPG e os envia pelo Central Portal da Sonatype. O
-pull request de release de um pacote Java (tag `java-<pacote>-v*`) atualiza a versão do
-`pom.xml` do pacote. O job fica desligado até o mantenedor fazer, uma vez:
+Os pacotes Java (`io.github.capibr:capibr-core`, `capibr-cpf`, `capibr-cnpj` e os demais) saem pelo
+job `publish-maven`, que assina os arquivos com GPG e os envia pelo Central Portal da Sonatype. O
+pull request de release de um pacote Java (tag `java-<pacote>-v*`) atualiza a versão do `pom.xml` do
+pacote. O job fica desligado até o mantenedor fazer, uma vez:
 
 1. **Conta e namespace**: em [central.sonatype.com](https://central.sonatype.com), entre com a
    conta do GitHub e, em **Namespaces**, registre `io.github.capibr`. O Portal pede um
