@@ -188,9 +188,9 @@ enforces it.
     `formatted` flag in Python, even where TypeScript and PHP accept one that changes nothing.
     CI installs the siblings in dependency order (core, then the siblings of rule 9, such as
     `cpf` and `cnpj` for `pix`, then the package), read from each `pyproject.toml` by
-    `scripts/ci-select.js`. Where TypeScript takes a `type`
-    argument, Python names it after the document (`generate(boleto_type)`,
-    `generate(telefone_type, ddd)`), and option objects become keyword-only arguments
+    `scripts/ci-select.js`. Where TypeScript takes a `type` argument, Python names it after the
+    document (`generate(boleto_type)`, `generate(telefone_type, ddd)`), and option objects become
+    keyword-only arguments
     (`pessoa(seed=1, reference_date="2026-12-23")`, `build(key, name, city, amount_in_cents=100)`).
     Dates are `datetime.date`, in and out (`feriados`, `dias-uteis`, `boleto`'s `due_date`,
     `gerador`'s `birth_date` and `opening_date`); a string `YYYY-MM-DD` is also accepted on input,
