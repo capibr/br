@@ -33,6 +33,7 @@ export default {
                 'js',
                 'php',
                 'python',
+                'java',
                 'ci',
                 'deps',
                 'docs',

@@ -265,3 +265,50 @@ jobs:
             - name: Mutation tests (all killed)
               if: matrix.python == '3.13'
               run: bash ../scripts/mutation.sh
+
+    java:
+        name: Java ${{ matrix.package }} (Java ${{ matrix.java }})
+        runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                package:
+                    - core
+                    - cpf
+                    - cnpj
+                java: ['17', '21', '25']
+
+        defaults:
+            run:
+                working-directory: packages/java
+
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+            - name: Setup Java
+              uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+              with:
+                  distribution: temurin
+                  java-version: ${{ matrix.java }}
+                  cache: maven
+
+            # Builds the package and the siblings it depends on (core first) from this checkout,
+            # never from Maven Central, and installs them for the steps below. `verify` runs the
+            # tests with JaCoCo at 100% of lines, branches and methods; on Java 21 and 25 it also
+            # runs Error Prone (every warning an error) and the google-java-format check.
+            - name: Build and test (coverage 100%)
+              env:
+                  PACKAGE: ${{ matrix.package }}
+              run: mvn -B -pl "$PACKAGE" -am install
+
+            - name: Cross-parity tests
+              if: matrix.java == '21'
+              env:
+                  PACKAGE: ${{ matrix.package }}
+              run: mvn -B -pl "$PACKAGE" test -Dtest=ParityTest -Djacoco.skip=true
+
+            - name: Mutation tests (all killed)
+              if: matrix.java == '21'
+              env:
+                  PACKAGE: ${{ matrix.package }}
+              run: mvn -B -pl "$PACKAGE" org.pitest:pitest-maven:mutationCoverage

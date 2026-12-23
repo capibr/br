@@ -13,6 +13,12 @@ name: Release
 # token). The publish-pypi job stays off until the maintainer registers the trusted publishers
 # on pypi.org and sets the repository variable PYPI_PUBLISH to "true" (see "Python no PyPI" in
 # CONTRIBUTING.md).
+#
+# The Java packages go to Maven Central (io.github.capibr) through the Central Portal, signed
+# with GPG. The publish-maven job stays off until the maintainer verifies the namespace, creates
+# the Portal token and the signing key, stores them as secrets of the maven-central environment
+# and sets the repository variable MAVEN_PUBLISH to "true" (see "Java no Maven Central" in
+# CONTRIBUTING.md).
 
 on:
     push:
@@ -61,6 +67,9 @@ jobs:
             py_core_released: ${{ steps.release.outputs['packages/python/core--release_created'] }}
             py_cpf_released: ${{ steps.release.outputs['packages/python/cpf--release_created'] }}
             py_cnpj_released: ${{ steps.release.outputs['packages/python/cnpj--release_created'] }}
+            java_core_released: ${{ steps.release.outputs['packages/java/core--release_created'] }}
+            java_cpf_released: ${{ steps.release.outputs['packages/java/cpf--release_created'] }}
+            java_cnpj_released: ${{ steps.release.outputs['packages/java/cnpj--release_created'] }}
 
         steps:
             - name: Run Release Please
@@ -310,3 +319,58 @@ jobs:
               uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
               with:
                   packages-dir: dist
+
+    publish-maven:
+        name: Publish to Maven Central
+        needs: [release-please]
+        # Off until the namespace, the Portal token and the signing key exist: set the repository
+        # variable MAVEN_PUBLISH to "true" to turn it on.
+        if: >-
+            vars.MAVEN_PUBLISH == 'true' && (
+            needs.release-please.outputs.java_core_released == 'true' ||
+            needs.release-please.outputs.java_cpf_released == 'true' ||
+            needs.release-please.outputs.java_cnpj_released == 'true')
+        runs-on: ubuntu-latest
+        environment: maven-central
+        permissions:
+            contents: read
+
+        defaults:
+            run:
+                working-directory: packages/java
+
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+
+            # Writes the `central` server of ~/.m2/settings.xml from the two env variables below
+            # and imports the signing key into the runner's GPG.
+            - name: Setup Java
+              uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+              with:
+                  distribution: temurin
+                  java-version: '21'
+                  server-id: central
+                  server-username: MAVEN_CENTRAL_USERNAME
+                  server-password: MAVEN_CENTRAL_PASSWORD
+                  gpg-private-key: ${{ secrets.MAVEN_GPG_PRIVATE_KEY }}
+                  gpg-passphrase: MAVEN_GPG_PASSPHRASE
+
+            # One reactor for every released package, so a package released together with core
+            # builds against this core and the Portal gets them in one deployment; a package
+            # released alone resolves core from Maven Central. The full gates run again first.
+            - name: Publish the released packages
+              env:
+                  CORE: ${{ needs.release-please.outputs.java_core_released }}
+                  CPF: ${{ needs.release-please.outputs.java_cpf_released }}
+                  CNPJ: ${{ needs.release-please.outputs.java_cnpj_released }}
+                  MAVEN_CENTRAL_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+                  MAVEN_CENTRAL_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+                  MAVEN_GPG_PASSPHRASE: ${{ secrets.MAVEN_GPG_PASSPHRASE }}
+              run: |
+                  modules=()
+                  if [ "$CORE" = true ]; then modules+=(core); fi
+                  if [ "$CPF" = true ]; then modules+=(cpf); fi
+                  if [ "$CNPJ" = true ]; then modules+=(cnpj); fi
+                  mvn -B -Prelease -pl "$(IFS=,; echo "${modules[*]}")" deploy

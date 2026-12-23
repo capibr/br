@@ -435,6 +435,48 @@
             "package-name": "capibr-cnpj",
             "changelog-path": "CHANGELOG.md",
             "exclude-paths": ["packages/python/cnpj/tests"]
+        },
+        "packages/java/core": {
+            "release-type": "simple",
+            "component": "java-core",
+            "package-name": "io.github.capibr:capibr-core",
+            "changelog-path": "CHANGELOG.md",
+            "extra-files": [
+                {
+                    "type": "xml",
+                    "path": "pom.xml",
+                    "xpath": "/*[local-name()='project']/*[local-name()='version']"
+                }
+            ],
+            "exclude-paths": ["packages/java/core/src/test"]
+        },
+        "packages/java/cpf": {
+            "release-type": "simple",
+            "component": "java-cpf",
+            "package-name": "io.github.capibr:capibr-cpf",
+            "changelog-path": "CHANGELOG.md",
+            "extra-files": [
+                {
+                    "type": "xml",
+                    "path": "pom.xml",
+                    "xpath": "/*[local-name()='project']/*[local-name()='version']"
+                }
+            ],
+            "exclude-paths": ["packages/java/cpf/src/test"]
+        },
+        "packages/java/cnpj": {
+            "release-type": "simple",
+            "component": "java-cnpj",
+            "package-name": "io.github.capibr:capibr-cnpj",
+            "changelog-path": "CHANGELOG.md",
+            "extra-files": [
+                {
+                    "type": "xml",
+                    "path": "pom.xml",
+                    "xpath": "/*[local-name()='project']/*[local-name()='version']"
+                }
+            ],
+            "exclude-paths": ["packages/java/cnpj/src/test"]
         }
     }
 }

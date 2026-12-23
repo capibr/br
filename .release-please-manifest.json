@@ -51,5 +51,8 @@
     "packages/php/gerador": "0.1.0",
     "packages/python/core": "0.1.0",
     "packages/python/cpf": "0.1.0",
-    "packages/python/cnpj": "0.1.0"
+    "packages/python/cnpj": "0.1.0",
+    "packages/java/core": "0.1.0",
+    "packages/java/cpf": "0.1.0",
+    "packages/java/cnpj": "0.1.0"
 }

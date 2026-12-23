@@ -91,6 +91,26 @@ updates:
               patterns: ['*']
               update-types: [minor, patch]
 
+    # The Java packages are modules of one Maven build (packages/java/pom.xml). The Capibr
+    # siblings use a version range ([0.1.0,0.2), the ^0.1 of npm and Composer) that a release
+    # does not need to bump, so Dependabot leaves them alone.
+    - package-ecosystem: maven
+      directory: /packages/java
+      schedule:
+          interval: weekly
+          day: monday
+          time: '09:00'
+          timezone: America/Sao_Paulo
+      open-pull-requests-limit: 5
+      commit-message:
+          prefix: 'chore(java)'
+      groups:
+          maven-minor-patch:
+              patterns: ['*']
+              update-types: [minor, patch]
+      ignore:
+          - dependency-name: 'io.github.capibr:*'
+
     - package-ecosystem: github-actions
       directory: /
       schedule:
