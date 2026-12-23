@@ -6,8 +6,8 @@ use Capibr\Certidao\Certidao;
 use Capibr\Core\Support\Random;
 
 /**
- * Makes Random::randomInt() return $numbers in order, then fall back to random_int().
- * Returns a counter of how many numbers were drawn.
+ * Faz Random::randomInt() devolver $numbers em ordem e depois voltar a random_int().
+ * Devolve um contador de quantos números foram sorteados.
  *
  * @param list<int> $numbers
  * @return ArrayObject<int, int>
@@ -55,12 +55,12 @@ describe('Certidao::generate()', function () {
 
     it('builds the matrícula from the random draws, in layout order', function () {
         $calls = certidaoDraws([
-            ...certidaoDigits('123456'), // registry office
-            2001,                        // year
-            3,                           // book type '4' (death)
-            ...certidaoDigits('98765'),  // book
-            ...certidaoDigits('432'),    // sheet
-            ...certidaoDigits('1098765'), // term
+            ...certidaoDigits('123456'), // cartório
+            2001,                        // ano
+            3,                           // tipo de livro '4' (óbito)
+            ...certidaoDigits('98765'),  // livro
+            ...certidaoDigits('432'),    // folha
+            ...certidaoDigits('1098765'), // termo
         ]);
         $value = Certidao::generate();
         expect($value)->toBe(certidaoWithCheckDigits('123456015520014987654321098765'))
