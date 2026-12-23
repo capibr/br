@@ -93,7 +93,7 @@ final class Cnpj extends AbstractValidatableDocument
      */
     protected function sanitize(string $value): string
     {
-        return preg_replace('/[\s.\-\/]/', '', strtoupper($value)) ?? '';
+        return preg_replace('/[\t\n\x0B\f\r .\-\/]/', '', strtoupper($value)) ?? '';
     }
 
     protected function doValidate(): ?ReasonCode
