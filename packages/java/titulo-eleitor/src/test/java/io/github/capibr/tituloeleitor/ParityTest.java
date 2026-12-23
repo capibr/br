@@ -27,7 +27,8 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
 /**
- * Parity: spec/titulo-eleitor.json, read by every language. Add or change cases only in that JSON.
+ * Paridade: spec/titulo-eleitor.json, lido por toda linguagem. Inclua ou altere casos só nesse
+ * JSON.
  */
 class ParityTest {
     private static final List<String> META_KEYS =
@@ -48,7 +49,7 @@ class ParityTest {
         return out.stream();
     }
 
-    /** The spec's meta with every field it leaves out as null, as DocumentMeta.toMap() gives. */
+    /** O meta do spec com todo campo que ele omite como null, como DocumentMeta.toMap() dá. */
     private static Map<String, Object> expectedMeta(JsonObject meta) {
         Map<String, Object> map = new LinkedHashMap<>();
         for (String key : META_KEYS) {
@@ -100,7 +101,7 @@ class ParityTest {
         if (!result.valid()) {
             assertNull(result.meta(), "meta");
         } else if (c.has("meta")) {
-            // A field the spec leaves out is expected to be null.
+            // Um campo que o spec omite deve ser null.
             JsonElement meta = c.get("meta");
             assertEquals(
                     meta.isJsonNull() ? null : expectedMeta(meta.getAsJsonObject()),
