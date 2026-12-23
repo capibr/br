@@ -134,6 +134,132 @@
             "package-name": "capibr/ie",
             "changelog-path": "CHANGELOG.md",
             "exclude-paths": ["packages/php/ie/tests"]
+        },
+        "packages/js/cnh": {
+            "release-type": "node",
+            "component": "cnh",
+            "package-name": "@capibr/cnh",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/js/cnh/tests"]
+        },
+        "packages/php/cnh": {
+            "release-type": "php",
+            "component": "php-cnh",
+            "package-name": "capibr/cnh",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/php/cnh/tests"]
+        },
+        "packages/js/renavam": {
+            "release-type": "node",
+            "component": "renavam",
+            "package-name": "@capibr/renavam",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/js/renavam/tests"]
+        },
+        "packages/php/renavam": {
+            "release-type": "php",
+            "component": "php-renavam",
+            "package-name": "capibr/renavam",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/php/renavam/tests"]
+        },
+        "packages/js/placa": {
+            "release-type": "node",
+            "component": "placa",
+            "package-name": "@capibr/placa",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/js/placa/tests"]
+        },
+        "packages/php/placa": {
+            "release-type": "php",
+            "component": "php-placa",
+            "package-name": "capibr/placa",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/php/placa/tests"]
+        },
+        "packages/js/pis": {
+            "release-type": "node",
+            "component": "pis",
+            "package-name": "@capibr/pis",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/js/pis/tests"]
+        },
+        "packages/php/pis": {
+            "release-type": "php",
+            "component": "php-pis",
+            "package-name": "capibr/pis",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/php/pis/tests"]
+        },
+        "packages/js/cns": {
+            "release-type": "node",
+            "component": "cns",
+            "package-name": "@capibr/cns",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/js/cns/tests"]
+        },
+        "packages/php/cns": {
+            "release-type": "php",
+            "component": "php-cns",
+            "package-name": "capibr/cns",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/php/cns/tests"]
+        },
+        "packages/js/titulo-eleitor": {
+            "release-type": "node",
+            "component": "titulo-eleitor",
+            "package-name": "@capibr/titulo-eleitor",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/js/titulo-eleitor/tests"]
+        },
+        "packages/php/titulo-eleitor": {
+            "release-type": "php",
+            "component": "php-titulo-eleitor",
+            "package-name": "capibr/titulo-eleitor",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/php/titulo-eleitor/tests"]
+        },
+        "packages/js/certidao": {
+            "release-type": "node",
+            "component": "certidao",
+            "package-name": "@capibr/certidao",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/js/certidao/tests"]
+        },
+        "packages/php/certidao": {
+            "release-type": "php",
+            "component": "php-certidao",
+            "package-name": "capibr/certidao",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/php/certidao/tests"]
+        },
+        "packages/js/cartao": {
+            "release-type": "node",
+            "component": "cartao",
+            "package-name": "@capibr/cartao",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/js/cartao/tests"]
+        },
+        "packages/php/cartao": {
+            "release-type": "php",
+            "component": "php-cartao",
+            "package-name": "capibr/cartao",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/php/cartao/tests"]
+        },
+        "packages/js/cep": {
+            "release-type": "node",
+            "component": "cep",
+            "package-name": "@capibr/cep",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/js/cep/tests"]
+        },
+        "packages/php/cep": {
+            "release-type": "php",
+            "component": "php-cep",
+            "package-name": "capibr/cep",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/php/cep/tests"]
         }
     }
 }

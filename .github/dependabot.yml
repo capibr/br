@@ -39,6 +39,15 @@ updates:
           - /packages/php/cnpj
           - /packages/php/pix
           - /packages/php/ie
+          - /packages/php/cnh
+          - /packages/php/renavam
+          - /packages/php/placa
+          - /packages/php/pis
+          - /packages/php/cns
+          - /packages/php/titulo-eleitor
+          - /packages/php/certidao
+          - /packages/php/cartao
+          - /packages/php/cep
       schedule:
           interval: weekly
           day: monday
