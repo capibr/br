@@ -126,10 +126,10 @@ um surrogate solto conta como 3 (o U+FFFD que o `TextEncoder` escreve no lugar d
 | `isMatriz()`       | `true` quando a ordem (posições 9 a 12) é `0001`, isto é, a matriz |
 | `isAlphanumeric()` | `true` quando o CNPJ tem alguma letra                              |
 
-`generate()` serve para dados de teste: os números passam na validação, mas são aleatórios e
-podem coincidir com o CNPJ de uma empresa real. Para uma sequência repetível, passe uma fonte
-com semente: `RandomSource.useSource(RandomSource.fromUnitInterval(new java.util.Random(42)::nextDouble))`
-(veja o [`capibr-core`](../core)).
+`generate()` serve para dados de teste: os números passam na validação, mas são aleatórios e podem
+coincidir com o CNPJ de uma empresa real. Para uma sequência repetível, passe uma fonte com semente:
+`RandomSource.useSource(RandomSource.fromUnitInterval(new java.util.Random(42)::nextDouble))` (veja
+o [`capibr-core`](../core)).
 
 ## Licença
 

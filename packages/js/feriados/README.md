@@ -2,11 +2,12 @@
 
 # @capibr/feriados
 
-Feriados nacionais e estaduais do Brasil e pontos facultativos federais, para qualquer ano de 1950
-a 9999, em TypeScript e JavaScript. Funciona offline: as datas fixas vêm da lei de cada feriado e as
+Feriados nacionais e estaduais do Brasil e pontos facultativos federais, para qualquer ano de 1950 a
+9999, em TypeScript e JavaScript. Funciona offline: as datas fixas vêm da lei de cada feriado e as
 móveis (Carnaval, Sexta-feira Santa, Corpus Christi) são contadas a partir da Páscoa. A mesma API
-existe em PHP, no pacote
-[`capibr/feriados`](https://github.com/capibr/br/tree/main/packages/php/feriados).
+existe em PHP ([`capibr/feriados`](https://github.com/capibr/br/tree/main/packages/php/feriados)),
+em Python ([`capibr-feriados`](https://github.com/capibr/br/tree/main/packages/python/feriados)) e
+em Java ([`capibr-feriados`](https://github.com/capibr/br/tree/main/packages/java/feriados)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/feriados](https://capibr.github.io/bibliotecas/feriados)**
 
@@ -57,8 +58,8 @@ Cada `Holiday` traz `date` (`yyyy-mm-dd`), `name`, `type` (`'national'`, `'state
 Quando duas regras caem no mesmo dia, fica uma entrada só: o feriado nacional vence o estadual, que
 vence o ponto facultativo.
 
-Data fora do formato, data que não existe (`'2026-02-30'`), ano fora de 1950 a 9999 e UF desconhecida
-lançam `RangeError`; tipo errado lança `TypeError`.
+Data fora do formato, data que não existe (`'2026-02-30'`), ano fora de 1950 a 9999 e UF
+desconhecida lançam `RangeError`; tipo errado lança `TypeError`.
 
 ## Datas são datas de calendário
 

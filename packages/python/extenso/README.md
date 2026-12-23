@@ -2,11 +2,12 @@
 
 # capibr-extenso
 
-Números, valores em reais e ordinais por extenso em português do Brasil, para Python: de zero a
-999 quatrilhões, com feminino e com a forma `quatorze`, valores em reais com centavos e ordinais de
-1 a 1.999. Sem dependências. A mesma API existe em TypeScript, no pacote
-[`@capibr/extenso`](https://github.com/capibr/br/tree/main/packages/js/extenso), e em PHP, no pacote
-[`capibr/extenso`](https://github.com/capibr/br/tree/main/packages/php/extenso).
+Números, valores em reais e ordinais por extenso em português do Brasil, para Python: de zero a 999
+quatrilhões, com feminino e com a forma `quatorze`, valores em reais com centavos e ordinais de 1 a
+1.999. Sem dependências. A mesma API existe em TypeScript
+([`@capibr/extenso`](https://github.com/capibr/br/tree/main/packages/js/extenso)), em PHP
+([`capibr/extenso`](https://github.com/capibr/br/tree/main/packages/php/extenso)) e em Java
+([`capibr-extenso`](https://github.com/capibr/br/tree/main/packages/java/extenso)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/extenso](https://capibr.github.io/bibliotecas/extenso)**
 

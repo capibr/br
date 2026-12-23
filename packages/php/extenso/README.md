@@ -2,10 +2,11 @@
 
 # capibr/extenso
 
-Números, valores em reais e ordinais por extenso em português do Brasil, para PHP: cardinais até
-999 quatrilhões, com as regras do "e", o feminino e o "de reais" dos milhões. A mesma API existe em
-TypeScript, no pacote
-[`@capibr/extenso`](https://github.com/capibr/br/tree/main/packages/js/extenso).
+Números, valores em reais e ordinais por extenso em português do Brasil, para PHP: cardinais até 999
+quatrilhões, com as regras do "e", o feminino e o "de reais" dos milhões. A mesma API existe em
+TypeScript ([`@capibr/extenso`](https://github.com/capibr/br/tree/main/packages/js/extenso)), em
+Python ([`capibr-extenso`](https://github.com/capibr/br/tree/main/packages/python/extenso)) e em
+Java ([`capibr-extenso`](https://github.com/capibr/br/tree/main/packages/java/extenso)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/extenso](https://capibr.github.io/bibliotecas/extenso)**
 

@@ -2,12 +2,14 @@
 
 # @capibr/cnpj
 
-Validação, formatação e geração de CNPJ (Cadastro Nacional da Pessoa Jurídica) para TypeScript
-e JavaScript, no formato numérico e no **CNPJ alfanumérico** que a Receita Federal emite a partir
-de julho de 2026. Funciona offline: confere o tamanho, os caracteres, as sequências reservadas
+Validação, formatação e geração de CNPJ (Cadastro Nacional da Pessoa Jurídica) para TypeScript e
+JavaScript, no formato numérico e no **CNPJ alfanumérico** que a Receita Federal emite a partir de
+julho de 2026. Funciona offline: confere o tamanho, os caracteres, as sequências reservadas
 (`00.000.000/0000-00`) e os dois dígitos verificadores (módulo 11), e informa se é matriz e se é
-alfanumérico. A mesma API existe em PHP, no pacote
-[`capibr/cnpj`](https://github.com/capibr/br/tree/main/packages/php/cnpj).
+alfanumérico. A mesma API existe em PHP
+([`capibr/cnpj`](https://github.com/capibr/br/tree/main/packages/php/cnpj)), em Python
+([`capibr-cnpj`](https://github.com/capibr/br/tree/main/packages/python/cnpj)) e em Java
+([`capibr-cnpj`](https://github.com/capibr/br/tree/main/packages/java/cnpj)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/cnpj](https://capibr.github.io/bibliotecas/cnpj)**
 

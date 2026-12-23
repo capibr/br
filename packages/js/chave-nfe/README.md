@@ -6,8 +6,10 @@ Validação, formatação, leitura e geração da **chave de acesso** de 44 posi
 fiscais eletrônicos para TypeScript e JavaScript: NF-e, NFC-e, CT-e, CT-e OS, MDF-e, BP-e, GTV-e,
 NF3e, NFCom, NFAg, NFGas e DC-e. Funciona offline: confere o tamanho, os caracteres (com o **CNPJ
 alfanumérico** do emitente), a UF, o mês, o modelo, o dígito verificador (módulo 11) e o CNPJ ou o
-CPF do emitente, e devolve cada campo da chave já separado. A mesma API existe em PHP, no pacote
-[`capibr/chave-nfe`](https://github.com/capibr/br/tree/main/packages/php/chave-nfe).
+CPF do emitente, e devolve cada campo da chave já separado. A mesma API existe em PHP
+([`capibr/chave-nfe`](https://github.com/capibr/br/tree/main/packages/php/chave-nfe)), em Python
+([`capibr-chave-nfe`](https://github.com/capibr/br/tree/main/packages/python/chave-nfe)) e em Java
+([`capibr-chave-nfe`](https://github.com/capibr/br/tree/main/packages/java/chave-nfe)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/chave-nfe](https://capibr.github.io/bibliotecas/chave-nfe)**
 

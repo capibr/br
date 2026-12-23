@@ -5,10 +5,13 @@
 Leitura, validação e geração do Pix copia e cola (BR Code) para Python: o texto que o pagador cola
 no app do banco. Confere a estrutura (ID, tamanho e valor de cada campo), os campos obrigatórios, a
 chave PIX (pelo [`capibr-pix`](../pix)) e o CRC16, e devolve os campos lidos: chave, valor,
-recebedor, cidade, txid e os demais. Funciona offline: não busca o payload de um código dinâmico
-nem consulta o DICT. A mesma API existe em TypeScript, no pacote
-[`@capibr/pix-copia-e-cola`](https://github.com/capibr/br/tree/main/packages/js/pix-copia-e-cola), e em PHP, no pacote
-[`capibr/pix-copia-e-cola`](https://github.com/capibr/br/tree/main/packages/php/pix-copia-e-cola).
+recebedor, cidade, txid e os demais. Funciona offline: não busca o payload de um código dinâmico nem
+consulta o DICT. A mesma API existe em TypeScript
+([`@capibr/pix-copia-e-cola`](https://github.com/capibr/br/tree/main/packages/js/pix-copia-e-cola)),
+em PHP
+([`capibr/pix-copia-e-cola`](https://github.com/capibr/br/tree/main/packages/php/pix-copia-e-cola))
+e em Java
+([`capibr-pix-copia-e-cola`](https://github.com/capibr/br/tree/main/packages/java/pix-copia-e-cola)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/pix-copia-e-cola](https://capibr.github.io/bibliotecas/pix-copia-e-cola)**
 
@@ -18,7 +21,8 @@ nem consulta o DICT. A mesma API existe em TypeScript, no pacote
 pip install capibr-pix-copia-e-cola
 ```
 
-Python 3.10 ou mais recente. Depende de [`capibr-core`](../core) e [`capibr-pix`](../pix) (que traz `capibr-cpf` e `capibr-cnpj`). O pacote traz tipos (`py.typed`).
+Python 3.10 ou mais recente. Depende de [`capibr-core`](../core) e [`capibr-pix`](../pix) (que traz
+`capibr-cpf` e `capibr-cnpj`). O pacote traz tipos (`py.typed`).
 
 ## Uso
 
@@ -49,9 +53,9 @@ padrão) e `unique`; lança `ValueError` quando um campo não cabe no BR Code.
 | `generate(key_type="evp")`    | `generate(type)`         | Um BR Code estático válido, para dados de teste                                           |
 | `PixCopiaECola(v)`            | `new PixCopiaECola(v)`   | Mesmo comportamento, com `allow_list()`, `deny_list()`, `validate_or_fail()` e `raw()`    |
 
-`PixCopiaEColaInfo` é uma dataclass imutável com os campos em snake_case (`point_of_initiation_method`,
-`key_type`, `info_adicional`, `merchant_category_code` e assim por diante); `to_dict()` dá os nomes
-do TypeScript.
+`PixCopiaEColaInfo` é uma dataclass imutável com os campos em snake_case
+(`point_of_initiation_method`, `key_type`, `info_adicional`, `merchant_category_code` e assim por
+diante); `to_dict()` dá os nomes do TypeScript.
 
 ## O que é conferido
 

@@ -2,12 +2,13 @@
 
 # @capibr/gerador
 
-Gerador de dados de teste coerentes do Brasil para TypeScript e JavaScript: pessoa, empresa,
-veículo e cartão, com documentos que passam na validação dos próprios pacotes Capibr e que
-combinam entre si (o título de eleitor, o CEP, o DDD e a Inscrição Estadual são da mesma UF).
-Com uma semente, a mesma chamada devolve os mesmos dados, aqui e no pacote PHP
-[`capibr/gerador`](https://github.com/capibr/br/tree/main/packages/php/gerador). Funciona
-offline.
+Gerador de dados de teste coerentes do Brasil para TypeScript e JavaScript: pessoa, empresa, veículo
+e cartão, com documentos que passam na validação dos próprios pacotes Capibr e que combinam entre si
+(o título de eleitor, o CEP, o DDD e a Inscrição Estadual são da mesma UF). Com uma semente, a mesma
+chamada devolve os mesmos dados em todas as linguagens. Funciona offline. A mesma API existe em PHP
+([`capibr/gerador`](https://github.com/capibr/br/tree/main/packages/php/gerador)), em Python
+([`capibr-gerador`](https://github.com/capibr/br/tree/main/packages/python/gerador)) e em Java
+([`capibr-gerador`](https://github.com/capibr/br/tree/main/packages/java/gerador)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/gerador](https://capibr.github.io/bibliotecas/gerador)**
 

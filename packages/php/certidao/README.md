@@ -3,11 +3,13 @@
 # capibr/certidao
 
 Validação e geração da matrícula das certidões do registro civil (nascimento, casamento e óbito)
-para PHP. A matrícula é o número nacional de 32 dígitos que o CNJ adotou no Provimento 63/2017
-(hoje consolidado no Provimento 149/2023). Funciona offline: confere o tamanho e os dois dígitos
+para PHP. A matrícula é o número nacional de 32 dígitos que o CNJ adotou no Provimento 63/2017 (hoje
+consolidado no Provimento 149/2023). Funciona offline: confere o tamanho e os dois dígitos
 verificadores, e informa o tipo de certidão pelo dígito do tipo de livro. Não consulta a CRC
-Nacional, então não diz se o registro existe. A mesma API existe em TypeScript, no pacote
-[`@capibr/certidao`](https://github.com/capibr/br/tree/main/packages/js/certidao).
+Nacional, então não diz se o registro existe. A mesma API existe em TypeScript
+([`@capibr/certidao`](https://github.com/capibr/br/tree/main/packages/js/certidao)), em Python
+([`capibr-certidao`](https://github.com/capibr/br/tree/main/packages/python/certidao)) e em Java
+([`capibr-certidao`](https://github.com/capibr/br/tree/main/packages/java/certidao)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/certidao](https://capibr.github.io/bibliotecas/certidao)**
 

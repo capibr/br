@@ -2,10 +2,12 @@
 
 # @capibr/cnh
 
-Validação e geração do número de registro da CNH (Carteira Nacional de Habilitação) para
-TypeScript e JavaScript. Funciona offline: confere o tamanho (11 dígitos), as sequências
-reservadas (`11111111111`) e os dois dígitos verificadores (módulo 11). A mesma API existe em
-PHP, no pacote [`capibr/cnh`](https://github.com/capibr/br/tree/main/packages/php/cnh).
+Validação e geração do número de registro da CNH (Carteira Nacional de Habilitação) para TypeScript
+e JavaScript. Funciona offline: confere o tamanho (11 dígitos), as sequências reservadas
+(`11111111111`) e os dois dígitos verificadores (módulo 11). A mesma API existe em PHP
+([`capibr/cnh`](https://github.com/capibr/br/tree/main/packages/php/cnh)), em Python
+([`capibr-cnh`](https://github.com/capibr/br/tree/main/packages/python/cnh)) e em Java
+([`capibr-cnh`](https://github.com/capibr/br/tree/main/packages/java/cnh)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/cnh](https://capibr.github.io/bibliotecas/cnh)**
 

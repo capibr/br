@@ -11,6 +11,10 @@ mesmos dados em Java, TypeScript, PHP e Python. A mesma API existe em TypeScript
 
 **Documentação completa: [capibr.github.io/bibliotecas/gerador](https://capibr.github.io/bibliotecas/gerador)**
 
+> Os dados são fictícios e servem só para testes, exemplos e desenvolvimento. Um número gerado
+> pode coincidir com o de uma pessoa ou empresa real: não use os dados para se passar por
+> ninguém nem em cadastros reais.
+
 ## Instalação
 
 Maven:

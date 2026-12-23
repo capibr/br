@@ -2,13 +2,14 @@
 
 # capibr-pix-copia-e-cola (Java)
 
-Leitura, validação e geração do Pix copia e cola (BR Code) para Java: o texto que o pagador cola
-no app do banco. Confere a estrutura (ID, tamanho e valor de cada campo), os campos obrigatórios, a
+Leitura, validação e geração do Pix copia e cola (BR Code) para Java: o texto que o pagador cola no
+app do banco. Confere a estrutura (ID, tamanho e valor de cada campo), os campos obrigatórios, a
 chave PIX (pelo [`capibr-pix`](../pix)) e o CRC16, e devolve os campos lidos: chave, valor,
-recebedor, cidade, txid e os demais. Funciona offline: não busca o payload de um código dinâmico
-nem consulta o DICT. A mesma API existe em TypeScript
+recebedor, cidade, txid e os demais. Funciona offline: não busca o payload de um código dinâmico nem
+consulta o DICT. A mesma API existe em TypeScript
 ([`@capibr/pix-copia-e-cola`](https://github.com/capibr/br/tree/main/packages/js/pix-copia-e-cola)),
-em PHP ([`capibr/pix-copia-e-cola`](https://github.com/capibr/br/tree/main/packages/php/pix-copia-e-cola))
+em PHP
+([`capibr/pix-copia-e-cola`](https://github.com/capibr/br/tree/main/packages/php/pix-copia-e-cola))
 e em Python
 ([`capibr-pix-copia-e-cola`](https://github.com/capibr/br/tree/main/packages/python/pix-copia-e-cola)).
 

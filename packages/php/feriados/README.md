@@ -2,11 +2,12 @@
 
 # capibr/feriados
 
-Feriados nacionais e estaduais do Brasil e pontos facultativos federais, para qualquer ano de 1950
-a 9999, em PHP. Funciona offline: as datas fixas vêm da lei de cada feriado e as móveis (Carnaval,
-Sexta-feira Santa, Corpus Christi) são contadas a partir da Páscoa. A mesma API existe em
-TypeScript, no pacote
-[`@capibr/feriados`](https://github.com/capibr/br/tree/main/packages/js/feriados).
+Feriados nacionais e estaduais do Brasil e pontos facultativos federais, para qualquer ano de 1950 a
+9999, em PHP. Funciona offline: as datas fixas vêm da lei de cada feriado e as móveis (Carnaval,
+Sexta-feira Santa, Corpus Christi) são contadas a partir da Páscoa. A mesma API existe em TypeScript
+([`@capibr/feriados`](https://github.com/capibr/br/tree/main/packages/js/feriados)), em Python
+([`capibr-feriados`](https://github.com/capibr/br/tree/main/packages/python/feriados)) e em Java
+([`capibr-feriados`](https://github.com/capibr/br/tree/main/packages/java/feriados)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/feriados](https://capibr.github.io/bibliotecas/feriados)**
 
@@ -60,8 +61,8 @@ Feriados::easter(2026); // '2026-04-05'
 `State` ou `Optional`), `uf` e `law`, e o método `dateTime()`. Quando duas regras caem no mesmo
 dia, fica uma entrada só: o feriado nacional vence o estadual, que vence o ponto facultativo.
 
-Data fora do formato, data que não existe (`'2026-02-30'`), ano fora de 1950 a 9999 e UF desconhecida
-lançam `InvalidArgumentException`; `nextHoliday()` sem feriado até 9999 lança
+Data fora do formato, data que não existe (`'2026-02-30'`), ano fora de 1950 a 9999 e UF
+desconhecida lançam `InvalidArgumentException`; `nextHoliday()` sem feriado até 9999 lança
 `OutOfRangeException`.
 
 ## Datas são datas de calendário

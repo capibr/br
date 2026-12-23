@@ -2,13 +2,15 @@
 
 # capibr/boleto
 
-Validação, conversão, leitura e geração de boletos para PHP: o **boleto bancário** (cobrança,
-código de barras de 44 dígitos e linha digitável de 47) e o **boleto de arrecadação** (contas de
-consumo, tributos e convênios, código de barras de 44 dígitos começando com 8 e linha digitável de
-48). Funciona offline: confere o tamanho, os dígitos verificadores de cada campo e o dígito
-verificador geral, converte a linha digitável em código de barras e vice-versa e informa banco,
-vencimento, valor e segmento. A mesma API existe em TypeScript, no pacote
-[`@capibr/boleto`](https://github.com/capibr/br/tree/main/packages/js/boleto).
+Validação, conversão, leitura e geração de boletos para PHP: o **boleto bancário** (cobrança, código
+de barras de 44 dígitos e linha digitável de 47) e o **boleto de arrecadação** (contas de consumo,
+tributos e convênios, código de barras de 44 dígitos começando com 8 e linha digitável de 48).
+Funciona offline: confere o tamanho, os dígitos verificadores de cada campo e o dígito verificador
+geral, converte a linha digitável em código de barras e vice-versa e informa banco, vencimento,
+valor e segmento. A mesma API existe em TypeScript
+([`@capibr/boleto`](https://github.com/capibr/br/tree/main/packages/js/boleto)), em Python
+([`capibr-boleto`](https://github.com/capibr/br/tree/main/packages/python/boleto)) e em Java
+([`capibr-boleto`](https://github.com/capibr/br/tree/main/packages/java/boleto)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/boleto](https://capibr.github.io/bibliotecas/boleto)**
 
@@ -138,7 +140,8 @@ Motivos de rejeição, na ordem em que são verificados (as listas vêm antes do
 | `invalid_format`  | Arrecadação com segmento `0` ou `8`, identificação do valor fora de `6` a `9`, linha de 48 dígitos que não começa com `8` ou linha de 47 que começa com `8` |
 | `bad_check_digit` | Um dígito verificador de campo ou o dígito verificador geral não bate                                                                                       |
 
-`meta->type` traz `bancario` ou `arrecadacao`. `parse()` devolve um `BoletoInfo` (e `toArray()` dá os mesmos campos):
+`meta->type` traz `bancario` ou `arrecadacao`. `parse()` devolve um `BoletoInfo` (e `toArray()` dá
+os mesmos campos):
 
 | Campo             | Bancário                                  | Arrecadação                                                  |
 | ----------------- | ----------------------------------------- | ------------------------------------------------------------ |

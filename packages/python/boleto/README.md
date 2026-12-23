@@ -7,9 +7,10 @@ código de barras de 44 dígitos e linha digitável de 47) e o **boleto de arrec
 consumo, tributos e convênios, código de barras de 44 dígitos começando com 8 e linha digitável de
 48). Funciona offline: confere o tamanho, os dígitos verificadores de cada campo e o dígito
 verificador geral, converte a linha digitável em código de barras e vice-versa e informa banco,
-vencimento, valor e segmento. A mesma API existe em TypeScript, no pacote
-[`@capibr/boleto`](https://github.com/capibr/br/tree/main/packages/js/boleto), e em PHP, no pacote
-[`capibr/boleto`](https://github.com/capibr/br/tree/main/packages/php/boleto).
+vencimento, valor e segmento. A mesma API existe em TypeScript
+([`@capibr/boleto`](https://github.com/capibr/br/tree/main/packages/js/boleto)), em PHP
+([`capibr/boleto`](https://github.com/capibr/br/tree/main/packages/php/boleto)) e em Java
+([`capibr-boleto`](https://github.com/capibr/br/tree/main/packages/java/boleto)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/boleto](https://capibr.github.io/bibliotecas/boleto)**
 
@@ -19,7 +20,8 @@ vencimento, valor e segmento. A mesma API existe em TypeScript, no pacote
 pip install capibr-boleto
 ```
 
-Python 3.10 ou mais recente. Depende só de [`capibr-core`](../core). O pacote traz tipos (`py.typed`).
+Python 3.10 ou mais recente. Depende só de [`capibr-core`](../core). O pacote traz tipos
+(`py.typed`).
 
 ## Uso
 
@@ -87,11 +89,11 @@ tem 47 dígitos em cinco campos: os três primeiros levam o banco, a moeda e o c
 com o seu dígito verificador (módulo 10); o quarto é o dígito verificador geral (módulo 11, pesos
 de 2 a 9, e `1` quando o resultado é 0, 10 ou 11); o quinto é o fator de vencimento e o valor.
 
-O **fator de vencimento** conta os dias desde 07/10/1997 e chegou a 9999 em 21/02/2025. A partir
-de 22/02/2025 ele voltou a 1000 e segue somando um por dia. `parse()` lê o fator nesse ciclo novo:
+O **fator de vencimento** conta os dias desde 07/10/1997 e chegou a 9999 em 21/02/2025. A partir de
+22/02/2025 ele voltou a 1000 e segue somando um por dia. `parse()` lê o fator nesse ciclo novo:
 `1000` é 22/02/2025 e `9999` é 13/10/2049. Um fator abaixo de 1000 (`0000` é um boleto sem
-vencimento) dá `due_date` igual a `None`. Um boleto antigo, vencido antes de 22/02/2025, tem o mesmo fator
-de uma data do ciclo novo; o fator vem em `due_factor` para quem precisar fazer outra conta.
+vencimento) dá `due_date` igual a `None`. Um boleto antigo, vencido antes de 22/02/2025, tem o mesmo
+fator de uma data do ciclo novo; o fator vem em `due_factor` para quem precisar fazer outra conta.
 
 ## Boleto de arrecadação
 

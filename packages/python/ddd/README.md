@@ -3,9 +3,10 @@
 # capibr-ddd
 
 Códigos DDD (Códigos Nacionais) do Brasil para Python, conforme o plano de numeração da Anatel: os
-67 códigos em vigor, a UF de cada um, as UFs que ele alcança e as principais cidades. A mesma API existe em TypeScript, no pacote
-[`@capibr/ddd`](https://github.com/capibr/br/tree/main/packages/js/ddd), e em PHP, no pacote
-[`capibr/ddd`](https://github.com/capibr/br/tree/main/packages/php/ddd).
+67 códigos em vigor, a UF de cada um, as UFs que ele alcança e as principais cidades. A mesma API
+existe em TypeScript ([`@capibr/ddd`](https://github.com/capibr/br/tree/main/packages/js/ddd)), em
+PHP ([`capibr/ddd`](https://github.com/capibr/br/tree/main/packages/php/ddd)) e em Java
+([`capibr-ddd`](https://github.com/capibr/br/tree/main/packages/java/ddd)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/ddd](https://capibr.github.io/bibliotecas/ddd)**
 
@@ -15,7 +16,8 @@ Códigos DDD (Códigos Nacionais) do Brasil para Python, conforme o plano de num
 pip install capibr-ddd
 ```
 
-Python 3.10 ou mais recente. Depende só de [`capibr-core`](../core). O pacote traz tipos (`py.typed`).
+Python 3.10 ou mais recente. Depende só de [`capibr-core`](../core). O pacote traz tipos
+(`py.typed`).
 
 ## Uso
 

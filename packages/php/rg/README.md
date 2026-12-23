@@ -2,9 +2,11 @@
 
 # capibr/rg
 
-Validação, formatação e geração de RG (carteira de identidade) e da Carteira de Identidade
-Nacional (CIN) para PHP. Funciona offline. A mesma API existe em TypeScript, no pacote
-[`@capibr/rg`](https://github.com/capibr/br/tree/main/packages/js/rg).
+Validação, formatação e geração de RG (carteira de identidade) e da Carteira de Identidade Nacional
+(CIN) para PHP. Funciona offline. A mesma API existe em TypeScript
+([`@capibr/rg`](https://github.com/capibr/br/tree/main/packages/js/rg)), em Python
+([`capibr-rg`](https://github.com/capibr/br/tree/main/packages/python/rg)) e em Java
+([`capibr-rg`](https://github.com/capibr/br/tree/main/packages/java/rg)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/rg](https://capibr.github.io/bibliotecas/rg)**
 

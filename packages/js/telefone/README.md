@@ -2,11 +2,13 @@
 
 # @capibr/telefone
 
-Validação, formatação e geração de números de telefone do Brasil para TypeScript e JavaScript,
-pelas regras de numeração da Anatel: fixo, celular, satélite, os números não geográficos
-(0300, 0303, 0500, 0800 e 0900) e os códigos de serviços de utilidade pública e de emergência
-(190, 192, 193 e outros). Funciona offline. A mesma API existe em PHP, no pacote
-[`capibr/telefone`](https://github.com/capibr/br/tree/main/packages/php/telefone).
+Validação, formatação e geração de números de telefone do Brasil para TypeScript e JavaScript, pelas
+regras de numeração da Anatel: fixo, celular, satélite, os números não geográficos (0300, 0303,
+0500, 0800 e 0900) e os códigos de serviços de utilidade pública e de emergência (190, 192, 193 e
+outros). Funciona offline. A mesma API existe em PHP
+([`capibr/telefone`](https://github.com/capibr/br/tree/main/packages/php/telefone)), em Python
+([`capibr-telefone`](https://github.com/capibr/br/tree/main/packages/python/telefone)) e em Java
+([`capibr-telefone`](https://github.com/capibr/br/tree/main/packages/java/telefone)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/telefone](https://capibr.github.io/bibliotecas/telefone)**
 

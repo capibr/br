@@ -2,12 +2,13 @@
 
 # capibr/cep
 
-Validação, formatação e geração de CEP (Código de Endereçamento Postal) para PHP. Funciona
-offline e confere só o formato: um CEP é válido quando sobram exatamente 8 dígitos depois de
-tirar o resto. O CEP não tem dígito verificador, e a faixa (estado, cidade, logradouro) fica com
-a sua aplicação, porque os Correios podem criar faixas novas a qualquer momento. A mesma API
-existe em TypeScript, no pacote
-[`@capibr/cep`](https://github.com/capibr/br/tree/main/packages/js/cep).
+Validação, formatação e geração de CEP (Código de Endereçamento Postal) para PHP. Funciona offline e
+confere só o formato: um CEP é válido quando sobram exatamente 8 dígitos depois de tirar o resto. O
+CEP não tem dígito verificador, e a faixa (estado, cidade, logradouro) fica com a sua aplicação,
+porque os Correios podem criar faixas novas a qualquer momento. A mesma API existe em TypeScript
+([`@capibr/cep`](https://github.com/capibr/br/tree/main/packages/js/cep)), em Python
+([`capibr-cep`](https://github.com/capibr/br/tree/main/packages/python/cep)) e em Java
+([`capibr-cep`](https://github.com/capibr/br/tree/main/packages/java/cep)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/cep](https://capibr.github.io/bibliotecas/cep)**
 
@@ -70,7 +71,8 @@ permissão vence tudo, inclusive o tamanho.
 | `Cep::generate($formatted = false)` | `generate(f)` | Um CEP aleatório de 8 dígitos, para dados de teste                                  |
 | `new Cep($v)`                       | `new Cep(v)`  | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()`  |
 
-Motivos de rejeição (`Capibr\Core\Contracts\ReasonCode`), na ordem em que são verificados (as listas vêm antes do tamanho):
+Motivos de rejeição (`Capibr\Core\Contracts\ReasonCode`), na ordem em que são verificados (as listas
+vêm antes do tamanho):
 
 | `reason`       | Quando                                       |
 | -------------- | -------------------------------------------- |

@@ -5,9 +5,10 @@
 Validação, formatação e geração de placas de veículos para Python, nos dois modelos em uso: o
 Mercosul (`BRA1A23`, três letras, um número, uma letra e dois números) e o antigo, cinza
 (`ABC-1234`, três letras e quatro números). Funciona offline e informa qual dos dois modelos a placa
-usa. A mesma API existe em TypeScript, no pacote
-[`@capibr/placa`](https://github.com/capibr/br/tree/main/packages/js/placa), e em PHP, no pacote
-[`capibr/placa`](https://github.com/capibr/br/tree/main/packages/php/placa).
+usa. A mesma API existe em TypeScript
+([`@capibr/placa`](https://github.com/capibr/br/tree/main/packages/js/placa)), em PHP
+([`capibr/placa`](https://github.com/capibr/br/tree/main/packages/php/placa)) e em Java
+([`capibr-placa`](https://github.com/capibr/br/tree/main/packages/java/placa)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/placa](https://capibr.github.io/bibliotecas/placa)**
 

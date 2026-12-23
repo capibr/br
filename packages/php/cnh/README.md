@@ -3,9 +3,11 @@
 # capibr/cnh
 
 Validação e geração do número de registro da CNH (Carteira Nacional de Habilitação) para PHP.
-Funciona offline: confere o tamanho (11 dígitos), as sequências reservadas (`11111111111`) e os
-dois dígitos verificadores (módulo 11). A mesma API existe em TypeScript, no pacote
-[`@capibr/cnh`](https://github.com/capibr/br/tree/main/packages/js/cnh).
+Funciona offline: confere o tamanho (11 dígitos), as sequências reservadas (`11111111111`) e os dois
+dígitos verificadores (módulo 11). A mesma API existe em TypeScript
+([`@capibr/cnh`](https://github.com/capibr/br/tree/main/packages/js/cnh)), em Python
+([`capibr-cnh`](https://github.com/capibr/br/tree/main/packages/python/cnh)) e em Java
+([`capibr-cnh`](https://github.com/capibr/br/tree/main/packages/java/cnh)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/cnh](https://capibr.github.io/bibliotecas/cnh)**
 
@@ -66,7 +68,8 @@ de permissão vence tudo, inclusive o dígito verificador.
 | `Cnh::generate()`        | `generate()`  | Um número de CNH válido e aleatório, para dados de teste                           |
 | `new Cnh($v)`            | `new Cnh(v)`  | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()` |
 
-Motivos de rejeição (`Capibr\Core\Contracts\ReasonCode`), na ordem em que são verificados (as listas vêm antes do cálculo):
+Motivos de rejeição (`Capibr\Core\Contracts\ReasonCode`), na ordem em que são verificados (as listas
+vêm antes do cálculo):
 
 | `reason`          | Quando                                                   |
 | ----------------- | -------------------------------------------------------- |

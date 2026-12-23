@@ -2,10 +2,12 @@
 
 # capibr/renavam
 
-Validação e geração de RENAVAM (Registro Nacional de Veículos Automotores) para PHP.
-Funciona offline: confere o tamanho (11 dígitos), as sequências reservadas (`11111111111`) e os
-dígito verificador (módulo 11). A mesma API existe em TypeScript, no pacote
-[`@capibr/renavam`](https://github.com/capibr/br/tree/main/packages/js/renavam).
+Validação e geração de RENAVAM (Registro Nacional de Veículos Automotores) para PHP. Funciona
+offline: confere o tamanho (11 dígitos), as sequências reservadas (`11111111111`) e os dígito
+verificador (módulo 11). A mesma API existe em TypeScript
+([`@capibr/renavam`](https://github.com/capibr/br/tree/main/packages/js/renavam)), em Python
+([`capibr-renavam`](https://github.com/capibr/br/tree/main/packages/python/renavam)) e em Java
+([`capibr-renavam`](https://github.com/capibr/br/tree/main/packages/java/renavam)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/renavam](https://capibr.github.io/bibliotecas/renavam)**
 
@@ -66,7 +68,8 @@ de permissão vence tudo, inclusive o dígito verificador.
 | `Renavam::generate($f)`      | `generate(f)`    | Um RENAVAM válido e aleatório, para dados de teste                                 |
 | `new Renavam($v)`            | `new Renavam(v)` | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()` |
 
-Motivos de rejeição (`Capibr\Core\Contracts\ReasonCode`), na ordem em que são verificados (as listas vêm antes do cálculo):
+Motivos de rejeição (`Capibr\Core\Contracts\ReasonCode`), na ordem em que são verificados (as listas
+vêm antes do cálculo):
 
 | `reason`          | Quando                                                   |
 | ----------------- | -------------------------------------------------------- |

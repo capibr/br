@@ -5,8 +5,10 @@
 Validação, formatação e geração de placas de veículos, no padrão Mercosul e no padrão antigo, para
 TypeScript e JavaScript. Funciona offline: confere o tamanho (7 caracteres) e o padrão, Mercosul
 (três letras, um número, uma letra e dois números, como `BRA1A23`) ou antigo (três letras e quatro
-números, como `ABC-1234`), e informa qual dos dois a placa usa. A mesma API existe em PHP, no pacote
-[`capibr/placa`](https://github.com/capibr/br/tree/main/packages/php/placa).
+números, como `ABC-1234`), e informa qual dos dois a placa usa. A mesma API existe em PHP
+([`capibr/placa`](https://github.com/capibr/br/tree/main/packages/php/placa)), em Python
+([`capibr-placa`](https://github.com/capibr/br/tree/main/packages/python/placa)) e em Java
+([`capibr-placa`](https://github.com/capibr/br/tree/main/packages/java/placa)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/placa](https://capibr.github.io/bibliotecas/placa)**
 

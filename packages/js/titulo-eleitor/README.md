@@ -5,9 +5,12 @@
 Validação e geração de título de eleitor (número de inscrição eleitoral) para TypeScript e
 JavaScript. Funciona offline: confere o tamanho, as sequências reservadas (`1111 1111 1111`), o
 código da UF (de 01 a 28) e os dois dígitos verificadores (módulo 11), o primeiro sobre o número
-sequencial e o segundo sobre o código da UF seguido do primeiro dígito. A mesma API existe em
-PHP, no pacote
-[`capibr/titulo-eleitor`](https://github.com/capibr/br/tree/main/packages/php/titulo-eleitor).
+sequencial e o segundo sobre o código da UF seguido do primeiro dígito. A mesma API existe em PHP
+([`capibr/titulo-eleitor`](https://github.com/capibr/br/tree/main/packages/php/titulo-eleitor)), em
+Python
+([`capibr-titulo-eleitor`](https://github.com/capibr/br/tree/main/packages/python/titulo-eleitor)) e
+em Java
+([`capibr-titulo-eleitor`](https://github.com/capibr/br/tree/main/packages/java/titulo-eleitor)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/titulo-eleitor](https://capibr.github.io/bibliotecas/titulo-eleitor)**
 

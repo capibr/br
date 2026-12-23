@@ -7,6 +7,8 @@ brasileiros, lê boletos, Pix copia e cola e chaves de NF-e, lista feriados, som
 úteis, escreve números por extenso e diz a UF de um DDD ou o tipo de um telefone. Funciona
 offline e não depende de nada além dos próprios pacotes Capibr.
 
+**Documentação: [capibr.github.io](https://capibr.github.io)**
+
 ## Instalação
 
 ```sh

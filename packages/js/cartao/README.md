@@ -3,11 +3,12 @@
 # @capibr/cartao
 
 Validação, formatação e geração de número de cartão de pagamento para TypeScript e JavaScript.
-Funciona offline: confere o tamanho (8 a 19 dígitos, como na ISO/IEC 7812) e o dígito
-verificador pelo algoritmo de Luhn, e tenta identificar a bandeira pelo BIN (Visa, Mastercard,
-American Express, Elo e Hipercard). Não diz se o cartão existe, está ativo ou tem limite. A
-mesma API existe em PHP, no pacote
-[`capibr/cartao`](https://github.com/capibr/br/tree/main/packages/php/cartao).
+Funciona offline: confere o tamanho (8 a 19 dígitos, como na ISO/IEC 7812) e o dígito verificador
+pelo algoritmo de Luhn, e tenta identificar a bandeira pelo BIN (Visa, Mastercard, American Express,
+Elo e Hipercard). Não diz se o cartão existe, está ativo ou tem limite. A mesma API existe em PHP
+([`capibr/cartao`](https://github.com/capibr/br/tree/main/packages/php/cartao)), em Python
+([`capibr-cartao`](https://github.com/capibr/br/tree/main/packages/python/cartao)) e em Java
+([`capibr-cartao`](https://github.com/capibr/br/tree/main/packages/java/cartao)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/cartao](https://capibr.github.io/bibliotecas/cartao)**
 

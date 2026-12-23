@@ -3,10 +3,12 @@
 # capibr/pis
 
 Validação, formatação e geração de PIS/PASEP (Programa de Integração Social) para PHP. O mesmo
-número serve de NIT e NIS, então o pacote valida todos eles. Funciona offline: confere o
-tamanho, as sequências reservadas (`111.11111.11-1`) e o dígito verificador (módulo 11 com
-pesos 3, 2, 9, 8, 7, 6, 5, 4, 3 e 2). A mesma API existe em TypeScript, no pacote
-[`@capibr/pis`](https://github.com/capibr/br/tree/main/packages/js/pis).
+número serve de NIT e NIS, então o pacote valida todos eles. Funciona offline: confere o tamanho, as
+sequências reservadas (`111.11111.11-1`) e o dígito verificador (módulo 11 com pesos 3, 2, 9, 8, 7,
+6, 5, 4, 3 e 2). A mesma API existe em TypeScript
+([`@capibr/pis`](https://github.com/capibr/br/tree/main/packages/js/pis)), em Python
+([`capibr-pis`](https://github.com/capibr/br/tree/main/packages/python/pis)) e em Java
+([`capibr-pis`](https://github.com/capibr/br/tree/main/packages/java/pis)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/pis](https://capibr.github.io/bibliotecas/pis)**
 
@@ -68,7 +70,8 @@ de permissão vence tudo, inclusive o dígito verificador.
 | `Pis::generate($formatted = false)` | `generate(f)` | Um PIS válido e aleatório, para dados de teste                                           |
 | `new Pis($v)`                       | `new Pis(v)`  | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()`       |
 
-Motivos de rejeição (`Capibr\Core\Contracts\ReasonCode`), na ordem em que são verificados (as listas vêm antes do cálculo):
+Motivos de rejeição (`Capibr\Core\Contracts\ReasonCode`), na ordem em que são verificados (as listas
+vêm antes do cálculo):
 
 | `reason`          | Quando                                                         |
 | ----------------- | -------------------------------------------------------------- |

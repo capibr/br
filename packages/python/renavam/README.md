@@ -4,9 +4,10 @@
 
 Validação e geração de RENAVAM (Registro Nacional de Veículos Automotores) para Python. Funciona
 offline: confere o tamanho (11 dígitos), as sequências reservadas (`11111111111`) e o dígito
-verificador (módulo 11). A mesma API existe em TypeScript, no pacote
-[`@capibr/renavam`](https://github.com/capibr/br/tree/main/packages/js/renavam), e em PHP, no pacote
-[`capibr/renavam`](https://github.com/capibr/br/tree/main/packages/php/renavam).
+verificador (módulo 11). A mesma API existe em TypeScript
+([`@capibr/renavam`](https://github.com/capibr/br/tree/main/packages/js/renavam)), em PHP
+([`capibr/renavam`](https://github.com/capibr/br/tree/main/packages/php/renavam)) e em Java
+([`capibr-renavam`](https://github.com/capibr/br/tree/main/packages/java/renavam)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/renavam](https://capibr.github.io/bibliotecas/renavam)**
 

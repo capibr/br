@@ -4,10 +4,11 @@
 
 Validação, formatação, leitura e geração da chave de acesso de 44 posições da NF-e, NFC-e, CT-e,
 CT-e OS, MDF-e, BP-e, GTV-e, NF3e, NFCom, NFAg, NFGas e DC-e para Python. Confere o tamanho, os
-caracteres (letras só no CNPJ alfanumérico), a UF, o mês, o modelo, o dígito verificador e o CNPJ
-ou CPF do emitente, e lê cada campo da chave. A mesma API existe em TypeScript, no pacote
-[`@capibr/chave-nfe`](https://github.com/capibr/br/tree/main/packages/js/chave-nfe), e em PHP, no pacote
-[`capibr/chave-nfe`](https://github.com/capibr/br/tree/main/packages/php/chave-nfe).
+caracteres (letras só no CNPJ alfanumérico), a UF, o mês, o modelo, o dígito verificador e o CNPJ ou
+CPF do emitente, e lê cada campo da chave. A mesma API existe em TypeScript
+([`@capibr/chave-nfe`](https://github.com/capibr/br/tree/main/packages/js/chave-nfe)), em PHP
+([`capibr/chave-nfe`](https://github.com/capibr/br/tree/main/packages/php/chave-nfe)) e em Java
+([`capibr-chave-nfe`](https://github.com/capibr/br/tree/main/packages/java/chave-nfe)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/chave-nfe](https://capibr.github.io/bibliotecas/chave-nfe)**
 
@@ -17,7 +18,8 @@ ou CPF do emitente, e lê cada campo da chave. A mesma API existe em TypeScript,
 pip install capibr-chave-nfe
 ```
 
-Python 3.10 ou mais recente. Depende de [`capibr-core`](../core), [`capibr-cpf`](../cpf) e [`capibr-cnpj`](../cnpj). O pacote traz tipos (`py.typed`).
+Python 3.10 ou mais recente. Depende de [`capibr-core`](../core), [`capibr-cpf`](../cpf) e
+[`capibr-cnpj`](../cnpj). O pacote traz tipos (`py.typed`).
 
 ## Uso
 

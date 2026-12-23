@@ -5,9 +5,11 @@
 Validação, formatação, leitura e geração da **chave de acesso** de 44 posições dos documentos
 fiscais eletrônicos para PHP: NF-e, NFC-e, CT-e, CT-e OS, MDF-e, BP-e, GTV-e, NF3e, NFCom, NFAg,
 NFGas e DC-e. Funciona offline: confere o tamanho, os caracteres (com o **CNPJ alfanumérico** do
-emitente), a UF, o mês, o modelo, o dígito verificador (módulo 11) e o CNPJ ou o CPF do emitente,
-e devolve cada campo da chave já separado. A mesma API existe em TypeScript, no pacote
-[`@capibr/chave-nfe`](https://github.com/capibr/br/tree/main/packages/js/chave-nfe).
+emitente), a UF, o mês, o modelo, o dígito verificador (módulo 11) e o CNPJ ou o CPF do emitente, e
+devolve cada campo da chave já separado. A mesma API existe em TypeScript
+([`@capibr/chave-nfe`](https://github.com/capibr/br/tree/main/packages/js/chave-nfe)), em Python
+([`capibr-chave-nfe`](https://github.com/capibr/br/tree/main/packages/python/chave-nfe)) e em Java
+([`capibr-chave-nfe`](https://github.com/capibr/br/tree/main/packages/java/chave-nfe)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/chave-nfe](https://capibr.github.io/bibliotecas/chave-nfe)**
 
@@ -149,10 +151,11 @@ jeito, para que as duas linguagens deem o mesmo motivo.
 | `type`           | O modelo, como `nfe` (veja a tabela acima)  |
 | `isAlphanumeric` | `true` quando o CNPJ do emitente tem letras |
 
-`parseValue()` devolve um `ChaveNfeInfo` com `uf`, `ufCode`, `year` (2000 mais os dois dígitos do ano), `month`, `issuer` (o
-CNPJ de 14 caracteres ou o CPF de 11 dígitos), `issuerType` (`cnpj` ou `cpf`), `model`,
-`modelName`, `modelType`, `series`, `number`, `emissionType` (`tpEmis`), `site` (`nSiteAutoriz`,
-ou `null`), `issuerKind` (`tpEmit` da DC-e, ou `null`), `numericCode` e `checkDigit`.
+`parseValue()` devolve um `ChaveNfeInfo` com `uf`, `ufCode`, `year` (2000 mais os dois dígitos do
+ano), `month`, `issuer` (o CNPJ de 14 caracteres ou o CPF de 11 dígitos), `issuerType` (`cnpj` ou
+`cpf`), `model`, `modelName`, `modelType`, `series`, `number`, `emissionType` (`tpEmis`), `site`
+(`nSiteAutoriz`, ou `null`), `issuerKind` (`tpEmit` da DC-e, ou `null`), `numericCode` e
+`checkDigit`.
 
 `generate()` serve para dados de teste: as chaves passam na validação, mas são aleatórias (sem
 fonte criptográfica) e não correspondem a documento nenhum.

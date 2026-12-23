@@ -3,9 +3,10 @@
 # capibr-rg
 
 Validação, formatação e geração de RG (carteira de identidade) e da Carteira de Identidade Nacional
-(CIN), que usa o número do CPF, para Python. A mesma API existe em TypeScript, no pacote
-[`@capibr/rg`](https://github.com/capibr/br/tree/main/packages/js/rg), e em PHP, no pacote
-[`capibr/rg`](https://github.com/capibr/br/tree/main/packages/php/rg).
+(CIN), que usa o número do CPF, para Python. A mesma API existe em TypeScript
+([`@capibr/rg`](https://github.com/capibr/br/tree/main/packages/js/rg)), em PHP
+([`capibr/rg`](https://github.com/capibr/br/tree/main/packages/php/rg)) e em Java
+([`capibr-rg`](https://github.com/capibr/br/tree/main/packages/java/rg)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/rg](https://capibr.github.io/bibliotecas/rg)**
 
@@ -15,7 +16,8 @@ Validação, formatação e geração de RG (carteira de identidade) e da Cartei
 pip install capibr-rg
 ```
 
-Python 3.10 ou mais recente. Depende de [`capibr-core`](../core) e [`capibr-cpf`](../cpf). O pacote traz tipos (`py.typed`).
+Python 3.10 ou mais recente. Depende de [`capibr-core`](../core) e [`capibr-cpf`](../cpf). O pacote
+traz tipos (`py.typed`).
 
 ## Uso
 

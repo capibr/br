@@ -2,10 +2,11 @@
 
 # capibr-feriados
 
-Feriados nacionais e estaduais do Brasil e pontos facultativos federais para Python, de 1950 a
-9999, com a base legal de cada um. Funciona offline, sem dependências. A mesma API existe em TypeScript, no pacote
-[`@capibr/feriados`](https://github.com/capibr/br/tree/main/packages/js/feriados), e em PHP, no pacote
-[`capibr/feriados`](https://github.com/capibr/br/tree/main/packages/php/feriados).
+Feriados nacionais e estaduais do Brasil e pontos facultativos federais para Python, de 1950 a 9999,
+com a base legal de cada um. Funciona offline, sem dependências. A mesma API existe em TypeScript
+([`@capibr/feriados`](https://github.com/capibr/br/tree/main/packages/js/feriados)), em PHP
+([`capibr/feriados`](https://github.com/capibr/br/tree/main/packages/php/feriados)) e em Java
+([`capibr-feriados`](https://github.com/capibr/br/tree/main/packages/java/feriados)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/feriados](https://capibr.github.io/bibliotecas/feriados)**
 

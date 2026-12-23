@@ -4,8 +4,10 @@
 
 Dias úteis no Brasil para TypeScript e JavaScript: confere se um dia é útil, soma e subtrai dias
 úteis e conta os dias úteis entre duas datas, com os feriados nacionais, os do estado e, se você
-quiser, os pontos facultativos federais. A mesma API existe em PHP, no pacote
-[`capibr/dias-uteis`](https://github.com/capibr/br/tree/main/packages/php/dias-uteis).
+quiser, os pontos facultativos federais. A mesma API existe em PHP
+([`capibr/dias-uteis`](https://github.com/capibr/br/tree/main/packages/php/dias-uteis)), em Python
+([`capibr-dias-uteis`](https://github.com/capibr/br/tree/main/packages/python/dias-uteis)) e em Java
+([`capibr-dias-uteis`](https://github.com/capibr/br/tree/main/packages/java/dias-uteis)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/dias-uteis](https://capibr.github.io/bibliotecas/dias-uteis)**
 

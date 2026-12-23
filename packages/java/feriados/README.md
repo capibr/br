@@ -77,8 +77,9 @@ estão iguais.
 
 ## Datas são datas de calendário
 
-Todas as datas são do calendário gregoriano, sem hora e sem fuso horário: `'2026-04-21'` é o dia
-21 de abril de 2026 em qualquer lugar. As contas usam `LocalDate`, sem fuso, então o fuso da máquina nunca muda o dia.
+Todas as datas são do calendário gregoriano, sem hora e sem fuso horário: `'2026-04-21'` é o dia 21
+de abril de 2026 em qualquer lugar. As contas usam `LocalDate`, sem fuso, então o fuso da máquina
+nunca muda o dia.
 
 ## O que entra
 

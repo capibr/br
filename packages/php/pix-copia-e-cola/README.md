@@ -7,8 +7,12 @@ Code do Pix) que a pessoa cola no aplicativo do banco. Funciona offline: confere
 campos (ID, tamanho e valor), os campos obrigatórios, o campo do Pix (`br.gov.bcb.pix` com chave ou
 URL), o tamanho e o conteúdo de cada campo conhecido, a chave Pix (pelo [`capibr/pix`](../pix)) e o
 CRC16, e devolve os campos já separados. Também monta um BR Code estático a partir da chave, do
-nome, da cidade, do valor e do txid. A mesma API existe em TypeScript, no pacote
-[`@capibr/pix-copia-e-cola`](https://github.com/capibr/br/tree/main/packages/js/pix-copia-e-cola).
+nome, da cidade, do valor e do txid. A mesma API existe em TypeScript
+([`@capibr/pix-copia-e-cola`](https://github.com/capibr/br/tree/main/packages/js/pix-copia-e-cola)),
+em Python
+([`capibr-pix-copia-e-cola`](https://github.com/capibr/br/tree/main/packages/python/pix-copia-e-cola))
+e em Java
+([`capibr-pix-copia-e-cola`](https://github.com/capibr/br/tree/main/packages/java/pix-copia-e-cola)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/pix-copia-e-cola](https://capibr.github.io/bibliotecas/pix-copia-e-cola)**
 
@@ -151,11 +155,11 @@ Motivos de rejeição, na ordem em que são verificados (as listas vêm antes):
 | `type`    | `static` (com chave) ou `dynamic` (com URL)                                     |
 | `keyType` | O tipo da chave (`cpf`, `cnpj`, `email`, `phone` ou `evp`), ou `null` sem chave |
 
-`parseValue()` devolve um `PixCopiaEColaInfo` com `type`, `pointOfInitiationMethod` (`01`), `key` e `keyType` (`26-01`), `url`
-(`26-25`), `infoAdicional` (`26-02`), `fss` (`26-03`), `merchantCategoryCode` (`52`),
-`transactionCurrency` (`53`), `amount` (`54`, como escrito no código), `countryCode` (`58`),
-`merchantName` (`59`), `merchantCity` (`60`), `postalCode` (`61`), `txid` (`62-05`, `null` quando
-falta ou é `***`) e `crc` (`63`). Um campo ausente vem `null`.
+`parseValue()` devolve um `PixCopiaEColaInfo` com `type`, `pointOfInitiationMethod` (`01`), `key` e
+`keyType` (`26-01`), `url` (`26-25`), `infoAdicional` (`26-02`), `fss` (`26-03`),
+`merchantCategoryCode` (`52`), `transactionCurrency` (`53`), `amount` (`54`, como escrito no
+código), `countryCode` (`58`), `merchantName` (`59`), `merchantCity` (`60`), `postalCode` (`61`),
+`txid` (`62-05`, `null` quando falta ou é `***`) e `crc` (`63`). Um campo ausente vem `null`.
 
 `generate()` serve para dados de teste: a chave é gerada pelo `capibr/pix` e não está no DICT, e o
 recebedor é fictício.

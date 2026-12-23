@@ -2,11 +2,13 @@
 
 # @capibr/pix
 
-Validação e geração de chaves PIX para TypeScript e JavaScript: CPF, CNPJ, e-mail, telefone e
-chave aleatória (EVP). Funciona offline: descobre o tipo da chave pelo formato, confere o dígito
-verificador das chaves CPF e CNPJ e devolve o tipo em `meta.keyType`. Não consulta o DICT do
-Banco Central, então não diz se a chave está cadastrada. A mesma API existe em PHP, no pacote
-[`capibr/pix`](https://github.com/capibr/br/tree/main/packages/php/pix).
+Validação e geração de chaves PIX para TypeScript e JavaScript: CPF, CNPJ, e-mail, telefone e chave
+aleatória (EVP). Funciona offline: descobre o tipo da chave pelo formato, confere o dígito
+verificador das chaves CPF e CNPJ e devolve o tipo em `meta.keyType`. Não consulta o DICT do Banco
+Central, então não diz se a chave está cadastrada. A mesma API existe em PHP
+([`capibr/pix`](https://github.com/capibr/br/tree/main/packages/php/pix)), em Python
+([`capibr-pix`](https://github.com/capibr/br/tree/main/packages/python/pix)) e em Java
+([`capibr-pix`](https://github.com/capibr/br/tree/main/packages/java/pix)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/pix](https://capibr.github.io/bibliotecas/pix)**
 

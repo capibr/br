@@ -9,7 +9,7 @@ dependência. A mesma base existe em TypeScript
 ([`capibr/core`](https://github.com/capibr/br/tree/main/packages/php/core)) e em Python
 ([`capibr-core`](https://github.com/capibr/br/tree/main/packages/python/core)).
 
-**Documentação: [capibr.github.io](https://capibr.github.io)**
+**Documentação completa: [capibr.github.io/bibliotecas/core](https://capibr.github.io/bibliotecas/core)**
 
 ## Instalação
 

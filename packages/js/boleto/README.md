@@ -4,11 +4,13 @@
 
 Validação, conversão, leitura e geração de boletos para TypeScript e JavaScript: o **boleto
 bancário** (cobrança, código de barras de 44 dígitos e linha digitável de 47) e o **boleto de
-arrecadação** (contas de consumo, tributos e convênios, código de barras de 44 dígitos começando
-com 8 e linha digitável de 48). Funciona offline: confere o tamanho, os dígitos verificadores de
-cada campo e o dígito verificador geral, converte a linha digitável em código de barras e vice-versa
-e informa banco, vencimento, valor e segmento. A mesma API existe em PHP, no pacote
-[`capibr/boleto`](https://github.com/capibr/br/tree/main/packages/php/boleto).
+arrecadação** (contas de consumo, tributos e convênios, código de barras de 44 dígitos começando com
+8 e linha digitável de 48). Funciona offline: confere o tamanho, os dígitos verificadores de cada
+campo e o dígito verificador geral, converte a linha digitável em código de barras e vice-versa e
+informa banco, vencimento, valor e segmento. A mesma API existe em PHP
+([`capibr/boleto`](https://github.com/capibr/br/tree/main/packages/php/boleto)), em Python
+([`capibr-boleto`](https://github.com/capibr/br/tree/main/packages/python/boleto)) e em Java
+([`capibr-boleto`](https://github.com/capibr/br/tree/main/packages/java/boleto)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/boleto](https://capibr.github.io/bibliotecas/boleto)**
 

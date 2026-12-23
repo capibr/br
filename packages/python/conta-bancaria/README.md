@@ -2,12 +2,14 @@
 
 # capibr-conta-bancaria
 
-Validação, formatação e geração de agência e conta corrente com dígito verificador para Python,
-dos bancos que publicam a própria regra: Banco do Brasil (001), Santander (033), Bradesco (237) e
-Itaú (341). Um banco cuja regra o pacote não implementa é `unsupported_bank`, nunca válido.
-A mesma API existe em TypeScript, no pacote
-[`@capibr/conta-bancaria`](https://github.com/capibr/br/tree/main/packages/js/conta-bancaria), e em PHP, no pacote
-[`capibr/conta-bancaria`](https://github.com/capibr/br/tree/main/packages/php/conta-bancaria).
+Validação, formatação e geração de agência e conta corrente com dígito verificador para Python, dos
+bancos que publicam a própria regra: Banco do Brasil (001), Santander (033), Bradesco (237) e Itaú
+(341). Um banco cuja regra o pacote não implementa é `unsupported_bank`, nunca válido. A mesma API
+existe em TypeScript
+([`@capibr/conta-bancaria`](https://github.com/capibr/br/tree/main/packages/js/conta-bancaria)), em
+PHP ([`capibr/conta-bancaria`](https://github.com/capibr/br/tree/main/packages/php/conta-bancaria))
+e em Java
+([`capibr-conta-bancaria`](https://github.com/capibr/br/tree/main/packages/java/conta-bancaria)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/conta-bancaria](https://capibr.github.io/bibliotecas/conta-bancaria)**
 
@@ -17,7 +19,8 @@ A mesma API existe em TypeScript, no pacote
 pip install capibr-conta-bancaria
 ```
 
-Python 3.10 ou mais recente. Depende só de [`capibr-core`](../core). O pacote traz tipos (`py.typed`).
+Python 3.10 ou mais recente. Depende só de [`capibr-core`](../core). O pacote traz tipos
+(`py.typed`).
 
 ## Uso
 

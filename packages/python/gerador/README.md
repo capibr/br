@@ -4,11 +4,16 @@
 
 Gerador de dados de teste coerentes do Brasil para Python: pessoa, empresa, veículo e cartão, com
 documentos válidos, UF consistente e geração determinística por semente. A mesma semente dá os
-mesmos dados em Python, TypeScript e PHP. A mesma API existe em TypeScript, no pacote
-[`@capibr/gerador`](https://github.com/capibr/br/tree/main/packages/js/gerador), e em PHP, no pacote
-[`capibr/gerador`](https://github.com/capibr/br/tree/main/packages/php/gerador).
+mesmos dados em Python, TypeScript, PHP e Java. A mesma API existe em TypeScript
+([`@capibr/gerador`](https://github.com/capibr/br/tree/main/packages/js/gerador)), em PHP
+([`capibr/gerador`](https://github.com/capibr/br/tree/main/packages/php/gerador)) e em Java
+([`capibr-gerador`](https://github.com/capibr/br/tree/main/packages/java/gerador)).
 
 **Documentação completa: [capibr.github.io/bibliotecas/gerador](https://capibr.github.io/bibliotecas/gerador)**
+
+> Os dados são fictícios e servem só para testes, exemplos e desenvolvimento. Um número gerado
+> pode coincidir com o de uma pessoa ou empresa real: não use os dados para se passar por
+> ninguém nem em cadastros reais.
 
 ## Instalação
 
@@ -16,7 +21,9 @@ mesmos dados em Python, TypeScript e PHP. A mesma API existe em TypeScript, no p
 pip install capibr-gerador
 ```
 
-Python 3.10 ou mais recente. Depende de [`capibr-core`](../core) e dos pacotes de documentos (`capibr-cpf`, `capibr-cnpj`, `capibr-ie`, `capibr-telefone` e os demais). O pacote traz tipos (`py.typed`).
+Python 3.10 ou mais recente. Depende de [`capibr-core`](../core) e dos pacotes de documentos
+(`capibr-cpf`, `capibr-cnpj`, `capibr-ie`, `capibr-telefone` e os demais). O pacote traz tipos
+(`py.typed`).
 
 ## Uso
 
