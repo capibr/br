@@ -1,4 +1,4 @@
-"""Parity: spec/pix-copia-e-cola.json, read by every language. Change cases only in that JSON."""
+"""Paridade: spec/pix-copia-e-cola.json, lido por toda linguagem. Casos mudados só nesse JSON."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from capibr import pix_copia_e_cola
 
 
 def find_spec(start: Path, file: str) -> Path:
-    """Walks up from ``start`` to the nearest ``spec/<file>`` (works from ``mutants/`` too)."""
+    """Sobe a partir de ``start`` até o ``spec/<file>`` mais próximo (funciona em ``mutants/``)."""
     for directory in (start, *start.parents):
         candidate = directory / "spec" / file
         if candidate.is_file():
@@ -32,7 +32,7 @@ NULL_META = dict.fromkeys(
 
 
 def snake(name: str) -> str:
-    """The snake_case keyword of a camelCase option (``merchantName`` is ``merchant_name``)."""
+    """O argumento em snake_case de uma opção camelCase (``merchantName`` é ``merchant_name``)."""
     return re.sub("[A-Z]", lambda m: f"_{m.group().lower()}", name)
 
 
@@ -61,7 +61,7 @@ def test_case(case: dict[str, Any]) -> None:
     if not case["valid"]:
         assert result.meta is None
     elif "meta" in case:
-        # A field the spec leaves out is expected to be None.
+        # Um campo que o spec omite deve ser None.
         expected = None if case["meta"] is None else {**NULL_META, **case["meta"]}
         assert (None if result.meta is None else result.meta.to_dict()) == expected
     if "details" in case:
