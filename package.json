@@ -29,6 +29,7 @@
         "packages/js/rg",
         "packages/js/conta-bancaria",
         "packages/js/gerador",
+        "packages/js/faker",
         "packages/js/cli"
     ],
     "scripts": {

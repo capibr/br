@@ -59,6 +59,7 @@ updates:
           - /packages/php/rg
           - /packages/php/conta-bancaria
           - /packages/php/gerador
+          - /packages/php/faker-provider
       schedule:
           interval: weekly
           day: monday

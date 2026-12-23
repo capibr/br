@@ -58,6 +58,7 @@ jobs:
             rg_released: ${{ steps.release.outputs['packages/js/rg--release_created'] }}
             conta_bancaria_released: ${{ steps.release.outputs['packages/js/conta-bancaria--release_created'] }}
             gerador_released: ${{ steps.release.outputs['packages/js/gerador--release_created'] }}
+            faker_released: ${{ steps.release.outputs['packages/js/faker--release_created'] }}
             cli_released: ${{ steps.release.outputs['packages/js/cli--release_created'] }}
             py_core_released: ${{ steps.release.outputs['packages/python/core--release_created'] }}
             py_cpf_released: ${{ steps.release.outputs['packages/python/cpf--release_created'] }}
@@ -123,6 +124,7 @@ jobs:
             needs.release-please.outputs.rg_released == 'true' ||
             needs.release-please.outputs.conta_bancaria_released == 'true' ||
             needs.release-please.outputs.gerador_released == 'true' ||
+            needs.release-please.outputs.faker_released == 'true' ||
             needs.release-please.outputs.cli_released == 'true'
         runs-on: ubuntu-latest
         permissions:
@@ -161,8 +163,9 @@ jobs:
             # Dependencies first: a release may depend on a version released in the same run
             # (every document on core except feriados, dias-uteis and extenso; pix and chave-nfe
             # also on cpf and cnpj, rg on cpf, pix-copia-e-cola on pix, dias-uteis on feriados and
-            # telefone on ddd; gerador on core and fifteen document packages; cli on every JS
-            # package, gerador included, so it goes last).
+            # telefone on ddd; gerador on core and fifteen document packages; faker on core, gerador
+            # and fifteen document packages; cli on core, gerador and every other JS package but
+            # faker, so it goes last).
             - name: Publish @capibr/core
               if: needs.release-please.outputs.core_released == 'true'
               working-directory: packages/js/core
@@ -286,6 +289,11 @@ jobs:
             - name: Publish @capibr/gerador
               if: needs.release-please.outputs.gerador_released == 'true'
               working-directory: packages/js/gerador
+              run: npm publish --access public --provenance
+
+            - name: Publish @capibr/faker
+              if: needs.release-please.outputs.faker_released == 'true'
+              working-directory: packages/js/faker
               run: npm publish --access public --provenance
 
             - name: Publish @capibr/cli

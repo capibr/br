@@ -1,0 +1,123 @@
+{
+    "$schema": "./schema/faker.schema.json",
+    "document": "faker",
+    "description": "The methods the Faker integrations add (@capibr/faker for @faker-js/faker, capibr/faker-provider for fakerphp/faker), each with calls whose every output, over many seeds, must pass its own Capibr validator in both languages. The options are named the same in both: TypeScript options object, PHP named arguments.",
+    "seeds": 200,
+    "methods": [
+        {
+            "name": "cpf",
+            "calls": [{}, { "formatted": true }]
+        },
+        {
+            "name": "cnpj",
+            "calls": [
+                {},
+                { "formatted": true },
+                { "alphanumeric": true },
+                { "formatted": true, "alphanumeric": true }
+            ]
+        },
+        {
+            "name": "ie",
+            "calls": [{}, { "uf": "SP" }, { "uf": "mt" }, { "uf": "BA" }]
+        },
+        {
+            "name": "cnh",
+            "calls": [{}]
+        },
+        {
+            "name": "renavam",
+            "calls": [{}]
+        },
+        {
+            "name": "placa",
+            "calls": [
+                {},
+                { "formatted": true },
+                { "old": true },
+                { "formatted": true, "old": true }
+            ]
+        },
+        {
+            "name": "pis",
+            "calls": [{}, { "formatted": true }]
+        },
+        {
+            "name": "cns",
+            "calls": [{}, { "formatted": true }]
+        },
+        {
+            "name": "tituloEleitor",
+            "calls": [{}]
+        },
+        {
+            "name": "cep",
+            "calls": [{}, { "formatted": true }]
+        },
+        {
+            "name": "telefone",
+            "calls": [
+                {},
+                { "formatted": true },
+                { "type": "landline", "ddd": "65" },
+                { "type": "mobile", "ddd": "11", "formatted": true },
+                { "type": "toll_free" },
+                { "type": "emergency" }
+            ]
+        },
+        {
+            "name": "boleto",
+            "calls": [{}, { "formatted": true }, { "type": "arrecadacao" }]
+        },
+        {
+            "name": "pixKey",
+            "calls": [
+                {},
+                { "type": "cpf" },
+                { "type": "cnpj" },
+                { "type": "email" },
+                { "type": "phone" },
+                { "type": "evp" }
+            ]
+        },
+        {
+            "name": "chaveNfe",
+            "calls": [
+                {},
+                { "formatted": true },
+                { "model": "65" },
+                { "model": "57", "alphanumeric": true }
+            ]
+        },
+        {
+            "name": "contaBancaria",
+            "calls": [
+                {},
+                { "formatted": true },
+                { "bank": "341" },
+                { "bank": "1", "formatted": true }
+            ]
+        },
+        {
+            "name": "pessoa",
+            "calls": [
+                {},
+                {
+                    "uf": "MT",
+                    "pix": "email",
+                    "formatted": true,
+                    "referenceDate": "2026-12-23"
+                },
+                { "sex": "F", "minAge": 30, "maxAge": 40, "pix": "phone" }
+            ]
+        },
+        {
+            "name": "empresa",
+            "calls": [{}, { "uf": "SP", "formatted": true }, { "alphanumeric": true }]
+        },
+        {
+            "name": "veiculo",
+            "calls": [{}, { "oldPlate": true, "formatted": true }]
+        }
+    ]
+}

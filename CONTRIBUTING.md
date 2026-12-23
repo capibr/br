@@ -61,6 +61,7 @@ npm run build          # compila na ordem do package.json, a começar pelo core
 (cd packages/php/rg && composer install)
 (cd packages/php/conta-bancaria && composer install)
 (cd packages/php/gerador && composer install)
+(cd packages/php/faker-provider && composer install)
 
 # Python: um ambiente virtual; os pacotes irmãos vêm deste repositório, o core primeiro
 python -m venv .venv && . .venv/bin/activate
@@ -106,6 +107,7 @@ packages/
   js/rg                 @capibr/rg                RG e CIN em TypeScript
   js/conta-bancaria     @capibr/conta-bancaria    agência e conta com dígito em TypeScript
   js/gerador            @capibr/gerador           dados de teste coerentes em TypeScript
+  js/faker              @capibr/faker             plugin do Faker (@faker-js/faker) em TypeScript
   js/cli                @capibr/cli               a linha de comando capibr, sobre os pacotes JavaScript
   php/core              capibr/core               base comum em PHP
   php/cpf               capibr/cpf                CPF em PHP
@@ -132,6 +134,7 @@ packages/
   php/rg                capibr/rg                 RG e CIN em PHP
   php/conta-bancaria    capibr/conta-bancaria     agência e conta com dígito em PHP
   php/gerador           capibr/gerador            dados de teste coerentes em PHP
+  php/faker-provider    capibr/faker-provider     provider do Faker (fakerphp/faker) em PHP
   python/core           capibr-core               base comum em Python (capibr.core)
   python/cpf            capibr-cpf                CPF em Python (capibr.cpf)
   python/cnpj           capibr-cnpj               CNPJ (numérico e alfanumérico) em Python (capibr.cnpj)
@@ -183,6 +186,7 @@ spec/
   rg.json                                         casos do RG e da CIN
   conta-bancaria.json                             casos de agência e conta
   gerador.json                                    listas, sequência da semente e saídas do gerador
+  faker.json                                      métodos das integrações com o Faker e chamadas a conferir
   schema/                                         formato dos arquivos da spec (document.schema.json e
                                                   um <pacote>.schema.json para os pacotes acima que
                                                   respondem mais do que validate()) e a lista de motivos
@@ -245,10 +249,14 @@ e o Infection.
    `pix-copia-e-cola` do `pix`, o `telefone` do `ddd` e o `rg` do `cpf`; o `gerador`, que monta
    os registros com os documentos dos outros pacotes, depende de todos os que gera (`cartao`,
    `cep`, `cnh`, `cnpj`, `cns`, `cpf`, `ddd`, `ie`, `pis`, `pix`, `placa`, `renavam`, `rg`,
-   `telefone` e `titulo-eleitor`); o `dias-uteis` depende só do `feriados`, e o `feriados` e o
+   `telefone` e `titulo-eleitor`); o `faker` depende do `gerador` e dos pacotes cujos documentos
+   gera (`boleto`, `cep`, `chave-nfe`, `cnh`, `cnpj`, `cns`, `conta-bancaria`, `cpf`, `ie`, `pis`,
+   `pix`, `placa`, `renavam`, `telefone` e `titulo-eleitor`), e o próprio Faker não é dependência
+   dele (no npm, `@faker-js/faker` vai em `peerDependencies`; no Composer, `fakerphp/faker` vai em
+   `require-dev` e `suggest`); o `dias-uteis` depende só do `feriados`, e o `feriados` e o
    `extenso` não dependem de nenhum pacote. A `cli` (só em JavaScript) é a linha de comando sobre
-   os outros pacotes e depende de todos os pacotes JavaScript, o `gerador` incluído, então vem
-   por último na lista `workspaces` e na publicação. Ferramentas
+   os outros pacotes e depende de todos os pacotes JavaScript menos o `faker`, o `gerador`
+   incluído, então vem por último na lista `workspaces` e na publicação. Ferramentas
    ficam em `devDependencies` e `require-dev`. Em Python, o pacote depende de
    `capibr-core>=0.1.0,<0.2` (mais os mesmos irmãos de cima, como o `capibr-pix` de
    `capibr-cpf` e `capibr-cnpj`) e as ferramentas ficam em `[dependency-groups]` no
@@ -320,7 +328,7 @@ Para economizar minutos do GitHub Actions, o CI roda só o que uma mudança pode
   com um escopo da lista em `commitlint.config.js`: `core`, `cpf`, `cnpj`, `pix`, `ie`, `cnh`,
   `renavam`, `placa`, `pis`, `cns`, `titulo-eleitor`, `certidao`, `cartao`, `cep`, `boleto`,
   `pix-copia-e-cola`, `chave-nfe`, `feriados`, `dias-uteis`, `extenso`, `ddd`, `telefone`, `rg`,
-  `conta-bancaria`, `gerador`, `cli`, `js`, `php`, `python`, `ci`, `deps`, `docs` ou `spec`. Exemplos: `feat(cpf): ...`, `fix(core): ...`, `docs: ...`.
+  `conta-bancaria`, `gerador`, `faker`, `faker-provider`, `cli`, `js`, `php`, `python`, `ci`, `deps`, `docs` ou `spec`. Exemplos: `feat(cpf): ...`, `fix(core): ...`, `docs: ...`.
 - O merge é sempre squash, então o título do pull request vira o commit na `main` e decide a
   próxima versão: `feat` sobe a versão, `fix` e `perf` também; `docs`, `test`, `ci` e `chore`
   não geram versão. Uma mudança que quebra a API leva `!` (`feat(cpf)!: ...`).
@@ -353,7 +361,7 @@ O trusted publishing é configurado no npm, não aqui. Para cada pacote (`@capib
 `@capibr/placa`, `@capibr/pis`, `@capibr/cns`, `@capibr/titulo-eleitor`, `@capibr/certidao`,
 `@capibr/cartao`, `@capibr/cep`, `@capibr/boleto`, `@capibr/pix-copia-e-cola`, `@capibr/chave-nfe`,
 `@capibr/feriados`, `@capibr/dias-uteis`, `@capibr/extenso`, `@capibr/ddd`, `@capibr/telefone`,
-`@capibr/rg`, `@capibr/conta-bancaria`, `@capibr/gerador` e `@capibr/cli`):
+`@capibr/rg`, `@capibr/conta-bancaria`, `@capibr/gerador`, `@capibr/faker` e `@capibr/cli`):
 
 1. **Primeira publicação**: o npm só deixa configurar o trusted publisher num pacote que já
    existe. Se o pacote ainda não está no npm, publique a versão 0.1.0 à mão, com a sua conta
@@ -386,6 +394,7 @@ O trusted publishing é configurado no npm, não aqui. Para cada pacote (`@capib
     (cd packages/js/rg && npm publish --access public)
     (cd packages/js/conta-bancaria && npm publish --access public)
     (cd packages/js/gerador && npm publish --access public)
+    (cd packages/js/faker && npm publish --access public)
     (cd packages/js/cli && npm publish --access public)
     ```
 

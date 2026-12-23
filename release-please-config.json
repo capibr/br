@@ -415,6 +415,20 @@
             "changelog-path": "CHANGELOG.md",
             "exclude-paths": ["packages/php/gerador/tests"]
         },
+        "packages/js/faker": {
+            "release-type": "node",
+            "component": "faker",
+            "package-name": "@capibr/faker",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/js/faker/tests"]
+        },
+        "packages/php/faker-provider": {
+            "release-type": "php",
+            "component": "php-faker-provider",
+            "package-name": "capibr/faker-provider",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/php/faker-provider/tests"]
+        },
         "packages/js/cli": {
             "release-type": "node",
             "component": "cli",

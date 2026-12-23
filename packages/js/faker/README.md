@@ -1,0 +1,142 @@
+<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+
+# @capibr/faker
+
+Plugin do [Faker](https://fakerjs.dev) (`@faker-js/faker`) com documentos brasileiros que
+passam na validação dos pacotes Capibr: CPF, CNPJ (numérico e alfanumérico), Inscrição Estadual,
+CNH, RENAVAM, placa, PIS, CNS, título de eleitor, CEP, telefone, boleto, chave PIX, chave de
+acesso da NF-e e agência e conta bancária, além de pessoa, empresa e veículo coerentes, do
+[`@capibr/gerador`](../gerador). Os valores saem do gerador do próprio Faker, então
+`faker.seed()` os torna reproduzíveis. O equivalente em PHP é o
+[`capibr/faker-provider`](https://github.com/capibr/br/tree/main/packages/php/faker-provider).
+Funciona offline.
+
+**Documentação completa: [capibr.github.io/bibliotecas/faker](https://capibr.github.io/bibliotecas/faker)**
+
+> Os dados são fictícios e servem só para testes, exemplos e desenvolvimento. Um número gerado
+> pode coincidir com o de uma pessoa ou empresa real: não use os dados para se passar por
+> ninguém nem em cadastros reais.
+
+## Instalação
+
+```sh
+npm install --save-dev @faker-js/faker @capibr/faker
+```
+
+Node.js 22 ou mais recente. Pacote ESM com tipos incluídos. O `@faker-js/faker` (versão 10) é
+uma _peer dependency_: instale-o junto. Depende de [`@capibr/core`](../core), do
+[`@capibr/gerador`](../gerador) e dos pacotes dos documentos que gera.
+
+## Uso
+
+```ts
+import { faker } from '@faker-js/faker';
+import { capibr } from '@capibr/faker';
+
+const br = capibr(faker);
+
+faker.seed(42);
+br.cpf({ formatted: true }); // '397.511.086-40'
+br.cnpj({ formatted: true }); // '70.982.113/5426-00'
+br.cnpj({ alphanumeric: true }); // um CNPJ alfanumérico, como '5ADGS7IL1L6242'
+br.ie({ uf: 'MT' }); // uma IE válida para MT
+br.placa(); // 'FBI3H83'
+br.telefone({ type: 'landline', ddd: 65, formatted: true }); // '(65) 3518-0971'
+br.contaBancaria({ bank: '341', formatted: true });
+// { bank: '341', agencia: '8630', conta: '33768-4' }
+
+faker.seed(42);
+br.cpf({ formatted: true }); // '397.511.086-40' de novo
+```
+
+Os valores dos exemplos são os do `@faker-js/faker` 10; outra versão do Faker pode dar outros.
+
+### Como subclasse do Faker
+
+O Faker não tem um sistema de plugins: o jeito que ele recomenda para estender a instância é
+compor. Para ter os métodos na própria instância, use uma subclasse:
+
+```ts
+import { Faker, base, en, pt_BR } from '@faker-js/faker';
+import { capibr } from '@capibr/faker';
+
+class BrFaker extends Faker {
+    readonly br = capibr(this);
+}
+
+export const faker = new BrFaker({ locale: [pt_BR, en, base] });
+
+faker.seed(1);
+faker.person.fullName();
+faker.br.pessoa({ uf: 'SP' });
+```
+
+`capibr()` aceita qualquer `Faker` ou `SimpleFaker` e lê a instância a cada chamada, então pode
+ser criado num campo da subclasse, antes de a instância estar pronta.
+
+## Métodos
+
+| Método            | Opções                                                                | Devolve                                                  |
+| ----------------- | --------------------------------------------------------------------- | -------------------------------------------------------- |
+| `cpf()`           | `formatted`                                                           | CPF                                                      |
+| `cnpj()`          | `formatted`, `alphanumeric`                                           | CNPJ                                                     |
+| `ie()`            | `uf` (sigla, qualquer caixa, ou código do IBGE; sorteada entre as 27) | Inscrição Estadual, só dígitos                           |
+| `cnh()`           |                                                                       | Número de registro da CNH, 11 dígitos                    |
+| `renavam()`       |                                                                       | RENAVAM, 11 dígitos                                      |
+| `placa()`         | `formatted`, `old` (padrão antigo em vez do Mercosul)                 | Placa                                                    |
+| `pis()`           | `formatted`                                                           | PIS/PASEP/NIT                                            |
+| `cns()`           | `formatted`                                                           | CNS (cartão do SUS)                                      |
+| `tituloEleitor()` |                                                                       | Título de eleitor, 12 dígitos                            |
+| `cep()`           | `formatted`                                                           | CEP                                                      |
+| `telefone()`      | `type` (`'mobile'` por padrão), `ddd`, `formatted`                    | Telefone do tipo pedido                                  |
+| `boleto()`        | `type` (`'bancario'` ou `'arrecadacao'`), `formatted`                 | Linha digitável                                          |
+| `pixKey()`        | `type` (`'cpf'`, `'cnpj'`, `'email'`, `'phone'` ou `'evp'`, o padrão) | Chave PIX                                                |
+| `chaveNfe()`      | `model` (`'55'` por padrão), `formatted`, `alphanumeric`              | Chave de acesso de 44 posições                           |
+| `contaBancaria()` | `bank` (código COMPE; sorteado entre os suportados), `formatted`      | `{ bank, agencia, conta }`, com os dígitos verificadores |
+| `pessoa()`        | as do `pessoa()` do `@capibr/gerador`, menos `seed`                   | Pessoa com documentos coerentes entre si e com a UF      |
+| `empresa()`       | as do `empresa()` do `@capibr/gerador`, menos `seed`                  | Empresa com CNPJ, IE da UF, CEP e telefone               |
+| `veiculo()`       | as do `veiculo()` do `@capibr/gerador`, menos `seed`                  | `{ placa, renavam, modelYear }`                          |
+
+Todas as opções são opcionais, e `formatted` é `false` por padrão, como nos pacotes Capibr. Cada
+método usa o `generate()` do pacote do documento (`@capibr/cpf`, `@capibr/cnpj` e os demais), e
+os erros também são os dele: uma UF que não existe em `ie()` lança
+`InvalidStateRuleException`, um banco sem regra em `contaBancaria()` lança `RangeError`. Os
+bancos suportados são os do `supportedBanks()` do `@capibr/conta-bancaria`.
+
+Em `pessoa()`, `empresa()` e `veiculo()`, as idades e as datas contam a partir de
+`referenceDate` ou, sem ela, do dia (UTC) de `faker.defaultRefDate()`. Com
+`faker.setDefaultRefDate()` e `faker.seed()` juntos, o resultado não muda com o passar dos dias.
+
+## Semente
+
+Os pacotes Capibr sorteiam pelo `randomInt()` do `@capibr/core`, que lê `Math.random()`.
+Durante cada chamada, `Math.random` passa a ser `faker.number.float()` (um número de 0 a 1, do
+gerador da própria instância) e volta ao que era no fim, mesmo se a chamada lançar exceção.
+Assim:
+
+- `faker.seed(n)` torna reproduzíveis tanto os valores do Faker quanto os daqui, na ordem em que
+  as chamadas acontecem;
+- cada instância usa o próprio gerador: semear uma não muda a outra;
+- `Math.random` não é lido nem fica trocado depois da chamada.
+
+Para usar o gerador do Faker com outro pacote Capibr (`@capibr/rg`, `@capibr/cartao`,
+`@capibr/certidao`), use `withFaker()`:
+
+```ts
+import { withFaker } from '@capibr/faker';
+import { generate as rg } from '@capibr/rg';
+
+faker.seed(3);
+withFaker(faker, () => rg()); // sempre o mesmo RG para a semente 3
+```
+
+A função precisa ser síncrona, porque a troca termina quando ela retorna. O gerador do Faker não
+é criptográfico: serve para dados de teste, não para segredos.
+
+A semente do Faker não é a semente do `@capibr/gerador`: `pessoa({ seed: 42 })` do gerador dá o
+mesmo resultado em TypeScript e em PHP, enquanto aqui cada linguagem segue o gerador do seu
+Faker, e os valores diferem entre elas.
+
+## Licença
+
+[MIT](LICENSE)
