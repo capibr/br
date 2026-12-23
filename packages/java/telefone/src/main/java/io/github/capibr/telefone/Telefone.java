@@ -17,42 +17,43 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Validates Brazilian phone numbers by Anatel's numbering plan (Resolução Anatel 749/2022): numbers
- * with an area code (landline, mobile, satellite), non-geographic numbers (0300, 0303, 0500, 0800,
- * 0900) and designated short codes (190, 192 and others).
+ * Valida números de telefone brasileiros pelo plano de numeração da Anatel (Resolução Anatel
+ * 749/2022): números com código de área (fixo, celular, satélite), números não geográficos (0300,
+ * 0303, 0500, 0800, 0900) e códigos curtos designados (190, 192 e outros).
  *
- * <p>The input may carry the country code ({@code +55}), the national prefix {@code 0}, a carrier
- * selection code ({@code 0 21 11 ...}), ASCII whitespace, dots, hyphens and parentheses.
+ * <p>A entrada pode trazer o código do país ({@code +55}), o prefixo nacional {@code 0}, um código
+ * de seleção de prestadora ({@code 0 21 11 ...}), espaços em branco ASCII, pontos, hifens e
+ * parênteses.
  */
 public final class Telefone extends AbstractValidatableDocument {
     /**
-     * Series of the non-geographic codes (Código Não Geográfico, 10 digits dialled after the
-     * national prefix 0), Resolução Anatel 749/2022, art. 18.
+     * Séries dos códigos não geográficos (Código Não Geográfico, 10 dígitos discados depois do
+     * prefixo nacional 0), Resolução Anatel 749/2022, art. 18.
      */
     private static final Map<String, TelefoneType> NON_GEOGRAPHIC = nonGeographic();
 
-    /** What strip() drops: ASCII whitespace, dots, hyphens and parentheses. */
+    /** O que o strip() descarta: espaços em branco ASCII, pontos, hifens e parênteses. */
     private static final Pattern SEPARATORS = Pattern.compile("[\\t\\n\\x0B\\f\\r ().-]");
 
-    /** The country code without its plus sign, before 10 or 11 digits. */
+    /** O código do país sem o sinal de mais, antes de 10 ou 11 dígitos. */
     private static final Pattern COUNTRY = Pattern.compile("55[0-9]{10,11}");
 
-    /** The national prefix 0 and a carrier selection code, before 10 or 11 digits. */
+    /** O prefixo nacional 0 e um código de seleção de prestadora, antes de 10 ou 11 dígitos. */
     private static final Pattern CARRIER = Pattern.compile("0[1-9]{2}[0-9]{10,11}");
 
-    /** The national prefix 0, before 10 or 11 digits. */
+    /** O prefixo nacional 0, antes de 10 ou 11 dígitos. */
     private static final Pattern PREFIX = Pattern.compile("0[0-9]{10,11}");
 
-    /** 0 and 10 digits: the shape of a non-geographic number. */
+    /** 0 e 10 dígitos: o formato de um número não geográfico. */
     private static final Pattern NON_GEOGRAPHIC_SHAPE = Pattern.compile("0[0-9]{10}");
 
-    /** A character that is not an ASCII digit. */
+    /** Um caractere que não é dígito ASCII. */
     private static final Pattern NON_DIGIT = Pattern.compile("[^0-9]");
 
-    /** A number with an area code, as E.164 takes it after +55. */
+    /** Um número com código de área, como o E.164 o recebe depois de +55. */
     private static final Pattern WITH_AREA_CODE = Pattern.compile("[1-9][0-9]{9,10}");
 
-    /** National masks: (11) 2345-6789, (11) 98765-4321 and 0800 123 4567. */
+    /** Máscaras nacionais: (11) 2345-6789, (11) 98765-4321 e 0800 123 4567. */
     private static final Pattern LANDLINE_MASK =
             Pattern.compile("([1-9][0-9])([0-9]{4})([0-9]{4})");
 
@@ -62,139 +63,141 @@ public final class Telefone extends AbstractValidatableDocument {
             Pattern.compile("(0[0-9]{3})([0-9]{3})([0-9]{4})");
 
     /**
-     * Wraps a number to validate.
+     * Recebe um número a validar.
      *
-     * @param value the number as typed; {@code null} is reported as {@code invalid_format}
+     * @param value o número como digitado; {@code null} é informado como {@code invalid_format}
      */
     public Telefone(String value) {
         super(value);
     }
 
     /**
-     * True when {@code value} is a valid Brazilian phone number.
+     * Verdadeiro quando {@code value} é um número de telefone brasileiro válido.
      *
-     * @param value the number as typed
-     * @return whether it is valid
+     * @param value o número como digitado
+     * @return se é válido
      */
     public static boolean isValid(String value) {
         return new Telefone(value).isValid();
     }
 
     /**
-     * Validates {@code value} and returns the rich result; {@code meta().type()} holds the kind and
-     * {@code meta().uf()} the state of the area code, when there is one.
+     * Valida {@code value} e devolve o resultado completo; {@code meta().type()} traz o tipo e
+     * {@code meta().uf()} o estado do código de área, quando há um.
      *
-     * @param value the number as typed
-     * @return the result
+     * @param value o número como digitado
+     * @return o resultado
      */
     public static ValidationResult validate(String value) {
         return new Telefone(value).validate();
     }
 
     /**
-     * Kind, area code and state of a valid number.
+     * Tipo, código de área e estado de um número válido.
      *
-     * @param value the number as typed
-     * @return the information, or empty when the number is not valid
+     * @param value o número como digitado
+     * @return as informações, ou vazio quando o número não é válido
      */
     public static Optional<TelefoneInfo> info(String value) {
         return new Telefone(value).info();
     }
 
     /**
-     * The national form: {@code (11) 2345-6789}, {@code (11) 98765-4321}, {@code 0800 123 4567}.
-     * Best-effort: a short code or a value that fits no mask is returned stripped.
+     * A forma nacional: {@code (11) 2345-6789}, {@code (11) 98765-4321}, {@code 0800 123 4567}.
+     * Melhor esforço: um código curto ou um valor que não cabe em nenhuma máscara é devolvido
+     * limpo.
      *
-     * @param value the number as typed
-     * @return the formatted value
+     * @param value o número como digitado
+     * @return o valor formatado
      */
     public static String format(String value) {
         return new Telefone(value).format();
     }
 
     /**
-     * The E.164 form ({@code +5511987654321}) of a number with an area code; any other value is
-     * returned stripped (best-effort, does not validate).
+     * A forma E.164 ({@code +5511987654321}) de um número com código de área; qualquer outro valor
+     * é devolvido limpo (melhor esforço, não valida).
      *
-     * @param value the number as typed
-     * @return the E.164 form
+     * @param value o número como digitado
+     * @return a forma E.164
      */
     public static String formatE164(String value) {
         return new Telefone(value).formatE164();
     }
 
     /**
-     * The national form without separators: drops whitespace, dots, hyphens, parentheses, the
-     * country code, the national prefix and a carrier selection code.
+     * A forma nacional sem separadores: descarta espaços em branco, pontos, hifens, parênteses, o
+     * código do país, o prefixo nacional e um código de seleção de prestadora.
      *
-     * @param value the number as typed
-     * @return the stripped value
+     * @param value o número como digitado
+     * @return o valor limpo
      */
     public static String strip(String value) {
         return new Telefone(value).strip();
     }
 
     /**
-     * Generates a valid mobile number with a random area code in force, unformatted.
+     * Gera um número de celular válido com um código de área em vigor sorteado, sem formatação.
      *
-     * @return a number that passes {@link #validate(String)}
+     * @return um número que passa em {@link #validate(String)}
      */
     public static String generate() {
         return generate(TelefoneType.MOBILE, (String) null, false);
     }
 
     /**
-     * Generates a valid number of {@code type}, with a random area code when it takes one,
-     * unformatted.
+     * Gera um número válido do tipo {@code type}, com um código de área sorteado quando o tipo usa
+     * um, sem formatação.
      *
-     * @param type the kind of number
-     * @return a number that passes {@link #validate(String)} as that kind
-     * @throws IllegalArgumentException when {@code type} is {@code null}
+     * @param type o tipo de número
+     * @return um número que passa em {@link #validate(String)} como esse tipo
+     * @throws IllegalArgumentException quando {@code type} é {@code null}
      */
     public static String generate(TelefoneType type) {
         return generate(type, (String) null, false);
     }
 
     /**
-     * Generates a valid number of {@code type}, with a random area code when it takes one.
+     * Gera um número válido do tipo {@code type}, com um código de área sorteado quando o tipo usa
+     * um.
      *
-     * @param type the kind of number
-     * @param formatted whether to return the national form
-     * @return a number that passes {@link #validate(String)} as that kind
-     * @throws IllegalArgumentException when {@code type} is {@code null}
+     * @param type o tipo de número
+     * @param formatted se devolve a forma nacional
+     * @return um número que passa em {@link #validate(String)} como esse tipo
+     * @throws IllegalArgumentException quando {@code type} é {@code null}
      */
     public static String generate(TelefoneType type, boolean formatted) {
         return generate(type, (String) null, formatted);
     }
 
     /**
-     * Generates a valid number of {@code type} with the area code {@code ddd} (as a number).
+     * Gera um número válido do tipo {@code type} com o código de área {@code ddd} (como número).
      *
-     * @param type the kind of number
-     * @param ddd the area code; ignored by the kinds without one
-     * @param formatted whether to return the national form
-     * @return a number that passes {@link #validate(String)} as that kind
-     * @throws IllegalArgumentException when {@code type} is {@code null}
-     * @throws ValidationException with reason {@code unknown_uf} when {@code ddd} is not a Código
-     *     Nacional in force (for the kinds with an area code)
+     * @param type o tipo de número
+     * @param ddd o código de área; ignorado pelos tipos sem código de área
+     * @param formatted se devolve a forma nacional
+     * @return um número que passa em {@link #validate(String)} como esse tipo
+     * @throws IllegalArgumentException quando {@code type} é {@code null}
+     * @throws ValidationException com o motivo {@code unknown_uf} quando {@code ddd} não é um
+     *     Código Nacional em vigor (nos tipos com código de área)
      */
     public static String generate(TelefoneType type, int ddd, boolean formatted) {
         return generate(type, Integer.toString(ddd), formatted);
     }
 
     /**
-     * Generates a valid number of the given kind, for test data. Mobile numbers start with 9 and
-     * landlines with 2 to 5, the ranges in use; the plan also reserves 7 and 8 (mobile) and 6
-     * (landline) for later use. Draws as the other languages do.
+     * Gera um número válido do tipo pedido, para dados de teste. Os celulares começam com 9 e os
+     * fixos com 2 a 5, as faixas em uso; o plano também reserva 7 e 8 (celular) e 6 (fixo) para uso
+     * futuro. Sorteia como as outras linguagens.
      *
-     * @param type the kind of number
-     * @param ddd the area code ({@code "11"}, {@code "(011)"}), or {@code null} for a random one in
-     *     force; ignored by the kinds without one
-     * @param formatted whether to return the national form
-     * @return a number that passes {@link #validate(String)} as that kind
-     * @throws IllegalArgumentException when {@code type} is {@code null}
-     * @throws ValidationException with reason {@code unknown_uf} when {@code ddd} is not a Código
-     *     Nacional in force (for the kinds with an area code)
+     * @param type o tipo de número
+     * @param ddd o código de área ({@code "11"}, {@code "(011)"}), ou {@code null} para um em vigor
+     *     sorteado; ignorado pelos tipos sem código de área
+     * @param formatted se devolve a forma nacional
+     * @return um número que passa em {@link #validate(String)} como esse tipo
+     * @throws IllegalArgumentException quando {@code type} é {@code null}
+     * @throws ValidationException com o motivo {@code unknown_uf} quando {@code ddd} não é um
+     *     Código Nacional em vigor (nos tipos com código de área)
      */
     public static String generate(TelefoneType type, String ddd, boolean formatted) {
         String value = draw(type, ddd);
@@ -202,10 +205,10 @@ public final class Telefone extends AbstractValidatableDocument {
     }
 
     /**
-     * Kind, area code and state of the number; empty when it is not valid or was accepted by the
-     * allow list only (which proves nothing about its shape).
+     * Tipo, código de área e estado do número; vazio quando ele não é válido ou foi aceito só pela
+     * lista de permissão (que nada prova sobre o seu formato).
      *
-     * @return the information, or empty
+     * @return as informações, ou vazio
      */
     public Optional<TelefoneInfo> info() {
         ValidationResult result = validate();
@@ -222,10 +225,10 @@ public final class Telefone extends AbstractValidatableDocument {
     }
 
     /**
-     * The E.164 form ({@code +5511987654321}) when the number has an area code; any other value is
-     * returned as {@link #strip()} gives it (best-effort, does not validate).
+     * A forma E.164 ({@code +5511987654321}) quando o número tem código de área; qualquer outro
+     * valor é devolvido como {@link #strip()} o dá (melhor esforço, não valida).
      *
-     * @return the E.164 form
+     * @return a forma E.164
      */
     public String formatE164() {
         String n = strip();
@@ -262,11 +265,12 @@ public final class Telefone extends AbstractValidatableDocument {
     }
 
     /**
-     * Brings the number to its national form: drops ASCII whitespace, dots, hyphens and
-     * parentheses, then the country code ({@code +55}, or {@code 55} before 10 or 11 digits), the
-     * national prefix {@code 0} with a carrier selection code ({@code 0} + 2 digits before 10 or 11
-     * digits) or alone (before 10 or 11 digits). A non-geographic number keeps its {@code 0}. Any
-     * other character is kept, so that validation reports it as invalid_format.
+     * Leva o número à forma nacional: descarta espaços em branco ASCII, pontos, hifens e parênteses
+     * e depois o código do país ({@code +55}, ou {@code 55} antes de 10 ou 11 dígitos), o prefixo
+     * nacional {@code 0} com um código de seleção de prestadora ({@code 0} + 2 dígitos antes de 10
+     * ou 11 dígitos) ou sozinho (antes de 10 ou 11 dígitos). Um número não geográfico mantém o seu
+     * {@code 0}. Qualquer outro caractere é mantido, para que a validação o informe como
+     * invalid_format.
      */
     @Override
     protected String sanitize(String value) {
@@ -294,7 +298,7 @@ public final class Telefone extends AbstractValidatableDocument {
             return Optional.of(ReasonCode.INVALID_FORMAT);
         }
 
-        // Short codes: 3 digits (art. 13), some with extension digits (art. 14, § 3).
+        // Códigos curtos: 3 dígitos (art. 13), alguns com dígitos de extensão (art. 14, § 3º).
         int length = n.length();
         if (length >= 3 && length <= 5) {
             return ShortCodes.SHORT_CODES.containsKey(n)
@@ -302,13 +306,13 @@ public final class Telefone extends AbstractValidatableDocument {
                     : Optional.of(ReasonCode.INVALID_FORMAT);
         }
 
-        // A number that still starts with 0 can only be a non-geographic one (art. 18).
+        // Um número que ainda começa com 0 só pode ser não geográfico (art. 18).
         if (n.startsWith("0")) {
             return isNonGeographic(n) ? Optional.empty() : Optional.of(ReasonCode.WRONG_LENGTH);
         }
 
-        // Area code + 8-digit user code starting with 2 to 6 (art. 11), or + 9-digit user code
-        // starting with 7, 8 or 9 (art. 12).
+        // Código de área + código de usuário de 8 dígitos começando com 2 a 6 (art. 11), ou +
+        // código de usuário de 9 dígitos começando com 7, 8 ou 9 (art. 12).
         String first;
         if (length == 10) {
             first = "23456";
@@ -326,19 +330,21 @@ public final class Telefone extends AbstractValidatableDocument {
                 : Optional.of(ReasonCode.UNKNOWN_UF);
     }
 
-    /** Kind of a valid number, and the state of its area code when it has one. */
+    /** Tipo de um número válido e o estado do seu código de área, quando ele tem um. */
     @Override
     protected DocumentMeta extractMeta(String normalized) {
         TelefoneType type = typeOf(normalized);
-        // A valid number with an area code has one in force, so info() is present here.
+        // Um número válido com código de área tem um código em vigor, então info() está presente
+        // aqui.
         String uf =
                 hasAreaCode(type) ? Ddd.info(normalized.substring(0, 2)).orElseThrow().uf() : null;
         return DocumentMeta.builder().type(type.code()).uf(uf).build();
     }
 
     /**
-     * National form: {@code (11) 2345-6789}, {@code (11) 98765-4321}, {@code 0800 123 4567}; a
-     * short code or a value that fits no mask is returned as {@link #strip()} gives it.
+     * Forma nacional: {@code (11) 2345-6789}, {@code (11) 98765-4321}, {@code 0800 123 4567}; um
+     * código curto ou um valor que não cabe em nenhuma máscara é devolvido como {@link #strip()} o
+     * dá.
      */
     @Override
     protected String mask(String stripped) {
@@ -377,7 +383,7 @@ public final class Telefone extends AbstractValidatableDocument {
                 : area + "700" + RandomSource.randomDigits(6);
     }
 
-    /** The given area code, checked, or a random one in force. */
+    /** O código de área dado, conferido, ou um em vigor sorteado. */
     private static String areaCode(String ddd) {
         if (ddd == null) {
             List<DddInfo> codes = Ddd.all();
@@ -388,7 +394,7 @@ public final class Telefone extends AbstractValidatableDocument {
                 .orElseThrow(() -> new ValidationException("telefone", ReasonCode.UNKNOWN_UF, ddd));
     }
 
-    /** The keys of {@code map} whose value is {@code type}, in order. */
+    /** As chaves de {@code map} cujo valor é {@code type}, em ordem. */
     private static List<String> keysOf(Map<String, TelefoneType> map, TelefoneType type) {
         List<String> keys = new ArrayList<>();
         map.forEach((key, value) -> {
@@ -399,7 +405,7 @@ public final class Telefone extends AbstractValidatableDocument {
         return keys;
     }
 
-    /** True for 0 + one of the non-geographic series + 7 digits. */
+    /** Verdadeiro para 0 + uma das séries não geográficas + 7 dígitos. */
     private static boolean isNonGeographic(String value) {
         return NON_GEOGRAPHIC_SHAPE.matcher(value).matches()
                 && NON_GEOGRAPHIC.containsKey(value.substring(1, 4));
@@ -412,8 +418,9 @@ public final class Telefone extends AbstractValidatableDocument {
     }
 
     /**
-     * Kind of a valid number. A number with an area code never matches a non-geographic series at
-     * positions 2 to 4: its user code starts with 2 to 9, and every series has a 0 in the middle.
+     * Tipo de um número válido. Um número com código de área nunca casa com uma série não
+     * geográfica nas posições 2 a 4: o seu código de usuário começa com 2 a 9, e toda série tem um
+     * 0 no meio.
      */
     private static TelefoneType typeOf(String n) {
         TelefoneType shortCode = ShortCodes.SHORT_CODES.get(n);

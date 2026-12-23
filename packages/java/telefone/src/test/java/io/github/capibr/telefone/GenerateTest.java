@@ -20,7 +20,10 @@ class GenerateTest {
         RandomSource.useSource(null);
     }
 
-    /** {@code first} answers the first draw, then fresh draws; returns the ranges asked for. */
+    /**
+     * {@code first} responde ao primeiro sorteio, depois vêm sorteios de verdade; devolve os
+     * intervalos pedidos.
+     */
     private static List<List<Integer>> draw(IntBinaryOperator first) {
         List<List<Integer>> calls = new ArrayList<>();
         java.util.Random random = new java.util.Random(3);

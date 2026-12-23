@@ -1,35 +1,36 @@
 package io.github.capibr.telefone;
 
 /**
- * Kind of a Brazilian phone number, by Anatel's numbering plan. The {@code TelefoneType} of the
- * other languages; {@link #code()} gives its string, the one {@code meta().type()} carries.
+ * Tipo de um número de telefone brasileiro, pelo plano de numeração da Anatel. É o {@code
+ * TelefoneType} das outras linguagens; {@link #code()} dá a sua string, a mesma que {@code
+ * meta().type()} traz.
  */
 public enum TelefoneType {
-    /** 8-digit user code starting with 2 to 6 (fixed line and multimedia service). */
+    /** Código de usuário de 8 dígitos começando com 2 a 6 (telefonia fixa e serviço multimídia). */
     LANDLINE("landline"),
 
-    /** 9-digit user code starting with 7, 8 or 9 (Serviço Móvel Pessoal). */
+    /** Código de usuário de 9 dígitos começando com 7, 8 ou 9 (Serviço Móvel Pessoal). */
     MOBILE("mobile"),
 
-    /** 9-digit user code starting with 700 (Serviço Móvel Global por Satélite). */
+    /** Código de usuário de 9 dígitos começando com 700 (Serviço Móvel Global por Satélite). */
     SATELLITE("satellite"),
 
-    /** Non-geographic 0300 and 0303. */
+    /** Não geográfico 0300 e 0303. */
     SHARED_COST("shared_cost"),
 
-    /** Non-geographic 0500. */
+    /** Não geográfico 0500. */
     DONATION("donation"),
 
-    /** Non-geographic 0800. */
+    /** Não geográfico 0800. */
     TOLL_FREE("toll_free"),
 
-    /** Non-geographic 0900. */
+    /** Não geográfico 0900. */
     PREMIUM_RATE("premium_rate"),
 
-    /** A designated short code of an emergency service, such as 190 and 192. */
+    /** Um código curto designado de serviço de emergência, como 190 e 192. */
     EMERGENCY("emergency"),
 
-    /** Any other designated short code (Serviço de Utilidade Pública). */
+    /** Qualquer outro código curto designado (Serviço de Utilidade Pública). */
     PUBLIC_UTILITY("public_utility");
 
     private final String code;
@@ -39,15 +40,16 @@ public enum TelefoneType {
     }
 
     /**
-     * The kind as the other languages and {@code meta().type()} write it, e.g. {@code "toll_free"}.
+     * O tipo como as outras linguagens e {@code meta().type()} o escrevem, por exemplo {@code
+     * "toll_free"}.
      *
-     * @return the lower-case code
+     * @return o código em minúsculas
      */
     public String code() {
         return code;
     }
 
-    /** Returns {@link #code()}. */
+    /** Devolve {@link #code()}. */
     @Override
     public String toString() {
         return code;
