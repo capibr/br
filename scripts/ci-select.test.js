@@ -2,7 +2,7 @@
 // node --test scripts/*.test.js
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync, mkdirSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { describe, it } from 'node:test';
@@ -15,6 +15,7 @@ import {
     loadRepo,
     parsePyproject,
     parseRuntimes,
+    specOf,
     plan,
     summary,
     withDependents,
@@ -47,7 +48,9 @@ describe('the repository model', () => {
 
     it('finds every package directory', () => {
         assert.ok(all('js').includes('gerador'));
-        assert.equal(all('js').length, all('php').length);
+        // The cli is JS only, and the PHP side of faker is faker-provider.
+        assert.deepEqual(allBut('js', 'cli', 'faker'), allBut('php', 'faker-provider'));
+        assert.ok(all('js').includes('faker') && all('php').includes('faker-provider'));
         assert.ok(all('python').includes('cep'));
         assert.ok(!all('python').includes('scripts'), 'packages/python/scripts has no manifest');
     });
@@ -55,6 +58,20 @@ describe('the repository model', () => {
     it('reads the schema each spec names', () => {
         assert.equal(repo.specSchemas.cpf, 'document.schema.json');
         assert.equal(repo.specSchemas.telefone, 'telefone.schema.json');
+    });
+
+    it('maps every spec file to a package of each language that has it', () => {
+        const docs = readdirSync(join(root, 'spec'))
+            .filter((file) => file.endsWith('.json'))
+            .map((file) => file.slice(0, -'.json'.length));
+        for (const doc of docs) {
+            for (const language of ['js', 'php']) {
+                const readers = all(language).filter((pkg) => specOf(language, pkg) === doc);
+                assert.equal(readers.length, 1, `${language} reads spec/${doc}.json`);
+            }
+        }
+        assert.equal(specOf('php', 'faker-provider'), 'faker');
+        assert.equal(specOf('js', 'faker'), 'faker');
     });
 
     it('agrees with the JS workspaces of the root package.json', () => {
@@ -113,6 +130,7 @@ describe('selection on a pull request', () => {
         assert.deepEqual(sorted(packages.php), [
             'chave-nfe',
             'cpf',
+            'faker-provider',
             'gerador',
             'pix',
             'pix-copia-e-cola',
@@ -124,14 +142,23 @@ describe('selection on a pull request', () => {
     it('a spec file selects that document in every language, with its dependents', () => {
         const { packages } = affected(['spec/cpf.json'], repo);
         const expected = ['chave-nfe', 'cpf', 'gerador', 'pix', 'pix-copia-e-cola', 'rg'];
-        assert.deepEqual(sorted(packages.js), expected);
-        assert.deepEqual(sorted(packages.php), expected);
+        assert.deepEqual(sorted(packages.js), [...expected, 'cli', 'faker'].sort());
+        assert.deepEqual(sorted(packages.php), [...expected, 'faker-provider'].sort());
         assert.deepEqual(sorted(packages.python), expected);
+    });
+
+    it('spec/faker.json selects faker and faker-provider, nothing in Python', () => {
+        const { packages } = affected(['spec/faker.json'], repo);
+        assert.deepEqual(sorted(packages.js), ['faker']);
+        assert.deepEqual(sorted(packages.php), ['faker-provider']);
+        assert.equal(packages.python.size, 0);
+        const schema = affected(['spec/schema/faker.schema.json'], repo).packages;
+        assert.deepEqual(sorted(schema.php), ['faker-provider']);
     });
 
     it('a schema selects the documents whose spec names it', () => {
         const { packages } = affected(['spec/schema/telefone.schema.json'], repo);
-        assert.deepEqual(sorted(packages.js), ['gerador', 'telefone']);
+        assert.deepEqual(sorted(packages.js), ['cli', 'faker', 'gerador', 'telefone']);
         const document = affected(['spec/schema/document.schema.json'], repo).packages;
         assert.ok(document.python.has('cep') && document.js.has('cpf'));
         assert.ok(!document.js.has('feriados'));
@@ -205,7 +232,7 @@ describe('selection on a pull request', () => {
 
     it('runs every version, with checks and mutation on the primary one only', () => {
         const { matrices } = pr(['packages/php/cpf/src/Cpf.php', 'packages/python/cep/src/x.py']);
-        assert.equal(matrices.php.include.length, 6 * runtimes.php.versions.length);
+        assert.equal(matrices.php.include.length, 7 * runtimes.php.versions.length);
         assert.equal(matrices.js.include.length, 0);
         for (const entry of matrices.php.include) {
             assert.equal(entry.checks, entry.php === runtimes.php.primary);
@@ -235,7 +262,7 @@ describe('selection on a push to main', () => {
                 assert.equal(entry.checks, true);
                 assert.equal(
                     entry.mutation,
-                    language === 'js' && ['cep', 'gerador'].includes(entry.package),
+                    language === 'js' && ['cep', 'cli', 'faker', 'gerador'].includes(entry.package),
                 );
             }
         }
@@ -332,7 +359,10 @@ describe('changedFiles and summary', () => {
 
     it('explains the selection', () => {
         const text = summary(pr(['packages/js/cep/src/cep.ts', 'README.md']));
-        assert.match(text, /\*\*js\*\*: 6 job\(s\), cep, gerador; mutation: cep, gerador/);
+        assert.match(
+            text,
+            /\*\*js\*\*: 12 job\(s\), cep, gerador, cli, faker; mutation: cep, gerador, cli, faker/,
+        );
         assert.match(text, /\*\*php\*\*: 0 job\(s\)/);
         assert.match(text, /`README.md` \| selects nothing/);
     });

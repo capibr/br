@@ -78,6 +78,23 @@ const LANGUAGE_WIDE = {
     ],
 };
 
+/**
+ * Packages whose directory is not the name of the spec file they read: the PHP side of `faker`
+ * is `packages/php/faker-provider` (AGENTS.md rule 8). Every other package reads
+ * spec/<directory>.json, when that file exists.
+ */
+export const SPEC_ALIASES = { php: { 'faker-provider': 'faker' } };
+
+/** The spec document a package reads: its alias, or its own directory name. */
+export function specOf(language, pkg) {
+    return SPEC_ALIASES[language]?.[pkg] ?? pkg;
+}
+
+/** The packages of one language that read spec/<doc>.json. */
+function readersOf(repo, language, doc) {
+    return repo.languages[language].packages.filter((pkg) => specOf(language, pkg) === doc);
+}
+
 /** PEP 503 name normalization, so `capibr_core` and `Capibr-Core` name the same project. */
 export function normalizePythonName(name) {
     return name.toLowerCase().replace(/[-_.]+/g, '-');
@@ -271,10 +288,9 @@ export function classify(files, repo) {
         if (spec) {
             const touched = [];
             for (const language of LANGUAGES) {
-                if (repo.languages[language].packages.includes(spec[1])) {
-                    hits[language].add(spec[1]);
-                    touched.push(language);
-                }
+                const readers = readersOf(repo, language, spec[1]);
+                for (const reader of readers) hits[language].add(reader);
+                if (readers.length) touched.push(language);
             }
             reasons.push({
                 file,
@@ -289,7 +305,7 @@ export function classify(files, repo) {
                 .map(([doc]) => doc);
             for (const doc of docs) {
                 for (const language of LANGUAGES) {
-                    if (repo.languages[language].packages.includes(doc)) hits[language].add(doc);
+                    for (const reader of readersOf(repo, language, doc)) hits[language].add(reader);
                 }
             }
             reasons.push({
