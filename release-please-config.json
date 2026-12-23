@@ -512,6 +512,83 @@
             "package-name": "capibr-cep",
             "changelog-path": "CHANGELOG.md",
             "exclude-paths": ["packages/python/cep/tests"]
+        },
+        "packages/python/boleto": {
+            "release-type": "python",
+            "component": "py-boleto",
+            "package-name": "capibr-boleto",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/python/boleto/tests"]
+        },
+        "packages/python/pix-copia-e-cola": {
+            "release-type": "python",
+            "component": "py-pix-copia-e-cola",
+            "package-name": "capibr-pix-copia-e-cola",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/python/pix-copia-e-cola/tests"]
+        },
+        "packages/python/chave-nfe": {
+            "release-type": "python",
+            "component": "py-chave-nfe",
+            "package-name": "capibr-chave-nfe",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/python/chave-nfe/tests"]
+        },
+        "packages/python/feriados": {
+            "release-type": "python",
+            "component": "py-feriados",
+            "package-name": "capibr-feriados",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/python/feriados/tests"]
+        },
+        "packages/python/dias-uteis": {
+            "release-type": "python",
+            "component": "py-dias-uteis",
+            "package-name": "capibr-dias-uteis",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/python/dias-uteis/tests"]
+        },
+        "packages/python/extenso": {
+            "release-type": "python",
+            "component": "py-extenso",
+            "package-name": "capibr-extenso",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/python/extenso/tests"]
+        },
+        "packages/python/ddd": {
+            "release-type": "python",
+            "component": "py-ddd",
+            "package-name": "capibr-ddd",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/python/ddd/tests"]
+        },
+        "packages/python/telefone": {
+            "release-type": "python",
+            "component": "py-telefone",
+            "package-name": "capibr-telefone",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/python/telefone/tests"]
+        },
+        "packages/python/rg": {
+            "release-type": "python",
+            "component": "py-rg",
+            "package-name": "capibr-rg",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/python/rg/tests"]
+        },
+        "packages/python/conta-bancaria": {
+            "release-type": "python",
+            "component": "py-conta-bancaria",
+            "package-name": "capibr-conta-bancaria",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/python/conta-bancaria/tests"]
+        },
+        "packages/python/gerador": {
+            "release-type": "python",
+            "component": "py-gerador",
+            "package-name": "capibr-gerador",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/python/gerador/tests"]
         }
     }
 }

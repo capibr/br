@@ -70,6 +70,17 @@ Só a versão mais recente de cada pacote recebe correções de segurança.
 | `capibr-certidao` (Python)         | 0.x    |   Sim   |
 | `capibr-cartao` (Python)           | 0.x    |   Sim   |
 | `capibr-cep` (Python)              | 0.x    |   Sim   |
+| `capibr-boleto` (Python)           | 0.x    |   Sim   |
+| `capibr-pix-copia-e-cola` (Python) | 0.x    |   Sim   |
+| `capibr-chave-nfe` (Python)        | 0.x    |   Sim   |
+| `capibr-feriados` (Python)         | 0.x    |   Sim   |
+| `capibr-dias-uteis` (Python)       | 0.x    |   Sim   |
+| `capibr-extenso` (Python)          | 0.x    |   Sim   |
+| `capibr-ddd` (Python)              | 0.x    |   Sim   |
+| `capibr-telefone` (Python)         | 0.x    |   Sim   |
+| `capibr-rg` (Python)               | 0.x    |   Sim   |
+| `capibr-conta-bancaria` (Python)   | 0.x    |   Sim   |
+| `capibr-gerador` (Python)          | 0.x    |   Sim   |
 
 ## Como reportar uma vulnerabilidade
 

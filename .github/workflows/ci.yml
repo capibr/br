@@ -224,6 +224,17 @@ jobs:
                     - certidao
                     - cartao
                     - cep
+                    - boleto
+                    - pix-copia-e-cola
+                    - chave-nfe
+                    - feriados
+                    - dias-uteis
+                    - extenso
+                    - ddd
+                    - telefone
+                    - rg
+                    - conta-bancaria
+                    - gerador
                 python: ['3.10', '3.11', '3.12', '3.13']
 
         defaults:
@@ -242,7 +253,8 @@ jobs:
 
             # pip 25.1 or newer reads [dependency-groups] (PEP 735). The sibling packages come
             # from this checkout, never from PyPI, in dependency order: core first, then the
-            # siblings the package is built on (pix on cpf and cnpj), then the package under test.
+            # siblings the package is built on (pix on cpf and cnpj, gerador on most of the
+            # document packages), then the package under test.
             - name: Install dependencies
               env:
                   PACKAGE: ${{ matrix.package }}
@@ -250,7 +262,16 @@ jobs:
                   python -m pip install --upgrade 'pip>=25.1'
                   python -m pip install -e ../core
                   case "$PACKAGE" in
-                      pix) python -m pip install -e ../cpf -e ../cnpj ;;
+                      pix | chave-nfe) python -m pip install -e ../cpf -e ../cnpj ;;
+                      pix-copia-e-cola) python -m pip install -e ../cpf -e ../cnpj -e ../pix ;;
+                      dias-uteis) python -m pip install -e ../feriados ;;
+                      telefone) python -m pip install -e ../ddd ;;
+                      rg) python -m pip install -e ../cpf ;;
+                      gerador)
+                          python -m pip install -e ../cpf -e ../cnpj -e ../cartao -e ../cep \
+                              -e ../cnh -e ../cns -e ../ddd -e ../ie -e ../pis -e ../pix \
+                              -e ../placa -e ../renavam -e ../rg -e ../telefone -e ../titulo-eleitor
+                          ;;
                   esac
                   if [ "$PACKAGE" != core ]; then python -m pip install -e .; fi
                   python -m pip install --group dev
