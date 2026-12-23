@@ -1,4 +1,4 @@
-// Tests for scripts/ci-select.js, run by the `select` job of ci.yml before it picks the jobs:
+// Testes do scripts/ci-select.js, rodados pelo job `select` do ci.yml antes de escolher os jobs:
 // node --test scripts/*.test.js
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -27,7 +27,7 @@ import {
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const repo = loadRepo(root);
 
-// The runtimes ci.yml passes in CI_RUNTIMES, read from the workflow so the two never drift.
+// Os runtimes que o ci.yml passa no CI_RUNTIMES, lidos do workflow para os dois nunca divergirem.
 const workflow = readFileSync(join(root, '.github/workflows/ci.yml'), 'utf8');
 const runtimesJson = /CI_RUNTIMES: >-\n((?:\s+.*\n)+?)\s*\n/.exec(workflow);
 assert.ok(runtimesJson, 'ci.yml sets CI_RUNTIMES as a folded block');
@@ -55,12 +55,12 @@ describe('the repository model', () => {
 
     it('finds every package directory', () => {
         assert.ok(all('js').includes('gerador'));
-        // The cli is JS only, and the PHP side of faker is faker-provider.
+        // O cli só existe em JS, e o lado PHP do faker é o faker-provider.
         assert.deepEqual(allBut('js', 'cli', 'faker'), allBut('php', 'faker-provider'));
         assert.ok(all('js').includes('faker') && all('php').includes('faker-provider'));
         assert.ok(all('python').includes('cep'));
         assert.ok(!all('python').includes('scripts'), 'packages/python/scripts has no manifest');
-        // Java and Python have every document package, and neither faker nor cli.
+        // Java e Python têm todos os pacotes de documento, e nem faker nem cli.
         assert.deepEqual(all('java'), all('python'));
         assert.ok(!all('java').includes('scripts'), 'packages/java/scripts has no pom.xml');
     });
@@ -288,7 +288,7 @@ describe('selection on a pull request', () => {
             assert.deepEqual(sorted(packages[language]), ['ddd', 'gerador', 'telefone'], language);
         }
         assert.ok(packages.php.has('ddd') && packages.js.has('cli'));
-        // The generator script itself is JS only.
+        // O script gerador em si só existe em JS.
         const script = affected(['packages/js/ddd/scripts/generate.mjs'], repo).packages;
         assert.equal(script.java.size + script.python.size + script.php.size, 0);
     });
@@ -405,7 +405,7 @@ describe('selection on a push to main', () => {
                 );
             }
         }
-        // With one version, php-cs-fixer runs on it.
+        // Com uma versão só, o php-cs-fixer roda nela.
         assert.ok(matrices.php.include.every((entry) => entry.style));
     });
 

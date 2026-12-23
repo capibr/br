@@ -1,10 +1,10 @@
 name: CI
 
-# Each pull request tests only the packages it affects, on every supported runtime version; a
-# push to main tests every package on one version per language. The `select` job decides, with
-# scripts/ci-select.js (rules in CONTRIBUTING.md, "O que o CI roda"), and the last job,
-# `CI result`, is the one check to require: it passes when every selected job passed or was
-# not needed.
+# Cada pull request testa só os pacotes que afeta, em todas as versões de runtime suportadas; um
+# push na main testa todos os pacotes numa versão por linguagem. Quem decide é o job `select`,
+# com scripts/ci-select.js (regras em CONTRIBUTING.md, "O que o CI roda"), e o último job,
+# `CI result`, é o único check a exigir: passa quando todo job selecionado passou ou não foi
+# necessário.
 
 on:
     push:
@@ -26,9 +26,9 @@ concurrency:
     cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-    # Versions a pull request tests; `primary` runs the static checks and the mutation tests,
-    # and is the only one a push to main runs. PHP's `style` (the lowest supported) runs
-    # php-cs-fixer. scripts/ci-select.test.js reads this block, keep it valid JSON.
+    # Versões que um pull request testa; a `primary` roda as checagens estáticas e os testes de
+    # mutação, e é a única que um push na main roda. O `style` do PHP (a menor suportada) roda o
+    # php-cs-fixer. O scripts/ci-select.test.js lê este bloco: mantenha-o JSON válido.
     CI_RUNTIMES: >-
         {
         "js": { "versions": ["22", "24", "26"], "primary": "24" },
@@ -53,10 +53,10 @@ jobs:
             java-count: ${{ steps.select.outputs.java-count }}
 
         steps:
-            # On a pull request the checkout is the merge commit: its first parent is the tip
-            # of main, so HEAD^1..HEAD is exactly what the pull request changes. The credentials
-            # stay for the fetch of the previous tip of main on a push (the repository is
-            # private); the token is read-only.
+            # Num pull request o checkout é o commit de merge: o primeiro pai é a ponta da main,
+            # então HEAD^1..HEAD é exatamente o que o pull request muda. As credenciais ficam
+            # para buscar a ponta anterior da main num push (o repositório é privado); o token
+            # é só de leitura.
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
                   fetch-depth: 2
@@ -69,14 +69,14 @@ jobs:
             - name: Test the selection script
               run: node --test scripts/*.test.js
 
-            # A push compares with the commit main pointed to before it, fetched on its own
-            # since the checkout is shallow; without it every package runs its mutation tests.
+            # Um push compara com o commit para o qual a main apontava antes dele, buscado à
+            # parte porque o checkout é raso; sem ele, todo pacote roda os testes de mutação.
             - name: Fetch the previous tip of main
               if: github.event_name == 'push'
               env:
                   BEFORE: ${{ github.event.before }}
               run: |
-                  # A new branch reports a before of all zeros: nothing to fetch.
+                  # Um branch novo informa um before só de zeros: não há o que buscar.
                   if [ -n "${BEFORE//0/}" ]; then
                       git fetch --no-tags --depth=1 origin "$BEFORE" || true
                   fi
@@ -120,7 +120,7 @@ jobs:
             - name: Check formatting
               run: npm run format:check
 
-            # AGENTS.md rule 6: no em dash (U+2014, bytes E2 80 94) in any tracked file.
+            # Regra 6 do AGENTS.md: nenhum travessão (U+2014, bytes E2 80 94) em arquivo versionado.
             - name: Check for em dashes
               run: |
                   if git grep -n -F "$(printf '\342\200\224')" -- .; then
@@ -136,7 +136,7 @@ jobs:
         timeout-minutes: 60
         strategy:
             fail-fast: false
-            # Entries: package, node, checks (typecheck, parity, lint), mutation.
+            # Entradas: package, node, checks (typecheck, paridade, lint), mutation.
             matrix: ${{ fromJSON(needs.select.outputs.js) }}
 
         defaults:
@@ -156,8 +156,8 @@ jobs:
               working-directory: .
               run: npm ci
 
-            # Builds every workspace in the order of the root package.json (core first), so each
-            # package finds the built packages it depends on.
+            # Compila todos os workspaces na ordem do package.json da raiz (core primeiro), para que
+            # cada pacote encontre compilados os pacotes de que depende.
             - name: Build
               working-directory: .
               run: npm run build
@@ -189,7 +189,7 @@ jobs:
         timeout-minutes: 60
         strategy:
             fail-fast: false
-            # Entries: package, php, checks (PHPStan, parity), style (php-cs-fixer), mutation.
+            # Entradas: package, php, checks (PHPStan, paridade), style (php-cs-fixer), mutation.
             matrix: ${{ fromJSON(needs.select.outputs.php) }}
 
         defaults:
@@ -229,10 +229,10 @@ jobs:
               if: matrix.checks
               run: vendor/bin/phpstan analyse
 
-            # On the lowest supported PHP (the `style` version of CI_RUNTIMES): php-cs-fixer warns
-            # when it runs on a newer PHP than the composer.json minimum, since it could suggest
-            # syntax that PHP 8.3 lacks. A push to main runs one version only, so there it runs
-            # on 8.4, warning included.
+            # No menor PHP suportado (a versão `style` do CI_RUNTIMES): o php-cs-fixer avisa quando
+            # roda num PHP mais novo que o mínimo do composer.json, porque poderia sugerir sintaxe
+            # que o PHP 8.3 não tem. Um push na main roda uma versão só, então ali ele roda no 8.4,
+            # com o aviso.
             - name: Check code style
               if: matrix.style
               run: vendor/bin/php-cs-fixer fix --dry-run --diff
@@ -253,7 +253,7 @@ jobs:
         timeout-minutes: 60
         strategy:
             fail-fast: false
-            # Entries: package, python, deps (siblings in install order), checks, mutation.
+            # Entradas: package, python, deps (irmãos na ordem de instalação), checks, mutation.
             matrix: ${{ fromJSON(needs.select.outputs.python) }}
 
         defaults:
@@ -270,11 +270,11 @@ jobs:
                   cache: pip
                   cache-dependency-path: packages/python/*/pyproject.toml
 
-            # pip 25.1 or newer reads [dependency-groups] (PEP 735). The sibling packages come
-            # from this checkout, never from PyPI, in dependency order (core first, then the
-            # siblings the package is built on, like cpf and cnpj for pix or most of the document
-            # packages for gerador), as the select job reads them from each pyproject.toml; then
-            # the package under test.
+            # O pip 25.1 ou mais novo lê [dependency-groups] (PEP 735). Os pacotes irmãos vêm deste
+            # checkout, nunca do PyPI, na ordem das dependências (core primeiro, depois os irmãos
+            # sobre os quais o pacote é construído, como cpf e cnpj para o pix ou a maioria dos
+            # pacotes de documento para o gerador), como o job select os lê de cada
+            # pyproject.toml; por último, o pacote testado.
             - name: Install dependencies
               env:
                   SIBLINGS: ${{ matrix.deps }}
@@ -318,7 +318,7 @@ jobs:
         timeout-minutes: 60
         strategy:
             fail-fast: false
-            # Entries: package, java, checks (Error Prone, google-java-format, parity), mutation.
+            # Entradas: package, java, checks (Error Prone, google-java-format, paridade), mutation.
             matrix: ${{ fromJSON(needs.select.outputs.java) }}
 
         defaults:
@@ -335,12 +335,12 @@ jobs:
                   java-version: ${{ matrix.java }}
                   cache: maven
 
-            # Builds the package and the siblings it depends on (core first) from this checkout,
-            # never from Maven Central, and installs them for the steps below. `verify` runs the
-            # tests with JaCoCo at 100% of lines, branches and methods. The static-analysis
-            # profile (Error Prone, every warning an error, and the google-java-format check)
-            # turns itself on from JDK 21; it runs on the primary version only, so the other
-            # versions turn it off.
+            # Compila o pacote e os irmãos de que depende (core primeiro) a partir deste checkout,
+            # nunca do Maven Central, e os instala para os passos seguintes. O `verify` roda os
+            # testes com o JaCoCo em 100% de linhas, branches e métodos. O perfil static-analysis
+            # (Error Prone, todo aviso como erro, e a checagem do google-java-format) se liga
+            # sozinho a partir do JDK 21; ele roda só na versão primária, então as outras versões
+            # o desligam.
             - name: Build and test (coverage 100%)
               env:
                   PACKAGE: ${{ matrix.package }}
@@ -366,9 +366,11 @@ jobs:
 
     result:
         name: CI result
-        # The one check to require: green when every job the select job picked passed, and when
-        # a job was skipped because the change did not need it. Red when anything failed or was
-        # cancelled, the select job included.
+        # O único check a exigir: verde quando todo job escolhido pelo select passou, e quando um
+        # job foi pulado porque a mudança não precisava dele. Vermelho quando algo falhou ou foi
+        # cancelado, o select incluído. Roda com `always()`, cancelamento incluído: um job pulado
+        # conta como sucesso num check obrigatório, e com `!cancelled()` uma execução cancelada
+        # deixaria o CI result pulado, ou seja, verde.
         if: ${{ always() }}
         needs: [select, format, js, php, python, java]
         runs-on: ubuntu-latest

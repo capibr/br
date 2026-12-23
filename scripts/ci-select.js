@@ -1,31 +1,32 @@
 #!/usr/bin/env node
 /**
- * Picks the CI jobs a change needs: which packages to test, on which runtime versions, and
- * which of them run the mutation tests. Read by the `select` job of .github/workflows/ci.yml,
- * which feeds the JSON matrices it writes to the JS, PHP, Python and Java jobs.
+ * Escolhe os jobs de CI de que uma mudança precisa: quais pacotes testar, em quais versões de
+ * runtime e quais deles rodam os testes de mutação. Lido pelo job `select` do
+ * .github/workflows/ci.yml, que passa as matrizes JSON escritas aqui aos jobs de JS, PHP, Python
+ * e Java.
  *
- * A package is affected when a file under its own directory changed, when its
- * spec/<name>.json or the schema that file names in `$schema` changed, or when a package it
- * depends on is affected (transitively). The dependency graph comes from each package's own
- * manifest (package.json, composer.json, pyproject.toml, pom.xml), so a new package needs no CI
- * edit. The JSON tables in packages/js/<name>/scripts/ are the data source that the other
- * languages' tests compare with too, so they select <name> in every language. Shared files
- * select every package of their language (the root lockfile, the root ESLint config, the Java
- * parent POM) or of every language (this script, ci.yml, spec/schema/reasons.json); Markdown,
- * .mnema/ and the files that no CI job reads select nothing; any other file selects
- * everything, so an unknown file can never skip a test.
+ * Um pacote é afetado quando muda um arquivo do próprio diretório, quando muda o
+ * spec/<nome>.json dele ou o schema que esse arquivo cita em `$schema`, ou quando um pacote de
+ * que ele depende é afetado (transitivamente). O grafo de dependências vem do manifesto de cada
+ * pacote (package.json, composer.json, pyproject.toml, pom.xml), então um pacote novo não pede
+ * edição no CI. As tabelas JSON em packages/js/<nome>/scripts/ são a fonte de dados com que os
+ * testes das outras linguagens também comparam, então elas selecionam <nome> em todas as
+ * linguagens. Arquivos compartilhados selecionam todos os pacotes da linguagem (o lockfile da
+ * raiz, a config do ESLint da raiz, o POM pai do Java) ou de todas as linguagens (este script, o
+ * ci.yml, o spec/schema/reasons.json); Markdown, .mnema/ e os arquivos que nenhum job de CI lê
+ * não selecionam nada; qualquer outro arquivo seleciona tudo, para que um arquivo desconhecido
+ * nunca pule um teste.
  *
- * Modes:
- *   --mode pr --base <rev> --head <rev>    affected packages, every runtime version
- *   --mode push --base <rev> --head <rev>  every package on the primary version only; the
- *                                          mutation tests run for the packages the push
- *                                          affected (for every package when --base is empty
- *                                          or unknown)
- *   --mode full [--all-versions]           every package, mutation tests included
+ * Modos:
+ *   --mode pr --base <rev> --head <rev>    pacotes afetados, em todas as versões de runtime
+ *   --mode push --base <rev> --head <rev>  todos os pacotes, só na versão primária; os testes
+ *                                          de mutação rodam nos pacotes que o push afetou (em
+ *                                          todos quando --base está vazio ou é desconhecido)
+ *   --mode full [--all-versions]           todos os pacotes, testes de mutação incluídos
  *
- * The runtime versions come from the CI_RUNTIMES environment variable (JSON, see
- * parseRuntimes). Results go to $GITHUB_OUTPUT and $GITHUB_STEP_SUMMARY when they are set,
- * and to stdout otherwise.
+ * As versões de runtime vêm da variável de ambiente CI_RUNTIMES (JSON, veja parseRuntimes). Os
+ * resultados vão para $GITHUB_OUTPUT e $GITHUB_STEP_SUMMARY quando estão definidas, e para a
+ * saída padrão nos outros casos.
  */
 import { execFileSync } from 'node:child_process';
 import { appendFileSync, existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -41,10 +42,10 @@ const MANIFESTS = {
     java: 'pom.xml',
 };
 
-/** The matrix key that holds the runtime version, as the job names in ci.yml use it. */
+/** A chave da matriz que guarda a versão de runtime, como os nomes de job do ci.yml a usam. */
 export const VERSION_KEYS = { js: 'node', php: 'php', python: 'python', java: 'java' };
 
-/** Files that no CI job reads, or that only the always-on jobs (Prettier, em dash) read. */
+/** Arquivos que nenhum job de CI lê, ou que só os jobs fixos (Prettier, travessão) leem. */
 const IGNORED = [
     /\.md$/i,
     /(^|\/)LICENSE(\.[a-z]+)?$/i,
@@ -58,7 +59,7 @@ const IGNORED = [
     /^\.(prettierrc\.json|prettierignore|editorconfig|lintstagedrc\.json|gitignore|gitattributes)$/,
 ];
 
-/** Files that every package of every language reads, or that drive CI itself. */
+/** Arquivos que todo pacote de toda linguagem lê, ou que comandam o próprio CI. */
 const EVERYTHING = [
     /^\.github\/workflows\/ci\.yml$/,
     /^\.github\/actions\//,
@@ -66,7 +67,7 @@ const EVERYTHING = [
     /^spec\/schema\/reasons\.json$/,
 ];
 
-/** Files that every package of one language reads. */
+/** Arquivos que todo pacote de uma linguagem lê. */
 const LANGUAGE_WIDE = {
     js: [
         /^package(-lock)?\.json$/,
@@ -83,39 +84,39 @@ const LANGUAGE_WIDE = {
         /^\.python-version$/,
         /^requirements[^/]*$/,
     ],
-    // The parent and aggregator POM (plugins, gates, modules), the Maven config of the build
-    // and the table generator.
+    // O POM pai e agregador (plugins, gates, módulos), a config do Maven do build e o gerador
+    // de tabelas.
     java: [/^packages\/java\/pom\.xml$/, /^packages\/java\/\.mvn\//, /^packages\/java\/scripts\//],
 };
 
-/** The data tables of a JS package, which the tests of every language compare with. */
+/** As tabelas de dados de um pacote JS, com as quais os testes de toda linguagem comparam. */
 const SHARED_SOURCES = /^packages\/js\/([^/]+)\/scripts\/[^/]+\.json$/;
 
 /**
- * Packages whose directory is not the name of the spec file they read: the PHP side of `faker`
- * is `packages/php/faker-provider` (AGENTS.md rule 8). Every other package reads
- * spec/<directory>.json, when that file exists.
+ * Pacotes cujo diretório não é o nome do arquivo de spec que leem: o lado PHP do `faker` é o
+ * `packages/php/faker-provider` (regra 8 do AGENTS.md). Todo outro pacote lê o
+ * spec/<diretório>.json, quando esse arquivo existe.
  */
 export const SPEC_ALIASES = { php: { 'faker-provider': 'faker' } };
 
-/** The spec document a package reads: its alias, or its own directory name. */
+/** O documento de spec que um pacote lê: o apelido dele, ou o nome do próprio diretório. */
 export function specOf(language, pkg) {
     return SPEC_ALIASES[language]?.[pkg] ?? pkg;
 }
 
-/** The packages of one language that read spec/<doc>.json. */
+/** Os pacotes de uma linguagem que leem o spec/<doc>.json. */
 function readersOf(repo, language, doc) {
     return repo.languages[language].packages.filter((pkg) => specOf(language, pkg) === doc);
 }
 
-/** PEP 503 name normalization, so `capibr_core` and `Capibr-Core` name the same project. */
+/** Normalização de nome da PEP 503: `capibr_core` e `Capibr-Core` são o mesmo projeto. */
 export function normalizePythonName(name) {
     return name.toLowerCase().replace(/[-_.]+/g, '-');
 }
 
 /**
- * Collects the strings of a TOML array that starts at `text[start]` (the `[`), with nested
- * arrays and inline tables skipped over. Returns the strings and the index after the `]`.
+ * Junta as strings de um array TOML que começa em `text[start]` (o `[`), passando por cima de
+ * arrays aninhados e tabelas inline. Devolve as strings e o índice depois do `]`.
  */
 function readTomlArray(text, start) {
     const strings = [];
@@ -148,9 +149,9 @@ function readTomlArray(text, start) {
 }
 
 /**
- * Reads the project name and every requirement of a pyproject.toml: [project] dependencies,
- * [project.optional-dependencies] and [dependency-groups]. Only what the CI needs, not a
- * TOML parser.
+ * Lê o nome do projeto e todos os requisitos de um pyproject.toml: dependencies de [project],
+ * [project.optional-dependencies] e [dependency-groups]. Só o que o CI precisa, não é um parser
+ * de TOML.
  */
 export function parsePyproject(text) {
     let table = '';
@@ -183,7 +184,7 @@ export function parsePyproject(text) {
         if (!wanted || text[valueStart] !== '[') continue;
         const { strings, end } = readTomlArray(text, valueStart);
         requirements.push(...strings);
-        // Skip the lines the array spans.
+        // Pula as linhas que o array ocupa.
         while (offset < end && index + 1 < lines.length) {
             index++;
             offset += lines[index].length + 1;
@@ -196,17 +197,17 @@ export function parsePyproject(text) {
     return { name, requirements: names };
 }
 
-/** The text of every `<tag>...</tag>` element of an XML fragment, in order (no nesting). */
+/** O texto de cada elemento `<tag>...</tag>` de um trecho de XML, em ordem (sem aninhamento). */
 function xmlElements(text, tag) {
     const pattern = new RegExp(`<${tag}(?:\\s[^>]*)?>([\\s\\S]*?)</${tag}>`, 'g');
     return [...text.matchAll(pattern)].map((match) => match[1]);
 }
 
 /**
- * Reads the artifactId of a module's pom.xml and the artifactId of every dependency it
- * declares, whatever the scope. The `<parent>` block, the plugins and the profiles are left
- * out, so the parent POM and the build tools never count as a dependency. Only what the CI
- * needs, not an XML parser.
+ * Lê o artifactId do pom.xml de um módulo e o artifactId de cada dependência que ele declara,
+ * qualquer que seja o escopo. O bloco `<parent>`, os plugins e os perfis ficam de fora, então o
+ * POM pai e as ferramentas de build nunca contam como dependência. Só o que o CI precisa, não é
+ * um parser de XML.
  */
 export function parsePom(text) {
     const body = text
@@ -226,7 +227,7 @@ export function parsePom(text) {
     return { name: name ? name[1] : null, requirements };
 }
 
-/** Name and dependency names of one manifest, by language. */
+/** Nome e nomes das dependências de um manifesto, por linguagem. */
 export function parseManifest(language, text) {
     if (language === 'python') return parsePyproject(text);
     if (language === 'java') return parsePom(text);
@@ -240,9 +241,9 @@ export function parseManifest(language, text) {
 }
 
 /**
- * Reads the packages of each language and the dependencies between them, plus the schema each
- * spec file names. Packages are directories under packages/<language>/ that hold the
- * language's manifest.
+ * Lê os pacotes de cada linguagem e as dependências entre eles, mais o schema que cada arquivo
+ * de spec cita. Pacotes são os diretórios em packages/<linguagem>/ que têm o manifesto da
+ * linguagem.
  */
 export function loadRepo(root) {
     const repo = { languages: {}, specSchemas: {} };
@@ -288,8 +289,9 @@ export function loadRepo(root) {
 }
 
 /**
- * Maps changed paths to the packages they touch directly. Returns, per language, the set of
- * packages hit, plus the reason for each path, for the job summary.
+ * Relaciona os caminhos alterados aos pacotes que eles tocam diretamente. Devolve, por
+ * linguagem, o conjunto de pacotes atingidos, mais o motivo de cada caminho, para o resumo do
+ * job.
  */
 export function classify(files, repo) {
     const hits = Object.fromEntries(LANGUAGES.map((language) => [language, new Set()]));
@@ -334,7 +336,7 @@ export function classify(files, repo) {
                 hits[language].add(dir);
                 reasons.push({ file, why: `${language} ${dir}` });
             } else {
-                // A directory with no manifest (a package being added or removed): be safe.
+                // Um diretório sem manifesto (um pacote sendo criado ou removido): na dúvida, tudo.
                 selectAll([language], file, `every ${language} package (unknown package ${dir})`);
             }
             continue;
@@ -374,7 +376,7 @@ export function classify(files, repo) {
     return { hits, reasons };
 }
 
-/** Adds every package that depends, directly or not, on a package in `selected`. */
+/** Acrescenta todo pacote que depende, direta ou indiretamente, de um pacote de `selected`. */
 export function withDependents(selected, deps) {
     const result = new Set(selected);
     let grew = true;
@@ -390,7 +392,7 @@ export function withDependents(selected, deps) {
     return result;
 }
 
-/** The siblings a package needs, transitively, in install order (dependencies first). */
+/** Os irmãos de que um pacote precisa, transitivamente, na ordem de instalação. */
 export function installOrder(pkg, deps) {
     const order = [];
     const visit = (name, trail) => {
@@ -404,7 +406,7 @@ export function installOrder(pkg, deps) {
     return order.filter((name) => name !== pkg);
 }
 
-/** Affected packages per language, dependents included. */
+/** Pacotes afetados por linguagem, dependentes incluídos. */
 export function affected(files, repo) {
     const { hits, reasons } = classify(files, repo);
     const packages = {};
@@ -415,9 +417,9 @@ export function affected(files, repo) {
 }
 
 /**
- * Validates CI_RUNTIMES: per language, the `versions` to test on a pull request and the
- * `primary` one (static checks, mutation tests and the push run); PHP also names the `style`
- * version that runs php-cs-fixer (the lowest supported).
+ * Valida o CI_RUNTIMES: por linguagem, as `versions` a testar num pull request e a `primary`
+ * (checagens estáticas, testes de mutação e a execução do push); o PHP também diz a versão
+ * `style`, que roda o php-cs-fixer (a menor suportada).
  */
 export function parseRuntimes(json) {
     const runtimes = JSON.parse(json);
@@ -435,7 +437,7 @@ export function parseRuntimes(json) {
     return runtimes;
 }
 
-/** Orders packages the way the dependency graph does, so `core` comes first in the UI. */
+/** Ordena os pacotes como o grafo de dependências, para o `core` vir primeiro na interface. */
 function ordered(set, deps) {
     const all = Object.keys(deps).sort();
     const order = [];
@@ -448,8 +450,8 @@ function ordered(set, deps) {
 }
 
 /**
- * Builds the matrix of one language: one entry per package and version, with the flags the
- * steps read (`checks`: typecheck, lint, parity; `style`: php-cs-fixer; `mutation`).
+ * Monta a matriz de uma linguagem: uma entrada por pacote e versão, com as flags que os passos
+ * leem (`checks`: typecheck, lint, paridade; `style`: php-cs-fixer; `mutation`).
  */
 export function buildMatrix(language, packages, mutation, allVersions, repo, runtimes) {
     const runtime = runtimes[language];
@@ -474,7 +476,7 @@ export function buildMatrix(language, packages, mutation, allVersions, repo, run
     return { include };
 }
 
-/** Everything the workflow needs for one event. */
+/** Tudo de que o workflow precisa para um evento. */
 export function plan({ mode, files, mutationFiles, allVersions, repo, runtimes }) {
     const everything = Object.fromEntries(
         LANGUAGES.map((language) => [language, new Set(repo.languages[language].packages)]),
@@ -516,7 +518,7 @@ export function plan({ mode, files, mutationFiles, allVersions, repo, runtimes }
     return { matrices, reasons };
 }
 
-/** Paths that differ between two revisions, renames as a delete plus an add. */
+/** Caminhos que diferem entre duas revisões, com renomeações como uma remoção mais um acréscimo. */
 export function changedFiles(root, base, head) {
     const output = execFileSync(
         'git',
@@ -539,10 +541,10 @@ function parseArgs(argv) {
     return args;
 }
 
-/** Rows of the changed-file table in the job summary, so a huge diff stays readable. */
+/** Linhas da tabela de arquivos alterados no resumo do job, para um diff enorme seguir legível. */
 const SUMMARY_ROWS = 100;
 
-/** The job summary: what runs, and why. */
+/** O resumo do job: o que roda, e por quê. */
 export function summary(result) {
     const lines = ['## Packages selected for this run', ''];
     for (const language of LANGUAGES) {

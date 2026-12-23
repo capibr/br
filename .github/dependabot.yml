@@ -1,10 +1,12 @@
 version: 2
 
-# Updates come grouped so that a weekly round is a few pull requests, not one per package:
-# minor and patch bumps travel together, and each major comes alone to be read with care.
-# Commit prefixes use scopes from commitlint.config.js.
+# As atualizações vêm agrupadas para que a rodada semanal seja de poucos pull requests, não um por
+# pacote: minor e patch viajam juntos, e cada major vem sozinho para ser lido com cuidado. Os
+# prefixos de commit usam escopos do commitlint.config.js. Os pacotes Capibr entre si ficam de
+# fora em todo ecossistema: eles usam faixas (^0.1, >=0.1.0,<0.2, [0.1.0,0.2)) que uma release
+# não precisa subir, e o Release Please cuida das versões.
 updates:
-    # Root tooling and every JS workspace share one lockfile at the root.
+    # As ferramentas da raiz e todos os workspaces JS dividem um lockfile só, na raiz.
     - package-ecosystem: npm
       directory: /
       schedule:
@@ -16,23 +18,23 @@ updates:
       commit-message:
           prefix: 'chore(deps)'
       groups:
-          # Vitest and its @vitest/* packages are released in lockstep: bumping one alone
-          # breaks the install, so they travel in one pull request.
+          # O Vitest e os pacotes @vitest/* saem juntos: subir um sozinho quebra a instalação,
+          # então eles viajam num pull request só.
           vitest:
               patterns: ['vitest', '@vitest/*']
           npm-minor-patch:
               patterns: ['*']
               update-types: [minor, patch]
       ignore:
-          # Stryker's Vitest runner does not support Vitest 5 yet (stryker-js #6210): every
-          # covered mutant survives. Drop these once the runner supports it.
+          # O runner de Vitest do Stryker ainda não suporta o Vitest 5 (stryker-js #6210): todo
+          # mutante coberto sobrevive. Tire estas linhas quando o runner suportar.
           - dependency-name: 'vitest'
             update-types: ['version-update:semver-major']
           - dependency-name: '@vitest/*'
             update-types: ['version-update:semver-major']
           - dependency-name: '@capibr/*'
 
-    # Each PHP package has its own composer.json.
+    # Cada pacote PHP tem o próprio composer.json.
     - package-ecosystem: composer
       directories:
           - /packages/php/core
@@ -76,7 +78,7 @@ updates:
       ignore:
           - dependency-name: 'capibr/*'
 
-    # Each Python package has its own pyproject.toml (dev tools in [dependency-groups]).
+    # Cada pacote Python tem o próprio pyproject.toml (ferramentas de dev em [dependency-groups]).
     - package-ecosystem: pip
       directories:
           - /packages/python/core
@@ -119,9 +121,7 @@ updates:
       ignore:
           - dependency-name: 'capibr-*'
 
-    # The Java packages are modules of one Maven build (packages/java/pom.xml). The Capibr
-    # siblings use a version range ([0.1.0,0.2), the ^0.1 of npm and Composer) that a release
-    # does not need to bump, so Dependabot leaves them alone.
+    # Os pacotes Java são módulos de um build Maven só (packages/java/pom.xml).
     - package-ecosystem: maven
       directory: /packages/java
       schedule:

@@ -3,7 +3,7 @@ name: Commitlint
 on:
     pull_request:
         branches: [main]
-        # `edited` fires when the title changes, which is what gets linted.
+        # O `edited` dispara quando o título muda, e é o título que passa pelo lint.
         types: [opened, edited, synchronize, reopened]
 
 permissions:
@@ -12,10 +12,10 @@ permissions:
 jobs:
     pr-title:
         name: PR title
-        # Merges are squash-only, so the PR title is the commit that lands on main.
-        # Bot titles are generated and follow their own style, so only human PRs are
-        # checked. Gating on the PR author, not the actor, keeps a human push to a bot
-        # branch from flipping the result.
+        # O merge é sempre squash, então o título do PR é o commit que chega na main. Os
+        # títulos de bots são gerados e seguem o próprio estilo, então só os PRs de pessoas são
+        # checados. Olhar o autor do PR, e não o ator, impede que um push humano num branch de
+        # bot mude o resultado.
         if: >-
             github.event.pull_request.user.login != 'dependabot[bot]' &&
             github.event.pull_request.user.login != 'github-actions[bot]'
@@ -34,8 +34,8 @@ jobs:
             - name: Install dependencies
               run: npm ci
 
-            # The title goes through an env var, never straight into the script:
-            # it is attacker-controlled text.
+            # O título passa por uma variável de ambiente, nunca direto no script: é um texto que
+            # quem abre o PR controla.
             - name: Lint PR title
               env:
                   PR_TITLE: ${{ github.event.pull_request.title }}
