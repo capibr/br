@@ -60,7 +60,7 @@ def test_email_shape_and_length() -> None:
         assert reason(value) is ReasonCode.INVALID_FORMAT
     for space in ("\t", "\n", "\v", "\f", "\r"):
         assert reason(f"pix@bcb{space}gov.br") is ReasonCode.INVALID_FORMAT
-    assert reason("pix@bcb.gov\u00a0br") is None  # only ASCII whitespace is refused
+    assert reason("pix@bcb.gov\u00a0br") is None  # só espaço em branco ASCII é recusado
     assert reason("a" * 71 + "@x.com") is None
     assert reason("a" * 72 + "@x.com") is ReasonCode.INVALID_FORMAT
 
@@ -68,7 +68,7 @@ def test_email_shape_and_length() -> None:
 def test_counts_the_email_length_in_utf8_bytes() -> None:
     assert reason("\u00e9" + "a" * 69 + "@x.com") is None
     assert reason("\u00e9\u00e9" + "a" * 68 + "@x.com") is ReasonCode.INVALID_FORMAT
-    # A lone surrogate is three bytes, as TextEncoder's U+FFFD.
+    # Um surrogate solto ocupa três bytes, como o U+FFFD do TextEncoder.
     assert reason("\ud800" + "a" * 68 + "@x.com") is None
     assert reason("\ud800" + "a" * 69 + "@x.com") is ReasonCode.INVALID_FORMAT
 
