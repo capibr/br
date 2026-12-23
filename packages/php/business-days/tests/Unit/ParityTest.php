@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Capibr\BusinessDays\DiasUteis;
+use Capibr\BusinessDays\BusinessDays;
 
 /*
  * Paridade entre linguagens: spec/business-days.json, na raiz do repositório, é lido por este
@@ -14,7 +14,7 @@ use Capibr\BusinessDays\DiasUteis;
  * Sobe a partir de $start até o spec/$file mais próximo, para o teste funcionar em
  * qualquer cópia do pacote (o Infection o roda a partir de um diretório temporário).
  */
-function diasUteisSpecPath(string $start, string $file): string
+function businessDaysSpecPath(string $start, string $file): string
 {
     $dir = $start;
     while (!is_file($dir . '/spec/' . $file)) {
@@ -29,16 +29,16 @@ function diasUteisSpecPath(string $start, string $file): string
 }
 
 /** @param array{date?: string, start?: string, end?: string, amount?: int, uf?: string, optional?: bool} $a */
-function diasUteisRun(string $function, array $a): mixed
+function businessDaysRun(string $function, array $a): mixed
 {
     $uf = $a['uf'] ?? null;
     $optional = $a['optional'] ?? false;
 
     return match ($function) {
-        'isBusinessDay' => DiasUteis::isBusinessDay($a['date'] ?? '', $uf, $optional),
-        'addBusinessDays' => DiasUteis::addBusinessDays($a['date'] ?? '', $a['amount'] ?? 0, $uf, $optional),
-        'businessDaysBetween' => DiasUteis::businessDaysBetween($a['start'] ?? '', $a['end'] ?? '', $uf, $optional),
-        'nextBusinessDay' => DiasUteis::nextBusinessDay($a['date'] ?? '', $uf, $optional),
+        'isBusinessDay' => BusinessDays::isBusinessDay($a['date'] ?? '', $uf, $optional),
+        'addBusinessDays' => BusinessDays::addBusinessDays($a['date'] ?? '', $a['amount'] ?? 0, $uf, $optional),
+        'businessDaysBetween' => BusinessDays::businessDaysBetween($a['start'] ?? '', $a['end'] ?? '', $uf, $optional),
+        'nextBusinessDay' => BusinessDays::nextBusinessDay($a['date'] ?? '', $uf, $optional),
         default => throw new LogicException("Unknown function {$function}"),
     };
 }
@@ -49,7 +49,7 @@ function diasUteisRun(string $function, array $a): mixed
  *     cases: list<array{function: string, args: array{date?: string, start?: string, end?: string, amount?: int, uf?: string, optional?: bool}, expected?: mixed, error?: bool}>,
  * } $spec
  */
-$spec = json_decode((string) file_get_contents(diasUteisSpecPath(__DIR__, 'business-days.json')), true, 512, JSON_THROW_ON_ERROR);
+$spec = json_decode((string) file_get_contents(businessDaysSpecPath(__DIR__, 'business-days.json')), true, 512, JSON_THROW_ON_ERROR);
 
 describe('Parity: spec/business-days.json, same answers in PHP and TypeScript', function () use ($spec) {
     it('is the business-days spec', function () use ($spec) {
@@ -62,9 +62,9 @@ describe('Parity: spec/business-days.json, same answers in PHP and TypeScript', 
 
         it($name, function () use ($case) {
             if (($case['error'] ?? false) === true) {
-                expect(fn () => diasUteisRun($case['function'], $case['args']))->toThrow(Exception::class);
+                expect(fn () => businessDaysRun($case['function'], $case['args']))->toThrow(Exception::class);
             } else {
-                expect(diasUteisRun($case['function'], $case['args']))->toBe($case['expected']);
+                expect(businessDaysRun($case['function'], $case['args']))->toBe($case['expected']);
             }
         });
     }
