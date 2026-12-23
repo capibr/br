@@ -85,7 +85,7 @@ describe('dates', () => {
         expect(fromDayNumber(0)).toEqual({ year: 1970, month: 1, day: 1 });
         expect(fromDayNumber(11016)).toEqual({ year: 2000, month: 2, day: 29 });
         expect(fromDayNumber(2932896)).toEqual({ year: 9999, month: 12, day: 31 });
-        // Every day of a 400-year cycle round-trips and agrees with Date.UTC.
+        // Todo dia de um ciclo de 400 anos vai e volta e concorda com Date.UTC.
         const start = toDayNumber({ year: 2000, month: 1, day: 1 });
         const wrong: number[] = [];
         for (let n = start; n < start + 146097; n++) {

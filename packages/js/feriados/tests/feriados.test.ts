@@ -138,7 +138,7 @@ describe('rules in time', () => {
                 expect(has(rule.since - 1), `${rule.id} before ${rule.since}`).toBe(false);
             }
             const first = Math.max(rule.since, 1950);
-            // Consciência Negra of AP and MT gives way to the national one from 2024 on.
+            // A Consciência Negra do AP e do MT cede lugar à nacional a partir de 2024.
             if (
                 first < 2024 ||
                 rule.id === 'consciencia-negra' ||
@@ -156,7 +156,7 @@ describe('UFs', () => {
         for (const uf of UFS) {
             expect(holidays(2026, { uf: uf.toLowerCase() })).toEqual(holidays(2026, { uf }));
         }
-        // GO, MG, PR and SC have no state holiday of their own.
+        // GO, MG, PR e SC não têm feriado estadual próprio.
         for (const uf of ['GO', 'MG', 'PR', 'SC']) {
             expect(holidays(2026, { uf })).toEqual(holidays(2026));
         }

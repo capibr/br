@@ -25,7 +25,7 @@ describe('validation', () => {
             expect(reason(`11${d}2345678`), `landline ${d}`).toBe(landline);
             expect(reason(`11${d}23456789`), `mobile ${d}`).toBe(mobile);
         }
-        // Only the first digit counts.
+        // Só o primeiro dígito conta.
         expect(reason('1112345678')).toBe('invalid_format');
         expect(reason('1172345678')).toBe('invalid_format');
         expect(reason('11612345789')).toBe('invalid_format');
@@ -56,12 +56,12 @@ describe('validation', () => {
         expect(new Telefone('05001234567').info()?.type).toBe('donation');
         expect(new Telefone('09001234567').info()?.type).toBe('premium_rate');
         expect(reason('0800123456')).toBe('wrong_length');
-        // 0 + 11 digits: the 0 is the national prefix, and 80 no area code in force.
+        // 0 + 11 dígitos: o 0 é o prefixo nacional, e 80 não é código de área em vigor.
         expect(reason('080012345678')).toBe('invalid_format');
         expect(reason('0800123456789')).toBe('wrong_length');
         expect(reason('0800')).toBe('invalid_format');
         expect(reason('0123456789')).toBe('wrong_length');
-        // 0 + 10 digits that are no series: the 0 is the national prefix.
+        // 0 + 10 dígitos que não são série: o 0 é o prefixo nacional.
         expect(new Telefone('03011234567').strip()).toBe('3011234567');
         expect(new Telefone('08011234567').strip()).toBe('8011234567');
     });
@@ -228,7 +228,7 @@ describe('lists and exceptions', () => {
     });
 });
 
-/** Makes Math.random() return, in order, the values that draw `indexes` from `size` options. */
+/** Faz Math.random() devolver, em ordem, os valores que sorteiam `indexes` entre `size` opções. */
 function draw(draws: [number, number][]): void {
     const spy = vi.spyOn(Math, 'random');
     for (const [i, size] of draws) {

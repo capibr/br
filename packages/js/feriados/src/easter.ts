@@ -2,9 +2,9 @@ import { assertYear, formatDate } from './dates.js';
 import type { CalendarDate } from './types.js';
 
 /**
- * Easter Sunday of the Gregorian calendar: the "anonymous Gregorian algorithm" in Jean Meeus,
- * Astronomical Algorithms, 2nd ed., chapter 8, with its two steps f = (b + 8) / 25 and
- * g = (b - f + 1) / 3 folded into the equivalent g = (8b + 13) / 25.
+ * Domingo de Páscoa do calendário gregoriano: o "algoritmo gregoriano anônimo" de Jean Meeus,
+ * Astronomical Algorithms, 2ª ed., capítulo 8, com os dois passos f = (b + 8) / 25 e
+ * g = (b - f + 1) / 3 reunidos no equivalente g = (8b + 13) / 25.
  */
 export function easterDate(year: number): CalendarDate {
     const a = year % 19;
@@ -22,7 +22,7 @@ export function easterDate(year: number): CalendarDate {
     return { year, month: Math.floor(n / 31), day: (n % 31) + 1 };
 }
 
-/** Easter Sunday of `year` as `yyyy-mm-dd` (years 1950 to 9999). */
+/** Domingo de Páscoa de `year` como `yyyy-mm-dd` (anos de 1950 a 9999). */
 export function easter(year: number): string {
     assertYear(year);
     return formatDate(easterDate(year));

@@ -15,7 +15,7 @@ describe('easter', () => {
         for (let year = 1950; year <= 9999; year++) {
             dates.push(easter(year));
         }
-        // sha256 of the same comma-separated list built with python-dateutil 2.9.0.
+        // sha256 da mesma lista separada por vírgulas, montada com python-dateutil 2.9.0.
         expect(createHash('sha256').update(dates.join(',')).digest('hex')).toBe(
             '2a6394b4bf21b6add8d9aa6d891eb69895a6252e9fc7694a6ef44153c664a46b',
         );

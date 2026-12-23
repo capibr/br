@@ -1,5 +1,5 @@
-// GENERATED FILE, do not edit: run `npm run generate` (scripts/generate.mjs) instead.
-// Source: scripts/regras.json, read from these official pages on 2026-12-23:
+// ARQUIVO GERADO, não edite: rode `npm run generate` (scripts/generate.mjs).
+// Fonte: scripts/regras.json, lido destas páginas oficiais em 2026-12-23:
 // - https://legis.senado.leg.br/norma/542212/publicacao/34620063
 // - https://agenciagov.ebc.com.br/noticias/202512/confira-o-calendario-oficial-de-feriados-nacionais-e-pontos-facultativos-em-2026
 // - https://planalto.gov.br/ccivil_03/leis/L9093.htm
@@ -33,21 +33,21 @@
 
 import type { HolidayType, Uf } from './types.js';
 
-/** One holiday rule: a fixed day of the year, or a day counted from Easter Sunday. */
+/** Uma regra de feriado: um dia fixo do ano ou um dia contado a partir do domingo de Páscoa. */
 export interface Rule {
     readonly id: string;
     readonly name: string;
     readonly type: HolidayType;
-    /** The state of a state holiday; `null` for the national ones. */
+    /** O estado de um feriado estadual; `null` nos nacionais. */
     readonly uf: Uf | null;
-    /** Month and day of a fixed holiday; both 0 when `easter` is set. */
+    /** Mês e dia de um feriado fixo; os dois valem 0 quando `easter` está definido. */
     readonly month: number;
     readonly day: number;
-    /** Days after (or, negative, before) Easter Sunday; `null` for a fixed holiday. */
+    /** Dias depois (ou, se negativo, antes) do domingo de Páscoa; `null` num feriado fixo. */
     readonly easter: number | null;
-    /** First year the rule applies to; 0 when it applies to every year. */
+    /** Primeiro ano em que a regra vale; 0 quando vale em todos os anos. */
     readonly since: number;
-    /** The legal basis, as the source names it. */
+    /** A base legal, como a fonte a nomeia. */
     readonly law: string;
 }
 

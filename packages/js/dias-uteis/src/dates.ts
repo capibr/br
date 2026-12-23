@@ -1,4 +1,4 @@
-/** First and last years @capibr/feriados knows. */
+/** Primeiro e último anos que o @capibr/feriados conhece. */
 export const MIN_YEAR = 1950;
 export const MAX_YEAR = 9999;
 
@@ -13,8 +13,9 @@ function daysInMonth(year: number, month: number): number {
 }
 
 /**
- * Reads a calendar date from a `yyyy-mm-dd` string or a `Date` (its local year, month and day)
- * and returns its day number (days since 1970-01-01, in UTC, so no time zone can move it).
+ * Lê uma data de calendário de uma string `yyyy-mm-dd` ou de um `Date` (com ano, mês e dia
+ * locais) e devolve o número do dia (dias desde 1970-01-01, em UTC, para que nenhum fuso
+ * horário o desloque).
  */
 export function toDayNumber(value: unknown): number {
     let year: number;
@@ -47,7 +48,7 @@ export function toDayNumber(value: unknown): number {
     return Date.UTC(year, month - 1, day) / DAY_MS;
 }
 
-/** The `yyyy-mm-dd` date of a day number from year 1000 on. */
+/** A data `yyyy-mm-dd` de um número de dia, do ano 1000 em diante. */
 export function toIsoDate(dayNumber: number): string {
     const date = new Date(dayNumber * DAY_MS);
     return `${date.getUTCFullYear()}-${pad(date.getUTCMonth() + 1)}-${pad(date.getUTCDate())}`;
@@ -57,7 +58,7 @@ function pad(value: number): string {
     return String(value).padStart(2, '0');
 }
 
-/** Day of the week of a day number: 0 is Sunday, 6 is Saturday. */
+/** Dia da semana de um número de dia: 0 é domingo, 6 é sábado. */
 export function weekday(dayNumber: number): number {
     return new Date(dayNumber * DAY_MS).getUTCDay();
 }

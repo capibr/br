@@ -1,26 +1,28 @@
 import { isHoliday } from '@capibr/feriados';
 import { toDayNumber, toIsoDate, weekday } from './dates.js';
 
-/** Options shared by every function. */
+/** Opções comuns a todas as funções. */
 export interface BusinessDayOptions {
-    /** Also closes the state holidays of this state (case and surrounding spaces are ignored). */
+    /**
+     * Também fecha os feriados estaduais deste estado (caixa e espaços das pontas são ignorados).
+     */
     readonly uf?: string | null;
-    /** Also closes the federal optional days off (pontos facultativos). Default `false`. */
+    /** Também fecha os pontos facultativos federais. Padrão `false`. */
     readonly optional?: boolean;
 }
 
 /**
- * True when `date` (a `yyyy-mm-dd` string or a `Date`, read as a calendar date) is a business
- * day: Monday to Friday, not a national holiday, not a state holiday of `options.uf` and, with
- * `options.optional`, not a federal optional day off.
+ * `true` quando `date` (uma string `yyyy-mm-dd` ou um `Date`, lido como data de calendário) é
+ * dia útil: de segunda a sexta, não é feriado nacional nem feriado estadual de `options.uf` e,
+ * com `options.optional`, não é ponto facultativo federal.
  */
 export function isBusinessDay(date: string | Date, options: BusinessDayOptions = {}): boolean {
     return isOpen(toDayNumber(date), options);
 }
 
 /**
- * The date `amount` business days after `date` (before it when `amount` is negative); `date`
- * itself is never counted, so `amount` 0 returns `date` unchanged.
+ * A data `amount` dias úteis depois de `date` (antes, quando `amount` é negativo); a própria
+ * `date` nunca é contada, então `amount` 0 devolve `date` sem alteração.
  */
 export function addBusinessDays(
     date: string | Date,
@@ -42,9 +44,9 @@ export function addBusinessDays(
 }
 
 /**
- * Business days from `start` to `end`: walks from `start` towards `end` and counts the business
- * days it steps on, leaving `start` out and counting `end`. The count is negative when `end`
- * comes before `start`. So `businessDaysBetween(d, addBusinessDays(d, n))` is `n` for any `n`.
+ * Dias úteis de `start` a `end`: anda de `start` em direção a `end` e conta os dias úteis em
+ * que pisa, deixando `start` de fora e contando `end`. A contagem é negativa quando `end` vem
+ * antes de `start`. Assim `businessDaysBetween(d, addBusinessDays(d, n))` é `n` para qualquer `n`.
  */
 export function businessDaysBetween(
     start: string | Date,
@@ -64,7 +66,7 @@ export function businessDaysBetween(
     return count;
 }
 
-/** The first business day after `date` (the date itself is not included). */
+/** O primeiro dia útil depois de `date` (a própria data não entra). */
 export function nextBusinessDay(date: string | Date, options: BusinessDayOptions = {}): string {
     return addBusinessDays(date, 1, options);
 }

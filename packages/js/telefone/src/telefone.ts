@@ -12,8 +12,8 @@ import { SHORT_CODES } from './short-codes.js';
 import type { TelefoneInfo, TelefoneType } from './types.js';
 
 /**
- * Series of the non-geographic codes (Código Não Geográfico, 10 digits dialled after the
- * national prefix 0), Resolução Anatel 749/2022, art. 18.
+ * Séries dos códigos não geográficos (Código Não Geográfico, 10 dígitos discados depois do
+ * prefixo nacional 0), Resolução Anatel 749/2022, art. 18.
  */
 const NON_GEOGRAPHIC: ReadonlyMap<string, TelefoneType> = new Map<string, TelefoneType>([
     ['300', 'shared_cost'],
@@ -24,12 +24,12 @@ const NON_GEOGRAPHIC: ReadonlyMap<string, TelefoneType> = new Map<string, Telefo
 ]);
 
 /**
- * Validates Brazilian phone numbers by Anatel's numbering plan (Resolução Anatel
- * 749/2022): numbers with an area code (landline, mobile, satellite), non-geographic
- * numbers (0300, 0303, 0500, 0800, 0900) and designated short codes (190, 192 and others).
+ * Valida números de telefone brasileiros pelo plano de numeração da Anatel (Resolução Anatel
+ * 749/2022): números com código de área (fixo, celular, satélite), números não geográficos
+ * (0300, 0303, 0500, 0800, 0900) e códigos curtos designados (190, 192 e outros).
  *
- * The input may carry the country code (`+55`), the national prefix `0`, a carrier
- * selection code (`0 21 11 ...`), ASCII whitespace, dots, hyphens and parentheses.
+ * A entrada pode trazer o código do país (`+55`), o prefixo nacional `0`, um código de
+ * seleção de prestadora (`0 21 11 ...`), espaços em branco ASCII, pontos, hífens e parênteses.
  */
 export class Telefone extends AbstractValidatableDocument {
     protected documentName(): string {
@@ -37,18 +37,18 @@ export class Telefone extends AbstractValidatableDocument {
     }
 
     /**
-     * Generates a valid number of the given kind, for test data.
+     * Gera um número válido do tipo dado, para dados de teste.
      *
-     * Mobile numbers start with 9 and landlines with 2 to 5, the ranges in use; the
-     * plan also reserves 7 and 8 (mobile) and 6 (landline) for later use.
+     * Os celulares começam com 9 e os fixos com 2 a 5, as faixas em uso; o plano também reserva
+     * 7 e 8 (celular) e 6 (fixo) para uso futuro.
      *
-     * @param type The kind of number (default `'mobile'`).
-     * @param ddd The area code for landline, mobile and satellite numbers; a random
-     *   one when left out. Ignored by the other kinds.
-     * @param formatted When true, returns the national form ({@link format}).
-     * @throws {@link ValidationException} (reason `unknown_uf`) When `ddd` is not a
-     *   Código Nacional in force.
-     * @throws RangeError When `type` is not a {@link TelefoneType}.
+     * @param type O tipo de número (padrão `'mobile'`).
+     * @param ddd O código de área dos números fixo, celular e satélite; um aleatório quando
+     *   omitido. Os outros tipos o ignoram.
+     * @param formatted Quando `true`, devolve a forma nacional ({@link format}).
+     * @throws {@link ValidationException} (motivo `unknown_uf`) Quando `ddd` não é um Código
+     *   Nacional em vigor.
+     * @throws RangeError Quando `type` não é um {@link TelefoneType}.
      */
     static generate(
         type: TelefoneType = 'mobile',
@@ -83,7 +83,7 @@ export class Telefone extends AbstractValidatableDocument {
             : `${area}700${randomDigits(6)}`;
     }
 
-    /** The given area code, checked, or a random one in force. */
+    /** O código de área dado, conferido, ou um aleatório em vigor. */
     private static areaCode(ddd: string | number | null): string {
         if (ddd === null) {
             const codes = allDdds();
@@ -97,11 +97,11 @@ export class Telefone extends AbstractValidatableDocument {
     }
 
     /**
-     * Brings the number to its national form: drops ASCII whitespace, dots, hyphens and
-     * parentheses, then the country code (`+55`, or `55` before 10 or 11 digits), the
-     * national prefix `0` with a carrier selection code (`0` + 2 digits before 10 or 11
-     * digits) or alone (before 10 or 11 digits). A non-geographic number keeps its `0`.
-     * Any other character is kept, so that validation reports it as invalid_format.
+     * Leva o número à forma nacional: tira espaços em branco ASCII, pontos, hífens e parênteses e
+     * depois o código do país (`+55`, ou `55` antes de 10 ou 11 dígitos) e o prefixo nacional `0`
+     * com um código de seleção de prestadora (`0` + 2 dígitos antes de 10 ou 11 dígitos) ou
+     * sozinho (antes de 10 ou 11 dígitos). Um número não geográfico mantém o `0`. Qualquer outro
+     * caractere fica, para que a validação o aponte como invalid_format.
      */
     protected sanitize(value: string): string {
         const s = value.replace(/[\t\n\v\f\r ().-]/g, '');
@@ -120,7 +120,7 @@ export class Telefone extends AbstractValidatableDocument {
         return s;
     }
 
-    /** True for 0 + one of the non-geographic series + 7 digits. */
+    /** `true` para 0 + uma das séries não geográficas + 7 dígitos. */
     private static isNonGeographic(value: string): boolean {
         return /^0\d{10}$/.test(value) && NON_GEOGRAPHIC.has(value.slice(1, 4));
     }
@@ -132,18 +132,18 @@ export class Telefone extends AbstractValidatableDocument {
             return ReasonCode.InvalidFormat;
         }
 
-        // Short codes: 3 digits (art. 13), some with extension digits (art. 14, § 3).
+        // Códigos curtos: 3 dígitos (art. 13), alguns com dígitos de extensão (art. 14, § 3º).
         if (n.length >= 3 && n.length <= 5) {
             return SHORT_CODES.has(n) ? null : ReasonCode.InvalidFormat;
         }
 
-        // A number that still starts with 0 can only be a non-geographic one (art. 18).
+        // Um número que ainda começa com 0 só pode ser não geográfico (art. 18).
         if (n.startsWith('0')) {
             return Telefone.isNonGeographic(n) ? null : ReasonCode.WrongLength;
         }
 
-        // Area code + 8-digit user code starting with 2 to 6 (art. 11), or + 9-digit user
-        // code starting with 7, 8 or 9 (art. 12).
+        // Código de área + código de usuário de 8 dígitos começando com 2 a 6 (art. 11), ou +
+        // código de usuário de 9 dígitos começando com 7, 8 ou 9 (art. 12).
         const pattern = n.length === 10 ? /^[2-6]/ : n.length === 11 ? /^[7-9]/ : null;
         if (pattern === null) {
             return ReasonCode.WrongLength;
@@ -155,10 +155,10 @@ export class Telefone extends AbstractValidatableDocument {
         return dddInfo(n.slice(0, 2)) === null ? ReasonCode.UnknownUf : null;
     }
 
-    /** Kind of a valid number, and the state of its area code when it has one. */
+    /** Tipo de um número válido e o estado do código de área, quando ele tem um. */
     protected extractMeta(normalized: string): DocumentMeta {
         const type = Telefone.typeOf(normalized);
-        // A valid number with an area code has one in force, so info() is not null here.
+        // Um número válido com código de área tem um em vigor, então info() não é null aqui.
         const uf = Telefone.hasAreaCode(type)
             ? (dddInfo(normalized.slice(0, 2)) as DddInfo).uf
             : null;
@@ -170,9 +170,9 @@ export class Telefone extends AbstractValidatableDocument {
     }
 
     /**
-     * Kind of a valid number. A number with an area code never matches a non-geographic
-     * series at positions 2 to 4: its user code starts with 2 to 9, and every series has a
-     * 0 in the middle.
+     * Tipo de um número válido. Um número com código de área nunca casa com uma série não
+     * geográfica nas posições 2 a 4: o código de usuário começa com 2 a 9, e toda série tem um 0
+     * no meio.
      */
     private static typeOf(n: string): TelefoneType {
         return (
@@ -183,8 +183,8 @@ export class Telefone extends AbstractValidatableDocument {
     }
 
     /**
-     * Kind, area code and state of a valid number; `null` when the number is not valid
-     * or was accepted by the allow list only (which proves nothing about its shape).
+     * Tipo, código de área e estado de um número válido; `null` quando o número não é válido ou
+     * foi aceito só pela lista de permissão (que não prova nada sobre o formato).
      */
     info(): TelefoneInfo | null {
         const { meta, normalized } = this.validate();
@@ -200,8 +200,8 @@ export class Telefone extends AbstractValidatableDocument {
     }
 
     /**
-     * The number in E.164 form (`+5511987654321`) when it has an area code; any other
-     * value is returned as {@link strip} gives it (best-effort, does not validate).
+     * O número na forma E.164 (`+5511987654321`) quando tem código de área; qualquer outro valor
+     * volta como {@link strip} o devolve (melhor esforço, não valida).
      */
     formatE164(): string {
         const n = this.strip();
@@ -209,8 +209,8 @@ export class Telefone extends AbstractValidatableDocument {
     }
 
     /**
-     * National form: `(11) 2345-6789`, `(11) 98765-4321`, `0800 123 4567`; a short code or
-     * a value that fits no mask is returned as {@link strip} gives it.
+     * Forma nacional: `(11) 2345-6789`, `(11) 98765-4321`, `0800 123 4567`; um código curto ou um
+     * valor que não cabe em nenhuma máscara volta como {@link strip} o devolve.
      */
     protected mask(stripped: string): string {
         return stripped
