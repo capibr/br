@@ -1,7 +1,7 @@
 {
     "$schema": "./schema/document.schema.json",
     "document": "placa",
-    "description": "Vehicle plate in the Mercosul layout (LLLNLNN): three letters, a digit, a letter and two digits. No separator.",
+    "description": "Vehicle plate in the Mercosul layout (LLLNLNN: three letters, a digit, a letter and two digits, no separator) or the old layout (LLLNNNN: three letters and four digits, written ABC-1234).",
     "cases": [
         {
             "input": "BRA1A23",
@@ -139,24 +139,30 @@
         },
         {
             "input": "ABC-1234",
-            "valid": false,
-            "reason": "invalid_format",
+            "valid": true,
             "normalized": "ABC1234",
-            "formatted": "ABC1234"
+            "formatted": "ABC-1234",
+            "meta": {
+                "pattern": "old"
+            }
         },
         {
             "input": "ABC1234",
-            "valid": false,
-            "reason": "invalid_format",
+            "valid": true,
             "normalized": "ABC1234",
-            "formatted": "ABC1234"
+            "formatted": "ABC-1234",
+            "meta": {
+                "pattern": "old"
+            }
         },
         {
             "input": "abc1234",
-            "valid": false,
-            "reason": "invalid_format",
+            "valid": true,
             "normalized": "ABC1234",
-            "formatted": "ABC1234"
+            "formatted": "ABC-1234",
+            "meta": {
+                "pattern": "old"
+            }
         },
         {
             "input": "AB1CD23",
@@ -241,6 +247,102 @@
             "reason": "wrong_length",
             "normalized": "ABC1D2",
             "formatted": "ABC1D2"
+        },
+        {
+            "input": "AAA0000",
+            "valid": true,
+            "normalized": "AAA0000",
+            "formatted": "AAA-0000",
+            "meta": {
+                "pattern": "old"
+            }
+        },
+        {
+            "input": "ZZZ9999",
+            "valid": true,
+            "normalized": "ZZZ9999",
+            "formatted": "ZZZ-9999",
+            "meta": {
+                "pattern": "old"
+            }
+        },
+        {
+            "input": " abc 1234 ",
+            "valid": true,
+            "normalized": "ABC1234",
+            "formatted": "ABC-1234",
+            "meta": {
+                "pattern": "old"
+            }
+        },
+        {
+            "input": "ABC.1234",
+            "valid": true,
+            "normalized": "ABC1234",
+            "formatted": "ABC-1234",
+            "meta": {
+                "pattern": "old"
+            }
+        },
+        {
+            "input": "Abc-1234é",
+            "valid": true,
+            "normalized": "ABC1234",
+            "formatted": "ABC-1234",
+            "meta": {
+                "pattern": "old"
+            }
+        },
+        {
+            "input": "ABC1C34",
+            "valid": true,
+            "normalized": "ABC1C34",
+            "formatted": "ABC1C34",
+            "meta": {
+                "pattern": "mercosul"
+            }
+        },
+        {
+            "input": "1BC1234",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "1BC1234",
+            "formatted": "1BC1234"
+        },
+        {
+            "input": "AB11234",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "AB11234",
+            "formatted": "AB11234"
+        },
+        {
+            "input": "ABC123A",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "ABC123A",
+            "formatted": "ABC123A"
+        },
+        {
+            "input": "ABC12A4",
+            "valid": false,
+            "reason": "invalid_format",
+            "normalized": "ABC12A4",
+            "formatted": "ABC12A4"
+        },
+        {
+            "input": "ABC-123",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "ABC123",
+            "formatted": "ABC123"
+        },
+        {
+            "input": "ÁBC-1234",
+            "valid": false,
+            "reason": "wrong_length",
+            "normalized": "BC1234",
+            "formatted": "BC1234"
         }
     ]
 }

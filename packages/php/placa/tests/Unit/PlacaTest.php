@@ -17,7 +17,8 @@ describe(Placa::class, function () {
     });
 
     it('rejects wrong formats and lengths', function () {
-        expect((new Placa('ABC-1234'))->isValid())->toBeFalse()
+        // identum rejected 'ABC-1234', which is the old layout, valid since the old-plate commit.
+        expect((new Placa('ABC-1234'))->isValid())->toBeTrue()
             ->and((new Placa('AB1CD23'))->isValid())->toBeFalse()
             ->and((new Placa('ABCD123'))->isValid())->toBeFalse()
             ->and((new Placa('BRA1A2'))->isValid())->toBeFalse()
@@ -48,12 +49,14 @@ describe(Placa::class, function () {
     it('distinguishes wrong_length from invalid_format', function () {
         expect((new Placa('BRA1A2'))->validate()->reason)->toBe(ReasonCode::WrongLength)
             ->and((new Placa('BRA1A234'))->validate()->reason)->toBe(ReasonCode::WrongLength)
-            ->and((new Placa('ABC1234'))->validate()->reason)->toBe(ReasonCode::InvalidFormat)
+            // identum answered invalid_format for 'ABC1234', the old layout.
+            ->and((new Placa('ABC1234'))->validate()->reason)->toBeNull()
+            ->and((new Placa('ABCD234'))->validate()->reason)->toBe(ReasonCode::InvalidFormat)
             ->and((new Placa('1234567'))->validate()->reason)->toBe(ReasonCode::InvalidFormat);
     });
 
     it('prefixes the thrown reason with the document name', function () {
-        expect(fn () => (new Placa('ABC1234'))->validateOrFail())
+        expect(fn () => (new Placa('ABCD234'))->validateOrFail())
             ->toThrow(ValidationException::class, 'placa: invalid_format');
     });
 
@@ -73,12 +76,33 @@ describe(Placa::class, function () {
         }
     });
 
+    it('accepts the old layout (LLLNNNN), with or without its hyphen', function () {
+        $old = new DocumentMeta(pattern: 'old');
+        $result = (new Placa('ABC-1234'))->validate();
+        expect($result->valid)->toBeTrue()
+            ->and($result->reason)->toBeNull()
+            ->and($result->normalized)->toBe('ABC1234')
+            ->and($result->meta)->toEqual($old)
+            ->and((new Placa('abc1234'))->validate()->meta)->toEqual($old)
+            ->and((new Placa('AAA0000'))->validate()->meta)->toEqual($old)
+            ->and((new Placa('ZZZ9999'))->validate()->meta)->toEqual($old)
+            ->and((new Placa('BRA1A23'))->validate()->meta)->toEqual(new DocumentMeta(pattern: 'mercosul'));
+    });
+
+    it('checks every position of the old layout', function () {
+        foreach (['1BC1234', 'A1C1234', 'AB11234', 'ABCA234', 'ABC12A4', 'ABC123A'] as $value) {
+            expect((new Placa($value))->validate()->reason)->toBe(ReasonCode::InvalidFormat);
+        }
+        expect((new Placa('ABC-12345'))->validate()->reason)->toBe(ReasonCode::WrongLength);
+    });
+
     it('accepts every letter and digit in each position', function () {
         foreach (str_split('ABCDEFGHIJKLMNOPQRSTUVWXYZ') as $c) {
             expect((new Placa("{$c}{$c}{$c}0{$c}00"))->isValid())->toBeTrue();
         }
         foreach (str_split('0123456789') as $d) {
-            expect((new Placa("AAA{$d}A{$d}{$d}"))->isValid())->toBeTrue();
+            expect((new Placa("AAA{$d}A{$d}{$d}"))->isValid())->toBeTrue()
+                ->and((new Placa("AAA{$d}{$d}{$d}{$d}"))->validate()->meta?->pattern)->toBe('old');
         }
     });
 
@@ -128,12 +152,12 @@ describe(Placa::class, function () {
 
     it('validateOrFail() throws with structured context', function () {
         try {
-            (new Placa('abc-1234'))->validateOrFail();
+            (new Placa('abcd-234'))->validateOrFail();
             $this->fail('validateOrFail() did not throw');
         } catch (ValidationException $e) {
             expect($e->document)->toBe('placa')
                 ->and($e->reason)->toBe(ReasonCode::InvalidFormat)
-                ->and($e->normalized)->toBe('ABC1234');
+                ->and($e->normalized)->toBe('ABCD234');
         }
         (new Placa('BRA1A23'))->validateOrFail();
     });
@@ -142,9 +166,16 @@ describe(Placa::class, function () {
         expect((new Placa(' bra-1a23 '))->raw())->toBe(' bra-1a23 ');
     });
 
-    it('format() has no separator: returns the normalized plate', function () {
-        expect((new Placa('bra-1a23'))->format())->toBe('BRA1A23')
-            ->and((new Placa('br'))->format())->toBe('BR');
+    it('format() writes the old plate with a hyphen and leaves the Mercosul plate as is', function () {
+        expect((new Placa('abc1234'))->format())->toBe('ABC-1234')
+            ->and((new Placa('ABC-1234'))->format())->toBe('ABC-1234')
+            ->and((new Placa('bra-1a23'))->format())->toBe('BRA1A23');
+    });
+
+    it('format() is best-effort: returns the normalized value when it does not fit', function () {
+        foreach (['BR', 'ABC12345', 'XABC1234', 'ABCD234', 'AB11234', 'ABC123A'] as $value) {
+            expect((new Placa($value))->format())->toBe($value);
+        }
     });
 
     it('answers a 1 MB input in linear time', function () {
@@ -163,6 +194,7 @@ describe(Placa::class, function () {
             ->and(Placa::validateValue('BRAAA23')->reason)->toBe(ReasonCode::InvalidFormat)
             ->and(Placa::validateValue('bra-1a23')->meta)->toEqual(new DocumentMeta(pattern: 'mercosul'))
             ->and(Placa::formatValue('bra-1a23'))->toBe('BRA1A23')
+            ->and(Placa::formatValue('abc1234'))->toBe('ABC-1234')
             ->and(Placa::stripValue(' bra-1a23 '))->toBe('BRA1A23');
     });
 });

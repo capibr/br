@@ -27,6 +27,7 @@ describe('functional helpers', () => {
 
     it('format()', () => {
         expect(format('bra-1a23')).toBe('BRA1A23');
+        expect(format('abc1234')).toBe('ABC-1234');
     });
 
     it('strip()', () => {
@@ -34,9 +35,13 @@ describe('functional helpers', () => {
     });
 
     it('generate()', () => {
-        for (const value of [generate(), generate(false), generate(true)]) {
+        for (const value of [generate(), generate(false), generate(true), generate(true, false)]) {
             expect(value).toMatch(/^[A-Z]{3}[0-9][A-Z][0-9]{2}$/);
             expect(isValid(value)).toBe(true);
         }
+        expect(generate(false, true)).toMatch(/^[A-Z]{3}[0-9]{4}$/);
+        expect(generate(undefined, true)).toMatch(/^[A-Z]{3}[0-9]{4}$/);
+        expect(generate(true, true)).toMatch(/^[A-Z]{3}-[0-9]{4}$/);
+        expect(validate('ABC-1234').meta?.pattern).toBe('old');
     });
 });

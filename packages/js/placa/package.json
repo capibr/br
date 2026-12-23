@@ -1,7 +1,7 @@
 {
     "name": "@capibr/placa",
     "version": "0.1.0",
-    "description": "Validação, formatação e geração de placas de veículos, no padrão antigo e no padrão Mercosul.",
+    "description": "Validação, formatação e geração de placas de veículos, no padrão Mercosul e no padrão antigo.",
     "license": "MIT",
     "author": {
         "name": "Felipe Sauer",

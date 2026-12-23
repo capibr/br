@@ -10,10 +10,21 @@ import {
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
 /**
- * Validates Brazilian vehicle plates in the Mercosul layout: three letters, a digit, a
- * letter and two digits (LLLNLNN, as in BRA1A23).
+ * Layouts of a 7-character plate. Validation and metadata only test a value that already
+ * has 7 characters, so a 7-character pattern matches all of it without anchors.
+ */
+const MERCOSUL = /[A-Z]{3}\d[A-Z]\d{2}/;
+const OLD = /[A-Z]{3}\d{4}/;
+
+/**
+ * Validates Brazilian vehicle plates in both layouts in use:
  *
- * The plate has no separator, so format() returns the normalized value.
+ * - Mercosul: three letters, a digit, a letter and two digits (LLLNLNN, as in BRA1A23),
+ *   written without a separator.
+ * - Old (the gray plate, still valid until the vehicle changes plates): three letters and
+ *   four digits (LLLNNNN), written with a hyphen (ABC-1234).
+ *
+ * meta.pattern says which one a valid plate uses: 'mercosul' or 'old'.
  */
 export class Placa extends AbstractValidatableDocument {
     protected documentName(): string {
@@ -21,22 +32,25 @@ export class Placa extends AbstractValidatableDocument {
     }
 
     /**
-     * Generates a valid plate in the Mercosul layout (LLLNLNN).
+     * Generates a valid plate.
      *
-     * @param _formatted The Mercosul plate has no separator, so the plate is the same
-     *   either way; kept for the same signature as the other documents.
+     * @param formatted When true, an old plate comes with its hyphen (ABC-1234); a Mercosul
+     *   plate has no separator, so it is the same either way.
+     * @param old When true, the plate uses the old layout (LLLNNNN); otherwise the Mercosul
+     *   layout (LLLNLNN).
      * @returns A plate that always passes {@link validate}.
      */
-    static generate(_formatted?: boolean): string {
-        return (
+    static generate(formatted = false, old = false): string {
+        const plate =
             Placa.letter() +
             Placa.letter() +
             Placa.letter() +
             Placa.digit() +
-            Placa.letter() +
+            (old ? Placa.digit() : Placa.letter()) +
             Placa.digit() +
-            Placa.digit()
-        );
+            Placa.digit();
+
+        return formatted ? new Placa(plate).format() : plate;
     }
 
     /** One letter from A to Z. */
@@ -66,17 +80,21 @@ export class Placa extends AbstractValidatableDocument {
             return ReasonCode.WrongLength;
         }
 
-        // Mercosul layout: three letters, a digit, a letter and two digits. The value has
-        // 7 characters, so a 7-character pattern matches all of it without anchors.
-        if (!/[A-Z]{3}\d[A-Z]\d{2}/.test(value)) {
+        // Mercosul (LLLNLNN) or old (LLLNNNN) layout.
+        if (!MERCOSUL.test(value) && !OLD.test(value)) {
             return ReasonCode.InvalidFormat;
         }
 
         return null;
     }
 
-    /** Layout of a valid plate in meta.pattern: 'mercosul'. */
-    protected extractMeta(): DocumentMeta {
-        return documentMeta({ pattern: 'mercosul' });
+    /** Layout of a valid plate in meta.pattern: 'old' or 'mercosul'. */
+    protected extractMeta(normalized: string): DocumentMeta {
+        return documentMeta({ pattern: OLD.test(normalized) ? 'old' : 'mercosul' });
+    }
+
+    /** The old plate is written with a hyphen (ABC-1234); the Mercosul plate has none. */
+    protected mask(stripped: string): string {
+        return stripped.replace(/^([A-Z]{3})(\d{4})$/, '$1-$2');
     }
 }

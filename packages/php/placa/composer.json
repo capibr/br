@@ -1,6 +1,6 @@
 {
     "name": "capibr/placa",
-    "description": "Validação, formatação e geração de placas de veículos, no padrão antigo e no padrão Mercosul.",
+    "description": "Validação, formatação e geração de placas de veículos, no padrão Mercosul e no padrão antigo.",
     "type": "library",
     "license": "MIT",
     "keywords": [

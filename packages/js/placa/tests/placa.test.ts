@@ -20,6 +20,7 @@ function draw(plate: string): ReturnType<typeof vi.spyOn> {
 }
 
 const MERCOSUL = documentMeta({ pattern: 'mercosul' });
+const OLD = documentMeta({ pattern: 'old' });
 
 describe(Placa.name, () => {
     // Ported from identum's PlateMercosulValidation tests.
@@ -30,7 +31,8 @@ describe(Placa.name, () => {
     });
 
     it('rejects wrong formats and lengths', () => {
-        expect(new Placa('ABC-1234').isValid()).toBe(false);
+        // identum rejected 'ABC-1234', which is the old layout, valid since the old-plate commit.
+        expect(new Placa('ABC-1234').isValid()).toBe(true);
         expect(new Placa('AB1CD23').isValid()).toBe(false);
         expect(new Placa('ABCD123').isValid()).toBe(false);
         expect(new Placa('BRA1A2').isValid()).toBe(false);
@@ -61,12 +63,14 @@ describe(Placa.name, () => {
     it('distinguishes wrong_length from invalid_format', () => {
         expect(new Placa('BRA1A2').validate().reason).toBe('wrong_length');
         expect(new Placa('BRA1A234').validate().reason).toBe('wrong_length');
-        expect(new Placa('ABC1234').validate().reason).toBe('invalid_format');
+        // identum answered invalid_format for 'ABC1234', the old layout.
+        expect(new Placa('ABC1234').validate().reason).toBeNull();
+        expect(new Placa('ABCD234').validate().reason).toBe('invalid_format');
         expect(new Placa('1234567').validate().reason).toBe('invalid_format');
     });
 
     it('prefixes the thrown reason with the document name', () => {
-        expect(() => new Placa('ABC1234').validateOrFail()).toThrow('placa: invalid_format');
+        expect(() => new Placa('ABCD234').validateOrFail()).toThrow('placa: invalid_format');
     });
 
     it('exposes the layout via meta.pattern', () => {
@@ -89,12 +93,36 @@ describe(Placa.name, () => {
         expect(new Placa('BRA1A2A').validate().reason).toBe('invalid_format');
     });
 
+    it('accepts the old layout (LLLNNNN), with or without its hyphen', () => {
+        expect(new Placa('ABC-1234').validate()).toEqual({
+            valid: true,
+            reason: null,
+            normalized: 'ABC1234',
+            meta: OLD,
+        });
+        expect(new Placa('abc1234').validate().meta).toEqual(OLD);
+        expect(new Placa('AAA0000').validate().meta).toEqual(OLD);
+        expect(new Placa('ZZZ9999').validate().meta).toEqual(OLD);
+        expect(new Placa('BRA1A23').validate().meta).toEqual(MERCOSUL);
+    });
+
+    it('checks every position of the old layout', () => {
+        expect(new Placa('1BC1234').validate().reason).toBe('invalid_format');
+        expect(new Placa('A1C1234').validate().reason).toBe('invalid_format');
+        expect(new Placa('AB11234').validate().reason).toBe('invalid_format');
+        expect(new Placa('ABCA234').validate().reason).toBe('invalid_format');
+        expect(new Placa('ABC12A4').validate().reason).toBe('invalid_format');
+        expect(new Placa('ABC123A').validate().reason).toBe('invalid_format');
+        expect(new Placa('ABC-12345').validate().reason).toBe('wrong_length');
+    });
+
     it('accepts every letter and digit in each position', () => {
         for (const c of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') {
             expect(new Placa(`${c}${c}${c}0${c}00`).isValid(), c).toBe(true);
         }
         for (const d of '0123456789') {
             expect(new Placa(`AAA${d}A${d}${d}`).isValid(), d).toBe(true);
+            expect(new Placa(`AAA${d}${d}${d}${d}`).validate().meta, d).toEqual(OLD);
         }
     });
 
@@ -148,14 +176,14 @@ describe(Placa.name, () => {
 
     it('validateOrFail() throws with structured context', () => {
         try {
-            new Placa('abc-1234').validateOrFail();
+            new Placa('abcd-234').validateOrFail();
             expect.unreachable();
         } catch (e) {
             expect(e).toBeInstanceOf(ValidationException);
             const ve = e as ValidationException;
             expect(ve.document).toBe('placa');
             expect(ve.reason).toBe('invalid_format');
-            expect(ve.normalized).toBe('ABC1234');
+            expect(ve.normalized).toBe('ABCD234');
         }
         expect(new Placa('BRA1A23').validateOrFail()).toBeUndefined();
     });
@@ -164,9 +192,19 @@ describe(Placa.name, () => {
         expect(new Placa(' bra-1a23 ').raw()).toBe(' bra-1a23 ');
     });
 
-    it('format() has no separator: returns the normalized plate', () => {
+    it('format() writes the old plate with a hyphen and leaves the Mercosul plate as is', () => {
+        expect(new Placa('abc1234').format()).toBe('ABC-1234');
+        expect(new Placa('ABC-1234').format()).toBe('ABC-1234');
         expect(new Placa('bra-1a23').format()).toBe('BRA1A23');
+    });
+
+    it('format() is best-effort: returns the normalized value when it does not fit', () => {
         expect(new Placa('br').format()).toBe('BR');
+        expect(new Placa('ABC12345').format()).toBe('ABC12345');
+        expect(new Placa('XABC1234').format()).toBe('XABC1234');
+        expect(new Placa('ABCD234').format()).toBe('ABCD234');
+        expect(new Placa('AB11234').format()).toBe('AB11234');
+        expect(new Placa('ABC123A').format()).toBe('ABC123A');
     });
 
     it('reports a non-string input as invalid_format', () => {
@@ -194,12 +232,32 @@ describe(Placa.name, () => {
 });
 
 describe('Placa.generate()', () => {
-    it('produces the LLLNLNN layout (1000 samples)', () => {
+    it('produces the LLLNLNN layout by default (1000 samples)', () => {
         for (let i = 0; i < 1000; i++) {
             const plate = Placa.generate();
             expect(plate).toMatch(/^[A-Z]{3}[0-9][A-Z][0-9]{2}$/);
             expect(new Placa(plate).validate().meta, plate).toEqual(MERCOSUL);
         }
+    });
+
+    it('produces the old LLLNNNN layout when asked (1000 samples)', () => {
+        for (let i = 0; i < 1000; i++) {
+            const plate = Placa.generate(false, true);
+            expect(plate).toMatch(/^[A-Z]{3}[0-9]{4}$/);
+            expect(new Placa(plate).validate().meta, plate).toEqual(OLD);
+
+            const formatted = Placa.generate(true, true);
+            expect(formatted).toMatch(/^[A-Z]{3}-[0-9]{4}$/);
+            expect(new Placa(formatted).validate().meta, formatted).toEqual(OLD);
+        }
+    });
+
+    it('draws the old layout in order, with a digit in the fifth position', () => {
+        const spy = draw('ABC1234');
+        expect(Placa.generate(undefined, true)).toBe('ABC1234');
+        expect(spy).toHaveBeenCalledTimes(7);
+        draw('ABC1234');
+        expect(Placa.generate(true, true)).toBe('ABC-1234');
     });
 
     it('draws each position in order', () => {

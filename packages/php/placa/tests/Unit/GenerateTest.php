@@ -46,12 +46,34 @@ afterEach(function () {
 });
 
 describe('Placa::generate()', function () {
-    it('produces the LLLNLNN layout (1000 samples)', function () {
+    it('produces the LLLNLNN layout by default (1000 samples)', function () {
         for ($i = 0; $i < 1000; $i++) {
             $plate = Placa::generate();
             expect($plate)->toMatch('/^[A-Z]{3}[0-9][A-Z][0-9]{2}$/')
                 ->and(Placa::validateValue($plate)->meta)->toEqual(new DocumentMeta(pattern: 'mercosul'));
         }
+    });
+
+    it('produces the old LLLNNNN layout when asked (1000 samples)', function () {
+        for ($i = 0; $i < 1000; $i++) {
+            $plate = Placa::generate(false, true);
+            expect($plate)->toMatch('/^[A-Z]{3}[0-9]{4}$/')
+                ->and(Placa::validateValue($plate)->meta)->toEqual(new DocumentMeta(pattern: 'old'));
+
+            $formatted = Placa::generate(true, true);
+            expect($formatted)->toMatch('/^[A-Z]{3}-[0-9]{4}$/')
+                ->and(Placa::validateValue($formatted)->meta)->toEqual(new DocumentMeta(pattern: 'old'));
+        }
+    });
+
+    it('draws the old layout in order, with a digit in the fifth position', function () {
+        $calls = placaDraw(placaDraws('ABC1234'));
+
+        expect(Placa::generate(old: true))->toBe('ABC1234')
+            ->and($calls->getArrayCopy())->toBe([[0, 25], [0, 25], [0, 25], [0, 9], [0, 9], [0, 9], [0, 9]]);
+
+        placaDraw(placaDraws('ABC1234'));
+        expect(Placa::generate(true, true))->toBe('ABC-1234');
     });
 
     it('draws each position in order', function () {
