@@ -1,6 +1,6 @@
-"""Validation, formatting and generation of CEP (Código de Endereçamento Postal).
+"""Validação, formatação e geração de CEP (Código de Endereçamento Postal).
 
-The Python counterpart of ``@capibr/cep`` (TypeScript) and ``capibr/cep`` (PHP).
+A versão Python de ``@capibr/cep`` (TypeScript) e ``capibr/cep`` (PHP).
 """
 
 from capibr.cep._cep import Cep
@@ -14,27 +14,27 @@ from capibr.core import (
 
 
 def is_valid(value: str) -> bool:
-    """True when ``value`` is a valid CEP, masked or not."""
+    """Verdadeiro quando ``value`` é um CEP válido, com máscara ou sem."""
     return Cep(value).is_valid()
 
 
 def validate(value: str) -> ValidationResult:
-    """Validates ``value`` and returns the rich result (valid, reason, normalized, meta)."""
+    """Valida ``value`` e devolve o resultado detalhado (valid, reason, normalized, meta)."""
     return Cep(value).validate()
 
 
-def format(value: str) -> str:  # noqa: A001 (the name every Capibr language uses)
-    """Applies the mask 00000-000 (a value that does not fit is returned stripped)."""
+def format(value: str) -> str:  # noqa: A001 (o nome usado em toda linguagem da Capibr)
+    """Aplica a máscara 00000-000 (um valor que não cabe volta sem máscara)."""
     return Cep(value).format()
 
 
 def strip(value: str) -> str:
-    """Removes every character that is not a digit."""
+    """Remove todo caractere que não é dígito."""
     return Cep(value).strip()
 
 
 def generate(*, formatted: bool = False) -> str:
-    """Generates a valid CEP, masked (00000-000) when ``formatted`` is true."""
+    """Gera um CEP válido, com máscara (00000-000) quando ``formatted`` é verdadeiro."""
     return Cep.generate(formatted=formatted)
 
 
