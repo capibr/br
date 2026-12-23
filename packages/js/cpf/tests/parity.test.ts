@@ -2,12 +2,16 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, it, expect } from 'vitest';
-import { validate } from '../src/functions.js';
+import { documentMeta, type DocumentMeta } from '@capibr/core';
+import { format, strip, validate } from '../src/functions.js';
 
 interface SpecCase {
     input: string;
     valid: boolean;
     reason?: string;
+    normalized?: string;
+    formatted?: string;
+    meta?: Partial<DocumentMeta> | null;
 }
 
 interface SpecFile {
@@ -43,12 +47,23 @@ describe('Parity: spec/cpf.json, same answers in PHP and TypeScript', () => {
         expect(spec.cases.length).toBeGreaterThan(0);
     });
 
-    for (const c of spec.cases) {
-        it(`${c.valid ? 'accepts' : 'rejects'} ${c.input}`, () => {
+    for (const [i, c] of spec.cases.entries()) {
+        it(`case ${i} ${c.valid ? 'accepts' : 'rejects'} ${JSON.stringify(c.input)}`, () => {
             const result = validate(c.input);
             expect(result.valid).toBe(c.valid);
-            if (c.reason !== undefined) {
-                expect(result.reason).toBe(c.reason);
+            expect(result.reason).toBe(c.reason ?? null);
+            if (c.normalized !== undefined) {
+                expect(result.normalized).toBe(c.normalized);
+                expect(strip(c.input)).toBe(c.normalized);
+            }
+            if (c.formatted !== undefined) {
+                expect(format(c.input)).toBe(c.formatted);
+            }
+            if (!c.valid) {
+                expect(result.meta).toBeNull();
+            } else if (c.meta !== undefined) {
+                // A field the spec leaves out is expected to be null.
+                expect(result.meta).toEqual(c.meta === null ? null : documentMeta(c.meta));
             }
         });
     }
