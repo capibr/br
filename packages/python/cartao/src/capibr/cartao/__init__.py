@@ -1,6 +1,6 @@
-"""Validation, formatting and generation of payment card numbers (Luhn), with the brand.
+"""Validação, formatação e geração de números de cartão de pagamento (Luhn), com a bandeira.
 
-The Python counterpart of ``@capibr/cartao`` (TypeScript) and ``capibr/cartao`` (PHP).
+A versão Python de ``@capibr/cartao`` (TypeScript) e ``capibr/cartao`` (PHP).
 """
 
 from capibr.cartao._cartao import CardBrand, Cartao
@@ -14,27 +14,27 @@ from capibr.core import (
 
 
 def is_valid(value: str) -> bool:
-    """True when ``value`` has 8 to 19 digits and passes Luhn, with or without separators."""
+    """Verdadeiro quando ``value`` tem de 8 a 19 dígitos e passa no Luhn, com separadores ou sem."""
     return Cartao(value).is_valid()
 
 
 def validate(value: str) -> ValidationResult:
-    """Validates ``value`` and returns the rich result; ``meta.brand`` holds the brand, if known."""
+    """Valida ``value`` e devolve o resultado detalhado, com a bandeira em ``meta.brand``."""
     return Cartao(value).validate()
 
 
-def format(value: str) -> str:  # noqa: A001 (the name every Capibr language uses)
-    """Groups the digits as printed on the card (a value under 12 or over 19 digits is stripped)."""
+def format(value: str) -> str:  # noqa: A001 (o nome usado em toda linguagem da Capibr)
+    """Agrupa os dígitos como impressos no cartão (fora de 12 a 19 dígitos, volta sem máscara)."""
     return Cartao(value).format()
 
 
 def strip(value: str) -> str:
-    """Removes every character that is not a digit."""
+    """Remove todo caractere que não é dígito."""
     return Cartao(value).strip()
 
 
 def generate(brand: CardBrand = "visa", *, formatted: bool = False) -> str:
-    """Generates a test card number of ``brand`` (Visa by default), grouped when ``formatted``."""
+    """Gera um cartão de teste de ``brand`` (Visa por padrão), agrupado se ``formatted``."""
     return Cartao.generate(brand, formatted=formatted)
 
 

@@ -1,4 +1,4 @@
-"""The payment card number validator."""
+"""O validador de número de cartão de pagamento."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from capibr.core import (
 )
 
 CardBrand = Literal["visa", "mastercard", "amex", "elo", "hipercard"]
-"""Card brands that :meth:`Cartao.generate` can produce."""
+"""As bandeiras que :meth:`Cartao.generate` sabe gerar."""
 
 BRAND_RULES: tuple[tuple[str, tuple[re.Pattern[str], ...]], ...] = (
     (
@@ -41,16 +41,16 @@ BRAND_RULES: tuple[tuple[str, tuple[re.Pattern[str], ...]], ...] = (
     ("visa", (re.compile("4"),)),
     ("mastercard", (re.compile("5[1-5]|222[1-9]|22[3-9][0-9]|2[3-6]|27[01][0-9]|2720"),)),
 )
-"""Brand detection by BIN, evaluated in order, each pattern matched at the start.
+"""Detecção da bandeira pelo BIN, avaliada em ordem, cada padrão casado no início.
 
-Elo and Hipercard come before Visa, Mastercard and Amex because their ranges start
-with 4, 5 or 6 and would otherwise be shadowed. The patterns only see a validated
-number (8 digits or more), so a range is written with as few digits as tell it
-apart: '509' stands for 509000-509999 and '2[3-6]' for 2300-2699.
+Elo e Hipercard vêm antes de Visa, Mastercard e Amex porque as suas faixas começam
+com 4, 5 ou 6 e ficariam encobertas. Os padrões só veem um número já validado (8
+dígitos ou mais), então cada faixa é escrita com o mínimo de dígitos que a distingue:
+'509' vale por 509000-509999 e '2[3-6]' por 2300-2699.
 """
 
 DOUBLED: tuple[int, ...] = (0, 2, 4, 6, 8, 1, 3, 5, 7, 9)
-"""Luhn's doubled value of each digit: 2 x d, minus 9 when that is above 9."""
+"""O valor dobrado de cada dígito no Luhn: 2 x d, menos 9 quando passa de 9."""
 
 GENERATE_BRANDS: dict[str, tuple[tuple[str, ...], int]] = {
     "visa": (("47", "48", "49"), 16),
@@ -59,29 +59,30 @@ GENERATE_BRANDS: dict[str, tuple[tuple[str, ...], int]] = {
     "elo": (("636368", "504175", "627780"), 16),
     "hipercard": (("606282", "637095"), 16),
 }
-"""Generator layout per brand: the BIN prefixes and the total length.
+"""O leiaute do gerador por bandeira: os prefixos de BIN e o tamanho total.
 
-The prefixes are picked so the BIN rules always detect the intended brand (no Visa
-prefix overlaps an Elo range, and no prefix is a single repeated digit).
+Os prefixos são escolhidos para que as regras de BIN sempre detectem a bandeira
+pretendida (nenhum prefixo Visa cai numa faixa Elo, e nenhum prefixo é um só dígito
+repetido).
 """
 
 
 class Cartao(AbstractValidatableDocument):
-    """Validates payment card numbers (PAN) with the Luhn algorithm (Mod-10, ISO/IEC 7812).
+    """Valida números de cartão de pagamento (PAN) pelo algoritmo de Luhn (módulo 10, ISO/IEC 7812).
 
-    Validation is integrity-only: it proves the number is well-formed and passes the
-    check digit, not that the card exists, is active or was issued. ``meta.brand`` is
-    a best-effort BIN heuristic that can drift as issuers change ranges; do not rely
-    on it for authorization.
+    A validação confere só a integridade: prova que o número é bem formado e passa no
+    dígito verificador, não que o cartão existe, está ativo ou foi emitido.
+    ``meta.brand`` é uma dedução pelo BIN, sem garantia, que pode envelhecer quando os
+    emissores mudam as faixas; não conte com ela para autorizar pagamentos.
     """
 
     @staticmethod
     def generate(brand: CardBrand = "visa", *, formatted: bool = False) -> str:
-        """Generates a test card number that passes Luhn and whose BIN is detected as ``brand``.
+        """Gera um número de cartão de teste que passa no Luhn e cujo BIN é o de ``brand``.
 
-        For fixtures only: it is not a real card. ``formatted`` groups the digits as
-        printed on the card. Raises :class:`ValueError` when ``brand`` is not one of
-        the :data:`CardBrand` values.
+        Só para dados de teste: não é um cartão real. ``formatted`` agrupa os dígitos
+        como impressos no cartão. Lança :class:`ValueError` quando ``brand`` não é um
+        dos valores de :data:`CardBrand`.
         """
         layout = GENERATE_BRANDS.get(brand) if isinstance(brand, str) else None
         if layout is None:
@@ -98,23 +99,23 @@ class Cartao(AbstractValidatableDocument):
     def _do_validate(self) -> ReasonCode | None:
         digits = self._sanitize(self._raw)
 
-        # ISO/IEC 7812 allows 8 to 19 digits.
+        # A ISO/IEC 7812 permite de 8 a 19 dígitos.
         if not 8 <= len(digits) <= 19:
             return ReasonCode.WRONG_LENGTH
 
-        # One digit repeated (all zeros, for instance) can pass Luhn but is never a real
-        # PAN, consistent with the other document validators.
+        # Um só dígito repetido (todos zeros, por exemplo) pode passar no Luhn, mas nunca
+        # é um PAN real, como nos outros validadores de documento.
         if len(set(digits)) == 1:
             return ReasonCode.KNOWN_INVALID
 
         return None if _luhn_sum(digits) % 10 == 0 else ReasonCode.BAD_CHECK_DIGIT
 
     def _mask(self, stripped: str) -> str:
-        """Groups the digits the way they are printed on the card.
+        """Agrupa os dígitos do jeito que são impressos no cartão.
 
-        4-6-5 for a 15-digit American Express (34, 37), 4-6-4 for a 14-digit Diners
-        Club (30, 36, 38), and groups of four for anything else from 12 to 19 digits.
-        Shorter or longer values are returned unchanged.
+        4-6-5 para um American Express de 15 dígitos (34, 37), 4-6-4 para um Diners
+        Club de 14 dígitos (30, 36, 38) e grupos de quatro para qualquer outro de 12 a
+        19 dígitos. Valores mais curtos ou mais longos voltam intactos.
         """
         if re.fullmatch("3[47][0-9]{13}|3[068][0-9]{12}", stripped):
             return f"{stripped[:4]} {stripped[4:10]} {stripped[10:]}"
@@ -123,7 +124,7 @@ class Cartao(AbstractValidatableDocument):
         return stripped
 
     def _extract_meta(self, normalized: str) -> DocumentMeta:
-        """Best-effort card brand inferred from the BIN; ``brand`` is None when no rule matches."""
+        """Bandeira deduzida do BIN, sem garantia; ``brand`` é None quando nenhuma regra casa."""
         for brand, patterns in BRAND_RULES:
             if any(pattern.match(normalized) for pattern in patterns):
                 return DocumentMeta(brand=brand)
@@ -131,19 +132,19 @@ class Cartao(AbstractValidatableDocument):
 
 
 def _luhn_digit(body: str) -> int:
-    """The check digit that makes ``body`` followed by it pass Luhn.
+    """O dígito verificador que, depois de ``body``, faz o número passar no Luhn.
 
-    A trailing 0 stands in for the check digit: it adds nothing to the sum and shifts
-    the doubling onto the digits of ``body`` as the check digit will.
+    Um 0 no fim faz as vezes do dígito verificador: não soma nada e desloca a dobra
+    para os dígitos de ``body`` como o dígito verificador deslocará.
     """
     return (10 - _luhn_sum(f"{body}0") % 10) % 10
 
 
 def _luhn_sum(digits: str) -> int:
-    """Luhn weighted sum from the rightmost digit, doubling every second digit.
+    """Soma ponderada do Luhn a partir do dígito mais à direita, dobrando um sim, um não.
 
-    The rightmost digit (the check digit) is kept as is, the one before it is doubled,
-    and so on; a doubled digit above 9 loses 9 (see :data:`DOUBLED`).
+    O dígito mais à direita (o verificador) fica como está, o anterior é dobrado e
+    assim por diante; um dígito dobrado acima de 9 perde 9 (veja :data:`DOUBLED`).
     """
     return sum(
         DOUBLED[int(char)] if i % 2 else int(char) for i, char in enumerate(reversed(digits))
