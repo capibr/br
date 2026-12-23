@@ -365,7 +365,7 @@ Para economizar minutos do GitHub Actions, o CI roda só o que uma mudança pode
 e Java.
 
 - **Pull request**: só os pacotes afetados, em todas as versões de cada linguagem (Node 22, 24
-  e 26; PHP 8.3, 8.4 e 8.5; Python 3.10 a 3.13; Java 17, 21 e 25). Um pacote é afetado quando
+  e 26; PHP 8.3, 8.4 e 8.5; Python 3.10 a 3.14; Java 17, 21 e 25). Um pacote é afetado quando
   muda um arquivo da pasta dele, o `spec/<pacote>.json`, o schema que esse arquivo cita em
   `$schema` ou um pacote de que ele depende, direta ou indiretamente, segundo o `package.json`, o
   `composer.json`, o `pyproject.toml` ou o `pom.xml`. Uma mudança no `core` roda todos os pacotes
@@ -393,7 +393,8 @@ e Java.
   mutação (Stryker, Infection, mutmut e PIT) rodam só na versão principal; o php-cs-fixer roda no
   PHP 8.3, a menor versão suportada.
 - O check **CI result** resume tudo: passa quando cada job escolhido passou ou não precisou
-  rodar. É ele que a proteção da `main` deve exigir, não os jobs de cada pacote, cujos nomes
+  rodar, e falha quando o `select` ou o Prettier não passou ou algum job falhou ou foi
+  cancelado. É ele que a proteção da `main` deve exigir, não os jobs de cada pacote, cujos nomes
   mudam conforme a seleção.
 
 ## Commits e pull requests
@@ -424,8 +425,10 @@ As versões saem pelo [Release Please](https://github.com/googleapis/release-ple
    `java-<pacote>-v0.1.1` para os de Java (`java-cpf-v0.1.1`). A lista completa está no
    `release-please-config.json`.
 3. Quando a release é de um pacote JavaScript, o job `publish-npm` publica no npm com
-   `npm publish --access public --provenance`, por **trusted publishing**: o npm confia no
-   workflow por OIDC e **não existe `NPM_TOKEN`** no repositório.
+   `npm publish --access public`, por **trusted publishing**: o npm confia no workflow por OIDC e
+   **não existe `NPM_TOKEN`** no repositório. A proveniência sai sozinha com o trusted publishing
+   quando o repositório é público; o `--provenance` não é passado porque o npm recusa a
+   publicação com ele a partir de um repositório privado.
 
 Antes de 1.0, uma mudança que quebra a API sobe a versão menor (0.1.x para 0.2.0) e `feat` e
 `fix` sobem só a versão de correção, para que `^0.1` continue valendo entre os pacotes.

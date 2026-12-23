@@ -214,7 +214,7 @@ tem como divergir das outras sem o CI acusar.
   todos em 100% hoje.
 - TypeScript `strict` com ESLint; PHPStan nível 9 e php-cs-fixer (PSR-12); mypy `--strict` e
   ruff no Python; Error Prone e google-java-format no Java.
-- CI em Node 22, 24 e 26, em PHP 8.3, 8.4 e 8.5, em Python 3.10 a 3.13 e em Java 17, 21 e 25.
+- CI em Node 22, 24 e 26, em PHP 8.3, 8.4 e 8.5, em Python 3.10 a 3.14 e em Java 17, 21 e 25.
 
 ## Contribuindo
 
