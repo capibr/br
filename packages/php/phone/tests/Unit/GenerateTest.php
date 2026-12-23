@@ -6,8 +6,8 @@ use Capibr\Core\Contracts\ReasonCode;
 use Capibr\Core\Exceptions\ValidationException;
 use Capibr\Core\Support\Random;
 use Capibr\Ddd\Ddd;
-use Capibr\Telefone\ShortCodes;
-use Capibr\Telefone\Telefone;
+use Capibr\Phone\ShortCodes;
+use Capibr\Phone\Telefone;
 
 /**
  * Faz Random::randomInt() devolver $numbers em ordem e depois voltar a random_int().

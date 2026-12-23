@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Capibr\Cartao\Cartao;
+use Capibr\PaymentCard\Cartao;
 use Capibr\Core\Contracts\DocumentMeta;
 use Capibr\Core\Contracts\ReasonCode;
 use Capibr\Core\Exceptions\ValidationException;

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Capibr\ContaBancaria;
+namespace Capibr\BankAccount;
 
 /**
  * Resultado completo de {@see ContaBancaria::validate()}.

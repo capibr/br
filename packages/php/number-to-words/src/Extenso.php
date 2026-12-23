@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Capibr\Extenso;
+namespace Capibr\NumberToWords;
 
 use InvalidArgumentException;
 

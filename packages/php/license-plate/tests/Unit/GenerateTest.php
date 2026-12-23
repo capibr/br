@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use Capibr\Core\Contracts\DocumentMeta;
 use Capibr\Core\Support\Random;
-use Capibr\Placa\Placa;
+use Capibr\LicensePlate\Placa;
 
 /**
  * Faz Random::randomInt() devolver $numbers em ordem e depois voltar a random_int().

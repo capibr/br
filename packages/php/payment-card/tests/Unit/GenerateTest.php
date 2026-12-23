@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Capibr\Cartao\Cartao;
+use Capibr\PaymentCard\Cartao;
 use Capibr\Core\Support\Random;
 
 /**

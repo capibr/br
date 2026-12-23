@@ -2,26 +2,26 @@
 
 declare(strict_types=1);
 
-use Capibr\Feriados\Feriados;
-use Capibr\Feriados\Holiday;
-use Capibr\Feriados\Rules;
+use Capibr\Holidays\Feriados;
+use Capibr\Holidays\Holiday;
+use Capibr\Holidays\Rules;
 
-/** Acha packages/js/feriados/scripts/regras.json acima de $start (o Infection copia o pacote). */
+/** Acha packages/js/holidays/scripts/rules.json acima de $start (o Infection copia o pacote). */
 function feriadosRegrasPath(string $start): string
 {
     $dir = $start;
-    while (!is_file($dir . '/packages/js/feriados/scripts/regras.json')) {
+    while (!is_file($dir . '/packages/js/holidays/scripts/rules.json')) {
         $parent = dirname($dir);
         if ($parent === $dir) {
-            throw new RuntimeException("regras.json not found above {$start}");
+            throw new RuntimeException("rules.json not found above {$start}");
         }
         $dir = $parent;
     }
 
-    return $dir . '/packages/js/feriados/scripts/regras.json';
+    return $dir . '/packages/js/holidays/scripts/rules.json';
 }
 
-it('is regras.json, regenerated (composer generate)', function () {
+it('is rules.json, regenerated (composer generate)', function () {
     /** @var array{rules: list<array<string, mixed>>} $data */
     $data = json_decode((string) file_get_contents(feriadosRegrasPath(__DIR__)), true, 512, JSON_THROW_ON_ERROR);
     $expected = array_map(static fn (array $rule): array => [

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Capibr\DiasUteis\Dates;
+use Capibr\BusinessDays\Dates;
 
 it('knows its year range', function () {
     expect([Dates::MIN_YEAR, Dates::MAX_YEAR])->toBe([1950, 9999]);

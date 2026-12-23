@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Capibr\ContaBancaria;
+namespace Capibr\BankAccount;
 
 use Capibr\Core\Contracts\ReasonCode;
 use Capibr\Core\Support\Random;

@@ -5,9 +5,9 @@ declare(strict_types=1);
 use Capibr\Core\Contracts\ReasonCode;
 use Capibr\Core\Exceptions\ValidationException;
 use Capibr\Ddd\Ddd;
-use Capibr\Telefone\ShortCodes;
-use Capibr\Telefone\Telefone;
-use Capibr\Telefone\TelefoneInfo;
+use Capibr\Phone\ShortCodes;
+use Capibr\Phone\Telefone;
+use Capibr\Phone\TelefoneInfo;
 
 function telefoneReason(string $value): ?string
 {

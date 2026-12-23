@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use Capibr\ContaBancaria\AgenciaConta;
-use Capibr\ContaBancaria\ContaBancaria;
+use Capibr\BankAccount\AgenciaConta;
+use Capibr\BankAccount\ContaBancaria;
 use Capibr\Core\Support\Random;
 
 function contaBancariaReason(int|string $bank, string $agencia, string $conta): ?string

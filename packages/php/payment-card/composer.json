@@ -1,5 +1,5 @@
 {
-    "name": "capibr/cartao",
+    "name": "capibr/payment-card",
     "description": "Validação, formatação e geração de número de cartão de pagamento (Luhn), com detecção da bandeira (Visa, Mastercard, Amex, Elo, Hipercard).",
     "type": "library",
     "license": "MIT",
@@ -28,7 +28,7 @@
         "check digit",
         "php"
     ],
-    "homepage": "https://capibr.github.io/bibliotecas/cartao",
+    "homepage": "https://capibr.github.io/bibliotecas/payment-card",
     "authors": [
         {
             "name": "Felipe Sauer",
@@ -38,8 +38,8 @@
     ],
     "support": {
         "issues": "https://github.com/capibr/br/issues",
-        "source": "https://github.com/capibr/br/tree/main/packages/php/cartao",
-        "docs": "https://capibr.github.io/bibliotecas/cartao",
+        "source": "https://github.com/capibr/br/tree/main/packages/php/payment-card",
+        "docs": "https://capibr.github.io/bibliotecas/payment-card",
         "security": "https://github.com/capibr/br/security/policy"
     },
     "funding": [
@@ -72,12 +72,12 @@
     },
     "autoload": {
         "psr-4": {
-            "Capibr\\Cartao\\": "src/"
+            "Capibr\\PaymentCard\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Capibr\\Cartao\\Tests\\": "tests/"
+            "Capibr\\PaymentCard\\Tests\\": "tests/"
         }
     },
     "scripts": {

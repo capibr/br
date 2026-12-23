@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Capibr\Feriados\Feriados;
+use Capibr\Holidays\Feriados;
 
 it('gives Easter Sunday', function () {
     expect(Feriados::easter(2026))->toBe('2026-04-05')

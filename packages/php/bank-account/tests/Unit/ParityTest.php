@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-use Capibr\ContaBancaria\AgenciaConta;
-use Capibr\ContaBancaria\ContaBancaria;
-use Capibr\ContaBancaria\ContaBancariaResult;
+use Capibr\BankAccount\AgenciaConta;
+use Capibr\BankAccount\ContaBancaria;
+use Capibr\BankAccount\ContaBancariaResult;
 
 /*
- * Paridade entre linguagens: spec/conta-bancaria.json, na raiz do repositório, é lido por este
- * arquivo, por packages/js/conta-bancaria/tests/parity.test.ts e pelos testes de paridade de Python
+ * Paridade entre linguagens: spec/bank-account.json, na raiz do repositório, é lido por este
+ * arquivo, por packages/js/bank-account/tests/parity.test.ts e pelos testes de paridade de Python
  * e Java. Inclua ou altere casos só nesse JSON.
  */
 
@@ -46,9 +46,9 @@ function contaBancariaSpecPath(string $start, string $file): string
  *     }>,
  * } $spec
  */
-$spec = json_decode((string) file_get_contents(contaBancariaSpecPath(__DIR__, 'conta-bancaria.json')), true, 512, JSON_THROW_ON_ERROR);
+$spec = json_decode((string) file_get_contents(contaBancariaSpecPath(__DIR__, 'bank-account.json')), true, 512, JSON_THROW_ON_ERROR);
 
-describe('Parity: spec/conta-bancaria.json, same answers in PHP and TypeScript', function () use ($spec) {
+describe('Parity: spec/bank-account.json, same answers in PHP and TypeScript', function () use ($spec) {
     it('is the conta-bancaria spec', function () use ($spec) {
         expect($spec['document'])->toBe('conta-bancaria')
             ->and($spec['cases'])->not->toBeEmpty();

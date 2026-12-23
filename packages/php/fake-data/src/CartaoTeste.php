@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Capibr\Gerador;
+namespace Capibr\FakeData;
 
 /**
  * Um cartão de pagamento fictício, só para testes: passa no Luhn, mas nenhum emissor o criou.

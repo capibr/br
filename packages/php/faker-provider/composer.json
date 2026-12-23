@@ -63,11 +63,11 @@
         },
         {
             "type": "path",
-            "url": "../cartao",
+            "url": "../payment-card",
             "options": {
                 "symlink": true,
                 "versions": {
-                    "capibr/cartao": "0.1.0"
+                    "capibr/payment-card": "0.1.0"
                 }
             }
         },
@@ -123,11 +123,11 @@
         },
         {
             "type": "path",
-            "url": "../conta-bancaria",
+            "url": "../bank-account",
             "options": {
                 "symlink": true,
                 "versions": {
-                    "capibr/conta-bancaria": "0.1.0"
+                    "capibr/bank-account": "0.1.0"
                 }
             }
         },
@@ -153,11 +153,11 @@
         },
         {
             "type": "path",
-            "url": "../gerador",
+            "url": "../fake-data",
             "options": {
                 "symlink": true,
                 "versions": {
-                    "capibr/gerador": "0.1.0"
+                    "capibr/fake-data": "0.1.0"
                 }
             }
         },
@@ -193,11 +193,11 @@
         },
         {
             "type": "path",
-            "url": "../placa",
+            "url": "../license-plate",
             "options": {
                 "symlink": true,
                 "versions": {
-                    "capibr/placa": "0.1.0"
+                    "capibr/license-plate": "0.1.0"
                 }
             }
         },
@@ -223,11 +223,11 @@
         },
         {
             "type": "path",
-            "url": "../telefone",
+            "url": "../phone",
             "options": {
                 "symlink": true,
                 "versions": {
-                    "capibr/telefone": "0.1.0"
+                    "capibr/phone": "0.1.0"
                 }
             }
         },
@@ -251,15 +251,15 @@
         "capibr/cnh": "^0.1",
         "capibr/cnpj": "^0.1",
         "capibr/cns": "^0.1",
-        "capibr/conta-bancaria": "^0.1",
+        "capibr/bank-account": "^0.1",
         "capibr/cpf": "^0.1",
-        "capibr/gerador": "^0.1",
+        "capibr/fake-data": "^0.1",
         "capibr/ie": "^0.1",
         "capibr/pis": "^0.1",
         "capibr/pix": "^0.1",
-        "capibr/placa": "^0.1",
+        "capibr/license-plate": "^0.1",
         "capibr/renavam": "^0.1",
-        "capibr/telefone": "^0.1",
+        "capibr/phone": "^0.1",
         "capibr/titulo-eleitor": "^0.1"
     },
     "require-dev": {

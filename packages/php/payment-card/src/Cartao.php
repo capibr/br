@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Capibr\Cartao;
+namespace Capibr\PaymentCard;
 
 use Capibr\Core\Contracts\AbstractValidatableDocument;
 use Capibr\Core\Contracts\DocumentMeta;

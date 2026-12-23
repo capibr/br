@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-use Capibr\Extenso\Extenso;
+use Capibr\NumberToWords\Extenso;
 
 /*
- * Paridade entre linguagens: spec/extenso.json, na raiz do repositório, é lido por este
- * arquivo, por packages/js/extenso/tests/parity.test.ts e pelos testes de paridade de Python
+ * Paridade entre linguagens: spec/number-to-words.json, na raiz do repositório, é lido por este
+ * arquivo, por packages/js/number-to-words/tests/parity.test.ts e pelos testes de paridade de Python
  * e Java. Inclua ou altere casos só nesse JSON.
  */
 
@@ -45,9 +45,9 @@ function extensoRun(string $function, array $a): string
  *     cases: list<array{function: string, args: array{value: int|string, feminino?: bool, quatorze?: bool}, expected?: string, error?: bool}>,
  * } $spec
  */
-$spec = json_decode((string) file_get_contents(extensoSpecPath(__DIR__, 'extenso.json')), true, 512, JSON_THROW_ON_ERROR);
+$spec = json_decode((string) file_get_contents(extensoSpecPath(__DIR__, 'number-to-words.json')), true, 512, JSON_THROW_ON_ERROR);
 
-describe('Parity: spec/extenso.json, same answers in PHP and TypeScript', function () use ($spec) {
+describe('Parity: spec/number-to-words.json, same answers in PHP and TypeScript', function () use ($spec) {
     it('is the extenso spec', function () use ($spec) {
         expect($spec['document'])->toBe('extenso')
             ->and(count($spec['cases']))->toBeGreaterThanOrEqual(30);

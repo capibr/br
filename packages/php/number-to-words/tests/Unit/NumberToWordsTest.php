@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Capibr\Extenso\Extenso;
+use Capibr\NumberToWords\Extenso;
 
 it('writes every number below twenty', function () {
     expect(array_map(fn (int $n) => Extenso::numero($n), range(0, 19)))->toBe([

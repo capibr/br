@@ -1,19 +1,19 @@
 <?php
 
 /*
- * Escreve src/ShortCodes.php a partir de scripts/codigos-utilidade-publica.json.
+ * Escreve src/ShortCodes.php a partir de scripts/public-utility-codes.json.
  *
  * O JSON traz os códigos de acesso a Serviços de Utilidade Pública transcritos da página
  * da Anatel, com a URL e a data da consulta (o mesmo arquivo de
- * packages/js/telefone/scripts). Rode de qualquer diretório:
+ * packages/js/phone/scripts). Rode de qualquer diretório:
  *
- *     php packages/php/telefone/scripts/generate.php
+ *     php packages/php/phone/scripts/generate.php
  */
 
 declare(strict_types=1);
 
 /** @var array{retrieved: string, source: string, codes: list<array{code: string, type: string}>} $source */
-$source = json_decode((string) file_get_contents(__DIR__ . '/codigos-utilidade-publica.json'), true, 512, JSON_THROW_ON_ERROR);
+$source = json_decode((string) file_get_contents(__DIR__ . '/public-utility-codes.json'), true, 512, JSON_THROW_ON_ERROR);
 $target = __DIR__ . '/../src/ShortCodes.php';
 
 $lines = [
@@ -21,13 +21,13 @@ $lines = [
     '',
     'declare(strict_types=1);',
     '',
-    '// Gerado por scripts/generate.php a partir de scripts/codigos-utilidade-publica.json. Não edite.',
+    '// Gerado por scripts/generate.php a partir de scripts/public-utility-codes.json. Não edite.',
     '//',
     '// Fonte: Anatel, Serviços de Utilidade Pública e de Emergência, consultados em',
     "// {$source['retrieved']} em:",
     "//   {$source['source']}",
     '',
-    'namespace Capibr\\Telefone;',
+    'namespace Capibr\\Phone;',
     '',
     '/**',
     ' * Todos os códigos curtos designados, por tipo, em ordem crescente.',

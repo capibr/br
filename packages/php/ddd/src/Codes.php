@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-// Gerado por scripts/generate.php a partir de scripts/codigos-nacionais.json. Não edite.
+// Gerado por scripts/generate.php a partir de scripts/national-codes.json. Não edite.
 //
 // Fonte: Anatel, Plano Geral de Códigos Nacionais (PGCN) e Áreas Locais, consultados em
 // 2026-12-23 em:

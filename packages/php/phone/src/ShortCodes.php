@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-// Gerado por scripts/generate.php a partir de scripts/codigos-utilidade-publica.json. Não edite.
+// Gerado por scripts/generate.php a partir de scripts/public-utility-codes.json. Não edite.
 //
 // Fonte: Anatel, Serviços de Utilidade Pública e de Emergência, consultados em
 // 2026-12-23 em:
 //   https://www.gov.br/anatel/pt-br/regulado/numeracao/codigos-nacionais/servicos-de-utilidade-publica-e-de-emergencia
 
-namespace Capibr\Telefone;
+namespace Capibr\Phone;
 
 /**
  * Todos os códigos curtos designados, por tipo, em ordem crescente.

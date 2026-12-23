@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-use Capibr\DiasUteis\DiasUteis;
+use Capibr\BusinessDays\DiasUteis;
 
 /*
- * Paridade entre linguagens: spec/dias-uteis.json, na raiz do repositório, é lido por este
- * arquivo, por packages/js/dias-uteis/tests/parity.test.ts e pelos testes de paridade de Python
+ * Paridade entre linguagens: spec/business-days.json, na raiz do repositório, é lido por este
+ * arquivo, por packages/js/business-days/tests/parity.test.ts e pelos testes de paridade de Python
  * e Java. Inclua ou altere casos só nesse JSON.
  */
 
@@ -49,9 +49,9 @@ function diasUteisRun(string $function, array $a): mixed
  *     cases: list<array{function: string, args: array{date?: string, start?: string, end?: string, amount?: int, uf?: string, optional?: bool}, expected?: mixed, error?: bool}>,
  * } $spec
  */
-$spec = json_decode((string) file_get_contents(diasUteisSpecPath(__DIR__, 'dias-uteis.json')), true, 512, JSON_THROW_ON_ERROR);
+$spec = json_decode((string) file_get_contents(diasUteisSpecPath(__DIR__, 'business-days.json')), true, 512, JSON_THROW_ON_ERROR);
 
-describe('Parity: spec/dias-uteis.json, same answers in PHP and TypeScript', function () use ($spec) {
+describe('Parity: spec/business-days.json, same answers in PHP and TypeScript', function () use ($spec) {
     it('is the dias-uteis spec', function () use ($spec) {
         expect($spec['document'])->toBe('dias-uteis')
             ->and(count($spec['cases']))->toBeGreaterThanOrEqual(30);

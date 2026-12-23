@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Capibr\Feriados;
+namespace Capibr\Holidays;
 
 /**
  * National: feriado nacional; State: feriado estadual; Optional: ponto facultativo federal,

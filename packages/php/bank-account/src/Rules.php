@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Capibr\ContaBancaria;
+namespace Capibr\BankAccount;
 
 /**
  * A regra de dígito verificador de cada banco suportado. Interna: {@see ContaBancaria} a lê.

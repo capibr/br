@@ -3,12 +3,12 @@
 declare(strict_types=1);
 
 /*
- * Gera src/Rules.php a partir de packages/js/feriados/scripts/regras.json, a lista única de
+ * Gera src/Rules.php a partir de packages/js/holidays/scripts/rules.json, a lista única de
  * regras de feriados compartilhada com o pacote TypeScript. Rode com `composer generate`,
  * depois `composer format`, e revise o diff.
  */
 
-$source = __DIR__ . '/../../../js/feriados/scripts/regras.json';
+$source = __DIR__ . '/../../../js/holidays/scripts/rules.json';
 $target = __DIR__ . '/../src/Rules.php';
 
 /** @var array{retrieved: string, rules: list<array<string, mixed>>} $data */
@@ -45,11 +45,11 @@ $php = <<<PHP
 
 declare(strict_types=1);
 
-namespace Capibr\Feriados;
+namespace Capibr\Holidays;
 
 /**
  * ARQUIVO GERADO, não edite: rode `composer generate` (scripts/generate.php) no lugar.
- * Fonte: packages/js/feriados/scripts/regras.json, lido destas páginas oficiais em {$data['retrieved']}:
+ * Fonte: packages/js/holidays/scripts/rules.json, lido destas páginas oficiais em {$data['retrieved']}:
 {$header}
  *
  * @internal

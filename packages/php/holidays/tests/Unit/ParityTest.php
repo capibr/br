@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-use Capibr\Feriados\Feriados;
-use Capibr\Feriados\Holiday;
+use Capibr\Holidays\Feriados;
+use Capibr\Holidays\Holiday;
 
 /*
- * Paridade entre linguagens: spec/feriados.json, na raiz do repositório, é lido por este
- * arquivo, por packages/js/feriados/tests/parity.test.ts e pelos testes de paridade de Python
+ * Paridade entre linguagens: spec/holidays.json, na raiz do repositório, é lido por este
+ * arquivo, por packages/js/holidays/tests/parity.test.ts e pelos testes de paridade de Python
  * e Java. Inclua ou altere casos só nesse JSON.
  */
 
@@ -56,9 +56,9 @@ function feriadosRun(string $function, array $args): mixed
  *     cases: list<array{function: string, args: array{year?: int, date?: string, uf?: string, optional?: bool}, expected?: mixed, error?: bool}>,
  * } $spec
  */
-$spec = json_decode((string) file_get_contents(feriadosSpecPath(__DIR__, 'feriados.json')), true, 512, JSON_THROW_ON_ERROR);
+$spec = json_decode((string) file_get_contents(feriadosSpecPath(__DIR__, 'holidays.json')), true, 512, JSON_THROW_ON_ERROR);
 
-describe('Parity: spec/feriados.json, same answers in PHP and TypeScript', function () use ($spec) {
+describe('Parity: spec/holidays.json, same answers in PHP and TypeScript', function () use ($spec) {
     it('is the feriados spec', function () use ($spec) {
         expect($spec['document'])->toBe('feriados')
             ->and(count($spec['cases']))->toBeGreaterThanOrEqual(30);

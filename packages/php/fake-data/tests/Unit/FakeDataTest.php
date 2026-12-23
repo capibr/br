@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Capibr\Cartao\Cartao;
+use Capibr\PaymentCard\Cartao;
 use Capibr\Cep\Cep;
 use Capibr\Cnh\Cnh;
 use Capibr\Cnpj\Cnpj;
@@ -11,16 +11,16 @@ use Capibr\Core\Contracts\ReasonCode;
 use Capibr\Core\Exceptions\ValidationException;
 use Capibr\Core\Support\Random;
 use Capibr\Cpf\Cpf;
-use Capibr\Gerador\Gerador;
-use Capibr\Gerador\Pessoa;
-use Capibr\Gerador\Tables;
+use Capibr\FakeData\Gerador;
+use Capibr\FakeData\Pessoa;
+use Capibr\FakeData\Tables;
 use Capibr\Ie\Ie;
 use Capibr\Pis\Pis;
 use Capibr\Pix\Pix;
-use Capibr\Placa\Placa;
+use Capibr\LicensePlate\Placa;
 use Capibr\Renavam\Renavam;
 use Capibr\Rg\Rg;
-use Capibr\Telefone\Telefone;
+use Capibr\Phone\Telefone;
 use Capibr\TituloEleitor\TituloEleitor;
 
 const GERADOR_REFERENCE = '2026-12-23';

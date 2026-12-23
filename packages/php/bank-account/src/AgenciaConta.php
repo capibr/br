@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Capibr\ContaBancaria;
+namespace Capibr\BankAccount;
 
 /**
  * Uma agência e uma conta, como {@see ContaBancaria::format()} e

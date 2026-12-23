@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Capibr\ContaBancaria\Rules;
+use Capibr\BankAccount\Rules;
 
 describe('Banco do Brasil módulo 11', function () {
     it('reproduces the example of the bank manual (nosso-número 05009401448-1)', function () {

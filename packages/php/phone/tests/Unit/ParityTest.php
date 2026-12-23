@@ -3,12 +3,12 @@
 declare(strict_types=1);
 
 use Capibr\Core\Contracts\DocumentMeta;
-use Capibr\Telefone\Telefone;
-use Capibr\Telefone\TelefoneInfo;
+use Capibr\Phone\Telefone;
+use Capibr\Phone\TelefoneInfo;
 
 /*
- * Paridade entre linguagens: spec/telefone.json, na raiz do repositório, é lido por este
- * arquivo, por packages/js/telefone/tests/parity.test.ts e pelos testes de paridade de Python
+ * Paridade entre linguagens: spec/phone.json, na raiz do repositório, é lido por este
+ * arquivo, por packages/js/phone/tests/parity.test.ts e pelos testes de paridade de Python
  * e Java. Inclua ou altere casos só nesse JSON.
  */
 
@@ -44,9 +44,9 @@ function telefoneSpecPath(string $start, string $file): string
  *     }>,
  * } $spec
  */
-$spec = json_decode((string) file_get_contents(telefoneSpecPath(__DIR__, 'telefone.json')), true, 512, JSON_THROW_ON_ERROR);
+$spec = json_decode((string) file_get_contents(telefoneSpecPath(__DIR__, 'phone.json')), true, 512, JSON_THROW_ON_ERROR);
 
-describe('Parity: spec/telefone.json, same answers in PHP and TypeScript', function () use ($spec) {
+describe('Parity: spec/phone.json, same answers in PHP and TypeScript', function () use ($spec) {
     it('is the telefone spec', function () use ($spec) {
         expect($spec['document'])->toBe('telefone')
             ->and($spec['cases'])->not->toBeEmpty();

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Capibr\Telefone;
+namespace Capibr\Phone;
 
 /**
  * O que é um número válido: seu tipo e, quando tem, o código de área e o estado.

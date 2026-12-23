@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Capibr\Gerador;
+namespace Capibr\FakeData;
 
 /**
  * Uma pessoa fictícia cujos documentos concordam entre si e com o estado.

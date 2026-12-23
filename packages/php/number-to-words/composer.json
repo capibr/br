@@ -1,5 +1,5 @@
 {
-    "name": "capibr/extenso",
+    "name": "capibr/number-to-words",
     "description": "Números, valores em reais e ordinais por extenso em português do Brasil.",
     "type": "library",
     "license": "MIT",
@@ -20,7 +20,7 @@
         "brazil",
         "php"
     ],
-    "homepage": "https://capibr.github.io/bibliotecas/extenso",
+    "homepage": "https://capibr.github.io/bibliotecas/number-to-words",
     "authors": [
         {
             "name": "Felipe Sauer",
@@ -30,8 +30,8 @@
     ],
     "support": {
         "issues": "https://github.com/capibr/br/issues",
-        "source": "https://github.com/capibr/br/tree/main/packages/php/extenso",
-        "docs": "https://capibr.github.io/bibliotecas/extenso",
+        "source": "https://github.com/capibr/br/tree/main/packages/php/number-to-words",
+        "docs": "https://capibr.github.io/bibliotecas/number-to-words",
         "security": "https://github.com/capibr/br/security/policy"
     },
     "funding": [
@@ -51,12 +51,12 @@
     },
     "autoload": {
         "psr-4": {
-            "Capibr\\Extenso\\": "src/"
+            "Capibr\\NumberToWords\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Capibr\\Extenso\\Tests\\": "tests/"
+            "Capibr\\NumberToWords\\Tests\\": "tests/"
         }
     },
     "scripts": {

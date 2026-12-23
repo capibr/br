@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Capibr\Core\Contracts\DocumentMeta;
 use Capibr\Core\Contracts\ReasonCode;
 use Capibr\Core\Exceptions\ValidationException;
-use Capibr\Placa\Placa;
+use Capibr\LicensePlate\Placa;
 
 describe(Placa::class, function () {
 

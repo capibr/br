@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Capibr\Gerador;
+namespace Capibr\FakeData;
 
 /**
  * Um veículo fictício.

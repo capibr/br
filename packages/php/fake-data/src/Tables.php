@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Capibr\Gerador;
+namespace Capibr\FakeData;
 
 /**
- * Tabelas de dados do gerador. As mesmas tabelas estão em `packages/js/gerador/src/tables.ts`
- * e em `spec/gerador.json` (`tables`), e os testes de paridade de todas as linguagens as
+ * Tabelas de dados do gerador. As mesmas tabelas estão em `packages/js/fake-data/src/tables.ts`
+ * e em `spec/fake-data.json` (`tables`), e os testes de paridade de todas as linguagens as
  * comparam, já que um sorteio com semente só dá o mesmo resultado em todas elas quando as
  * listas são iguais.
  *

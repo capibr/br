@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Capibr\DiasUteis\DiasUteis;
+use Capibr\BusinessDays\DiasUteis;
 
 it('closes weekends and holidays', function () {
     expect(DiasUteis::isBusinessDay('2026-12-23'))->toBeTrue()

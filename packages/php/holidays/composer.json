@@ -1,5 +1,5 @@
 {
-    "name": "capibr/feriados",
+    "name": "capibr/holidays",
     "description": "Feriados nacionais e estaduais do Brasil e pontos facultativos federais, para qualquer ano a partir de 1950.",
     "type": "library",
     "license": "MIT",
@@ -20,7 +20,7 @@
         "easter",
         "php"
     ],
-    "homepage": "https://capibr.github.io/bibliotecas/feriados",
+    "homepage": "https://capibr.github.io/bibliotecas/holidays",
     "authors": [
         {
             "name": "Felipe Sauer",
@@ -30,8 +30,8 @@
     ],
     "support": {
         "issues": "https://github.com/capibr/br/issues",
-        "source": "https://github.com/capibr/br/tree/main/packages/php/feriados",
-        "docs": "https://capibr.github.io/bibliotecas/feriados",
+        "source": "https://github.com/capibr/br/tree/main/packages/php/holidays",
+        "docs": "https://capibr.github.io/bibliotecas/holidays",
         "security": "https://github.com/capibr/br/security/policy"
     },
     "funding": [
@@ -51,12 +51,12 @@
     },
     "autoload": {
         "psr-4": {
-            "Capibr\\Feriados\\": "src/"
+            "Capibr\\Holidays\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Capibr\\Feriados\\Tests\\": "tests/"
+            "Capibr\\Holidays\\Tests\\": "tests/"
         }
     },
     "scripts": {

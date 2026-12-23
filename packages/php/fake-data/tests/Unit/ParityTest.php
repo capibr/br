@@ -3,13 +3,13 @@
 declare(strict_types=1);
 
 use Capibr\Core\Exceptions\ValidationException;
-use Capibr\Gerador\Gerador;
-use Capibr\Gerador\Seed;
-use Capibr\Gerador\Tables;
+use Capibr\FakeData\Gerador;
+use Capibr\FakeData\Seed;
+use Capibr\FakeData\Tables;
 
 /*
- * Paridade entre linguagens: spec/gerador.json, na raiz do repositório, é lido por este
- * arquivo, por packages/js/gerador/tests/parity.test.ts e pelos testes de paridade de Python
+ * Paridade entre linguagens: spec/fake-data.json, na raiz do repositório, é lido por este
+ * arquivo, por packages/js/fake-data/tests/parity.test.ts e pelos testes de paridade de Python
  * e Java. Inclua ou altere casos só nesse JSON.
  */
 
@@ -39,7 +39,7 @@ function geradorSpecPath(string $start, string $file): string
  */
 function geradorCall(string $function, array $options): array
 {
-    /** @var \Capibr\Gerador\Pessoa|\Capibr\Gerador\Empresa|\Capibr\Gerador\Veiculo|\Capibr\Gerador\CartaoTeste $result */
+    /** @var \Capibr\FakeData\Pessoa|\Capibr\FakeData\Empresa|\Capibr\FakeData\Veiculo|\Capibr\FakeData\CartaoTeste $result */
     $result = Gerador::{$function}(...$options);
 
     return $result->toArray();
@@ -73,9 +73,9 @@ function geradorError(string $function, array $options): string
  *     errors: list<array{function: string, options: array<string, mixed>, error: string}>,
  * } $spec
  */
-$spec = json_decode((string) file_get_contents(geradorSpecPath(__DIR__, 'gerador.json')), true, 512, JSON_THROW_ON_ERROR);
+$spec = json_decode((string) file_get_contents(geradorSpecPath(__DIR__, 'fake-data.json')), true, 512, JSON_THROW_ON_ERROR);
 
-describe('Parity: spec/gerador.json, same answers in PHP and TypeScript', function () use ($spec) {
+describe('Parity: spec/fake-data.json, same answers in PHP and TypeScript', function () use ($spec) {
     it('is the gerador spec', function () use ($spec) {
         expect($spec['document'])->toBe('gerador')
             ->and($spec['cases'])->not->toBeEmpty();

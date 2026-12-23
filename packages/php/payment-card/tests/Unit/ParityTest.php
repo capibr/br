@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-use Capibr\Cartao\Cartao;
+use Capibr\PaymentCard\Cartao;
 use Capibr\Core\Contracts\DocumentMeta;
 
 /*
- * Paridade entre linguagens: spec/cartao.json, na raiz do repositório, é lido por este
- * arquivo, por packages/js/cartao/tests/parity.test.ts e pelos testes de paridade de Python
+ * Paridade entre linguagens: spec/payment-card.json, na raiz do repositório, é lido por este
+ * arquivo, por packages/js/payment-card/tests/parity.test.ts e pelos testes de paridade de Python
  * e Java. Inclua ou altere casos só nesse JSON.
  */
 
@@ -42,9 +42,9 @@ function cartaoSpecPath(string $start, string $file): string
  *     }>,
  * } $spec
  */
-$spec = json_decode((string) file_get_contents(cartaoSpecPath(__DIR__, 'cartao.json')), true, 512, JSON_THROW_ON_ERROR);
+$spec = json_decode((string) file_get_contents(cartaoSpecPath(__DIR__, 'payment-card.json')), true, 512, JSON_THROW_ON_ERROR);
 
-describe('Parity: spec/cartao.json, same answers in PHP and TypeScript', function () use ($spec) {
+describe('Parity: spec/payment-card.json, same answers in PHP and TypeScript', function () use ($spec) {
     it('is the cartao spec', function () use ($spec) {
         expect($spec['document'])->toBe('cartao')
             ->and($spec['cases'])->not->toBeEmpty();

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Capibr\DiasUteis;
+namespace Capibr\BusinessDays;
 
 use DateTimeImmutable;
 use DateTimeInterface;
@@ -16,7 +16,7 @@ use InvalidArgumentException;
  */
 final class Dates
 {
-    /** Primeiro e último anos que o capibr/feriados conhece. */
+    /** Primeiro e último anos que o capibr/holidays conhece. */
     public const MIN_YEAR = 1950;
     public const MAX_YEAR = 9999;
 

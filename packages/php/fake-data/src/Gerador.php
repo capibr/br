@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Capibr\Gerador;
+namespace Capibr\FakeData;
 
-use Capibr\Cartao\Cartao;
+use Capibr\PaymentCard\Cartao;
 use Capibr\Cep\Cep;
 use Capibr\Cnh\Cnh;
 use Capibr\Cnpj\Cnpj;
@@ -17,10 +17,10 @@ use Capibr\Ddd\Ddd;
 use Capibr\Ie\Ie;
 use Capibr\Pis\Pis;
 use Capibr\Pix\Pix;
-use Capibr\Placa\Placa;
+use Capibr\LicensePlate\Placa;
 use Capibr\Renavam\Renavam;
 use Capibr\Rg\Rg;
-use Capibr\Telefone\Telefone;
+use Capibr\Phone\Telefone;
 use Capibr\TituloEleitor\TituloEleitor;
 
 /**
@@ -31,7 +31,7 @@ use Capibr\TituloEleitor\TituloEleitor;
  * $formatted (os documentos com máscara vêm com máscara) e $referenceDate (o dia a partir do
  * qual datas e idades são contadas, YYYY-MM-DD; hoje em UTC quando null).
  *
- * Equivalentes no TypeScript (pacote `@capibr/gerador`):
+ * Equivalentes no TypeScript (pacote `@capibr/fake-data`):
  *
  * | PHP                         | TypeScript              |
  * | --------------------------- | ----------------------- |

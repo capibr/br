@@ -10,19 +10,19 @@ use Capibr\ChaveNfe\ChaveNfe;
 use Capibr\Cnh\Cnh;
 use Capibr\Cnpj\Cnpj;
 use Capibr\Cns\Cns;
-use Capibr\ContaBancaria\ContaBancaria;
+use Capibr\BankAccount\ContaBancaria;
 use Capibr\Cpf\Cpf;
-use Capibr\Gerador\Empresa;
-use Capibr\Gerador\Pessoa;
-use Capibr\Gerador\Veiculo;
+use Capibr\FakeData\Empresa;
+use Capibr\FakeData\Pessoa;
+use Capibr\FakeData\Veiculo;
 use Capibr\Ie\Ie;
 use Capibr\Ie\StateEnum;
 use Capibr\Pis\Pis;
 use Capibr\Pix\Pix;
-use Capibr\Placa\Placa;
+use Capibr\LicensePlate\Placa;
 use Capibr\Renavam\Renavam;
 use Capibr\Rg\Rg;
-use Capibr\Telefone\Telefone;
+use Capibr\Phone\Telefone;
 use Capibr\TituloEleitor\TituloEleitor;
 
 /**

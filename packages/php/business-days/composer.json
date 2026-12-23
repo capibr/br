@@ -1,5 +1,5 @@
 {
-    "name": "capibr/dias-uteis",
+    "name": "capibr/business-days",
     "description": "Dias úteis no Brasil: confere, soma e conta dias úteis considerando feriados nacionais, estaduais e pontos facultativos.",
     "type": "library",
     "license": "MIT",
@@ -19,7 +19,7 @@
         "workdays",
         "php"
     ],
-    "homepage": "https://capibr.github.io/bibliotecas/dias-uteis",
+    "homepage": "https://capibr.github.io/bibliotecas/business-days",
     "authors": [
         {
             "name": "Felipe Sauer",
@@ -29,8 +29,8 @@
     ],
     "support": {
         "issues": "https://github.com/capibr/br/issues",
-        "source": "https://github.com/capibr/br/tree/main/packages/php/dias-uteis",
-        "docs": "https://capibr.github.io/bibliotecas/dias-uteis",
+        "source": "https://github.com/capibr/br/tree/main/packages/php/business-days",
+        "docs": "https://capibr.github.io/bibliotecas/business-days",
         "security": "https://github.com/capibr/br/security/policy"
     },
     "funding": [
@@ -42,18 +42,18 @@
     "repositories": [
         {
             "type": "path",
-            "url": "../feriados",
+            "url": "../holidays",
             "options": {
                 "symlink": true,
                 "versions": {
-                    "capibr/feriados": "0.1.0"
+                    "capibr/holidays": "0.1.0"
                 }
             }
         }
     ],
     "require": {
         "php": "^8.3",
-        "capibr/feriados": "^0.1"
+        "capibr/holidays": "^0.1"
     },
     "require-dev": {
         "pestphp/pest": "^3.0",
@@ -63,12 +63,12 @@
     },
     "autoload": {
         "psr-4": {
-            "Capibr\\DiasUteis\\": "src/"
+            "Capibr\\BusinessDays\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Capibr\\DiasUteis\\Tests\\": "tests/"
+            "Capibr\\BusinessDays\\Tests\\": "tests/"
         }
     },
     "scripts": {

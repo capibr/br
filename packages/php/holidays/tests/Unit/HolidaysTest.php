@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use Capibr\Feriados\Feriados;
-use Capibr\Feriados\Holiday;
-use Capibr\Feriados\HolidayType;
+use Capibr\Holidays\Feriados;
+use Capibr\Holidays\Holiday;
+use Capibr\Holidays\HolidayType;
 
 /** @param list<Holiday> $list @return list<Holiday> */
 function feriadosOn(array $list, string $date): array

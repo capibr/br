@@ -3,11 +3,11 @@
 declare(strict_types=1);
 
 use Capibr\Core\Contracts\DocumentMeta;
-use Capibr\Placa\Placa;
+use Capibr\LicensePlate\Placa;
 
 /*
- * Paridade entre linguagens: spec/placa.json, na raiz do repositório, é lido por este
- * arquivo, por packages/js/placa/tests/parity.test.ts e pelos testes de paridade de Python
+ * Paridade entre linguagens: spec/license-plate.json, na raiz do repositório, é lido por este
+ * arquivo, por packages/js/license-plate/tests/parity.test.ts e pelos testes de paridade de Python
  * e Java. Inclua ou altere casos só nesse JSON.
  */
 
@@ -42,9 +42,9 @@ function placaSpecPath(string $start, string $file): string
  *     }>,
  * } $spec
  */
-$spec = json_decode((string) file_get_contents(placaSpecPath(__DIR__, 'placa.json')), true, 512, JSON_THROW_ON_ERROR);
+$spec = json_decode((string) file_get_contents(placaSpecPath(__DIR__, 'license-plate.json')), true, 512, JSON_THROW_ON_ERROR);
 
-describe('Parity: spec/placa.json, same answers in PHP and TypeScript', function () use ($spec) {
+describe('Parity: spec/license-plate.json, same answers in PHP and TypeScript', function () use ($spec) {
     it('is the plate spec', function () use ($spec) {
         expect($spec['document'])->toBe('placa')
             ->and($spec['cases'])->not->toBeEmpty();

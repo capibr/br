@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Capibr\Feriados;
+namespace Capibr\Holidays;
 
 use DateTimeInterface;
 use InvalidArgumentException;

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Capibr\DiasUteis;
+namespace Capibr\BusinessDays;
 
-use Capibr\Feriados\Feriados;
+use Capibr\Holidays\Feriados;
 use DateTimeInterface;
 
 /**

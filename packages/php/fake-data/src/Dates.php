@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Capibr\Gerador;
+namespace Capibr\FakeData;
 
 /**
  * Datas de calendário como dias inteiros desde 1970-01-01 (UTC), a forma sobre a qual os

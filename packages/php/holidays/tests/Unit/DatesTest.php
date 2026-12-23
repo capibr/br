@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Capibr\Feriados\Dates;
+use Capibr\Holidays\Dates;
 
 it('knows the leap years of the Gregorian calendar', function () {
     expect(array_map(Dates::isLeapYear(...), [1996, 2000, 2024, 2400]))->toBe([true, true, true, true])
