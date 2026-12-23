@@ -1,0 +1,101 @@
+<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+
+# capibr-pix-copia-e-cola
+
+Leitura, validação e geração do Pix copia e cola (BR Code) para Python: o texto que o pagador cola
+no app do banco. Confere a estrutura (ID, tamanho e valor de cada campo), os campos obrigatórios, a
+chave PIX (pelo [`capibr-pix`](../pix)) e o CRC16, e devolve os campos lidos: chave, valor,
+recebedor, cidade, txid e os demais. Funciona offline: não busca o payload de um código dinâmico
+nem consulta o DICT. A mesma API existe em TypeScript, no pacote
+[`@capibr/pix-copia-e-cola`](https://github.com/capibr/br/tree/main/packages/js/pix-copia-e-cola), e em PHP, no pacote
+[`capibr/pix-copia-e-cola`](https://github.com/capibr/br/tree/main/packages/php/pix-copia-e-cola).
+
+**Documentação completa: [capibr.github.io/bibliotecas/pix-copia-e-cola](https://capibr.github.io/bibliotecas/pix-copia-e-cola)**
+
+## Instalação
+
+```sh
+pip install capibr-pix-copia-e-cola
+```
+
+Python 3.10 ou mais recente. Depende de [`capibr-core`](../core) e [`capibr-pix`](../pix) (que traz `capibr-cpf` e `capibr-cnpj`). O pacote traz tipos (`py.typed`).
+
+## Uso
+
+```python
+from capibr import pix_copia_e_cola as brcode
+
+codigo = brcode.build("pix@bcb.gov.br", "Fulano de Tal", "BRASILIA", amount_in_cents=10050, txid="abc123")
+brcode.is_valid(codigo)  # True
+info = brcode.parse(codigo)
+info.key, info.key_type, info.amount, info.txid  # ('pix@bcb.gov.br', 'email', '100.50', 'abc123')
+brcode.validate(codigo).meta.type  # 'static'
+brcode.generate("cpf")  # um BR Code estático válido com uma chave CPF gerada
+```
+
+`build()` recebe a chave, o nome e a cidade do recebedor e, por nome, `amount_in_cents`, `txid`
+(`"***"` por padrão), `info_adicional`, `postal_code`, `merchant_category_code` (`"0000"` por
+padrão) e `unique`; lança `ValueError` quando um campo não cabe no BR Code.
+
+## API
+
+| Python                        | TypeScript               | O que faz                                                                                 |
+| ----------------------------- | ------------------------ | ----------------------------------------------------------------------------------------- |
+| `is_valid(v)`                 | `isValid(v)`             | `True` quando é um BR Code válido                                                         |
+| `validate(v)`                 | `validate(v)`            | `ValidationResult`; `meta.type` é `static` ou `dynamic` e `meta.key_type` o tipo da chave |
+| `format(v)` / `strip(v)`      | `format(v)` / `strip(v)` | O código sem os espaços em volta (o BR Code não tem máscara)                              |
+| `parse(v)`                    | `parse(v)`               | `PixCopiaEColaInfo` com os campos, ou `None`                                              |
+| `build(key, name, city, ...)` | `build(options)`         | Monta um BR Code estático; as opções vêm como argumentos nomeados em snake_case           |
+| `generate(key_type="evp")`    | `generate(type)`         | Um BR Code estático válido, para dados de teste                                           |
+| `PixCopiaECola(v)`            | `new PixCopiaECola(v)`   | Mesmo comportamento, com `allow_list()`, `deny_list()`, `validate_or_fail()` e `raw()`    |
+
+`PixCopiaEColaInfo` é uma dataclass imutável com os campos em snake_case (`point_of_initiation_method`,
+`key_type`, `info_adicional`, `merchant_category_code` e assim por diante); `to_dict()` dá os nomes
+do TypeScript.
+
+## O que é conferido
+
+O BR Code segue o padrão EMV de QR Code apresentado pelo recebedor, como o Banco Central o adota
+para o Pix. Cada campo é um ID de 2 dígitos, um tamanho de 2 dígitos (de 01 a 99, contado em
+caracteres) e o valor. Templates como o 26 e o 62 trazem outros campos dentro do valor.
+
+- O campo `00` vem primeiro, com o valor `01`, e o `63` (CRC) vem por último. Nenhum campo se
+  repete. Os campos `52`, `53`, `58`, `59`, `60` e `62` são obrigatórios.
+- O campo do Pix é o primeiro template entre `26` e `51` com o GUI `br.gov.bcb.pix` (maiúsculas
+  e minúsculas valem). Ele traz a chave (`01`, BR Code estático) ou a URL do payload (`25`, BR
+  Code dinâmico), sem `http://` nem `https://`. Outros templates nessa faixa, de outros arranjos,
+  são aceitos desde que tenham a estrutura de campos.
+- Tamanhos: `00`, `01`, `52`, `53`, `58` e `63` têm tamanho fixo (2, 2, 4, 3, 2 e 4); `54` vai até
+  13 caracteres, `59` (nome) até 25, `60` (cidade) até 15, o `fss` (`26-03`) tem 8 dígitos e o
+  txid (`62-05`) vai até 25. Os limites da chave (77), do `info_adicional` (72) e da URL (77) já
+  decorrem do template de 99 caracteres com o GUI.
+- Valores: `01` é `11` ou `12`; `52` tem 4 dígitos; `53` é `986` (real); `54` tem só dígitos e no
+  máximo um ponto decimal e não é zero; `58` é `BR`; o CRC tem 4 dígitos hexadecimais; o txid é
+  `***` (sem identificador) ou letras e dígitos; a chave é uma chave Pix válida, sem espaços em
+  volta.
+- O CRC é o CRC16-CCITT-FALSE (polinômio `0x1021`, valor inicial `0xFFFF`) sobre os bytes UTF-8 do
+  código inteiro até `6304`, inclusive. O CRC escrito em minúsculas também é aceito.
+
+Os tamanhos contam caracteres (pontos de código Unicode), como manda o padrão EMV: `SÃO PAULO`
+tem 9. O código que não é texto Unicode válido é `invalid_format`. A validação não busca o payload
+de um código dinâmico nem consulta a chave no DICT.
+
+## Fontes
+
+- Banco Central do Brasil, [Manual de Padrões para Iniciação do Pix](https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/II_ManualdePadroesparaIniciacaodoPix.pdf)
+  (versão 2.11.0): o campo do Pix (`br.gov.bcb.pix`, GUI sem diferença entre maiúsculas e
+  minúsculas, faixa `26` a `51`), chave, `info_adicional`, `fss`, URL sem protocolo, txid de até 25
+  letras e dígitos ou `***`, o CRC com `6304` incluído e os exemplos de BR Code estático e
+  dinâmico usados nos testes.
+- Banco Central do Brasil, [Manual BR Code, versão 2.0.1](https://www.bcb.gov.br/content/estabilidadefinanceira/spb_docs/ManualBRCode.pdf):
+  a tabela de campos do BR Code (obrigatórios, tamanhos, `986` e `BR`) e o CRC16 com polinômio
+  `1021` e valor inicial `FFFF`.
+- EMVCo, EMV QR Code Specification for Payment Systems, Merchant-Presented Mode, versão 1.0:
+  formato ID, tamanho e valor, tamanho contado em caracteres, `00` primeiro e `63` por último,
+  `01` com `11` ou `12`, formato do valor (`54`) e cobertura do CRC. Lida na
+  [cópia pública](https://mvallim.github.io/emv-qrcode/docs/EMVCo-Merchant-Presented-QR-Specification-v1-1.pdf);
+  o original fica no site da EMVCo.
+
+## Licença
+
+[MIT](LICENSE)
