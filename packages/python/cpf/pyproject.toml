@@ -92,7 +92,7 @@ files = ["src", "tests"]
 line-length = 100
 target-version = "py310"
 src = ["src", "tests"]
-# Markdown belongs to Prettier, like the rest of the repository.
+# O Markdown fica com o Prettier, como no resto do repositório.
 extend-exclude = ["*.md"]
 
 [tool.ruff.lint]
@@ -103,7 +103,7 @@ ignore = ["D203", "D213", "D401", "PLR2004"]
 known-first-party = ["capibr"]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["D", "PLR0913", "B005"]  # B005: `cpf.strip(v)` and the like are module functions
+"tests/**" = ["D", "PLR0913", "B005"]  # B005: o strip(v) do módulo, como cpf.strip(v), não é o str.strip()
 
 [tool.ruff.format]
 quote-style = "double"
