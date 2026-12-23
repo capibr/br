@@ -14,24 +14,24 @@ import java.util.Optional;
 import java.util.regex.Pattern;
 
 /**
- * Validates, formats, decodes and generates the 44-character access key (chave de acesso) of NF-e,
- * NFC-e, CT-e, CT-e OS, MDF-e, BP-e, GTV-e, NF3e, NFCom, NFAg, NFGas and DC-e.
+ * Valida, formata, decodifica e gera a chave de acesso de 44 caracteres de NF-e, NFC-e, CT-e, CT-e
+ * OS, MDF-e, BP-e, GTV-e, NF3e, NFCom, NFAg, NFGas e DC-e.
  *
- * <p>Checks the length, the characters (letters only in the 12 first positions of the issuer's
- * CNPJ, as the alphanumeric CNPJ allows), the state, the month, the model, the check digit (module
- * 11) and the issuer's CNPJ (through {@code capibr-cnpj}) or CPF (through {@code capibr-cpf}).
+ * <p>Confere o tamanho, os caracteres (letras só nas 12 primeiras posições do CNPJ do emitente,
+ * como o CNPJ alfanumérico permite), o estado, o mês, o modelo, o dígito verificador (módulo 11) e
+ * o CNPJ (por {@code capibr-cnpj}) ou o CPF (por {@code capibr-cpf}) do emitente.
  */
 public final class ChaveNfe extends AbstractValidatableDocument {
-    /** IBGE codes of the 27 federative units, in ascending order (the order of a random draw). */
+    /** Códigos do IBGE das 27 unidades federativas, em ordem crescente (a ordem de um sorteio). */
     private static final Map<String, String> UFS = ufs();
 
-    /** The codes of {@link #UFS}, in order. */
+    /** Os códigos de {@link #UFS}, em ordem. */
     private static final List<String> UF_CODES = List.copyOf(UFS.keySet());
 
     /**
-     * The document models whose access key has this layout, with their name, short identifier and
-     * the size of the numeric code: 8 (cNF after tpEmis), 7 (nSiteAutoriz, then the code) or 6
-     * (DC-e: tpEmit, nSiteAutoriz, then the code).
+     * Os modelos de documento cuja chave de acesso tem este layout, com o nome, o identificador
+     * curto e o tamanho do código numérico: 8 (cNF depois de tpEmis), 7 (nSiteAutoriz e depois o
+     * código) ou 6 (DC-e: tpEmit, nSiteAutoriz e depois o código).
      */
     private static final Map<String, Model> MODELS =
             Map.ofEntries(
@@ -49,139 +49,142 @@ public final class ChaveNfe extends AbstractValidatableDocument {
                     Map.entry("99", new Model("DC-e", "dce", 6)));
 
     /**
-     * Positions 7 to 18 (the CNPJ body) may hold letters; every other position is a digit. The key
-     * has 44 bytes, so a match of these 44 ASCII characters covers all of it.
+     * As posições 7 a 18 (o corpo do CNPJ) podem ter letras; toda outra posição é dígito. A chave
+     * tem 44 bytes, então casar estes 44 caracteres ASCII cobre a chave inteira.
      */
     private static final Pattern SHAPE = Pattern.compile("[0-9]{6}[0-9A-Z]{12}[0-9]{26}");
 
-    /** The separators the key drops: ASCII whitespace, '.', '/' and '-'. */
+    /** Os separadores que a chave descarta: espaços em branco ASCII, '.', '/' e '-'. */
     private static final Pattern SEPARATORS = Pattern.compile("[\\t\\n\\x0B\\f\\r ./-]");
 
-    /** A key of 44 letters and digits, which the mask splits into groups of 4. */
+    /** Uma chave de 44 letras e dígitos, que a máscara divide em grupos de 4. */
     private static final Pattern MASKABLE = Pattern.compile("[0-9A-Z]{44}");
 
-    /** Four characters, a group of the mask. */
+    /** Quatro caracteres, um grupo da máscara. */
     private static final Pattern GROUP = Pattern.compile("(.{4})(?!$)");
 
-    /** An upper-case ASCII letter: the issuer's CNPJ is alphanumeric. */
+    /** Uma letra ASCII maiúscula: o CNPJ do emitente é alfanumérico. */
     private static final Pattern LETTER = Pattern.compile("[A-Z]");
 
-    /** A model of the access key: its name, its short identifier and the size of its code. */
+    /** Um modelo da chave de acesso: o nome, o identificador curto e o tamanho do código. */
     private record Model(String name, String type, int codeSize) {}
 
     /**
-     * Wraps a key to validate, with or without separators.
+     * Recebe uma chave a validar, com ou sem separadores.
      *
-     * @param value the key as typed; {@code null} is reported as {@code invalid_format}
+     * @param value a chave como digitada; {@code null} é informado como {@code invalid_format}
      */
     public ChaveNfe(String value) {
         super(value);
     }
 
     /**
-     * True when {@code value} is a valid access key, with or without separators.
+     * Verdadeiro quando {@code value} é uma chave de acesso válida, com ou sem separadores.
      *
-     * @param value the key as typed
-     * @return whether it is valid
+     * @param value a chave como digitada
+     * @return se é válida
      */
     public static boolean isValid(String value) {
         return new ChaveNfe(value).isValid();
     }
 
     /**
-     * Validates {@code value} and returns the rich result; {@code meta()} holds the state ({@code
-     * uf}), the model ({@code type}) and whether the issuer's CNPJ has letters ({@code
-     * isAlphanumeric}).
+     * Valida {@code value} e devolve o resultado completo; {@code meta()} traz o estado ({@code
+     * uf}), o modelo ({@code type}) e se o CNPJ do emitente tem letras ({@code isAlphanumeric}).
      *
-     * @param value the key as typed
-     * @return the result
+     * @param value a chave como digitada
+     * @return o resultado
      */
     public static ValidationResult validate(String value) {
         return new ChaveNfe(value).validate();
     }
 
     /**
-     * Groups the 44 characters in blocks of 4, as the DANFE prints the key; anything else is
-     * returned as {@link #strip(String)} gives it.
+     * Agrupa os 44 caracteres em blocos de 4, como o DANFE imprime a chave; qualquer outra coisa é
+     * devolvida como {@link #strip(String)} a dá.
      *
-     * @param value the key as typed
-     * @return the formatted value
+     * @param value a chave como digitada
+     * @return o valor formatado
      */
     public static String format(String value) {
         return new ChaveNfe(value).format();
     }
 
     /**
-     * Removes the separators (ASCII whitespace, '.', '/' and '-') and uppercases the ASCII letters;
-     * any other character is kept, so that validation reports it as {@code invalid_format}.
+     * Remove os separadores (espaços em branco ASCII, '.', '/' e '-') e passa as letras ASCII para
+     * maiúscula; qualquer outro caractere é mantido, para que a validação o informe como {@code
+     * invalid_format}.
      *
-     * @param value the key as typed
-     * @return the key without separators
+     * @param value a chave como digitada
+     * @return a chave sem separadores
      */
     public static String strip(String value) {
         return new ChaveNfe(value).strip();
     }
 
     /**
-     * The decoded fields of a valid key: state, date, issuer, model, series, number and codes.
+     * Os campos decodificados de uma chave válida: estado, data, emitente, modelo, série, número e
+     * códigos.
      *
-     * @param value the key as typed
-     * @return the fields, or empty when the value is not a valid key
+     * @param value a chave como digitada
+     * @return os campos, ou vazio quando o valor não é uma chave válida
      */
     public static Optional<ChaveNfeInfo> parse(String value) {
         return new ChaveNfe(value).parse();
     }
 
     /**
-     * Generates a valid NF-e (model 55) key with a numeric CNPJ, unformatted.
+     * Gera uma chave válida de NF-e (modelo 55) com CNPJ numérico, sem formatação.
      *
-     * @return a key that passes {@link #validate(String)}
+     * @return uma chave que passa em {@link #validate(String)}
      */
     public static String generate() {
         return generate("55", false);
     }
 
     /**
-     * Generates a valid key of {@code model} with a numeric CNPJ, unformatted.
+     * Gera uma chave válida do modelo {@code model} com CNPJ numérico, sem formatação.
      *
-     * @param model the model code, e.g. {@code "65"} (NFC-e)
-     * @return a key that passes {@link #validate(String)}
-     * @throws IllegalArgumentException when {@code model} is not one of the known models
+     * @param model o código do modelo, por exemplo {@code "65"} (NFC-e)
+     * @return uma chave que passa em {@link #validate(String)}
+     * @throws IllegalArgumentException quando {@code model} não é um dos modelos conhecidos
      */
     public static String generate(String model) {
         return generate(model, false);
     }
 
     /**
-     * Generates a valid key of {@code model} whose issuer is a numeric CNPJ. Draws as the other
-     * languages do: the state, the year, the month, the CNPJ, then the 21 digits after the model.
+     * Gera uma chave válida do modelo {@code model} cujo emitente é um CNPJ numérico. Sorteia como
+     * as outras linguagens: o estado, o ano, o mês, o CNPJ e depois os 21 dígitos que vêm após o
+     * modelo.
      *
-     * @param model the model code, e.g. {@code "55"} (NF-e)
-     * @param formatted whether to group the key in blocks of 4
-     * @return a key that passes {@link #validate(String)}
-     * @throws IllegalArgumentException when {@code model} is not one of the known models
+     * @param model o código do modelo, por exemplo {@code "55"} (NF-e)
+     * @param formatted se agrupa a chave em blocos de 4
+     * @return uma chave que passa em {@link #validate(String)}
+     * @throws IllegalArgumentException quando {@code model} não é um dos modelos conhecidos
      */
     public static String generate(String model, boolean formatted) {
         return generate(model, formatted, false);
     }
 
     /**
-     * Generates a valid NF-e (model 55) key whose issuer is an alphanumeric CNPJ, unformatted.
+     * Gera uma chave válida de NF-e (modelo 55) cujo emitente é um CNPJ alfanumérico, sem
+     * formatação.
      *
-     * @return a key that passes {@link #validate(String)}
+     * @return uma chave que passa em {@link #validate(String)}
      */
     public static String generateAlphanumeric() {
         return generate("55", false, true);
     }
 
     /**
-     * Generates a valid key of {@code model} whose issuer is an alphanumeric CNPJ: the {@code
-     * generate(model, formatted, true)} of the other languages.
+     * Gera uma chave válida do modelo {@code model} cujo emitente é um CNPJ alfanumérico: o {@code
+     * generate(model, formatted, true)} das outras linguagens.
      *
-     * @param model the model code, e.g. {@code "55"} (NF-e)
-     * @param formatted whether to group the key in blocks of 4
-     * @return a key that passes {@link #validate(String)}
-     * @throws IllegalArgumentException when {@code model} is not one of the known models
+     * @param model o código do modelo, por exemplo {@code "55"} (NF-e)
+     * @param formatted se agrupa a chave em blocos de 4
+     * @return uma chave que passa em {@link #validate(String)}
+     * @throws IllegalArgumentException quando {@code model} não é um dos modelos conhecidos
      */
     public static String generateAlphanumeric(String model, boolean formatted) {
         return generate(model, formatted, true);
@@ -203,10 +206,10 @@ public final class ChaveNfe extends AbstractValidatableDocument {
     }
 
     /**
-     * The decoded fields of the key. The allow and deny lists are not consulted: this reads the key
-     * itself.
+     * Os campos decodificados da chave. As listas de permissão e de bloqueio não são consultadas:
+     * isto lê a própria chave.
      *
-     * @return the fields, or empty when the value is not a valid key
+     * @return os campos, ou vazio quando o valor não é uma chave válida
      */
     public Optional<ChaveNfeInfo> parse() {
         if (doValidate().isPresent()) {
@@ -268,9 +271,10 @@ public final class ChaveNfe extends AbstractValidatableDocument {
     }
 
     /**
-     * The key keeps letters (alphanumeric CNPJ), so it cannot strip to digits only: removes the
-     * separators (ASCII whitespace, '.', '/' and '-') and uppercases ASCII letters. Any other
-     * character is kept so that validation reports it as invalid_format.
+     * A chave mantém letras (CNPJ alfanumérico), então não pode ser reduzida só a dígitos: remove
+     * os separadores (espaços em branco ASCII, '.', '/' e '-') e passa as letras ASCII para
+     * maiúscula. Qualquer outro caractere é mantido, para que a validação o informe como
+     * invalid_format.
      */
     @Override
     protected String sanitize(String value) {
@@ -287,7 +291,7 @@ public final class ChaveNfe extends AbstractValidatableDocument {
     protected Optional<ReasonCode> doValidate() {
         String value = strip();
 
-        // 44 characters, counted in UTF-8 bytes as PHP does.
+        // 44 caracteres, contados em bytes UTF-8 como PHP faz.
         if (utf8Length(value) != 44) {
             return Optional.of(ReasonCode.WRONG_LENGTH);
         }
@@ -309,9 +313,7 @@ public final class ChaveNfe extends AbstractValidatableDocument {
                 : Optional.empty();
     }
 
-    /**
-     * The state, the model ({@code nfe}, {@code cte} and so on) and whether the CNPJ has letters.
-     */
+    /** O estado, o modelo ({@code nfe}, {@code cte} e assim por diante) e se o CNPJ tem letras. */
     @Override
     protected DocumentMeta extractMeta(String normalized) {
         return DocumentMeta.builder()
@@ -321,7 +323,7 @@ public final class ChaveNfe extends AbstractValidatableDocument {
                 .build();
     }
 
-    /** Groups of 4 characters separated by spaces, as the DANFE prints the key. */
+    /** Grupos de 4 caracteres separados por espaços, como o DANFE imprime a chave. */
     @Override
     protected String mask(String stripped) {
         return MASKABLE.matcher(stripped).matches()
@@ -330,8 +332,8 @@ public final class ChaveNfe extends AbstractValidatableDocument {
     }
 
     /**
-     * {@code CNPJ} when positions 7 to 20 are a valid CNPJ, {@code CPF} when they are 000 followed
-     * by a valid CPF (the MOC fills a CPF with zeros on the left), else {@code null}.
+     * {@code CNPJ} quando as posições 7 a 20 são um CNPJ válido, {@code CPF} quando são 000 seguido
+     * de um CPF válido (o MOC completa o CPF com zeros à esquerda), senão {@code null}.
      */
     private static IssuerType issuerType(String value) {
         String issuer = value.substring(6, 20);
@@ -342,9 +344,10 @@ public final class ChaveNfe extends AbstractValidatableDocument {
     }
 
     /**
-     * Module 11 check digit over the first 43 characters, each valued at its ASCII code minus 48
-     * (digits are 0 to 9, letters A to Z 17 to 42): weights 2 to 9 from the rightmost character,
-     * starting again at 2; 0 when the remainder is 0 or 1, else 11 minus it.
+     * Dígito verificador de módulo 11 sobre os 43 primeiros caracteres, cada um valendo o seu
+     * código ASCII menos 48 (dígitos valem 0 a 9, letras de A a Z valem 17 a 42): pesos de 2 a 9 a
+     * partir do caractere mais à direita, recomeçando em 2; 0 quando o resto é 0 ou 1, senão 11
+     * menos o resto.
      */
     private static int checkDigit(String chars) {
         int sum = 0;
@@ -357,14 +360,15 @@ public final class ChaveNfe extends AbstractValidatableDocument {
         return rest < 2 ? 0 : 11 - rest;
     }
 
-    /** {@code value} (1 to 12) with two digits. */
+    /** {@code value} (1 a 12) com dois dígitos. */
     private static String twoDigits(int value) {
         return value < 10 ? "0" + value : String.valueOf(value);
     }
 
     /**
-     * Length of {@code value} in UTF-8 bytes, as PHP's strlen() and the TypeScript TextEncoder
-     * count it, with a lone surrogate counted as 3 (TextEncoder writes U+FFFD for it).
+     * Tamanho de {@code value} em bytes UTF-8, como o strlen() de PHP e o TextEncoder de TypeScript
+     * o contam, com um surrogate sozinho contado como 3 (o TextEncoder escreve U+FFFD no lugar
+     * dele).
      */
     static int utf8Length(String value) {
         int bytes = 0;

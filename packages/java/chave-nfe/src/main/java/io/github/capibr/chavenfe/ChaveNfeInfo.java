@@ -5,29 +5,31 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * Everything the 44 characters of a valid access key say, as {@link ChaveNfe#parse()} returns it.
+ * Tudo o que os 44 caracteres de uma chave de acesso válida dizem, como {@link ChaveNfe#parse()} o
+ * devolve.
  *
- * <p>The components mirror the TypeScript {@code ChaveNfeInfo} interface, the PHP class and the
- * Python dataclass of the same name; {@link #toMap()} gives the camelCase keys the other languages
- * (and {@code spec/}) use.
+ * <p>Os componentes espelham a interface {@code ChaveNfeInfo} de TypeScript e a classe de PHP e a
+ * dataclass de Python de mesmo nome; {@link #toMap()} dá as chaves em camelCase que as outras
+ * linguagens (e o {@code spec/}) usam.
  *
- * @param uf the state of the issuer, e.g. {@code "SP"} (from cUF, positions 1 and 2)
- * @param ufCode the IBGE code of the state, e.g. {@code "35"} (cUF)
- * @param year year of issue, 2000 plus the two digits of AAMM (positions 3 and 4)
- * @param month month of issue, 1 to 12 (positions 5 and 6)
- * @param issuer the issuer: a 14-character CNPJ, or an 11-digit CPF (positions 7 to 20)
- * @param issuerType {@code CNPJ} or {@code CPF}
- * @param model the model code, e.g. {@code "55"} (mod, positions 21 and 22)
- * @param modelName the model name, e.g. {@code "NF-e"}
- * @param modelType the model as a short identifier, e.g. {@code "nfe"} (also {@code meta().type()})
- * @param series the series, 3 digits (serie, positions 23 to 25)
- * @param number the document number, 9 digits (positions 26 to 34)
- * @param emissionType the form of issue (tpEmis, position 35)
- * @param site the authorizer site (nSiteAutoriz) of NFCom, NF3e, NFAg, NFGas and DC-e, else {@code
+ * @param uf o estado do emitente, por exemplo {@code "SP"} (de cUF, posições 1 e 2)
+ * @param ufCode o código do IBGE do estado, por exemplo {@code "35"} (cUF)
+ * @param year ano de emissão, 2000 mais os dois dígitos de AAMM (posições 3 e 4)
+ * @param month mês de emissão, de 1 a 12 (posições 5 e 6)
+ * @param issuer o emitente: um CNPJ de 14 caracteres ou um CPF de 11 dígitos (posições 7 a 20)
+ * @param issuerType {@code CNPJ} ou {@code CPF}
+ * @param model o código do modelo, por exemplo {@code "55"} (mod, posições 21 e 22)
+ * @param modelName o nome do modelo, por exemplo {@code "NF-e"}
+ * @param modelType o modelo como identificador curto, por exemplo {@code "nfe"} (também {@code
+ *     meta().type()})
+ * @param series a série, 3 dígitos (serie, posições 23 a 25)
+ * @param number o número do documento, 9 dígitos (posições 26 a 34)
+ * @param emissionType a forma de emissão (tpEmis, posição 35)
+ * @param site o site autorizador (nSiteAutoriz) de NFCom, NF3e, NFAg, NFGas e DC-e, senão {@code
  *     null}
- * @param issuerKind the kind of issuer (tpEmit) of the DC-e, else {@code null}
- * @param numericCode the numeric code (cNF and its equivalents): 8 digits, or 7 or 6 in some models
- * @param checkDigit the check digit (cDV, position 44)
+ * @param issuerKind o tipo de emitente (tpEmit) da DC-e, senão {@code null}
+ * @param numericCode o código numérico (cNF e equivalentes): 8 dígitos, ou 7 ou 6 em alguns modelos
+ * @param checkDigit o dígito verificador (cDV, posição 44)
  */
 public record ChaveNfeInfo(
         String uf,
@@ -48,10 +50,10 @@ public record ChaveNfeInfo(
         String checkDigit) {
 
     /**
-     * Every component, under the camelCase key the TypeScript object and {@code spec/} use, in
-     * declaration order, with the issuer type as its code.
+     * Todos os componentes, sob a chave em camelCase que o objeto de TypeScript e o {@code spec/}
+     * usam, na ordem de declaração, com o tipo de emitente como o seu código.
      *
-     * @return an unmodifiable map
+     * @return um mapa imutável
      */
     public Map<String, Object> toMap() {
         Map<String, Object> map = new LinkedHashMap<>();
