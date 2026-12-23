@@ -1,4 +1,4 @@
-"""Agency and account check digits of the banks that publish their rule."""
+"""Dígitos verificadores de agência e conta dos bancos que publicam a sua regra."""
 
 from __future__ import annotations
 
@@ -13,25 +13,25 @@ from capibr.core import ReasonCode, random_digits
 ContaBancariaReason = Literal[
     "invalid_format", "wrong_length", "bad_check_digit", "unsupported_bank"
 ]
-"""Why a bank account did not validate.
+"""Por que uma conta bancária não passou na validação.
 
-One of the :class:`ReasonCode` values that apply to an agency or an account
-(``invalid_format``, ``wrong_length``, ``bad_check_digit``), or ``unsupported_bank`` when
-the bank code is not one whose check-digit rule this package implements (the account is
-then never reported as valid).
+Um dos valores de :class:`ReasonCode` que se aplicam a agência ou conta
+(``invalid_format``, ``wrong_length``, ``bad_check_digit``), ou ``unsupported_bank`` quando
+o código do banco não é de um banco cuja regra de dígito este pacote implementa (a conta
+então nunca é dada como válida).
 """
 
 ContaBancariaField = Literal["bank", "agencia", "conta"]
-"""Which input a failed validation refers to."""
+"""A que entrada uma validação reprovada se refere."""
 
 SEPARATORS = re.compile(r"[\t\n\v\f\r .-]")
-"""What an agency or an account drops: ASCII whitespace, dots and hyphens."""
+"""O que a agência ou a conta descarta: espaço em branco ASCII, pontos e hífens."""
 
 WHITESPACE = re.compile(r"[\t\n\v\f\r ]")
-"""ASCII whitespace."""
+"""Espaço em branco ASCII."""
 
 ASCII_UPPER = str.maketrans(string.ascii_lowercase, string.ascii_uppercase)
-"""Uppercases ASCII letters only."""
+"""Passa para maiúsculas só as letras ASCII."""
 
 INVALID_FORMAT: ContaBancariaReason = ReasonCode.INVALID_FORMAT.value
 WRONG_LENGTH: ContaBancariaReason = ReasonCode.WRONG_LENGTH.value
@@ -40,30 +40,30 @@ BAD_CHECK_DIGIT: ContaBancariaReason = ReasonCode.BAD_CHECK_DIGIT.value
 
 @dataclass(frozen=True)
 class ContaBancariaResult:
-    """Rich outcome of :func:`validate`.
+    """Resultado detalhado de :func:`validate`.
 
-    Mirrors the TypeScript ``ContaBancariaResult`` and the PHP class of the same name;
-    :meth:`to_dict` gives the keys the other languages (and ``spec/``) use.
+    Espelha o ``ContaBancariaResult`` do TypeScript e a classe de mesmo nome do PHP;
+    :meth:`to_dict` dá as chaves das outras linguagens (e de ``spec/``).
     """
 
     valid: bool
     reason: ContaBancariaReason | None
-    """None when valid. Being a ``str``, it compares equal to the :class:`ReasonCode` member."""
+    """None quando válido. Por ser ``str``, é igual ao membro de :class:`ReasonCode`."""
 
     field: ContaBancariaField | None
-    """The input the reason refers to; None when valid."""
+    """A entrada a que o motivo se refere; None quando válido."""
 
     bank: str | None
-    """The bank's three-digit COMPE code (``'001'``), or None when not shaped like one."""
+    """O código COMPE do banco, de três dígitos (``'001'``), ou None quando não tem esse formato."""
 
     agencia: str
-    """The agency as :func:`strip` gives it."""
+    """A agência como :func:`strip` a dá."""
 
     conta: str
-    """The account as :func:`strip` gives it."""
+    """A conta como :func:`strip` a dá."""
 
     def to_dict(self) -> dict[str, str | bool | None]:
-        """The fields as plain data, shaped like the TypeScript object."""
+        """Os campos como dados simples, no formato do objeto TypeScript."""
         return {
             "valid": self.valid,
             "reason": self.reason,
@@ -76,42 +76,43 @@ class ContaBancariaResult:
 
 @dataclass(frozen=True)
 class AgenciaConta:
-    """An agency and an account, as :func:`format` and :func:`generate` give them."""
+    """Uma agência e uma conta, como :func:`format` e :func:`generate` as dão."""
 
     agencia: str
     conta: str
 
     def to_dict(self) -> dict[str, str]:
-        """The fields as plain data, shaped like the TypeScript object."""
+        """Os campos como dados simples, no formato do objeto TypeScript."""
         return {"agencia": self.agencia, "conta": self.conta}
 
 
 class _Field(NamedTuple):
-    """An agency or an account read as the bank lays it out: the number and its check digit."""
+    """Uma agência ou conta lida no leiaute do banco: o número e o seu dígito verificador."""
 
     number: str
     dv: str
 
 
 def strip(value: str) -> str:
-    """Drops ASCII whitespace, dots and hyphens and upper-cases ASCII letters.
+    """Descarta espaço em branco ASCII, pontos e hífens e passa as letras ASCII para maiúsculas.
 
-    ``'1234-x'`` gives ``'1234X'``. Any other character is kept, so that validation
-    reports it as ``invalid_format``. A value that is not a ``str`` gives ``''``.
+    ``'1234-x'`` dá ``'1234X'``. Qualquer outro caractere fica, para que a validação o
+    aponte como ``invalid_format``. Um valor que não é ``str`` dá ``''``.
     """
     return SEPARATORS.sub("", value).translate(ASCII_UPPER) if isinstance(value, str) else ""
 
 
 def validate(bank: str | int, agencia: str, conta: str) -> ContaBancariaResult:
-    """Validates an agency and an account of a bank, check digits included.
+    """Valida a agência e a conta de um banco, dígitos verificadores incluídos.
 
-    The bank picks the rule (see :func:`supported_banks`); a bank whose rule this package
-    does not implement is ``unsupported_bank``, never valid. The agency is checked first,
-    then the account, each for its format, its length and then its check digit; ``field``
-    says which one the reason refers to. ``bank`` is the COMPE code as an ``int`` (``1``)
-    or a string (``'001'``); ``agencia`` carries its check digit when the bank's agency has
-    one (``'1234-3'`` at Banco do Brasil, ``'1234'`` at Itaú); ``conta`` is the account
-    with its check digit (``'12345-6'``), leading zeros may be left out.
+    O banco escolhe a regra (veja :func:`supported_banks`); um banco cuja regra este
+    pacote não implementa é ``unsupported_bank``, nunca válido. A agência é conferida
+    primeiro e depois a conta, cada uma pelo formato, pelo tamanho e então pelo dígito
+    verificador; ``field`` diz a qual delas o motivo se refere. ``bank`` é o código COMPE
+    como ``int`` (``1``) ou texto (``'001'``); ``agencia`` traz o dígito verificador quando
+    a agência do banco tem um (``'1234-3'`` no Banco do Brasil, ``'1234'`` no Itaú);
+    ``conta`` é a conta com o dígito verificador (``'12345-6'``), e os zeros à esquerda
+    podem ser omitidos.
     """
     ag = strip(agencia)
     ct = strip(conta)
@@ -139,17 +140,17 @@ def validate(bank: str | int, agencia: str, conta: str) -> ContaBancariaResult:
 
 
 def is_valid(bank: str | int, agencia: str, conta: str) -> bool:
-    """True when the agency and the account of ``bank`` are valid, check digits included."""
+    """Verdadeiro quando a agência e a conta de ``bank`` são válidas, dígitos incluídos."""
     return validate(bank, agencia, conta).valid
 
 
 def format(bank: str | int, agencia: str, conta: str) -> AgenciaConta:  # noqa: A001
-    """The agency and the account in the bank's layout.
+    """A agência e a conta no leiaute do banco.
 
-    The number zero-padded to the bank's length, then a hyphen and the check digit
-    (``AgenciaConta('1234-3', '00012345-5')``). Best-effort, does not check the digits: a
-    field that cannot be read, or both fields of a bank that is not supported, are
-    returned as :func:`strip` gives them.
+    O número completado com zeros até o tamanho do banco, depois um hífen e o dígito
+    verificador (``AgenciaConta('1234-3', '00012345-5')``). Não confere os dígitos: um
+    campo que não pode ser lido, ou os dois campos de um banco não suportado, voltam
+    como :func:`strip` os dá.
     """
     ag = strip(agencia)
     ct = strip(conta)
@@ -165,11 +166,11 @@ def format(bank: str | int, agencia: str, conta: str) -> AgenciaConta:  # noqa: 
 
 
 def generate(bank: str | int, *, formatted: bool = False) -> AgenciaConta:
-    """Generates a valid agency and account of a supported bank, for test data.
+    """Gera uma agência e uma conta válidas de um banco suportado, para dados de teste.
 
-    A Bradesco check digit that may be ``0`` or ``P`` is given as ``0``. ``formatted``
-    returns them as :func:`format` gives them; otherwise unmasked. Raises
-    :class:`ValueError` when the bank is not supported.
+    Um dígito do Bradesco que pode ser ``0`` ou ``P`` sai como ``0``. ``formatted`` as
+    devolve como :func:`format` as dá; sem ele, sem máscara. Lança :class:`ValueError`
+    quando o banco não é suportado.
     """
     rule = _rule_of(bank)
     if rule is None:
@@ -182,21 +183,21 @@ def generate(bank: str | int, *, formatted: bool = False) -> AgenciaConta:
 
 
 def supported_banks() -> list[str]:
-    """The COMPE codes of the banks whose check digits this package checks, in ascending order."""
+    """Os códigos COMPE dos bancos cujos dígitos este pacote confere, em ordem crescente."""
     return list(RULES)
 
 
 def is_supported(bank: str | int) -> bool:
-    """True when ``bank`` is one of :func:`supported_banks` (``1``, ``'001'``, ``' 341 '``)."""
+    """Verdadeiro se ``bank`` é um de :func:`supported_banks` (``1``, ``'001'``, ``' 341 '``)."""
     return _rule_of(bank) is not None
 
 
 def _normalize_bank(bank: object) -> str | None:
-    """Reads a bank code as typed.
+    """Lê um código de banco como digitado.
 
-    An ``int``, or a string of 1 to 3 digits with optional ASCII whitespace around it
-    (``' 1 '``, ``'001'``). Returns the zero-padded three-digit code, or None when the
-    value is not shaped like one.
+    Um ``int``, ou um texto de 1 a 3 dígitos com espaço em branco ASCII opcional em volta
+    (``' 1 '``, ``'001'``). Devolve o código de três dígitos completado com zeros, ou None
+    quando o valor não tem esse formato.
     """
     if not isinstance(bank, (int, str)):
         return None
@@ -205,13 +206,13 @@ def _normalize_bank(bank: object) -> str | None:
 
 
 def _rule_of(bank: object) -> BankRule | None:
-    """The rule of a supported bank, or None."""
-    # str(None) is 'None', which is no key.
+    """A regra de um banco suportado, ou None."""
+    # str(None) é 'None', que não é chave.
     return RULES.get(str(_normalize_bank(bank)))
 
 
 def _read_number(number: str, dv: str, minimum: int, maximum: int) -> _Field | ContaBancariaReason:
-    """The number of an agency or an account, zero-padded to ``maximum`` digits, with its dv."""
+    """O número de uma agência ou conta, completado com zeros até ``maximum``, com o seu DV."""
     if re.search("[^0-9]", number):
         return INVALID_FORMAT
     if len(number) < minimum or len(number) > maximum:
@@ -222,18 +223,18 @@ def _read_number(number: str, dv: str, minimum: int, maximum: int) -> _Field | C
 def _read_field(
     value: str, dv_chars: str | None, minimum: int, maximum: int
 ) -> _Field | ContaBancariaReason:
-    """Splits a stripped agency or account into its number and its check digit.
+    """Divide uma agência ou conta sem máscara no número e no dígito verificador.
 
-    The number is zero-padded to ``maximum`` digits. Gives the reason it cannot be read
-    instead: ``wrong_length`` when it is empty or the number has fewer than ``minimum`` or
-    more than ``maximum`` digits, ``invalid_format`` when the number has a character that
-    is not a digit or the check digit is not one of ``dv_chars`` (None when the field has
-    no check digit, and its dv is then ``''``).
+    O número é completado com zeros até ``maximum`` dígitos. Se não puder ser lido,
+    devolve o motivo: ``wrong_length`` quando está vazio ou o número tem menos de
+    ``minimum`` ou mais de ``maximum`` dígitos, ``invalid_format`` quando o número tem um
+    caractere que não é dígito ou o dígito verificador não é um de ``dv_chars`` (None
+    quando o campo não tem dígito verificador, e o DV fica ``''``).
     """
     if dv_chars is None:
         return _read_number(value, "", minimum, maximum)
-    # An empty value gives an empty check digit, which every str contains: the empty
-    # number is then wrong_length.
+    # Um valor vazio dá um DV vazio, que toda str contém: o número vazio é então
+    # wrong_length.
     dv = value[-1:]
     if dv not in dv_chars:
         return INVALID_FORMAT
@@ -241,7 +242,7 @@ def _read_field(
 
 
 def _dv_chars(rule: BankRule) -> str:
-    """The characters a check digit of the bank may be: the digits, and the bank's letter."""
+    """Os caracteres que um DV do banco pode ter: os dígitos e a letra do banco."""
     return string.digits + rule.letter
 
 
@@ -254,5 +255,5 @@ def _read_account(rule: BankRule, value: str) -> _Field | ContaBancariaReason:
 
 
 def _mask(field: _Field) -> str:
-    """The number, then a hyphen and the check digit when there is one."""
+    """O número, depois um hífen e o dígito verificador, quando houver."""
     return field.number if field.dv == "" else f"{field.number}-{field.dv}"
