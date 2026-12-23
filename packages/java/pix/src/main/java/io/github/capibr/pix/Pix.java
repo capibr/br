@@ -12,27 +12,33 @@ import java.util.Optional;
 import java.util.regex.Pattern;
 
 /**
- * Validates PIX keys (Banco Central DICT), a composite of the five key types.
+ * Valida chaves PIX (DICT do Banco Central), uma composição dos cinco tipos de chave.
  *
- * <p>CPF, CNPJ, e-mail, phone (E.164) and the random key (EVP, a UUID). Validation is format and
- * checksum only (CPF and CNPJ keys go through their own validators); it does not check whether the
- * key is registered in the DICT, which is an online lookup. The detected type is exposed as {@code
- * meta().keyType()}.
+ * <p>CPF, CNPJ, e-mail, telefone (E.164) e a chave aleatória (EVP, um UUID). A validação confere só
+ * o formato e os dígitos verificadores (as chaves de CPF e CNPJ passam pelos seus próprios
+ * validadores); ela não consulta se a chave está registrada no DICT, que é uma consulta online. O
+ * tipo detectado fica em {@code meta().keyType()}.
  */
 public final class Pix extends AbstractValidatableDocument {
-    /** Random key (EVP): a UUID in 8-4-4-4-12 hexadecimal groups, any version, any case. */
+    /**
+     * Chave aleatória (EVP): um UUID em grupos hexadecimais 8-4-4-4-12, de qualquer versão, em
+     * maiúsculas ou minúsculas.
+     */
     private static final Pattern EVP =
             Pattern.compile(
                     "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}");
 
-    /** Phone key in E.164: '+', a non-zero leading digit, 3 to 15 digits in all. */
+    /**
+     * Chave de telefone em E.164: '+', um primeiro dígito diferente de zero, de 3 a 15 dígitos no
+     * total.
+     */
     private static final Pattern PHONE = Pattern.compile("\\+[1-9][0-9]{2,14}");
 
     /**
-     * Pragmatic e-mail shape: something, '@', something, '.', something, with no '@' or ASCII
-     * whitespace in the parts. The class is spelled out ({@code \s} matches Unicode spaces in some
-     * languages and only ASCII ones in others), and the vertical tab is written {@code \x0B}: in a
-     * Java pattern {@code \v} is the whole class of vertical whitespace.
+     * Formato pragmático de e-mail: algo, '@', algo, '.', algo, sem '@' nem espaço em branco ASCII
+     * nas partes. A classe é escrita por extenso ({@code \s} casa espaços Unicode em algumas
+     * linguagens e só os ASCII em outras), e a tabulação vertical é escrita {@code \x0B}: num
+     * padrão de Java, {@code \v} é a classe inteira de espaços verticais.
      */
     private static final Pattern EMAIL =
             Pattern.compile(
@@ -42,13 +48,18 @@ public final class Pix extends AbstractValidatableDocument {
 
     private static final Pattern CNPJ_DIGITS = Pattern.compile("[0-9]{14}");
 
-    /** The DICT caps an e-mail key at 77 characters (counted in UTF-8 bytes). */
+    /** O DICT limita uma chave de e-mail a 77 caracteres (contados em bytes UTF-8). */
     private static final int EMAIL_MAX_LENGTH = 77;
 
-    /** What PHP's trim() removes: space, tab, line feed, carriage return, NUL and vertical tab. */
+    /**
+     * O que o trim() de PHP remove: espaço, tabulação, quebra de linha, retorno de carro, NUL e
+     * tabulação vertical.
+     */
     private static final String TRIMMED = " \t\n\r\0\u000B";
 
-    /** The 67 area codes (DDD) Anatel assigns in Brazil, used by the phone generator. */
+    /**
+     * Os 67 códigos de área (DDD) que a Anatel atribui no Brasil, usados pelo gerador de telefone.
+     */
     private static final List<String> DDDS =
             List.of(
                     "11", "12", "13", "14", "15", "16", "17", "18", "19", "21", "22", "24", "27",
@@ -61,73 +72,73 @@ public final class Pix extends AbstractValidatableDocument {
     private static final String HEX = "0123456789abcdef";
 
     /**
-     * Wraps a key to validate.
+     * Recebe uma chave a validar.
      *
-     * @param value the key as typed; {@code null} is reported as {@code invalid_format}
+     * @param value a chave como digitada; {@code null} é informado como {@code invalid_format}
      */
     public Pix(String value) {
         super(value);
     }
 
     /**
-     * True when {@code value} is a valid PIX key of any of the five types.
+     * Verdadeiro quando {@code value} é uma chave PIX válida de qualquer um dos cinco tipos.
      *
-     * @param value the key as typed
-     * @return whether it is valid
+     * @param value a chave como digitada
+     * @return se é válida
      */
     public static boolean isValid(String value) {
         return new Pix(value).isValid();
     }
 
     /**
-     * Validates {@code value} and returns the rich result; {@code meta().keyType()} holds the key
-     * type.
+     * Valida {@code value} e devolve o resultado completo; {@code meta().keyType()} traz o tipo da
+     * chave.
      *
-     * @param value the key as typed
-     * @return the result
+     * @param value a chave como digitada
+     * @return o resultado
      */
     public static ValidationResult validate(String value) {
         return new Pix(value).validate();
     }
 
     /**
-     * PIX keys have no mask: returns the key without the surrounding whitespace.
+     * Chaves PIX não têm máscara: devolve a chave sem os espaços em branco das pontas.
      *
-     * @param value the key as typed
-     * @return the trimmed key
+     * @param value a chave como digitada
+     * @return a chave aparada
      */
     public static String format(String value) {
         return new Pix(value).format();
     }
 
     /**
-     * Removes the surrounding whitespace; the key itself is kept as typed.
+     * Remove os espaços em branco das pontas; a chave em si é mantida como digitada.
      *
-     * @param value the key as typed
-     * @return the trimmed key
+     * @param value a chave como digitada
+     * @return a chave aparada
      */
     public static String strip(String value) {
         return new Pix(value).strip();
     }
 
     /**
-     * Generates a valid random key (EVP), in lower case.
+     * Gera uma chave aleatória (EVP) válida, em minúsculas.
      *
-     * @return a version-4 UUID that passes {@link #validate(String)}
+     * @return um UUID versão 4 que passa em {@link #validate(String)}
      */
     public static String generate() {
         return generate(PixKeyType.EVP);
     }
 
     /**
-     * Generates a valid PIX key of the given type, for test data: none of them is registered in the
-     * DICT. CPF and CNPJ keys are unmasked; the e-mail uses the reserved {@code example.com}
-     * domain; the phone is a Brazilian mobile in E.164 ({@code +55}, a real area code and 9 digits
-     * starting with 9).
+     * Gera uma chave PIX válida do tipo pedido, para dados de teste: nenhuma delas está registrada
+     * no DICT. As chaves de CPF e CNPJ vêm sem máscara; o e-mail usa o domínio reservado {@code
+     * example.com}; o telefone é um celular brasileiro em E.164 ({@code +55}, um código de área
+     * real e 9 dígitos começando por 9).
      *
-     * @param type the key type
-     * @return a key that passes {@link #validate(String)} as that type
-     * @throws IllegalArgumentException when {@code type} is {@code null}
+     * @param type o tipo da chave
+     * @return uma chave que passa em {@link #validate(String)} como esse tipo
+     * @throws IllegalArgumentException quando {@code type} é {@code null}
      */
     public static String generate(PixKeyType type) {
         if (type == PixKeyType.CPF) {
@@ -181,8 +192,9 @@ public final class Pix extends AbstractValidatableDocument {
     }
 
     /**
-     * Removes the surrounding characters that PHP's trim() removes, nothing else. PIX keys are not
-     * digit-only: the value is kept as typed, so that every language trims the same way.
+     * Remove das pontas os caracteres que o trim() de PHP remove, e nada mais. As chaves PIX não
+     * são só dígitos: o valor é mantido como digitado, para que toda linguagem apare do mesmo
+     * jeito.
      */
     @Override
     protected String sanitize(String value) {
@@ -211,24 +223,24 @@ public final class Pix extends AbstractValidatableDocument {
         return checksum ? Optional.empty() : Optional.of(ReasonCode.BAD_CHECK_DIGIT);
     }
 
-    /** The detected key type. */
+    /** O tipo de chave detectado. */
     @Override
     protected DocumentMeta extractMeta(String normalized) {
         return DocumentMeta.builder().keyType(detectType(normalized).code()).build();
     }
 
     /**
-     * Classifies the key by its shape, or {@code null} when it fits none. Order matters: '+' and
-     * '@' are unambiguous; a UUID is checked before the digit-only lengths of CPF (11) and CNPJ
-     * (14).
+     * Classifica a chave pelo formato, ou {@code null} quando ela não se encaixa em nenhum. A ordem
+     * importa: '+' e '@' não deixam dúvida; o UUID é verificado antes dos tamanhos só de dígitos do
+     * CPF (11) e do CNPJ (14).
      */
     private static PixKeyType detectType(String value) {
         if (value.startsWith("+")) {
             return PHONE.matcher(value).matches() ? PixKeyType.PHONE : null;
         }
         if (value.contains("@")) {
-            // Counted in UTF-8 bytes, as PHP's strlen() and the TypeScript TextEncoder do (a lone
-            // surrogate counts 3, as TextEncoder's U+FFFD).
+            // Contado em bytes UTF-8, como fazem o strlen() de PHP e o TextEncoder de TypeScript
+            // (um surrogate sozinho conta 3, como o U+FFFD do TextEncoder).
             return utf8Length(value) <= EMAIL_MAX_LENGTH && EMAIL.matcher(value).matches()
                     ? PixKeyType.EMAIL
                     : null;
@@ -242,13 +254,16 @@ public final class Pix extends AbstractValidatableDocument {
         return CNPJ_DIGITS.matcher(value).matches() ? PixKeyType.CNPJ : null;
     }
 
-    /** A random version-4 UUID in lower case (the variant is drawn first, as in TypeScript). */
+    /**
+     * Um UUID versão 4 sorteado, em minúsculas (a variante é sorteada primeiro, como em
+     * TypeScript).
+     */
     private static String randomUuid() {
         char variant = "89ab".charAt(RandomSource.randomInt(0, 3));
         return hex(8) + "-" + hex(4) + "-4" + hex(3) + "-" + variant + hex(3) + "-" + hex(12);
     }
 
-    /** {@code count} random lower-case hexadecimal digits. */
+    /** {@code count} dígitos hexadecimais sorteados, em minúsculas. */
     private static String hex(int count) {
         StringBuilder out = new StringBuilder(count);
         for (int i = 0; i < count; i++) {
@@ -258,8 +273,9 @@ public final class Pix extends AbstractValidatableDocument {
     }
 
     /**
-     * Length of {@code value} in UTF-8 bytes, with a lone surrogate counted as 3 (TextEncoder
-     * writes U+FFFD for it; {@link String#getBytes} would write a 1-byte '?').
+     * Tamanho de {@code value} em bytes UTF-8, com um surrogate sozinho contado como 3 (o
+     * TextEncoder escreve U+FFFD no lugar dele; {@link String#getBytes} escreveria um '?' de 1
+     * byte).
      */
     static int utf8Length(String value) {
         int bytes = 0;

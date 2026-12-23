@@ -1,24 +1,24 @@
 package io.github.capibr.pix;
 
 /**
- * The five PIX key types (Banco Central DICT). The {@code PixKeyType} of the other languages;
- * {@link #code()} gives its string ({@code "cpf"} and so on), the one {@code meta().keyType()}
- * carries.
+ * Os cinco tipos de chave PIX (DICT do Banco Central). É o {@code PixKeyType} das outras
+ * linguagens; {@link #code()} dá a sua string ({@code "cpf"} e assim por diante), a mesma que
+ * {@code meta().keyType()} traz.
  */
 public enum PixKeyType {
-    /** A CPF, eleven digits without the mask. */
+    /** Um CPF, onze dígitos sem máscara. */
     CPF("cpf"),
 
-    /** A CNPJ, fourteen digits without the mask. */
+    /** Um CNPJ, catorze dígitos sem máscara. */
     CNPJ("cnpj"),
 
-    /** An e-mail address, up to 77 bytes. */
+    /** Um endereço de e-mail, de até 77 bytes. */
     EMAIL("email"),
 
-    /** A phone number in E.164 ({@code +5511987654321}). */
+    /** Um número de telefone em E.164 ({@code +5511987654321}). */
     PHONE("phone"),
 
-    /** A random key (EVP): a UUID in 8-4-4-4-12 hexadecimal groups. */
+    /** Uma chave aleatória (EVP): um UUID em grupos hexadecimais 8-4-4-4-12. */
     EVP("evp");
 
     private final String code;
@@ -28,16 +28,16 @@ public enum PixKeyType {
     }
 
     /**
-     * The key type as the other languages and {@code meta().keyType()} write it, e.g. {@code
-     * "email"}.
+     * O tipo da chave como as outras linguagens e {@code meta().keyType()} o escrevem, por exemplo
+     * {@code "email"}.
      *
-     * @return the lower-case code
+     * @return o código em minúsculas
      */
     public String code() {
         return code;
     }
 
-    /** Returns {@link #code()}. */
+    /** Devolve {@link #code()}. */
     @Override
     public String toString() {
         return code;
