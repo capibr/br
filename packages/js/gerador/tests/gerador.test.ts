@@ -391,6 +391,24 @@ describe('withSeed()', () => {
         expect(Math.random).toBe(original);
     });
 
+    it('puts back a Math.random the caller installed, as PHP, Python and Java put back theirs', () => {
+        const original = Math.random;
+        const fixed = (): number => 0.999;
+        Math.random = fixed;
+        try {
+            withSeed(5, () => Math.random());
+            expect(Math.random).toBe(fixed);
+            expect(() =>
+                withSeed(5, () => {
+                    throw new Error('boom');
+                }),
+            ).toThrow('boom');
+            expect(Math.random).toBe(fixed);
+        } finally {
+            Math.random = original;
+        }
+    });
+
     it('lets a seeded call inside go on with the outer sequence afterwards', () => {
         const outer = withSeed(9, () => [
             cartao(),
