@@ -25,11 +25,11 @@ from capibr.boleto._boleto import (
 )
 from capibr.core import use_source
 
-# Santander's worked example (Cash Management, Código de Barras, Cobrança, v36).
+# Exemplo resolvido do Santander (Cash Management, Código de Barras, Cobrança, v36).
 SANTANDER = "033990282.7 0335666124.3 5780020101.4 8 20460000027371"
 SANTANDER_LINE = "03399028270335666124357800201014820460000027371"
 SANTANDER_BARCODE = "03398204600000273719028203356661245780020101"
-# Bradesco's worked example (Manual 4008.524.0121, v17).
+# Exemplo resolvido do Bradesco (Manual 4008.524.0121, v17).
 BRADESCO_LINE = "23790.03102 40031.772003 28009.527905 7 10010000000000"
 
 
@@ -48,7 +48,7 @@ def HIGHEST(_minimum: int, maximum: int) -> int:  # noqa: N802
 
 
 def identifier_source(index: int, other: Callable[[int, int], int]) -> Callable[[int, int], int]:
-    """Draws ``index`` for the value identifier (range 0 to 3) and ``other`` for the rest."""
+    """Sorteia ``index`` para o identificador de valor (faixa de 0 a 3) e ``other`` para o resto."""
 
     def source(minimum: int, maximum: int) -> int:
         return index if maximum == 3 else other(minimum, maximum)
@@ -146,7 +146,7 @@ def test_parses_a_bancario() -> None:
 
 
 def barcode_with_factor(factor: int) -> str:
-    """A valid bancário barcode with the given due factor."""
+    """Um código de barras bancário válido com o fator de vencimento dado."""
     rest = "0019"
     tail = f"{factor:04d}" + "0" * 35
     for digit in range(10):
@@ -204,7 +204,7 @@ def test_amount_only_for_identifiers_6_and_8() -> None:
 def test_rejects_an_arrecadacao_shape_that_cannot_convert() -> None:
     line = Boleto.generate("arrecadacao")
     assert reason(line[:47]) is ReasonCode.INVALID_FORMAT
-    assert reason("7" + line[1:]) is ReasonCode.INVALID_FORMAT  # 48 digits not starting with 8
+    assert reason("7" + line[1:]) is ReasonCode.INVALID_FORMAT  # 48 dígitos sem começar com 8
     assert reason(line[0] + "0" + line[2:]) is ReasonCode.INVALID_FORMAT
     assert reason(line[0] + "8" + line[2:]) is ReasonCode.INVALID_FORMAT
     assert reason(line[:2] + "5" + line[3:]) is ReasonCode.INVALID_FORMAT

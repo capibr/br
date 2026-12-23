@@ -1,6 +1,6 @@
-"""Validation, conversion and generation of boletos (bancário and arrecadação).
+"""Validação, conversão e geração de boletos (bancário e de arrecadação).
 
-The Python counterpart of ``@capibr/boleto`` (TypeScript) and ``capibr/boleto`` (PHP).
+A versão Python de ``@capibr/boleto`` (TypeScript) e ``capibr/boleto`` (PHP).
 """
 
 from capibr.boleto._boleto import Boleto, BoletoInfo, BoletoType
@@ -14,42 +14,42 @@ from capibr.core import (
 
 
 def is_valid(value: str) -> bool:
-    """True when ``value`` is a valid boleto: a barcode (44 digits) or a typeable line (47, 48)."""
+    """Verdadeiro se ``value`` é um boleto válido: código de barras (44) ou linha (47 ou 48)."""
     return Boleto(value).is_valid()
 
 
 def validate(value: str) -> ValidationResult:
-    """Validates ``value`` and returns the rich result; ``meta.type`` holds the boleto family."""
+    """Valida ``value`` e devolve o resultado detalhado, com a família em ``meta.type``."""
     return Boleto(value).validate()
 
 
-def format(value: str) -> str:  # noqa: A001 (the name every Capibr language uses)
-    """Applies the mask of the typeable line (47 or 48 digits); a barcode is returned unmasked."""
+def format(value: str) -> str:  # noqa: A001 (o nome usado em toda linguagem da Capibr)
+    """Aplica a máscara da linha digitável (47 ou 48 dígitos); o código de barras volta sem ela."""
     return Boleto(value).format()
 
 
 def strip(value: str) -> str:
-    """Removes everything but the digits."""
+    """Remove tudo o que não é dígito."""
     return Boleto(value).strip()
 
 
 def generate(boleto_type: BoletoType = "bancario", *, formatted: bool = False) -> str:
-    """Generates a valid boleto and returns its typeable line (bancário by default)."""
+    """Gera um boleto válido e devolve a sua linha digitável (bancário por padrão)."""
     return Boleto.generate(boleto_type, formatted=formatted)
 
 
 def parse(value: str) -> BoletoInfo | None:
-    """Decodes a valid boleto (type, barcode, line, bank, due date, amount, segment), else None."""
+    """Decodifica um boleto válido (tipo, barras, linha, banco, vencimento, valor), ou None."""
     return Boleto(value).parse()
 
 
 def to_barcode(value: str) -> str | None:
-    """The 44-digit barcode of a valid boleto, else None."""
+    """O código de barras de 44 dígitos de um boleto válido, ou None."""
     return Boleto(value).to_barcode()
 
 
 def to_linha_digitavel(value: str) -> str | None:
-    """The typeable line (digits only) of a valid boleto, else None."""
+    """A linha digitável (só os dígitos) de um boleto válido, ou None."""
     return Boleto(value).to_linha_digitavel()
 
 
