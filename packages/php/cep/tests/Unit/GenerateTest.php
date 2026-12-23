@@ -6,8 +6,8 @@ use Capibr\Cep\Cep;
 use Capibr\Core\Support\Random;
 
 /**
- * Makes Random::randomInt() return $digits in order, then fall back to random_int().
- * Returns a counter of how many numbers were drawn.
+ * Faz Random::randomInt() devolver $digits em ordem e depois voltar a random_int().
+ * Devolve um contador de quantos números foram sorteados.
  *
  * @param list<int> $digits
  * @return ArrayObject<int, int>
