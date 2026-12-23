@@ -14,9 +14,9 @@ import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/** Codes.java is packages/js/ddd/scripts/codigos-nacionais.json, regenerated. */
+/** Codes.java é packages/js/ddd/scripts/codigos-nacionais.json, gerado de novo. */
 class CodesTest {
-    /** Walks up from {@code start} to packages/js/ddd/scripts/codigos-nacionais.json. */
+    /** Sobe a partir de {@code start} até packages/js/ddd/scripts/codigos-nacionais.json. */
     static Path findSource(Path start) throws FileNotFoundException {
         for (Path dir = start.toAbsolutePath(); dir != null; dir = dir.getParent()) {
             Path candidate = dir.resolve("js/ddd/scripts/codigos-nacionais.json");
