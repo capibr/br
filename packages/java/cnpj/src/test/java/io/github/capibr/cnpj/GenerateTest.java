@@ -20,7 +20,7 @@ class GenerateTest {
         RandomSource.useSource(null);
     }
 
-    /** Makes the random source return {@code numbers} in order; returns the ranges asked for. */
+    /** Faz a fonte de sorteio devolver {@code numbers} em ordem; devolve os intervalos pedidos. */
     private static List<List<Integer>> draw(int... numbers) {
         List<List<Integer>> calls = new ArrayList<>();
         RandomSource.useSource((min, max) -> {
@@ -30,7 +30,7 @@ class GenerateTest {
         return calls;
     }
 
-    /** Index of each character of {@code chars} in 0-9A-Z. */
+    /** Índice de cada caractere de {@code chars} em 0-9A-Z. */
     private static int[] indexes(String chars) {
         return chars.chars().map(Cnpj.ALPHABET::indexOf).toArray();
     }

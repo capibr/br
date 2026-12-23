@@ -10,89 +10,92 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Validates Brazilian CNPJ (Cadastro Nacional da Pessoa Jurídica) numbers.
+ * Valida números de CNPJ (Cadastro Nacional da Pessoa Jurídica).
  *
- * <p>Accepts the numeric CNPJ and the alphanumeric CNPJ that Receita Federal issues from July 2026:
- * the first 12 positions may be digits or letters A-Z, the last two (the check digits) are always
- * digits. Both use the same Mod-11 algorithm, with each character valued at its ASCII code minus 48
- * ('0'-'9' are 0-9, 'A'-'Z' are 17-42). Use it as an object ({@code new Cnpj(value).validate()},
- * with allow and deny lists) or through the static methods, which mirror the TypeScript helpers.
+ * <p>Aceita o CNPJ numérico e o CNPJ alfanumérico que a Receita Federal emite a partir de julho de
+ * 2026: as 12 primeiras posições podem ser dígitos ou letras de A a Z, e as duas últimas (os
+ * dígitos verificadores) são sempre dígitos. Os dois usam o mesmo algoritmo de módulo 11, com cada
+ * caractere valendo o seu código ASCII menos 48 ('0' a '9' valem 0 a 9, 'A' a 'Z' valem 17 a 42).
+ * Use como objeto ({@code new Cnpj(value).validate()}, com listas de permissão e de bloqueio) ou
+ * pelos métodos estáticos, que espelham os auxiliares de TypeScript.
  */
 public final class Cnpj extends AbstractValidatableDocument {
-    /** Characters of the alphanumeric CNPJ body, in the order the generator draws them. */
+    /** Caracteres do corpo do CNPJ alfanumérico, na ordem em que o gerador os sorteia. */
     static final String ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
-    /** The whole value: twelve body characters, then the two check digits. */
+    /** O valor inteiro: doze caracteres de corpo e depois os dois dígitos verificadores. */
     private static final Pattern SHAPE = Pattern.compile("[0-9A-Z]{12}[0-9]{2}");
 
     private static final Pattern MASK =
             Pattern.compile("([0-9A-Z]{2})([0-9A-Z]{3})([0-9A-Z]{3})([0-9A-Z]{4})([0-9]{2})");
 
     /**
-     * Wraps a value to validate, masked or not, in upper or lower case.
+     * Recebe um valor a validar, com ou sem máscara, em maiúsculas ou minúsculas.
      *
-     * @param value the CNPJ as typed; {@code null} is reported as {@code invalid_format}
+     * @param value o CNPJ como digitado; {@code null} é informado como {@code invalid_format}
      */
     public Cnpj(String value) {
         super(value);
     }
 
     /**
-     * True when {@code value} is a valid CNPJ (numeric or alphanumeric), masked or not.
+     * Verdadeiro quando {@code value} é um CNPJ válido (numérico ou alfanumérico), com ou sem
+     * máscara.
      *
-     * @param value the CNPJ as typed
-     * @return whether it is valid
+     * @param value o CNPJ como digitado
+     * @return se é válido
      */
     public static boolean isValid(String value) {
         return new Cnpj(value).isValid();
     }
 
     /**
-     * Validates {@code value} and returns the rich result (valid, reason, normalized, meta).
+     * Valida {@code value} e devolve o resultado completo (valid, reason, normalized, meta).
      *
-     * @param value the CNPJ as typed
-     * @return the result
+     * @param value o CNPJ como digitado
+     * @return o resultado
      */
     public static ValidationResult validate(String value) {
         return new Cnpj(value).validate();
     }
 
     /**
-     * Applies the mask 00.000.000/0000-00 (a value that does not fit is returned stripped).
+     * Aplica a máscara 00.000.000/0000-00 (um valor que não cabe nela é devolvido limpo).
      *
-     * @param value the CNPJ as typed
-     * @return the masked value
+     * @param value o CNPJ como digitado
+     * @return o valor com máscara
      */
     public static String format(String value) {
         return new Cnpj(value).format();
     }
 
     /**
-     * Removes the separators (ASCII whitespace, '.', '/', '-') and uppercases the ASCII letters.
+     * Remove os separadores (espaços em branco ASCII, '.', '/', '-') e passa as letras ASCII para
+     * maiúscula.
      *
-     * @param value the CNPJ as typed
-     * @return the stripped value
+     * @param value o CNPJ como digitado
+     * @return o valor limpo
      */
     public static String strip(String value) {
         return new Cnpj(value).strip();
     }
 
     /**
-     * Generates a valid numeric CNPJ, without the mask.
+     * Gera um CNPJ numérico válido, sem máscara.
      *
-     * @return fourteen digits that pass {@link #validate(String)}
+     * @return catorze dígitos que passam em {@link #validate(String)}
      */
     public static String generate() {
         return generate(false);
     }
 
     /**
-     * Generates a valid numeric CNPJ, for test data: twelve digits drawn with {@link
-     * RandomSource#randomInt(int, int)} (again while they are one digit repeated), then the check
-     * digits.
+     * Gera um CNPJ numérico válido, para dados de teste: doze dígitos sorteados com {@link
+     * RandomSource#randomInt(int, int)} (de novo enquanto forem um só dígito repetido) e depois os
+     * dígitos verificadores.
      *
-     * @param formatted whether to return the masked form (00.000.000/0000-00)
-     * @return a CNPJ that passes {@link #validate(String)}
+     * @param formatted se devolve a forma com máscara (00.000.000/0000-00)
+     * @return um CNPJ que passa em {@link #validate(String)}
      */
     public static String generate(boolean formatted) {
         String base = RandomSource.randomDigits(12);
@@ -103,21 +106,21 @@ public final class Cnpj extends AbstractValidatableDocument {
     }
 
     /**
-     * Generates a valid alphanumeric CNPJ, without the mask.
+     * Gera um CNPJ alfanumérico válido, sem máscara.
      *
-     * @return fourteen characters that pass {@link #validate(String)}
+     * @return catorze caracteres que passam em {@link #validate(String)}
      */
     public static String generateAlphanumeric() {
         return generateAlphanumeric(false);
     }
 
     /**
-     * Generates a valid alphanumeric CNPJ, for test data: twelve characters drawn from 0-9 and A-Z
-     * (again until at least one is a letter), then the check digits. {@code generate(formatted,
-     * alphanumeric: true)} in the other languages, with the same draws.
+     * Gera um CNPJ alfanumérico válido, para dados de teste: doze caracteres sorteados entre 0-9 e
+     * A-Z (de novo até que ao menos um seja letra) e depois os dígitos verificadores. É o {@code
+     * generate(formatted, alphanumeric: true)} das outras linguagens, com os mesmos sorteios.
      *
-     * @param formatted whether to return the masked form (XX.XXX.XXX/XXXX-00)
-     * @return a CNPJ that passes {@link #validate(String)} and holds at least one letter
+     * @param formatted se devolve a forma com máscara (XX.XXX.XXX/XXXX-00)
+     * @return um CNPJ que passa em {@link #validate(String)} e tem ao menos uma letra
      */
     public static String generateAlphanumeric(boolean formatted) {
         String base = randomBody();
@@ -157,13 +160,13 @@ public final class Cnpj extends AbstractValidatableDocument {
     }
 
     /**
-     * Removes the separators and uppercases ASCII letters.
+     * Remove os separadores e passa as letras ASCII para maiúscula.
      *
-     * <p>CNPJ keeps letters, so it cannot strip to digits only: removes ASCII whitespace (tab, line
-     * feed, vertical tab, form feed, carriage return, space), '.', '/' and '-' and uppercases a-z
-     * ({@link String#toUpperCase()} would also change letters such as 'é' and 'ß', which the other
-     * languages keep). Any other character is kept so that validation reports it as {@code
-     * invalid_format}.
+     * <p>O CNPJ mantém letras, então não pode ser reduzido só a dígitos: remove os espaços em
+     * branco ASCII (tabulação, quebra de linha, tabulação vertical, avanço de página, retorno de
+     * carro, espaço), '.', '/' e '-' e passa a-z para maiúscula ({@link String#toUpperCase()}
+     * também mudaria letras como 'é' e 'ß', que as outras linguagens mantêm). Qualquer outro
+     * caractere é mantido, para que a validação o informe como {@code invalid_format}.
      */
     @Override
     protected String sanitize(String value) {
@@ -183,19 +186,21 @@ public final class Cnpj extends AbstractValidatableDocument {
     protected Optional<ReasonCode> doValidate() {
         String value = strip();
 
-        // A CNPJ has exactly 14 characters, counted in UTF-8 bytes as PHP's strlen() and the
-        // TypeScript TextEncoder do (a lone surrogate counts 3, as TextEncoder's U+FFFD).
+        // Um CNPJ tem exatamente 14 caracteres, contados em bytes UTF-8 como fazem o strlen() de
+        // PHP e o TextEncoder de TypeScript (um surrogate sozinho conta 3, como o U+FFFD do
+        // TextEncoder).
         if (utf8Length(value) != 14) {
             return Optional.of(ReasonCode.WRONG_LENGTH);
         }
 
-        // The first 12 positions are [0-9A-Z]; the check digits (13 and 14) are digits.
+        // As 12 primeiras posições são [0-9A-Z]; os dígitos verificadores (13 e 14) são dígitos.
         if (!SHAPE.matcher(value).matches()) {
             return Optional.of(ReasonCode.INVALID_FORMAT);
         }
 
-        // Receita Federal reserves the 14-same-digit sequences (00.000.000/0000-00 and so on).
-        // The check digits are digits, so only an all-digit value can repeat one character.
+        // A Receita Federal reserva as sequências de 14 dígitos iguais (00.000.000/0000-00 e assim
+        // por diante). Os dígitos verificadores são dígitos, então só um valor todo de dígitos pode
+        // repetir um único caractere.
         if (isRepeated(value)) {
             return Optional.of(ReasonCode.KNOWN_INVALID);
         }
@@ -207,7 +212,7 @@ public final class Cnpj extends AbstractValidatableDocument {
         return value.equals(expected) ? Optional.empty() : Optional.of(ReasonCode.BAD_CHECK_DIGIT);
     }
 
-    /** Headquarters (order number 0001 in positions 9 to 12) and the alphanumeric flag. */
+    /** Matriz (número de ordem 0001 nas posições 9 a 12) e o indicador de alfanumérico. */
     @Override
     protected DocumentMeta extractMeta(String normalized) {
         return DocumentMeta.builder()
@@ -216,7 +221,7 @@ public final class Cnpj extends AbstractValidatableDocument {
                 .build();
     }
 
-    /** Canonical mask XX.XXX.XXX/XXXX-00, with letters allowed in the first 12 positions. */
+    /** Máscara canônica XX.XXX.XXX/XXXX-00, com letras permitidas nas 12 primeiras posições. */
     @Override
     protected String mask(String stripped) {
         Matcher m = MASK.matcher(stripped);
@@ -233,14 +238,14 @@ public final class Cnpj extends AbstractValidatableDocument {
                 : stripped;
     }
 
-    /** Appends both check digits to {@code base} and masks the result when asked. */
+    /** Acrescenta os dois dígitos verificadores a {@code base} e aplica a máscara quando pedido. */
     private static String complete(String base, boolean formatted) {
         int dv1 = checkDigit(base);
         String value = base + dv1 + checkDigit(base + dv1);
         return formatted ? format(value) : value;
     }
 
-    /** Twelve characters drawn from 0-9 and A-Z, one {@code randomInt(0, 35)} each. */
+    /** Doze caracteres sorteados entre 0-9 e A-Z, um {@code randomInt(0, 35)} cada. */
     private static String randomBody() {
         StringBuilder body = new StringBuilder(12);
         for (int i = 0; i < 12; i++) {
@@ -250,9 +255,9 @@ public final class Cnpj extends AbstractValidatableDocument {
     }
 
     /**
-     * Mod-11 check digit over {@code chars}. Weights run 2, 3, ..., 9 from the rightmost character
-     * and start again at 2 (for DV1 over 12 characters: 5 4 3 2 9 8 7 6 5 4 3 2). A remainder below
-     * 2 gives 0, otherwise 11 - remainder.
+     * Dígito verificador de módulo 11 sobre {@code chars}. Os pesos vão de 2 a 9 a partir do
+     * caractere mais à direita e recomeçam em 2 (no DV1, sobre 12 caracteres: 5 4 3 2 9 8 7 6 5 4 3
+     * 2). Resto menor que 2 dá 0; senão, 11 - resto.
      */
     private static int checkDigit(String chars) {
         int sum = 0;
@@ -263,7 +268,7 @@ public final class Cnpj extends AbstractValidatableDocument {
         return rest < 2 ? 0 : 11 - rest;
     }
 
-    /** The separators sanitize removes: ASCII whitespace, '.', '/' and '-'. */
+    /** Os separadores que o sanitize remove: espaços em branco ASCII, '.', '/' e '-'. */
     private static boolean isSeparator(char c) {
         return c == '\t'
                 || c == '\n'
@@ -277,8 +282,8 @@ public final class Cnpj extends AbstractValidatableDocument {
     }
 
     /**
-     * True when {@code value}, made of 0-9 and A-Z (a drawn body or a validated CNPJ), holds a
-     * letter: in that alphabet the letters are the characters after '9'.
+     * Verdadeiro quando {@code value}, feito de 0-9 e A-Z (um corpo sorteado ou um CNPJ validado),
+     * tem uma letra: nesse alfabeto as letras são os caracteres depois de '9'.
      */
     private static boolean hasLetter(String value) {
         return value.chars().anyMatch(c -> c > '9');
@@ -290,8 +295,9 @@ public final class Cnpj extends AbstractValidatableDocument {
     }
 
     /**
-     * Length of {@code value} in UTF-8 bytes, with a lone surrogate counted as 3 (TextEncoder
-     * writes U+FFFD for it; {@link String#getBytes} would write a 1-byte '?').
+     * Tamanho de {@code value} em bytes UTF-8, com um surrogate sozinho contado como 3 (o
+     * TextEncoder escreve U+FFFD no lugar dele; {@link String#getBytes} escreveria um '?' de 1
+     * byte).
      */
     static int utf8Length(String value) {
         int bytes = 0;
