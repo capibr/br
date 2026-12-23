@@ -1,7 +1,8 @@
 # Agent rules for this repository
 
 `capibr/br` holds the Capibr packages for Brazilian documents, one package per document plus a
-shared base, each in TypeScript and PHP with the same API. Today: `core` (the base) and `cpf`.
+shared base, each in TypeScript and PHP with the same API. Today: `core` (the base), `cpf`,
+`cnpj` (numeric and alphanumeric CNPJ) and `pix` (PIX keys, built on `cpf` and `cnpj`).
 JS packages live in `packages/js/<name>` (`@capibr/<name>`, ESM, Node 22+) and are npm
 workspaces of the root `package.json`; PHP packages live in `packages/php/<name>`
 (`capibr/<name>`, namespace `Capibr\<Name>\`, PHP 8.3+), each with its own `composer.json`.
@@ -10,8 +11,9 @@ enforces it.
 
 ## Commands
 
-- JS, from `packages/js/<name>` (run `npm install` once at the repo root first; build `core`
-  before `cpf`, or run `npm run build` at the root, which builds every workspace in order):
+- JS, from `packages/js/<name>` (run `npm install` once at the repo root first; build a
+  package's dependencies before it, or run `npm run build` at the root, which builds every
+  workspace in the order the root `package.json` lists them: `core`, `cpf`, `cnpj`, `pix`):
   `npm run build`, `npm test`, `npm run test:coverage`, `npm run typecheck`, `npm run lint`,
   `npm run test:parity`, `npm run test:mutation`. The same names at the repo root run them in
   every workspace.
@@ -58,22 +60,25 @@ enforces it.
    characters anywhere: use commas, colons or parentheses. Check: the `format` job in
    `.github/workflows/ci.yml` (Prettier, then a `git grep` for U+2014).
 7. **Commit messages and PR titles are Conventional Commits.** `<type>(<scope>): <description>`,
-   scope from `core, cpf, js, php, ci, deps, docs, spec` (`commitlint.config.js`: a scope outside
-   the list is an error, a missing scope is a warning). Merges are squash-only, so the pull
-   request title becomes the commit on `main`. Check: `.github/workflows/commitlint.yml` on the PR
-   title (bot PRs are skipped). There are no git hooks in this repository.
+   scope from `core, cpf, cnpj, pix, js, php, ci, deps, docs, spec` (`commitlint.config.js`: a
+   scope outside the list is an error, a missing scope is a warning). Merges are squash-only, so
+   the pull request title becomes the commit on `main`. Check: `.github/workflows/commitlint.yml`
+   on the PR title (bot PRs are skipped). There are no git hooks in this repository.
 8. **One package per document, in both languages.** A new document gets `packages/js/<name>` and
    `packages/php/<name>`, a `spec/<name>.json`, and a line in the CI matrices, in
    `release-please-config.json` and `.release-please-manifest.json`, in the Composer
    directories of `.github/dependabot.yml`, in the `commitlint.config.js` scopes and in the
-   root README table. The JS package exports a class named after the document plus the helpers
-   `isValid`, `validate`, `format`, `strip`, `generate`; the PHP class has the static shortcuts
-   `validateValue`, `isValidValue`, `formatValue`, `stripValue`, `generate`. (no check beyond
-   rule 1)
+   root README table, and in the `workspaces` list of the root `package.json` after the packages
+   it depends on (that list sets the build order). The JS package exports a class named after the
+   document plus the helpers `isValid`, `validate`, `format`, `strip`, `generate`; the PHP class
+   has the static shortcuts `validateValue`, `isValidValue`, `formatValue`, `stripValue`,
+   `generate`. (no check beyond rule 1)
 9. **Dependencies.** A document package depends on its `core` only (`"@capibr/core": "^0.1.0"`,
-   `"capibr/core": "^0.1"`); nothing else goes in `dependencies` / `require`. Tooling goes in
-   `devDependencies` / `require-dev`. In development the PHP packages load `core` through a
-   Composer `path` repository (`../core`, symlinked); npm workspaces link the JS one. (no check)
+   `"capibr/core": "^0.1"`); nothing else goes in `dependencies` / `require`. The one exception
+   is `pix`, a composite of other documents, which also depends on `cpf` and `cnpj` (same
+   `^0.1.0` / `^0.1` ranges). Tooling goes in `devDependencies` / `require-dev`. In development
+   the PHP packages load their siblings through Composer `path` repositories (`../core`,
+   symlinked, with a pinned `versions` entry); npm workspaces link the JS ones. (no check)
 10. **Do not reformat `infection.json5`.** It is in `.prettierignore`. (no check)
 11. **Comments and docs.** Code comments and this file in English; user-facing docs in
     Brazilian Portuguese (READMEs, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`,
@@ -97,7 +102,8 @@ enforces it.
   `abstract-validatable-document.ts`), `exceptions/`, `support/random.ts`, `index.ts`.
 - `packages/php/core/src`: `Contracts/`, `Exceptions/`, `Support/Random.php`.
 - `packages/js/cpf/src`: `cpf.ts` (class `Cpf`), `functions.ts` (helpers), `index.ts`.
-  `packages/php/cpf/src/Cpf.php`.
+  `packages/php/cpf/src/Cpf.php`. `cnpj` and `pix` follow the same layout (`cnpj.ts` with class
+  `Cnpj`, `Cnpj.php`; `pix.ts` with class `Pix` and type `PixKeyType`, `Pix.php`).
 - Tests: `packages/js/<name>/tests` and `packages/php/<name>/tests/Unit`.
 - `spec/`: the cross-language cases and their JSON Schema.
 - `.github/workflows/`: `ci.yml` (format, JS and PHP matrices per package), `commitlint.yml`,
@@ -105,7 +111,8 @@ enforces it.
   `codeql.yml` and `scorecard.yml` (informational, not required checks). Every action is pinned
   to a full commit SHA with its version in a comment; keep it that way.
 - Releases: `release-please-config.json` and `.release-please-manifest.json` at the root, one
-  release pull request per package. Tags: `core-v*`, `cpf-v*`, `php-core-v*`, `php-cpf-v*`.
+  release pull request per package. Tags: `core-v*`, `cpf-v*`, `cnpj-v*`, `pix-v*`, `php-core-v*`,
+  `php-cpf-v*`, `php-cnpj-v*`, `php-pix-v*`.
   Before 1.0 a breaking change bumps the minor and `feat`/`fix` bump the patch, so the `^0.1`
   ranges between packages keep resolving. The steps the maintainer does by hand (first npm
   publish, npm trusted publisher, Packagist) are in `CONTRIBUTING.md`, section "Publicação".
