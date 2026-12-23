@@ -1,0 +1,82 @@
+<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+
+# capibr-gerador
+
+Gerador de dados de teste coerentes do Brasil para Python: pessoa, empresa, veículo e cartão, com
+documentos válidos, UF consistente e geração determinística por semente. A mesma semente dá os
+mesmos dados em Python, TypeScript e PHP. A mesma API existe em TypeScript, no pacote
+[`@capibr/gerador`](https://github.com/capibr/br/tree/main/packages/js/gerador), e em PHP, no pacote
+[`capibr/gerador`](https://github.com/capibr/br/tree/main/packages/php/gerador).
+
+**Documentação completa: [capibr.github.io/bibliotecas/gerador](https://capibr.github.io/bibliotecas/gerador)**
+
+## Instalação
+
+```sh
+pip install capibr-gerador
+```
+
+Python 3.10 ou mais recente. Depende de [`capibr-core`](../core) e dos pacotes de documentos (`capibr-cpf`, `capibr-cnpj`, `capibr-ie`, `capibr-telefone` e os demais). O pacote traz tipos (`py.typed`).
+
+## Uso
+
+```python
+from capibr import gerador
+
+p = gerador.pessoa(seed=100, reference_date="2026-12-23", sex="F")
+p.name, p.uf, p.cpf, p.birth_date  # ('Luciana Dias Araújo', 'CE', '05256112317', datetime.date(1974, 8, 31))
+p.to_dict()  # os mesmos dados com os nomes do TypeScript, byte a byte
+
+e = gerador.empresa(uf="SP", alphanumeric=True, formatted=True)
+v = gerador.veiculo(old_plate=True)
+c = gerador.cartao(brand="elo")
+
+# Várias chamadas na mesma sequência:
+pessoa, empresa = gerador.with_seed(1, lambda: (gerador.pessoa(), gerador.empresa()))
+```
+
+## API
+
+| Python                                                                          | TypeScript           | O que faz                            |
+| ------------------------------------------------------------------------------- | -------------------- | ------------------------------------ |
+| `pessoa(seed, formatted, reference_date, uf, sex, min_age=18, max_age=80, pix)` | `pessoa(options)`    | Uma pessoa (`Pessoa`)                |
+| `empresa(seed, formatted, reference_date, uf, alphanumeric)`                    | `empresa(options)`   | Uma empresa (`Empresa`)              |
+| `veiculo(seed, formatted, reference_date, old_plate)`                           | `veiculo(options)`   | Um veículo (`Veiculo`)               |
+| `cartao(seed, formatted, reference_date, brand="visa")`                         | `cartao(options)`    | Um cartão de teste (`CartaoTeste`)   |
+| `with_seed(seed, fn)`                                                           | `withSeed(seed, fn)` | Roda `fn` com os sorteios da semente |
+
+Todas as opções são nomeadas. `seed` é um inteiro de -(2^53 - 1) a 2^53 - 1; `reference_date` é um
+texto `AAAA-MM-DD` de 1900 em diante ou um `datetime.date` (hoje, em UTC, quando ausente). Os
+registros são dataclasses imutáveis com os campos em snake_case; `birth_date` e `opening_date` são
+`datetime.date`, e `to_dict()` dá os nomes e os valores do TypeScript. Uma UF desconhecida lança
+`ValidationError` (motivo `unknown_uf`); as outras opções fora do intervalo lançam `ValueError`.
+
+A semente substitui a fonte de `capibr.core.use_source()` enquanto a chamada roda, com a sequência
+Mulberry32 transformada em número como no `randomInt()` do TypeScript, e restaura a anterior no fim
+(também numa chamada com semente dentro de outra).
+
+## Nomes e listas
+
+Os nomes, sobrenomes, ramos de atividade e terminações da razão social vêm de listas curtas
+escritas para este pacote, com nomes comuns no Brasil separados por sexo. São ilustrativos: não
+são estatística, não seguem a frequência real dos nomes e não vêm de nenhuma base de terceiros.
+Os veículos não têm marca nem modelo.
+
+## Cartão
+
+`cartao()` serve só para testes: o número é de uma bandeira e passa no algoritmo de Luhn, mas
+nenhum emissor o criou, então não paga nada. Use-o apenas onde um teste precisa de um número bem
+formado. Não há nome do titular nem código de segurança.
+
+## Fontes
+
+- Faixas de CEP por UF: as faixas que os Correios atribuem a cada estado (os cinco primeiros
+  dígitos), em `src/tables.ts`.
+- Código da UF no título de eleitor: Resolução TSE nº 23.659/2021, art. 36 (01 SP a 27 TO; o 28,
+  ZZ, é do eleitor no exterior e não é usado aqui).
+- Domínios de e-mail: RFC 2606, seção 3 (`example.com`, `example.net`, `example.org`).
+- As regras de cada documento estão nos READMEs dos pacotes de cada um.
+
+## Licença
+
+[MIT](LICENSE)

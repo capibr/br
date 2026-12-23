@@ -1,0 +1,114 @@
+"""Parity: spec/gerador.json, read by every language. Add or change cases only in that JSON."""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from capibr import gerador
+from capibr.gerador import ValidationError
+from capibr.gerador._seed import sequence
+from capibr.gerador._tables import (
+    ACTIVITIES,
+    CEP_RANGES,
+    COMPANY_SUFFIXES,
+    EMAIL_DOMAINS,
+    FIRST_NAMES,
+    FOLD,
+    SURNAMES,
+    TITULO_UF_CODES,
+    UFS,
+)
+
+
+def find_spec(start: Path, file: str) -> Path:
+    """Walks up from ``start`` to the nearest ``spec/<file>`` (works from ``mutants/`` too)."""
+    for directory in (start, *start.parents):
+        candidate = directory / "spec" / file
+        if candidate.is_file():
+            return candidate
+    raise FileNotFoundError(f"spec/{file} not found above {start}")
+
+
+SPEC: dict[str, Any] = json.loads(
+    find_spec(Path(__file__).parent, "gerador.json").read_text(encoding="utf-8")
+)
+CASES: list[dict[str, Any]] = SPEC["cases"]
+SEQUENCES: list[dict[str, Any]] = SPEC["sequences"]
+ERRORS: list[dict[str, Any]] = SPEC["errors"]
+
+
+def snake(name: str) -> str:
+    """The snake_case keyword of a camelCase option (``referenceDate`` is ``reference_date``)."""
+    return re.sub("[A-Z]", lambda m: f"_{m.group().lower()}", name)
+
+
+def call(function: str, options: dict[str, Any]) -> dict[str, Any]:
+    """Calls a generator with the options of the spec and returns its record as plain data."""
+    kwargs = {snake(name): value for name, value in options.items()}
+    generator = getattr(gerador, function)
+    result: dict[str, Any] = generator(**kwargs).to_dict()
+    return result
+
+
+def error_of(function: str, options: dict[str, Any]) -> str:
+    """The error kind the spec names: a reason code, or invalid_argument for a ValueError."""
+    try:
+        call(function, options)
+    except ValidationError as e:
+        return e.reason.value
+    except ValueError:
+        return "invalid_argument"
+    return "no error"
+
+
+def test_is_the_gerador_spec() -> None:
+    assert SPEC["document"] == "gerador"
+    assert CASES
+
+
+def test_find_spec_reports_a_missing_file(tmp_path: Path) -> None:
+    with pytest.raises(FileNotFoundError, match=r"spec/nope\.json not found above"):
+        find_spec(tmp_path, "nope.json")
+
+
+def test_draws_from_the_tables_of_the_spec() -> None:
+    assert SPEC["tables"] == {
+        "ufs": list(UFS),
+        "firstNames": {sex: list(names) for sex, names in FIRST_NAMES.items()},
+        "surnames": list(SURNAMES),
+        "activities": [{"legal": a.legal, "trade": a.trade} for a in ACTIVITIES],
+        "companySuffixes": list(COMPANY_SUFFIXES),
+        "cepRanges": {uf: [list(r) for r in ranges] for uf, ranges in CEP_RANGES.items()},
+        "tituloUfCodes": TITULO_UF_CODES,
+        "emailDomains": list(EMAIL_DOMAINS),
+        "fold": FOLD,
+    }
+
+
+@pytest.mark.parametrize("case", SPEC["random"], ids=lambda r: f"seed {r['seed']}")
+def test_random(case: dict[str, Any]) -> None:
+    next_number = sequence(case["seed"])
+    assert [next_number() for _ in case["values"]] == case["values"]
+
+
+@pytest.mark.parametrize("case", CASES, ids=[f"case {i}" for i in range(len(CASES))])
+def test_case(case: dict[str, Any]) -> None:
+    assert call(case["function"], case["options"]) == case["output"]
+
+
+@pytest.mark.parametrize("case", SEQUENCES, ids=[f"sequence {i}" for i in range(len(SEQUENCES))])
+def test_sequence(case: dict[str, Any]) -> None:
+    outputs = gerador.with_seed(
+        case["seed"], lambda: [call(c["function"], c["options"]) for c in case["calls"]]
+    )
+    assert outputs == case["outputs"]
+
+
+@pytest.mark.parametrize("case", ERRORS, ids=[f"error {i}" for i in range(len(ERRORS))])
+def test_error(case: dict[str, Any]) -> None:
+    assert error_of(case["function"], case["options"]) == case["error"]
