@@ -1,6 +1,6 @@
 import { afterEach, describe, it, expect, vi } from 'vitest';
 import { ValidationException } from '@capibr/core';
-import { Cartao, type CardBrand } from '../src/cartao.js';
+import { Cartao, type CardBrand } from '../src/payment-card.js';
 
 afterEach(() => {
     vi.restoreAllMocks();

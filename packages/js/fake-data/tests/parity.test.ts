@@ -54,7 +54,7 @@ function findSpec(start: string, file: string): string {
 }
 
 const here = dirname(fileURLToPath(import.meta.url));
-const spec = JSON.parse(readFileSync(findSpec(here, 'gerador.json'), 'utf-8')) as Spec;
+const spec = JSON.parse(readFileSync(findSpec(here, 'fake-data.json'), 'utf-8')) as Spec;
 
 const generators: Record<Fn, (options: Options) => unknown> = {
     pessoa: (options) => pessoa(options),
@@ -81,7 +81,7 @@ function errorOf(call: Call): string {
     return 'no error';
 }
 
-describe('Parity: spec/gerador.json, same answers in every language', () => {
+describe('Parity: spec/fake-data.json, same answers in every language', () => {
     it('is the gerador spec', () => {
         expect(spec.document).toBe('gerador');
         expect(spec.cases.length).toBeGreaterThan(0);

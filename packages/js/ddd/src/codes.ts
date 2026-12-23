@@ -1,4 +1,4 @@
-// Gerado por scripts/generate.mjs a partir de scripts/codigos-nacionais.json. Não edite.
+// Gerado por scripts/generate.mjs a partir de scripts/national-codes.json. Não edite.
 //
 // Fonte: Anatel, Plano Geral de Códigos Nacionais (PGCN) e Áreas Locais, lido em
 // 2026-12-23 em:

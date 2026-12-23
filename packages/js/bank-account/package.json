@@ -1,5 +1,5 @@
 {
-    "name": "@capibr/conta-bancaria",
+    "name": "@capibr/bank-account",
     "version": "0.1.0",
     "description": "Validação, formatação e geração de agência e conta corrente com dígito verificador dos bancos brasileiros cuja regra é publicada pelo próprio banco (Banco do Brasil, Bradesco, Itaú e Santander).",
     "license": "MIT",
@@ -7,14 +7,14 @@
         "name": "Felipe Sauer",
         "url": "https://github.com/felipesauer"
     },
-    "homepage": "https://capibr.github.io/bibliotecas/conta-bancaria",
+    "homepage": "https://capibr.github.io/bibliotecas/bank-account",
     "bugs": {
         "url": "https://github.com/capibr/br/issues"
     },
     "repository": {
         "type": "git",
         "url": "https://github.com/capibr/br",
-        "directory": "packages/js/conta-bancaria"
+        "directory": "packages/js/bank-account"
     },
     "funding": {
         "type": "github",

@@ -1,5 +1,5 @@
 {
-    "name": "@capibr/telefone",
+    "name": "@capibr/phone",
     "version": "0.1.0",
     "description": "Validação, formatação e geração de números de telefone do Brasil (fixo, celular, 0800 e serviços de utilidade pública) pelas regras de numeração da Anatel.",
     "license": "MIT",
@@ -7,14 +7,14 @@
         "name": "Felipe Sauer",
         "url": "https://github.com/felipesauer"
     },
-    "homepage": "https://capibr.github.io/bibliotecas/telefone",
+    "homepage": "https://capibr.github.io/bibliotecas/phone",
     "bugs": {
         "url": "https://github.com/capibr/br/issues"
     },
     "repository": {
         "type": "git",
         "url": "https://github.com/capibr/br",
-        "directory": "packages/js/telefone"
+        "directory": "packages/js/phone"
     },
     "funding": {
         "type": "github",

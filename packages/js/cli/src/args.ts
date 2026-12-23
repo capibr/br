@@ -1,5 +1,5 @@
 import { parseArgs } from 'node:util';
-import { UFS } from '@capibr/feriados';
+import { UFS } from '@capibr/holidays';
 
 /** Um erro no jeito de chamar o comando: vai para a saída de erro com código de saída 2. */
 export class UsageError extends Error {

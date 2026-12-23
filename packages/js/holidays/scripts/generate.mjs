@@ -1,5 +1,5 @@
-// Gera src/rules.ts a partir de scripts/regras.json, a lista única de regras de feriado que
-// as outras linguagens também leem (packages/php/feriados/scripts/generate.php, o
+// Gera src/rules.ts a partir de scripts/rules.json, a lista única de regras de feriado que
+// as outras linguagens também leem (packages/php/holidays/scripts/generate.php, o
 // scripts/generate.py do Python e o GenerateTables.java do Java).
 // Rode com `npm run generate` e revise o diff: cada regra cita a base legal e a página
 // oficial de onde foi lida.
@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import * as prettier from 'prettier';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const data = JSON.parse(readFileSync(join(here, 'regras.json'), 'utf-8'));
+const data = JSON.parse(readFileSync(join(here, 'rules.json'), 'utf-8'));
 const target = join(here, '..', 'src', 'rules.ts');
 
 const urls = [...new Set(data.rules.map((rule) => rule.url))];
@@ -29,7 +29,7 @@ const rows = data.rules.map((rule) => {
 });
 
 const source = `// ARQUIVO GERADO, não edite: rode \`npm run generate\` (scripts/generate.mjs).
-// Fonte: scripts/regras.json, lido destas páginas oficiais em ${data.retrieved}:
+// Fonte: scripts/rules.json, lido destas páginas oficiais em ${data.retrieved}:
 ${urls.map((url) => `// - ${url}`).join('\n')}
 
 import type { HolidayType, Uf } from './types.js';

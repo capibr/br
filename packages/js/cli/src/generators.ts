@@ -5,17 +5,17 @@ import * as chaveNfe from '@capibr/chave-nfe';
 import * as cnh from '@capibr/cnh';
 import * as cnpj from '@capibr/cnpj';
 import * as cns from '@capibr/cns';
-import * as contaBancaria from '@capibr/conta-bancaria';
+import * as contaBancaria from '@capibr/bank-account';
 import * as cpf from '@capibr/cpf';
-import * as gerador from '@capibr/gerador';
+import * as gerador from '@capibr/fake-data';
 import * as ie from '@capibr/ie';
 import * as pis from '@capibr/pis';
 import * as pix from '@capibr/pix';
 import * as pixCopiaECola from '@capibr/pix-copia-e-cola';
-import * as placa from '@capibr/placa';
+import * as placa from '@capibr/license-plate';
 import * as renavam from '@capibr/renavam';
 import * as rg from '@capibr/rg';
-import * as telefone from '@capibr/telefone';
+import * as telefone from '@capibr/phone';
 import * as tituloEleitor from '@capibr/titulo-eleitor';
 import {
     choice,
@@ -105,7 +105,7 @@ function required(values: Values, option: OptionName, kind: string, hint: string
     return value;
 }
 
-/** As opções que os quatro registros do @capibr/gerador compartilham. */
+/** As opções que os quatro registros do @capibr/fake-data compartilham. */
 function common(values: Values): { formatted: boolean; referenceDate?: string } {
     const reference = text(values, 'referencia');
     return reference === undefined

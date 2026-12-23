@@ -3,5 +3,5 @@ export {
     businessDaysBetween,
     isBusinessDay,
     nextBusinessDay,
-} from './dias-uteis.js';
-export type { BusinessDayOptions } from './dias-uteis.js';
+} from './business-days.js';
+export type { BusinessDayOptions } from './business-days.js';

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import * as boleto from '@capibr/boleto';
 import * as chaveNfe from '@capibr/chave-nfe';
 import * as pixCopiaECola from '@capibr/pix-copia-e-cola';
-import * as telefone from '@capibr/telefone';
+import * as telefone from '@capibr/phone';
 import { cli, cliJson, readSpec, type SpecCase } from './helpers.js';
 
 /** Um boleto bancário de spec/boleto.json: banco 033, vencimento 2028-01-04, R$ 273,71. */

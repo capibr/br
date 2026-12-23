@@ -39,9 +39,9 @@ function findSpec(start: string, file: string): string {
 }
 
 const here = dirname(fileURLToPath(import.meta.url));
-const spec = JSON.parse(readFileSync(findSpec(here, 'cartao.json'), 'utf-8')) as SpecFile;
+const spec = JSON.parse(readFileSync(findSpec(here, 'payment-card.json'), 'utf-8')) as SpecFile;
 
-describe('Parity: spec/cartao.json, same answers in every language', () => {
+describe('Parity: spec/payment-card.json, same answers in every language', () => {
     it('is the cartao spec', () => {
         expect(spec.document).toBe('cartao');
         expect(spec.cases.length).toBeGreaterThan(0);

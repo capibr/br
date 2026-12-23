@@ -1,5 +1,5 @@
 {
-    "name": "@capibr/dias-uteis",
+    "name": "@capibr/business-days",
     "version": "0.1.0",
     "description": "Dias úteis no Brasil: confere, soma e conta dias úteis considerando feriados nacionais, estaduais e pontos facultativos.",
     "license": "MIT",
@@ -7,14 +7,14 @@
         "name": "Felipe Sauer",
         "url": "https://github.com/felipesauer"
     },
-    "homepage": "https://capibr.github.io/bibliotecas/dias-uteis",
+    "homepage": "https://capibr.github.io/bibliotecas/business-days",
     "bugs": {
         "url": "https://github.com/capibr/br/issues"
     },
     "repository": {
         "type": "git",
         "url": "https://github.com/capibr/br",
-        "directory": "packages/js/dias-uteis"
+        "directory": "packages/js/business-days"
     },
     "funding": {
         "type": "github",
@@ -66,7 +66,7 @@
         "access": "public"
     },
     "dependencies": {
-        "@capibr/feriados": "^0.1.0"
+        "@capibr/holidays": "^0.1.0"
     },
     "devDependencies": {
         "@stryker-mutator/core": "^10.1.1",

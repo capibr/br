@@ -1,5 +1,5 @@
 import type { ValidationResult } from '@capibr/core';
-import { Cartao, type CardBrand } from './cartao.js';
+import { Cartao, type CardBrand } from './payment-card.js';
 
 /** `true` quando `value` tem de 8 a 19 dígitos e passa no Luhn, com ou sem separadores. */
 export function isValid(value: string): boolean {

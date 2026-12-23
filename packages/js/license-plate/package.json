@@ -1,5 +1,5 @@
 {
-    "name": "@capibr/placa",
+    "name": "@capibr/license-plate",
     "version": "0.1.0",
     "description": "Validação, formatação e geração de placas de veículos, no padrão Mercosul e no padrão antigo.",
     "license": "MIT",
@@ -7,14 +7,14 @@
         "name": "Felipe Sauer",
         "url": "https://github.com/felipesauer"
     },
-    "homepage": "https://capibr.github.io/bibliotecas/placa",
+    "homepage": "https://capibr.github.io/bibliotecas/license-plate",
     "bugs": {
         "url": "https://github.com/capibr/br/issues"
     },
     "repository": {
         "type": "git",
         "url": "https://github.com/capibr/br",
-        "directory": "packages/js/placa"
+        "directory": "packages/js/license-plate"
     },
     "funding": {
         "type": "github",

@@ -1,4 +1,4 @@
-/** Primeiro e último anos que o @capibr/feriados conhece. */
+/** Primeiro e último anos que o @capibr/holidays conhece. */
 export const MIN_YEAR = 1950;
 export const MAX_YEAR = 9999;
 

@@ -1,5 +1,5 @@
-export { Cartao } from './cartao.js';
-export type { CardBrand } from './cartao.js';
+export { Cartao } from './payment-card.js';
+export type { CardBrand } from './payment-card.js';
 export { format, generate, isValid, strip, validate } from './functions.js';
 
 // Reexportados de @capibr/core para bastar um único import.

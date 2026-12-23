@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { moeda, numero, ordinal } from '../src/extenso.js';
+import { moeda, numero, ordinal } from '../src/number-to-words.js';
 
 describe('numero', () => {
     it('writes every number below twenty', () => {

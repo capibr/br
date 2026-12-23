@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { holidays, isHoliday, nextHoliday } from '../src/feriados.js';
+import { holidays, isHoliday, nextHoliday } from '../src/holidays.js';
 import { RULES } from '../src/rules.js';
 import { UFS } from '../src/types.js';
 

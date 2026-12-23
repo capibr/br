@@ -1,5 +1,5 @@
 {
-    "name": "@capibr/cartao",
+    "name": "@capibr/payment-card",
     "version": "0.1.0",
     "description": "Validação, formatação e geração de número de cartão de pagamento (Luhn), com detecção da bandeira (Visa, Mastercard, Amex, Elo, Hipercard).",
     "license": "MIT",
@@ -7,14 +7,14 @@
         "name": "Felipe Sauer",
         "url": "https://github.com/felipesauer"
     },
-    "homepage": "https://capibr.github.io/bibliotecas/cartao",
+    "homepage": "https://capibr.github.io/bibliotecas/payment-card",
     "bugs": {
         "url": "https://github.com/capibr/br/issues"
     },
     "repository": {
         "type": "git",
         "url": "https://github.com/capibr/br",
-        "directory": "packages/js/cartao"
+        "directory": "packages/js/payment-card"
     },
     "funding": {
         "type": "github",

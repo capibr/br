@@ -1,4 +1,4 @@
-import { isHoliday } from '@capibr/feriados';
+import { isHoliday } from '@capibr/holidays';
 import { toDayNumber, toIsoDate, weekday } from './dates.js';
 
 /** Opções comuns a todas as funções. */

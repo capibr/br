@@ -1,4 +1,4 @@
-import type { CardBrand } from '@capibr/cartao';
+import type { CardBrand } from '@capibr/payment-card';
 
 /** Sexo de uma pessoa gerada: `F` (feminino) ou `M` (masculino). */
 export type Sex = 'F' | 'M';

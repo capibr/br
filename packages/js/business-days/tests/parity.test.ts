@@ -50,7 +50,7 @@ function findSpec(start: string, file: string): string {
 }
 
 const here = dirname(fileURLToPath(import.meta.url));
-const spec = JSON.parse(readFileSync(findSpec(here, 'dias-uteis.json'), 'utf-8')) as SpecFile;
+const spec = JSON.parse(readFileSync(findSpec(here, 'business-days.json'), 'utf-8')) as SpecFile;
 
 function run(c: SpecCase): unknown {
     const a = c.args;
@@ -67,7 +67,7 @@ function run(c: SpecCase): unknown {
     }
 }
 
-describe('Parity: spec/dias-uteis.json, same answers in every language', () => {
+describe('Parity: spec/business-days.json, same answers in every language', () => {
     it('is the dias-uteis spec', () => {
         expect(spec.document).toBe('dias-uteis');
         expect(spec.cases.length).toBeGreaterThanOrEqual(30);

@@ -1,4 +1,4 @@
-// Gerado por scripts/generate.mjs de scripts/codigos-utilidade-publica.json. Não edite.
+// Gerado por scripts/generate.mjs de scripts/public-utility-codes.json. Não edite.
 //
 // Fonte: Anatel, Serviços de Utilidade Pública e de Emergência, lido em
 // 2026-12-23 em:

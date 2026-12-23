@@ -36,7 +36,7 @@ function findSpec(start: string, file: string): string {
 }
 
 const here = dirname(fileURLToPath(import.meta.url));
-const spec = JSON.parse(readFileSync(findSpec(here, 'extenso.json'), 'utf-8')) as SpecFile;
+const spec = JSON.parse(readFileSync(findSpec(here, 'number-to-words.json'), 'utf-8')) as SpecFile;
 
 function run(c: SpecCase): string {
     const { value, feminino, quatorze } = c.args;
@@ -50,7 +50,7 @@ function run(c: SpecCase): string {
     }
 }
 
-describe('Parity: spec/extenso.json, same answers in every language', () => {
+describe('Parity: spec/number-to-words.json, same answers in every language', () => {
     it('is the extenso spec', () => {
         expect(spec.document).toBe('extenso');
         expect(spec.cases.length).toBeGreaterThanOrEqual(30);

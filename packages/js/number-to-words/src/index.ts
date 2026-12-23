@@ -1,2 +1,2 @@
-export { moeda, numero, ordinal } from './extenso.js';
-export type { MoedaOptions, NumeroOptions, OrdinalOptions } from './extenso.js';
+export { moeda, numero, ordinal } from './number-to-words.js';
+export type { MoedaOptions, NumeroOptions, OrdinalOptions } from './number-to-words.js';

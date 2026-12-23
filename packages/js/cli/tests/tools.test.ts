@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { all, byUf } from '@capibr/ddd';
-import { addBusinessDays, businessDaysBetween } from '@capibr/dias-uteis';
-import { holidays } from '@capibr/feriados';
+import { addBusinessDays, businessDaysBetween } from '@capibr/business-days';
+import { holidays } from '@capibr/holidays';
 import { describeDdd } from '../src/commands/ddd.js';
 import { cli, cliJson } from './helpers.js';
 

@@ -1,6 +1,6 @@
 import { afterEach, describe, it, expect, vi } from 'vitest';
 import { ReasonCode, ValidationException } from '@capibr/core';
-import { validate as validateCartao } from '@capibr/cartao';
+import { validate as validateCartao } from '@capibr/payment-card';
 import { isValid as isValidCep } from '@capibr/cep';
 import { isValid as isValidCnh } from '@capibr/cnh';
 import { isValid as isValidCnpj } from '@capibr/cnpj';
@@ -9,10 +9,10 @@ import { isValid as isValidCpf } from '@capibr/cpf';
 import { isValid as isValidIe } from '@capibr/ie';
 import { isValid as isValidPis } from '@capibr/pis';
 import { validate as validatePix } from '@capibr/pix';
-import { validate as validatePlaca } from '@capibr/placa';
+import { validate as validatePlaca } from '@capibr/license-plate';
 import { isValid as isValidRenavam } from '@capibr/renavam';
 import { isValid as isValidRg } from '@capibr/rg';
-import { info as telefoneInfo } from '@capibr/telefone';
+import { info as telefoneInfo } from '@capibr/phone';
 import { isValid as isValidTitulo } from '@capibr/titulo-eleitor';
 import { cartao, empresa, pessoa, veiculo, withSeed, type Pessoa } from '../src/index.js';
 import {

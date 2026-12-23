@@ -6,7 +6,7 @@ export {
     strip,
     supportedBanks,
     validate,
-} from './conta-bancaria.js';
+} from './bank-account.js';
 export type {
     AgenciaConta,
     ContaBancariaField,

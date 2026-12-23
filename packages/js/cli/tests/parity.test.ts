@@ -111,7 +111,7 @@ describe('Parity: the CLI answers as the packages do in spec/', () => {
             readonly field?: string;
             readonly formatted?: { agencia: string; conta: string };
         }
-        const { cases } = readSpec<{ cases: Account[] }>('conta-bancaria.json');
+        const { cases } = readSpec<{ cases: Account[] }>('bank-account.json');
         const word = (value: unknown) =>
             typeof value === 'string' && /^\S+$/.test(value) && value !== '-';
         const usable = cases.filter(

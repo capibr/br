@@ -43,7 +43,7 @@ function findSpec(start: string, file: string): string {
 }
 
 const here = dirname(fileURLToPath(import.meta.url));
-const spec = JSON.parse(readFileSync(findSpec(here, 'feriados.json'), 'utf-8')) as SpecFile;
+const spec = JSON.parse(readFileSync(findSpec(here, 'holidays.json'), 'utf-8')) as SpecFile;
 
 function strip({ date, name, type, uf }: Holiday): Omit<Holiday, 'law'> {
     return { date, name, type, uf };
@@ -63,7 +63,7 @@ function run(c: SpecCase): unknown {
     }
 }
 
-describe('Parity: spec/feriados.json, same answers in every language', () => {
+describe('Parity: spec/holidays.json, same answers in every language', () => {
     it('is the feriados spec', () => {
         expect(spec.document).toBe('feriados');
         expect(spec.cases.length).toBeGreaterThanOrEqual(30);

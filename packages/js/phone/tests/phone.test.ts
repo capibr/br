@@ -2,7 +2,7 @@ import { afterEach, describe, it, expect, vi } from 'vitest';
 import { ValidationException } from '@capibr/core';
 import { all } from '@capibr/ddd';
 import { SHORT_CODES } from '../src/short-codes.js';
-import { Telefone } from '../src/telefone.js';
+import { Telefone } from '../src/phone.js';
 
 afterEach(() => {
     vi.restoreAllMocks();

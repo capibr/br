@@ -1,5 +1,5 @@
 import type { ValidationResult } from '@capibr/core';
-import { Placa } from './placa.js';
+import { Placa } from './license-plate.js';
 
 /** `true` quando `value` é uma placa válida (Mercosul ou antiga), com ou sem separadores. */
 export function isValid(value: string): boolean {

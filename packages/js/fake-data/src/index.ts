@@ -1,4 +1,4 @@
-export { cartao, empresa, pessoa, veiculo } from './gerador.js';
+export { cartao, empresa, pessoa, veiculo } from './fake-data.js';
 export { withSeed } from './seed.js';
 export type {
     CartaoOptions,

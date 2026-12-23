@@ -20,13 +20,13 @@ interface JsonRule {
 }
 
 const here = dirname(fileURLToPath(import.meta.url));
-const data = JSON.parse(readFileSync(join(here, '..', 'scripts', 'regras.json'), 'utf-8')) as {
+const data = JSON.parse(readFileSync(join(here, '..', 'scripts', 'rules.json'), 'utf-8')) as {
     retrieved: string;
     rules: JsonRule[];
 };
 
 describe('src/rules.ts', () => {
-    it('is scripts/regras.json, regenerated (npm run generate)', () => {
+    it('is scripts/rules.json, regenerated (npm run generate)', () => {
         expect(RULES).toEqual(
             data.rules.map((rule) => ({
                 id: rule.id,

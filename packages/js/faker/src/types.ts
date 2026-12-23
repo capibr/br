@@ -1,7 +1,7 @@
 import type { BoletoType } from '@capibr/boleto';
-import type { EmpresaOptions, PessoaOptions, VeiculoOptions } from '@capibr/gerador';
+import type { EmpresaOptions, PessoaOptions, VeiculoOptions } from '@capibr/fake-data';
 import type { PixKeyType } from '@capibr/pix';
-import type { TelefoneType } from '@capibr/telefone';
+import type { TelefoneType } from '@capibr/phone';
 
 /** A opção `formatted` dos documentos que têm máscara. */
 export interface FormattedOptions {
@@ -74,11 +74,11 @@ export interface ContaBancariaTeste {
     readonly conta: string;
 }
 
-/** Opções de {@link CapibrFaker.pessoa}: as de `pessoa()` de `@capibr/gerador`, menos `seed`. */
+/** Opções de {@link CapibrFaker.pessoa}: as de `pessoa()` de `@capibr/fake-data`, menos `seed`. */
 export type FakerPessoaOptions = Omit<PessoaOptions, 'seed'>;
 
-/** Opções de {@link CapibrFaker.empresa}: as de `empresa()` de `@capibr/gerador`, menos `seed`. */
+/** Opções de {@link CapibrFaker.empresa}: as de `empresa()` de `@capibr/fake-data`, menos `seed`. */
 export type FakerEmpresaOptions = Omit<EmpresaOptions, 'seed'>;
 
-/** Opções de {@link CapibrFaker.veiculo}: as de `veiculo()` de `@capibr/gerador`, menos `seed`. */
+/** Opções de {@link CapibrFaker.veiculo}: as de `veiculo()` de `@capibr/fake-data`, menos `seed`. */
 export type FakerVeiculoOptions = Omit<VeiculoOptions, 'seed'>;

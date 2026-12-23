@@ -1,5 +1,5 @@
 // ARQUIVO GERADO, não edite: rode `npm run generate` (scripts/generate.mjs).
-// Fonte: scripts/regras.json, lido destas páginas oficiais em 2026-12-23:
+// Fonte: scripts/rules.json, lido destas páginas oficiais em 2026-12-23:
 // - https://legis.senado.leg.br/norma/542212/publicacao/34620063
 // - https://agenciagov.ebc.com.br/noticias/202512/confira-o-calendario-oficial-de-feriados-nacionais-e-pontos-facultativos-em-2026
 // - https://planalto.gov.br/ccivil_03/leis/L9093.htm

@@ -1,5 +1,5 @@
 {
-    "name": "@capibr/gerador",
+    "name": "@capibr/fake-data",
     "version": "0.1.0",
     "description": "Gerador de dados de teste coerentes do Brasil (pessoa, empresa, veículo e cartão), com documentos válidos, UF consistente e geração determinística por semente, igual em TypeScript e PHP.",
     "license": "MIT",
@@ -7,14 +7,14 @@
         "name": "Felipe Sauer",
         "url": "https://github.com/felipesauer"
     },
-    "homepage": "https://capibr.github.io/bibliotecas/gerador",
+    "homepage": "https://capibr.github.io/bibliotecas/fake-data",
     "bugs": {
         "url": "https://github.com/capibr/br/issues"
     },
     "repository": {
         "type": "git",
         "url": "https://github.com/capibr/br",
-        "directory": "packages/js/gerador"
+        "directory": "packages/js/fake-data"
     },
     "funding": {
         "type": "github",
@@ -69,7 +69,7 @@
     },
     "dependencies": {
         "@capibr/core": "^0.1.0",
-        "@capibr/cartao": "^0.1.0",
+        "@capibr/payment-card": "^0.1.0",
         "@capibr/cep": "^0.1.0",
         "@capibr/cnh": "^0.1.0",
         "@capibr/cnpj": "^0.1.0",
@@ -79,10 +79,10 @@
         "@capibr/ie": "^0.1.0",
         "@capibr/pis": "^0.1.0",
         "@capibr/pix": "^0.1.0",
-        "@capibr/placa": "^0.1.0",
+        "@capibr/license-plate": "^0.1.0",
         "@capibr/renavam": "^0.1.0",
         "@capibr/rg": "^0.1.0",
-        "@capibr/telefone": "^0.1.0",
+        "@capibr/phone": "^0.1.0",
         "@capibr/titulo-eleitor": "^0.1.0"
     },
     "devDependencies": {

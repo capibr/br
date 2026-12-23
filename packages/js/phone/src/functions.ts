@@ -1,5 +1,5 @@
 import type { ValidationResult } from '@capibr/core';
-import { Telefone } from './telefone.js';
+import { Telefone } from './phone.js';
 import type { TelefoneInfo, TelefoneType } from './types.js';
 
 /** `true` quando `value` é um número de telefone brasileiro válido, com ou sem máscara. */

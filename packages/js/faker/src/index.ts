@@ -17,4 +17,4 @@ export type {
     PlacaOptions,
     TelefoneOptions,
 } from './types.js';
-export type { Empresa, Pessoa, Veiculo } from '@capibr/gerador';
+export type { Empresa, Pessoa, Veiculo } from '@capibr/fake-data';

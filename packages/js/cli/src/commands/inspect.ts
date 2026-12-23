@@ -3,7 +3,7 @@ import * as chaveNfe from '@capibr/chave-nfe';
 import * as cnpj from '@capibr/cnpj';
 import * as cpf from '@capibr/cpf';
 import * as pixCopiaECola from '@capibr/pix-copia-e-cola';
-import * as telefone from '@capibr/telefone';
+import * as telefone from '@capibr/phone';
 import type { ValidationResult } from '@capibr/core';
 import { flag, parse } from '../args.js';
 import { help, type HelpTopic } from '../help.js';

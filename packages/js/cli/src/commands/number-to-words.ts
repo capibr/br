@@ -1,4 +1,4 @@
-import { moeda, numero, ordinal } from '@capibr/extenso';
+import { moeda, numero, ordinal } from '@capibr/number-to-words';
 import { flag, parse, UsageError } from '../args.js';
 import { help } from '../help.js';
 import { inputs, type Io } from '../io.js';

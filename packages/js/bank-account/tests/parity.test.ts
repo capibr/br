@@ -35,13 +35,13 @@ function findSpec(start: string, file: string): string {
 }
 
 const here = dirname(fileURLToPath(import.meta.url));
-const spec = JSON.parse(readFileSync(findSpec(here, 'conta-bancaria.json'), 'utf-8')) as {
+const spec = JSON.parse(readFileSync(findSpec(here, 'bank-account.json'), 'utf-8')) as {
     document: string;
     supportedBanks: string[];
     cases: SpecCase[];
 };
 
-describe('Parity: spec/conta-bancaria.json, same answers in every language', () => {
+describe('Parity: spec/bank-account.json, same answers in every language', () => {
     it('is the conta-bancaria spec', () => {
         expect(spec.document).toBe('conta-bancaria');
         expect(spec.cases.length).toBeGreaterThan(0);

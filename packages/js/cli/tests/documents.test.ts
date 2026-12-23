@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import * as cartao from '@capibr/cartao';
+import * as cartao from '@capibr/payment-card';
 import * as cns from '@capibr/cns';
-import * as contaBancaria from '@capibr/conta-bancaria';
-import * as placa from '@capibr/placa';
+import * as contaBancaria from '@capibr/bank-account';
+import * as placa from '@capibr/license-plate';
 import { DOCUMENTS, findDocument } from '../src/documents.js';
 import { cli, cliJson } from './helpers.js';
 

@@ -1,7 +1,7 @@
 /**
  * Tabelas de dados do gerador. As mesmas tabelas estão em
- * `packages/php/gerador/src/Tables.php` (e nas versões de Python e Java) e em
- * `spec/gerador.json` (`tables`), e os testes de paridade as comparam, já que um sorteio com
+ * `packages/php/fake-data/src/Tables.php` (e nas versões de Python e Java) e em
+ * `spec/fake-data.json` (`tables`), e os testes de paridade as comparam, já que um sorteio com
  * semente só dá o mesmo resultado em todas as linguagens quando as listas são iguais.
  *
  * Os nomes são uma lista curta de nomes brasileiros comuns escolhidos para dados de teste:

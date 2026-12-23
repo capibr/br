@@ -1,6 +1,6 @@
 import { afterEach, describe, it, expect, vi } from 'vitest';
 import { documentMeta, ValidationException } from '@capibr/core';
-import { Placa } from '../src/placa.js';
+import { Placa } from '../src/license-plate.js';
 
 afterEach(() => {
     vi.restoreAllMocks();

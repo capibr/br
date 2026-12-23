@@ -1,5 +1,5 @@
 {
-    "name": "@capibr/feriados",
+    "name": "@capibr/holidays",
     "version": "0.1.0",
     "description": "Feriados nacionais e estaduais do Brasil e pontos facultativos federais, para qualquer ano a partir de 1950.",
     "license": "MIT",
@@ -7,14 +7,14 @@
         "name": "Felipe Sauer",
         "url": "https://github.com/felipesauer"
     },
-    "homepage": "https://capibr.github.io/bibliotecas/feriados",
+    "homepage": "https://capibr.github.io/bibliotecas/holidays",
     "bugs": {
         "url": "https://github.com/capibr/br/issues"
     },
     "repository": {
         "type": "git",
         "url": "https://github.com/capibr/br",
-        "directory": "packages/js/feriados"
+        "directory": "packages/js/holidays"
     },
     "funding": {
         "type": "github",

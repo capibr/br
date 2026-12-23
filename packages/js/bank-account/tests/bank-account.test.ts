@@ -7,7 +7,7 @@ import {
     strip,
     supportedBanks,
     validate,
-} from '../src/conta-bancaria.js';
+} from '../src/bank-account.js';
 
 afterEach(() => {
     vi.restoreAllMocks();

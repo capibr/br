@@ -1,23 +1,23 @@
 import { describe, expect, it } from 'vitest';
 import * as boleto from '@capibr/boleto';
-import * as cartaoPkg from '@capibr/cartao';
+import * as cartaoPkg from '@capibr/payment-card';
 import * as cep from '@capibr/cep';
 import * as certidao from '@capibr/certidao';
 import * as chaveNfe from '@capibr/chave-nfe';
 import * as cnh from '@capibr/cnh';
 import * as cnpj from '@capibr/cnpj';
 import * as cns from '@capibr/cns';
-import * as contaBancaria from '@capibr/conta-bancaria';
+import * as contaBancaria from '@capibr/bank-account';
 import * as cpf from '@capibr/cpf';
-import { cartao, empresa, pessoa, veiculo, withSeed } from '@capibr/gerador';
+import { cartao, empresa, pessoa, veiculo, withSeed } from '@capibr/fake-data';
 import * as ie from '@capibr/ie';
 import * as pis from '@capibr/pis';
 import * as pix from '@capibr/pix';
 import * as pixCopiaECola from '@capibr/pix-copia-e-cola';
-import * as placa from '@capibr/placa';
+import * as placa from '@capibr/license-plate';
 import * as renavam from '@capibr/renavam';
 import * as rg from '@capibr/rg';
-import * as telefone from '@capibr/telefone';
+import * as telefone from '@capibr/phone';
 import * as tituloEleitor from '@capibr/titulo-eleitor';
 import { findGenerator, GENERATORS, MAX_QTD } from '../src/generators.js';
 import { cli, cliJson } from './helpers.js';
@@ -164,7 +164,7 @@ describe('gerar, the documents', () => {
 });
 
 describe('gerar, the records', () => {
-    it('generates a person, the same as @capibr/gerador with the same seed', async () => {
+    it('generates a person, the same as @capibr/fake-data with the same seed', async () => {
         const options = {
             uf: 'MT',
             pix: 'email',

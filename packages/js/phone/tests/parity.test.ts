@@ -36,12 +36,12 @@ function findSpec(start: string, file: string): string {
 }
 
 const here = dirname(fileURLToPath(import.meta.url));
-const spec = JSON.parse(readFileSync(findSpec(here, 'telefone.json'), 'utf-8')) as {
+const spec = JSON.parse(readFileSync(findSpec(here, 'phone.json'), 'utf-8')) as {
     document: string;
     cases: SpecCase[];
 };
 
-describe('Parity: spec/telefone.json, same answers in every language', () => {
+describe('Parity: spec/phone.json, same answers in every language', () => {
     it('is the telefone spec', () => {
         expect(spec.document).toBe('telefone');
         expect(spec.cases.length).toBeGreaterThan(0);

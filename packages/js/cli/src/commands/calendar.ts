@@ -1,5 +1,5 @@
-import { addBusinessDays, businessDaysBetween } from '@capibr/dias-uteis';
-import { holidays, type Holiday } from '@capibr/feriados';
+import { addBusinessDays, businessDaysBetween } from '@capibr/business-days';
+import { holidays, type Holiday } from '@capibr/holidays';
 import { flag, integer, isoDate, parse, text, uf, UsageError, type Values } from '../args.js';
 import { help } from '../help.js';
 import type { Io } from '../io.js';

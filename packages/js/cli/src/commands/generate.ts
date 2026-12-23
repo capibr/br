@@ -1,4 +1,4 @@
-import { withSeed } from '@capibr/gerador';
+import { withSeed } from '@capibr/fake-data';
 import { flag, integer, parse, text, UsageError, type OptionName } from '../args.js';
 import { findGenerator, MAX_QTD, type Generated } from '../generators.js';
 import { help } from '../help.js';

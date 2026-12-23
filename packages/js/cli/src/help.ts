@@ -1,4 +1,4 @@
-import { supportedBanks } from '@capibr/conta-bancaria';
+import { supportedBanks } from '@capibr/bank-account';
 import { DOCUMENTS } from './documents.js';
 import { GENERATORS, MAX_QTD } from './generators.js';
 

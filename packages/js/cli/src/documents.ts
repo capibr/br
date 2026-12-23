@@ -1,22 +1,22 @@
 import type { DocumentMeta } from '@capibr/core';
 import * as boleto from '@capibr/boleto';
-import * as cartao from '@capibr/cartao';
+import * as cartao from '@capibr/payment-card';
 import * as cep from '@capibr/cep';
 import * as certidao from '@capibr/certidao';
 import * as chaveNfe from '@capibr/chave-nfe';
 import * as cnh from '@capibr/cnh';
 import * as cnpj from '@capibr/cnpj';
 import * as cns from '@capibr/cns';
-import * as contaBancaria from '@capibr/conta-bancaria';
+import * as contaBancaria from '@capibr/bank-account';
 import * as cpf from '@capibr/cpf';
 import * as ie from '@capibr/ie';
 import * as pis from '@capibr/pis';
 import * as pix from '@capibr/pix';
 import * as pixCopiaECola from '@capibr/pix-copia-e-cola';
-import * as placa from '@capibr/placa';
+import * as placa from '@capibr/license-plate';
 import * as renavam from '@capibr/renavam';
 import * as rg from '@capibr/rg';
-import * as telefone from '@capibr/telefone';
+import * as telefone from '@capibr/phone';
 import * as tituloEleitor from '@capibr/titulo-eleitor';
 import { flag, text, UsageError, type OptionName, type Values } from './args.js';
 

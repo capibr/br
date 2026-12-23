@@ -9,15 +9,15 @@ import {
     generate as contaBancaria,
     supportedBanks,
     validate as validateConta,
-} from '@capibr/conta-bancaria';
+} from '@capibr/bank-account';
 import { generate as cpf } from '@capibr/cpf';
-import { empresa, pessoa, veiculo, type Empresa, type Pessoa, type Veiculo } from '@capibr/gerador';
+import { empresa, pessoa, veiculo, type Empresa, type Pessoa, type Veiculo } from '@capibr/fake-data';
 import { generate as ie, StateEnum } from '@capibr/ie';
 import { generate as pis } from '@capibr/pis';
 import { generate as pix } from '@capibr/pix';
-import { generate as placa } from '@capibr/placa';
+import { generate as placa } from '@capibr/license-plate';
 import { generate as renavam } from '@capibr/renavam';
-import { generate as telefone } from '@capibr/telefone';
+import { generate as telefone } from '@capibr/phone';
 import { generate as tituloEleitor } from '@capibr/titulo-eleitor';
 import { withFaker, type FakerLike } from './bridge.js';
 import type {
@@ -57,7 +57,7 @@ export interface CapibrFaker {
     cnh(): string;
     /** Um RENAVAM válido, 11 dígitos (`@capibr/renavam`). */
     renavam(): string;
-    /** Uma placa válida, Mercosul ou antiga (`@capibr/placa`). */
+    /** Uma placa válida, Mercosul ou antiga (`@capibr/license-plate`). */
     placa(options?: PlacaOptions): string;
     /** Um PIS/PASEP/NIT válido (`@capibr/pis`). */
     pis(options?: FormattedOptions): string;
@@ -67,7 +67,7 @@ export interface CapibrFaker {
     tituloEleitor(): string;
     /** Um CEP válido (`@capibr/cep`). */
     cep(options?: FormattedOptions): string;
-    /** Um número de telefone válido do tipo dado, celular por padrão (`@capibr/telefone`). */
+    /** Um número de telefone válido do tipo dado, celular por padrão (`@capibr/phone`). */
     telefone(options?: TelefoneOptions): string;
     /** A linha digitável de um boleto válido, bancário por padrão (`@capibr/boleto`). */
     boleto(options?: BoletoOptions): string;
@@ -77,18 +77,18 @@ export interface CapibrFaker {
     chaveNfe(options?: ChaveNfeOptions): string;
     /**
      * Uma agência e uma conta válidas, dígitos verificadores incluídos, de `bank` ou de um banco
-     * sorteado entre os que têm regra implementada em `@capibr/conta-bancaria`.
+     * sorteado entre os que têm regra implementada em `@capibr/bank-account`.
      */
     contaBancaria(options?: ContaBancariaOptions): ContaBancariaTeste;
     /**
      * Uma pessoa cujos documentos concordam entre si e com o estado (`pessoa()` de
-     * `@capibr/gerador`). As idades são contadas a partir de `referenceDate`, ou de
+     * `@capibr/fake-data`). As idades são contadas a partir de `referenceDate`, ou de
      * `faker.defaultRefDate()` (dia em UTC) quando ela é omitida.
      */
     pessoa(options?: FakerPessoaOptions): Pessoa;
-    /** Uma empresa cujos documentos concordam entre si e com o estado (`@capibr/gerador`). */
+    /** Uma empresa cujos documentos concordam entre si e com o estado (`@capibr/fake-data`). */
     empresa(options?: FakerEmpresaOptions): Empresa;
-    /** Um veículo: placa, RENAVAM e ano do modelo (`@capibr/gerador`). */
+    /** Um veículo: placa, RENAVAM e ano do modelo (`@capibr/fake-data`). */
     veiculo(options?: FakerVeiculoOptions): Veiculo;
 }
 

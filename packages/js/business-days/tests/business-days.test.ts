@@ -4,7 +4,7 @@ import {
     businessDaysBetween,
     isBusinessDay,
     nextBusinessDay,
-} from '../src/dias-uteis.js';
+} from '../src/business-days.js';
 
 describe('isBusinessDay', () => {
     it('closes weekends and holidays', () => {
