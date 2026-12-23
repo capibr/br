@@ -1,4 +1,4 @@
-# Python tooling output, for every package under packages/python/.
+# Saídas das ferramentas de Python, para todo pacote em packages/python/
 __pycache__/
 *.py[cod]
 *.egg-info/
