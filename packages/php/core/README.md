@@ -28,11 +28,11 @@ Um validador estende `AbstractValidatableDocument` e implementa `doValidate()`, 
 use Capibr\Core\Contracts\AbstractValidatableDocument;
 use Capibr\Core\Contracts\ReasonCode;
 
-final class Placa extends AbstractValidatableDocument
+final class LicensePlate extends AbstractValidatableDocument
 {
     protected function documentName(): string
     {
-        return 'placa';
+        return 'license-plate';
     }
 
     protected function doValidate(): ?ReasonCode
@@ -41,7 +41,7 @@ final class Placa extends AbstractValidatableDocument
     }
 }
 
-(new Placa('ABC-1234'))->validate()->reason; // ReasonCode::WrongLength
+(new LicensePlate('ABC-1234'))->validate()->reason; // ReasonCode::WrongLength
 ```
 
 A classe base cuida das listas de permissão e de bloqueio, de `isValid()`, de
@@ -57,7 +57,7 @@ Tudo no namespace `Capibr\Core`:
 | `Contracts\ValidatableDocument`         | O contrato que a classe base implementa                                                                                          |
 | `Contracts\ReasonCode`                  | Enum dos códigos de motivo: `invalid_format`, `wrong_length`, `bad_check_digit`, `unknown_uf`, `known_invalid`, `denied`         |
 | `Contracts\ValidationResult`            | `valid`, `reason`, `normalized` e `meta`, somente leitura                                                                        |
-| `Contracts\DocumentMeta`                | Os metadados (`uf`, `type`, `brand`, `keyType`, `isMatriz`, `isAlphanumeric`, `pattern`)                                         |
+| `Contracts\DocumentMeta`                | Os metadados (`uf`, `type`, `brand`, `keyType`, `isHeadOffice`, `isAlphanumeric`, `pattern`)                                     |
 | `Exceptions\ValidationException`        | Lançada por `validateOrFail()`, com `document`, `reason` e `normalized`                                                          |
 | `Support\Random`                        | `randomInt()` e `randomDigits()` para os geradores de documentos de teste (usa `random_int()`)                                   |
 

@@ -42,7 +42,7 @@ $result->reason?->value; // 'bad_check_digit'
 $result->normalized;     // '84773274000104'
 
 $meta = Cnpj::validateValue('12.ABC.345/01DE-35')->meta;
-$meta?->isMatriz;        // false
+$meta?->isHeadOffice;    // false
 $meta?->isAlphanumeric;  // true
 ```
 
@@ -95,7 +95,7 @@ que todas deem o mesmo motivo quando a entrada tem acentos: `'é'` conta como 2.
 
 | Campo                  | O que diz                                                          |
 | ---------------------- | ------------------------------------------------------------------ |
-| `meta->isMatriz`       | `true` quando a ordem (posições 9 a 12) é `0001`, isto é, a matriz |
+| `meta->isHeadOffice`   | `true` quando a ordem (posições 9 a 12) é `0001`, isto é, a matriz |
 | `meta->isAlphanumeric` | `true` quando o CNPJ tem alguma letra                              |
 
 `generate()` serve para dados de teste: os números passam na validação, mas são aleatórios e

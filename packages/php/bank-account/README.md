@@ -1,23 +1,24 @@
 <p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
 
-# capibr/conta-bancaria
+# capibr/bank-account
 
 Validação, formatação e geração de agência e conta corrente com dígito verificador para PHP, pelas
 regras que os próprios bancos publicam: Banco do Brasil (001), Santander (033), Bradesco (237) e
 Itaú (341). Um banco fora dessa lista nunca é dado como válido: a validação responde
 `unsupported_bank`. A mesma API existe em TypeScript
-([`@capibr/conta-bancaria`](https://github.com/capibr/br/tree/main/packages/js/conta-bancaria)), em
+([`@capibr/bank-account`](https://github.com/capibr/br/tree/main/packages/js/bank-account)), em
 Python
-([`capibr-conta-bancaria`](https://github.com/capibr/br/tree/main/packages/python/conta-bancaria)) e
+([`capibr-bank-account`](https://github.com/capibr/br/tree/main/packages/python/bank-account)) e
 em Java
-([`capibr-conta-bancaria`](https://github.com/capibr/br/tree/main/packages/java/conta-bancaria)).
+([`capibr-bank-account`](https://github.com/capibr/br/tree/main/packages/java/bank-account)).
 
-**Documentação completa: [capibr.github.io/bibliotecas/conta-bancaria](https://capibr.github.io/bibliotecas/conta-bancaria)**
+**Documentação completa:
+[capibr.github.io/bibliotecas/bank-account](https://capibr.github.io/bibliotecas/bank-account)**
 
 ## Instalação
 
 ```sh
-composer require capibr/conta-bancaria
+composer require capibr/bank-account
 ```
 
 PHP 8.3 ou mais recente. Sem dependências além de [`capibr/core`](../core).
@@ -25,37 +26,37 @@ PHP 8.3 ou mais recente. Sem dependências além de [`capibr/core`](../core).
 ## Uso
 
 ```php
-use Capibr\ContaBancaria\ContaBancaria;
+use Capibr\BankAccount\BankAccount;
 
-ContaBancaria::isValid('001', '1234-3', '12345678-9'); // true
-ContaBancaria::isValid(341, '0057', '72192-0');        // true, o Itaú calcula o dígito sobre agência e conta
-ContaBancaria::isValid('237', '9999-6', '0000006-P');  // true, no Bradesco o resto 1 vale 0 ou P
+BankAccount::isValid('001', '1234-3', '12345678-9'); // true
+BankAccount::isValid(341, '0057', '72192-0');        // true, o Itaú calcula o dígito sobre agência e conta
+BankAccount::isValid('237', '9999-6', '0000006-P');  // true, no Bradesco o resto 1 vale 0 ou P
 
-$result = ContaBancaria::validate('033', '2001', '01038237-8');
+$result = BankAccount::validate('033', '2001', '01038237-8');
 $result->valid;  // false
 $result->reason; // 'bad_check_digit'
-$result->field;  // 'conta'
+$result->field;  // 'account'
 
-ContaBancaria::validate('104', '1234', '00100005123-0')->reason; // 'unsupported_bank'
+BankAccount::validate('104', '1234', '00100005123-0')->reason; // 'unsupported_bank'
 
-$formatted = ContaBancaria::format('001', '1234-3', '12345-5');
-$formatted->agencia; // '1234-3'
-$formatted->conta;   // '00012345-5'
+$formatted = BankAccount::format('001', '1234-3', '12345-5');
+$formatted->branch;  // '1234-3'
+$formatted->account; // '00012345-5'
 
-ContaBancaria::generate('341'); // AgenciaConta('4821', '193077'), aleatório
+BankAccount::generate('341'); // BranchAndAccount('4821', '193077'), aleatório
 ```
 
 ## API
 
-| Método                                        | Devolve               | O que faz                                                                       |
-| --------------------------------------------- | --------------------- | ------------------------------------------------------------------------------- |
-| `ContaBancaria::validate($bank, $ag, $conta)` | `ContaBancariaResult` | `valid`, `reason`, `field`, `bank`, `agencia`, `conta`                          |
-| `ContaBancaria::isValid($bank, $ag, $conta)`  | `bool`                | `true` quando agência e conta são válidas, dígitos incluídos                    |
-| `ContaBancaria::format($bank, $ag, $conta)`   | `AgenciaConta`        | `agencia` e `conta` no leiaute do banco, com zeros à esquerda e hífen no dígito |
-| `ContaBancaria::strip($value)`                | `string`              | Tira espaços, pontos e hífens e põe as letras em maiúscula                      |
-| `ContaBancaria::generate($bank, $formatted)`  | `AgenciaConta`        | Agência e conta válidas, para testes                                            |
-| `ContaBancaria::supportedBanks()`             | `list<string>`        | `['001', '033', '237', '341']`                                                  |
-| `ContaBancaria::isSupported($bank)`           | `bool`                | `true` para um banco da lista acima                                             |
+| Método                                            | Devolve             | O que faz                                                                        |
+| ------------------------------------------------- | ------------------- | -------------------------------------------------------------------------------- |
+| `BankAccount::validate($bank, $branch, $account)` | `BankAccountResult` | `valid`, `reason`, `field`, `bank`, `branch`, `account`                          |
+| `BankAccount::isValid($bank, $branch, $account)`  | `bool`              | `true` quando agência e conta são válidas, dígitos incluídos                     |
+| `BankAccount::format($bank, $branch, $account)`   | `BranchAndAccount`  | `branch` e `account` no leiaute do banco, com zeros à esquerda e hífen no dígito |
+| `BankAccount::strip($value)`                      | `string`            | Tira espaços, pontos e hífens e põe as letras em maiúscula                       |
+| `BankAccount::generate($bank, $formatted)`        | `BranchAndAccount`  | Agência e conta válidas, para testes                                             |
+| `BankAccount::supportedBanks()`                   | `list<string>`      | `['001', '033', '237', '341']`                                                   |
+| `BankAccount::isSupported($bank)`                 | `bool`              | `true` para um banco da lista acima                                              |
 
 `$bank` é o código COMPE, como inteiro (`1`) ou texto (`'001'`). `generate()` lança
 `InvalidArgumentException` para um banco fora da lista.
@@ -66,7 +67,7 @@ vai com o dígito verificador e pode vir sem os zeros à esquerda.
 Motivos (`reason`), na ordem em que são verificados: `unsupported_bank` (o banco não está na
 lista ou o código não tem a forma de um), depois a agência e a conta, cada uma com
 `invalid_format` (caractere que não cabe), `wrong_length` (quantidade de dígitos errada) e
-`bad_check_digit`. `field` diz a qual entrada o motivo se refere: `bank`, `agencia` ou `conta`.
+`bad_check_digit`. `field` diz a qual entrada o motivo se refere: `bank`, `branch` ou `account`.
 
 | Banco               | Agência        | Conta                    | Letra no dígito |
 | ------------------- | -------------- | ------------------------ | --------------- |

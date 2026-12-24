@@ -106,7 +106,7 @@ retorno de carro, NUL e tab vertical.
 | `merchantCity`         | sim         | A cidade do recebedor, de 1 a 15 caracteres                               |
 | `amountInCents`        | não         | O valor em centavos (inteiro positivo); sem ele, quem paga digita o valor |
 | `txid`                 | não         | O identificador da transação: letras e dígitos, até 25; `***` por padrão  |
-| `infoAdicional`        | não         | Um texto livre para quem paga (`26-02`)                                   |
+| `additionalInfo`       | não         | Um texto livre para quem paga (`26-02`)                                   |
 | `postalCode`           | não         | O CEP do recebedor (`61`)                                                 |
 | `merchantCategoryCode` | não         | O MCC, 4 dígitos; `0000` por padrão                                       |
 | `unique`               | não         | `true` escreve o campo `01` como `12`: o código paga uma vez só           |
@@ -129,7 +129,7 @@ Motivos de rejeição, na ordem em que são verificados (as listas vêm antes):
 | `keyType` | O tipo da chave (`cpf`, `cnpj`, `email`, `phone` ou `evp`), ou `null` sem chave |
 
 `parseValue()` devolve um `PixCopiaEColaInfo` com `type`, `pointOfInitiationMethod` (`01`), `key` e
-`keyType` (`26-01`), `url` (`26-25`), `infoAdicional` (`26-02`), `fss` (`26-03`),
+`keyType` (`26-01`), `url` (`26-25`), `additionalInfo` (`26-02`), `fss` (`26-03`),
 `merchantCategoryCode` (`52`), `transactionCurrency` (`53`), `amount` (`54`, como escrito no
 código), `countryCode` (`58`), `merchantName` (`59`), `merchantCity` (`60`), `postalCode` (`61`),
 `txid` (`62-05`, `null` quando falta ou é `***`) e `crc` (`63`). Um campo ausente vem `null`.
@@ -151,7 +151,7 @@ caracteres) e o valor. Templates como o 26 e o 62 trazem outros campos dentro do
   são aceitos desde que tenham a estrutura de campos.
 - Tamanhos: `00`, `01`, `52`, `53`, `58` e `63` têm tamanho fixo (2, 2, 4, 3, 2 e 4); `54` vai até
   13 caracteres, `59` (nome) até 25, `60` (cidade) até 15, o `fss` (`26-03`) tem 8 dígitos e o
-  txid (`62-05`) vai até 25. Os limites da chave (77), do `infoAdicional` (72) e da URL (77) já
+  txid (`62-05`) vai até 25. Os limites da chave (77), do `additionalInfo` (72) e da URL (77) já
   decorrem do template de 99 caracteres com o GUI.
 - Valores: `01` é `11` ou `12`; `52` tem 4 dígitos; `53` é `986` (real); `54` tem só dígitos e no
   máximo um ponto decimal e não é zero; `58` é `BR`; o CRC tem 4 dígitos hexadecimais; o txid é
@@ -168,7 +168,7 @@ de um código dinâmico nem consulta a chave no DICT.
 
 - Banco Central do Brasil, [Manual de Padrões para Iniciação do Pix](https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/II_ManualdePadroesparaIniciacaodoPix.pdf)
   (versão 2.11.0): o campo do Pix (`br.gov.bcb.pix`, GUI sem diferença entre maiúsculas e
-  minúsculas, faixa `26` a `51`), chave, `infoAdicional`, `fss`, URL sem protocolo, txid de até 25
+  minúsculas, faixa `26` a `51`), chave, `additionalInfo`, `fss`, URL sem protocolo, txid de até 25
   letras e dígitos ou `***`, o CRC com `6304` incluído e os exemplos de BR Code estático e
   dinâmico usados nos testes.
 - Banco Central do Brasil, [Manual BR Code, versão 2.0.1](https://www.bcb.gov.br/content/estabilidadefinanceira/spb_docs/ManualBRCode.pdf):

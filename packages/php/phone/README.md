@@ -1,21 +1,22 @@
 <p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
 
-# capibr/telefone
+# capibr/phone
 
 Validação, formatação e geração de números de telefone do Brasil para PHP, pelas regras de numeração
 da Anatel: fixo, celular, satélite, os números não geográficos (0300, 0303, 0500, 0800 e 0900) e os
 códigos de serviços de utilidade pública e de emergência (190, 192, 193 e outros). Funciona offline.
 A mesma API existe em TypeScript
-([`@capibr/telefone`](https://github.com/capibr/br/tree/main/packages/js/telefone)), em Python
-([`capibr-telefone`](https://github.com/capibr/br/tree/main/packages/python/telefone)) e em Java
-([`capibr-telefone`](https://github.com/capibr/br/tree/main/packages/java/telefone)).
+([`@capibr/phone`](https://github.com/capibr/br/tree/main/packages/js/phone)), em Python
+([`capibr-phone`](https://github.com/capibr/br/tree/main/packages/python/phone)) e em Java
+([`capibr-phone`](https://github.com/capibr/br/tree/main/packages/java/phone)).
 
-**Documentação completa: [capibr.github.io/bibliotecas/telefone](https://capibr.github.io/bibliotecas/telefone)**
+**Documentação completa:
+[capibr.github.io/bibliotecas/phone](https://capibr.github.io/bibliotecas/phone)**
 
 ## Instalação
 
 ```sh
-composer require capibr/telefone
+composer require capibr/phone
 ```
 
 PHP 8.3 ou mais recente. Depende de [`capibr/core`](../core) e de [`capibr/ddd`](../ddd), que
@@ -26,39 +27,39 @@ traz a tabela de códigos DDD.
 Atalhos estáticos, os mesmos helpers do pacote TypeScript com o sufixo `Value`:
 
 ```php
-use Capibr\Telefone\Telefone;
+use Capibr\Phone\Phone;
 
-Telefone::isValidValue('(11) 98765-4321');    // true
-Telefone::isValidValue('0 21 11 98765-4321'); // true, com o código da prestadora (CSP)
-Telefone::isValidValue('(11) 18765-4321');    // false
+Phone::isValidValue('(11) 98765-4321');    // true
+Phone::isValidValue('0 21 11 98765-4321'); // true, com o código da prestadora (CSP)
+Phone::isValidValue('(11) 18765-4321');    // false
 
-Telefone::stripValue('+55 (11) 98765-4321'); // '11987654321'
-Telefone::formatValue('11987654321');        // '(11) 98765-4321'
-Telefone::formatValue('08001234567');        // '0800 123 4567'
-Telefone::formatE164Value('(11) 98765-4321'); // '+5511987654321'
+Phone::stripValue('+55 (11) 98765-4321'); // '11987654321'
+Phone::formatValue('11987654321');        // '(11) 98765-4321'
+Phone::formatValue('08001234567');        // '0800 123 4567'
+Phone::formatE164Value('(11) 98765-4321'); // '+5511987654321'
 
-$info = Telefone::infoValue('(61) 3333-4444');
+$info = Phone::infoValue('(61) 3333-4444');
 $info?->type; // 'landline'
 $info?->ddd;  // '61'
 $info?->uf;   // 'DF'
 
-Telefone::validateValue('(20) 98765-4321')->reason?->value; // 'unknown_uf'
+Phone::validateValue('(20) 98765-4321')->reason?->value; // 'unknown_uf'
 
-Telefone::generate();                         // um celular válido, de DDD sorteado
-Telefone::generate('landline', '11');         // um fixo do DDD 11
-Telefone::generate('toll_free', null, true);  // um 0800, com máscara
+Phone::generate();                        // um celular válido, de DDD sorteado
+Phone::generate('landline', '11');        // um fixo do DDD 11
+Phone::generate('toll_free', null, true); // um 0800, com máscara
 ```
 
 Com o objeto você tem listas de permissão e de bloqueio e a versão que lança exceção:
 
 ```php
 use Capibr\Core\Exceptions\ValidationException;
-use Capibr\Telefone\Telefone;
+use Capibr\Phone\Phone;
 
-(new Telefone('+55 11 98765-4321'))->denyList(['11987654321'])->validate()->reason; // ReasonCode::Denied
+(new Phone('+55 11 98765-4321'))->denyList(['11987654321'])->validate()->reason; // ReasonCode::Denied
 
 try {
-    (new Telefone('(20) 98765-4321'))->validateOrFail();
+    (new Phone('(20) 98765-4321'))->validateOrFail();
 } catch (ValidationException $e) {
     $e->reason; // ReasonCode::UnknownUf
 }
@@ -68,18 +69,18 @@ As listas comparam na forma nacional, sem separadores, sem `+55` e sem o `0` do 
 
 ## API
 
-| Método                                        | Devolve            | O que faz                                                                                           |
-| --------------------------------------------- | ------------------ | --------------------------------------------------------------------------------------------------- |
-| `Telefone::isValidValue($v)`                  | `bool`             | `true` quando é um número válido                                                                    |
-| `Telefone::validateValue($v)`                 | `ValidationResult` | `valid`, `reason`, `normalized` e `meta` (com `type` e `uf`)                                        |
-| `Telefone::infoValue($v)`                     | `?TelefoneInfo`    | `type`, `ddd` e `uf` de um número válido                                                            |
-| `Telefone::formatValue($v)`                   | `string`           | Forma nacional; o que não cabe na máscara volta sem separadores                                     |
-| `Telefone::formatE164Value($v)`               | `string`           | `+55` e o número, para os que têm DDD; os outros voltam sem separadores                             |
-| `Telefone::stripValue($v)`                    | `string`           | Forma nacional sem separadores                                                                      |
-| `Telefone::generate($type, $ddd, $formatted)` | `string`           | Um número válido do tipo pedido (padrão `'mobile'`), para dados de teste                            |
-| `new Telefone($v)`                            | `Telefone`         | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()`, `info()` e `formatE164()` |
+| Método                                     | Devolve            | O que faz                                                                                           |
+| ------------------------------------------ | ------------------ | --------------------------------------------------------------------------------------------------- |
+| `Phone::isValidValue($v)`                  | `bool`             | `true` quando é um número válido                                                                    |
+| `Phone::validateValue($v)`                 | `ValidationResult` | `valid`, `reason`, `normalized` e `meta` (com `type` e `uf`)                                        |
+| `Phone::infoValue($v)`                     | `?PhoneInfo`       | `type`, `ddd` e `uf` de um número válido                                                            |
+| `Phone::formatValue($v)`                   | `string`           | Forma nacional; o que não cabe na máscara volta sem separadores                                     |
+| `Phone::formatE164Value($v)`               | `string`           | `+55` e o número, para os que têm DDD; os outros voltam sem separadores                             |
+| `Phone::stripValue($v)`                    | `string`           | Forma nacional sem separadores                                                                      |
+| `Phone::generate($type, $ddd, $formatted)` | `string`           | Um número válido do tipo pedido (padrão `'mobile'`), para dados de teste                            |
+| `new Phone($v)`                            | `Phone`            | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()`, `info()` e `formatE164()` |
 
-Os tipos estão em `Telefone::TYPES`. `generate()` lança `ValidationException` (motivo
+Os tipos estão em `Phone::TYPES`. `generate()` lança `ValidationException` (motivo
 `unknown_uf`) para um DDD que não está em vigor e `InvalidArgumentException` para um tipo
 desconhecido. O DDD é ignorado nos tipos sem DDD. Os números gerados são aleatórios e podem
 coincidir com o de uma pessoa real.
@@ -125,7 +126,7 @@ Motivos de rejeição, na ordem em que são verificados (as listas vêm antes):
 - Anatel, [Serviços de Utilidade Pública e de Emergência](https://www.gov.br/anatel/pt-br/regulado/numeracao/codigos-nacionais/servicos-de-utilidade-publica-e-de-emergencia)
   (página atualizada em 22/06/2023): a lista de códigos de emergência e de utilidade pública,
   com as extensões dos códigos 103, 105 e 106. A lista está em
-  `scripts/codigos-utilidade-publica.json` e `scripts/generate.php` gera `src/ShortCodes.php`.
+  `scripts/public-utility-codes.json` e `scripts/generate.php` gera `src/ShortCodes.php`.
 - Os DDDs vêm de [`capibr/ddd`](../ddd), que cita as próprias fontes.
 
 ## Licença

@@ -1,19 +1,23 @@
 <p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
 
-# capibr/extenso
+# capibr/number-to-words
 
 Números, valores em reais e ordinais por extenso em português do Brasil, para PHP: cardinais até 999
 quatrilhões, com as regras do "e", o feminino e o "de reais" dos milhões. A mesma API existe em
-TypeScript ([`@capibr/extenso`](https://github.com/capibr/br/tree/main/packages/js/extenso)), em
-Python ([`capibr-extenso`](https://github.com/capibr/br/tree/main/packages/python/extenso)) e em
-Java ([`capibr-extenso`](https://github.com/capibr/br/tree/main/packages/java/extenso)).
+TypeScript
+([`@capibr/number-to-words`](https://github.com/capibr/br/tree/main/packages/js/number-to-words)),
+em Python
+([`capibr-number-to-words`](https://github.com/capibr/br/tree/main/packages/python/number-to-words))
+e em Java
+([`capibr-number-to-words`](https://github.com/capibr/br/tree/main/packages/java/number-to-words)).
 
-**Documentação completa: [capibr.github.io/bibliotecas/extenso](https://capibr.github.io/bibliotecas/extenso)**
+**Documentação completa:
+[capibr.github.io/bibliotecas/number-to-words](https://capibr.github.io/bibliotecas/number-to-words)**
 
 ## Instalação
 
 ```sh
-composer require capibr/extenso
+composer require capibr/number-to-words
 ```
 
 PHP 8.3 ou mais recente. Sem dependências.
@@ -21,35 +25,35 @@ PHP 8.3 ou mais recente. Sem dependências.
 ## Uso
 
 ```php
-use Capibr\Extenso\Extenso;
+use Capibr\NumberToWords\NumberToWords;
 
-Extenso::numero(1200);                      // 'mil e duzentos'
-Extenso::numero(1409);                      // 'mil quatrocentos e nove'
-Extenso::numero(2000000);                   // 'dois milhões'
-Extenso::numero(200000, feminino: true);    // 'duzentas mil'
-Extenso::numero(14, quatorze: true);        // 'quatorze'
-Extenso::numero(-5);                        // 'menos cinco'
-Extenso::numero('999999999999999999');      // 'novecentos e noventa e nove quatrilhões ...'
+NumberToWords::cardinal(1200);                        // 'mil e duzentos'
+NumberToWords::cardinal(1409);                        // 'mil quatrocentos e nove'
+NumberToWords::cardinal(2000000);                     // 'dois milhões'
+NumberToWords::cardinal(200000, feminine: true);      // 'duzentas mil'
+NumberToWords::cardinal(14, alternateFourteen: true); // 'quatorze'
+NumberToWords::cardinal(-5);                          // 'menos cinco'
+NumberToWords::cardinal('999999999999999999');        // 'novecentos e noventa e nove quatrilhões ...'
 
-Extenso::moeda(150);                        // 'um real e cinquenta centavos' (int: centavos)
-Extenso::moeda('1000000');                  // 'um milhão de reais' (texto: reais)
-Extenso::moeda('1458,46');                  // 'mil quatrocentos e cinquenta e oito reais e quarenta e seis centavos'
+NumberToWords::currency(150);                         // 'um real e cinquenta centavos' (int: centavos)
+NumberToWords::currency('1000000');                   // 'um milhão de reais' (texto: reais)
+NumberToWords::currency('1458,46');                   // 'mil quatrocentos e cinquenta e oito reais e quarenta e seis centavos'
 
-Extenso::ordinal(21);                       // 'vigésimo primeiro'
-Extenso::ordinal(21, feminino: true);       // 'vigésima primeira'
+NumberToWords::ordinal(21);                           // 'vigésimo primeiro'
+NumberToWords::ordinal(21, feminine: true);           // 'vigésima primeira'
 ```
 
 ## API
 
-| Método                                          | Devolve  | O que faz                                                      |
-| ----------------------------------------------- | -------- | -------------------------------------------------------------- |
-| `Extenso::numero($value, $feminino, $quatorze)` | `string` | Um inteiro por extenso, de zero a 999 quatrilhões (18 dígitos) |
-| `Extenso::moeda($value, $quatorze)`             | `string` | Um valor em reais por extenso                                  |
-| `Extenso::ordinal($value, $feminino)`           | `string` | Um ordinal por extenso, de 1 a 1.999                           |
+| Método                                                           | Devolve  | O que faz                                                      |
+| ---------------------------------------------------------------- | -------- | -------------------------------------------------------------- |
+| `NumberToWords::cardinal($value, $feminine, $alternateFourteen)` | `string` | Um inteiro por extenso, de zero a 999 quatrilhões (18 dígitos) |
+| `NumberToWords::currency($value, $alternateFourteen)`            | `string` | Um valor em reais por extenso                                  |
+| `NumberToWords::ordinal($value, $feminine)`                      | `string` | Um ordinal por extenso, de 1 a 1.999                           |
 
 `$value` aceita `int` ou um texto só com dígitos ASCII e um sinal de menos opcional (`'-0012'`). Em
-`moeda()`, um `int` é um valor em **centavos**, para fugir dos erros de ponto flutuante
-(`moeda(150)` é R$ 1,50); um texto é um valor em **reais** com até duas casas decimais depois de
+`currency()`, um `int` é um valor em **centavos**, para fugir dos erros de ponto flutuante
+(`currency(150)` é R$ 1,50); um texto é um valor em **reais** com até duas casas decimais depois de
 ponto ou vírgula (`'1.50'`, `'1,5'`), sem separador de milhar. Valores acima do `int` do PHP vão
 como texto. Valor fora do formato ou do intervalo lança `InvalidArgumentException`.
 
@@ -62,10 +66,10 @@ como texto. Valor fora do formato ou do intervalo lança `InvalidArgumentExcepti
 - **Mil** sem "um": `mil`, `mil e um`. Milhão, bilhão, trilhão e quatrilhão são substantivos:
   `um milhão`, `dois milhões`, e na moeda `um milhão de reais` quando o valor fecha em milhões
   (mas `um milhão e quinhentos mil reais`).
-- **Feminino** (`feminino`): `uma`, `duas` e as centenas (`duzentas`) nas unidades e no milhar,
+- **Feminino** (`feminine`): `uma`, `duas` e as centenas (`duzentas`) nas unidades e no milhar,
   porque mil concorda com o substantivo (`duzentas mil pessoas`); milhão e os maiores são
   masculinos (`dois milhões de pessoas`).
-- **14**: `catorze` por padrão; com `quatorze`, `quatorze`. As duas formas estão corretas.
+- **14**: `catorze` por padrão; com `alternateFourteen`, `quatorze`. As duas formas estão corretas.
 - **Moeda**: `um real`, `dois reais`, `um centavo`, `um real e cinquenta centavos`; zero é
   `zero reais`.
 - **Ordinais** de 1 a 1.999, sem hífen: `décimo primeiro`, `tricentésimo vigésimo quarto`,

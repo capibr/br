@@ -1,21 +1,23 @@
 <p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
 
-# capibr/cartao
+# capibr/payment-card
 
 Validação, formatação e geração de número de cartão de pagamento para PHP. Funciona offline: confere
 o tamanho (8 a 19 dígitos, como na ISO/IEC 7812) e o dígito verificador pelo algoritmo de Luhn, e
 tenta identificar a bandeira pelo BIN (Visa, Mastercard, American Express, Elo e Hipercard). Não diz
 se o cartão existe, está ativo ou tem limite. A mesma API existe em TypeScript
-([`@capibr/cartao`](https://github.com/capibr/br/tree/main/packages/js/cartao)), em Python
-([`capibr-cartao`](https://github.com/capibr/br/tree/main/packages/python/cartao)) e em Java
-([`capibr-cartao`](https://github.com/capibr/br/tree/main/packages/java/cartao)).
+([`@capibr/payment-card`](https://github.com/capibr/br/tree/main/packages/js/payment-card)), em
+Python
+([`capibr-payment-card`](https://github.com/capibr/br/tree/main/packages/python/payment-card)) e em
+Java ([`capibr-payment-card`](https://github.com/capibr/br/tree/main/packages/java/payment-card)).
 
-**Documentação completa: [capibr.github.io/bibliotecas/cartao](https://capibr.github.io/bibliotecas/cartao)**
+**Documentação completa:
+[capibr.github.io/bibliotecas/payment-card](https://capibr.github.io/bibliotecas/payment-card)**
 
 ## Instalação
 
 ```sh
-composer require capibr/cartao
+composer require capibr/payment-card
 ```
 
 PHP 8.3 ou mais recente. Sem dependências além de [`capibr/core`](../core).
@@ -25,34 +27,34 @@ PHP 8.3 ou mais recente. Sem dependências além de [`capibr/core`](../core).
 Atalhos estáticos, os mesmos helpers do pacote TypeScript com o sufixo `Value`:
 
 ```php
-use Capibr\Cartao\Cartao;
+use Capibr\PaymentCard\PaymentCard;
 
-Cartao::isValidValue('4111 1111 1111 1111'); // true
-Cartao::isValidValue('4111 1111 1111 1112'); // false
-Cartao::formatValue('4111111111111111');     // '4111 1111 1111 1111'
-Cartao::formatValue('378282246310005');      // '3782 822463 10005' (Amex)
-Cartao::stripValue('4111-1111-1111-1111');   // '4111111111111111'
-Cartao::generate();                          // um número Visa de teste, sem espaços
-Cartao::generate('elo');                     // um número Elo de teste
-Cartao::generate('amex', true);              // um número Amex de teste, agrupado
+PaymentCard::isValidValue('4111 1111 1111 1111'); // true
+PaymentCard::isValidValue('4111 1111 1111 1112'); // false
+PaymentCard::formatValue('4111111111111111');     // '4111 1111 1111 1111'
+PaymentCard::formatValue('378282246310005');      // '3782 822463 10005' (Amex)
+PaymentCard::stripValue('4111-1111-1111-1111');   // '4111111111111111'
+PaymentCard::generate();                          // um número Visa de teste, sem espaços
+PaymentCard::generate('elo');                     // um número Elo de teste
+PaymentCard::generate('amex', true);              // um número Amex de teste, agrupado
 
-$result = Cartao::validateValue('4111111111111112');
+$result = PaymentCard::validateValue('4111111111111112');
 $result->valid;          // false
 $result->reason?->value; // 'bad_check_digit'
 
-Cartao::validateValue('6362970000457013')->meta?->brand; // 'elo'
+PaymentCard::validateValue('6362970000457013')->meta?->brand; // 'elo'
 ```
 
 Com o objeto você tem listas de permissão e de bloqueio e a versão que lança exceção:
 
 ```php
-use Capibr\Cartao\Cartao;
+use Capibr\PaymentCard\PaymentCard;
 use Capibr\Core\Exceptions\ValidationException;
 
-(new Cartao('4111111111111111'))->denyList(['4111 1111 1111 1111'])->validate()->reason; // ReasonCode::Denied
+(new PaymentCard('4111111111111111'))->denyList(['4111 1111 1111 1111'])->validate()->reason; // ReasonCode::Denied
 
 try {
-    (new Cartao('0000 0000 0000 0000'))->validateOrFail();
+    (new PaymentCard('0000 0000 0000 0000'))->validateOrFail();
 } catch (ValidationException $e) {
     $e->reason; // ReasonCode::KnownInvalid
 }
@@ -63,14 +65,14 @@ verificador, e um valor aceito por ela não traz `meta`.
 
 ## API
 
-| PHP                                             | TypeScript                   | O que faz                                                                            |
-| ----------------------------------------------- | ---------------------------- | ------------------------------------------------------------------------------------ |
-| `Cartao::isValidValue($v)`                      | `isValid(v)`                 | `true` quando tem de 8 a 19 dígitos e passa no Luhn, com ou sem separadores          |
-| `Cartao::validateValue($v)`                     | `validate(v)`                | `ValidationResult` com `valid`, `reason`, `normalized` e `meta`                      |
-| `Cartao::formatValue($v)`                       | `format(v)`                  | Agrupa os dígitos como no cartão; o que não tem de 12 a 19 dígitos volta sem espaços |
-| `Cartao::stripValue($v)`                        | `strip(v)`                   | Tira tudo o que não é dígito                                                         |
-| `Cartao::generate($brand = 'visa', $f = false)` | `generate(brand, formatted)` | Um número de teste da bandeira pedida                                                |
-| `new Cartao($v)`                                | `new Cartao(v)`              | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()`   |
+| PHP                                                  | TypeScript                   | O que faz                                                                            |
+| ---------------------------------------------------- | ---------------------------- | ------------------------------------------------------------------------------------ |
+| `PaymentCard::isValidValue($v)`                      | `isValid(v)`                 | `true` quando tem de 8 a 19 dígitos e passa no Luhn, com ou sem separadores          |
+| `PaymentCard::validateValue($v)`                     | `validate(v)`                | `ValidationResult` com `valid`, `reason`, `normalized` e `meta`                      |
+| `PaymentCard::formatValue($v)`                       | `format(v)`                  | Agrupa os dígitos como no cartão; o que não tem de 12 a 19 dígitos volta sem espaços |
+| `PaymentCard::stripValue($v)`                        | `strip(v)`                   | Tira tudo o que não é dígito                                                         |
+| `PaymentCard::generate($brand = 'visa', $f = false)` | `generate(brand, formatted)` | Um número de teste da bandeira pedida                                                |
+| `new PaymentCard($v)`                                | `new PaymentCard(v)`         | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()`   |
 
 ## Bandeira
 
@@ -106,9 +108,9 @@ listas vêm antes do cálculo):
 | `known_invalid`   | Todos os dígitos são iguais (`0000 0000 0000 0000`, por exemplo) |
 | `bad_check_digit` | O número não passa no algoritmo de Luhn                          |
 
-`Cartao::generate($brand = 'visa', $formatted = false)` gera números de teste da bandeira pedida
-(`visa`, `mastercard`, `amex`, `elo` ou `hipercard`), que passam no Luhn e são reconhecidos como
-dessa bandeira, mas não são cartões reais. Uma bandeira desconhecida lança
+`PaymentCard::generate($brand = 'visa', $formatted = false)` gera números de teste da bandeira
+pedida (`visa`, `mastercard`, `amex`, `elo` ou `hipercard`), que passam no Luhn e são reconhecidos
+como dessa bandeira, mas não são cartões reais. Uma bandeira desconhecida lança
 `InvalidArgumentException`.
 
 ## Licença

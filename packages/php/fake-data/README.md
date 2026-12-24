@@ -1,16 +1,17 @@
 <p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
 
-# capibr/gerador
+# capibr/fake-data
 
 Gerador de dados de teste coerentes do Brasil para PHP: pessoa, empresa, veículo e cartão, com
 documentos que passam na validação dos próprios pacotes Capibr e que combinam entre si (o título de
 eleitor, o CEP, o DDD e a Inscrição Estadual são da mesma UF). Com uma semente, a mesma chamada
 devolve os mesmos dados em todas as linguagens. Funciona offline. A mesma API existe em TypeScript
-([`@capibr/gerador`](https://github.com/capibr/br/tree/main/packages/js/gerador)), em Python
-([`capibr-gerador`](https://github.com/capibr/br/tree/main/packages/python/gerador)) e em Java
-([`capibr-gerador`](https://github.com/capibr/br/tree/main/packages/java/gerador)).
+([`@capibr/fake-data`](https://github.com/capibr/br/tree/main/packages/js/fake-data)), em Python
+([`capibr-fake-data`](https://github.com/capibr/br/tree/main/packages/python/fake-data)) e em Java
+([`capibr-fake-data`](https://github.com/capibr/br/tree/main/packages/java/fake-data)).
 
-**Documentação completa: [capibr.github.io/bibliotecas/gerador](https://capibr.github.io/bibliotecas/gerador)**
+**Documentação completa:
+[capibr.github.io/bibliotecas/fake-data](https://capibr.github.io/bibliotecas/fake-data)**
 
 > Os dados são fictícios e servem só para testes, exemplos e desenvolvimento. Um número gerado
 > pode coincidir com o de uma pessoa ou empresa real: não use os dados para se passar por
@@ -19,22 +20,22 @@ devolve os mesmos dados em todas as linguagens. Funciona offline. A mesma API ex
 ## Instalação
 
 ```sh
-composer require capibr/gerador
+composer require capibr/fake-data
 ```
 
 PHP 8.3 ou mais recente. Depende de [`capibr/core`](../core) e dos pacotes dos documentos que
 gera (`cpf`, `cnpj`, `ie`, `rg`, `cnh`, `titulo-eleitor`, `pis`, `cns`, `cep`, `ddd`,
-`telefone`, `pix`, `placa`, `renavam` e `cartao`).
+`phone`, `pix`, `license-plate`, `renavam` e `payment-card`).
 
 ## Uso
 
-Os geradores são métodos estáticos de `Gerador`, com as opções como argumentos nomeados. Cada
+Os geradores são métodos estáticos de `FakeData`, com as opções como argumentos nomeados. Cada
 um devolve um objeto somente leitura com propriedades públicas e um `toArray()`.
 
 ```php
-use Capibr\Gerador\Gerador;
+use Capibr\FakeData\FakeData;
 
-$person = Gerador::pessoa(uf: 'MT', pix: 'email', seed: 42, formatted: true, referenceDate: '2026-12-23');
+$person = FakeData::person(uf: 'MT', pix: 'email', seed: 42, formatted: true, referenceDate: '2026-12-23');
 $person->name;          // 'Rodrigo Teixeira Marques'
 $person->birthDate;     // '1997-07-04'
 $person->age;           // 29
@@ -46,11 +47,11 @@ $person->email;         // 'rodrigo.marques40@example.com'
 $person->pix?->key;     // 'rodrigo.marques40@example.com'
 $person->toArray();     // os mesmos campos, na ordem do objeto TypeScript
 
-Gerador::empresa(uf: 'SP', seed: 42, formatted: true, referenceDate: '2026-12-23')->cnpj; // '61.526.842/8731-70'
-Gerador::empresa(uf: 'SP', alphanumeric: true)->cnpj;   // um CNPJ alfanumérico
-Gerador::veiculo(seed: 42, referenceDate: '2026-12-23')->placa; // 'PLW6E52'
-Gerador::veiculo(oldPlate: true, formatted: true)->placa;       // placa no padrão antigo, como 'PLW-6152'
-Gerador::cartao(brand: 'mastercard', seed: 42, formatted: true, referenceDate: '2026-12-23')->number;
+FakeData::company(uf: 'SP', seed: 42, formatted: true, referenceDate: '2026-12-23')->cnpj; // '61.526.842/8731-70'
+FakeData::company(uf: 'SP', alphanumeric: true)->cnpj;   // um CNPJ alfanumérico
+FakeData::vehicle(seed: 42, referenceDate: '2026-12-23')->licensePlate; // 'PLW6E52'
+FakeData::vehicle(oldPlate: true, formatted: true)->licensePlate;       // placa no padrão antigo, como 'PLW-6152'
+FakeData::paymentCard(brand: 'mastercard', seed: 42, formatted: true, referenceDate: '2026-12-23')->number;
 // '5348 6152 6842 8732'
 ```
 
@@ -63,18 +64,18 @@ Com `seed`, o resultado não muda entre execuções nem entre linguagens: a mesm
 mesmas opções devolve os mesmos dados em todas as linguagens (`toArray()` é igual ao objeto
 TypeScript). Para que ele também não mude com o passar dos dias, passe `referenceDate` junto.
 
-Para gerar vários registros a partir de uma semente só, use `Gerador::withSeed()`:
+Para gerar vários registros a partir de uma semente só, use `FakeData::withSeed()`:
 
 ```php
-[$cliente, $outroCliente, $fornecedor] = Gerador::withSeed(7, fn () => [
-    Gerador::pessoa(referenceDate: '2026-12-23'),
-    Gerador::pessoa(referenceDate: '2026-12-23'),
-    Gerador::empresa(referenceDate: '2026-12-23'),
+[$cliente, $outroCliente, $fornecedor] = FakeData::withSeed(7, fn () => [
+    FakeData::person(referenceDate: '2026-12-23'),
+    FakeData::person(referenceDate: '2026-12-23'),
+    FakeData::company(referenceDate: '2026-12-23'),
 ]);
 ```
 
 Dentro de `withSeed()` todo sorteio dos geradores Capibr segue a sequência da semente, inclusive
-`generate()` dos outros pacotes (`Gerador::withSeed(1, fn () => Cpf::generate())` sempre dá o
+`generate()` dos outros pacotes (`FakeData::withSeed(1, fn () => Cpf::generate())` sempre dá o
 mesmo CPF). Isso funciona trocando a fonte de números de `Capibr\Core\Support\Random` enquanto
 a função roda; no fim ela volta a ser a de antes (a de um `withSeed()` de fora, ou a padrão),
 mesmo se a função lançar exceção. Uma fonte que um teste instalou com `Random::useSource()` não
@@ -86,12 +87,12 @@ segredos.
 
 ## API
 
-| Gerador              | Devolve       | Propriedades                                                                                                                         |
-| -------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `Gerador::pessoa()`  | `Pessoa`      | `name`, `sex`, `birthDate`, `age`, `cpf`, `rg`, `cnh`, `tituloEleitor`, `pis`, `cns`, `uf`, `cep`, `phone`, `mobile`, `email`, `pix` |
-| `Gerador::empresa()` | `Empresa`     | `legalName` (razão social), `tradeName` (nome fantasia), `cnpj`, `ie`, `uf`, `openingDate`, `cep`, `phone`, `email`                  |
-| `Gerador::veiculo()` | `Veiculo`     | `placa`, `renavam`, `modelYear`                                                                                                      |
-| `Gerador::cartao()`  | `CartaoTeste` | `number`, `brand`, `expiry`                                                                                                          |
+| Gerador                   | Devolve           | Propriedades                                                                                                                         |
+| ------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `FakeData::person()`      | `Person`          | `name`, `sex`, `birthDate`, `age`, `cpf`, `rg`, `cnh`, `tituloEleitor`, `pis`, `cns`, `uf`, `cep`, `phone`, `mobile`, `email`, `pix` |
+| `FakeData::company()`     | `Company`         | `legalName` (razão social), `tradeName` (nome fantasia), `cnpj`, `ie`, `uf`, `openingDate`, `cep`, `phone`, `email`                  |
+| `FakeData::vehicle()`     | `Vehicle`         | `licensePlate`, `renavam`, `modelYear`                                                                                               |
+| `FakeData::paymentCard()` | `TestPaymentCard` | `number`, `brand`, `expiry`                                                                                                          |
 
 `pix` é um `PixKey` (`type` e `key`) ou `null`.
 
@@ -122,14 +123,14 @@ Todas são opcionais.
 | `seed`          | todos               | sorteio novo | Inteiro de -(2^53 - 1) a 2^53 - 1: mesma semente, mesmos dados, em todas as linguagens       |
 | `formatted`     | todos               | `false`      | Documentos com máscara saem mascarados (CPF, CNPJ, PIS, CNS, CEP, telefones, placa e cartão) |
 | `referenceDate` | todos               | hoje (UTC)   | Dia (`YYYY-MM-DD`, de 1900 em diante) de onde contam idade, abertura, ano e validade         |
-| `uf`            | `pessoa`, `empresa` | sorteada     | Sigla da UF, maiúsculas ou minúsculas                                                        |
-| `sex`           | `pessoa`            | sorteado     | `'F'` ou `'M'`                                                                               |
-| `minAge`        | `pessoa`            | `18`         | Idade mínima, de 18 a 100                                                                    |
-| `maxAge`        | `pessoa`            | `80`         | Idade máxima, de 18 a 100 e não menor que `minAge`                                           |
-| `pix`           | `pessoa`            | sem chave    | `'cpf'`, `'email'`, `'phone'` ou `'evp'`                                                     |
-| `alphanumeric`  | `empresa`           | `false`      | CNPJ alfanumérico                                                                            |
-| `oldPlate`      | `veiculo`           | `false`      | Placa no padrão antigo (ABC1234) em vez do Mercosul (ABC1D23)                                |
-| `brand`         | `cartao`            | `'visa'`     | `'visa'`, `'mastercard'`, `'amex'`, `'elo'` ou `'hipercard'`                                 |
+| `uf`            | `person`, `company` | sorteada     | Sigla da UF, maiúsculas ou minúsculas                                                        |
+| `sex`           | `person`            | sorteado     | `'F'` ou `'M'`                                                                               |
+| `minAge`        | `person`            | `18`         | Idade mínima, de 18 a 100                                                                    |
+| `maxAge`        | `person`            | `80`         | Idade máxima, de 18 a 100 e não menor que `minAge`                                           |
+| `pix`           | `person`            | sem chave    | `'cpf'`, `'email'`, `'phone'` ou `'evp'`                                                     |
+| `alphanumeric`  | `company`           | `false`      | CNPJ alfanumérico                                                                            |
+| `oldPlate`      | `vehicle`           | `false`      | Placa no padrão antigo (ABC1234) em vez do Mercosul (ABC1D23)                                |
+| `brand`         | `paymentCard`       | `'visa'`     | `'visa'`, `'mastercard'`, `'amex'`, `'elo'` ou `'hipercard'`                                 |
 
 Uma UF que não existe lança `Capibr\Core\Exceptions\ValidationException` com o motivo
 `unknown_uf`; os outros argumentos fora do intervalo lançam `InvalidArgumentException`.
@@ -149,7 +150,7 @@ Os veículos não têm marca nem modelo.
 
 ## Cartão
 
-`Gerador::cartao()` serve só para testes: o número é de uma bandeira e passa no algoritmo de
+`FakeData::paymentCard()` serve só para testes: o número é de uma bandeira e passa no algoritmo de
 Luhn, mas nenhum emissor o criou, então não paga nada. Use-o apenas onde um teste precisa de um
 número bem formado. Não há nome do titular nem código de segurança.
 
