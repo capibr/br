@@ -70,7 +70,7 @@ function resolveUf(uf: unknown): string {
         return pick(UFS);
     }
     // A regra de UF de todos os pacotes: normalizeUf() do @capibr/core.
-    const value = typeof uf === 'string' ? uf : String(uf);
+    const value = String(uf);
     const code = normalizeUf(value);
     if (code === null) {
         // O erro traz o valor dado com as letras ASCII em maiúscula, como o strtoupper() do PHP.
