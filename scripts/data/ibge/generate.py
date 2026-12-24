@@ -244,10 +244,24 @@ def write_js(tables: dict[str, list[tuple]]) -> str:
 
 
 def write_php(tables: dict[str, list[tuple]]) -> str:
-    """A classe PHP das tabelas."""
+    """A classe PHP das tabelas, com o código como chave de cada linha."""
+
     def block(name: str, doc: str, shape: str, rows: list[tuple]) -> list[str]:
-        out = [f"    /** {doc} */", f"    /** @var list<{shape}> */", f"    public const {name} = ["]
-        out += [f"        [{', '.join(literal(v, php_string) for v in row)}]," for row in rows]
+        out = [
+            "    /**",
+            f"     * {doc}",
+            "     *",
+            f"     * @var array<int, {shape}>",
+            "     */",
+            f"    public const {name} = [",
+        ]
+        for code, *rest in rows:
+            value = (
+                literal(rest[0], php_string)
+                if len(rest) == 1
+                else f"[{', '.join(literal(v, php_string) for v in rest)}]"
+            )
+            out.append(f"        {code} => {value},")
         return [*out, "    ];"]
 
     lines = [
@@ -260,7 +274,7 @@ def write_php(tables: dict[str, list[tuple]]) -> str:
         "namespace Capibr\\Ibge;",
         "",
         "/**",
-        " * As tabelas da Divisão Territorial Brasileira, em ordem de código.",
+        " * As tabelas da Divisão Territorial Brasileira, em ordem de código, com o código como chave.",
         " *",
         " * @internal",
         " */",
@@ -269,29 +283,29 @@ def write_php(tables: dict[str, list[tuple]]) -> str:
     ]
     lines += block(
         "STATES",
-        "As UFs: código, sigla, nome e grande região.",
-        "array{int, string, string, string}",
+        "As UFs: sigla, nome e grande região.",
+        "array{string, string, string}",
         tables["states"],
     )
     lines.append("")
     lines += block(
         "INTERMEDIATE_REGIONS",
-        "As regiões geográficas intermediárias: código e nome.",
-        "array{int, string}",
+        "As regiões geográficas intermediárias: o nome.",
+        "string",
         tables["intermediate"],
     )
     lines.append("")
     lines += block(
         "IMMEDIATE_REGIONS",
-        "As regiões geográficas imediatas: código, nome e a intermediária.",
-        "array{int, string, int}",
+        "As regiões geográficas imediatas: nome e a intermediária.",
+        "array{string, int}",
         tables["immediate"],
     )
     lines.append("")
     lines += block(
         "MUNICIPALITIES",
-        "Os municípios: código, nome e a região imediata.",
-        "array{int, string, int}",
+        "Os municípios: nome e a região imediata.",
+        "array{string, int}",
         tables["municipalities"],
     )
     return "\n".join([*lines, "}", ""])
@@ -350,8 +364,14 @@ def write_java(tables: dict[str, list[tuple]]) -> str:
         municipalities[i : i + JAVA_ROWS_PER_BLOCK]
         for i in range(0, len(municipalities), JAVA_ROWS_PER_BLOCK)
     ]
+    # O google-java-format põe numa linha própria, depois de uma linha vazia de comentário, o
+    # comentário que não cabe em 100 colunas: o URL da fonte.
+    header = [
+        f"//\n// {line[5:]}" if line.startswith("//   https://") else line
+        for line in header_lines("//", NOTE, tables)
+    ]
     lines = [
-        *header_lines("//", NOTE, tables),
+        *header,
         "",
         "package io.github.capibr.ibge;",
         "",
@@ -387,9 +407,9 @@ def write_java(tables: dict[str, list[tuple]]) -> str:
     lines += [
         "",
         "    /** Todos os blocos de municípios, na ordem. */",
-        "    static final String[] MUNICIPALITIES = {"
-        + ", ".join(f"MUNICIPALITIES_{i}" for i in range(len(blocks)))
-        + "};",
+        "    static final String[] MUNICIPALITIES = {",
+        "        " + ", ".join(f"MUNICIPALITIES_{i}" for i in range(len(blocks))),
+        "    };",
         "",
         "    private Data() {}",
         "}",
