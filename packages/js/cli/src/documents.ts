@@ -1,22 +1,22 @@
 import type { DocumentMeta } from '@capibr/core';
 import * as boleto from '@capibr/boleto';
-import * as cartao from '@capibr/payment-card';
+import * as paymentCard from '@capibr/payment-card';
 import * as cep from '@capibr/cep';
 import * as certidao from '@capibr/certidao';
 import * as chaveNfe from '@capibr/chave-nfe';
 import * as cnh from '@capibr/cnh';
 import * as cnpj from '@capibr/cnpj';
 import * as cns from '@capibr/cns';
-import * as contaBancaria from '@capibr/bank-account';
+import * as bankAccount from '@capibr/bank-account';
 import * as cpf from '@capibr/cpf';
 import * as ie from '@capibr/ie';
 import * as pis from '@capibr/pis';
 import * as pix from '@capibr/pix';
 import * as pixCopiaECola from '@capibr/pix-copia-e-cola';
-import * as placa from '@capibr/license-plate';
+import * as licensePlate from '@capibr/license-plate';
 import * as renavam from '@capibr/renavam';
 import * as rg from '@capibr/rg';
-import * as telefone from '@capibr/phone';
+import * as phone from '@capibr/phone';
 import * as tituloEleitor from '@capibr/titulo-eleitor';
 import { flag, text, UsageError, type OptionName, type Values } from './args.js';
 
@@ -120,12 +120,12 @@ export const DOCUMENTS: readonly DocumentKind[] = [
     },
     plain('cnh', 'CNH', cnh),
     plain('renavam', 'RENAVAM', renavam),
-    plain('placa', 'placa (Mercosul ou antiga)', placa, ['license-plate']),
+    plain('placa', 'placa (Mercosul ou antiga)', licensePlate, ['license-plate']),
     plain('pis', 'PIS/PASEP/NIT', pis),
     plain('cns', 'CNS (cartão do SUS)', cns),
     plain('titulo-eleitor', 'título de eleitor', tituloEleitor, ['titulo']),
     plain('certidao', 'matrícula de certidão', certidao),
-    plain('cartao', 'número de cartão (Luhn)', cartao, ['payment-card']),
+    plain('cartao', 'número de cartão (Luhn)', paymentCard, ['payment-card']),
     plain('cep', 'CEP', cep),
     plain('boleto', 'boleto (linha digitável ou código de barras)', boleto),
     plain('pix-copia-e-cola', 'Pix copia e cola, o BR Code', pixCopiaECola, [
@@ -134,13 +134,13 @@ export const DOCUMENTS: readonly DocumentKind[] = [
     ]),
     plain('chave-nfe', 'chave de acesso de NF-e e afins', chaveNfe, ['nfe']),
     {
-        ...plain('telefone', 'telefone fixo, celular, 0800 ou de utilidade pública', telefone, [
+        ...plain('telefone', 'telefone fixo, celular, 0800 ou de utilidade pública', phone, [
             'tel',
             'phone',
         ]),
         options: ['e164'],
         format: (value, values) =>
-            flag(values, 'e164') ? telefone.formatE164(value) : telefone.format(value),
+            flag(values, 'e164') ? phone.formatE164(value) : phone.format(value),
     },
     {
         name: 'rg',
@@ -158,12 +158,12 @@ export const DOCUMENTS: readonly DocumentKind[] = [
         label: 'agência e conta, com --banco',
         options: ['banco'],
         words: 2,
-        validate: (value, values) => contaBancaria.validate(bank(values), ...account(value)),
+        validate: (value, values) => bankAccount.validate(bank(values), ...account(value)),
         format: (value, values) => {
-            const result = contaBancaria.format(bank(values), ...account(value));
-            return `${result.agencia} ${result.conta}`;
+            const result = bankAccount.format(bank(values), ...account(value));
+            return `${result.branch} ${result.account}`;
         },
-        strip: (value) => account(value).map(contaBancaria.strip).join(' '),
+        strip: (value) => account(value).map(bankAccount.strip).join(' '),
     },
 ];
 

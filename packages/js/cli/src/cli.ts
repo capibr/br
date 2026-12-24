@@ -1,11 +1,11 @@
 import { createRequire } from 'node:module';
 import { UsageError } from './args.js';
-import { diasUteis, feriados } from './commands/calendar.js';
+import { businessDaysCommand, holidaysCommand } from './commands/calendar.js';
 import { ddd } from './commands/ddd.js';
 import { documentCommand } from './commands/documents.js';
-import { extenso } from './commands/number-to-words.js';
-import { gerar } from './commands/generate.js';
-import { boletoCommand, nfeCommand, pixCommand, telefoneCommand } from './commands/inspect.js';
+import { numberToWordsCommand } from './commands/number-to-words.js';
+import { generateCommand } from './commands/generate.js';
+import { boletoCommand, nfeCommand, pixCommand, phoneCommand } from './commands/inspect.js';
 import { help } from './help.js';
 import type { Io } from './io.js';
 
@@ -15,15 +15,15 @@ const COMMANDS: Readonly<Record<string, Command>> = {
     validar: (args, io) => documentCommand('validar', args, io),
     formatar: (args, io) => documentCommand('formatar', args, io),
     limpar: (args, io) => documentCommand('limpar', args, io),
-    gerar,
+    gerar: generateCommand,
     boleto: boletoCommand,
     pix: pixCommand,
     nfe: nfeCommand,
-    feriados,
-    'dias-uteis': diasUteis,
-    extenso,
+    feriados: holidaysCommand,
+    'dias-uteis': businessDaysCommand,
+    extenso: numberToWordsCommand,
     ddd,
-    telefone: telefoneCommand,
+    telefone: phoneCommand,
 };
 
 const ALIASES: Readonly<Record<string, string>> = {

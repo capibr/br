@@ -31,9 +31,6 @@ const SPEC_FILES: Readonly<Record<string, string>> = {
     telefone: 'phone',
 };
 
-/** O campo do spec (branch, account) como a API de @capibr/bank-account ainda o chama. */
-const ACCOUNT_FIELDS: Readonly<Record<string, string>> = { branch: 'agencia', account: 'conta' };
-
 interface Case {
     readonly input: unknown;
     readonly valid: boolean;
@@ -139,9 +136,7 @@ describe('Parity: the CLI answers as the packages do in spec/', () => {
             const result = JSON.parse(io.out.join('')) as Record<string, unknown>;
             expect(result.valid, label).toBe(c.valid);
             expect(result.reason, label).toBe(c.reason ?? null);
-            expect(result.field, label).toBe(
-                c.field === undefined ? null : (ACCOUNT_FIELDS[c.field] ?? c.field),
-            );
+            expect(result.field, label).toBe(c.field ?? null);
             if (c.formatted !== undefined) {
                 const out = fakeIo();
                 await run(['formatar', 'conta-bancaria', ...args], out);

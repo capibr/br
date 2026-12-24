@@ -3,7 +3,7 @@ import * as chaveNfe from '@capibr/chave-nfe';
 import * as cnpj from '@capibr/cnpj';
 import * as cpf from '@capibr/cpf';
 import * as pixCopiaECola from '@capibr/pix-copia-e-cola';
-import * as telefone from '@capibr/phone';
+import * as phone from '@capibr/phone';
 import type { ValidationResult } from '@capibr/core';
 import { flag, parse } from '../args.js';
 import { help, type HelpTopic } from '../help.js';
@@ -156,7 +156,7 @@ const PHONE_TYPES: Readonly<Record<string, string>> = {
     public_utility: 'utilidade pública',
 };
 
-interface PhoneInfo extends telefone.TelefoneInfo {
+interface PhoneInfo extends phone.PhoneInfo {
     readonly national: string;
     /** Só para números com código de área. */
     readonly e164: string | null;
@@ -172,17 +172,17 @@ function describePhone(info: PhoneInfo): string {
 }
 
 /** Roda `telefone`: diz o que é um número de telefone e dá as formas nacional e E.164. */
-export function telefoneCommand(args: string[], io: Io): Promise<number> {
+export function phoneCommand(args: string[], io: Io): Promise<number> {
     return inspect(
         'telefone',
         {
-            validate: telefone.validate,
+            validate: phone.validate,
             read: (v) => {
-                const info = telefone.info(v) as telefone.TelefoneInfo;
+                const info = phone.info(v) as phone.PhoneInfo;
                 return {
                     ...info,
-                    national: telefone.format(v),
-                    e164: info.ddd === null ? null : telefone.formatE164(v),
+                    national: phone.format(v),
+                    e164: info.ddd === null ? null : phone.formatE164(v),
                 };
             },
             describe: describePhone,

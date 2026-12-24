@@ -5,17 +5,17 @@ import * as chaveNfe from '@capibr/chave-nfe';
 import * as cnh from '@capibr/cnh';
 import * as cnpj from '@capibr/cnpj';
 import * as cns from '@capibr/cns';
-import * as contaBancaria from '@capibr/bank-account';
+import * as bankAccount from '@capibr/bank-account';
 import * as cpf from '@capibr/cpf';
-import * as gerador from '@capibr/fake-data';
+import * as fakeData from '@capibr/fake-data';
 import * as ie from '@capibr/ie';
 import * as pis from '@capibr/pis';
 import * as pix from '@capibr/pix';
 import * as pixCopiaECola from '@capibr/pix-copia-e-cola';
-import * as placa from '@capibr/license-plate';
+import * as licensePlate from '@capibr/license-plate';
 import * as renavam from '@capibr/renavam';
 import * as rg from '@capibr/rg';
-import * as telefone from '@capibr/phone';
+import * as phone from '@capibr/phone';
 import * as tituloEleitor from '@capibr/titulo-eleitor';
 import {
     choice,
@@ -51,12 +51,12 @@ export interface Generator {
  * O maior --qtd: o bastante para um arquivo de dados de teste, pouco o bastante para responder na
  * hora.
  */
-export const MAX_QTD = 10_000;
+export const MAX_COUNT = 10_000;
 
 export const PIX_TYPES = ['cpf', 'cnpj', 'email', 'phone', 'evp'] as const;
-export const PESSOA_PIX_TYPES = ['cpf', 'email', 'phone', 'evp'] as const;
+export const PERSON_PIX_TYPES = ['cpf', 'email', 'phone', 'evp'] as const;
 export const BOLETO_TYPES = ['bank', 'collection'] as const;
-export const TELEFONE_TYPES = [
+export const PHONE_TYPES = [
     'mobile',
     'landline',
     'satellite',
@@ -118,22 +118,22 @@ function optionalUf(values: Values): { uf?: string } {
     return value === undefined ? {} : { uf: uf(value) };
 }
 
-function pessoaOptions(values: Values): gerador.PessoaOptions {
-    const sexo = text(values, 'sexo');
+function personOptions(values: Values): fakeData.PersonOptions {
+    const sex = text(values, 'sexo');
     const min = text(values, 'idade-min');
     const max = text(values, 'idade-max');
     const pixType = text(values, 'pix');
     return {
         ...common(values),
         ...optionalUf(values),
-        ...(sexo === undefined ? {} : { sex: choice(sexo.toUpperCase(), '--sexo', ['F', 'M']) }),
+        ...(sex === undefined ? {} : { sex: choice(sex.toUpperCase(), '--sexo', ['F', 'M']) }),
         ...(min === undefined ? {} : { minAge: integer(min, '--idade-min', 18, 100) }),
         ...(max === undefined ? {} : { maxAge: integer(max, '--idade-max', 18, 100) }),
-        ...(pixType === undefined ? {} : { pix: choice(pixType, '--pix', PESSOA_PIX_TYPES) }),
+        ...(pixType === undefined ? {} : { pix: choice(pixType, '--pix', PERSON_PIX_TYPES) }),
     };
 }
 
-function pessoaText(p: gerador.Pessoa): string {
+function personText(p: fakeData.Person): string {
     return record([
         ['nome', p.name],
         ['sexo', p.sex],
@@ -154,7 +154,7 @@ function pessoaText(p: gerador.Pessoa): string {
     ]);
 }
 
-function empresaText(e: gerador.Empresa): string {
+function companyText(e: fakeData.Company): string {
     return record([
         ['razão social', e.legalName],
         ['nome fantasia', e.tradeName],
@@ -195,7 +195,7 @@ export const GENERATORS: readonly Generator[] = [
         ['formatado', 'antiga'],
         (v) => {
             const old = flag(v, 'antiga');
-            return () => placa.generate(formatted(v), old);
+            return () => licensePlate.generate(formatted(v), old);
         },
         ['license-plate'],
     ),
@@ -245,9 +245,9 @@ export const GENERATORS: readonly Generator[] = [
         'telefone, com --tipo e --ddd',
         ['tipo', 'ddd', 'formatado'],
         (v) => {
-            const type = choice(text(v, 'tipo') ?? 'mobile', '--tipo', TELEFONE_TYPES);
+            const type = choice(text(v, 'tipo') ?? 'mobile', '--tipo', PHONE_TYPES);
             const ddd = text(v, 'ddd') ?? null;
-            return () => telefone.generate(type, ddd, formatted(v));
+            return () => phone.generate(type, ddd, formatted(v));
         },
         ['tel', 'phone'],
     ),
@@ -262,13 +262,13 @@ export const GENERATORS: readonly Generator[] = [
         options: ['banco', 'formatado'],
         prepare: (v) => {
             const code = required(v, 'banco', 'conta-bancaria', 'o código COMPE, como 001');
-            if (!contaBancaria.isSupported(code)) {
-                const banks = contaBancaria.supportedBanks().join(', ');
+            if (!bankAccount.isSupported(code)) {
+                const banks = bankAccount.supportedBanks().join(', ');
                 throw new UsageError(`banco não suportado: ${code} (use ${banks})`);
             }
             return () => {
-                const result = contaBancaria.generate(code, formatted(v));
-                return { json: result, text: `${result.agencia} ${result.conta}` };
+                const result = bankAccount.generate(code, formatted(v));
+                return { json: result, text: `${result.branch} ${result.account}` };
             };
         },
     },
@@ -278,10 +278,10 @@ export const GENERATORS: readonly Generator[] = [
         label: 'pessoa com documentos coerentes',
         options: ['uf', 'sexo', 'idade-min', 'idade-max', 'pix', 'formatado', 'referencia'],
         prepare: (v) => {
-            const options = pessoaOptions(v);
+            const options = personOptions(v);
             return () => {
-                const result = gerador.pessoa(options);
-                return { json: result, text: pessoaText(result) };
+                const result = fakeData.person(options);
+                return { json: result, text: personText(result) };
             };
         },
     },
@@ -297,8 +297,8 @@ export const GENERATORS: readonly Generator[] = [
                 alphanumeric: flag(v, 'alfanumerico'),
             };
             return () => {
-                const result = gerador.empresa(options);
-                return { json: result, text: empresaText(result) };
+                const result = fakeData.company(options);
+                return { json: result, text: companyText(result) };
             };
         },
     },
@@ -310,7 +310,7 @@ export const GENERATORS: readonly Generator[] = [
         prepare: (v) => {
             const options = { ...common(v), oldPlate: flag(v, 'antiga') };
             return () => {
-                const result = gerador.veiculo(options);
+                const result = fakeData.vehicle(options);
                 const lines = record([
                     ['placa', result.licensePlate],
                     ['RENAVAM', result.renavam],
@@ -329,7 +329,7 @@ export const GENERATORS: readonly Generator[] = [
             const brand = choice(text(v, 'bandeira') ?? 'visa', '--bandeira', BRANDS);
             const options = { ...common(v), brand };
             return () => {
-                const result = gerador.cartao(options);
+                const result = fakeData.paymentCard(options);
                 const lines = record([
                     ['número', result.number],
                     ['bandeira', result.brand],

@@ -200,13 +200,14 @@ describe('extenso', () => {
     });
 
     it('refuses options that do not go together and values it cannot write', async () => {
-        const reais = 'capibr extenso: --reais não combina com --ordinal nem com --feminino\n';
+        const currencyConflict =
+            'capibr extenso: --reais não combina com --ordinal nem com --feminino\n';
         expect(await cli(['extenso', '1', '--reais', '--ordinal'])).toEqual({
             code: 2,
             out: '',
-            err: reais,
+            err: currencyConflict,
         });
-        expect((await cli(['extenso', '1', '--reais', '--feminino'])).err).toBe(reais);
+        expect((await cli(['extenso', '1', '--reais', '--feminino'])).err).toBe(currencyConflict);
         expect((await cli(['extenso', '1', '--ordinal', '--quatorze'])).err).toBe(
             'capibr extenso: --ordinal não combina com --quatorze\n',
         );

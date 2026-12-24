@@ -74,6 +74,6 @@ function describe(check: ReturnType<DocumentKind['validate']>): string {
 
 const FIELDS: Readonly<Record<string, string>> = {
     bank: 'banco',
-    agencia: 'agência',
-    conta: 'conta',
+    branch: 'agência',
+    account: 'conta',
 };
