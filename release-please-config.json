@@ -401,6 +401,13 @@
             "changelog-path": "CHANGELOG.md",
             "exclude-paths": ["packages/js/banks/tests"]
         },
+        "packages/js/ibge": {
+            "release-type": "node",
+            "component": "ibge",
+            "package-name": "@capibr/ibge",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/js/ibge/tests"]
+        },
         "packages/php/bank-account": {
             "release-type": "php",
             "component": "php-bank-account",
@@ -414,6 +421,13 @@
             "package-name": "capibr/banks",
             "changelog-path": "CHANGELOG.md",
             "exclude-paths": ["packages/php/banks/tests"]
+        },
+        "packages/php/ibge": {
+            "release-type": "php",
+            "component": "php-ibge",
+            "package-name": "capibr/ibge",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/php/ibge/tests"]
         },
         "packages/js/fake-data": {
             "release-type": "node",
@@ -624,6 +638,13 @@
             "package-name": "capibr-banks",
             "changelog-path": "CHANGELOG.md",
             "exclude-paths": ["packages/python/banks/tests"]
+        },
+        "packages/python/ibge": {
+            "release-type": "python",
+            "component": "py-ibge",
+            "package-name": "capibr-ibge",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/python/ibge/tests"]
         },
         "packages/python/fake-data": {
             "release-type": "python",
@@ -981,6 +1002,20 @@
                 }
             ],
             "exclude-paths": ["packages/java/banks/src/test"]
+        },
+        "packages/java/ibge": {
+            "release-type": "simple",
+            "component": "java-ibge",
+            "package-name": "io.github.capibr:capibr-ibge",
+            "changelog-path": "CHANGELOG.md",
+            "extra-files": [
+                {
+                    "type": "xml",
+                    "path": "pom.xml",
+                    "xpath": "/*[local-name()='project']/*[local-name()='version']"
+                }
+            ],
+            "exclude-paths": ["packages/java/ibge/src/test"]
         },
         "packages/java/fake-data": {
             "release-type": "simple",

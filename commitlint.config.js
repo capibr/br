@@ -30,6 +30,7 @@ export default {
                 'rg',
                 'bank-account',
                 'banks',
+                'ibge',
                 'fake-data',
                 'faker',
                 'faker-provider',

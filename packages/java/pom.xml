@@ -76,6 +76,7 @@
         <module>rg</module>
         <module>bank-account</module>
         <module>banks</module>
+        <module>ibge</module>
         <module>fake-data</module>
     </modules>
 

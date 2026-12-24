@@ -62,6 +62,7 @@ updates:
           - /packages/php/rg
           - /packages/php/bank-account
           - /packages/php/banks
+          - /packages/php/ibge
           - /packages/php/fake-data
           - /packages/php/faker-provider
       schedule:
@@ -107,6 +108,7 @@ updates:
           - /packages/python/rg
           - /packages/python/bank-account
           - /packages/python/banks
+          - /packages/python/ibge
           - /packages/python/fake-data
       schedule:
           interval: weekly
