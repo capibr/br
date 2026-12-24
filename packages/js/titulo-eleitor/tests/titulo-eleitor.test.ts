@@ -193,11 +193,11 @@ describe(TituloEleitor.name, () => {
         // Protege contra uma expressão regular com retrocesso: a execução levaria minutos.
         const MB = 1024 * 1024;
         for (const value of ['1'.repeat(MB), 'a'.repeat(MB), '1 '.repeat(MB / 2)]) {
-            const titulo = new TituloEleitor(value).denyList(['0']).allowList(['1']);
-            const result = titulo.validate();
+            const tituloEleitor = new TituloEleitor(value).denyList(['0']).allowList(['1']);
+            const result = tituloEleitor.validate();
             expect(result.reason).toBe('wrong_length');
             expect(result.normalized).toBe(value.replace(/\D/g, ''));
-            expect(titulo.format()).toBe(result.normalized);
+            expect(tituloEleitor.format()).toBe(result.normalized);
         }
     });
 });
