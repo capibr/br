@@ -38,7 +38,7 @@ brcode.generate("cpf")  # um BR Code estático válido com uma chave CPF gerada
 ```
 
 `build()` recebe a chave, o nome e a cidade do recebedor e, por nome, `amount_in_cents`, `txid`
-(`"***"` por padrão), `info_adicional`, `postal_code`, `merchant_category_code` (`"0000"` por
+(`"***"` por padrão), `additional_info`, `postal_code`, `merchant_category_code` (`"0000"` por
 padrão) e `unique`; lança `ValueError` quando um campo não cabe no BR Code.
 
 ## API
@@ -54,7 +54,7 @@ padrão) e `unique`; lança `ValueError` quando um campo não cabe no BR Code.
 | `PixCopiaECola(v)`            | `new PixCopiaECola(v)`   | Mesmo comportamento, com `allow_list()`, `deny_list()`, `validate_or_fail()` e `raw()`    |
 
 `PixCopiaEColaInfo` é uma dataclass imutável com os campos em snake_case
-(`point_of_initiation_method`, `key_type`, `info_adicional`, `merchant_category_code` e assim por
+(`point_of_initiation_method`, `key_type`, `additional_info`, `merchant_category_code` e assim por
 diante); `to_dict()` dá os nomes do TypeScript.
 
 Motivos de rejeição, na ordem em que são verificados (as listas vêm antes):
@@ -85,7 +85,7 @@ caracteres) e o valor. Templates como o 26 e o 62 trazem outros campos dentro do
   são aceitos desde que tenham a estrutura de campos.
 - Tamanhos: `00`, `01`, `52`, `53`, `58` e `63` têm tamanho fixo (2, 2, 4, 3, 2 e 4); `54` vai até
   13 caracteres, `59` (nome) até 25, `60` (cidade) até 15, o `fss` (`26-03`) tem 8 dígitos e o
-  txid (`62-05`) vai até 25. Os limites da chave (77), do `info_adicional` (72) e da URL (77) já
+  txid (`62-05`) vai até 25. Os limites da chave (77), do `additional_info` (72) e da URL (77) já
   decorrem do template de 99 caracteres com o GUI.
 - Valores: `01` é `11` ou `12`; `52` tem 4 dígitos; `53` é `986` (real); `54` tem só dígitos e no
   máximo um ponto decimal e não é zero; `58` é `BR`; o CRC tem 4 dígitos hexadecimais; o txid é
@@ -102,7 +102,7 @@ de um código dinâmico nem consulta a chave no DICT.
 
 - Banco Central do Brasil, [Manual de Padrões para Iniciação do Pix](https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/II_ManualdePadroesparaIniciacaodoPix.pdf)
   (versão 2.11.0): o campo do Pix (`br.gov.bcb.pix`, GUI sem diferença entre maiúsculas e
-  minúsculas, faixa `26` a `51`), chave, `info_adicional`, `fss`, URL sem protocolo, txid de até 25
+  minúsculas, faixa `26` a `51`), chave, `additional_info`, `fss`, URL sem protocolo, txid de até 25
   letras e dígitos ou `***`, o CRC com `6304` incluído e os exemplos de BR Code estático e
   dinâmico usados nos testes.
 - Banco Central do Brasil, [Manual BR Code, versão 2.0.1](https://www.bcb.gov.br/content/estabilidadefinanceira/spb_docs/ManualBRCode.pdf):

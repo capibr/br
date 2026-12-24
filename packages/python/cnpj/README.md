@@ -41,7 +41,7 @@ result.reason                         # ReasonCode.BAD_CHECK_DIGIT (igual a 'bad
 result.normalized                     # '84773274000104'
 
 meta = cnpj.validate("12.ABC.345/01DE-35").meta
-meta.is_matriz                        # False
+meta.is_head_office                   # False
 meta.is_alphanumeric                  # True
 ```
 
@@ -93,10 +93,10 @@ todas as linguagens deem o mesmo motivo quando a entrada tem acentos: `'é'` con
 
 | Campo                  | O que diz                                                          |
 | ---------------------- | ------------------------------------------------------------------ |
-| `meta.is_matriz`       | `True` quando a ordem (posições 9 a 12) é `0001`, isto é, a matriz |
+| `meta.is_head_office`  | `True` quando a ordem (posições 9 a 12) é `0001`, isto é, a matriz |
 | `meta.is_alphanumeric` | `True` quando o CNPJ tem alguma letra                              |
 
-`meta.to_dict()` devolve os mesmos campos com os nomes do TypeScript (`isMatriz`,
+`meta.to_dict()` devolve os mesmos campos com os nomes do TypeScript (`isHeadOffice`,
 `isAlphanumeric`).
 
 `generate()` serve para dados de teste: os números passam na validação, mas são aleatórios e

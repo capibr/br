@@ -34,10 +34,10 @@ boleto.format("03399028270335666124357800201014820460000027371")
 # '03399.02827 03356.661243 57800.201014 8 20460000027371'
 boleto.to_barcode("03399.02827 03356.661243 57800.201014 8 20460000027371")
 # '03398204600000273719028203356661245780020101'
-boleto.to_linha_digitavel("03398204600000273719028203356661245780020101")
+boleto.to_digitable_line("03398204600000273719028203356661245780020101")
 # '03399028270335666124357800201014820460000027371'
 boleto.generate()  # uma linha digitável de boleto bancário válida, sem máscara
-boleto.generate("arrecadacao", formatted=True)  # uma linha de arrecadação, com máscara
+boleto.generate("collection", formatted=True)  # uma linha de arrecadação, com máscara
 
 info = boleto.parse("03399.02827 03356.661243 57800.201014 8 20460000027371")
 info.bank_code, info.due_date, info.amount_in_cents  # ('033', datetime.date(2028, 1, 4), 27371)
@@ -59,24 +59,24 @@ except ValidationError as e:
 ```
 
 As listas comparam só os dígitos. A lista de permissão vence tudo, e um valor aceito por ela não
-traz `meta`. `parse()`, `to_barcode()` e `to_linha_digitavel()` leem o número em si e não
+traz `meta`. `parse()`, `to_barcode()` e `to_digitable_line()` leem o número em si e não
 consultam as listas.
 
 ## API
 
-| Python                                            | TypeScript                  | O que faz                                                                                  |
-| ------------------------------------------------- | --------------------------- | ------------------------------------------------------------------------------------------ |
-| `is_valid(v)`                                     | `isValid(v)`                | `True` quando é um boleto válido (código de barras ou linha digitável)                     |
-| `validate(v)`                                     | `validate(v)`               | `ValidationResult` com `valid`, `reason`, `normalized` e `meta` (a família em `meta.type`) |
-| `format(v)`                                       | `format(v)`                 | Aplica a máscara da linha digitável (47 ou 48 dígitos); o resto volta só com os dígitos    |
-| `strip(v)`                                        | `strip(v)`                  | Tira tudo o que não é dígito                                                               |
-| `parse(v)`                                        | `parse(v)`                  | `BoletoInfo` com os dados do boleto, ou `None` quando ele não é válido                     |
-| `to_barcode(v)`                                   | `toBarcode(v)`              | O código de barras de 44 dígitos, ou `None`                                                |
-| `to_linha_digitavel(v)`                           | `toLinhaDigitavel(v)`       | A linha digitável, só os dígitos, ou `None`                                                |
-| `generate(boleto_type="bancario", formatted=...)` | `generate(type, formatted)` | Uma linha digitável válida e aleatória, para dados de teste                                |
-| `Boleto(v)`                                       | `new Boleto(v)`             | Mesmo comportamento, com `allow_list()`, `deny_list()`, `validate_or_fail()` e `raw()`     |
+| Python                                        | TypeScript                  | O que faz                                                                                  |
+| --------------------------------------------- | --------------------------- | ------------------------------------------------------------------------------------------ |
+| `is_valid(v)`                                 | `isValid(v)`                | `True` quando é um boleto válido (código de barras ou linha digitável)                     |
+| `validate(v)`                                 | `validate(v)`               | `ValidationResult` com `valid`, `reason`, `normalized` e `meta` (a família em `meta.type`) |
+| `format(v)`                                   | `format(v)`                 | Aplica a máscara da linha digitável (47 ou 48 dígitos); o resto volta só com os dígitos    |
+| `strip(v)`                                    | `strip(v)`                  | Tira tudo o que não é dígito                                                               |
+| `parse(v)`                                    | `parse(v)`                  | `BoletoInfo` com os dados do boleto, ou `None` quando ele não é válido                     |
+| `to_barcode(v)`                               | `toBarcode(v)`              | O código de barras de 44 dígitos, ou `None`                                                |
+| `to_digitable_line(v)`                        | `toDigitableLine(v)`        | A linha digitável, só os dígitos, ou `None`                                                |
+| `generate(boleto_type="bank", formatted=...)` | `generate(type, formatted)` | Uma linha digitável válida e aleatória, para dados de teste                                |
+| `Boleto(v)`                                   | `new Boleto(v)`             | Mesmo comportamento, com `allow_list()`, `deny_list()`, `validate_or_fail()` e `raw()`     |
 
-`BoletoInfo` é uma dataclass imutável com os campos em snake_case (`linha_digitavel`, `bank_code`,
+`BoletoInfo` é uma dataclass imutável com os campos em snake_case (`digitable_line`, `bank_code`,
 `currency_code`, `due_factor`, `due_date`, `amount_in_cents`, `segment`, `segment_name`,
 `value_identifier`, `free_field`); `due_date` é um `datetime.date` (ou `None`), e `to_dict()` dá os
 nomes e os valores do TypeScript. Um tipo desconhecido em `generate()` lança `ValueError`.

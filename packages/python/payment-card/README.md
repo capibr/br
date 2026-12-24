@@ -1,21 +1,22 @@
 <p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
 
-# capibr-cartao
+# capibr-payment-card
 
 Validação, formatação e geração de número de cartão de pagamento para Python. Funciona offline:
 confere o tamanho (8 a 19 dígitos, como na ISO/IEC 7812) e o dígito verificador pelo algoritmo de
 Luhn, e tenta identificar a bandeira pelo BIN (Visa, Mastercard, American Express, Elo e Hipercard).
 Não diz se o cartão existe, está ativo ou tem limite. A mesma API existe em TypeScript
-([`@capibr/cartao`](https://github.com/capibr/br/tree/main/packages/js/cartao)), em PHP
-([`capibr/cartao`](https://github.com/capibr/br/tree/main/packages/php/cartao)) e em Java
-([`capibr-cartao`](https://github.com/capibr/br/tree/main/packages/java/cartao)).
+([`@capibr/payment-card`](https://github.com/capibr/br/tree/main/packages/js/payment-card)), em PHP
+([`capibr/payment-card`](https://github.com/capibr/br/tree/main/packages/php/payment-card)) e em
+Java ([`capibr-payment-card`](https://github.com/capibr/br/tree/main/packages/java/payment-card)).
 
-**Documentação completa: [capibr.github.io/bibliotecas/cartao](https://capibr.github.io/bibliotecas/cartao)**
+**Documentação completa:
+[capibr.github.io/bibliotecas/payment-card](https://capibr.github.io/bibliotecas/payment-card)**
 
 ## Instalação
 
 ```sh
-pip install capibr-cartao
+pip install capibr-payment-card
 ```
 
 Python 3.10 ou mais recente. Sem dependências além de [`capibr-core`](../core). O pacote traz tipos
@@ -24,27 +25,27 @@ Python 3.10 ou mais recente. Sem dependências além de [`capibr-core`](../core)
 ## Uso
 
 ```python
-from capibr import cartao
+from capibr import payment_card
 
-cartao.is_valid("4111 1111 1111 1111")   # True
-cartao.is_valid("4111 1111 1111 1112")   # False
-cartao.format("378282246310005")         # '3782 822463 10005'
-cartao.strip("4111-1111-1111-1111")      # '4111111111111111'
-cartao.generate()                        # um número Visa de teste, sem espaços
-cartao.generate("elo", formatted=True)   # um número Elo de teste, agrupado
+payment_card.is_valid("4111 1111 1111 1111")   # True
+payment_card.is_valid("4111 1111 1111 1112")   # False
+payment_card.format("378282246310005")         # '3782 822463 10005'
+payment_card.strip("4111-1111-1111-1111")      # '4111111111111111'
+payment_card.generate()                        # um número Visa de teste, sem espaços
+payment_card.generate("elo", formatted=True)   # um número Elo de teste, agrupado
 
-cartao.validate("5555555555554444").meta.brand  # 'mastercard'
+payment_card.validate("5555555555554444").meta.brand  # 'mastercard'
 ```
 
 Com o objeto você tem listas de permissão e de bloqueio e a versão que lança exceção:
 
 ```python
-from capibr.cartao import Cartao, ValidationError
+from capibr.payment_card import PaymentCard, ValidationError
 
-Cartao("4111111111111111").deny_list(["4111 1111 1111 1111"]).validate().reason  # ReasonCode.DENIED
+PaymentCard("4111111111111111").deny_list(["4111 1111 1111 1111"]).validate().reason  # ReasonCode.DENIED
 
 try:
-    Cartao("0000 0000 0000 0000").validate_or_fail()
+    PaymentCard("0000 0000 0000 0000").validate_or_fail()
 except ValidationError as e:
     e.reason  # ReasonCode.KNOWN_INVALID
 ```
@@ -55,14 +56,14 @@ um valor aceito por ela não traz `meta`. O tipo `CardBrand` (um `Literal` com `
 
 ## API
 
-| Python                                    | TypeScript       | O que faz                                                                                    |
-| ----------------------------------------- | ---------------- | -------------------------------------------------------------------------------------------- |
-| `is_valid(v)`                             | `isValid(v)`     | `True` quando tem de 8 a 19 dígitos e passa no Luhn, com ou sem separadores                  |
-| `validate(v)`                             | `validate(v)`    | `ValidationResult` com `valid`, `reason`, `normalized` e `meta` (a bandeira em `meta.brand`) |
-| `format(v)`                               | `format(v)`      | Agrupa os dígitos como no cartão; o que não tem de 12 a 19 dígitos volta sem espaços         |
-| `strip(v)`                                | `strip(v)`       | Tira tudo o que não é dígito                                                                 |
-| `generate(brand="visa", formatted=False)` | `generate(b, f)` | Um número de teste da bandeira pedida                                                        |
-| `Cartao(v)`                               | `new Cartao(v)`  | Mesmo comportamento, com `allow_list()`, `deny_list()`, `validate_or_fail()` e `raw()`       |
+| Python                                    | TypeScript           | O que faz                                                                                    |
+| ----------------------------------------- | -------------------- | -------------------------------------------------------------------------------------------- |
+| `is_valid(v)`                             | `isValid(v)`         | `True` quando tem de 8 a 19 dígitos e passa no Luhn, com ou sem separadores                  |
+| `validate(v)`                             | `validate(v)`        | `ValidationResult` com `valid`, `reason`, `normalized` e `meta` (a bandeira em `meta.brand`) |
+| `format(v)`                               | `format(v)`          | Agrupa os dígitos como no cartão; o que não tem de 12 a 19 dígitos volta sem espaços         |
+| `strip(v)`                                | `strip(v)`           | Tira tudo o que não é dígito                                                                 |
+| `generate(brand="visa", formatted=False)` | `generate(b, f)`     | Um número de teste da bandeira pedida                                                        |
+| `PaymentCard(v)`                          | `new PaymentCard(v)` | Mesmo comportamento, com `allow_list()`, `deny_list()`, `validate_or_fail()` e `raw()`       |
 
 Motivos de rejeição (`ReasonCode`), na ordem em que são verificados (as listas vêm antes do
 cálculo):

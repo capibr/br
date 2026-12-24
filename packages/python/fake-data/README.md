@@ -1,15 +1,16 @@
 <p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
 
-# capibr-gerador
+# capibr-fake-data
 
 Gerador de dados de teste coerentes do Brasil para Python: pessoa, empresa, veículo e cartão, com
 documentos válidos, UF consistente e geração determinística por semente. A mesma semente dá os
 mesmos dados em Python, TypeScript, PHP e Java. A mesma API existe em TypeScript
-([`@capibr/gerador`](https://github.com/capibr/br/tree/main/packages/js/gerador)), em PHP
-([`capibr/gerador`](https://github.com/capibr/br/tree/main/packages/php/gerador)) e em Java
-([`capibr-gerador`](https://github.com/capibr/br/tree/main/packages/java/gerador)).
+([`@capibr/fake-data`](https://github.com/capibr/br/tree/main/packages/js/fake-data)), em PHP
+([`capibr/fake-data`](https://github.com/capibr/br/tree/main/packages/php/fake-data)) e em Java
+([`capibr-fake-data`](https://github.com/capibr/br/tree/main/packages/java/fake-data)).
 
-**Documentação completa: [capibr.github.io/bibliotecas/gerador](https://capibr.github.io/bibliotecas/gerador)**
+**Documentação completa:
+[capibr.github.io/bibliotecas/fake-data](https://capibr.github.io/bibliotecas/fake-data)**
 
 > Os dados são fictícios e servem só para testes, exemplos e desenvolvimento. Um número gerado
 > pode coincidir com o de uma pessoa ou empresa real: não use os dados para se passar por
@@ -18,39 +19,39 @@ mesmos dados em Python, TypeScript, PHP e Java. A mesma API existe em TypeScript
 ## Instalação
 
 ```sh
-pip install capibr-gerador
+pip install capibr-fake-data
 ```
 
 Python 3.10 ou mais recente. Depende de [`capibr-core`](../core) e dos pacotes de documentos
-(`capibr-cpf`, `capibr-cnpj`, `capibr-ie`, `capibr-telefone` e os demais). O pacote traz tipos
+(`capibr-cpf`, `capibr-cnpj`, `capibr-ie`, `capibr-phone` e os demais). O pacote traz tipos
 (`py.typed`).
 
 ## Uso
 
 ```python
-from capibr import gerador
+from capibr import fake_data
 
-p = gerador.pessoa(seed=100, reference_date="2026-12-23", sex="F")
+p = fake_data.person(seed=100, reference_date="2026-12-23", sex="F")
 p.name, p.uf, p.cpf, p.birth_date  # ('Luciana Dias Araújo', 'CE', '05256112317', datetime.date(1974, 8, 31))
 p.to_dict()  # os mesmos dados com os nomes do TypeScript, byte a byte
 
-e = gerador.empresa(uf="SP", alphanumeric=True, formatted=True)
-v = gerador.veiculo(old_plate=True)
-c = gerador.cartao(brand="elo")
+e = fake_data.company(uf="SP", alphanumeric=True, formatted=True)
+v = fake_data.vehicle(old_plate=True)
+c = fake_data.payment_card(brand="elo")
 
 # Várias chamadas na mesma sequência:
-person, company = gerador.with_seed(1, lambda: (gerador.pessoa(), gerador.empresa()))
+person, company = fake_data.with_seed(1, lambda: (fake_data.person(), fake_data.company()))
 ```
 
 ## API
 
-| Python                                                                          | TypeScript           | O que faz                            |
-| ------------------------------------------------------------------------------- | -------------------- | ------------------------------------ |
-| `pessoa(seed, formatted, reference_date, uf, sex, min_age=18, max_age=80, pix)` | `pessoa(options)`    | Uma pessoa (`Pessoa`)                |
-| `empresa(seed, formatted, reference_date, uf, alphanumeric)`                    | `empresa(options)`   | Uma empresa (`Empresa`)              |
-| `veiculo(seed, formatted, reference_date, old_plate)`                           | `veiculo(options)`   | Um veículo (`Veiculo`)               |
-| `cartao(seed, formatted, reference_date, brand="visa")`                         | `cartao(options)`    | Um cartão de teste (`CartaoTeste`)   |
-| `with_seed(seed, fn)`                                                           | `withSeed(seed, fn)` | Roda `fn` com os sorteios da semente |
+| Python                                                                          | TypeScript             | O que faz                              |
+| ------------------------------------------------------------------------------- | ---------------------- | -------------------------------------- |
+| `person(seed, formatted, reference_date, uf, sex, min_age=18, max_age=80, pix)` | `person(options)`      | Uma pessoa (`Person`)                  |
+| `company(seed, formatted, reference_date, uf, alphanumeric)`                    | `company(options)`     | Uma empresa (`Company`)                |
+| `vehicle(seed, formatted, reference_date, old_plate)`                           | `vehicle(options)`     | Um veículo (`Vehicle`)                 |
+| `payment_card(seed, formatted, reference_date, brand="visa")`                   | `paymentCard(options)` | Um cartão de teste (`TestPaymentCard`) |
+| `with_seed(seed, fn)`                                                           | `withSeed(seed, fn)`   | Roda `fn` com os sorteios da semente   |
 
 Todas as opções são nomeadas. `seed` é um inteiro de -(2^53 - 1) a 2^53 - 1; `reference_date` é um
 texto `AAAA-MM-DD` de 1900 em diante ou um `datetime.date` (hoje, em UTC, quando ausente). Os
@@ -71,7 +72,7 @@ Os veículos não têm marca nem modelo.
 
 ## Cartão
 
-`cartao()` serve só para testes: o número é de uma bandeira e passa no algoritmo de Luhn, mas
+`payment_card()` serve só para testes: o número é de uma bandeira e passa no algoritmo de Luhn, mas
 nenhum emissor o criou, então não paga nada. Use-o apenas onde um teste precisa de um número bem
 formado. Não há nome do titular nem código de segurança.
 
