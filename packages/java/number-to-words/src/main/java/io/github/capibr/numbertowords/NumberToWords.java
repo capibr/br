@@ -9,20 +9,20 @@ import java.util.regex.Pattern;
 /**
  * Números, valores em reais e ordinais escritos por extenso em português do Brasil.
  *
- * <p>{@link #numero(long)} escreve um número inteiro de zero a 999 quatrilhões (10^18 - 1), os
- * negativos com "menos"; {@link #moeda(long)}, um valor em reais; {@link #ordinal(long)}, um
+ * <p>{@link #cardinal(long)} escreve um número inteiro de zero a 999 quatrilhões (10^18 - 1), os
+ * negativos com "menos"; {@link #currency(long)}, um valor em reais; {@link #ordinal(long)}, um
  * ordinal de 1 (primeiro) a 1.999 (milésimo nonagésimo nono). Entre o milhar e as centenas, o "e"
  * só é usado antes de uma centena redonda ou de um número abaixo de cem ("mil e cem", "mil duzentos
  * e um"), como as gramáticas consultadas escrevem.
  */
-public final class Extenso {
+public final class NumberToWords {
     /** Até 999 quatrilhões (18 dígitos). */
     private static final int MAX_DIGITS = 18;
 
     /** Até 1.999 (milésimo nonagésimo nono): acima disso as fontes consultadas não dão regra. */
     private static final int MAX_ORDINAL = 1999;
 
-    /** Palavras de 1 a 19 (grafia brasileira); o zero é escrito só por cardinal(). */
+    /** Palavras de 1 a 19 (grafia brasileira); o zero é escrito só por spellCardinal(). */
     private static final List<String> UNITS =
             List.of(
                     "",
@@ -131,7 +131,7 @@ public final class Extenso {
     /** Zeros à esquerda, menos o último dígito. */
     private static final Pattern LEADING_ZEROS = Pattern.compile("^0+(?=[0-9])");
 
-    private Extenso() {}
+    private NumberToWords() {}
 
     /** Um número inteiro como o seu sinal e os seus dígitos decimais, sem zeros à esquerda. */
     private record Whole(boolean negative, String digits) {}
@@ -143,8 +143,8 @@ public final class Extenso {
      * @return as palavras, por exemplo "mil duzentos e trinta e quatro"
      * @throws IllegalArgumentException quando {@code value} tem mais de 18 dígitos
      */
-    public static String numero(long value) {
-        return numero(value, NumeroOptions.defaults());
+    public static String cardinal(long value) {
+        return cardinal(value, CardinalOptions.defaults());
     }
 
     /**
@@ -155,8 +155,8 @@ public final class Extenso {
      * @return as palavras
      * @throws IllegalArgumentException quando {@code value} tem mais de 18 dígitos
      */
-    public static String numero(long value, NumeroOptions options) {
-        return numero(Long.toString(value), options);
+    public static String cardinal(long value, CardinalOptions options) {
+        return cardinal(Long.toString(value), options);
     }
 
     /**
@@ -167,8 +167,8 @@ public final class Extenso {
      * @throws IllegalArgumentException quando {@code value} é {@code null} ou tem mais de 18
      *     dígitos
      */
-    public static String numero(BigInteger value) {
-        return numero(value, NumeroOptions.defaults());
+    public static String cardinal(BigInteger value) {
+        return cardinal(value, CardinalOptions.defaults());
     }
 
     /**
@@ -180,8 +180,8 @@ public final class Extenso {
      * @throws IllegalArgumentException quando {@code value} é {@code null} ou tem mais de 18
      *     dígitos
      */
-    public static String numero(BigInteger value, NumeroOptions options) {
-        return numero(text(value), options);
+    public static String cardinal(BigInteger value, CardinalOptions options) {
+        return cardinal(text(value), options);
     }
 
     /**
@@ -193,8 +193,8 @@ public final class Extenso {
      * @throws IllegalArgumentException quando {@code value} não é uma string assim ou tem mais de
      *     18 dígitos
      */
-    public static String numero(String value) {
-        return numero(value, NumeroOptions.defaults());
+    public static String cardinal(String value) {
+        return cardinal(value, CardinalOptions.defaults());
     }
 
     /**
@@ -207,24 +207,25 @@ public final class Extenso {
      * @throws IllegalArgumentException quando {@code value} não é uma string assim ou tem mais de
      *     18 dígitos
      */
-    public static String numero(String value, NumeroOptions options) {
+    public static String cardinal(String value, CardinalOptions options) {
         Whole whole = readWhole(value);
         if (whole.digits().length() > MAX_DIGITS) {
             throw new IllegalArgumentException("Up to 999 quatrilhões (18 digits).");
         }
-        String words = cardinal(whole.digits(), options.feminino(), options.quatorze());
+        String words =
+                spellCardinal(whole.digits(), options.feminine(), options.alternateFourteen());
         return whole.negative() ? "menos " + words : words;
     }
 
     /**
-     * Um valor de {@code value} centavos por extenso em reais: {@code moeda(150)} é "um real e
+     * Um valor de {@code value} centavos por extenso em reais: {@code currency(150)} é "um real e
      * cinquenta centavos".
      *
      * @param value o valor em centavos
      * @return as palavras
      */
-    public static String moeda(long value) {
-        return moeda(value, MoedaOptions.defaults());
+    public static String currency(long value) {
+        return currency(value, CurrencyOptions.defaults());
     }
 
     /**
@@ -234,7 +235,7 @@ public final class Extenso {
      * @param options a grafia de 14
      * @return as palavras
      */
-    public static String moeda(long value, MoedaOptions options) {
+    public static String currency(long value, CurrencyOptions options) {
         return money(readWhole(Long.toString(value)), options);
     }
 
@@ -246,8 +247,8 @@ public final class Extenso {
      * @throws IllegalArgumentException quando {@code value} é {@code null} ou os reais têm mais de
      *     18 dígitos
      */
-    public static String moeda(BigInteger value) {
-        return moeda(value, MoedaOptions.defaults());
+    public static String currency(BigInteger value) {
+        return currency(value, CurrencyOptions.defaults());
     }
 
     /**
@@ -259,7 +260,7 @@ public final class Extenso {
      * @throws IllegalArgumentException quando {@code value} é {@code null} ou os reais têm mais de
      *     18 dígitos
      */
-    public static String moeda(BigInteger value, MoedaOptions options) {
+    public static String currency(BigInteger value, CurrencyOptions options) {
         return money(readWhole(text(value)), options);
     }
 
@@ -272,8 +273,8 @@ public final class Extenso {
      * @throws IllegalArgumentException quando {@code value} não é uma string assim ou os reais têm
      *     mais de 18 dígitos
      */
-    public static String moeda(String value) {
-        return moeda(value, MoedaOptions.defaults());
+    public static String currency(String value) {
+        return currency(value, CurrencyOptions.defaults());
     }
 
     /**
@@ -286,7 +287,7 @@ public final class Extenso {
      * @throws IllegalArgumentException quando {@code value} não é uma string assim ou os reais têm
      *     mais de 18 dígitos
      */
-    public static String moeda(String value, MoedaOptions options) {
+    public static String currency(String value, CurrencyOptions options) {
         Matcher match = value == null ? null : MONEY.matcher(value);
         if (match == null || !match.matches()) {
             throw new IllegalArgumentException(
@@ -362,13 +363,13 @@ public final class Extenso {
             }
         }
         // Toda palavra ordinal termina em "o"; o feminino termina em "a".
-        if (options.feminino()) {
+        if (options.feminine()) {
             words.replaceAll(word -> word.substring(0, word.length() - 1) + "a");
         }
         return String.join(" ", words);
     }
 
-    private static String money(Whole amount, MoedaOptions options) {
+    private static String money(Whole amount, CurrencyOptions options) {
         String padded = "00" + amount.digits();
         // digits não tem zeros à esquerda, então reais também não tem depois que o preenchimento
         // sai.
@@ -377,26 +378,27 @@ public final class Extenso {
         if (reais.length() > MAX_DIGITS) {
             throw new IllegalArgumentException("Up to 999 quatrilhões de reais (18 digits).");
         }
-        int centavos = Integer.parseInt(padded.substring(padded.length() - 2));
-        boolean quatorze = options.quatorze();
+        int cents = Integer.parseInt(padded.substring(padded.length() - 2));
+        boolean alternateFourteen = options.alternateFourteen();
         List<String> parts = new ArrayList<>();
         if (!reais.equals("0")) {
             // Um milhão, bilhão... redondo é substantivo: "um milhão de reais". reais não tem zeros
             // à esquerda, então terminar em seis zeros quer dizer um número inteiro de milhões.
             String unit =
                     reais.equals("1") ? "real" : reais.endsWith("000000") ? "de reais" : "reais";
-            parts.add(cardinal(reais, false, quatorze) + " " + unit);
+            parts.add(spellCardinal(reais, false, alternateFourteen) + " " + unit);
         }
-        if (centavos != 0) {
+        if (cents != 0) {
             parts.add(
-                    cardinal(Integer.toString(centavos), false, quatorze)
-                            + (centavos == 1 ? " centavo" : " centavos"));
+                    spellCardinal(Integer.toString(cents), false, alternateFourteen)
+                            + (cents == 1 ? " centavo" : " centavos"));
         }
         String words = parts.isEmpty() ? "zero reais" : String.join(" e ", parts);
         return amount.negative() ? "menos " + words : words;
     }
 
-    private static String cardinal(String digits, boolean feminino, boolean quatorze) {
+    private static String spellCardinal(
+            String digits, boolean feminine, boolean alternateFourteen) {
         if (digits.equals("0")) {
             return "zero";
         }
@@ -413,12 +415,18 @@ public final class Extenso {
             int scale = (MAX_DIGITS - 3 - i) / 3;
             String part;
             if (scale == 0) {
-                part = upToThousand(group, feminino, quatorze);
+                part = upToThousand(group, feminine, alternateFourteen);
             } else if (scale == 1) {
-                part = group == 1 ? "mil" : upToThousand(group, feminino, quatorze) + " mil";
+                part =
+                        group == 1
+                                ? "mil"
+                                : upToThousand(group, feminine, alternateFourteen) + " mil";
             } else {
                 List<String> names = CLASSES.get(scale - 2);
-                part = upToThousand(group, false, quatorze) + " " + names.get(group == 1 ? 0 : 1);
+                part =
+                        upToThousand(group, false, alternateFourteen)
+                                + " "
+                                + names.get(group == 1 ? 0 : 1);
             }
             // "e" antes de uma classe abaixo de cem ou de uma centena redonda (o dígito da centena
             // ou os dois últimos dígitos são zero): "mil e cem", "mil e cinquenta", "um milhão e
@@ -432,7 +440,7 @@ public final class Extenso {
     }
 
     /** De 1 a 999. */
-    private static String upToThousand(int n, boolean feminino, boolean quatorze) {
+    private static String upToThousand(int n, boolean feminine, boolean alternateFourteen) {
         if (n == 100) {
             return "cem";
         }
@@ -443,32 +451,32 @@ public final class Extenso {
             String word = HUNDREDS.get(hundreds);
             // duzentos vira duzentas; cento não muda.
             words.add(
-                    feminino && hundreds > 1 ? word.substring(0, word.length() - 2) + "as" : word);
+                    feminine && hundreds > 1 ? word.substring(0, word.length() - 2) + "as" : word);
         }
         if (rest > 0) {
-            words.add(belowHundred(rest, feminino, quatorze));
+            words.add(belowHundred(rest, feminine, alternateFourteen));
         }
         return String.join(" e ", words);
     }
 
     /** De 1 a 99. */
-    private static String belowHundred(int n, boolean feminino, boolean quatorze) {
+    private static String belowHundred(int n, boolean feminine, boolean alternateFourteen) {
         if (n < 20) {
-            return unit(n, feminino, quatorze);
+            return unit(n, feminine, alternateFourteen);
         }
         String tens = TENS.get(n / 10);
         int units = n % 10;
-        return units == 0 ? tens : tens + " e " + unit(units, feminino, quatorze);
+        return units == 0 ? tens : tens + " e " + unit(units, feminine, alternateFourteen);
     }
 
-    private static String unit(int n, boolean feminino, boolean quatorze) {
-        if (feminino && n == 1) {
+    private static String unit(int n, boolean feminine, boolean alternateFourteen) {
+        if (feminine && n == 1) {
             return "uma";
         }
-        if (feminino && n == 2) {
+        if (feminine && n == 2) {
             return "duas";
         }
-        if (quatorze && n == 14) {
+        if (alternateFourteen && n == 14) {
             return "quatorze";
         }
         return UNITS.get(n);
