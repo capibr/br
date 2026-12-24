@@ -1,0 +1,87 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://github.com/capibr/spec/schema/banks.schema.json",
+    "title": "Test cases for the banks (STR participants) package",
+    "type": "object",
+    "required": [
+        "document",
+        "description",
+        "count",
+        "withCode",
+        "first",
+        "last",
+        "codeCases",
+        "ispbCases"
+    ],
+    "additionalProperties": false,
+    "$defs": {
+        "bank": {
+            "type": "object",
+            "required": [
+                "ispb",
+                "shortName",
+                "code",
+                "compe",
+                "mainAccess",
+                "fullName",
+                "startDate"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "ispb": { "type": "string", "pattern": "^[0-9]{8}$" },
+                "shortName": { "type": "string", "minLength": 1 },
+                "code": { "type": ["string", "null"], "pattern": "^[0-9]{3}$" },
+                "compe": { "type": "boolean" },
+                "mainAccess": { "type": "string", "minLength": 1 },
+                "fullName": { "type": "string", "minLength": 1 },
+                "startDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+            }
+        },
+        "case": {
+            "type": "object",
+            "required": ["input", "bank"],
+            "additionalProperties": false,
+            "properties": {
+                "input": { "type": ["string", "integer"] },
+                "bank": {
+                    "oneOf": [{ "$ref": "#/$defs/bank" }, { "type": "null" }]
+                }
+            }
+        }
+    },
+    "properties": {
+        "$schema": { "type": "string" },
+        "document": { "const": "banks" },
+        "description": { "type": "string", "minLength": 1 },
+        "count": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "How many participants all() returns."
+        },
+        "withCode": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "How many of the participants of all() have a three-digit code."
+        },
+        "first": {
+            "$ref": "#/$defs/bank",
+            "description": "The first participant of all() (the lowest ISPB)."
+        },
+        "last": {
+            "$ref": "#/$defs/bank",
+            "description": "The last participant of all() (the highest ISPB)."
+        },
+        "codeCases": {
+            "type": "array",
+            "minItems": 1,
+            "description": "What findByCode() answers for each input; bank is null when nothing is found.",
+            "items": { "$ref": "#/$defs/case" }
+        },
+        "ispbCases": {
+            "type": "array",
+            "minItems": 1,
+            "description": "What findByIspb() answers for each input; bank is null when nothing is found.",
+            "items": { "$ref": "#/$defs/case" }
+        }
+    }
+}

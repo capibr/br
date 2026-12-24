@@ -11,7 +11,8 @@
  * pacote (package.json, composer.json, pyproject.toml, pom.xml), então um pacote novo não pede
  * edição no CI. As tabelas JSON em packages/js/<nome>/scripts/ são a fonte de dados com que os
  * testes das outras linguagens também comparam, então elas selecionam <nome> em todas as
- * linguagens. Arquivos compartilhados selecionam todos os pacotes da linguagem (o lockfile da
+ * linguagens; o mesmo vale para os geradores e as fontes oficiais em scripts/data/<nome>.* e
+ * scripts/data/<nome>/. Arquivos compartilhados selecionam todos os pacotes da linguagem (o lockfile da
  * raiz, a config do ESLint da raiz, o POM pai do Java) ou de todas as linguagens (este script, o
  * ci.yml, o spec/schema/reasons.json); Markdown, .mnema/ e os arquivos que nenhum job de CI lê
  * não selecionam nada; qualquer outro arquivo seleciona tudo, para que um arquivo desconhecido
@@ -91,6 +92,12 @@ const LANGUAGE_WIDE = {
 
 /** As tabelas de dados de um pacote JS, com as quais os testes de toda linguagem comparam. */
 const SHARED_SOURCES = /^packages\/js\/([^/]+)\/scripts\/[^/]+\.json$/;
+
+/**
+ * Os geradores (scripts/data/<nome>.mjs) e as fontes oficiais (scripts/data/<nome>/) das
+ * tabelas embutidas de um pacote em toda linguagem. Um nome que não é pacote seleciona tudo.
+ */
+const DATA_SOURCES = /^scripts\/data\/([^/.]+)(?:\.[^/]+|\/.+)$/;
 
 /**
  * Pacotes cujo diretório não é o nome do arquivo de spec que leem: o lado PHP do `faker` é o
@@ -306,6 +313,19 @@ export function classify(files, repo) {
         if (IGNORED.some((pattern) => pattern.test(file))) {
             reasons.push({ file, why: 'selects nothing' });
             continue;
+        }
+        const data = DATA_SOURCES.exec(file);
+        if (data) {
+            const touched = [];
+            for (const language of LANGUAGES) {
+                const readers = readersOf(repo, language, data[1]);
+                for (const reader of readers) hits[language].add(reader);
+                if (readers.length) touched.push(language);
+            }
+            if (touched.length) {
+                reasons.push({ file, why: `${data[1]} data (${touched.join(', ')})` });
+                continue;
+            }
         }
         if (EVERYTHING.some((pattern) => pattern.test(file))) {
             selectAll(LANGUAGES, file, 'every package');

@@ -189,7 +189,7 @@ describe('selection on a pull request', () => {
         const { packages } = affected(['packages/js/core/src/support/random.ts'], repo);
         assert.deepEqual(
             sorted(packages.js),
-            allBut('js', 'business-days', 'number-to-words', 'holidays'),
+            allBut('js', 'banks', 'business-days', 'number-to-words', 'holidays'),
         );
         assert.deepEqual(sorted(packages.php), []);
         assert.deepEqual(sorted(packages.python), []);
@@ -203,7 +203,7 @@ describe('selection on a pull request', () => {
         );
         assert.deepEqual(
             sorted(packages.java),
-            allBut('java', 'business-days', 'number-to-words', 'holidays'),
+            allBut('java', 'banks', 'business-days', 'number-to-words', 'holidays'),
         );
         assert.equal(packages.js.size + packages.php.size + packages.python.size, 0);
     });
@@ -297,6 +297,20 @@ describe('selection on a pull request', () => {
         // O script gerador em si só existe em JS.
         const script = affected(['packages/js/ddd/scripts/generate.mjs'], repo).packages;
         assert.equal(script.java.size + script.python.size + script.php.size, 0);
+    });
+
+    it('the generators and sources under scripts/data select that package in every language', () => {
+        for (const file of ['scripts/data/banks.mjs', 'scripts/data/banks/ParticipantesSTR.csv']) {
+            const { packages } = affected([file], repo);
+            for (const language of LANGUAGES) {
+                assert.deepEqual(sorted(packages[language]), ['banks'], `${file} ${language}`);
+            }
+        }
+        // Um nome que não é pacote não sabe o que lê a tabela: na dúvida, tudo.
+        const unknown = affected(['scripts/data/brand-new.mjs'], repo).packages;
+        for (const language of LANGUAGES) {
+            assert.equal(unknown[language].size, all(language).length, language);
+        }
     });
 
     it('the shared Python scripts select every Python package', () => {
