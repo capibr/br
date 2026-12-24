@@ -220,6 +220,15 @@ class BusinessDaysTest {
     }
 
     @Test
+    void addsOneMillionBusinessDaysQuickly() {
+        long started = System.nanoTime();
+        assertEquals(d(5971, 3, 3), BusinessDays.addBusinessDays("2026-01-01", 1_000_000));
+        assertEquals(1_000_000, BusinessDays.businessDaysBetween("2026-01-01", "5971-03-03"));
+        // Sem o cache, cada chamada levava segundos; o limite é folgado para máquinas lentas.
+        assertTrue(System.nanoTime() - started < 30_000_000_000L);
+    }
+
+    @Test
     void optionsAreRequired() {
         assertThrows(
                 NullPointerException.class,

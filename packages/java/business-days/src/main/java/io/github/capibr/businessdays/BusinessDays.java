@@ -1,10 +1,15 @@
 package io.github.capibr.businessdays;
 
-import io.github.capibr.holidays.HolidayOptions;
+import io.github.capibr.holidays.Holiday;
+import io.github.capibr.holidays.HolidayType;
 import io.github.capibr.holidays.Holidays;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -55,7 +60,7 @@ public final class BusinessDays {
      *     9999, ou o estado é desconhecido
      */
     public static boolean isBusinessDay(LocalDate date, BusinessDayOptions options) {
-        return isOpen(checkDate(date), options);
+        return new Calendar(options).isOpen(checkDate(date));
     }
 
     /**
@@ -81,7 +86,7 @@ public final class BusinessDays {
      *     yyyy-mm-dd} de 1950 a 9999, ou o estado é desconhecido
      */
     public static boolean isBusinessDay(String date, BusinessDayOptions options) {
-        return isOpen(parseDate(date), options);
+        return new Calendar(options).isOpen(parseDate(date));
     }
 
     /**
@@ -255,12 +260,12 @@ public final class BusinessDays {
     }
 
     private static LocalDate walk(LocalDate date, int amount, BusinessDayOptions options) {
-        Objects.requireNonNull(options, "options");
+        Calendar calendar = new Calendar(options);
         LocalDate day = date;
         int step = Integer.signum(amount);
         for (long left = Math.abs((long) amount); left > 0; ) {
             day = day.plusDays(step);
-            if (isOpen(day, options)) {
+            if (calendar.isOpen(day)) {
                 left--;
             }
         }
@@ -268,28 +273,56 @@ public final class BusinessDays {
     }
 
     private static int count(LocalDate start, LocalDate last, BusinessDayOptions options) {
-        Objects.requireNonNull(options, "options");
+        Calendar calendar = new Calendar(options);
         LocalDate day = start;
         int step = last.isAfter(start) ? 1 : -1;
         int count = 0;
         while (!day.equals(last)) {
             day = day.plusDays(step);
-            if (isOpen(day, options)) {
+            if (calendar.isOpen(day)) {
                 count += step;
             }
         }
         return count;
     }
 
-    /** De segunda a sexta e não é feriado. */
-    private static boolean isOpen(LocalDate day, BusinessDayOptions options) {
-        DayOfWeek weekday = day.getDayOfWeek();
-        if (weekday == DayOfWeek.SATURDAY || weekday == DayOfWeek.SUNDAY) {
-            return false;
+    /**
+     * Diz se um dia é útil sob as opções dadas. Os dias fechados de cada ano saem de uma só chamada
+     * a {@link Holidays#holidays(int, String)} por ano, guardada enquanto o objeto vive (uma
+     * chamada de {@code addBusinessDays} ou {@code businessDaysBetween}), para que intervalos de
+     * milhares de anos não recalculem as regras de feriado a cada dia. Fora dos anos de 1950 a
+     * 9999, {@code holidays} lança a exceção, como antes.
+     */
+    private static final class Calendar {
+        private final String uf;
+        private final boolean optional;
+        private final Map<Integer, Set<LocalDate>> closed = new HashMap<>();
+
+        Calendar(BusinessDayOptions options) {
+            Objects.requireNonNull(options, "options");
+            this.uf = options.uf();
+            this.optional = options.optional();
         }
-        return !Holidays.isHoliday(
-                day,
-                HolidayOptions.defaults().withUf(options.uf()).withOptional(options.optional()));
+
+        /** De segunda a sexta e não é feriado. */
+        boolean isOpen(LocalDate day) {
+            DayOfWeek weekday = day.getDayOfWeek();
+            if (weekday == DayOfWeek.SATURDAY || weekday == DayOfWeek.SUNDAY) {
+                return false;
+            }
+            return !closed.computeIfAbsent(day.getYear(), this::closedDays).contains(day);
+        }
+
+        /** Os feriados de {@code year} que fecham o dia, e os pontos facultativos com optional. */
+        private Set<LocalDate> closedDays(int year) {
+            Set<LocalDate> days = new HashSet<>();
+            for (Holiday holiday : Holidays.holidays(year, uf)) {
+                if (optional || holiday.type() != HolidayType.OPTIONAL) {
+                    days.add(holiday.date());
+                }
+            }
+            return days;
+        }
     }
 
     /** {@code date}, conferida: não {@code null}, de 1950 a 9999. */
