@@ -29,6 +29,7 @@ export default {
                 'phone',
                 'rg',
                 'bank-account',
+                'ibge',
                 'fake-data',
                 'faker',
                 'faker-provider',
