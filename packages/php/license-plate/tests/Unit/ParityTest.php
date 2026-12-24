@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use Capibr\Core\Contracts\DocumentMeta;
-use Capibr\LicensePlate\Placa;
+use Capibr\LicensePlate\LicensePlate;
 
 /*
  * Paridade entre linguagens: spec/license-plate.json, na raiz do repositório, é lido por este
@@ -15,7 +15,7 @@ use Capibr\LicensePlate\Placa;
  * Sobe a partir de $start até o spec/$file mais próximo, para o teste funcionar em
  * qualquer cópia do pacote (o Infection o roda a partir de um diretório temporário).
  */
-function placaSpecPath(string $start, string $file): string
+function licensePlateSpecPath(string $start, string $file): string
 {
     $dir = $start;
     while (!is_file($dir . '/spec/' . $file)) {
@@ -42,7 +42,7 @@ function placaSpecPath(string $start, string $file): string
  *     }>,
  * } $spec
  */
-$spec = json_decode((string) file_get_contents(placaSpecPath(__DIR__, 'license-plate.json')), true, 512, JSON_THROW_ON_ERROR);
+$spec = json_decode((string) file_get_contents(licensePlateSpecPath(__DIR__, 'license-plate.json')), true, 512, JSON_THROW_ON_ERROR);
 
 describe('Parity: spec/license-plate.json, same answers in PHP and TypeScript', function () use ($spec) {
     it('is the plate spec', function () use ($spec) {
@@ -57,16 +57,16 @@ describe('Parity: spec/license-plate.json, same answers in PHP and TypeScript', 
         $name = sprintf('case %d %s %s', $i, $verb, json_encode($case['input'], JSON_THROW_ON_ERROR));
 
         it($name, function () use ($case) {
-            $result = Placa::validateValue($case['input']);
+            $result = LicensePlate::validateValue($case['input']);
 
             expect($result->valid)->toBe($case['valid'])
                 ->and($result->reason?->value)->toBe($case['reason'] ?? null);
             if (array_key_exists('normalized', $case)) {
                 expect($result->normalized)->toBe($case['normalized'])
-                    ->and(Placa::stripValue($case['input']))->toBe($case['normalized']);
+                    ->and(LicensePlate::stripValue($case['input']))->toBe($case['normalized']);
             }
             if (array_key_exists('formatted', $case)) {
-                expect(Placa::formatValue($case['input']))->toBe($case['formatted']);
+                expect(LicensePlate::formatValue($case['input']))->toBe($case['formatted']);
             }
             if (!$case['valid']) {
                 expect($result->meta)->toBeNull();

@@ -20,20 +20,20 @@ use Capibr\Core\Support\Random;
  *
  * meta->pattern diz qual delas uma placa válida usa: 'mercosul' ou 'old'.
  *
- * Use como objeto (`(new Placa($value))->validate()`, com listas de permissão e de bloqueio)
+ * Use como objeto (`(new LicensePlate($value))->validate()`, com listas de permissão e de bloqueio)
  * ou pelos atalhos estáticos, que espelham os auxiliares do TypeScript:
  *
  * | PHP                          | TypeScript       |
  * | ---------------------------- | ---------------- |
- * | `Placa::validateValue($v)`   | `validate(v)`    |
- * | `Placa::isValidValue($v)`    | `isValid(v)`     |
- * | `Placa::formatValue($v)`     | `format(v)`      |
- * | `Placa::stripValue($v)`      | `strip(v)`       |
- * | `Placa::generate($f, $old)`  | `generate(f, o)` |
+ * | `LicensePlate::validateValue($v)`   | `validate(v)`    |
+ * | `LicensePlate::isValidValue($v)`    | `isValid(v)`     |
+ * | `LicensePlate::formatValue($v)`     | `format(v)`      |
+ * | `LicensePlate::stripValue($v)`      | `strip(v)`       |
+ * | `LicensePlate::generate($f, $old)`  | `generate(f, o)` |
  *
  * @api
  */
-final class Placa extends AbstractValidatableDocument
+final class LicensePlate extends AbstractValidatableDocument
 {
     /** Letras de onde a placa sorteia, na ordem em que o gerador as sorteia. */
     private const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
