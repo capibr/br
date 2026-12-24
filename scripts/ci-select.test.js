@@ -300,11 +300,20 @@ describe('selection on a pull request', () => {
     });
 
     it('the generators and sources under scripts/data select that package in every language', () => {
-        for (const file of ['scripts/data/banks.mjs', 'scripts/data/banks/ParticipantesSTR.csv']) {
-            const { packages } = affected([file], repo);
+        const sources = {
+            'scripts/data/banks.mjs': 'banks',
+            'scripts/data/banks/ParticipantesSTR.csv': 'banks',
+            'scripts/data/ibge/generate.py': 'ibge',
+            'scripts/data/ibge/RELATORIO_DTB_BRASIL_2025_MUNICIPIOS.csv': 'ibge',
+            'scripts/data/ncm.mjs': 'ncm',
+            'scripts/data/cfop.py': 'cfop',
+        };
+        for (const [file, pkg] of Object.entries(sources)) {
+            const { packages, reasons } = affected([file], repo);
             for (const language of LANGUAGES) {
-                assert.deepEqual(sorted(packages[language]), ['banks'], `${file} ${language}`);
+                assert.deepEqual(sorted(packages[language]), [pkg], `${file} ${language}`);
             }
+            assert.deepEqual(reasons, [{ file, why: `${pkg} data (js, php, python, java)` }]);
         }
         // Um nome que não é pacote não sabe o que lê a tabela: na dúvida, tudo.
         const unknown = affected(['scripts/data/brand-new.mjs'], repo).packages;

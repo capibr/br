@@ -11,12 +11,13 @@
  * pacote (package.json, composer.json, pyproject.toml, pom.xml), então um pacote novo não pede
  * edição no CI. As tabelas JSON em packages/js/<nome>/scripts/ são a fonte de dados com que os
  * testes das outras linguagens também comparam, então elas selecionam <nome> em todas as
- * linguagens; o mesmo vale para os geradores e as fontes oficiais em scripts/data/<nome>.* e
- * scripts/data/<nome>/. Arquivos compartilhados selecionam todos os pacotes da linguagem (o lockfile da
- * raiz, a config do ESLint da raiz, o POM pai do Java) ou de todas as linguagens (este script, o
- * ci.yml, o spec/schema/reasons.json); Markdown, .mnema/ e os arquivos que nenhum job de CI lê
- * não selecionam nada; qualquer outro arquivo seleciona tudo, para que um arquivo desconhecido
- * nunca pule um teste.
+ * linguagens; o mesmo vale para os geradores e as fontes oficiais das tabelas embutidas, em
+ * scripts/data/<nome>.* (banks.mjs, ncm.mjs, cfop.py) e scripts/data/<nome>/ (banks/, ibge/).
+ * Arquivos compartilhados selecionam todos os pacotes da linguagem (o lockfile da raiz, a config
+ * do ESLint da raiz, o POM pai do Java) ou de todas as linguagens (este script, o ci.yml, o
+ * spec/schema/reasons.json); Markdown, .mnema/ e os arquivos que nenhum job de CI lê não
+ * selecionam nada; qualquer outro arquivo seleciona tudo, para que um arquivo desconhecido nunca
+ * pule um teste.
  *
  * Modos:
  *   --mode pr --base <rev> --head <rev>    pacotes afetados, em todas as versões de runtime
@@ -94,8 +95,9 @@ const LANGUAGE_WIDE = {
 const SHARED_SOURCES = /^packages\/js\/([^/]+)\/scripts\/[^/]+\.json$/;
 
 /**
- * Os geradores (scripts/data/<nome>.mjs) e as fontes oficiais (scripts/data/<nome>/) das
- * tabelas embutidas de um pacote em toda linguagem. Um nome que não é pacote seleciona tudo.
+ * Os geradores (scripts/data/<nome>.mjs, scripts/data/<nome>.py) e as fontes oficiais
+ * (scripts/data/<nome>/) das tabelas embutidas de um pacote em toda linguagem. Um nome que não é
+ * pacote seleciona tudo.
  */
 const DATA_SOURCES = /^scripts\/data\/([^/.]+)(?:\.[^/]+|\/.+)$/;
 
