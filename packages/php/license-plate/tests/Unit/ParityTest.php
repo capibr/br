@@ -45,7 +45,7 @@ function licensePlateSpecPath(string $start, string $file): string
 $spec = json_decode((string) file_get_contents(licensePlateSpecPath(__DIR__, 'license-plate.json')), true, 512, JSON_THROW_ON_ERROR);
 
 describe('Parity: spec/license-plate.json, same answers in PHP and TypeScript', function () use ($spec) {
-    it('is the plate spec', function () use ($spec) {
+    it('is the license-plate spec', function () use ($spec) {
         expect($spec['document'])->toBe('license-plate')
             ->and($spec['cases'])->not->toBeEmpty();
     });
