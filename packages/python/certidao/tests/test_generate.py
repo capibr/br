@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import random
 import re
+import time
 from collections.abc import Iterator
 
 import pytest
@@ -36,14 +37,16 @@ def test_generates_valid_numbers() -> None:
     for _ in range(300):
         value = generate()
         assert re.fullmatch("[0-9]{6}0155[0-9]{4}[123457][0-9]{17}", value)
-        assert 1976 <= int(value[10:14]) <= 2025
+        assert 1976 <= int(value[10:14]) <= time.gmtime().tm_year
         result = validate(value)
         assert result.valid
         assert result.meta is not None
         assert result.meta.type is not None
 
 
-def test_draws_each_part_in_order() -> None:
+def test_draws_each_part_in_order(monkeypatch: pytest.MonkeyPatch) -> None:
+    # 2025-06-01 em UTC.
+    monkeypatch.setattr(time, "time", lambda: 1_748_736_000.0)
     calls = draw([*digits("001883"), 1987, 0, *digits("00018050"), *digits("0000566")])
     assert Certidao.generate() == "00188301551987100018050000056665"
     assert calls == [
@@ -65,3 +68,16 @@ def test_a_seeded_source_repeats_the_same_numbers() -> None:
     first = [generate() for _ in range(5)]
     use_source(random.Random(2026).randint)
     assert [generate() for _ in range(5)] == first
+
+
+def test_ends_the_year_range_at_the_current_year_in_utc(monkeypatch: pytest.MonkeyPatch) -> None:
+    # 2032-01-01 às 02h30 em UTC, ainda 31/12/2031 em UTC-3.
+    monkeypatch.setattr(time, "time", lambda: 1_956_537_000.0)
+    calls = draw([*digits("000000"), 2032, 0, *digits("000000000000000")])
+    assert generate()[10:14] == "2032"
+    assert calls[6] == (1976, 2032)
+    # 2031-12-31 às 23h59 em UTC.
+    monkeypatch.setattr(time, "time", lambda: 1_956_527_940.0)
+    calls = draw([*digits("000000"), 2031, 0, *digits("000000000000000")])
+    assert generate()[10:14] == "2031"
+    assert calls[6] == (1976, 2031)

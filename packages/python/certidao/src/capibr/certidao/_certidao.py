@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import time
+
 from capibr.core import (
     AbstractValidatableDocument,
     DocumentMeta,
@@ -38,16 +40,17 @@ class Certidao(AbstractValidatableDocument):
     def generate() -> str:
         """Gera uma matrícula válida de 32 dígitos, só para dados de teste.
 
-        Um código de serventia sorteado, acervo 01, RCPN 55, um ano de 1976 a 2025, um
-        dos tipos de livro conhecidos, livro, folha e termo sorteados e então os dois
-        dígitos verificadores. Não aponta para um registro real.
+        Um código de serventia sorteado, acervo 01, RCPN 55, um ano de 1976 até o ano
+        corrente (pelo relógio, em UTC), um dos tipos de livro conhecidos, livro, folha e
+        termo sorteados e então os dois dígitos verificadores. Não aponta para um registro
+        real.
         """
         book_types = list(BOOK_TYPES)
         base = (
             random_digits(6)
             + "01"
             + "55"
-            + str(random_int(1976, 2025))
+            + str(random_int(1976, time.gmtime(time.time()).tm_year))
             + book_types[random_int(0, len(book_types) - 1)]
             + random_digits(5)
             + random_digits(3)
