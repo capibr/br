@@ -5,25 +5,25 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * Resultado completo de {@link ContaBancaria#validate(String, String, String)}. Espelha o {@code
- * ContaBancariaResult} de TypeScript e a classe de PHP e a dataclass de Python de mesmo nome;
- * {@link #toMap()} dá as chaves que as outras linguagens (e o {@code spec/}) usam.
+ * Resultado completo de {@link BankAccount#validate(String, String, String)}. Espelha o {@code
+ * BankAccountResult} de TypeScript e a classe de PHP e a dataclass de Python de mesmo nome; {@link
+ * #toMap()} dá as chaves que as outras linguagens (e o {@code spec/}) usam.
  *
  * @param valid se a agência e a conta são válidas, dígitos verificadores incluídos
  * @param reason por que não, ou {@code null} quando válidas
  * @param field a entrada a que o motivo se refere, ou {@code null} quando válidas
  * @param bank o código COMPE de três dígitos do banco ({@code "001"}), ou {@code null} quando o
  *     código não tem esse formato
- * @param agencia a agência como {@link ContaBancaria#strip(String)} a dá
- * @param conta a conta como {@link ContaBancaria#strip(String)} a dá
+ * @param branch a agência como {@link BankAccount#strip(String)} a dá
+ * @param account a conta como {@link BankAccount#strip(String)} a dá
  */
-public record ContaBancariaResult(
+public record BankAccountResult(
         boolean valid,
-        ContaBancariaReason reason,
-        ContaBancariaField field,
+        BankAccountReason reason,
+        BankAccountField field,
         String bank,
-        String agencia,
-        String conta) {
+        String branch,
+        String account) {
 
     /**
      * Os componentes como dados simples, no formato do objeto de TypeScript, com o motivo e o campo
@@ -37,8 +37,8 @@ public record ContaBancariaResult(
         map.put("reason", reason == null ? null : reason.code());
         map.put("field", field == null ? null : field.code());
         map.put("bank", bank);
-        map.put("agencia", agencia);
-        map.put("conta", conta);
+        map.put("branch", branch);
+        map.put("account", account);
         return Collections.unmodifiableMap(map);
     }
 }

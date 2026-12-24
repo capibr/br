@@ -4,19 +4,19 @@ package io.github.capibr.bankaccount;
  * A qual entrada uma validação que falhou se refere; {@link #code()} dá a string que as outras
  * linguagens usam.
  */
-public enum ContaBancariaField {
+public enum BankAccountField {
     /** O código do banco. */
     BANK("bank"),
 
     /** A agência. */
-    AGENCIA("agencia"),
+    BRANCH("branch"),
 
     /** A conta. */
-    CONTA("conta");
+    ACCOUNT("account");
 
     private final String code;
 
-    ContaBancariaField(String code) {
+    BankAccountField(String code) {
         this.code = code;
     }
 

@@ -33,10 +33,6 @@ import org.junit.jupiter.params.provider.MethodSource;
 class ParityTest {
     private static final Gson GSON = new GsonBuilder().serializeNulls().create();
 
-    /** O campo do spec (branch, account) pelo código que a API ainda dá (agencia, conta). */
-    private static final Map<String, String> SPEC_FIELDS =
-            Map.of("agencia", "branch", "conta", "account");
-
     private static JsonObject spec() throws IOException {
         Path file = SpecFiles.find("bank-account.json");
         return JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8))
@@ -53,11 +49,11 @@ class ParityTest {
     }
 
     @Test
-    void isTheContaBancariaSpec() throws IOException {
+    void isTheBankAccountSpec() throws IOException {
         JsonObject spec = spec();
         assertEquals("bank-account", spec.get("document").getAsString());
         assertFalse(spec.getAsJsonArray("cases").isEmpty());
-        assertEquals(spec.get("supportedBanks"), GSON.toJsonTree(ContaBancaria.supportedBanks()));
+        assertEquals(spec.get("supportedBanks"), GSON.toJsonTree(BankAccount.supportedBanks()));
     }
 
     @Test
@@ -71,20 +67,20 @@ class ParityTest {
     @MethodSource("cases")
     void matchesTheSpec(int index, JsonObject c) {
         JsonPrimitive bank = c.getAsJsonPrimitive("bank");
-        String agencia = c.get("branch").getAsString();
-        String conta = c.get("account").getAsString();
-        ContaBancariaResult result =
+        String branch = c.get("branch").getAsString();
+        String account = c.get("account").getAsString();
+        BankAccountResult result =
                 bank.isNumber()
-                        ? ContaBancaria.validate(bank.getAsInt(), agencia, conta)
-                        : ContaBancaria.validate(bank.getAsString(), agencia, conta);
-        AgenciaConta formatted =
+                        ? BankAccount.validate(bank.getAsInt(), branch, account)
+                        : BankAccount.validate(bank.getAsString(), branch, account);
+        BranchAndAccount formatted =
                 bank.isNumber()
-                        ? ContaBancaria.format(bank.getAsInt(), agencia, conta)
-                        : ContaBancaria.format(bank.getAsString(), agencia, conta);
+                        ? BankAccount.format(bank.getAsInt(), branch, account)
+                        : BankAccount.format(bank.getAsString(), branch, account);
         boolean valid =
                 bank.isNumber()
-                        ? ContaBancaria.isValid(bank.getAsInt(), agencia, conta)
-                        : ContaBancaria.isValid(bank.getAsString(), agencia, conta);
+                        ? BankAccount.isValid(bank.getAsInt(), branch, account)
+                        : BankAccount.isValid(bank.getAsString(), branch, account);
 
         assertEquals(c.get("valid").getAsBoolean(), result.valid(), "valid");
         assertEquals(c.get("valid").getAsBoolean(), valid, "isValid");
@@ -94,21 +90,16 @@ class ParityTest {
                 "reason");
         assertEquals(
                 c.has("field") ? c.get("field").getAsString() : null,
-                result.field() == null
-                        ? null
-                        : SPEC_FIELDS.getOrDefault(result.field().code(), result.field().code()),
+                result.field() == null ? null : result.field().code(),
                 "field");
         Map<String, Object> normalized = new LinkedHashMap<>();
         normalized.put("bank", result.bank());
-        normalized.put("branch", result.agencia());
-        normalized.put("account", result.conta());
+        normalized.put("branch", result.branch());
+        normalized.put("account", result.account());
         assertEquals(c.get("normalized"), GSON.toJsonTree(normalized), "normalized");
-        Map<String, Object> formattedInSpecTerms = new LinkedHashMap<>();
-        formattedInSpecTerms.put("branch", formatted.agencia());
-        formattedInSpecTerms.put("account", formatted.conta());
-        assertEquals(c.get("formatted"), GSON.toJsonTree(formattedInSpecTerms), "formatted");
+        assertEquals(c.get("formatted"), GSON.toJsonTree(formatted.toMap()), "formatted");
         assertEquals(
                 c.get("normalized").getAsJsonObject().get("branch").getAsString(),
-                ContaBancaria.strip(agencia));
+                BankAccount.strip(branch));
     }
 }

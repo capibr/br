@@ -5,23 +5,23 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * Uma agência e uma conta, como {@link ContaBancaria#format(String, String, String)} e {@link
- * ContaBancaria#generate(String)} as dão.
+ * Uma agência e uma conta, como {@link BankAccount#format(String, String, String)} e {@link
+ * BankAccount#generate(String)} as dão.
  *
- * @param agencia a agência, com o dígito verificador quando a agência do banco tem um
- * @param conta a conta com o dígito verificador
+ * @param branch a agência, com o dígito verificador quando a agência do banco tem um
+ * @param account a conta com o dígito verificador
  */
-public record AgenciaConta(String agencia, String conta) {
+public record BranchAndAccount(String branch, String account) {
 
     /**
      * Os componentes como dados simples, no formato do objeto de TypeScript.
      *
-     * @return um mapa imutável com as chaves {@code "agencia"} e {@code "conta"}
+     * @return um mapa imutável com as chaves {@code "branch"} e {@code "account"}
      */
     public Map<String, Object> toMap() {
         Map<String, Object> map = new LinkedHashMap<>();
-        map.put("agencia", agencia);
-        map.put("conta", conta);
+        map.put("branch", branch);
+        map.put("account", account);
         return Collections.unmodifiableMap(map);
     }
 }

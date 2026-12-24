@@ -14,7 +14,7 @@ import java.util.regex.Pattern;
  * ({@code 1}) ou como string de 1 a 3 dígitos com espaços em branco ASCII opcionais em volta
  * ({@code "001"}, {@code " 1 "}).
  */
-public final class ContaBancaria {
+public final class BankAccount {
     /** O que uma agência ou uma conta descarta: espaços em branco ASCII, pontos e hifens. */
     private static final Pattern SEPARATORS = Pattern.compile("[\\t\\n\\x0B\\f\\r .-]");
 
@@ -33,15 +33,15 @@ public final class ContaBancaria {
     /** A maiúscula de cada letra de {@link #LOWER}. */
     private static final String UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
-    private ContaBancaria() {}
+    private BankAccount() {}
 
     /**
      * Uma agência ou uma conta lida como o banco a organiza: o número (completado com zeros) e o
      * seu dígito verificador ({@code null} quando o campo não tem), ou o motivo de não poder ser
      * lida.
      */
-    private record Field(String number, String dv, ContaBancariaReason reason) {
-        static Field failure(ContaBancariaReason reason) {
+    private record Field(String number, String dv, BankAccountReason reason) {
+        static Field failure(BankAccountReason reason) {
             return new Field(null, null, reason);
         }
 
@@ -78,51 +78,75 @@ public final class ContaBancaria {
      * verificador; {@code field()} diz a qual delas o motivo se refere.
      *
      * @param bank o código COMPE, por exemplo {@code "001"}
-     * @param agencia a agência, com o dígito verificador quando a agência do banco tem um ({@code
+     * @param branch a agência, com o dígito verificador quando a agência do banco tem um ({@code
      *     "1234-3"} no Banco do Brasil, {@code "1234"} no Itaú)
-     * @param conta a conta com o dígito verificador ({@code "12345-6"}); os zeros à esquerda podem
-     *     ser omitidos
+     * @param account a conta com o dígito verificador ({@code "12345-6"}); os zeros à esquerda
+     *     podem ser omitidos
      * @return o resultado
      */
-    public static ContaBancariaResult validate(String bank, String agencia, String conta) {
-        String ag = strip(agencia);
-        String ct = strip(conta);
+    public static BankAccountResult validate(String bank, String branch, String account) {
+        String strippedBranch = strip(branch);
+        String strippedAccount = strip(account);
         String code = normalizeBank(bank);
         BankRule rule = Rules.RULES.get(code);
         if (rule == null) {
             return result(
-                    ContaBancariaReason.UNSUPPORTED_BANK, ContaBancariaField.BANK, code, ag, ct);
+                    BankAccountReason.UNSUPPORTED_BANK,
+                    BankAccountField.BANK,
+                    code,
+                    strippedBranch,
+                    strippedAccount);
         }
-        Field agency = readAgency(rule, ag);
-        if (agency.reason() != null) {
-            return result(agency.reason(), ContaBancariaField.AGENCIA, code, ag, ct);
-        }
-        Field account = readAccount(rule, ct);
-        if (account.reason() != null) {
-            return result(account.reason(), ContaBancariaField.CONTA, code, ag, ct);
-        }
-        if (rule.agencyDv() != null
-                && !rule.agencyDv().apply(agency.number()).contains(agency.dv())) {
+        Field branchField = readBranch(rule, strippedBranch);
+        if (branchField.reason() != null) {
             return result(
-                    ContaBancariaReason.BAD_CHECK_DIGIT, ContaBancariaField.AGENCIA, code, ag, ct);
+                    branchField.reason(),
+                    BankAccountField.BRANCH,
+                    code,
+                    strippedBranch,
+                    strippedAccount);
         }
-        if (!rule.accountDv().apply(agency.number(), account.number()).contains(account.dv())) {
+        Field accountField = readAccount(rule, strippedAccount);
+        if (accountField.reason() != null) {
             return result(
-                    ContaBancariaReason.BAD_CHECK_DIGIT, ContaBancariaField.CONTA, code, ag, ct);
+                    accountField.reason(),
+                    BankAccountField.ACCOUNT,
+                    code,
+                    strippedBranch,
+                    strippedAccount);
         }
-        return new ContaBancariaResult(true, null, null, code, ag, ct);
+        if (rule.branchDv() != null
+                && !rule.branchDv().apply(branchField.number()).contains(branchField.dv())) {
+            return result(
+                    BankAccountReason.BAD_CHECK_DIGIT,
+                    BankAccountField.BRANCH,
+                    code,
+                    strippedBranch,
+                    strippedAccount);
+        }
+        if (!rule.accountDv()
+                .apply(branchField.number(), accountField.number())
+                .contains(accountField.dv())) {
+            return result(
+                    BankAccountReason.BAD_CHECK_DIGIT,
+                    BankAccountField.ACCOUNT,
+                    code,
+                    strippedBranch,
+                    strippedAccount);
+        }
+        return new BankAccountResult(true, null, null, code, strippedBranch, strippedAccount);
     }
 
     /**
      * Valida uma agência e uma conta de um banco dado como número.
      *
      * @param bank o código COMPE, por exemplo {@code 1}
-     * @param agencia a agência, com o dígito verificador quando a agência do banco tem um
-     * @param conta a conta com o dígito verificador
+     * @param branch a agência, com o dígito verificador quando a agência do banco tem um
+     * @param account a conta com o dígito verificador
      * @return o resultado
      */
-    public static ContaBancariaResult validate(int bank, String agencia, String conta) {
-        return validate(Integer.toString(bank), agencia, conta);
+    public static BankAccountResult validate(int bank, String branch, String account) {
+        return validate(Integer.toString(bank), branch, account);
     }
 
     /**
@@ -130,12 +154,12 @@ public final class ContaBancaria {
      * incluídos.
      *
      * @param bank o código COMPE, por exemplo {@code "001"}
-     * @param agencia a agência
-     * @param conta a conta
+     * @param branch a agência
+     * @param account a conta
      * @return se são válidas
      */
-    public static boolean isValid(String bank, String agencia, String conta) {
-        return validate(bank, agencia, conta).valid();
+    public static boolean isValid(String bank, String branch, String account) {
+        return validate(bank, branch, account).valid();
     }
 
     /**
@@ -143,12 +167,12 @@ public final class ContaBancaria {
      * incluídos.
      *
      * @param bank o código COMPE, por exemplo {@code 1}
-     * @param agencia a agência
-     * @param conta a conta
+     * @param branch a agência
+     * @param account a conta
      * @return se são válidas
      */
-    public static boolean isValid(int bank, String agencia, String conta) {
-        return validate(bank, agencia, conta).valid();
+    public static boolean isValid(int bank, String branch, String account) {
+        return validate(bank, branch, account).valid();
     }
 
     /**
@@ -158,35 +182,35 @@ public final class ContaBancaria {
      * suportado, são devolvidos como {@link #strip(String)} os dá.
      *
      * @param bank o código COMPE, por exemplo {@code "001"}
-     * @param agencia a agência
-     * @param conta a conta
+     * @param branch a agência
+     * @param account a conta
      * @return a agência e a conta formatadas
      */
-    public static AgenciaConta format(String bank, String agencia, String conta) {
-        String ag = strip(agencia);
-        String ct = strip(conta);
+    public static BranchAndAccount format(String bank, String branch, String account) {
+        String strippedBranch = strip(branch);
+        String strippedAccount = strip(account);
         String code = normalizeBank(bank);
         BankRule rule = Rules.RULES.get(code);
         if (rule == null) {
-            return new AgenciaConta(ag, ct);
+            return new BranchAndAccount(strippedBranch, strippedAccount);
         }
-        Field agency = readAgency(rule, ag);
-        Field account = readAccount(rule, ct);
-        return new AgenciaConta(
-                agency.reason() == null ? agency.mask() : ag,
-                account.reason() == null ? account.mask() : ct);
+        Field branchField = readBranch(rule, strippedBranch);
+        Field accountField = readAccount(rule, strippedAccount);
+        return new BranchAndAccount(
+                branchField.reason() == null ? branchField.mask() : strippedBranch,
+                accountField.reason() == null ? accountField.mask() : strippedAccount);
     }
 
     /**
      * A agência e a conta no layout do banco, para um banco dado como número.
      *
      * @param bank o código COMPE, por exemplo {@code 1}
-     * @param agencia a agência
-     * @param conta a conta
+     * @param branch a agência
+     * @param account a conta
      * @return a agência e a conta formatadas
      */
-    public static AgenciaConta format(int bank, String agencia, String conta) {
-        return format(Integer.toString(bank), agencia, conta);
+    public static BranchAndAccount format(int bank, String branch, String account) {
+        return format(Integer.toString(bank), branch, account);
     }
 
     /**
@@ -196,7 +220,7 @@ public final class ContaBancaria {
      * @return a agência e a conta
      * @throws IllegalArgumentException quando o banco não é suportado
      */
-    public static AgenciaConta generate(String bank) {
+    public static BranchAndAccount generate(String bank) {
         return generate(bank, false);
     }
 
@@ -207,7 +231,7 @@ public final class ContaBancaria {
      * @return a agência e a conta
      * @throws IllegalArgumentException quando o banco não é suportado
      */
-    public static AgenciaConta generate(int bank) {
+    public static BranchAndAccount generate(int bank) {
         return generate(Integer.toString(bank), false);
     }
 
@@ -219,7 +243,7 @@ public final class ContaBancaria {
      * @return a agência e a conta
      * @throws IllegalArgumentException quando o banco não é suportado
      */
-    public static AgenciaConta generate(int bank, boolean formatted) {
+    public static BranchAndAccount generate(int bank, boolean formatted) {
         return generate(Integer.toString(bank), formatted);
     }
 
@@ -233,18 +257,20 @@ public final class ContaBancaria {
      * @return a agência e a conta
      * @throws IllegalArgumentException quando o banco não é suportado
      */
-    public static AgenciaConta generate(String bank, boolean formatted) {
+    public static BranchAndAccount generate(String bank, boolean formatted) {
         String code = normalizeBank(bank);
         BankRule rule = Rules.RULES.get(code);
         if (rule == null) {
             throw new IllegalArgumentException("conta-bancaria: unsupported bank \"" + bank + "\"");
         }
-        String agency = RandomSource.randomDigits(4);
-        String account = RandomSource.randomDigits(rule.accountLength());
-        String agencia =
-                rule.agencyDv() == null ? agency : agency + rule.agencyDv().apply(agency).get(0);
-        String conta = account + rule.accountDv().apply(agency, account).get(0);
-        return formatted ? format(bank, agencia, conta) : new AgenciaConta(agencia, conta);
+        String branchNumber = RandomSource.randomDigits(4);
+        String accountNumber = RandomSource.randomDigits(rule.accountLength());
+        String branch =
+                rule.branchDv() == null
+                        ? branchNumber
+                        : branchNumber + rule.branchDv().apply(branchNumber).get(0);
+        String account = accountNumber + rule.accountDv().apply(branchNumber, accountNumber).get(0);
+        return formatted ? format(bank, branch, account) : new BranchAndAccount(branch, account);
     }
 
     /**
@@ -278,13 +304,13 @@ public final class ContaBancaria {
         return isSupported(Integer.toString(bank));
     }
 
-    private static ContaBancariaResult result(
-            ContaBancariaReason reason,
-            ContaBancariaField field,
+    private static BankAccountResult result(
+            BankAccountReason reason,
+            BankAccountField field,
             String bank,
-            String ag,
-            String ct) {
-        return new ContaBancariaResult(false, reason, field, bank, ag, ct);
+            String strippedBranch,
+            String strippedAccount) {
+        return new BankAccountResult(false, reason, field, bank, strippedBranch, strippedAccount);
     }
 
     /**
@@ -300,8 +326,8 @@ public final class ContaBancaria {
         return BANK.matcher(value).matches() ? "0".repeat(3 - value.length()) + value : null;
     }
 
-    private static Field readAgency(BankRule rule, String value) {
-        return readField(value, rule.agencyDv() == null ? null : dvChars(rule), 4, 4);
+    private static Field readBranch(BankRule rule, String value) {
+        return readField(value, rule.branchDv() == null ? null : dvChars(rule), 4, 4);
     }
 
     private static Field readAccount(BankRule rule, String value) {
@@ -327,15 +353,15 @@ public final class ContaBancaria {
             // Um valor vazio não tem dígito verificador: o número vazio então é wrong_length.
             dv = value.isEmpty() ? "" : value.substring(value.length() - 1);
             if (!dvChars.contains(dv)) {
-                return Field.failure(ContaBancariaReason.INVALID_FORMAT);
+                return Field.failure(BankAccountReason.INVALID_FORMAT);
             }
             number = value.substring(0, value.length() - dv.length());
         }
         if (NON_DIGIT.matcher(number).find()) {
-            return Field.failure(ContaBancariaReason.INVALID_FORMAT);
+            return Field.failure(BankAccountReason.INVALID_FORMAT);
         }
         if (number.length() < min || number.length() > max) {
-            return Field.failure(ContaBancariaReason.WRONG_LENGTH);
+            return Field.failure(BankAccountReason.WRONG_LENGTH);
         }
         return new Field("0".repeat(max - number.length()) + number, dv, null);
     }

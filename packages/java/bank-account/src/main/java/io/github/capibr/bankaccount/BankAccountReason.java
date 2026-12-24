@@ -7,7 +7,7 @@ package io.github.capibr.bankaccount;
  * dígito verificador ele implementa (a conta então nunca é informada como válida). {@link #code()}
  * dá a string que as outras linguagens usam.
  */
-public enum ContaBancariaReason {
+public enum BankAccountReason {
     /**
      * A agência ou a conta tem um caractere que não é dígito, ou um dígito verificador que o banco
      * não usa.
@@ -27,7 +27,7 @@ public enum ContaBancariaReason {
 
     private final String code;
 
-    ContaBancariaReason(String code) {
+    BankAccountReason(String code) {
         this.code = code;
     }
 
