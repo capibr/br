@@ -8,8 +8,10 @@ from capibr.core._errors import ValidationError, ValidationException
 from capibr.core._random import RandomSource, random_digits, random_int, use_source
 from capibr.core._reason import ReasonCode
 from capibr.core._result import DocumentMeta, ValidationResult
+from capibr.core._uf import UFS, normalize_uf
 
 __all__ = [
+    "UFS",
     "AbstractValidatableDocument",
     "DocumentMeta",
     "RandomSource",
@@ -18,6 +20,7 @@ __all__ = [
     "ValidationError",
     "ValidationException",
     "ValidationResult",
+    "normalize_uf",
     "random_digits",
     "random_int",
     "use_source",
