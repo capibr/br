@@ -117,6 +117,11 @@ alguns dos seus BINs começam com 4, 5 ou 6 e seriam lidos como Visa ou Masterca
 A bandeira é uma estimativa: as faixas mudam quando os emissores mudam, então não use
 `meta().brand()` para autorizar um pagamento.
 
+`meta().brand()` sai só do prefixo (o BIN): o tamanho do número não é conferido contra a bandeira.
+Um número de 8 a 19 dígitos que passa no Luhn é válido seja qual for a bandeira, então
+`3400000000000000` (16 dígitos) vem como `amex`, embora os cartões American Express tenham 15, e
+`4111111111119` (13 dígitos) vem como `visa`.
+
 ## Formato
 
 `format()` agrupa os dígitos como no cartão impresso: `4-6-5` para American Express (15 dígitos,
