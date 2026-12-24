@@ -37,7 +37,7 @@ class RulesTest {
     }
 
     @Test
-    void rulesAreRegrasJsonRegenerated() throws IOException {
+    void rulesAreRulesJsonRegenerated() throws IOException {
         JsonObject data =
                 JsonParser.parseString(
                                 Files.readString(findSource(Path.of("")), StandardCharsets.UTF_8))

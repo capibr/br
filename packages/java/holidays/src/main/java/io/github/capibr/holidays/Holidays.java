@@ -16,7 +16,7 @@ import java.util.regex.Pattern;
  * linguagem gera as suas regras; cada regra cita a sua base legal. As datas são {@link LocalDate}s,
  * ou strings {@code yyyy-mm-dd} lidas como datas do calendário, de 1950 a 9999.
  */
-public final class Feriados {
+public final class Holidays {
     /** Os 26 estados e o Distrito Federal, em ordem alfabética. */
     public static final List<String> UFS =
             List.of(
@@ -54,7 +54,7 @@ public final class Feriados {
     private static final Comparator<Holiday> BY_DATE_AND_TYPE =
             Comparator.comparing(Holiday::date).thenComparing(Holiday::type);
 
-    private Feriados() {}
+    private Holidays() {}
 
     /**
      * Todos os feriados nacionais e pontos facultativos federais de {@code year}, ordenados por

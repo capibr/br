@@ -1,7 +1,7 @@
 package io.github.capibr.businessdays;
 
-import io.github.capibr.holidays.Feriados;
 import io.github.capibr.holidays.HolidayOptions;
+import io.github.capibr.holidays.Holidays;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.util.Objects;
@@ -19,7 +19,7 @@ import java.util.regex.Pattern;
  * estado desconhecido não lança exceção numa data que cai no sábado ou no domingo, como nas outras
  * linguagens.
  */
-public final class DiasUteis {
+public final class BusinessDays {
     /** Primeiro ano que {@code capibr-holidays} conhece. */
     static final int MIN_YEAR = 1950;
 
@@ -29,7 +29,7 @@ public final class DiasUteis {
     /** Uma data do calendário como {@code yyyy-mm-dd}, em dígitos ASCII. */
     private static final Pattern ISO_DATE = Pattern.compile("([0-9]{4})-([0-9]{2})-([0-9]{2})");
 
-    private DiasUteis() {}
+    private BusinessDays() {}
 
     /**
      * Verdadeiro quando {@code date} é dia útil: de segunda a sexta e não é feriado nacional.
@@ -287,7 +287,7 @@ public final class DiasUteis {
         if (weekday == DayOfWeek.SATURDAY || weekday == DayOfWeek.SUNDAY) {
             return false;
         }
-        return !Feriados.isHoliday(
+        return !Holidays.isHoliday(
                 day,
                 HolidayOptions.defaults().withUf(options.uf()).withOptional(options.optional()));
     }

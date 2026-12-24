@@ -61,21 +61,21 @@ class ParityTest {
         return switch (c.get("function").getAsString()) {
             case "holidays" -> {
                 List<Object> list = new ArrayList<>();
-                for (Holiday holiday : Feriados.holidays(args.get("year").getAsInt(), uf)) {
+                for (Holiday holiday : Holidays.holidays(args.get("year").getAsInt(), uf)) {
                     list.add(plain(holiday));
                 }
                 yield list;
             }
-            case "isHoliday" -> Feriados.isHoliday(args.get("date").getAsString(), options);
+            case "isHoliday" -> Holidays.isHoliday(args.get("date").getAsString(), options);
             case "nextHoliday" ->
-                    plain(Feriados.nextHoliday(args.get("date").getAsString(), options));
-            case "easter" -> Feriados.easter(args.get("year").getAsInt()).toString();
+                    plain(Holidays.nextHoliday(args.get("date").getAsString(), options));
+            case "easter" -> Holidays.easter(args.get("year").getAsInt()).toString();
             default -> throw new AssertionError(c.get("function"));
         };
     }
 
     @Test
-    void isTheFeriadosSpec() throws IOException {
+    void isTheHolidaysSpec() throws IOException {
         JsonObject spec = spec();
         assertEquals("holidays", spec.get("document").getAsString());
         assertTrue(spec.getAsJsonArray("cases").size() >= 30);

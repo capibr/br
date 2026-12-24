@@ -52,26 +52,27 @@ class ParityTest {
                         .withOptional(args.has("optional") && args.get("optional").getAsBoolean());
         return switch (c.get("function").getAsString()) {
             case "isBusinessDay" ->
-                    DiasUteis.isBusinessDay(args.get("date").getAsString(), options);
+                    BusinessDays.isBusinessDay(args.get("date").getAsString(), options);
             case "addBusinessDays" ->
-                    DiasUteis.addBusinessDays(
+                    BusinessDays.addBusinessDays(
                                     args.get("date").getAsString(),
                                     args.get("amount").getAsInt(),
                                     options)
                             .toString();
             case "businessDaysBetween" ->
-                    DiasUteis.businessDaysBetween(
+                    BusinessDays.businessDaysBetween(
                             args.get("start").getAsString(),
                             args.get("end").getAsString(),
                             options);
             case "nextBusinessDay" ->
-                    DiasUteis.nextBusinessDay(args.get("date").getAsString(), options).toString();
+                    BusinessDays.nextBusinessDay(args.get("date").getAsString(), options)
+                            .toString();
             default -> throw new AssertionError(c.get("function"));
         };
     }
 
     @Test
-    void isTheDiasUteisSpec() throws IOException {
+    void isTheBusinessDaysSpec() throws IOException {
         JsonObject spec = spec();
         assertEquals("business-days", spec.get("document").getAsString());
         assertTrue(spec.getAsJsonArray("cases").size() >= 30);

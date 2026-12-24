@@ -9,7 +9,7 @@ import java.time.LocalDate;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
-class DiasUteisTest {
+class BusinessDaysTest {
     private static LocalDate d(int year, int month, int day) {
         return LocalDate.of(year, month, day);
     }
@@ -28,135 +28,136 @@ class DiasUteisTest {
 
     @Test
     void constants() {
-        assertEquals(1950, DiasUteis.MIN_YEAR);
-        assertEquals(9999, DiasUteis.MAX_YEAR);
+        assertEquals(1950, BusinessDays.MIN_YEAR);
+        assertEquals(9999, BusinessDays.MAX_YEAR);
     }
 
     @Test
     void closesWeekendsAndHolidays() {
-        assertTrue(DiasUteis.isBusinessDay("2026-12-23"));
-        assertFalse(DiasUteis.isBusinessDay("2026-12-25"));
-        assertFalse(DiasUteis.isBusinessDay("2026-12-26"));
-        assertFalse(DiasUteis.isBusinessDay("2026-12-27"));
-        assertTrue(DiasUteis.isBusinessDay("2026-12-28"));
+        assertTrue(BusinessDays.isBusinessDay("2026-12-23"));
+        assertFalse(BusinessDays.isBusinessDay("2026-12-25"));
+        assertFalse(BusinessDays.isBusinessDay("2026-12-26"));
+        assertFalse(BusinessDays.isBusinessDay("2026-12-27"));
+        assertTrue(BusinessDays.isBusinessDay("2026-12-28"));
         for (int day = 2; day <= 8; day++) {
-            assertEquals(day < 7, DiasUteis.isBusinessDay(d(2026, 3, day)), "day " + day);
+            assertEquals(day < 7, BusinessDays.isBusinessDay(d(2026, 3, day)), "day " + day);
         }
     }
 
     @Test
     void closesOptionalDaysOffOnlyWhenAsked() {
-        assertTrue(DiasUteis.isBusinessDay("2026-02-17"));
-        assertTrue(DiasUteis.isBusinessDay("2026-02-17", BusinessDayOptions.defaults()));
-        assertFalse(DiasUteis.isBusinessDay("2026-02-17", optional()));
-        assertFalse(DiasUteis.isBusinessDay(d(2026, 2, 17), optional()));
+        assertTrue(BusinessDays.isBusinessDay("2026-02-17"));
+        assertTrue(BusinessDays.isBusinessDay("2026-02-17", BusinessDayOptions.defaults()));
+        assertFalse(BusinessDays.isBusinessDay("2026-02-17", optional()));
+        assertFalse(BusinessDays.isBusinessDay(d(2026, 2, 17), optional()));
     }
 
     @Test
     void closesTheStateHolidaysOfTheUf() {
-        assertFalse(DiasUteis.isBusinessDay("2026-07-09", uf("SP")));
-        assertFalse(DiasUteis.isBusinessDay(d(2026, 7, 9), uf("sp")));
-        assertTrue(DiasUteis.isBusinessDay("2026-07-09", uf(null)));
-        assertTrue(DiasUteis.isBusinessDay("2026-07-09"));
+        assertFalse(BusinessDays.isBusinessDay("2026-07-09", uf("SP")));
+        assertFalse(BusinessDays.isBusinessDay(d(2026, 7, 9), uf("sp")));
+        assertTrue(BusinessDays.isBusinessDay("2026-07-09", uf(null)));
+        assertTrue(BusinessDays.isBusinessDay("2026-07-09"));
         assertThrows(
                 IllegalArgumentException.class,
-                () -> DiasUteis.isBusinessDay("2026-07-09", uf("ZZ")));
+                () -> BusinessDays.isBusinessDay("2026-07-09", uf("ZZ")));
         // Um fim de semana fecha antes de o estado ser lido.
-        assertFalse(DiasUteis.isBusinessDay("2026-07-11", uf("ZZ")));
+        assertFalse(BusinessDays.isBusinessDay("2026-07-11", uf("ZZ")));
     }
 
     @Test
     void takesALocalDate() {
-        assertFalse(DiasUteis.isBusinessDay(d(2026, 12, 25)));
-        assertTrue(DiasUteis.isBusinessDay(d(2026, 12, 24)));
+        assertFalse(BusinessDays.isBusinessDay(d(2026, 12, 25)));
+        assertTrue(BusinessDays.isBusinessDay(d(2026, 12, 24)));
     }
 
     @Test
     void movesForwardAndBackward() {
-        assertEquals(d(2026, 12, 24), DiasUteis.addBusinessDays("2026-12-23", 1));
-        assertEquals(d(2026, 12, 28), DiasUteis.addBusinessDays("2026-12-23", 2));
-        assertEquals(d(2026, 12, 24), DiasUteis.addBusinessDays("2026-12-28", -1));
-        assertEquals(d(2026, 12, 23), DiasUteis.addBusinessDays("2026-12-28", -2));
-        assertEquals(d(2026, 12, 26), DiasUteis.addBusinessDays("2026-12-26", 0));
-        assertEquals(d(2026, 12, 24), DiasUteis.addBusinessDays(d(2026, 12, 23), 1));
-        assertEquals(d(2026, 12, 22), DiasUteis.addBusinessDays(d(2026, 12, 23), -1));
+        assertEquals(d(2026, 12, 24), BusinessDays.addBusinessDays("2026-12-23", 1));
+        assertEquals(d(2026, 12, 28), BusinessDays.addBusinessDays("2026-12-23", 2));
+        assertEquals(d(2026, 12, 24), BusinessDays.addBusinessDays("2026-12-28", -1));
+        assertEquals(d(2026, 12, 23), BusinessDays.addBusinessDays("2026-12-28", -2));
+        assertEquals(d(2026, 12, 26), BusinessDays.addBusinessDays("2026-12-26", 0));
+        assertEquals(d(2026, 12, 24), BusinessDays.addBusinessDays(d(2026, 12, 23), 1));
+        assertEquals(d(2026, 12, 22), BusinessDays.addBusinessDays(d(2026, 12, 23), -1));
     }
 
     @Test
     void addClosesWhatTheOptionsClose() {
-        assertEquals(d(2026, 7, 10), DiasUteis.addBusinessDays("2026-07-08", 1, uf("SP")));
-        assertEquals(d(2026, 7, 10), DiasUteis.addBusinessDays(d(2026, 7, 8), 1, uf("SP")));
-        assertEquals(d(2026, 2, 18), DiasUteis.addBusinessDays("2026-02-13", 1, optional()));
+        assertEquals(d(2026, 7, 10), BusinessDays.addBusinessDays("2026-07-08", 1, uf("SP")));
+        assertEquals(d(2026, 7, 10), BusinessDays.addBusinessDays(d(2026, 7, 8), 1, uf("SP")));
+        assertEquals(d(2026, 2, 18), BusinessDays.addBusinessDays("2026-02-13", 1, optional()));
     }
 
     @Test
     void stopsAtTheEndsOfTheCalendar() {
-        assertEquals(d(9999, 12, 31), DiasUteis.addBusinessDays("9999-12-30", 1));
+        assertEquals(d(9999, 12, 31), BusinessDays.addBusinessDays("9999-12-30", 1));
         assertMessage(
                 "The year must be between 1950 and 9999, got 10000.",
-                () -> DiasUteis.addBusinessDays("9999-12-30", 2));
-        assertEquals(d(1950, 1, 2), DiasUteis.addBusinessDays("1950-01-03", -1));
+                () -> BusinessDays.addBusinessDays("9999-12-30", 2));
+        assertEquals(d(1950, 1, 2), BusinessDays.addBusinessDays("1950-01-03", -1));
         assertMessage(
                 "The year must be between 1950 and 9999, got 1949.",
-                () -> DiasUteis.addBusinessDays("1950-01-02", -1));
+                () -> BusinessDays.addBusinessDays("1950-01-02", -1));
         assertMessage(
                 "The year must be between 1950 and 9999, got 10000.",
-                () -> DiasUteis.addBusinessDays("9999-12-30", Integer.MAX_VALUE));
+                () -> BusinessDays.addBusinessDays("9999-12-30", Integer.MAX_VALUE));
         assertMessage(
                 "The year must be between 1950 and 9999, got 1949.",
-                () -> DiasUteis.addBusinessDays("1950-01-02", Integer.MIN_VALUE));
+                () -> BusinessDays.addBusinessDays("1950-01-02", Integer.MIN_VALUE));
     }
 
     @Test
     void businessDaysBetween() {
-        assertEquals(1, DiasUteis.businessDaysBetween("2026-12-23", "2026-12-24"));
-        assertEquals(2, DiasUteis.businessDaysBetween("2026-12-23", "2026-12-28"));
-        assertEquals(-2, DiasUteis.businessDaysBetween("2026-12-28", "2026-12-23"));
-        assertEquals(-1, DiasUteis.businessDaysBetween("2026-12-26", "2026-12-24"));
-        assertEquals(0, DiasUteis.businessDaysBetween("2026-12-24", "2026-12-26"));
-        assertEquals(0, DiasUteis.businessDaysBetween("2026-12-23", "2026-12-23"));
-        assertEquals(0, DiasUteis.businessDaysBetween("2026-12-27", "2026-12-26"));
-        assertEquals(1, DiasUteis.businessDaysBetween("2026-07-08", "2026-07-10", uf("SP")));
-        assertEquals(1, DiasUteis.businessDaysBetween("2026-02-13", "2026-02-18", optional()));
-        assertEquals(2, DiasUteis.businessDaysBetween(d(2026, 12, 23), d(2026, 12, 28)));
-        assertEquals(1, DiasUteis.businessDaysBetween(d(2026, 7, 8), d(2026, 7, 10), uf("SP")));
+        assertEquals(1, BusinessDays.businessDaysBetween("2026-12-23", "2026-12-24"));
+        assertEquals(2, BusinessDays.businessDaysBetween("2026-12-23", "2026-12-28"));
+        assertEquals(-2, BusinessDays.businessDaysBetween("2026-12-28", "2026-12-23"));
+        assertEquals(-1, BusinessDays.businessDaysBetween("2026-12-26", "2026-12-24"));
+        assertEquals(0, BusinessDays.businessDaysBetween("2026-12-24", "2026-12-26"));
+        assertEquals(0, BusinessDays.businessDaysBetween("2026-12-23", "2026-12-23"));
+        assertEquals(0, BusinessDays.businessDaysBetween("2026-12-27", "2026-12-26"));
+        assertEquals(1, BusinessDays.businessDaysBetween("2026-07-08", "2026-07-10", uf("SP")));
+        assertEquals(1, BusinessDays.businessDaysBetween("2026-02-13", "2026-02-18", optional()));
+        assertEquals(2, BusinessDays.businessDaysBetween(d(2026, 12, 23), d(2026, 12, 28)));
+        assertEquals(1, BusinessDays.businessDaysBetween(d(2026, 7, 8), d(2026, 7, 10), uf("SP")));
     }
 
     @Test
     void betweenUndoesAdd() {
         LocalDate start = d(2026, 12, 20);
         for (int n = -30; n <= 30; n++) {
-            LocalDate end = DiasUteis.addBusinessDays(start, n, uf("RJ").withOptional(true));
-            assertEquals(n, DiasUteis.businessDaysBetween(start, end, uf("RJ").withOptional(true)));
+            LocalDate end = BusinessDays.addBusinessDays(start, n, uf("RJ").withOptional(true));
+            assertEquals(
+                    n, BusinessDays.businessDaysBetween(start, end, uf("RJ").withOptional(true)));
         }
     }
 
     @Test
     void defaultsKeepOptionalDaysOffOpen() {
-        assertEquals(d(2026, 2, 16), DiasUteis.addBusinessDays("2026-02-13", 1));
-        assertEquals(3, DiasUteis.businessDaysBetween("2026-02-13", "2026-02-18"));
-        assertEquals(d(2026, 2, 16), DiasUteis.nextBusinessDay("2026-02-13"));
+        assertEquals(d(2026, 2, 16), BusinessDays.addBusinessDays("2026-02-13", 1));
+        assertEquals(3, BusinessDays.businessDaysBetween("2026-02-13", "2026-02-18"));
+        assertEquals(d(2026, 2, 16), BusinessDays.nextBusinessDay("2026-02-13"));
     }
 
     @Test
     void nextBusinessDay() {
-        assertEquals(d(2026, 12, 24), DiasUteis.nextBusinessDay("2026-12-23"));
-        assertEquals(d(2026, 12, 28), DiasUteis.nextBusinessDay("2026-12-24"));
-        assertEquals(d(2026, 12, 28), DiasUteis.nextBusinessDay(d(2026, 12, 24)));
-        assertEquals(d(2026, 7, 10), DiasUteis.nextBusinessDay("2026-07-08", uf("SP")));
-        assertEquals(d(2026, 7, 10), DiasUteis.nextBusinessDay(d(2026, 7, 8), uf("SP")));
-        assertEquals(d(2026, 2, 18), DiasUteis.nextBusinessDay("2026-02-13", optional()));
+        assertEquals(d(2026, 12, 24), BusinessDays.nextBusinessDay("2026-12-23"));
+        assertEquals(d(2026, 12, 28), BusinessDays.nextBusinessDay("2026-12-24"));
+        assertEquals(d(2026, 12, 28), BusinessDays.nextBusinessDay(d(2026, 12, 24)));
+        assertEquals(d(2026, 7, 10), BusinessDays.nextBusinessDay("2026-07-08", uf("SP")));
+        assertEquals(d(2026, 7, 10), BusinessDays.nextBusinessDay(d(2026, 7, 8), uf("SP")));
+        assertEquals(d(2026, 2, 18), BusinessDays.nextBusinessDay("2026-02-13", optional()));
     }
 
     @Test
     void parsesDates() {
-        assertTrue(DiasUteis.isBusinessDay("1950-01-02"));
-        assertFalse(DiasUteis.isBusinessDay("9999-12-25"));
-        assertTrue(DiasUteis.isBusinessDay("9999-12-31"));
-        assertTrue(DiasUteis.isBusinessDay("2024-02-29"));
+        assertTrue(BusinessDays.isBusinessDay("1950-01-02"));
+        assertFalse(BusinessDays.isBusinessDay("9999-12-25"));
+        assertTrue(BusinessDays.isBusinessDay("9999-12-31"));
+        assertTrue(BusinessDays.isBusinessDay("2024-02-29"));
         assertMessage(
                 "Expected a date as yyyy-mm-dd, got \"2026-4-21\".",
-                () -> DiasUteis.isBusinessDay("2026-4-21"));
+                () -> BusinessDays.isBusinessDay("2026-4-21"));
         for (String value :
                 List.of(
                         "x2026-04-21",
@@ -165,7 +166,7 @@ class DiasUteisTest {
                         "2026-04-2\u0661",
                         "2026/04/21")) {
             assertThrows(
-                    IllegalArgumentException.class, () -> DiasUteis.isBusinessDay(value), value);
+                    IllegalArgumentException.class, () -> BusinessDays.isBusinessDay(value), value);
         }
         for (String value :
                 List.of(
@@ -175,44 +176,45 @@ class DiasUteisTest {
                         "2026-01-00",
                         "2026-01-32",
                         "2026-04-31")) {
-            assertMessage(value + " is not a calendar date.", () -> DiasUteis.isBusinessDay(value));
+            assertMessage(
+                    value + " is not a calendar date.", () -> BusinessDays.isBusinessDay(value));
         }
-        assertTrue(DiasUteis.isBusinessDay("2026-01-30"));
-        assertTrue(DiasUteis.isBusinessDay("2026-12-31"));
-        assertTrue(DiasUteis.isBusinessDay("2026-04-30"));
+        assertTrue(BusinessDays.isBusinessDay("2026-01-30"));
+        assertTrue(BusinessDays.isBusinessDay("2026-12-31"));
+        assertTrue(BusinessDays.isBusinessDay("2026-04-30"));
         for (String value : List.of("1949-12-30", "0000-01-03")) {
             assertMessage(
                     "The year must be between 1950 and 9999, got "
                             + Integer.parseInt(value.substring(0, 4))
                             + ".",
-                    () -> DiasUteis.isBusinessDay(value));
+                    () -> BusinessDays.isBusinessDay(value));
         }
         // O ano é conferido antes do fim de semana.
         assertMessage(
                 "The year must be between 1950 and 9999, got 1949.",
-                () -> DiasUteis.isBusinessDay("1949-12-31"));
+                () -> BusinessDays.isBusinessDay("1949-12-31"));
         assertMessage(
                 "The year must be between 1950 and 9999, got 1949.",
-                () -> DiasUteis.isBusinessDay(d(1949, 12, 31)));
+                () -> BusinessDays.isBusinessDay(d(1949, 12, 31)));
         assertMessage(
                 "The year must be between 1950 and 9999, got 10000.",
-                () -> DiasUteis.isBusinessDay(d(10000, 1, 1)));
+                () -> BusinessDays.isBusinessDay(d(10000, 1, 1)));
         assertMessage(
                 "The year must be between 1950 and 9999, got 1949.",
-                () -> DiasUteis.businessDaysBetween(d(2026, 1, 1), d(1949, 12, 31)));
+                () -> BusinessDays.businessDaysBetween(d(2026, 1, 1), d(1949, 12, 31)));
         assertMessage(
                 "The year must be between 1950 and 9999, got 1949.",
-                () -> DiasUteis.businessDaysBetween("1949-12-31", "2026-01-01"));
+                () -> BusinessDays.businessDaysBetween("1949-12-31", "2026-01-01"));
         for (Runnable call :
                 List.<Runnable>of(
-                        () -> DiasUteis.isBusinessDay((String) null),
-                        () -> DiasUteis.isBusinessDay((LocalDate) null),
-                        () -> DiasUteis.addBusinessDays((String) null, 1),
-                        () -> DiasUteis.addBusinessDays((LocalDate) null, 1),
-                        () -> DiasUteis.businessDaysBetween(null, d(2026, 1, 1)),
-                        () -> DiasUteis.businessDaysBetween(d(2026, 1, 1), null),
-                        () -> DiasUteis.nextBusinessDay((String) null),
-                        () -> DiasUteis.nextBusinessDay((LocalDate) null))) {
+                        () -> BusinessDays.isBusinessDay((String) null),
+                        () -> BusinessDays.isBusinessDay((LocalDate) null),
+                        () -> BusinessDays.addBusinessDays((String) null, 1),
+                        () -> BusinessDays.addBusinessDays((LocalDate) null, 1),
+                        () -> BusinessDays.businessDaysBetween(null, d(2026, 1, 1)),
+                        () -> BusinessDays.businessDaysBetween(d(2026, 1, 1), null),
+                        () -> BusinessDays.nextBusinessDay((String) null),
+                        () -> BusinessDays.nextBusinessDay((LocalDate) null))) {
             assertMessage("Expected a yyyy-mm-dd string or a LocalDate.", call);
         }
     }
@@ -220,10 +222,11 @@ class DiasUteisTest {
     @Test
     void optionsAreRequired() {
         assertThrows(
-                NullPointerException.class, () -> DiasUteis.addBusinessDays("2026-01-02", 1, null));
+                NullPointerException.class,
+                () -> BusinessDays.addBusinessDays("2026-01-02", 1, null));
         assertThrows(
                 NullPointerException.class,
-                () -> DiasUteis.businessDaysBetween("2026-01-02", "2026-01-02", null));
+                () -> BusinessDays.businessDaysBetween("2026-01-02", "2026-01-02", null));
     }
 
     @Test
