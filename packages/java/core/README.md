@@ -42,14 +42,14 @@ import io.github.capibr.core.AbstractValidatableDocument;
 import io.github.capibr.core.ReasonCode;
 import java.util.Optional;
 
-final class Placa extends AbstractValidatableDocument {
-    Placa(String value) {
+final class LicensePlate extends AbstractValidatableDocument {
+    LicensePlate(String value) {
         super(value);
     }
 
     @Override
     protected String documentName() {
-        return "placa";
+        return "license-plate";
     }
 
     @Override
@@ -58,7 +58,7 @@ final class Placa extends AbstractValidatableDocument {
     }
 }
 
-new Placa("ABC-1234").validate().reason(); // ReasonCode.WRONG_LENGTH
+new LicensePlate("ABC-1234").validate().reason(); // ReasonCode.WRONG_LENGTH
 ```
 
 A classe base cuida das listas de permissão e de bloqueio, de `isValid()`, de `validateOrFail()`
@@ -74,7 +74,7 @@ Tudo no pacote `io.github.capibr.core`:
 | `ValidatableDocument`         | O contrato (uma interface) que a classe base cumpre                                                                                          |
 | `ReasonCode`                  | Enum dos motivos; `code()` (e `toString()`) devolve o código da spec: `invalid_format`, `wrong_length`, `bad_check_digit`, `unknown_uf`, ... |
 | `ValidationResult`            | Record imutável com `valid()`, `reason()`, `normalized()` e `meta()`; `toMap()` devolve o mesmo formato do objeto do TypeScript              |
-| `DocumentMeta`                | Record dos metadados (`uf`, `type`, `brand`, `keyType`, `isMatriz`, `isAlphanumeric`, `pattern`), montado com `DocumentMeta.builder()`       |
+| `DocumentMeta`                | Record dos metadados (`uf`, `type`, `brand`, `keyType`, `isHeadOffice`, `isAlphanumeric`, `pattern`), montado com `DocumentMeta.builder()`   |
 | `ValidationException`         | Lançada por `validateOrFail()` (não checada), com `document()`, `reason()` e `normalized()`; a mensagem é `"cpf: bad_check_digit"`           |
 | `RandomSource`                | `randomInt`, `randomDigits` e a fonte dos números: `useSource`, `withSource` e `fromUnitInterval`, para gerar documentos de teste repetíveis |
 

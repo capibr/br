@@ -61,7 +61,7 @@ Ddd.all().size();     // 67
 `info()` e `isValid()` aceitam o código como texto ou como `int`. `DddInfo` é um record com `ddd`,
 `uf`, `ufs` e `cities` (as duas últimas como listas imutáveis); `toMap()` dá os nomes do
 TypeScript. As listas devolvidas são imutáveis. A tabela (`Codes.java`) é gerada de
-`packages/js/ddd/scripts/codigos-nacionais.json`, a mesma fonte do TypeScript, do PHP e do
+`packages/js/ddd/scripts/national-codes.json`, a mesma fonte do TypeScript, do PHP e do
 Python, por `java scripts/GenerateTables.java` (rodado em `packages/java`), e um teste confere que
 as duas estão iguais.
 
@@ -83,7 +83,7 @@ as duas estão iguais.
 
 A tabela foi lida em 23/12/2026. A Anatel republica o PGCN por despacho (o vigente é o
 Despacho Decisório nº 17/2025/PRRE/SPR); quando um código mudar, a tabela em
-`packages/js/ddd/scripts/codigos-nacionais.json` é atualizada e
+`packages/js/ddd/scripts/national-codes.json` é atualizada e
 `java scripts/GenerateTables.java` gera de novo `Codes.java`.
 
 ## Licença

@@ -1,14 +1,15 @@
 <p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
 
-# capibr-feriados (Java)
+# capibr-holidays (Java)
 
 Feriados nacionais e estaduais do Brasil e pontos facultativos federais para Java, de 1950 a 9999,
 com a base legal de cada um. Funciona offline, sem dependências. A mesma API existe em TypeScript
-([`@capibr/feriados`](https://github.com/capibr/br/tree/main/packages/js/feriados)), em PHP
-([`capibr/feriados`](https://github.com/capibr/br/tree/main/packages/php/feriados)) e em Python
-([`capibr-feriados`](https://github.com/capibr/br/tree/main/packages/python/feriados)).
+([`@capibr/holidays`](https://github.com/capibr/br/tree/main/packages/js/holidays)), em PHP
+([`capibr/holidays`](https://github.com/capibr/br/tree/main/packages/php/holidays)) e em Python
+([`capibr-holidays`](https://github.com/capibr/br/tree/main/packages/python/holidays)).
 
-**Documentação completa: [capibr.github.io/bibliotecas/feriados](https://capibr.github.io/bibliotecas/feriados)**
+**Documentação completa:
+[capibr.github.io/bibliotecas/holidays](https://capibr.github.io/bibliotecas/holidays)**
 
 ## Instalação
 
@@ -17,7 +18,7 @@ Maven:
 ```xml
 <dependency>
     <groupId>io.github.capibr</groupId>
-    <artifactId>capibr-feriados</artifactId>
+    <artifactId>capibr-holidays</artifactId>
     <version>0.1.0</version>
 </dependency>
 ```
@@ -25,29 +26,29 @@ Maven:
 Gradle:
 
 ```kotlin
-implementation("io.github.capibr:capibr-feriados:0.1.0")
+implementation("io.github.capibr:capibr-holidays:0.1.0")
 ```
 
 Java 17 ou mais recente. Sem dependências. O jar é o
-módulo `io.github.capibr.feriados`.
+módulo `io.github.capibr.holidays`.
 
 ## Uso
 
 ```java
-import io.github.capibr.feriados.Feriados;
-import io.github.capibr.feriados.Holiday;
-import io.github.capibr.feriados.HolidayOptions;
+import io.github.capibr.holidays.Holidays;
+import io.github.capibr.holidays.Holiday;
+import io.github.capibr.holidays.HolidayOptions;
 import java.time.LocalDate;
 
-Feriados.isHoliday("2026-04-21"); // true (Tiradentes)
-Feriados.isHoliday(LocalDate.of(2026, 7, 9), HolidayOptions.defaults().withUf("SP"));
+Holidays.isHoliday("2026-04-21"); // true (Tiradentes)
+Holidays.isHoliday(LocalDate.of(2026, 7, 9), HolidayOptions.defaults().withUf("SP"));
 // true (Revolução Constitucionalista)
-Feriados.isHoliday("2026-02-17"); // false: Carnaval é ponto facultativo
-Feriados.isHoliday("2026-02-17", HolidayOptions.defaults().withOptional(true)); // true
-Feriados.nextHoliday("2026-12-23").date(); // LocalDate 2026-12-25
-Feriados.easter(2026);                     // LocalDate 2026-04-05
+Holidays.isHoliday("2026-02-17"); // false: Carnaval é ponto facultativo
+Holidays.isHoliday("2026-02-17", HolidayOptions.defaults().withOptional(true)); // true
+Holidays.nextHoliday("2026-12-23").date(); // LocalDate 2026-12-25
+Holidays.easter(2026);                     // LocalDate 2026-04-05
 
-for (Holiday h : Feriados.holidays(2026, "rj")) {
+for (Holiday h : Holidays.holidays(2026, "rj")) {
     System.out.println(h.date() + " " + h.name() + " " + h.type() + " " + h.uf() + " " + h.law());
 }
 ```
@@ -56,11 +57,11 @@ for (Holiday h : Feriados.holidays(2026, "rj")) {
 
 | Java                                  | TypeScript                   | O que faz                                                                                                      |
 | ------------------------------------- | ---------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `Feriados.holidays(year, uf)`         | `holidays(year, { uf })`     | Os feriados e pontos facultativos do ano, em ordem de data (`List<Holiday>`; `holidays(year)` só os nacionais) |
-| `Feriados.isHoliday(date, options)`   | `isHoliday(date, options)`   | `true` quando a data é feriado (pontos facultativos só com `withOptional(true)`)                               |
-| `Feriados.nextHoliday(date, options)` | `nextHoliday(date, options)` | O primeiro feriado depois da data                                                                              |
-| `Feriados.easter(year)`               | `easter(year)`               | O domingo de Páscoa, como `LocalDate`                                                                          |
-| `Feriados.UFS`                        | `UFS`                        | As 27 UFs, em ordem alfabética (lista imutável)                                                                |
+| `Holidays.holidays(year, uf)`         | `holidays(year, { uf })`     | Os feriados e pontos facultativos do ano, em ordem de data (`List<Holiday>`; `holidays(year)` só os nacionais) |
+| `Holidays.isHoliday(date, options)`   | `isHoliday(date, options)`   | `true` quando a data é feriado (pontos facultativos só com `withOptional(true)`)                               |
+| `Holidays.nextHoliday(date, options)` | `nextHoliday(date, options)` | O primeiro feriado depois da data                                                                              |
+| `Holidays.easter(year)`               | `easter(year)`               | O domingo de Páscoa, como `LocalDate`                                                                          |
+| `Holidays.UFS`                        | `UFS`                        | As 27 UFs, em ordem alfabética (lista imutável)                                                                |
 
 As datas de entrada são um `LocalDate` ou um texto `AAAA-MM-DD` (cada método tem as duas versões,
 com e sem `options`); as de saída são `LocalDate`. As opções são o record
@@ -71,7 +72,7 @@ com e sem `options`); as de saída são `LocalDate`. As opções são o record
 como no TypeScript. Um ano fora de 1950 a 9999, uma data que não existe ou não está no formato,
 uma data `null` e uma UF desconhecida lançam `IllegalArgumentException`; `options` igual a `null`
 lança `NullPointerException`. A tabela de regras (`Rules.java`) é gerada de
-`packages/js/feriados/scripts/regras.json`, a mesma fonte do TypeScript, do PHP e do Python, por
+`packages/js/holidays/scripts/rules.json`, a mesma fonte do TypeScript, do PHP e do Python, por
 `java scripts/GenerateTables.java` (rodado em `packages/java`), e um teste confere que as duas
 estão iguais.
 

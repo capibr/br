@@ -1,17 +1,18 @@
 <p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
 
-# capibr-conta-bancaria (Java)
+# capibr-bank-account (Java)
 
 Validação, formatação e geração de agência e conta corrente com dígito verificador para Java, dos
 bancos que publicam a própria regra: Banco do Brasil (001), Santander (033), Bradesco (237) e Itaú
 (341). Um banco cuja regra o pacote não implementa é `unsupported_bank`, nunca válido. A mesma API
 existe em TypeScript
-([`@capibr/conta-bancaria`](https://github.com/capibr/br/tree/main/packages/js/conta-bancaria)), em
-PHP ([`capibr/conta-bancaria`](https://github.com/capibr/br/tree/main/packages/php/conta-bancaria))
+([`@capibr/bank-account`](https://github.com/capibr/br/tree/main/packages/js/bank-account)), em
+PHP ([`capibr/bank-account`](https://github.com/capibr/br/tree/main/packages/php/bank-account))
 e em Python
-([`capibr-conta-bancaria`](https://github.com/capibr/br/tree/main/packages/python/conta-bancaria)).
+([`capibr-bank-account`](https://github.com/capibr/br/tree/main/packages/python/bank-account)).
 
-**Documentação completa: [capibr.github.io/bibliotecas/conta-bancaria](https://capibr.github.io/bibliotecas/conta-bancaria)**
+**Documentação completa:
+[capibr.github.io/bibliotecas/bank-account](https://capibr.github.io/bibliotecas/bank-account)**
 
 ## Instalação
 
@@ -20,7 +21,7 @@ Maven:
 ```xml
 <dependency>
     <groupId>io.github.capibr</groupId>
-    <artifactId>capibr-conta-bancaria</artifactId>
+    <artifactId>capibr-bank-account</artifactId>
     <version>0.1.0</version>
 </dependency>
 ```
@@ -28,46 +29,46 @@ Maven:
 Gradle:
 
 ```kotlin
-implementation("io.github.capibr:capibr-conta-bancaria:0.1.0")
+implementation("io.github.capibr:capibr-bank-account:0.1.0")
 ```
 
 Java 17 ou mais recente. Sem dependências além de [`capibr-core`](../core). O jar é o módulo
-`io.github.capibr.contabancaria`, que já traz o `io.github.capibr.core` (`requires transitive`).
+`io.github.capibr.bankaccount`, que já traz o `io.github.capibr.core` (`requires transitive`).
 
 ## Uso
 
 ```java
-import io.github.capibr.contabancaria.ContaBancaria;
-import io.github.capibr.contabancaria.ContaBancariaResult;
+import io.github.capibr.bankaccount.BankAccount;
+import io.github.capibr.bankaccount.BankAccountResult;
 
-ContaBancaria.isValid("001", "1234-3", "12345678-9"); // true
+BankAccount.isValid("001", "1234-3", "12345678-9"); // true
 
-ContaBancariaResult result = ContaBancaria.validate(341, "0057", "72192-1");
-result.reason(); // ContaBancariaReason.BAD_CHECK_DIGIT (code() é "bad_check_digit")
-result.field();  // ContaBancariaField.CONTA (code() é "conta")
+BankAccountResult result = BankAccount.validate(341, "0057", "72192-1");
+result.reason(); // BankAccountReason.BAD_CHECK_DIGIT (code() é "bad_check_digit")
+result.field();  // BankAccountField.ACCOUNT (code() é "account")
 
-ContaBancaria.format("033", "2001", "1038237-7");
-// AgenciaConta[agencia=2001, conta=01038237-7]
-ContaBancaria.supportedBanks();     // [001, 033, 237, 341]
-ContaBancaria.generate("237", true); // uma agência e uma conta válidas do Bradesco
+BankAccount.format("033", "2001", "1038237-7");
+// BranchAndAccount[branch=2001, account=01038237-7]
+BankAccount.supportedBanks();     // [001, 033, 237, 341]
+BankAccount.generate("237", true); // uma agência e uma conta válidas do Bradesco
 ```
 
 ## API
 
-| Java                                           | TypeScript                       | O que faz                                                                                     |
-| ---------------------------------------------- | -------------------------------- | --------------------------------------------------------------------------------------------- |
-| `ContaBancaria.validate(bank, agencia, conta)` | `validate(bank, agencia, conta)` | `ContaBancariaResult` com `valid()`, `reason()`, `field()`, `bank()`, `agencia()` e `conta()` |
-| `ContaBancaria.isValid(bank, agencia, conta)`  | `isValid(bank, agencia, conta)`  | `true` quando agência e conta são válidas, dígitos incluídos                                  |
-| `ContaBancaria.format(bank, agencia, conta)`   | `format(bank, agencia, conta)`   | `AgenciaConta` no leiaute do banco                                                            |
-| `ContaBancaria.strip(value)`                   | `strip(value)`                   | Tira espaços, pontos e hífens e põe as letras ASCII em maiúscula                              |
-| `ContaBancaria.generate(bank, formatted)`      | `generate(bank, formatted)`      | `AgenciaConta` válida, para dados de teste (`generate(bank)` vem sem máscara)                 |
-| `ContaBancaria.supportedBanks()`               | `supportedBanks()`               | Os códigos COMPE dos bancos suportados                                                        |
-| `ContaBancaria.isSupported(bank)`              | `isSupported(bank)`              | `true` para um banco suportado (`1`, `"001"`, `" 341 "`)                                      |
+| Java                                          | TypeScript                        | O que faz                                                                                    |
+| --------------------------------------------- | --------------------------------- | -------------------------------------------------------------------------------------------- |
+| `BankAccount.validate(bank, branch, account)` | `validate(bank, branch, account)` | `BankAccountResult` com `valid()`, `reason()`, `field()`, `bank()`, `branch()` e `account()` |
+| `BankAccount.isValid(bank, branch, account)`  | `isValid(bank, branch, account)`  | `true` quando agência e conta são válidas, dígitos incluídos                                 |
+| `BankAccount.format(bank, branch, account)`   | `format(bank, branch, account)`   | `BranchAndAccount` no leiaute do banco                                                       |
+| `BankAccount.strip(value)`                    | `strip(value)`                    | Tira espaços, pontos e hífens e põe as letras ASCII em maiúscula                             |
+| `BankAccount.generate(bank, formatted)`       | `generate(bank, formatted)`       | `BranchAndAccount` válida, para dados de teste (`generate(bank)` vem sem máscara)            |
+| `BankAccount.supportedBanks()`                | `supportedBanks()`                | Os códigos COMPE dos bancos suportados                                                       |
+| `BankAccount.isSupported(bank)`               | `isSupported(bank)`               | `true` para um banco suportado (`1`, `"001"`, `" 341 "`)                                     |
 
-`reason()` é o enum `ContaBancariaReason` (`INVALID_FORMAT`, `WRONG_LENGTH`, `BAD_CHECK_DIGIT` ou
-`UNSUPPORTED_BANK`) e `field()` o enum `ContaBancariaField` (`BANK`, `AGENCIA` ou `CONTA`), os dois
+`reason()` é o enum `BankAccountReason` (`INVALID_FORMAT`, `WRONG_LENGTH`, `BAD_CHECK_DIGIT` ou
+`UNSUPPORTED_BANK`) e `field()` o enum `BankAccountField` (`BANK`, `BRANCH` ou `ACCOUNT`), os dois
 `null` quando o resultado é válido e com `code()` igual ao texto do TypeScript. `toMap()`, em
-`ContaBancariaResult` e em `AgenciaConta`, dá os nomes e os valores do TypeScript. Um banco não
+`BankAccountResult` e em `BranchAndAccount`, dá os nomes e os valores do TypeScript. Um banco não
 suportado em `generate()` lança `IllegalArgumentException`.
 
 `bank` é o código COMPE, como `int` (`1`, `341`) ou texto (`"001"`, `" 341 "`), em todos os
@@ -77,7 +78,7 @@ A conta vai com o dígito verificador e pode vir sem os zeros à esquerda.
 Motivos (`reason`), na ordem em que são verificados: `unsupported_bank` (o banco não está na
 lista ou o código não tem a forma de um), depois a agência e a conta, cada uma com
 `invalid_format` (caractere que não cabe), `wrong_length` (quantidade de dígitos errada) e
-`bad_check_digit`. `field()` diz a qual entrada o motivo se refere: `bank`, `agencia` ou `conta`.
+`bad_check_digit`. `field()` diz a qual entrada o motivo se refere: `bank`, `branch` ou `account`.
 
 | Banco               | Agência        | Conta                    | Letra no dígito |
 | ------------------- | -------------- | ------------------------ | --------------- |

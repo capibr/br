@@ -1,16 +1,18 @@
 <p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
 
-# capibr-cartao (Java)
+# capibr-payment-card (Java)
 
 Validação, formatação e geração de número de cartão de pagamento para Java. Funciona offline:
 confere o tamanho (8 a 19 dígitos, como na ISO/IEC 7812) e o dígito verificador pelo algoritmo de
 Luhn, e tenta identificar a bandeira pelo BIN (Visa, Mastercard, American Express, Elo e Hipercard).
 Não diz se o cartão existe, está ativo ou tem limite. A mesma API existe em TypeScript
-([`@capibr/cartao`](https://github.com/capibr/br/tree/main/packages/js/cartao)), em PHP
-([`capibr/cartao`](https://github.com/capibr/br/tree/main/packages/php/cartao)) e em Python
-([`capibr-cartao`](https://github.com/capibr/br/tree/main/packages/python/cartao)).
+([`@capibr/payment-card`](https://github.com/capibr/br/tree/main/packages/js/payment-card)), em PHP
+([`capibr/payment-card`](https://github.com/capibr/br/tree/main/packages/php/payment-card)) e em
+Python
+([`capibr-payment-card`](https://github.com/capibr/br/tree/main/packages/python/payment-card)).
 
-**Documentação completa: [capibr.github.io/bibliotecas/cartao](https://capibr.github.io/bibliotecas/cartao)**
+**Documentação completa:
+[capibr.github.io/bibliotecas/payment-card](https://capibr.github.io/bibliotecas/payment-card)**
 
 ## Instalação
 
@@ -19,7 +21,7 @@ Maven:
 ```xml
 <dependency>
     <groupId>io.github.capibr</groupId>
-    <artifactId>capibr-cartao</artifactId>
+    <artifactId>capibr-payment-card</artifactId>
     <version>0.1.0</version>
 </dependency>
 ```
@@ -27,26 +29,26 @@ Maven:
 Gradle:
 
 ```kotlin
-implementation("io.github.capibr:capibr-cartao:0.1.0")
+implementation("io.github.capibr:capibr-payment-card:0.1.0")
 ```
 
 Java 17 ou mais recente. Sem dependências além de [`capibr-core`](../core). O jar é o módulo
-`io.github.capibr.cartao`, que já traz o `io.github.capibr.core` (`requires transitive`).
+`io.github.capibr.paymentcard`, que já traz o `io.github.capibr.core` (`requires transitive`).
 
 ## Uso
 
 ```java
-import io.github.capibr.cartao.CardBrand;
-import io.github.capibr.cartao.Cartao;
+import io.github.capibr.paymentcard.CardBrand;
+import io.github.capibr.paymentcard.PaymentCard;
 
-Cartao.isValid("4111 1111 1111 1111");              // true
-Cartao.isValid("4111 1111 1111 1112");              // false
-Cartao.format("4111111111111111");                  // "4111 1111 1111 1111"
-Cartao.strip("4111-1111-1111-1111");                // "4111111111111111"
-Cartao.generate();                                  // um número Visa de teste, sem espaços
-Cartao.generate(CardBrand.ELO);                     // um número Elo de teste
-Cartao.generate(CardBrand.AMEX, true);              // um Amex de teste, agrupado (4-6-5)
-Cartao.validate("5555555555554444").meta().brand(); // "mastercard"
+PaymentCard.isValid("4111 1111 1111 1111");              // true
+PaymentCard.isValid("4111 1111 1111 1112");              // false
+PaymentCard.format("4111111111111111");                  // "4111 1111 1111 1111"
+PaymentCard.strip("4111-1111-1111-1111");                // "4111111111111111"
+PaymentCard.generate();                                  // um número Visa de teste, sem espaços
+PaymentCard.generate(CardBrand.ELO);                     // um número Elo de teste
+PaymentCard.generate(CardBrand.AMEX, true);              // um Amex de teste, agrupado (4-6-5)
+PaymentCard.validate("5555555555554444").meta().brand(); // "mastercard"
 ```
 
 Com o objeto você tem listas de permissão e de bloqueio e a versão que lança exceção:
@@ -54,11 +56,11 @@ Com o objeto você tem listas de permissão e de bloqueio e a versão que lança
 ```java
 import io.github.capibr.core.ValidationException;
 
-new Cartao("4111111111111111").denyList("4111-1111-1111-1111").validate().reason(); // ReasonCode.DENIED
-new Cartao("4111111111111112").allowList("4111111111111112").isValid();             // true
+new PaymentCard("4111111111111111").denyList("4111-1111-1111-1111").validate().reason(); // ReasonCode.DENIED
+new PaymentCard("4111111111111112").allowList("4111111111111112").isValid();             // true
 
 try {
-    new Cartao("4111 1111 1111 1112").validateOrFail();
+    new PaymentCard("4111 1111 1111 1112").validateOrFail();
 } catch (ValidationException e) {
     e.reason(); // ReasonCode.BAD_CHECK_DIGIT
 }
@@ -70,15 +72,15 @@ vence tudo, inclusive o dígito verificador, e um valor aceito por ela não traz
 
 ## API
 
-| Java                                | TypeScript       | O que faz                                                                                                |
-| ----------------------------------- | ---------------- | -------------------------------------------------------------------------------------------------------- |
-| `Cartao.isValid(v)`                 | `isValid(v)`     | `true` quando tem de 8 a 19 dígitos e passa no Luhn, com ou sem separadores                              |
-| `Cartao.validate(v)`                | `validate(v)`    | `ValidationResult` com `valid()`, `reason()`, `normalized()` e `meta()` (a bandeira em `meta().brand()`) |
-| `Cartao.format(v)`                  | `format(v)`      | Agrupa os dígitos como no cartão; o que não tem de 12 a 19 dígitos volta sem espaços                     |
-| `Cartao.strip(v)`                   | `strip(v)`       | Tira tudo o que não é dígito de 0 a 9                                                                    |
-| `Cartao.generate(brand, formatted)` | `generate(b, f)` | Um número de teste da bandeira pedida (`Cartao.generate()` é Visa, sem espaços)                          |
-| `CardBrand`                         | `CardBrand`      | As cinco bandeiras do gerador; `code()` dá o texto (`"visa"`)                                            |
-| `new Cartao(v)`                     | `new Cartao(v)`  | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()`                       |
+| Java                                     | TypeScript           | O que faz                                                                                                |
+| ---------------------------------------- | -------------------- | -------------------------------------------------------------------------------------------------------- |
+| `PaymentCard.isValid(v)`                 | `isValid(v)`         | `true` quando tem de 8 a 19 dígitos e passa no Luhn, com ou sem separadores                              |
+| `PaymentCard.validate(v)`                | `validate(v)`        | `ValidationResult` com `valid()`, `reason()`, `normalized()` e `meta()` (a bandeira em `meta().brand()`) |
+| `PaymentCard.format(v)`                  | `format(v)`          | Agrupa os dígitos como no cartão; o que não tem de 12 a 19 dígitos volta sem espaços                     |
+| `PaymentCard.strip(v)`                   | `strip(v)`           | Tira tudo o que não é dígito de 0 a 9                                                                    |
+| `PaymentCard.generate(brand, formatted)` | `generate(b, f)`     | Um número de teste da bandeira pedida (`PaymentCard.generate()` é Visa, sem espaços)                     |
+| `CardBrand`                              | `CardBrand`          | As cinco bandeiras do gerador; `code()` dá o texto (`"visa"`)                                            |
+| `new PaymentCard(v)`                     | `new PaymentCard(v)` | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()`                       |
 
 Motivos de rejeição (`ReasonCode`), na ordem em que são verificados (as listas vêm antes do
 cálculo):
@@ -91,10 +93,10 @@ cálculo):
 | `known_invalid`   | Todos os dígitos são iguais (`0000 0000 0000 0000`, por exemplo) |
 | `bad_check_digit` | O número não passa no algoritmo de Luhn                          |
 
-`Cartao.generate(brand, formatted)` gera números de teste da bandeira pedida (`visa`, `mastercard`,
-`amex`, `elo` ou `hipercard`), que passam no Luhn e são reconhecidos como dessa bandeira, mas não
-são cartões reais. Uma bandeira `null` lança `IllegalArgumentException`. Para uma sequência
-repetível, passe uma fonte com semente:
+`PaymentCard.generate(brand, formatted)` gera números de teste da bandeira pedida (`visa`,
+`mastercard`, `amex`, `elo` ou `hipercard`), que passam no Luhn e são reconhecidos como dessa
+bandeira, mas não são cartões reais. Uma bandeira `null` lança `IllegalArgumentException`. Para uma
+sequência repetível, passe uma fonte com semente:
 `RandomSource.useSource(RandomSource.fromUnitInterval(new java.util.Random(42)::nextDouble))` (veja
 o [`capibr-core`](../core)).
 

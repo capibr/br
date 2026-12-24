@@ -1,15 +1,18 @@
 <p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
 
-# capibr-placa (Java)
+# capibr-license-plate (Java)
 
 Validação, formatação e geração de placas de veículos para Java, nos dois modelos em uso: o Mercosul
 (`BRA1A23`, três letras, um número, uma letra e dois números) e o antigo, cinza (`ABC-1234`, três
 letras e quatro números). Funciona offline e informa qual dos dois modelos a placa usa. A mesma API
-existe em TypeScript ([`@capibr/placa`](https://github.com/capibr/br/tree/main/packages/js/placa)),
-em PHP ([`capibr/placa`](https://github.com/capibr/br/tree/main/packages/php/placa)) e em Python
-([`capibr-placa`](https://github.com/capibr/br/tree/main/packages/python/placa)).
+existe em TypeScript
+([`@capibr/license-plate`](https://github.com/capibr/br/tree/main/packages/js/license-plate)), em
+PHP ([`capibr/license-plate`](https://github.com/capibr/br/tree/main/packages/php/license-plate)) e
+em Python
+([`capibr-license-plate`](https://github.com/capibr/br/tree/main/packages/python/license-plate)).
 
-**Documentação completa: [capibr.github.io/bibliotecas/placa](https://capibr.github.io/bibliotecas/placa)**
+**Documentação completa:
+[capibr.github.io/bibliotecas/license-plate](https://capibr.github.io/bibliotecas/license-plate)**
 
 ## Instalação
 
@@ -18,7 +21,7 @@ Maven:
 ```xml
 <dependency>
     <groupId>io.github.capibr</groupId>
-    <artifactId>capibr-placa</artifactId>
+    <artifactId>capibr-license-plate</artifactId>
     <version>0.1.0</version>
 </dependency>
 ```
@@ -26,27 +29,27 @@ Maven:
 Gradle:
 
 ```kotlin
-implementation("io.github.capibr:capibr-placa:0.1.0")
+implementation("io.github.capibr:capibr-license-plate:0.1.0")
 ```
 
 Java 17 ou mais recente. Sem dependências além de [`capibr-core`](../core). O jar é o módulo
-`io.github.capibr.placa`, que já traz o `io.github.capibr.core` (`requires transitive`).
+`io.github.capibr.licenseplate`, que já traz o `io.github.capibr.core` (`requires transitive`).
 
 ## Uso
 
 ```java
-import io.github.capibr.placa.Placa;
+import io.github.capibr.licenseplate.LicensePlate;
 
-Placa.isValid("BRA1A23");                    // true (Mercosul)
-Placa.isValid("abc-1234");                   // true (antiga)
-Placa.isValid("AB1CD23");                    // false
-Placa.format("abc1234");                     // "ABC-1234"
-Placa.strip("bra-1a23");                     // "BRA1A23"
-Placa.generate();                            // uma placa Mercosul válida
-Placa.generateOld();                         // uma placa antiga válida, sem hífen
-Placa.generateOld(true);                     // uma placa antiga válida, com hífen
-Placa.validate("abc-1234").meta().pattern(); // "old"
-Placa.validate("BRA1A23").meta().pattern();  // "mercosul"
+LicensePlate.isValid("BRA1A23");                    // true (Mercosul)
+LicensePlate.isValid("abc-1234");                   // true (antiga)
+LicensePlate.isValid("AB1CD23");                    // false
+LicensePlate.format("abc1234");                     // "ABC-1234"
+LicensePlate.strip("bra-1a23");                     // "BRA1A23"
+LicensePlate.generate();                            // uma placa Mercosul válida
+LicensePlate.generateOld();                         // uma placa antiga válida, sem hífen
+LicensePlate.generateOld(true);                     // uma placa antiga válida, com hífen
+LicensePlate.validate("abc-1234").meta().pattern(); // "old"
+LicensePlate.validate("BRA1A23").meta().pattern();  // "mercosul"
 ```
 
 Com o objeto você tem listas de permissão e de bloqueio e a versão que lança exceção:
@@ -54,11 +57,11 @@ Com o objeto você tem listas de permissão e de bloqueio e a versão que lança
 ```java
 import io.github.capibr.core.ValidationException;
 
-new Placa("ABC-1234").denyList("abc1234").validate().reason(); // ReasonCode.DENIED
-new Placa("1234567").allowList("1234567").isValid();           // true
+new LicensePlate("ABC-1234").denyList("abc1234").validate().reason(); // ReasonCode.DENIED
+new LicensePlate("1234567").allowList("1234567").isValid();           // true
 
 try {
-    new Placa("AB1CD23").validateOrFail();
+    new LicensePlate("AB1CD23").validateOrFail();
 } catch (ValidationException e) {
     e.reason(); // ReasonCode.INVALID_FORMAT
 }
@@ -69,15 +72,15 @@ são o mesmo valor. A lista de permissão vence tudo, e um valor aceito por ela 
 
 ## API
 
-| Java                           | TypeScript          | O que faz                                                                                                  |
-| ------------------------------ | ------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `Placa.isValid(v)`             | `isValid(v)`        | `true` quando é uma placa válida, Mercosul ou antiga, com ou sem hífen                                     |
-| `Placa.validate(v)`            | `validate(v)`       | `ValidationResult` com `valid()`, `reason()`, `normalized()` e `meta()` (o padrão em `meta().pattern()`)   |
-| `Placa.format(v)`              | `format(v)`         | Põe o hífen na placa antiga (`ABC-1234`); o resto volta só normalizado                                     |
-| `Placa.strip(v)`               | `strip(v)`          | Passa `a-z` para maiúsculas e tira tudo o que não é `A-Z` ou `0-9`                                         |
-| `Placa.generate()`             | `generate()`        | Uma placa Mercosul válida e aleatória, para dados de teste (sem `formatted`: a Mercosul não tem separador) |
-| `Placa.generateOld(formatted)` | `generate(f, true)` | Uma placa antiga válida e aleatória (`Placa.generateOld()` vem sem hífen)                                  |
-| `new Placa(v)`                 | `new Placa(v)`      | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()`                         |
+| Java                                  | TypeScript            | O que faz                                                                                                  |
+| ------------------------------------- | --------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `LicensePlate.isValid(v)`             | `isValid(v)`          | `true` quando é uma placa válida, Mercosul ou antiga, com ou sem hífen                                     |
+| `LicensePlate.validate(v)`            | `validate(v)`         | `ValidationResult` com `valid()`, `reason()`, `normalized()` e `meta()` (o padrão em `meta().pattern()`)   |
+| `LicensePlate.format(v)`              | `format(v)`           | Põe o hífen na placa antiga (`ABC-1234`); o resto volta só normalizado                                     |
+| `LicensePlate.strip(v)`               | `strip(v)`            | Passa `a-z` para maiúsculas e tira tudo o que não é `A-Z` ou `0-9`                                         |
+| `LicensePlate.generate()`             | `generate()`          | Uma placa Mercosul válida e aleatória, para dados de teste (sem `formatted`: a Mercosul não tem separador) |
+| `LicensePlate.generateOld(formatted)` | `generate(f, true)`   | Uma placa antiga válida e aleatória (`LicensePlate.generateOld()` vem sem hífen)                           |
+| `new LicensePlate(v)`                 | `new LicensePlate(v)` | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()`                         |
 
 Motivos de rejeição (`ReasonCode`), na ordem em que são verificados (as listas vêm antes do padrão):
 

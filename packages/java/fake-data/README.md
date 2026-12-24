@@ -1,15 +1,16 @@
 <p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
 
-# capibr-gerador (Java)
+# capibr-fake-data (Java)
 
 Gerador de dados de teste coerentes do Brasil para Java: pessoa, empresa, veículo e cartão, com
 documentos válidos, UF consistente e geração determinística por semente. A mesma semente dá os
 mesmos dados em Java, TypeScript, PHP e Python. A mesma API existe em TypeScript
-([`@capibr/gerador`](https://github.com/capibr/br/tree/main/packages/js/gerador)), em PHP
-([`capibr/gerador`](https://github.com/capibr/br/tree/main/packages/php/gerador)) e em Python
-([`capibr-gerador`](https://github.com/capibr/br/tree/main/packages/python/gerador)).
+([`@capibr/fake-data`](https://github.com/capibr/br/tree/main/packages/js/fake-data)), em PHP
+([`capibr/fake-data`](https://github.com/capibr/br/tree/main/packages/php/fake-data)) e em Python
+([`capibr-fake-data`](https://github.com/capibr/br/tree/main/packages/python/fake-data)).
 
-**Documentação completa: [capibr.github.io/bibliotecas/gerador](https://capibr.github.io/bibliotecas/gerador)**
+**Documentação completa:
+[capibr.github.io/bibliotecas/fake-data](https://capibr.github.io/bibliotecas/fake-data)**
 
 > Os dados são fictícios e servem só para testes, exemplos e desenvolvimento. Um número gerado
 > pode coincidir com o de uma pessoa ou empresa real: não use os dados para se passar por
@@ -22,7 +23,7 @@ Maven:
 ```xml
 <dependency>
     <groupId>io.github.capibr</groupId>
-    <artifactId>capibr-gerador</artifactId>
+    <artifactId>capibr-fake-data</artifactId>
     <version>0.1.0</version>
 </dependency>
 ```
@@ -30,59 +31,59 @@ Maven:
 Gradle:
 
 ```kotlin
-implementation("io.github.capibr:capibr-gerador:0.1.0")
+implementation("io.github.capibr:capibr-fake-data:0.1.0")
 ```
 
 Java 17 ou mais recente. Depende de [`capibr-core`](../core) e dos pacotes de documentos
-(`capibr-cpf`, `capibr-cnpj`, `capibr-ie`, `capibr-telefone` e os demais). O jar é o módulo
-`io.github.capibr.gerador`, que já traz o `io.github.capibr.core` e o `io.github.capibr.cartao`
-(`requires transitive`).
+(`capibr-cpf`, `capibr-cnpj`, `capibr-ie`, `capibr-phone` e os demais). O jar é o módulo
+`io.github.capibr.fakedata`, que já traz o `io.github.capibr.core` e o
+`io.github.capibr.paymentcard` (`requires transitive`).
 
 ## Uso
 
 ```java
-import io.github.capibr.cartao.CardBrand;
-import io.github.capibr.gerador.*;
+import io.github.capibr.paymentcard.CardBrand;
+import io.github.capibr.fakedata.*;
 import java.util.List;
 
-Pessoa p = Gerador.pessoa(
-        PessoaOptions.defaults().withSeed(100).withReferenceDate("2026-12-23").withSex(Sex.F));
+Person p = FakeData.person(
+        PersonOptions.defaults().withSeed(100).withReferenceDate("2026-12-23").withSex(Sex.F));
 p.name();      // "Luciana Dias Araújo"
 p.uf();        // "CE"
 p.cpf();       // "05256112317"
 p.birthDate(); // LocalDate 1974-08-31
 p.toMap();     // os mesmos dados com os nomes do TypeScript, byte a byte
 
-Empresa e = Gerador.empresa(
-        EmpresaOptions.defaults().withUf("SP").withAlphanumeric(true).withFormatted(true));
-Veiculo v = Gerador.veiculo(VeiculoOptions.defaults().withOldPlate(true));
-CartaoTeste c = Gerador.cartao(CartaoOptions.defaults().withBrand(CardBrand.ELO));
+Company e = FakeData.company(
+        CompanyOptions.defaults().withUf("SP").withAlphanumeric(true).withFormatted(true));
+Vehicle v = FakeData.vehicle(VehicleOptions.defaults().withOldPlate(true));
+TestPaymentCard c = FakeData.paymentCard(PaymentCardOptions.defaults().withBrand(CardBrand.ELO));
 
 // Várias chamadas na mesma sequência:
-List<Object> records = Gerador.withSeed(1, () -> List.of(Gerador.pessoa(), Gerador.empresa()));
+List<Object> records = FakeData.withSeed(1, () -> List.of(FakeData.person(), FakeData.company()));
 ```
 
 ## API
 
-| Java                             | TypeScript           | O que faz                                                |
-| -------------------------------- | -------------------- | -------------------------------------------------------- |
-| `Gerador.pessoa(options)`        | `pessoa(options)`    | Uma pessoa (`Pessoa`)                                    |
-| `Gerador.empresa(options)`       | `empresa(options)`   | Uma empresa (`Empresa`)                                  |
-| `Gerador.veiculo(options)`       | `veiculo(options)`   | Um veículo (`Veiculo`)                                   |
-| `Gerador.cartao(options)`        | `cartao(options)`    | Um cartão de teste (`CartaoTeste`)                       |
-| `Gerador.withSeed(seed, action)` | `withSeed(seed, fn)` | Roda `action` (um `Supplier`) com os sorteios da semente |
+| Java                              | TypeScript             | O que faz                                                |
+| --------------------------------- | ---------------------- | -------------------------------------------------------- |
+| `FakeData.person(options)`        | `person(options)`      | Uma pessoa (`Person`)                                    |
+| `FakeData.company(options)`       | `company(options)`     | Uma empresa (`Company`)                                  |
+| `FakeData.vehicle(options)`       | `vehicle(options)`     | Um veículo (`Vehicle`)                                   |
+| `FakeData.paymentCard(options)`   | `paymentCard(options)` | Um cartão de teste (`TestPaymentCard`)                   |
+| `FakeData.withSeed(seed, action)` | `withSeed(seed, fn)`   | Roda `action` (um `Supplier`) com os sorteios da semente |
 
-Cada método tem a versão sem opções. As opções são records com `defaults()` e métodos `with...`
-que devolvem uma cópia: `PessoaOptions` (`seed`, `formatted`, `referenceDate`, `uf`, `sex`,
-`minAge` 18, `maxAge` 80 e `pix`), `EmpresaOptions` (`seed`, `formatted`, `referenceDate`, `uf` e
-`alphanumeric`), `VeiculoOptions` (`seed`, `formatted`, `referenceDate` e `oldPlate`) e
-`CartaoOptions` (`seed`, `formatted`, `referenceDate` e `brand`, Visa por padrão). `seed` é um
+Cada método tem a versão sem opções. As opções são records com `defaults()` e métodos `with...` que
+devolvem uma cópia: `PersonOptions` (`seed`, `formatted`, `referenceDate`, `uf`, `sex`, `minAge` 18,
+`maxAge` 80 e `pix`), `CompanyOptions` (`seed`, `formatted`, `referenceDate`, `uf` e
+`alphanumeric`), `VehicleOptions` (`seed`, `formatted`, `referenceDate` e `oldPlate`) e
+`PaymentCardOptions` (`seed`, `formatted`, `referenceDate` e `brand`, Visa por padrão). `seed` é um
 inteiro de -(2^53 - 1) a 2^53 - 1, ou `null` para dados novos a cada chamada; `referenceDate` é um
 texto `AAAA-MM-DD` de 1900 em diante ou um `LocalDate` (hoje, em UTC, quando `null`). O sexo é o
-enum `Sex` (`F` e `M`), o tipo da chave PIX o enum `PessoaPixType` (`CPF`, `EMAIL`, `PHONE` e
-`EVP`) e a bandeira o `CardBrand` do [`capibr-cartao`](../cartao), todos com `code()` igual ao
-texto do TypeScript; um valor fora desses enums não tem como ser passado. Os registros (`Pessoa`,
-`Empresa`, `Veiculo`, `CartaoTeste` e `PixKey`) são records; `birthDate` e `openingDate` são
+enum `Sex` (`F` e `M`), o tipo da chave PIX o enum `PersonPixType` (`CPF`, `EMAIL`, `PHONE` e `EVP`)
+e a bandeira o `CardBrand` do [`capibr-payment-card`](../payment-card), todos com `code()` igual ao
+texto do TypeScript; um valor fora desses enums não tem como ser passado. Os registros (`Person`,
+`Company`, `Vehicle`, `TestPaymentCard` e `PixKey`) são records; `birthDate` e `openingDate` são
 `LocalDate`, e `toMap()` dá os nomes e os valores do TypeScript. Uma UF desconhecida lança
 `ValidationException` (motivo `unknown_uf`); as outras opções fora do intervalo lançam
 `IllegalArgumentException`.
@@ -101,14 +102,14 @@ Os veículos não têm marca nem modelo.
 
 ## Cartão
 
-`cartao()` serve só para testes: o número é de uma bandeira e passa no algoritmo de Luhn, mas
+`paymentCard()` serve só para testes: o número é de uma bandeira e passa no algoritmo de Luhn, mas
 nenhum emissor o criou, então não paga nada. Use-o apenas onde um teste precisa de um número bem
 formado. Não há nome do titular nem código de segurança.
 
 ## Fontes
 
 - Faixas de CEP por UF: as faixas que os Correios atribuem a cada estado (os cinco primeiros
-  dígitos), em `Tables.java`, conferidas com as listas de `spec/gerador.json`.
+  dígitos), em `Tables.java`, conferidas com as listas de `spec/fake-data.json`.
 - Código da UF no título de eleitor: Resolução TSE nº 23.659/2021, art. 36 (01 SP a 27 TO; o 28,
   ZZ, é do eleitor no exterior e não é usado aqui).
 - Domínios de e-mail: RFC 2606, seção 3 (`example.com`, `example.net`, `example.org`).

@@ -1,15 +1,17 @@
 <p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
 
-# capibr-dias-uteis (Java)
+# capibr-business-days (Java)
 
-Dias úteis no Brasil para Java: confere, soma e conta dias úteis considerando os feriados
-nacionais, os estaduais e, quando pedido, os pontos facultativos federais, pelos dados do
-[`capibr-feriados`](../feriados). A mesma API existe em TypeScript
-([`@capibr/dias-uteis`](https://github.com/capibr/br/tree/main/packages/js/dias-uteis)), em PHP
-([`capibr/dias-uteis`](https://github.com/capibr/br/tree/main/packages/php/dias-uteis)) e em Python
-([`capibr-dias-uteis`](https://github.com/capibr/br/tree/main/packages/python/dias-uteis)).
+Dias úteis no Brasil para Java: confere, soma e conta dias úteis considerando os feriados nacionais,
+os estaduais e, quando pedido, os pontos facultativos federais, pelos dados do
+[`capibr-holidays`](../holidays). A mesma API existe em TypeScript
+([`@capibr/business-days`](https://github.com/capibr/br/tree/main/packages/js/business-days)), em
+PHP ([`capibr/business-days`](https://github.com/capibr/br/tree/main/packages/php/business-days)) e
+em Python
+([`capibr-business-days`](https://github.com/capibr/br/tree/main/packages/python/business-days)).
 
-**Documentação completa: [capibr.github.io/bibliotecas/dias-uteis](https://capibr.github.io/bibliotecas/dias-uteis)**
+**Documentação completa:
+[capibr.github.io/bibliotecas/business-days](https://capibr.github.io/bibliotecas/business-days)**
 
 ## Instalação
 
@@ -18,7 +20,7 @@ Maven:
 ```xml
 <dependency>
     <groupId>io.github.capibr</groupId>
-    <artifactId>capibr-dias-uteis</artifactId>
+    <artifactId>capibr-business-days</artifactId>
     <version>0.1.0</version>
 </dependency>
 ```
@@ -26,35 +28,35 @@ Maven:
 Gradle:
 
 ```kotlin
-implementation("io.github.capibr:capibr-dias-uteis:0.1.0")
+implementation("io.github.capibr:capibr-business-days:0.1.0")
 ```
 
-Java 17 ou mais recente. Sem dependências além de [`capibr-feriados`](../feriados). O jar é o módulo
-`io.github.capibr.diasuteis`.
+Java 17 ou mais recente. Sem dependências além de [`capibr-holidays`](../holidays). O jar é o módulo
+`io.github.capibr.businessdays`.
 
 ## Uso
 
 ```java
-import io.github.capibr.diasuteis.BusinessDayOptions;
-import io.github.capibr.diasuteis.DiasUteis;
+import io.github.capibr.businessdays.BusinessDayOptions;
+import io.github.capibr.businessdays.BusinessDays;
 
-DiasUteis.isBusinessDay("2026-12-25");      // false (Natal)
-DiasUteis.addBusinessDays("2026-12-23", 2); // LocalDate 2026-12-28
-DiasUteis.addBusinessDays("2026-07-08", 1, BusinessDayOptions.defaults().withUf("SP"));
+BusinessDays.isBusinessDay("2026-12-25");      // false (Natal)
+BusinessDays.addBusinessDays("2026-12-23", 2); // LocalDate 2026-12-28
+BusinessDays.addBusinessDays("2026-07-08", 1, BusinessDayOptions.defaults().withUf("SP"));
 // LocalDate 2026-07-10
-DiasUteis.businessDaysBetween("2026-01-01", "2026-12-31"); // 252
-DiasUteis.nextBusinessDay("2026-02-13", BusinessDayOptions.defaults().withOptional(true));
+BusinessDays.businessDaysBetween("2026-01-01", "2026-12-31"); // 252
+BusinessDays.nextBusinessDay("2026-02-13", BusinessDayOptions.defaults().withOptional(true));
 // LocalDate 2026-02-18
 ```
 
 ## API
 
-| Java                                                 | TypeScript                                 | O que faz                                              |
-| ---------------------------------------------------- | ------------------------------------------ | ------------------------------------------------------ |
-| `DiasUteis.isBusinessDay(date, options)`             | `isBusinessDay(date, options)`             | `true` quando é dia útil                               |
-| `DiasUteis.addBusinessDays(date, amount, options)`   | `addBusinessDays(date, amount, options)`   | A data `amount` dias úteis depois (antes, se negativo) |
-| `DiasUteis.businessDaysBetween(start, end, options)` | `businessDaysBetween(start, end, options)` | Os dias úteis de `start` até `end`                     |
-| `DiasUteis.nextBusinessDay(date, options)`           | `nextBusinessDay(date, options)`           | O primeiro dia útil depois da data                     |
+| Java                                                    | TypeScript                                 | O que faz                                              |
+| ------------------------------------------------------- | ------------------------------------------ | ------------------------------------------------------ |
+| `BusinessDays.isBusinessDay(date, options)`             | `isBusinessDay(date, options)`             | `true` quando é dia útil                               |
+| `BusinessDays.addBusinessDays(date, amount, options)`   | `addBusinessDays(date, amount, options)`   | A data `amount` dias úteis depois (antes, se negativo) |
+| `BusinessDays.businessDaysBetween(start, end, options)` | `businessDaysBetween(start, end, options)` | Os dias úteis de `start` até `end`                     |
+| `BusinessDays.nextBusinessDay(date, options)`           | `nextBusinessDay(date, options)`           | O primeiro dia útil depois da data                     |
 
 As datas de entrada são um `LocalDate` ou um texto `AAAA-MM-DD` (cada método tem as duas versões,
 com e sem `options`); as de saída são `LocalDate`. As opções são o record
@@ -67,7 +69,7 @@ da soma) e uma UF desconhecida lançam `IllegalArgumentException`.
 
 - **Dia útil** é de segunda a sexta-feira, fora dos feriados nacionais e, com `uf`, dos feriados
   do estado. Com `optional`, os pontos facultativos federais (segunda e terça de Carnaval e Corpus
-  Christi) também deixam de ser dias úteis. Os feriados vêm do `capibr-feriados`, com as mesmas
+  Christi) também deixam de ser dias úteis. Os feriados vêm do `capibr-holidays`, com as mesmas
   regras, fontes e limites: anos de 1950 a 9999, sem feriados
   municipais.
 - **Somar** `n` dias úteis anda dia a dia a partir de `date`, sem contar `date`, e para no `n`-ésimo
@@ -84,7 +86,7 @@ calendários próprios, com recessos e feriados que não estão aqui.
 ## Fontes
 
 - Os feriados e as fontes de cada um estão em
-  [@capibr/feriados](https://github.com/capibr/br/tree/main/packages/js/feriados#fontes).
+  [@capibr/holidays](https://github.com/capibr/br/tree/main/packages/js/holidays#fontes).
 - Calendário federal de 2026 (Portaria MGI nº 11.460/2025), usado nos casos de teste de 2026:
   <https://agenciagov.ebc.com.br/noticias/202512/confira-o-calendario-oficial-de-feriados-nacionais-e-pontos-facultativos-em-2026>.
 
