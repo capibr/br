@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use Capibr\BankAccount\Rules;
 
-describe('Banco do Brasil módulo 11', function () {
+describe('Banco do Brasil modulo 11', function () {
     it('reproduces the example of the bank manual (nosso-número 05009401448-1)', function () {
         expect(Rules::mod11BancoDoBrasil('05009401448'))->toBe('1');
     });
@@ -24,7 +24,7 @@ describe('Banco do Brasil módulo 11', function () {
     });
 });
 
-describe('Bradesco módulo 11', function () {
+describe('Bradesco modulo 11', function () {
     it('reproduces the example of the bank manual (branch 9999-6)', function () {
         expect(Rules::mod11Bradesco('9999'))->toBe(['6']);
     });
@@ -43,7 +43,7 @@ describe('Bradesco módulo 11', function () {
     });
 });
 
-describe('Itaú módulo 10', function () {
+describe('Itaú modulo 10', function () {
     it('alternates the weights 2 and 1 from the right and sums the digits of the products', function () {
         expect(Rules::mod10Itau('1'))->toBe('8')
             ->and(Rules::mod10Itau('10'))->toBe('9')
