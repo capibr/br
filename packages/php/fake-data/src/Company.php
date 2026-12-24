@@ -7,11 +7,11 @@ namespace Capibr\FakeData;
 /**
  * Uma empresa fictícia cujos documentos concordam entre si e com o estado.
  *
- * Espelha o formato `Empresa` do TypeScript, para paridade.
+ * Espelha o formato `Company` do TypeScript, para paridade.
  *
  * @api
  */
-final readonly class Empresa
+final readonly class Company
 {
     /**
      * @param string $legalName Razão social.

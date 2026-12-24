@@ -14,9 +14,9 @@ use Capibr\Core\Support\Random;
 use Capibr\Cpf\Cpf;
 use Capibr\Ddd\Ddd;
 use Capibr\Ie\Ie;
-use Capibr\LicensePlate\Placa;
-use Capibr\PaymentCard\Cartao;
-use Capibr\Phone\Telefone;
+use Capibr\LicensePlate\LicensePlate;
+use Capibr\PaymentCard\PaymentCard;
+use Capibr\Phone\Phone;
 use Capibr\Pis\Pis;
 use Capibr\Pix\Pix;
 use Capibr\Renavam\Renavam;
@@ -33,19 +33,19 @@ use Capibr\TituloEleitor\TituloEleitor;
  *
  * Equivalentes no TypeScript (pacote `@capibr/fake-data`):
  *
- * | PHP                         | TypeScript              |
- * | --------------------------- | ----------------------- |
- * | `Gerador::pessoa(...)`      | `pessoa({...})`         |
- * | `Gerador::empresa(...)`     | `empresa({...})`        |
- * | `Gerador::veiculo(...)`     | `veiculo({...})`        |
- * | `Gerador::cartao(...)`      | `cartao({...})`         |
- * | `Gerador::withSeed($s, $f)` | `withSeed(s, f)`        |
+ * | PHP                          | TypeScript           |
+ * | ---------------------------- | -------------------- |
+ * | `FakeData::person(...)`      | `person({...})`      |
+ * | `FakeData::company(...)`     | `company({...})`     |
+ * | `FakeData::vehicle(...)`     | `vehicle({...})`     |
+ * | `FakeData::paymentCard(...)` | `paymentCard({...})` |
+ * | `FakeData::withSeed($s, $f)` | `withSeed(s, f)`     |
  *
  * @api
  */
-final class Gerador
+final class FakeData
 {
-    private const PESSOA_PIX_TYPES = ['cpf', 'email', 'phone', 'evp'];
+    private const PERSON_PIX_TYPES = ['cpf', 'email', 'phone', 'evp'];
 
     /**
      * Uma pessoa fictícia: nome, sexo, data de nascimento e idade, CPF, RG, CNH, título de
@@ -63,7 +63,7 @@ final class Gerador
      * @throws ValidationException (motivo unknown_uf) Quando $uf não é um estado brasileiro.
      * @throws \InvalidArgumentException Quando outro argumento está fora do intervalo.
      */
-    public static function pessoa(
+    public static function person(
         ?string $uf = null,
         ?string $sex = null,
         int $minAge = 18,
@@ -72,7 +72,7 @@ final class Gerador
         ?int $seed = null,
         bool $formatted = false,
         ?string $referenceDate = null,
-    ): Pessoa {
+    ): Person {
         if ($sex !== null && $sex !== 'F' && $sex !== 'M') {
             throw new \InvalidArgumentException("gerador: sex must be 'F' or 'M', got \"{$sex}\"");
         }
@@ -81,14 +81,14 @@ final class Gerador
         if ($minAge > $maxAge) {
             throw new \InvalidArgumentException("gerador: minAge ({$minAge}) is above maxAge ({$maxAge})");
         }
-        if ($pix !== null && !in_array($pix, self::PESSOA_PIX_TYPES)) {
+        if ($pix !== null && !in_array($pix, self::PERSON_PIX_TYPES)) {
             throw new \InvalidArgumentException(
                 "gerador: pix must be 'cpf', 'email', 'phone' or 'evp', got \"{$pix}\"",
             );
         }
         $reference = self::referenceDay($referenceDate);
 
-        return self::seeded($seed, static function () use ($uf, $sex, $minAge, $maxAge, $pix, $formatted, $reference): Pessoa {
+        return self::seeded($seed, static function () use ($uf, $sex, $minAge, $maxAge, $pix, $formatted, $reference): Person {
             $uf = self::resolveUf($uf);
             $sex ??= Random::randomInt(0, 1) === 0 ? 'F' : 'M';
             $firstName = self::pick(Tables::FIRST_NAMES[$sex]);
@@ -107,24 +107,24 @@ final class Gerador
             $cpf = Cpf::generate($formatted);
             $rg = Rg::generate();
             $cnh = Cnh::generate();
-            $tituloEleitor = self::tituloFor($uf);
+            $tituloEleitor = self::tituloEleitorFor($uf);
             $pis = Pis::generate($formatted);
             $cns = Cns::generate($formatted);
             $cep = self::cepFor($uf, $formatted);
             $ddd = self::pick(self::dddsOf($uf));
-            $phone = Telefone::generate('landline', $ddd, $formatted);
-            $mobile = Telefone::generate('mobile', $ddd, $formatted);
+            $phone = Phone::generate('landline', $ddd, $formatted);
+            $mobile = Phone::generate('mobile', $ddd, $formatted);
             $email = self::fold($firstName) . '.' . self::fold($lastName) . Random::randomInt(10, 99)
                 . '@' . self::pick(Tables::EMAIL_DOMAINS);
 
             $pixKey = $pix === null ? null : new PixKey($pix, match ($pix) {
                 'cpf' => Cpf::stripValue($cpf),
                 'email' => $email,
-                'phone' => '+55' . Telefone::stripValue($mobile),
+                'phone' => '+55' . Phone::stripValue($mobile),
                 default => Pix::generate('evp'),
             });
 
-            return new Pessoa(
+            return new Person(
                 name: $firstName . ' ' . Tables::SURNAMES[$middle] . ' ' . $lastName,
                 sex: $sex,
                 birthDate: Dates::toIso($birth),
@@ -156,16 +156,16 @@ final class Gerador
      * @throws ValidationException (motivo unknown_uf) Quando $uf não é um estado brasileiro.
      * @throws \InvalidArgumentException Quando outro argumento está fora do intervalo.
      */
-    public static function empresa(
+    public static function company(
         ?string $uf = null,
         bool $alphanumeric = false,
         ?int $seed = null,
         bool $formatted = false,
         ?string $referenceDate = null,
-    ): Empresa {
+    ): Company {
         $reference = self::referenceDay($referenceDate);
 
-        return self::seeded($seed, static function () use ($uf, $alphanumeric, $formatted, $reference): Empresa {
+        return self::seeded($seed, static function () use ($uf, $alphanumeric, $formatted, $reference): Company {
             $uf = self::resolveUf($uf);
             $surname = self::pick(Tables::SURNAMES);
             $activity = self::pick(Tables::ACTIVITIES);
@@ -175,9 +175,9 @@ final class Gerador
             $ie = Ie::generate($uf);
             $openingDate = Dates::toIso($reference - Random::randomInt(30, 14600));
             $cep = self::cepFor($uf, $formatted);
-            $phone = Telefone::generate('landline', self::pick(self::dddsOf($uf)), $formatted);
+            $phone = Phone::generate('landline', self::pick(self::dddsOf($uf)), $formatted);
 
-            return new Empresa(
+            return new Company(
                 legalName: $legalName,
                 tradeName: $tradeName,
                 cnpj: $cnpj,
@@ -199,16 +199,16 @@ final class Gerador
      *
      * @throws \InvalidArgumentException Quando um argumento está fora do intervalo.
      */
-    public static function veiculo(
+    public static function vehicle(
         bool $oldPlate = false,
         ?int $seed = null,
         bool $formatted = false,
         ?string $referenceDate = null,
-    ): Veiculo {
+    ): Vehicle {
         $year = Dates::yearOf(self::referenceDay($referenceDate));
 
-        return self::seeded($seed, static fn (): Veiculo => new Veiculo(
-            placa: Placa::generate($formatted, $oldPlate),
+        return self::seeded($seed, static fn (): Vehicle => new Vehicle(
+            licensePlate: LicensePlate::generate($formatted, $oldPlate),
             renavam: Renavam::generate(),
             modelYear: Random::randomInt($year - 20, $year + 1),
         ));
@@ -224,20 +224,20 @@ final class Gerador
      * @throws \InvalidArgumentException Quando $brand não é uma bandeira aceita ou outro
      *                                   argumento está fora do intervalo.
      */
-    public static function cartao(
+    public static function paymentCard(
         string $brand = 'visa',
         ?int $seed = null,
         bool $formatted = false,
         ?string $referenceDate = null,
-    ): CartaoTeste {
+    ): TestPaymentCard {
         $year = Dates::yearOf(self::referenceDay($referenceDate));
 
-        return self::seeded($seed, static function () use ($brand, $formatted, $year): CartaoTeste {
-            $number = Cartao::generate($brand, $formatted);
+        return self::seeded($seed, static function () use ($brand, $formatted, $year): TestPaymentCard {
+            $number = PaymentCard::generate($brand, $formatted);
             $month = str_pad((string) Random::randomInt(1, 12), 2, '0', STR_PAD_LEFT);
             $expiryYear = str_pad((string) (($year + Random::randomInt(1, 8)) % 100), 2, '0', STR_PAD_LEFT);
 
-            return new CartaoTeste($number, $brand, $month . '/' . $expiryYear);
+            return new TestPaymentCard($number, $brand, $month . '/' . $expiryYear);
         });
     }
 
@@ -351,14 +351,14 @@ final class Gerador
     }
 
     /** Um título de eleitor emitido em $uf: sorteia títulos até um trazer o código do estado. */
-    private static function tituloFor(string $uf): string
+    private static function tituloEleitorFor(string $uf): string
     {
         $code = Tables::TITULO_UF_CODES[$uf];
         do {
-            $titulo = TituloEleitor::generate();
-        } while (substr($titulo, 8, 2) !== $code);
+            $tituloEleitor = TituloEleitor::generate();
+        } while (substr($tituloEleitor, 8, 2) !== $code);
 
-        return $titulo;
+        return $tituloEleitor;
     }
 
     private static function checkAge(int $age): void
