@@ -117,7 +117,6 @@ result.reason  # ReasonCode.BAD_CHECK_DIGIT, igual a 'bad_check_digit'
 import io.github.capibr.core.ValidationResult;
 import io.github.capibr.cpf.Cpf;
 
-
 Cpf.isValid("529.982.247-25"); // true
 Cpf.format("52998224725");     // "529.982.247-25"
 Cpf.generate(true);            // um CPF válido e com máscara, para testes
