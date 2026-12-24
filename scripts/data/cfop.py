@@ -244,13 +244,11 @@ def php_string(value: str) -> str:
 
 
 def write_php(entries: list[dict[str, object]], head: list[str]) -> str:
-    """A classe PHP da tabela."""
-    shape = (
-        "array{code: string, formatted: string, title: string, description: string, "
-        "startDate: string, endDate: string|null, direction: string, scope: string, "
-        + ", ".join(f"{key}: bool" for key in BOOLEAN_FIELDS)
-        + ", fuelIndicator: int, ibsCbsOnlyTaxpayer: bool}"
-    )
+    """A classe PHP da tabela.
+
+    Um objeto por entrada, montado uma vez e guardado: uma constante com centenas de arrays
+    perderia o formato de cada linha na análise do PHPStan.
+    """
     out = [
         "<?php",
         "",
@@ -267,25 +265,31 @@ def write_php(entries: list[dict[str, object]], head: list[str]) -> str:
         " */",
         "final class Table",
         "{",
-        f"    /** @var list<{shape}> */",
-        "    public const ALL = [",
+        "    /** @var list<CfopInfo>|null */",
+        "    private static ?array $all = null;",
+        "",
+        "    /**",
+        "     * As entradas, montadas na primeira chamada (os objetos são imutáveis).",
+        "     *",
+        "     * @return list<CfopInfo>",
+        "     */",
+        "    public static function all(): array",
+        "    {",
+        "        return self::$all ??= [",
     ]
     for entry in entries:
-        out.append("        [")
-        for key in ("code", "formatted", "title", "description"):
-            out.append(f"            '{key}' => {php_string(str(entry[key]))},")
-        out.append(f"            'startDate' => '{entry['startDate']}',")
+        args = [php_string(str(entry[key])) for key in ("code", "formatted", "title")]
+        args.append(php_string(str(entry["description"])))
+        args.append(php_string(str(entry["startDate"])))
         end = entry["endDate"]
-        out.append(f"            'endDate' => {'null' if end is None else repr(str(end))},")
-        out.append(f"            'direction' => '{entry['direction']}',")
-        out.append(f"            'scope' => '{entry['scope']}',")
-        for key in BOOLEAN_FIELDS:
-            out.append(f"            '{key}' => {'true' if entry[key] else 'false'},")
-        out.append(f"            'fuelIndicator' => {entry['fuelIndicator']},")
-        flag = "true" if entry["ibsCbsOnlyTaxpayer"] else "false"
-        out.append(f"            'ibsCbsOnlyTaxpayer' => {flag},")
-        out.append("        ],")
-    out += ["    ];", "}"]
+        args.append("null" if end is None else php_string(str(end)))
+        args.append("CfopDirection::" + str(entry["direction"]).capitalize())
+        args.append("CfopScope::" + str(entry["scope"]).capitalize())
+        args += ["true" if entry[key] else "false" for key in BOOLEAN_FIELDS]
+        args.append(str(entry["fuelIndicator"]))
+        args.append("true" if entry["ibsCbsOnlyTaxpayer"] else "false")
+        out.append("            new CfopInfo(" + ", ".join(args) + "),")
+    out += ["        ];", "    }", "}"]
     return "\n".join(out) + "\n"
 
 
