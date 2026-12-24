@@ -12,7 +12,7 @@ use Capibr\TituloEleitor\TituloEleitor;
  * @param list<int> $numbers
  * @return ArrayObject<int, array{int, int}>
  */
-function tituloDraw(array $numbers): ArrayObject
+function tituloEleitorDraw(array $numbers): ArrayObject
 {
     /** @var ArrayObject<int, array{int, int}> $calls */
     $calls = new ArrayObject();
@@ -43,36 +43,36 @@ describe('TituloEleitor::generate()', function () {
     });
 
     it('draws the sequential number from 1-99999999 and the state code from 1-28', function () {
-        $calls = tituloDraw([12345678, 12]);
+        $calls = tituloEleitorDraw([12345678, 12]);
 
         TituloEleitor::generate();
         expect($calls->getArrayCopy())->toBe([[1, 99999999], [1, 28]]);
     });
 
     it('builds the check digits from the sequential number and the state code', function () {
-        tituloDraw([12345678, 12]);
+        tituloEleitorDraw([12345678, 12]);
         expect(TituloEleitor::generate())->toBe('123456781295');
 
-        tituloDraw([31415926, 12]);
+        tituloEleitorDraw([31415926, 12]);
         expect(TituloEleitor::generate())->toBe('314159261260');
     });
 
     it('pads a short sequential number and state code with zeros', function () {
-        tituloDraw([6, 4]);
+        tituloEleitorDraw([6, 4]);
         expect(TituloEleitor::generate())->toBe('000000060400');
 
-        tituloDraw([1, 1]);
+        tituloEleitorDraw([1, 1]);
         expect(TituloEleitor::generate())->toBe('000000010191');
     });
 
     it('reaches both ends of the ranges', function () {
-        tituloDraw([99999999, 28]);
+        tituloEleitorDraw([99999999, 28]);
 
         expect(TituloEleitor::generate())->toBe('999999992801');
     });
 
     it('returns the same digits when asked for the formatted form (there is no mask)', function () {
-        tituloDraw([12345678, 12]);
+        tituloEleitorDraw([12345678, 12]);
 
         expect(TituloEleitor::generate(true))->toBe('123456781295');
     });
