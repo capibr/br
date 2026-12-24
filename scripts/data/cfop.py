@@ -217,7 +217,9 @@ def ts_string(value: str) -> str:
 def write_ts(entries: list[dict[str, object]], head: list[str]) -> str:
     """O módulo TypeScript da tabela."""
     out = [*head, "", "import type { CfopInfo } from './types.js';", ""]
-    out.append("/** Todas as entradas da Tabela de CFOP, em ordem crescente de código. @internal */")
+    out.append(
+        "/** Todas as entradas da Tabela de CFOP, em ordem crescente de código. @internal */"
+    )
     out.append("export const TABLE: readonly CfopInfo[] = [")
     for entry in entries:
         out.append("    {")
