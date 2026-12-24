@@ -38,6 +38,22 @@ describe('nodeIo', () => {
         expect(() => stdout.emit('error', other)).toThrow(other);
     });
 
+    it('takes any streams of the same shape, not only the ones from Node', async () => {
+        const written: string[] = [];
+        const output = { write: (text: string) => written.push(text), on: () => undefined };
+        const stdin = {
+            isTTY: false,
+            async *[Symbol.asyncIterator]() {
+                yield new TextEncoder().encode('x\n');
+            },
+        };
+        const io = nodeIo({ stdin, stdout: output, stderr: output });
+        io.stdout('a');
+        io.stderr('b');
+        expect(written).toEqual(['a', 'b']);
+        expect(await io.readStdin()).toBe('x\n');
+    });
+
     it('uses the process streams by default', () => {
         const io = nodeIo();
         expect(io.stdinIsTTY).toBe(process.stdin.isTTY === true);

@@ -12,17 +12,35 @@ export interface Io {
     readonly readStdin: () => Promise<string>;
 }
 
-interface Streams {
-    readonly stdin: NodeJS.ReadableStream & { readonly isTTY?: boolean };
-    readonly stdout: NodeJS.WritableStream;
-    readonly stderr: NodeJS.WritableStream;
+/**
+ * O que o {@link nodeIo} usa de um fluxo de saída. Os tipos são só estruturais, sem os do Node,
+ * para que a API pública não dependa de `@types/node` em quem a consome.
+ */
+export interface OutputStream {
+    /** Escreve um texto no fluxo. */
+    write(text: string): unknown;
+    /** Recebe os erros do fluxo, como o EPIPE de um pipe fechado. */
+    on(event: 'error', listener: (error: Error & { readonly code?: string }) => void): unknown;
+}
+
+/** O que o {@link nodeIo} usa da entrada: os pedaços dela, e se ela é um terminal. */
+export interface InputStream extends AsyncIterable<unknown> {
+    /** `true` quando a entrada é um terminal. */
+    readonly isTTY?: boolean;
+}
+
+/** Os fluxos padrão de um processo, como o {@link nodeIo} os recebe. */
+export interface Streams {
+    readonly stdin: InputStream;
+    readonly stdout: OutputStream;
+    readonly stderr: OutputStream;
 }
 
 /** O {@link Io} de um processo: os fluxos padrão dele, por padrão. */
 export function nodeIo(streams: Streams = process): Io {
     // Quem lê e para antes do fim (`capibr gerar cpf -n 1000 | head -1`) fecha o pipe: o resto da
     // saída não tem para onde ir, o que não é erro do comando.
-    streams.stdout.on('error', (error: NodeJS.ErrnoException) => {
+    streams.stdout.on('error', (error) => {
         if (error.code !== 'EPIPE') {
             throw error;
         }

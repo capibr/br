@@ -121,6 +121,10 @@ import { nodeIo, run } from '@capibr/cli';
 const code = await run(['validar', 'cpf', '529.982.247-25'], nodeIo());
 ```
 
+Os tipos públicos não dependem de `@types/node`: o `nodeIo()` aceita qualquer objeto com o
+formato de `Streams` (exportado junto com `Io`, `InputStream` e `OutputStream`), e usa os fluxos
+do processo quando nada é passado.
+
 ## Licença
 
 [MIT](LICENSE)

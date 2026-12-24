@@ -341,8 +341,9 @@ below names where the repository enforces it; "(no check)" means nothing but rev
   of the sequence and seeded outputs that both parity tests compare byte for byte.
 - `packages/js/cli/src`: `bin.ts` (the `capibr` binary), `cli.ts` (`run(argv, io)`, the command
   table and the exit codes: 0 valid, 1 invalid, 2 usage error), `args.ts` (`parseArgs` options
-  and `UsageError`), `io.ts` (`Io`, `nodeIo`, reading values from stdin), `documents.ts` (the
-  types of `validar`, `formatar` and `limpar`), `generators.ts` (the types of `gerar`),
+  and `UsageError`), `io.ts` (`Io`, `nodeIo`, reading values from stdin; its `Streams` types
+  are structural, so the public `.d.ts` never names `NodeJS` and type-checks without
+  `@types/node`), `documents.ts` (the types of `validar`, `formatar` and `limpar`), `generators.ts` (the types of `gerar`),
   `help.ts` (every help text, in Portuguese), `output.ts` and `commands/`. Its tests run the
   CLI in-process through a fake `Io`, plus `tests/smoke.test.ts`, which spawns the built
   `dist/bin.js` (so build before testing). A new JS package that the CLI should reach gets a
