@@ -247,7 +247,7 @@ def test_converts_between_barcode_and_line() -> None:
     assert Boleto("1").to_digitable_line() is None
 
 
-def test_masks_typeable_lines_only() -> None:
+def test_masks_digitable_lines_only() -> None:
     assert Boleto("1" * 47).format() == "11111.11111 11111.111111 11111.111111 1 11111111111111"
     assert Boleto("1" * 48).format() == "11111111111-1 11111111111-1 11111111111-1 11111111111-1"
     assert Boleto("1" * 44).format() == "1" * 44

@@ -67,7 +67,7 @@ describe(Boleto.name, () => {
         expect(new Boleto('123').allowList(['123']).parse()).toBeNull();
     });
 
-    it('converts between the barcode and the typeable line', () => {
+    it('converts between the barcode and the digitable line', () => {
         expect(new Boleto(SANTANDER_LINE).toBarcode()).toBe(SANTANDER_BARCODE);
         expect(new Boleto(SANTANDER_BARCODE).toDigitableLine()).toBe(SANTANDER_LINE);
         expect(new Boleto(SANTANDER_LINE).toDigitableLine()).toBe(SANTANDER_LINE);
@@ -75,7 +75,7 @@ describe(Boleto.name, () => {
         expect(new Boleto('1').toDigitableLine()).toBeNull();
     });
 
-    it('masks typeable lines of 47 and 48 digits and nothing else', () => {
+    it('masks digitable lines of 47 and 48 digits and nothing else', () => {
         expect(new Boleto('1'.repeat(47)).format()).toBe(
             '11111.11111 11111.111111 11111.111111 1 11111111111111',
         );

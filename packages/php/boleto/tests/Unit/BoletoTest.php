@@ -72,7 +72,7 @@ describe(Boleto::class, function () {
             ->and(Boleto::parseValue(BOLETO_SANTANDER_LINE))->toBeInstanceOf(BoletoInfo::class);
     });
 
-    it('converts between the barcode and the typeable line', function () {
+    it('converts between the barcode and the digitable line', function () {
         expect(Boleto::toBarcodeValue(BOLETO_SANTANDER_LINE))->toBe(BOLETO_SANTANDER_BARCODE)
             ->and(Boleto::toDigitableLineValue(BOLETO_SANTANDER_BARCODE))->toBe(BOLETO_SANTANDER_LINE)
             ->and(Boleto::toDigitableLineValue(BOLETO_SANTANDER_LINE))->toBe(BOLETO_SANTANDER_LINE)
@@ -80,7 +80,7 @@ describe(Boleto::class, function () {
             ->and(Boleto::toDigitableLineValue('1'))->toBeNull();
     });
 
-    it('masks typeable lines of 47 and 48 digits and nothing else', function () {
+    it('masks digitable lines of 47 and 48 digits and nothing else', function () {
         expect(Boleto::formatValue(str_repeat('1', 47)))->toBe('11111.11111 11111.111111 11111.111111 1 11111111111111')
             ->and(Boleto::formatValue(str_repeat('1', 48)))->toBe('11111111111-1 11111111111-1 11111111111-1 11111111111-1')
             ->and(Boleto::formatValue(str_repeat('1', 44)))->toBe(str_repeat('1', 44))

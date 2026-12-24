@@ -1,7 +1,7 @@
 {
     "$schema": "./schema/boleto.schema.json",
     "document": "boleto",
-    "description": "Boletos: bancário (Carta-Circular 2.926, barcode of 44 digits or typeable line of 47) and arrecadação (FEBRABAN layout, barcode of 44 digits starting with 8 or typeable line of 48). details is what parse() returns (null when invalid); the barcode and the typeable line of a valid boleto are details.barcode and details.linhaDigitavel.",
+    "description": "Boletos of type bank (bancário: Carta-Circular 2.926, barcode of 44 digits or digitable line of 47) and collection (arrecadação: FEBRABAN layout, barcode of 44 digits starting with 8 or digitable line of 48). details is what parse() returns (null when invalid); the barcode and the digitable line of a valid boleto are details.barcode and details.digitableLine.",
     "cases": [
         {
             "input": "033990282.7 0335666124.3 5780020101.4 8 20460000027371",

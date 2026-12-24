@@ -112,7 +112,7 @@ class BoletoTest {
     }
 
     @Test
-    void convertsBetweenTheBarcodeAndTheTypeableLine() {
+    void convertsBetweenTheBarcodeAndTheDigitableLine() {
         assertEquals(Optional.of(SANTANDER_BARCODE), Boleto.toBarcode(SANTANDER_LINE));
         assertEquals(Optional.of(SANTANDER_LINE), Boleto.toDigitableLine(SANTANDER_BARCODE));
         assertEquals(Optional.of(SANTANDER_LINE), new Boleto(SANTANDER_LINE).toDigitableLine());
@@ -306,7 +306,7 @@ class BoletoTest {
     }
 
     @Test
-    void masksTypeableLinesOf47And48DigitsAndNothingElse() {
+    void masksDigitableLinesOf47And48DigitsAndNothingElse() {
         assertEquals(
                 "11111.11111 11111.111111 11111.111111 1 11111111111111",
                 Boleto.format("1".repeat(47)));
