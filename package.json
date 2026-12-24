@@ -30,6 +30,7 @@
         "packages/js/bank-account",
         "packages/js/banks",
         "packages/js/ibge",
+        "packages/js/ncm",
         "packages/js/fake-data",
         "packages/js/faker",
         "packages/js/cli"

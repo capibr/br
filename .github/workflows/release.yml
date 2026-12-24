@@ -73,6 +73,7 @@ jobs:
             bank_account_released: ${{ steps.release.outputs['packages/js/bank-account--release_created'] }}
             banks_released: ${{ steps.release.outputs['packages/js/banks--release_created'] }}
             ibge_released: ${{ steps.release.outputs['packages/js/ibge--release_created'] }}
+            ncm_released: ${{ steps.release.outputs['packages/js/ncm--release_created'] }}
             fake_data_released: ${{ steps.release.outputs['packages/js/fake-data--release_created'] }}
             faker_released: ${{ steps.release.outputs['packages/js/faker--release_created'] }}
             cli_released: ${{ steps.release.outputs['packages/js/cli--release_created'] }}
@@ -102,6 +103,7 @@ jobs:
             py_bank_account_released: ${{ steps.release.outputs['packages/python/bank-account--release_created'] }}
             py_banks_released: ${{ steps.release.outputs['packages/python/banks--release_created'] }}
             py_ibge_released: ${{ steps.release.outputs['packages/python/ibge--release_created'] }}
+            py_ncm_released: ${{ steps.release.outputs['packages/python/ncm--release_created'] }}
             py_fake_data_released: ${{ steps.release.outputs['packages/python/fake-data--release_created'] }}
             java_core_released: ${{ steps.release.outputs['packages/java/core--release_created'] }}
             java_cpf_released: ${{ steps.release.outputs['packages/java/cpf--release_created'] }}
@@ -129,6 +131,7 @@ jobs:
             java_bank_account_released: ${{ steps.release.outputs['packages/java/bank-account--release_created'] }}
             java_banks_released: ${{ steps.release.outputs['packages/java/banks--release_created'] }}
             java_ibge_released: ${{ steps.release.outputs['packages/java/ibge--release_created'] }}
+            java_ncm_released: ${{ steps.release.outputs['packages/java/ncm--release_created'] }}
             java_fake_data_released: ${{ steps.release.outputs['packages/java/fake-data--release_created'] }}
 
         steps:
@@ -171,6 +174,7 @@ jobs:
             needs.release-please.outputs.bank_account_released == 'true' ||
             needs.release-please.outputs.banks_released == 'true' ||
             needs.release-please.outputs.ibge_released == 'true' ||
+            needs.release-please.outputs.ncm_released == 'true' ||
             needs.release-please.outputs.fake_data_released == 'true' ||
             needs.release-please.outputs.faker_released == 'true' ||
             needs.release-please.outputs.cli_released == 'true'
@@ -209,8 +213,8 @@ jobs:
               run: npm run build
 
             # Dependências primeiro: uma release pode depender de uma versão lançada na mesma
-            # execução (todo pacote no core, menos holidays, business-days e number-to-words; pix
-            # e chave-nfe também no cpf e no cnpj, rg no cpf, pix-copia-e-cola no pix,
+            # execução (todo pacote no core, menos holidays, business-days, number-to-words e ncm;
+            # pix e chave-nfe também no cpf e no cnpj, rg no cpf, pix-copia-e-cola no pix,
             # business-days no holidays e phone no ddd; fake-data no core e em quinze pacotes de
             # documento; faker no core, no fake-data e em quinze pacotes de documento; cli no core,
             # no fake-data e em todo outro pacote JS menos o faker, por isso vai por último).
@@ -344,6 +348,11 @@ jobs:
               working-directory: packages/js/ibge
               run: npm publish --access public
 
+            - name: Publish @capibr/ncm
+              if: needs.release-please.outputs.ncm_released == 'true'
+              working-directory: packages/js/ncm
+              run: npm publish --access public
+
             - name: Publish @capibr/fake-data
               if: needs.release-please.outputs.fake_data_released == 'true'
               working-directory: packages/js/fake-data
@@ -393,6 +402,7 @@ jobs:
             needs.release-please.outputs.py_bank_account_released == 'true' ||
             needs.release-please.outputs.py_banks_released == 'true' ||
             needs.release-please.outputs.py_ibge_released == 'true' ||
+            needs.release-please.outputs.py_ncm_released == 'true' ||
             needs.release-please.outputs.py_fake_data_released == 'true')
         runs-on: ubuntu-latest
         environment: pypi
@@ -519,6 +529,10 @@ jobs:
               if: needs.release-please.outputs.py_ibge_released == 'true'
               run: python -m build --outdir dist packages/python/ibge
 
+            - name: Build capibr-ncm
+              if: needs.release-please.outputs.py_ncm_released == 'true'
+              run: python -m build --outdir dist packages/python/ncm
+
             - name: Build capibr-fake-data
               if: needs.release-please.outputs.py_fake_data_released == 'true'
               run: python -m build --outdir dist packages/python/fake-data
@@ -562,6 +576,7 @@ jobs:
             needs.release-please.outputs.java_bank_account_released == 'true' ||
             needs.release-please.outputs.java_banks_released == 'true' ||
             needs.release-please.outputs.java_ibge_released == 'true' ||
+            needs.release-please.outputs.java_ncm_released == 'true' ||
             needs.release-please.outputs.java_fake_data_released == 'true')
         runs-on: ubuntu-latest
         environment: maven-central
@@ -621,6 +636,7 @@ jobs:
                   BANK_ACCOUNT: ${{ needs.release-please.outputs.java_bank_account_released }}
                   BANKS: ${{ needs.release-please.outputs.java_banks_released }}
                   IBGE: ${{ needs.release-please.outputs.java_ibge_released }}
+                  NCM: ${{ needs.release-please.outputs.java_ncm_released }}
                   FAKE_DATA: ${{ needs.release-please.outputs.java_fake_data_released }}
                   MAVEN_CENTRAL_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
                   MAVEN_CENTRAL_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
@@ -653,5 +669,6 @@ jobs:
                   if [ "$BANK_ACCOUNT" = true ]; then modules+=(bank-account); fi
                   if [ "$BANKS" = true ]; then modules+=(banks); fi
                   if [ "$IBGE" = true ]; then modules+=(ibge); fi
+                  if [ "$NCM" = true ]; then modules+=(ncm); fi
                   if [ "$FAKE_DATA" = true ]; then modules+=(fake-data); fi
                   mvn -B -Prelease -pl "$(IFS=,; echo "${modules[*]}")" deploy

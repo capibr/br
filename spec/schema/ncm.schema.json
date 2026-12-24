@@ -1,0 +1,164 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://github.com/capibr/spec/schema/ncm.schema.json",
+    "title": "Test cases for the NCM (Nomenclatura Comum do Mercosul) package",
+    "type": "object",
+    "required": [
+        "document",
+        "description",
+        "source",
+        "counts",
+        "cases",
+        "format",
+        "chapter",
+        "search",
+        "searchLimitErrors",
+        "isValidOn",
+        "dateErrors"
+    ],
+    "additionalProperties": false,
+    "$defs": {
+        "code": { "type": "string", "pattern": "^(?:[0-9]{2}|[0-9]{4,8})$" },
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "item": {
+            "type": "object",
+            "required": ["code", "formatted", "description"],
+            "additionalProperties": false,
+            "properties": {
+                "code": { "$ref": "#/$defs/code" },
+                "formatted": {
+                    "type": "string",
+                    "pattern": "^[0-9]{2}(?:[0-9]{2}(?:\\.[0-9]{1,2}(?:\\.[0-9]{1,2})?)?)?$"
+                },
+                "description": { "type": "string", "minLength": 1 }
+            }
+        },
+        "info": {
+            "type": "object",
+            "required": ["code", "formatted", "description", "startDate", "hierarchy"],
+            "additionalProperties": false,
+            "properties": {
+                "code": { "$ref": "#/$defs/code" },
+                "formatted": { "type": "string" },
+                "description": { "type": "string", "minLength": 1 },
+                "startDate": { "$ref": "#/$defs/date" },
+                "hierarchy": { "type": "array", "items": { "$ref": "#/$defs/item" } }
+            }
+        }
+    },
+    "properties": {
+        "$schema": { "type": "string" },
+        "document": { "const": "ncm" },
+        "description": { "type": "string", "minLength": 1 },
+        "source": {
+            "type": "object",
+            "description": "Where the embedded table comes from.",
+            "required": ["name", "act", "referenceDate", "url"],
+            "additionalProperties": false,
+            "properties": {
+                "name": { "type": "string" },
+                "act": { "type": "string" },
+                "referenceDate": { "$ref": "#/$defs/date" },
+                "url": { "type": "string" }
+            }
+        },
+        "counts": {
+            "type": "object",
+            "description": "The size of the embedded data: table rows of every level, 8-digit codes, chapters and ended periods of the history.",
+            "required": ["items", "codes", "chapters", "endedPeriods"],
+            "additionalProperties": false,
+            "properties": {
+                "items": { "type": "integer", "minimum": 1 },
+                "codes": { "type": "integer", "minimum": 1 },
+                "chapters": { "type": "integer", "minimum": 1 },
+                "endedPeriods": { "type": "integer", "minimum": 0 }
+            }
+        },
+        "cases": {
+            "type": "array",
+            "minItems": 20,
+            "description": "What isValid() and find() answer for each input. find is left out when find() returns null.",
+            "items": {
+                "type": "object",
+                "required": ["input", "valid"],
+                "additionalProperties": false,
+                "properties": {
+                    "input": { "type": "string" },
+                    "valid": { "type": "boolean" },
+                    "find": { "$ref": "#/$defs/info" }
+                },
+                "if": { "properties": { "valid": { "const": true } } },
+                "then": { "required": ["find"] }
+            }
+        },
+        "format": {
+            "type": "array",
+            "minItems": 1,
+            "description": "What format() answers for each input (null when the input is not shaped like a code).",
+            "items": {
+                "type": "object",
+                "required": ["input", "formatted"],
+                "additionalProperties": false,
+                "properties": {
+                    "input": { "type": "string" },
+                    "formatted": { "type": ["string", "null"] }
+                }
+            }
+        },
+        "chapter": {
+            "type": "array",
+            "minItems": 1,
+            "description": "What chapter() answers for each input.",
+            "items": {
+                "type": "object",
+                "required": ["input", "chapter"],
+                "additionalProperties": false,
+                "properties": {
+                    "input": { "type": "string" },
+                    "chapter": { "oneOf": [{ "$ref": "#/$defs/item" }, { "type": "null" }] }
+                }
+            }
+        },
+        "search": {
+            "type": "array",
+            "minItems": 1,
+            "description": "The codes search() returns, in order, for a text and an optional limit (20 when left out).",
+            "items": {
+                "type": "object",
+                "required": ["text", "codes"],
+                "additionalProperties": false,
+                "properties": {
+                    "text": { "type": "string" },
+                    "limit": { "type": "integer", "minimum": 1 },
+                    "codes": { "type": "array", "items": { "$ref": "#/$defs/code" } }
+                }
+            }
+        },
+        "searchLimitErrors": {
+            "type": "array",
+            "description": "Limits that search() rejects with the language's range error.",
+            "items": { "type": "integer" }
+        },
+        "isValidOn": {
+            "type": "array",
+            "minItems": 1,
+            "description": "What isValidOn() answers for each code and date.",
+            "items": {
+                "type": "object",
+                "required": ["input", "date", "valid"],
+                "additionalProperties": false,
+                "properties": {
+                    "input": { "type": "string" },
+                    "date": { "$ref": "#/$defs/date" },
+                    "valid": { "type": "boolean" }
+                }
+            }
+        },
+        "dateErrors": {
+            "type": "array",
+            "minItems": 1,
+            "description": "Date strings that isValidOn() rejects with the language's range error: not yyyy-mm-dd, not a calendar date, or before 2022-04-01, where the embedded history starts.",
+            "items": { "type": "string" }
+        }
+    }
+}
