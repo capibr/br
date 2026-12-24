@@ -103,3 +103,13 @@ describe('nextBusinessDay', () => {
         expect(nextBusinessDay('2026-07-08', { uf: 'SP' })).toBe('2026-07-10');
     });
 });
+
+describe('long spans', () => {
+    it('adds one million business days quickly, with the same answer as day by day', () => {
+        const started = performance.now();
+        expect(addBusinessDays('2026-01-01', 1_000_000)).toBe('5971-03-03');
+        expect(businessDaysBetween('2026-01-01', '5971-03-03')).toBe(1_000_000);
+        // Sem o cache, cada chamada levava segundos; o limite é folgado para máquinas lentas.
+        expect(performance.now() - started).toBeLessThan(10_000);
+    });
+});
