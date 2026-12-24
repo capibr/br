@@ -266,6 +266,10 @@ function drawRandom(draws: number[]): ReturnType<typeof vi.spyOn> {
 const pick = (k: number, n: number): number => (k + 0.5) / n;
 
 describe('Certidao.generate()', () => {
+    afterEach(() => {
+        vi.useRealTimers();
+    });
+
     it('generates valid matrículas (500 samples)', () => {
         for (let i = 0; i < 500; i++) {
             const value = Certidao.generate();
@@ -273,18 +277,20 @@ describe('Certidao.generate()', () => {
         }
     });
 
-    it('uses acervo 01, RCPN 55, a year from 1976 to 2025 and a known book type', () => {
+    it('uses acervo 01, RCPN 55, a year from 1976 to the current one and a known book type', () => {
+        const current = new Date().getUTCFullYear();
         for (let i = 0; i < 200; i++) {
             const value = Certidao.generate();
-            expect(value).toMatch(/^\d{6}0155(19[7-9]\d|20[0-2]\d)[123457]\d{17}$/);
+            expect(value).toMatch(/^\d{6}0155\d{4}[123457]\d{17}$/);
             const year = Number(value.slice(10, 14));
             expect(year).toBeGreaterThanOrEqual(1976);
-            expect(year).toBeLessThanOrEqual(2025);
+            expect(year).toBeLessThanOrEqual(current);
             expect(new Certidao(value).validate().meta?.type).not.toBeNull();
         }
     });
 
     it('builds the matrícula from the random draws, in layout order', () => {
+        vi.useFakeTimers({ toFake: ['Date'], now: Date.UTC(2025, 5, 1) });
         const digits = (s: string): number[] => [...s].map((d) => pick(Number(d), 10));
         const spy = drawRandom([
             ...digits('123456'), // serventia
@@ -301,6 +307,7 @@ describe('Certidao.generate()', () => {
     });
 
     it('reaches both ends of the year range and of the book types', () => {
+        vi.useFakeTimers({ toFake: ['Date'], now: Date.UTC(2025, 5, 1) });
         drawRandom([...Array<number>(6).fill(0), 0, 0]);
         const first = Certidao.generate();
         expect(first.slice(0, 15)).toBe('000000015519761');
@@ -309,6 +316,17 @@ describe('Certidao.generate()', () => {
         const last = Certidao.generate();
         expect(last.slice(0, 15)).toBe('000000015520257');
         expect(new Certidao(last).validate().meta?.type).toBe('other');
+    });
+
+    it('ends the year range at the current year in UTC, not at a fixed year', () => {
+        // 31/12/2031 às 23h30 em UTC-3 já é 2032 em UTC.
+        vi.useFakeTimers({ toFake: ['Date'], now: Date.UTC(2032, 0, 1, 2, 30) });
+        drawRandom([...Array<number>(6).fill(0), 0.9999, 0]);
+        expect(Certidao.generate().slice(10, 14)).toBe('2032');
+
+        vi.setSystemTime(Date.UTC(2031, 11, 31, 23, 59));
+        drawRandom([...Array<number>(6).fill(0), 0.9999, 0]);
+        expect(Certidao.generate().slice(10, 14)).toBe('2031');
     });
 
     it('draws every book type', () => {
