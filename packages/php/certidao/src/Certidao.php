@@ -73,9 +73,9 @@ final class Certidao extends AbstractValidatableDocument
 
     /**
      * Gera uma matrícula válida de 32 dígitos: um código de cartório sorteado, acervo 01,
-     * RCPN 55, um ano de 1976 a 2025, um dos tipos de livro conhecidos, livro, folha e
-     * termo sorteados e, por fim, os dois dígitos verificadores. Só para dados de teste:
-     * não aponta para um registro real.
+     * RCPN 55, um ano de 1976 até o ano corrente (pelo relógio, em UTC), um dos tipos de
+     * livro conhecidos, livro, folha e termo sorteados e, por fim, os dois dígitos
+     * verificadores. Só para dados de teste: não aponta para um registro real.
      *
      * @return string Um número que sempre passa em {@see validate()}.
      */
@@ -85,7 +85,7 @@ final class Certidao extends AbstractValidatableDocument
         $base = Random::randomDigits(6)
             . '01'
             . '55'
-            . Random::randomInt(1976, 2025)
+            . Random::randomInt(1976, (int) gmdate('Y'))
             . $bookTypes[Random::randomInt(0, count($bookTypes) - 1)]
             . Random::randomDigits(5)
             . Random::randomDigits(3)
