@@ -6,6 +6,7 @@ Casos novos ou mudados só nesse JSON.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -29,12 +30,13 @@ SPEC: dict[str, Any] = json.loads(
 CASES: list[dict[str, Any]] = SPEC["cases"]
 
 
-# Os nomes do spec (camelCase) para os argumentos da API (snake_case).
-ARGS = {"feminine": "feminine", "alternateFourteen": "alternate_fourteen"}
+def snake(name: str) -> str:
+    """O snake_case de um nome camelCase do spec (``alternateFourteen``: ``alternate_fourteen``)."""
+    return re.sub("[A-Z]", lambda m: f"_{m.group().lower()}", name)
 
 
 def run(case: dict[str, Any]) -> str:
-    args = {ARGS[name]: value for name, value in case["args"].items() if name != "value"}
+    args = {snake(name): value for name, value in case["args"].items() if name != "value"}
     value = case["args"]["value"]
     function = case["function"]
     if function == "cardinal":
