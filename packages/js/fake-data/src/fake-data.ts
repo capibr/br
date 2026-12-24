@@ -1,5 +1,5 @@
 import { randomDigits, randomInt, ReasonCode, ValidationException } from '@capibr/core';
-import { Cartao, type CardBrand } from '@capibr/payment-card';
+import { PaymentCard, type CardBrand } from '@capibr/payment-card';
 import { format as formatCep } from '@capibr/cep';
 import { Cnh } from '@capibr/cnh';
 import { Cnpj } from '@capibr/cnpj';
@@ -9,10 +9,10 @@ import { all as allDdds } from '@capibr/ddd';
 import { Ie } from '@capibr/ie';
 import { Pis } from '@capibr/pis';
 import { Pix } from '@capibr/pix';
-import { Placa } from '@capibr/license-plate';
+import { LicensePlate } from '@capibr/license-plate';
 import { Renavam } from '@capibr/renavam';
 import { Rg } from '@capibr/rg';
-import { strip as stripTelefone, Telefone } from '@capibr/phone';
+import { strip as stripPhone, Phone } from '@capibr/phone';
 import { TituloEleitor } from '@capibr/titulo-eleitor';
 import { minusYears, parseDate, toIso, today, yearOf } from './dates.js';
 import { withSeed } from './seed.js';
@@ -28,20 +28,20 @@ import {
     UFS,
 } from './tables.js';
 import type {
-    CartaoOptions,
-    CartaoTeste,
-    Empresa,
-    EmpresaOptions,
-    Pessoa,
-    PessoaOptions,
-    PessoaPixType,
+    Company,
+    CompanyOptions,
+    PaymentCardOptions,
+    Person,
+    PersonOptions,
+    PersonPixType,
     PixKey,
     Sex,
-    Veiculo,
-    VeiculoOptions,
+    TestPaymentCard,
+    Vehicle,
+    VehicleOptions,
 } from './types.js';
 
-const PESSOA_PIX_TYPES: readonly string[] = ['cpf', 'email', 'phone', 'evp'];
+const PERSON_PIX_TYPES: readonly string[] = ['cpf', 'email', 'phone', 'evp'];
 
 /** Roda `fn` com os sorteios de `seed`, ou com sorteios novos quando não há semente. */
 function seeded<T>(seed: number | undefined, fn: () => T): T {
@@ -102,13 +102,13 @@ function dddsOf(uf: string): string[] {
 }
 
 /** Um título de eleitor emitido em `uf`: sorteia títulos até sair um com o código do estado. */
-function tituloFor(uf: string): string {
+function voterIdFor(uf: string): string {
     const code = TITULO_UF_CODES[uf];
-    let titulo: string;
+    let voterId: string;
     do {
-        titulo = TituloEleitor.generate();
-    } while (titulo.slice(8, 10) !== code);
-    return titulo;
+        voterId = TituloEleitor.generate();
+    } while (voterId.slice(8, 10) !== code);
+    return voterId;
 }
 
 function checkSex(sex: unknown): Sex | undefined {
@@ -128,16 +128,16 @@ function checkAge(age: unknown, fallback: number): number {
     return value;
 }
 
-function checkPix(pix: unknown): PessoaPixType | null {
+function checkPix(pix: unknown): PersonPixType | null {
     if (pix === undefined) {
         return null;
     }
-    if (!PESSOA_PIX_TYPES.includes(pix as string)) {
+    if (!PERSON_PIX_TYPES.includes(pix as string)) {
         throw new RangeError(
             `gerador: pix must be 'cpf', 'email', 'phone' or 'evp', got ${JSON.stringify(pix)}`,
         );
     }
-    return pix as PessoaPixType;
+    return pix as PersonPixType;
 }
 
 /**
@@ -149,7 +149,7 @@ function checkPix(pix: unknown): PessoaPixType | null {
  * @throws {ValidationException} Com motivo `unknown_uf` quando `uf` não é um estado brasileiro.
  * @throws {RangeError} Quando outra opção está fora da faixa.
  */
-export function pessoa(options: PessoaOptions = {}): Pessoa {
+export function person(options: PersonOptions = {}): Person {
     const sex = checkSex(options.sex);
     const minAge = checkAge(options.minAge, 18);
     const maxAge = checkAge(options.maxAge, 80);
@@ -179,21 +179,21 @@ export function pessoa(options: PessoaOptions = {}): Pessoa {
         const cpf = Cpf.generate(formatted);
         const rg = Rg.generate();
         const cnh = Cnh.generate();
-        const tituloEleitor = tituloFor(uf);
+        const tituloEleitor = voterIdFor(uf);
         const pis = Pis.generate(formatted);
         const cns = Cns.generate(formatted);
         const cep = cepFor(uf, formatted);
         const ddd = pick(dddsOf(uf));
-        const phone = Telefone.generate('landline', ddd, formatted);
-        const mobile = Telefone.generate('mobile', ddd, formatted);
+        const phone = Phone.generate('landline', ddd, formatted);
+        const mobile = Phone.generate('mobile', ddd, formatted);
         const email = `${fold(firstName)}.${fold(lastName)}${randomInt(10, 99)}@${pick(EMAIL_DOMAINS)}`;
 
         let pix: PixKey | null = null;
         if (pixType !== null) {
-            const keys: Record<PessoaPixType, () => string> = {
+            const keys: Record<PersonPixType, () => string> = {
                 cpf: () => stripCpf(cpf),
                 email: () => email,
-                phone: () => `+55${stripTelefone(mobile)}`,
+                phone: () => `+55${stripPhone(mobile)}`,
                 evp: () => Pix.generate('evp'),
             };
             pix = { type: pixType, key: keys[pixType]() };
@@ -228,7 +228,7 @@ export function pessoa(options: PessoaOptions = {}): Pessoa {
  * @throws {ValidationException} Com motivo `unknown_uf` quando `uf` não é um estado brasileiro.
  * @throws {RangeError} Quando outra opção está fora da faixa.
  */
-export function empresa(options: EmpresaOptions = {}): Empresa {
+export function company(options: CompanyOptions = {}): Company {
     const reference = referenceDay(options.referenceDate);
     const formatted = options.formatted === true;
 
@@ -242,7 +242,7 @@ export function empresa(options: EmpresaOptions = {}): Empresa {
         const ie = Ie.generate(uf);
         const openingDate = toIso(reference - randomInt(30, 14_600));
         const cep = cepFor(uf, formatted);
-        const phone = Telefone.generate('landline', pick(dddsOf(uf)), formatted);
+        const phone = Phone.generate('landline', pick(dddsOf(uf)), formatted);
 
         return {
             legalName,
@@ -263,12 +263,12 @@ export function empresa(options: EmpresaOptions = {}): Empresa {
  *
  * @throws {RangeError} Quando uma opção está fora da faixa.
  */
-export function veiculo(options: VeiculoOptions = {}): Veiculo {
+export function vehicle(options: VehicleOptions = {}): Vehicle {
     const year = yearOf(referenceDay(options.referenceDate));
     const formatted = options.formatted === true;
 
     return seeded(options.seed, () => ({
-        licensePlate: Placa.generate(formatted, options.oldPlate === true),
+        licensePlate: LicensePlate.generate(formatted, options.oldPlate === true),
         renavam: Renavam.generate(),
         modelYear: randomInt(year - 20, year + 1),
     }));
@@ -282,13 +282,13 @@ export function veiculo(options: VeiculoOptions = {}): Veiculo {
  * @throws {RangeError} Quando `brand` não é uma bandeira suportada ou outra opção está fora da
  *   faixa.
  */
-export function cartao(options: CartaoOptions = {}): CartaoTeste {
+export function paymentCard(options: PaymentCardOptions = {}): TestPaymentCard {
     const year = yearOf(referenceDay(options.referenceDate));
     const formatted = options.formatted === true;
     const brand: CardBrand = options.brand ?? 'visa';
 
     return seeded(options.seed, () => {
-        const number = Cartao.generate(brand, formatted);
+        const number = PaymentCard.generate(brand, formatted);
         const month = String(randomInt(1, 12)).padStart(2, '0');
         const expiryYear = String((year + randomInt(1, 8)) % 100).padStart(2, '0');
         return { number, brand, expiry: `${month}/${expiryYear}` };

@@ -1,6 +1,6 @@
 import { afterEach, describe, it, expect, vi } from 'vitest';
 import { ReasonCode, ValidationException } from '@capibr/core';
-import { validate as validateCartao } from '@capibr/payment-card';
+import { validate as validatePaymentCard } from '@capibr/payment-card';
 import { isValid as isValidCep } from '@capibr/cep';
 import { isValid as isValidCnh } from '@capibr/cnh';
 import { isValid as isValidCnpj } from '@capibr/cnpj';
@@ -9,12 +9,12 @@ import { isValid as isValidCpf } from '@capibr/cpf';
 import { isValid as isValidIe } from '@capibr/ie';
 import { isValid as isValidPis } from '@capibr/pis';
 import { validate as validatePix } from '@capibr/pix';
-import { validate as validatePlaca } from '@capibr/license-plate';
+import { validate as validateLicensePlate } from '@capibr/license-plate';
 import { isValid as isValidRenavam } from '@capibr/renavam';
 import { isValid as isValidRg } from '@capibr/rg';
-import { info as telefoneInfo } from '@capibr/phone';
-import { isValid as isValidTitulo } from '@capibr/titulo-eleitor';
-import { cartao, empresa, pessoa, veiculo, withSeed, type Pessoa } from '../src/index.js';
+import { info as phoneInfo } from '@capibr/phone';
+import { isValid as isValidTituloEleitor } from '@capibr/titulo-eleitor';
+import { paymentCard, company, person, vehicle, withSeed, type Person } from '../src/index.js';
 import {
     ACTIVITIES,
     CEP_RANGES,
@@ -50,7 +50,7 @@ function ascii(name: string): string {
         .toLowerCase();
 }
 
-function checkPessoa(p: Pessoa, reference: string): void {
+function checkPerson(p: Person, reference: string): void {
     const [first, middle, last] = p.name.split(' ') as [string, string, string];
     expect(p.name.split(' ')).toHaveLength(3);
     expect(FIRST_NAMES[p.sex]).toContain(first);
@@ -63,14 +63,14 @@ function checkPessoa(p: Pessoa, reference: string): void {
     expect(isValidRg(p.rg)).toBe(true);
     expect(p.rg).toMatch(/^\d{9}$/);
     expect(isValidCnh(p.cnh)).toBe(true);
-    expect(isValidTitulo(p.tituloEleitor)).toBe(true);
+    expect(isValidTituloEleitor(p.tituloEleitor)).toBe(true);
     expect(p.tituloEleitor.slice(8, 10)).toBe(TITULO_UF_CODES[p.uf]);
     expect(isValidPis(p.pis)).toBe(true);
     expect(isValidCns(p.cns)).toBe(true);
     expect(isValidCep(p.cep)).toBe(true);
     expect(cepInState(p.cep, p.uf)).toBe(true);
-    const phone = telefoneInfo(p.phone);
-    const mobile = telefoneInfo(p.mobile);
+    const phone = phoneInfo(p.phone);
+    const mobile = phoneInfo(p.mobile);
     expect(phone).toEqual({ type: 'landline', ddd: phone?.ddd, uf: p.uf });
     expect(mobile).toEqual({ type: 'mobile', ddd: phone?.ddd, uf: p.uf });
     expect(p.email).toMatch(
@@ -82,17 +82,17 @@ afterEach(() => {
     vi.useRealTimers();
 });
 
-describe('pessoa()', () => {
+describe('person()', () => {
     it('gives documents that pass their validators and agree with the state', () => {
         for (const seed of SEEDS) {
-            checkPessoa(pessoa({ seed, referenceDate: REFERENCE }), REFERENCE);
+            checkPerson(person({ seed, referenceDate: REFERENCE }), REFERENCE);
         }
     });
 
     it('draws without a seed too, and the draws differ', () => {
-        const people = Array.from({ length: 50 }, () => pessoa({ referenceDate: REFERENCE }));
+        const people = Array.from({ length: 50 }, () => person({ referenceDate: REFERENCE }));
         for (const p of people) {
-            checkPessoa(p, REFERENCE);
+            checkPerson(p, REFERENCE);
         }
         expect(new Set(people.map((p) => p.cpf)).size).toBeGreaterThan(45);
         expect(new Set(people.map((p) => p.uf)).size).toBeGreaterThan(10);
@@ -102,7 +102,7 @@ describe('pessoa()', () => {
     it('keeps every state, sex and age range asked for', () => {
         for (const [i, uf] of UFS.entries()) {
             for (const sex of ['F', 'M'] as const) {
-                const p = pessoa({
+                const p = person({
                     seed: i,
                     uf: uf.toLowerCase(),
                     sex,
@@ -110,7 +110,7 @@ describe('pessoa()', () => {
                     maxAge: 22 + i,
                     referenceDate: REFERENCE,
                 });
-                checkPessoa(p, REFERENCE);
+                checkPerson(p, REFERENCE);
                 expect([p.uf, p.sex]).toEqual([uf, sex]);
                 expect(p.age).toBeGreaterThanOrEqual(20 + i);
                 expect(p.age).toBeLessThanOrEqual(22 + i);
@@ -121,14 +121,14 @@ describe('pessoa()', () => {
     it('reaches both ends of the age range and of the birth date window', () => {
         const ages = new Set<number>();
         for (let seed = 0; seed < 100; seed++) {
-            ages.add(pessoa({ seed, minAge: 40, maxAge: 41, referenceDate: REFERENCE }).age);
+            ages.add(person({ seed, minAge: 40, maxAge: 41, referenceDate: REFERENCE }).age);
         }
         expect([...ages].sort()).toEqual([40, 41]);
 
         const births = Array.from(
             { length: 3000 },
             (_, seed) =>
-                pessoa({ seed, minAge: 40, maxAge: 40, referenceDate: '2025-03-01' }).birthDate,
+                person({ seed, minAge: 40, maxAge: 40, referenceDate: '2025-03-01' }).birthDate,
         ).sort();
         // Em 2025-03-01, quem nasceu em 1984-03-02 tem 40 anos, e quem nasceu em 1985-03-01 também.
         expect(births[0]).toBe('1984-03-02');
@@ -138,22 +138,22 @@ describe('pessoa()', () => {
     it('counts ages across 29 February', () => {
         for (let seed = 0; seed < 200; seed++) {
             for (const reference of ['2024-02-29', '2025-02-28', '2025-03-01']) {
-                const p = pessoa({ seed, minAge: 30, maxAge: 31, referenceDate: reference });
+                const p = person({ seed, minAge: 30, maxAge: 31, referenceDate: reference });
                 expect(ageOn(p.birthDate, reference)).toBe(p.age);
             }
         }
     });
 
     it('masks the documents that have a mask when formatted', () => {
-        const p = pessoa({ seed: 5, uf: 'SP', formatted: true, referenceDate: REFERENCE });
-        checkPessoa(p, REFERENCE);
+        const p = person({ seed: 5, uf: 'SP', formatted: true, referenceDate: REFERENCE });
+        checkPerson(p, REFERENCE);
         expect(p.cpf).toMatch(/^\d{3}\.\d{3}\.\d{3}-\d{2}$/);
         expect(p.pis).toMatch(/^\d{3}\.\d{5}\.\d{2}-\d$/);
         expect(p.cns).toMatch(/^\d{3} \d{4} \d{4} \d{4}$/);
         expect(p.cep).toMatch(/^\d{5}-\d{3}$/);
         expect(p.phone).toMatch(/^\(\d{2}\) \d{4}-\d{4}$/);
         expect(p.mobile).toMatch(/^\(\d{2}\) 9\d{4}-\d{4}$/);
-        const plain = pessoa({ seed: 5, uf: 'SP', referenceDate: REFERENCE });
+        const plain = person({ seed: 5, uf: 'SP', referenceDate: REFERENCE });
         expect(plain.cpf).toBe(p.cpf.replace(/\D/g, ''));
         expect(plain.cep).toMatch(/^\d{8}$/);
         expect(plain.mobile).toMatch(/^\d{11}$/);
@@ -163,23 +163,23 @@ describe('pessoa()', () => {
         for (const formatted of [false, true]) {
             for (let seed = 0; seed < 20; seed++) {
                 const o = { seed, formatted, referenceDate: REFERENCE };
-                const byCpf = pessoa({ ...o, pix: 'cpf' });
+                const byCpf = person({ ...o, pix: 'cpf' });
                 expect(byCpf.pix).toEqual({ type: 'cpf', key: byCpf.cpf.replace(/\D/g, '') });
-                const byEmail = pessoa({ ...o, pix: 'email' });
+                const byEmail = person({ ...o, pix: 'email' });
                 expect(byEmail.pix).toEqual({ type: 'email', key: byEmail.email });
-                const byPhone = pessoa({ ...o, pix: 'phone' });
+                const byPhone = person({ ...o, pix: 'phone' });
                 expect(byPhone.pix).toEqual({
                     type: 'phone',
                     key: `+55${byPhone.mobile.replace(/\D/g, '')}`,
                 });
-                const byEvp = pessoa({ ...o, pix: 'evp' });
+                const byEvp = person({ ...o, pix: 'evp' });
                 expect(byEvp.pix?.type).toBe('evp');
                 for (const p of [byCpf, byEmail, byPhone, byEvp]) {
                     const result = validatePix(p.pix?.key ?? '');
                     expect(result.valid).toBe(true);
                     expect(result.meta?.keyType).toBe(p.pix?.type);
                 }
-                expect(pessoa(o).pix).toBeNull();
+                expect(person(o).pix).toBeNull();
             }
         }
     });
@@ -187,25 +187,25 @@ describe('pessoa()', () => {
     it('takes today (UTC) as the reference date by default', () => {
         vi.useFakeTimers();
         vi.setSystemTime(new Date('2030-06-15T23:30:00Z'));
-        const p = pessoa({ seed: 1 });
-        expect(p).toEqual(pessoa({ seed: 1, referenceDate: '2030-06-15' }));
+        const p = person({ seed: 1 });
+        expect(p).toEqual(person({ seed: 1, referenceDate: '2030-06-15' }));
         vi.setSystemTime(new Date('2030-06-16T00:00:00Z'));
-        expect(pessoa({ seed: 1 })).toEqual(pessoa({ seed: 1, referenceDate: '2030-06-16' }));
+        expect(person({ seed: 1 })).toEqual(person({ seed: 1, referenceDate: '2030-06-16' }));
     });
 
     it('rejects an unknown state with unknown_uf', () => {
         for (const uf of ['XX', 'ZZ', 'S P', '', 'Sp ']) {
-            expect(() => pessoa({ uf })).toThrow(ValidationException);
+            expect(() => person({ uf })).toThrow(ValidationException);
         }
         try {
-            pessoa({ uf: 'xx' });
+            person({ uf: 'xx' });
         } catch (e) {
             expect(e).toBeInstanceOf(ValidationException);
             expect((e as ValidationException).reason).toBe(ReasonCode.UnknownUf);
             expect((e as ValidationException).normalized).toBe('XX');
             expect((e as ValidationException).document).toBe('fake-data');
         }
-        expect(() => pessoa({ uf: 35 as unknown as string })).toThrow(/fake-data: unknown_uf/);
+        expect(() => person({ uf: 35 as unknown as string })).toThrow(/fake-data: unknown_uf/);
     });
 
     it('rejects options out of range with a RangeError', () => {
@@ -230,45 +230,45 @@ describe('pessoa()', () => {
             { referenceDate: 20260101 },
         ];
         for (const options of bad) {
-            expect(() => pessoa(options as never), JSON.stringify(options)).toThrow(RangeError);
+            expect(() => person(options as never), JSON.stringify(options)).toThrow(RangeError);
         }
-        expect(() => pessoa({ sex: 'X' as never })).toThrow(
+        expect(() => person({ sex: 'X' as never })).toThrow(
             "gerador: sex must be 'F' or 'M', got \"X\"",
         );
-        expect(() => pessoa({ minAge: 17 })).toThrow(
+        expect(() => person({ minAge: 17 })).toThrow(
             'gerador: ages must be integers from 18 to 100, got 17',
         );
-        expect(() => pessoa({ maxAge: 101 })).toThrow(
+        expect(() => person({ maxAge: 101 })).toThrow(
             'gerador: ages must be integers from 18 to 100, got 101',
         );
-        expect(() => pessoa({ minAge: 41, maxAge: 40 })).toThrow(
+        expect(() => person({ minAge: 41, maxAge: 40 })).toThrow(
             'gerador: minAge (41) is above maxAge (40)',
         );
-        expect(() => pessoa({ pix: 'cnpj' as never })).toThrow(
+        expect(() => person({ pix: 'cnpj' as never })).toThrow(
             "gerador: pix must be 'cpf', 'email', 'phone' or 'evp', got \"cnpj\"",
         );
-        expect(() => pessoa({ seed: 0.5 })).toThrow(
+        expect(() => person({ seed: 0.5 })).toThrow(
             'gerador: the seed must be an integer from -9007199254740991 to 9007199254740991',
         );
-        expect(() => pessoa({ referenceDate: '2026-1-01' })).toThrow(
+        expect(() => person({ referenceDate: '2026-1-01' })).toThrow(
             'gerador: the reference date must be a YYYY-MM-DD date from 1900 on, got "2026-1-01"',
         );
     });
 
     it('accepts the age bounds 18 and 100 and the largest seeds', () => {
-        expect(pessoa({ minAge: 18, maxAge: 18, referenceDate: REFERENCE }).age).toBe(18);
-        expect(pessoa({ minAge: 100, maxAge: 100, referenceDate: REFERENCE }).age).toBe(100);
+        expect(person({ minAge: 18, maxAge: 18, referenceDate: REFERENCE }).age).toBe(18);
+        expect(person({ minAge: 100, maxAge: 100, referenceDate: REFERENCE }).age).toBe(100);
         for (const seed of [Number.MAX_SAFE_INTEGER, -Number.MAX_SAFE_INTEGER]) {
-            checkPessoa(pessoa({ seed, referenceDate: REFERENCE }), REFERENCE);
+            checkPerson(person({ seed, referenceDate: REFERENCE }), REFERENCE);
         }
     });
 });
 
-describe('empresa()', () => {
+describe('company()', () => {
     it('gives documents that pass their validators and agree with the state', () => {
         for (const seed of SEEDS) {
             const alphanumeric = seed % 2 === 0;
-            const e = empresa({ seed, alphanumeric, referenceDate: REFERENCE });
+            const e = company({ seed, alphanumeric, referenceDate: REFERENCE });
             const words = e.tradeName.split(' ');
             const surname = words.at(-1) as string;
             const activity = ACTIVITIES.find((a) => e.tradeName === `${a.trade} ${surname}`);
@@ -282,7 +282,7 @@ describe('empresa()', () => {
             expect(isValidIe(e.ie, e.uf)).toBe(true);
             expect(isValidCep(e.cep)).toBe(true);
             expect(cepInState(e.cep, e.uf)).toBe(true);
-            expect(telefoneInfo(e.phone)).toMatchObject({ type: 'landline', uf: e.uf });
+            expect(phoneInfo(e.phone)).toMatchObject({ type: 'landline', uf: e.uf });
             expect(e.email).toBe(`contato@${ascii(e.tradeName).replace(/ /g, '-')}.example.com`);
             expect(e.email).toMatch(/^contato@[a-z]+-[a-z]+\.example\.com$/);
             expect(e.openingDate >= '1986-12-29').toBe(true);
@@ -292,7 +292,7 @@ describe('empresa()', () => {
 
     it('reaches both ends of the opening date range', () => {
         const dates = Array.from({ length: 3000 }, (_, seed) =>
-            withSeed(seed, () => empresa({ uf: 'SP', referenceDate: REFERENCE }).openingDate),
+            withSeed(seed, () => company({ uf: 'SP', referenceDate: REFERENCE }).openingDate),
         ).sort();
         expect(dates[0]! >= '1986-12-29').toBe(true);
         expect(dates.at(-1)! <= '2026-11-23').toBe(true);
@@ -300,31 +300,31 @@ describe('empresa()', () => {
 
     it('keeps the state asked for, masks when formatted and draws without a seed', () => {
         for (const uf of UFS) {
-            const e = empresa({ uf, formatted: true, referenceDate: REFERENCE });
+            const e = company({ uf, formatted: true, referenceDate: REFERENCE });
             expect(e.uf).toBe(uf);
             expect(isValidIe(e.ie, uf)).toBe(true);
             expect(e.cnpj).toMatch(/^\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}$/);
             expect(e.cep).toMatch(/^\d{5}-\d{3}$/);
             expect(e.phone).toMatch(/^\(\d{2}\) \d{4}-\d{4}$/);
         }
-        expect(empresa().cnpj).toMatch(/^\d{14}$/);
+        expect(company().cnpj).toMatch(/^\d{14}$/);
     });
 
     it('rejects an unknown state and a bad reference date', () => {
-        expect(() => empresa({ uf: 'XX' })).toThrow(ValidationException);
-        expect(() => empresa({ referenceDate: '1899-12-31' })).toThrow(RangeError);
+        expect(() => company({ uf: 'XX' })).toThrow(ValidationException);
+        expect(() => company({ referenceDate: '1899-12-31' })).toThrow(RangeError);
     });
 });
 
-describe('veiculo()', () => {
+describe('vehicle()', () => {
     it('gives a valid plate and RENAVAM and a model year around the reference year', () => {
         const years = new Set<number>();
         for (const seed of SEEDS) {
             const oldPlate = seed % 3 === 0;
-            const v = veiculo({ seed, oldPlate, referenceDate: REFERENCE });
-            const placa = validatePlaca(v.licensePlate);
-            expect(placa.valid).toBe(true);
-            expect(placa.meta?.pattern).toBe(oldPlate ? 'old' : 'mercosul');
+            const v = vehicle({ seed, oldPlate, referenceDate: REFERENCE });
+            const plate = validateLicensePlate(v.licensePlate);
+            expect(plate.valid).toBe(true);
+            expect(plate.meta?.pattern).toBe(oldPlate ? 'old' : 'mercosul');
             expect(isValidRenavam(v.renavam)).toBe(true);
             expect(v.modelYear).toBeGreaterThanOrEqual(2006);
             expect(v.modelYear).toBeLessThanOrEqual(2027);
@@ -335,22 +335,22 @@ describe('veiculo()', () => {
     });
 
     it('masks the plate when formatted and draws without a seed', () => {
-        expect(veiculo({ seed: 1, formatted: true, oldPlate: true }).licensePlate).toMatch(
+        expect(vehicle({ seed: 1, formatted: true, oldPlate: true }).licensePlate).toMatch(
             /^[A-Z]{3}-\d{4}$/,
         );
-        expect(veiculo().licensePlate).toMatch(/^[A-Z]{3}\d[A-Z]\d{2}$/);
+        expect(vehicle().licensePlate).toMatch(/^[A-Z]{3}\d[A-Z]\d{2}$/);
     });
 });
 
-describe('cartao()', () => {
+describe('paymentCard()', () => {
     it('gives a number of the brand that passes Luhn and a future expiry', () => {
         const brands = ['visa', 'mastercard', 'amex', 'elo', 'hipercard'] as const;
         const months = new Set<string>();
         const years = new Set<string>();
         for (const seed of SEEDS) {
             const brand = brands[Math.abs(seed) % brands.length] as (typeof brands)[number];
-            const c = cartao({ seed, brand, referenceDate: REFERENCE });
-            const result = validateCartao(c.number);
+            const c = paymentCard({ seed, brand, referenceDate: REFERENCE });
+            const result = validatePaymentCard(c.number);
             expect(result.valid).toBe(true);
             expect(result.meta?.brand).toBe(brand);
             expect(c.brand).toBe(brand);
@@ -363,18 +363,20 @@ describe('cartao()', () => {
     });
 
     it('defaults to Visa, masks when formatted, pads the year and rejects other brands', () => {
-        expect(cartao().brand).toBe('visa');
-        expect(cartao({ formatted: true }).number).toMatch(/^4\d{3} \d{4} \d{4} \d{4}$/);
-        expect(cartao({ seed: 1, referenceDate: '2099-01-01' }).expiry).toMatch(/^\d{2}\/0\d$/);
-        expect(() => cartao({ brand: 'diners' as never })).toThrow(RangeError);
+        expect(paymentCard().brand).toBe('visa');
+        expect(paymentCard({ formatted: true }).number).toMatch(/^4\d{3} \d{4} \d{4} \d{4}$/);
+        expect(paymentCard({ seed: 1, referenceDate: '2099-01-01' }).expiry).toMatch(
+            /^\d{2}\/0\d$/,
+        );
+        expect(() => paymentCard({ brand: 'diners' as never })).toThrow(RangeError);
     });
 });
 
 describe('withSeed()', () => {
     it('gives the same data for the same seed and other data for another seed', () => {
-        const a = withSeed(42, () => [pessoa(), empresa(), veiculo(), cartao()]);
-        const b = withSeed(42, () => [pessoa(), empresa(), veiculo(), cartao()]);
-        const c = withSeed(43, () => [pessoa(), empresa(), veiculo(), cartao()]);
+        const a = withSeed(42, () => [person(), company(), vehicle(), paymentCard()]);
+        const b = withSeed(42, () => [person(), company(), vehicle(), paymentCard()]);
+        const c = withSeed(43, () => [person(), company(), vehicle(), paymentCard()]);
         expect(b).toEqual(a);
         expect(c).not.toEqual(a);
     });
@@ -411,14 +413,14 @@ describe('withSeed()', () => {
 
     it('lets a seeded call inside go on with the outer sequence afterwards', () => {
         const outer = withSeed(9, () => [
-            cartao(),
-            cartao({ seed: 3 }),
-            cartao({ seed: 4 }),
-            cartao(),
+            paymentCard(),
+            paymentCard({ seed: 3 }),
+            paymentCard({ seed: 4 }),
+            paymentCard(),
         ]);
-        expect(outer[1]).toEqual(cartao({ seed: 3 }));
-        expect(outer[2]).toEqual(cartao({ seed: 4 }));
-        const plain = withSeed(9, () => [cartao(), cartao()]);
+        expect(outer[1]).toEqual(paymentCard({ seed: 3 }));
+        expect(outer[2]).toEqual(paymentCard({ seed: 4 }));
+        const plain = withSeed(9, () => [paymentCard(), paymentCard()]);
         expect([outer[0], outer[3]]).toEqual(plain);
     });
 
