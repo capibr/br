@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Capibr\FakerProvider;
 
-use Capibr\BankAccount\ContaBancaria;
+use Capibr\BankAccount\BankAccount;
 use Capibr\Boleto\Boleto;
 use Capibr\Cep\Cep;
 use Capibr\ChaveNfe\ChaveNfe;
@@ -13,14 +13,14 @@ use Capibr\Cnpj\Cnpj;
 use Capibr\Cns\Cns;
 use Capibr\Core\Support\Random;
 use Capibr\Cpf\Cpf;
-use Capibr\FakeData\Empresa;
-use Capibr\FakeData\Gerador;
-use Capibr\FakeData\Pessoa;
-use Capibr\FakeData\Veiculo;
+use Capibr\FakeData\Company;
+use Capibr\FakeData\FakeData;
+use Capibr\FakeData\Person;
+use Capibr\FakeData\Vehicle;
 use Capibr\Ie\Ie;
 use Capibr\Ie\StateEnum;
-use Capibr\LicensePlate\Placa;
-use Capibr\Phone\Telefone;
+use Capibr\LicensePlate\LicensePlate;
+use Capibr\Phone\Phone;
 use Capibr\Pis\Pis;
 use Capibr\Pix\Pix;
 use Capibr\Renavam\Renavam;
@@ -87,10 +87,10 @@ class CapibrProvider extends Base
         return $this->withFaker(static fn (): string => Renavam::generate());
     }
 
-    /** Uma placa válida, Mercosul ou, com $old, no layout antigo ({@see Placa::generate()}). */
-    public function placa(bool $formatted = false, bool $old = false): string
+    /** Uma placa válida, Mercosul ou, com $old, no layout antigo ({@see LicensePlate::generate()}). */
+    public function licensePlate(bool $formatted = false, bool $old = false): string
     {
-        return $this->withFaker(static fn (): string => Placa::generate($formatted, $old));
+        return $this->withFaker(static fn (): string => LicensePlate::generate($formatted, $old));
     }
 
     /** Um PIS/PASEP/NIT válido ({@see Pis::generate()}). */
@@ -119,11 +119,11 @@ class CapibrProvider extends Base
 
     /**
      * Um telefone válido do tipo $type, celular por padrão, com $ddd quando tem código de área
-     * ({@see Telefone::generate()}).
+     * ({@see Phone::generate()}).
      */
-    public function telefone(string $type = 'mobile', int|string|null $ddd = null, bool $formatted = false): string
+    public function phone(string $type = 'mobile', int|string|null $ddd = null, bool $formatted = false): string
     {
-        return $this->withFaker(static fn (): string => Telefone::generate($type, $ddd, $formatted));
+        return $this->withFaker(static fn (): string => Phone::generate($type, $ddd, $formatted));
     }
 
     /** A linha digitável de um boleto válido, bancário por padrão ({@see Boleto::generate()}). */
@@ -146,32 +146,32 @@ class CapibrProvider extends Base
 
     /**
      * Uma agência e uma conta válidas, dígitos verificadores incluídos, de $bank ou de um banco
-     * sorteado entre {@see ContaBancaria::supportedBanks()}, com o código de três dígitos do banco.
+     * sorteado entre {@see BankAccount::supportedBanks()}, com o código de três dígitos do banco.
      *
-     * @return array{bank: string, agencia: string, conta: string}
+     * @return array{bank: string, branch: string, account: string}
      *
      * @throws \InvalidArgumentException Quando $bank não é um banco suportado.
      */
-    public function contaBancaria(int|string|null $bank = null, bool $formatted = false): array
+    public function bankAccount(int|string|null $bank = null, bool $formatted = false): array
     {
         return $this->withFaker(static function () use ($bank, $formatted): array {
-            $banks = ContaBancaria::supportedBanks();
+            $banks = BankAccount::supportedBanks();
             $bank ??= $banks[Random::randomInt(0, count($banks) - 1)];
-            $account = ContaBancaria::generate($bank, $formatted);
-            // O código de três dígitos, como o conta-bancaria lê o banco informado (1 é '001').
+            $generated = BankAccount::generate($bank, $formatted);
+            // O código de três dígitos, como o bank-account lê o banco informado (1 é '001').
             /** @var string $code */
-            $code = ContaBancaria::validate($bank, $account->agencia, $account->conta)->bank;
+            $code = BankAccount::validate($bank, $generated->branch, $generated->account)->bank;
 
-            return ['bank' => $code, 'agencia' => $account->agencia, 'conta' => $account->conta];
+            return ['bank' => $code, 'branch' => $generated->branch, 'account' => $generated->account];
         });
     }
 
     /**
-     * Uma pessoa cujos documentos concordam entre si e com o estado ({@see Gerador::pessoa()}).
+     * Uma pessoa cujos documentos concordam entre si e com o estado ({@see FakeData::person()}).
      * As idades são contadas a partir de $referenceDate, ou de hoje (UTC): informe-a para dados
      * que não mudam com o tempo.
      */
-    public function pessoa(
+    public function person(
         ?string $uf = null,
         ?string $sex = null,
         int $minAge = 18,
@@ -179,8 +179,8 @@ class CapibrProvider extends Base
         ?string $pix = null,
         bool $formatted = false,
         ?string $referenceDate = null,
-    ): Pessoa {
-        return $this->withFaker(static fn (): Pessoa => Gerador::pessoa(
+    ): Person {
+        return $this->withFaker(static fn (): Person => FakeData::person(
             uf: $uf,
             sex: $sex,
             minAge: $minAge,
@@ -191,14 +191,14 @@ class CapibrProvider extends Base
         ));
     }
 
-    /** Uma empresa cujos documentos concordam entre si e com o estado ({@see Gerador::empresa()}). */
-    public function empresa(
+    /** Uma empresa cujos documentos concordam entre si e com o estado ({@see FakeData::company()}). */
+    public function company(
         ?string $uf = null,
         bool $alphanumeric = false,
         bool $formatted = false,
         ?string $referenceDate = null,
-    ): Empresa {
-        return $this->withFaker(static fn (): Empresa => Gerador::empresa(
+    ): Company {
+        return $this->withFaker(static fn (): Company => FakeData::company(
             uf: $uf,
             alphanumeric: $alphanumeric,
             formatted: $formatted,
@@ -206,10 +206,10 @@ class CapibrProvider extends Base
         ));
     }
 
-    /** Um veículo: placa, RENAVAM e ano do modelo ({@see Gerador::veiculo()}). */
-    public function veiculo(bool $oldPlate = false, bool $formatted = false, ?string $referenceDate = null): Veiculo
+    /** Um veículo: placa, RENAVAM e ano do modelo ({@see FakeData::vehicle()}). */
+    public function vehicle(bool $oldPlate = false, bool $formatted = false, ?string $referenceDate = null): Vehicle
     {
-        return $this->withFaker(static fn (): Veiculo => Gerador::veiculo(
+        return $this->withFaker(static fn (): Vehicle => FakeData::vehicle(
             oldPlate: $oldPlate,
             formatted: $formatted,
             referenceDate: $referenceDate,
@@ -220,7 +220,7 @@ class CapibrProvider extends Base
      * Roda $fn com todo sorteio dos geradores da Capibr tirado deste gerador do Faker, para que
      * `$faker->seed($n)` os torne reproduzíveis: `$faker->withFaker(fn () => Rg::generate())`.
      * A fonte de {@see Random::randomInt()} passa a ser o `numberBetween()` do gerador enquanto
-     * $fn roda, e a fonte que havia antes (a de uma chamada externa ou de `Gerador::withSeed()`,
+     * $fn roda, e a fonte que havia antes (a de uma chamada externa ou de `FakeData::withSeed()`,
      * ou nenhuma) volta depois, mesmo quando $fn lança exceção.
      *
      * @template T
