@@ -289,7 +289,10 @@ def test_rejects_options_out_of_range() -> None:
         (lambda: person(sex=cast(Any, "X")), r"^fake-data: sex must be 'F' or 'M', got 'X'$"),
         (lambda: person(sex=cast(Any, "f")), r"^fake-data: sex must be 'F' or 'M', got 'f'$"),
         (lambda: person(min_age=17), r"^fake-data: ages must be integers from 18 to 100, got 17$"),
-        (lambda: person(max_age=101), r"^fake-data: ages must be integers from 18 to 100, got 101$"),
+        (
+            lambda: person(max_age=101),
+            r"^fake-data: ages must be integers from 18 to 100, got 101$",
+        ),
         (lambda: person(min_age=cast(Any, 20.0)), r"got 20\.0$"),
         (lambda: person(max_age=cast(Any, True)), r"got True$"),
         (
