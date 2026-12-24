@@ -92,12 +92,12 @@ describe(Boleto.name, () => {
 
     it('generates valid boletos of both families (200 samples each)', () => {
         for (let i = 0; i < 200; i++) {
-            const bancario = Boleto.generate();
-            const arrecadacao = Boleto.generate('collection');
-            expect(new Boleto(bancario).parse()?.type).toBe('bank');
-            expect(bancario[0]).not.toBe('8');
-            expect(new Boleto(arrecadacao).parse()?.type).toBe('collection');
-            const factor = new Boleto(bancario).parse()?.dueFactor as number;
+            const bank = Boleto.generate();
+            const collection = Boleto.generate('collection');
+            expect(new Boleto(bank).parse()?.type).toBe('bank');
+            expect(bank[0]).not.toBe('8');
+            expect(new Boleto(collection).parse()?.type).toBe('collection');
+            const factor = new Boleto(bank).parse()?.dueFactor as number;
             expect(factor).toBeGreaterThanOrEqual(1000);
             expect(factor).toBeLessThanOrEqual(9999);
         }
