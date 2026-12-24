@@ -30,6 +30,23 @@ describe(Boleto.name, () => {
         expect(new Boleto(`linha: ${SANTANDER_LINE}!`).isValid()).toBe(true);
     });
 
+    it('accepts only the currency codes 9 (real) and 0 (other currency) in a bank boleto', () => {
+        const other = new Boleto('34101150000000123451090000000000000000000001');
+        expect(other.isValid()).toBe(true);
+        expect(other.parse()?.currencyCode).toBe('0');
+        expect(new Boleto('34101090070000000000000000000018115000000012345').isValid()).toBe(true);
+        // Mesmos campos com as moedas 1 e 5: os dígitos verificadores conferem, a moeda não.
+        expect(new Boleto('23719204600000273719028203356661245780020101').validate().reason).toBe(
+            'invalid_format',
+        );
+        expect(new Boleto('23756204600000273719028203356661245780020101').validate().reason).toBe(
+            'invalid_format',
+        );
+        expect(
+            new Boleto('23739028200335666124357800201014220460000027371').validate().reason,
+        ).toBe('invalid_format');
+    });
+
     it('reports the family in meta.type', () => {
         expect(new Boleto(SANTANDER_LINE).validate().meta?.type).toBe('bank');
         expect(new Boleto(SANTANDER_BARCODE).validate().meta?.type).toBe('bank');
