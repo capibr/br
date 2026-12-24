@@ -40,6 +40,7 @@ body:
               - phone
               - rg
               - bank-account
+              - banks
               - fake-data
               - faker
               - faker-provider

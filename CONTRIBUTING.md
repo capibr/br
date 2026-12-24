@@ -61,6 +61,7 @@ npm run build          # compila na ordem do package.json, a começar pelo core
 (cd packages/php/phone && composer install)
 (cd packages/php/rg && composer install)
 (cd packages/php/bank-account && composer install)
+(cd packages/php/banks && composer install)
 (cd packages/php/fake-data && composer install)
 (cd packages/php/faker-provider && composer install)
 
@@ -75,6 +76,7 @@ python -m pip install -e packages/python/core -e packages/python/cpf -e packages
     -e packages/python/pix-copia-e-cola -e packages/python/chave-nfe -e packages/python/holidays \
     -e packages/python/business-days -e packages/python/number-to-words -e packages/python/ddd \
     -e packages/python/phone -e packages/python/rg -e packages/python/bank-account \
+    -e packages/python/banks \
     -e packages/python/fake-data
 (cd packages/python/core && python -m pip install --group dev)
 
@@ -110,6 +112,7 @@ packages/
   js/phone                @capibr/phone             telefones pelas regras da Anatel em TypeScript
   js/rg                   @capibr/rg                RG e CIN em TypeScript
   js/bank-account         @capibr/bank-account      agência e conta com dígito verificador em TypeScript
+  js/banks                @capibr/banks             participantes do STR (bancos) em TypeScript
   js/fake-data            @capibr/fake-data         dados de teste coerentes e repetíveis em TypeScript
   js/faker                @capibr/faker             plugin do Faker (@faker-js/faker) em TypeScript
   js/cli                  @capibr/cli               a linha de comando capibr, sobre os pacotes JavaScript
@@ -137,6 +140,7 @@ packages/
   php/phone               capibr/phone              telefones pelas regras da Anatel em PHP
   php/rg                  capibr/rg                 RG e CIN em PHP
   php/bank-account        capibr/bank-account       agência e conta com dígito verificador em PHP
+  php/banks               capibr/banks              participantes do STR (bancos) em PHP
   php/fake-data           capibr/fake-data          dados de teste coerentes e repetíveis em PHP
   php/faker-provider      capibr/faker-provider     provider do Faker (fakerphp/faker) em PHP
   python/core             capibr-core               base comum em Python (capibr.core)
@@ -163,6 +167,7 @@ packages/
   python/phone            capibr-phone              telefones pelas regras da Anatel em Python (capibr.phone)
   python/rg               capibr-rg                 RG e CIN em Python (capibr.rg)
   python/bank-account     capibr-bank-account       agência e conta com dígito verificador em Python (capibr.bank_account)
+  python/banks            capibr-banks              participantes do STR (bancos) em Python (capibr.banks)
   python/fake-data        capibr-fake-data          dados de teste coerentes e repetíveis em Python (capibr.fake_data)
   python/scripts          mutation.sh               o gate de mutação dos pacotes Python
   java/pom.xml            capibr-java-parent        build Maven comum dos pacotes Java (não é publicado)
@@ -190,6 +195,7 @@ packages/
   java/phone              capibr-phone              telefones pelas regras da Anatel em Java (io.github.capibr.phone)
   java/rg                 capibr-rg                 RG e CIN em Java (io.github.capibr.rg)
   java/bank-account       capibr-bank-account       agência e conta com dígito verificador em Java (io.github.capibr.bankaccount)
+  java/banks              capibr-banks              participantes do STR (bancos) em Java (io.github.capibr.banks)
   java/fake-data          capibr-fake-data          dados de teste coerentes e repetíveis em Java (io.github.capibr.fakedata)
   java/scripts            GenerateTables.java       gera as tabelas Java de holidays, ddd e phone
 spec/
@@ -216,6 +222,7 @@ spec/
   phone.json                                        casos do telefone
   rg.json                                           casos do RG e da CIN
   bank-account.json                                 casos de agência e conta
+  banks.json                                        casos de busca por código e por ISPB
   fake-data.json                                    listas, sequência da semente e saídas esperadas
   faker.json                                        métodos das integrações com o Faker e chamadas a conferir
   schema/                                           formato dos arquivos da spec (document.schema.json e
@@ -472,6 +479,7 @@ O trusted publishing é configurado no npm, não aqui. Para cada pacote (`@capib
     (cd packages/js/phone && npm publish --access public)
     (cd packages/js/rg && npm publish --access public)
     (cd packages/js/bank-account && npm publish --access public)
+    (cd packages/js/banks && npm publish --access public)
     (cd packages/js/fake-data && npm publish --access public)
     (cd packages/js/faker && npm publish --access public)
     (cd packages/js/cli && npm publish --access public)
