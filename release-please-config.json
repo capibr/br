@@ -394,12 +394,26 @@
             "changelog-path": "CHANGELOG.md",
             "exclude-paths": ["packages/js/bank-account/tests"]
         },
+        "packages/js/ncm": {
+            "release-type": "node",
+            "component": "ncm",
+            "package-name": "@capibr/ncm",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/js/ncm/tests"]
+        },
         "packages/php/bank-account": {
             "release-type": "php",
             "component": "php-bank-account",
             "package-name": "capibr/bank-account",
             "changelog-path": "CHANGELOG.md",
             "exclude-paths": ["packages/php/bank-account/tests"]
+        },
+        "packages/php/ncm": {
+            "release-type": "php",
+            "component": "php-ncm",
+            "package-name": "capibr/ncm",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/php/ncm/tests"]
         },
         "packages/js/fake-data": {
             "release-type": "node",
@@ -603,6 +617,13 @@
             "package-name": "capibr-bank-account",
             "changelog-path": "CHANGELOG.md",
             "exclude-paths": ["packages/python/bank-account/tests"]
+        },
+        "packages/python/ncm": {
+            "release-type": "python",
+            "component": "py-ncm",
+            "package-name": "capibr-ncm",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/python/ncm/tests"]
         },
         "packages/python/fake-data": {
             "release-type": "python",
@@ -946,6 +967,20 @@
                 }
             ],
             "exclude-paths": ["packages/java/bank-account/src/test"]
+        },
+        "packages/java/ncm": {
+            "release-type": "simple",
+            "component": "java-ncm",
+            "package-name": "io.github.capibr:capibr-ncm",
+            "changelog-path": "CHANGELOG.md",
+            "extra-files": [
+                {
+                    "type": "xml",
+                    "path": "pom.xml",
+                    "xpath": "/*[local-name()='project']/*[local-name()='version']"
+                }
+            ],
+            "exclude-paths": ["packages/java/ncm/src/test"]
         },
         "packages/java/fake-data": {
             "release-type": "simple",
