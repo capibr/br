@@ -81,7 +81,9 @@ const rows = current.Nomenclaturas.map((entry) => {
     const start = isoDate(entry.Data_Inicio);
     const code = digits(entry.Codigo);
     const description = clean(entry.Descricao);
-    return start === DEFAULT_START ? `${code}\t${description}` : `${code}\t${description}\t${start}`;
+    return start === DEFAULT_START
+        ? `${code}\t${description}`
+        : `${code}\t${description}\t${start}`;
 });
 const codes = current.Nomenclaturas.map((entry) => digits(entry.Codigo));
 if (codes.some((code, i) => i > 0 && code <= codes[i - 1])) {
@@ -189,7 +191,11 @@ write(
 );
 
 // Java: recursos de texto, lidos pelo Table.java; as linhas com # são o cabeçalho.
-const javaHeader = ['# Gerado por scripts/data/ncm.mjs. Não edite.', '#', ...header.map((l) => `# ${l}`)];
+const javaHeader = [
+    '# Gerado por scripts/data/ncm.mjs. Não edite.',
+    '#',
+    ...header.map((l) => `# ${l}`),
+];
 const resources = 'packages/java/ncm/src/main/resources/io/github/capibr/ncm';
 write(`${resources}/table.tsv`, [...javaHeader, table, ''].join('\n'));
 write(`${resources}/history.tsv`, [...javaHeader, ended, ''].join('\n'));
