@@ -93,8 +93,11 @@ export function resolveUf(state: StateInput): StateUf | null {
 
     if (typeof state === 'string') {
         const value = phpTrim(state);
-        const uf = normalizeUf(state) as StateUf | null;
-        code = /^[0-9]+$/.test(value) ? Number(value) : uf === null ? null : StateEnum[uf];
+        if (!/^[0-9]+$/.test(value)) {
+            // As 27 siglas de normalizeUf() são as chaves de StateEnum.
+            return normalizeUf(state) as StateUf | null;
+        }
+        code = Number(value);
     }
 
     return UFS.find((uf) => StateEnum[uf] === code) ?? null;
