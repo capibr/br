@@ -217,7 +217,7 @@ describe('generate', () => {
 
     it('throws for a bank that is not supported', () => {
         expect(() => generate('104')).toThrow(RangeError);
-        expect(() => generate('104')).toThrow('conta-bancaria: unsupported bank "104"');
-        expect(() => generate(104)).toThrow('conta-bancaria: unsupported bank 104');
+        expect(() => generate('104')).toThrow('bank-account: unsupported bank "104"');
+        expect(() => generate(104)).toThrow('bank-account: unsupported bank 104');
     });
 });

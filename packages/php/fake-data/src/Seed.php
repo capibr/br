@@ -56,7 +56,7 @@ final class Seed
     {
         if (abs($seed) > self::MAX) {
             throw new \InvalidArgumentException(
-                'gerador: the seed must be an integer from -' . self::MAX . ' to ' . self::MAX,
+                'fake-data: the seed must be an integer from -' . self::MAX . ' to ' . self::MAX,
             );
         }
 

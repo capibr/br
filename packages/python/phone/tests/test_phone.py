@@ -350,7 +350,7 @@ def test_raises_for_an_area_code_not_in_force() -> None:
 
 
 def test_raises_for_an_unknown_kind() -> None:
-    with pytest.raises(ValueError, match=r"^telefone: unknown type 'fax'$"):
+    with pytest.raises(ValueError, match=r"^phone: unknown type 'fax'$"):
         Phone.generate(cast(Any, "fax"))
 
 

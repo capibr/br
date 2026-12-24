@@ -261,7 +261,7 @@ public final class BankAccount {
         String code = normalizeBank(bank);
         BankRule rule = Rules.RULES.get(code);
         if (rule == null) {
-            throw new IllegalArgumentException("conta-bancaria: unsupported bank \"" + bank + "\"");
+            throw new IllegalArgumentException("bank-account: unsupported bank \"" + bank + "\"");
         }
         String branchNumber = RandomSource.randomDigits(4);
         String accountNumber = RandomSource.randomDigits(rule.accountLength());

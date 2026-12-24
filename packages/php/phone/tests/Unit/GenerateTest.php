@@ -127,6 +127,6 @@ describe('Phone::generate()', function () {
     });
 
     it('throws for an unknown kind', function () {
-        expect(fn () => Phone::generate('fax'))->toThrow(InvalidArgumentException::class, 'telefone: unknown type "fax"');
+        expect(fn () => Phone::generate('fax'))->toThrow(InvalidArgumentException::class, 'phone: unknown type "fax"');
     });
 });

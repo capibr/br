@@ -220,10 +220,10 @@ class FakeDataTest {
         assertEquals(Seed.MAX_SEED, Seed.check(Seed.MAX_SEED));
         assertEquals(-Seed.MAX_SEED, Seed.check(-Seed.MAX_SEED));
         assertMessage(
-                "gerador: the seed must be an integer from -9007199254740991 to 9007199254740991",
+                "fake-data: the seed must be an integer from -9007199254740991 to 9007199254740991",
                 () -> Seed.check(Seed.MAX_SEED + 1));
         assertMessage(
-                "gerador: the seed must be an integer from -9007199254740991 to 9007199254740991",
+                "fake-data: the seed must be an integer from -9007199254740991 to 9007199254740991",
                 () -> Seed.check(-Seed.MAX_SEED - 1));
         assertThrows(
                 IllegalArgumentException.class, () -> FakeData.withSeed(Long.MAX_VALUE, () -> 1));
@@ -333,13 +333,13 @@ class FakeDataTest {
         assertEquals(100, FakeData.person(person(1).withMinAge(100).withMaxAge(100)).age());
         assertEquals(40, FakeData.person(person(1).withMinAge(40).withMaxAge(40)).age());
         assertMessage(
-                "gerador: ages must be integers from 18 to 100, got 17",
+                "fake-data: ages must be integers from 18 to 100, got 17",
                 () -> FakeData.person(person(1).withMinAge(17)));
         assertMessage(
-                "gerador: ages must be integers from 18 to 100, got 101",
+                "fake-data: ages must be integers from 18 to 100, got 101",
                 () -> FakeData.person(person(1).withMaxAge(101)));
         assertMessage(
-                "gerador: minAge (50) is above maxAge (40)",
+                "fake-data: minAge (50) is above maxAge (40)",
                 () -> FakeData.person(person(1).withMinAge(50).withMaxAge(40)));
     }
 
@@ -380,7 +380,7 @@ class FakeDataTest {
                         "2026-01-32",
                         "2026-04-31")) {
             assertMessage(
-                    "gerador: the reference date must be a YYYY-MM-DD date from 1900 on, got \""
+                    "fake-data: the reference date must be a YYYY-MM-DD date from 1900 on, got \""
                             + date
                             + "\"",
                     () -> FakeData.vehicle(VehicleOptions.defaults().withReferenceDate(date)));
@@ -406,7 +406,7 @@ class FakeDataTest {
                         .expiry()
                         .matches("[0-9]{2}/(2[7-9]|3[0-4])"));
         assertMessage(
-                "gerador: the reference date must be a YYYY-MM-DD date from 1900 on, got \"+10000-01-01\"",
+                "fake-data: the reference date must be a YYYY-MM-DD date from 1900 on, got \"+10000-01-01\"",
                 () ->
                         FakeData.paymentCard(
                                 PaymentCardOptions.defaults()

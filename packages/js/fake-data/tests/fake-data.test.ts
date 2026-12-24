@@ -233,25 +233,25 @@ describe('person()', () => {
             expect(() => person(options as never), JSON.stringify(options)).toThrow(RangeError);
         }
         expect(() => person({ sex: 'X' as never })).toThrow(
-            "gerador: sex must be 'F' or 'M', got \"X\"",
+            "fake-data: sex must be 'F' or 'M', got \"X\"",
         );
         expect(() => person({ minAge: 17 })).toThrow(
-            'gerador: ages must be integers from 18 to 100, got 17',
+            'fake-data: ages must be integers from 18 to 100, got 17',
         );
         expect(() => person({ maxAge: 101 })).toThrow(
-            'gerador: ages must be integers from 18 to 100, got 101',
+            'fake-data: ages must be integers from 18 to 100, got 101',
         );
         expect(() => person({ minAge: 41, maxAge: 40 })).toThrow(
-            'gerador: minAge (41) is above maxAge (40)',
+            'fake-data: minAge (41) is above maxAge (40)',
         );
         expect(() => person({ pix: 'cnpj' as never })).toThrow(
-            "gerador: pix must be 'cpf', 'email', 'phone' or 'evp', got \"cnpj\"",
+            "fake-data: pix must be 'cpf', 'email', 'phone' or 'evp', got \"cnpj\"",
         );
         expect(() => person({ seed: 0.5 })).toThrow(
-            'gerador: the seed must be an integer from -9007199254740991 to 9007199254740991',
+            'fake-data: the seed must be an integer from -9007199254740991 to 9007199254740991',
         );
         expect(() => person({ referenceDate: '2026-1-01' })).toThrow(
-            'gerador: the reference date must be a YYYY-MM-DD date from 1900 on, got "2026-1-01"',
+            'fake-data: the reference date must be a YYYY-MM-DD date from 1900 on, got "2026-1-01"',
         );
     });
 

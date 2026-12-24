@@ -91,7 +91,7 @@ def person(  # noqa: PLR0913 (as opções do gerador)
     _check_age(min_age)
     _check_age(max_age)
     if min_age > max_age:
-        raise ValueError(f"gerador: min_age ({min_age}) is above max_age ({max_age})")
+        raise ValueError(f"fake-data: min_age ({min_age}) is above max_age ({max_age})")
     _check_pix(pix)
     reference = _reference_day(reference_date)
 
@@ -294,14 +294,14 @@ def _titulo_for(uf: str) -> str:
 
 def _check_sex(sex: object) -> None:
     if sex is not None and sex not in ("F", "M"):
-        raise ValueError(f"gerador: sex must be 'F' or 'M', got {sex!r}")
+        raise ValueError(f"fake-data: sex must be 'F' or 'M', got {sex!r}")
 
 
 def _check_age(age: object) -> None:
     if not isinstance(age, int) or isinstance(age, bool) or age < 18 or age > 100:
-        raise ValueError(f"gerador: ages must be integers from 18 to 100, got {age!r}")
+        raise ValueError(f"fake-data: ages must be integers from 18 to 100, got {age!r}")
 
 
 def _check_pix(pix: object) -> None:
     if pix is not None and pix not in PERSON_PIX_TYPES:
-        raise ValueError(f"gerador: pix must be 'cpf', 'email', 'phone' or 'evp', got {pix!r}")
+        raise ValueError(f"fake-data: pix must be 'cpf', 'email', 'phone' or 'evp', got {pix!r}")

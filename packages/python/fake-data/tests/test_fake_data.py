@@ -286,21 +286,21 @@ def test_rejects_an_unknown_state() -> None:
 
 def test_rejects_options_out_of_range() -> None:
     cases: list[tuple[Callable[[], object], str]] = [
-        (lambda: person(sex=cast(Any, "X")), r"^gerador: sex must be 'F' or 'M', got 'X'$"),
-        (lambda: person(sex=cast(Any, "f")), r"^gerador: sex must be 'F' or 'M', got 'f'$"),
-        (lambda: person(min_age=17), r"^gerador: ages must be integers from 18 to 100, got 17$"),
-        (lambda: person(max_age=101), r"^gerador: ages must be integers from 18 to 100, got 101$"),
+        (lambda: person(sex=cast(Any, "X")), r"^fake-data: sex must be 'F' or 'M', got 'X'$"),
+        (lambda: person(sex=cast(Any, "f")), r"^fake-data: sex must be 'F' or 'M', got 'f'$"),
+        (lambda: person(min_age=17), r"^fake-data: ages must be integers from 18 to 100, got 17$"),
+        (lambda: person(max_age=101), r"^fake-data: ages must be integers from 18 to 100, got 101$"),
         (lambda: person(min_age=cast(Any, 20.0)), r"got 20\.0$"),
         (lambda: person(max_age=cast(Any, True)), r"got True$"),
         (
             lambda: person(min_age=50, max_age=40),
-            r"^gerador: min_age \(50\) is above max_age \(40\)$",
+            r"^fake-data: min_age \(50\) is above max_age \(40\)$",
         ),
         (
             lambda: person(pix=cast(Any, "cnpj")),
-            r"^gerador: pix must be 'cpf', 'email', 'phone' or 'evp', got 'cnpj'$",
+            r"^fake-data: pix must be 'cpf', 'email', 'phone' or 'evp', got 'cnpj'$",
         ),
-        (lambda: person(reference_date="2026-02-30"), r"^gerador: the reference date must be"),
+        (lambda: person(reference_date="2026-02-30"), r"^fake-data: the reference date must be"),
         (lambda: payment_card(brand=cast(Any, "diners")), r"diners"),
     ]
     for function, message in cases:
@@ -463,7 +463,7 @@ def test_checks_the_seed() -> None:
     assert check_seed(-MAX_SEED) == -MAX_SEED
     for seed in (MAX_SEED + 1, -MAX_SEED - 1, 1.0, True, "1", None):
         with pytest.raises(
-            ValueError, match=r"^gerador: the seed must be an integer from -9007199254740991 to"
+            ValueError, match=r"^fake-data: the seed must be an integer from -9007199254740991 to"
         ):
             with_seed(cast(Any, seed), lambda: None)
 
@@ -488,7 +488,7 @@ def test_parse_date() -> None:
     for value in bad:
         with pytest.raises(
             ValueError,
-            match=r"^gerador: the reference date must be a YYYY-MM-DD date from 1900 on, got ",
+            match=r"^fake-data: the reference date must be a YYYY-MM-DD date from 1900 on, got ",
         ):
             parse_date(cast(Any, value))
 

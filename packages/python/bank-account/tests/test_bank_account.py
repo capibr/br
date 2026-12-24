@@ -259,9 +259,9 @@ def test_gives_a_bradesco_remainder_of_1_as_0() -> None:
 
 
 def test_raises_for_a_bank_that_is_not_supported() -> None:
-    with pytest.raises(ValueError, match=r"^conta-bancaria: unsupported bank '104'$"):
+    with pytest.raises(ValueError, match=r"^bank-account: unsupported bank '104'$"):
         generate("104")
-    with pytest.raises(ValueError, match=r"^conta-bancaria: unsupported bank 104$"):
+    with pytest.raises(ValueError, match=r"^bank-account: unsupported bank 104$"):
         generate(104)
 
 

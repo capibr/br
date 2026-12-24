@@ -362,7 +362,7 @@ public final class Phone extends AbstractValidatableDocument {
 
     private static String draw(PhoneType type, String ddd) {
         if (type == null) {
-            throw new IllegalArgumentException("telefone: unknown type null");
+            throw new IllegalArgumentException("phone: unknown type null");
         }
         List<String> shortCodes = keysOf(ShortCodes.SHORT_CODES, type);
         if (!shortCodes.isEmpty()) {

@@ -147,7 +147,7 @@ class GenerateTest {
     @Test
     void throwsForANullType() {
         assertEquals(
-                "telefone: unknown type null",
+                "phone: unknown type null",
                 assertThrows(IllegalArgumentException.class, () -> Phone.generate(null))
                         .getMessage());
     }

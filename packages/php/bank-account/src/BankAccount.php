@@ -131,7 +131,7 @@ final class BankAccount
     {
         $rule = self::ruleOf($bank);
         if ($rule === null) {
-            throw new \InvalidArgumentException('conta-bancaria: unsupported bank ' . json_encode($bank, JSON_THROW_ON_ERROR));
+            throw new \InvalidArgumentException('bank-account: unsupported bank ' . json_encode($bank, JSON_THROW_ON_ERROR));
         }
         /** @var string $code */
         $code = self::normalizeBank($bank);

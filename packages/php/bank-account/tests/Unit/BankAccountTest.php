@@ -181,8 +181,8 @@ describe('BankAccount generate', function () {
 
     it('throws for a bank that is not supported', function () {
         expect(fn () => BankAccount::generate('104'))
-            ->toThrow(InvalidArgumentException::class, 'conta-bancaria: unsupported bank "104"')
+            ->toThrow(InvalidArgumentException::class, 'bank-account: unsupported bank "104"')
             ->and(fn () => BankAccount::generate(104))
-            ->toThrow(InvalidArgumentException::class, 'conta-bancaria: unsupported bank 104');
+            ->toThrow(InvalidArgumentException::class, 'bank-account: unsupported bank 104');
     });
 });

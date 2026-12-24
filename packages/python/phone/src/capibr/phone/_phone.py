@@ -229,7 +229,7 @@ def _draw(phone_type: PhoneType, ddd: str | int | None) -> str:
         return f"0{series[random_int(0, len(series) - 1)]}{random_digits(7)}"
 
     if phone_type not in AREA_CODE_TYPES:
-        raise ValueError(f"telefone: unknown type {phone_type!r}")
+        raise ValueError(f"phone: unknown type {phone_type!r}")
 
     area = _area_code(ddd)
     if phone_type == "mobile":

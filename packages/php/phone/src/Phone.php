@@ -300,7 +300,7 @@ final class Phone extends AbstractValidatableDocument
         }
 
         if ($type !== 'mobile' && $type !== 'landline' && $type !== 'satellite') {
-            throw new \InvalidArgumentException('telefone: unknown type ' . json_encode($type, JSON_THROW_ON_ERROR));
+            throw new \InvalidArgumentException('phone: unknown type ' . json_encode($type, JSON_THROW_ON_ERROR));
         }
 
         $area = self::areaCode($ddd);

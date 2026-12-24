@@ -31,7 +31,7 @@ def parse_date(value: datetime.date | str) -> datetime.date:
         day = _read_iso(value)
     if day is None or day.year < 1900:
         raise ValueError(
-            f"gerador: the reference date must be a YYYY-MM-DD date from 1900 on, got {value!r}"
+            f"fake-data: the reference date must be a YYYY-MM-DD date from 1900 on, got {value!r}"
         )
     return day
 

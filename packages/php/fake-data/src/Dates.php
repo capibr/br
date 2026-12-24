@@ -39,7 +39,7 @@ final class Dates
         }
 
         throw new \InvalidArgumentException(
-            'gerador: the reference date must be a YYYY-MM-DD date from 1900 on, got "' . $value . '"',
+            'fake-data: the reference date must be a YYYY-MM-DD date from 1900 on, got "' . $value . '"',
         );
     }
 

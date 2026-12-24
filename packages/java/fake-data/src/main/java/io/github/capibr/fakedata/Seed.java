@@ -36,7 +36,7 @@ final class Seed {
     static long check(long seed) {
         if (seed < -MAX_SEED || seed > MAX_SEED) {
             throw new IllegalArgumentException(
-                    "gerador: the seed must be an integer from -" + MAX_SEED + " to " + MAX_SEED);
+                    "fake-data: the seed must be an integer from -" + MAX_SEED + " to " + MAX_SEED);
         }
         return seed;
     }

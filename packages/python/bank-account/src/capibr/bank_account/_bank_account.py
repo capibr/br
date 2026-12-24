@@ -174,7 +174,7 @@ def generate(bank: str | int, *, formatted: bool = False) -> BranchAndAccount:
     """
     rule = _rule_of(bank)
     if rule is None:
-        raise ValueError(f"conta-bancaria: unsupported bank {bank!r}")
+        raise ValueError(f"bank-account: unsupported bank {bank!r}")
     branch_number = random_digits(4)
     account_number = random_digits(rule.account_length)
     branch = (

@@ -43,7 +43,7 @@ def check_seed(seed: object) -> int:
     Senão, lança :class:`ValueError`.
     """
     if not isinstance(seed, int) or isinstance(seed, bool) or abs(seed) > MAX_SEED:
-        raise ValueError(f"gerador: the seed must be an integer from -{MAX_SEED} to {MAX_SEED}")
+        raise ValueError(f"fake-data: the seed must be an integer from -{MAX_SEED} to {MAX_SEED}")
     return seed
 
 

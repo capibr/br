@@ -215,17 +215,17 @@ describe('FakeData::person()', function () {
     });
 
     it('rejects arguments out of range with an InvalidArgumentException', function () {
-        expect(fn () => FakeData::person(sex: 'X'))->toThrow(InvalidArgumentException::class, "gerador: sex must be 'F' or 'M', got \"X\"")
+        expect(fn () => FakeData::person(sex: 'X'))->toThrow(InvalidArgumentException::class, "fake-data: sex must be 'F' or 'M', got \"X\"")
             ->and(fn () => FakeData::person(sex: 'm'))->toThrow(InvalidArgumentException::class)
-            ->and(fn () => FakeData::person(minAge: 17))->toThrow(InvalidArgumentException::class, 'gerador: ages must be integers from 18 to 100, got 17')
+            ->and(fn () => FakeData::person(minAge: 17))->toThrow(InvalidArgumentException::class, 'fake-data: ages must be integers from 18 to 100, got 17')
             ->and(fn () => FakeData::person(minAge: 101, maxAge: 101))->toThrow(InvalidArgumentException::class, 'got 101')
             ->and(fn () => FakeData::person(maxAge: 17))->toThrow(InvalidArgumentException::class, 'got 17')
-            ->and(fn () => FakeData::person(maxAge: 101))->toThrow(InvalidArgumentException::class, 'gerador: ages must be integers from 18 to 100, got 101')
-            ->and(fn () => FakeData::person(minAge: 41, maxAge: 40))->toThrow(InvalidArgumentException::class, 'gerador: minAge (41) is above maxAge (40)')
-            ->and(fn () => FakeData::person(pix: 'cnpj'))->toThrow(InvalidArgumentException::class, "gerador: pix must be 'cpf', 'email', 'phone' or 'evp', got \"cnpj\"")
-            ->and(fn () => FakeData::person(seed: 9007199254740992))->toThrow(InvalidArgumentException::class, 'gerador: the seed must be an integer from -9007199254740991 to 9007199254740991')
+            ->and(fn () => FakeData::person(maxAge: 101))->toThrow(InvalidArgumentException::class, 'fake-data: ages must be integers from 18 to 100, got 101')
+            ->and(fn () => FakeData::person(minAge: 41, maxAge: 40))->toThrow(InvalidArgumentException::class, 'fake-data: minAge (41) is above maxAge (40)')
+            ->and(fn () => FakeData::person(pix: 'cnpj'))->toThrow(InvalidArgumentException::class, "fake-data: pix must be 'cpf', 'email', 'phone' or 'evp', got \"cnpj\"")
+            ->and(fn () => FakeData::person(seed: 9007199254740992))->toThrow(InvalidArgumentException::class, 'fake-data: the seed must be an integer from -9007199254740991 to 9007199254740991')
             ->and(fn () => FakeData::person(seed: PHP_INT_MIN))->toThrow(InvalidArgumentException::class)
-            ->and(fn () => FakeData::person(referenceDate: '2026-1-01'))->toThrow(InvalidArgumentException::class, 'gerador: the reference date must be a YYYY-MM-DD date from 1900 on, got "2026-1-01"')
+            ->and(fn () => FakeData::person(referenceDate: '2026-1-01'))->toThrow(InvalidArgumentException::class, 'fake-data: the reference date must be a YYYY-MM-DD date from 1900 on, got "2026-1-01"')
             ->and(fn () => FakeData::person(referenceDate: '2026/01/01'))->toThrow(InvalidArgumentException::class, 'got "2026/01/01"')
             ->and(fn () => FakeData::person(referenceDate: '2026-01-01-01'))->toThrow(InvalidArgumentException::class)
             ->and(fn () => FakeData::person(referenceDate: '2026-ab-01'))->toThrow(InvalidArgumentException::class);

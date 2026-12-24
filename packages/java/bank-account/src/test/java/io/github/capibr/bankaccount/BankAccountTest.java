@@ -268,7 +268,7 @@ class BankAccountTest {
     @Test
     void throwsForAnUnsupportedBank() {
         assertEquals(
-                "conta-bancaria: unsupported bank \"104\"",
+                "bank-account: unsupported bank \"104\"",
                 assertThrows(IllegalArgumentException.class, () -> BankAccount.generate("104"))
                         .getMessage());
         assertThrows(IllegalArgumentException.class, () -> BankAccount.generate(null));

@@ -74,16 +74,16 @@ final class FakeData
         ?string $referenceDate = null,
     ): Person {
         if ($sex !== null && $sex !== 'F' && $sex !== 'M') {
-            throw new \InvalidArgumentException("gerador: sex must be 'F' or 'M', got \"{$sex}\"");
+            throw new \InvalidArgumentException("fake-data: sex must be 'F' or 'M', got \"{$sex}\"");
         }
         self::checkAge($minAge);
         self::checkAge($maxAge);
         if ($minAge > $maxAge) {
-            throw new \InvalidArgumentException("gerador: minAge ({$minAge}) is above maxAge ({$maxAge})");
+            throw new \InvalidArgumentException("fake-data: minAge ({$minAge}) is above maxAge ({$maxAge})");
         }
         if ($pix !== null && !in_array($pix, self::PERSON_PIX_TYPES)) {
             throw new \InvalidArgumentException(
-                "gerador: pix must be 'cpf', 'email', 'phone' or 'evp', got \"{$pix}\"",
+                "fake-data: pix must be 'cpf', 'email', 'phone' or 'evp', got \"{$pix}\"",
             );
         }
         $reference = self::referenceDay($referenceDate);
@@ -364,7 +364,7 @@ final class FakeData
     private static function checkAge(int $age): void
     {
         if ($age < 18 || $age > 100) {
-            throw new \InvalidArgumentException("gerador: ages must be integers from 18 to 100, got {$age}");
+            throw new \InvalidArgumentException("fake-data: ages must be integers from 18 to 100, got {$age}");
         }
     }
 }

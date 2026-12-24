@@ -320,7 +320,7 @@ describe('generate()', () => {
 
     it('throws for an unknown kind (plain JavaScript callers)', () => {
         expect(() => Phone.generate('fax' as never)).toThrow(
-            new RangeError('telefone: unknown type "fax"'),
+            new RangeError('phone: unknown type "fax"'),
         );
     });
 });

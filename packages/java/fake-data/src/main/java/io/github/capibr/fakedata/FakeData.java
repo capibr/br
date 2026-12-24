@@ -98,7 +98,7 @@ public final class FakeData {
         int maxAge = checkAge(options.maxAge());
         if (minAge > maxAge) {
             throw new IllegalArgumentException(
-                    "gerador: minAge (" + minAge + ") is above maxAge (" + maxAge + ")");
+                    "fake-data: minAge (" + minAge + ") is above maxAge (" + maxAge + ")");
         }
         LocalDate reference = referenceDay(options.referenceDate());
         boolean formatted = options.formatted();
@@ -317,7 +317,7 @@ public final class FakeData {
             }
         }
         throw new IllegalArgumentException(
-                "gerador: the reference date must be a YYYY-MM-DD date from 1900 on, got \""
+                "fake-data: the reference date must be a YYYY-MM-DD date from 1900 on, got \""
                         + value
                         + "\"");
     }
@@ -413,7 +413,7 @@ public final class FakeData {
     private static int checkAge(int age) {
         if (age < 18 || age > 100) {
             throw new IllegalArgumentException(
-                    "gerador: ages must be integers from 18 to 100, got " + age);
+                    "fake-data: ages must be integers from 18 to 100, got " + age);
         }
         return age;
     }
