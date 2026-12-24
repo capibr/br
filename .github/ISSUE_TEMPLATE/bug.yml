@@ -42,6 +42,8 @@ body:
               - bank-account
               - banks
               - ibge
+              - ncm
+              - cfop
               - fake-data
               - faker
               - faker-provider
