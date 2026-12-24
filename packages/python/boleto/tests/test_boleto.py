@@ -128,7 +128,7 @@ def test_parse_reads_the_number_itself() -> None:
     assert Boleto("123").allow_list(["123"]).parse() is None
 
 
-def test_parses_a_bancario() -> None:
+def test_parses_a_bank_boleto() -> None:
     assert Boleto(SANTANDER).parse() == BoletoInfo(
         type="bank",
         barcode=SANTANDER_BARCODE,
@@ -170,7 +170,7 @@ def test_due_date_of_the_factor() -> None:
     assert due(9999) == date(2049, 10, 13)
 
 
-def test_parses_an_arrecadacao() -> None:
+def test_parses_a_collection_boleto() -> None:
     use_source(LOWEST)
     info = Boleto(Boleto.generate("collection")).parse()
     assert info == BoletoInfo(
@@ -201,7 +201,7 @@ def test_amount_only_for_identifiers_6_and_8() -> None:
     assert amounts == {6: 0, 7: None, 8: 0, 9: None}
 
 
-def test_rejects_an_arrecadacao_shape_that_cannot_convert() -> None:
+def test_rejects_a_collection_shape_that_cannot_convert() -> None:
     line = Boleto.generate("collection")
     assert reason(line[:47]) is ReasonCode.INVALID_FORMAT
     assert reason("7" + line[1:]) is ReasonCode.INVALID_FORMAT  # 48 dígitos sem começar com 8
@@ -211,7 +211,7 @@ def test_rejects_an_arrecadacao_shape_that_cannot_convert() -> None:
     assert reason("8" + "1" * 46) is ReasonCode.INVALID_FORMAT
 
 
-def test_checks_each_field_of_an_arrecadacao_line() -> None:
+def test_checks_each_field_of_a_collection_line() -> None:
     for identifier in range(4):
         use_source(identifier_source(identifier, HIGHEST))
         line = Boleto.generate("collection")
@@ -223,7 +223,7 @@ def test_checks_each_field_of_an_arrecadacao_line() -> None:
             assert reason(changed) is ReasonCode.BAD_CHECK_DIGIT
 
 
-def test_checks_each_field_of_a_bancario_line() -> None:
+def test_checks_each_field_of_a_bank_line() -> None:
     assert reason(SANTANDER_LINE) is None
     for position in (9, 20, 31, 32):
         wrong = str((int(SANTANDER_LINE[position]) + 1) % 10)
@@ -267,15 +267,15 @@ def test_not_a_string_is_invalid_format() -> None:
 
 def test_generates_valid_boletos_of_both_families() -> None:
     for _ in range(200):
-        bancario = Boleto.generate()
-        arrecadacao = Boleto.generate("collection")
-        info = Boleto(bancario).parse()
+        bank = Boleto.generate()
+        collection = Boleto.generate("collection")
+        info = Boleto(bank).parse()
         assert info is not None
         assert info.type == "bank"
-        assert not bancario.startswith("8")
+        assert not bank.startswith("8")
         assert info.due_factor is not None
         assert 1000 <= info.due_factor <= 9999
-        other = Boleto(arrecadacao).parse()
+        other = Boleto(collection).parse()
         assert other is not None
         assert other.type == "collection"
 
