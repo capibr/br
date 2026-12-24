@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Capibr\BusinessDays;
 
 use Capibr\Holidays\Holidays;
+use Capibr\Holidays\HolidayType;
 use DateTimeInterface;
 
 /**
@@ -28,7 +29,7 @@ final class BusinessDays
     /** True quando $date (uma string Y-m-d ou um DateTimeInterface) é dia útil. */
     public static function isBusinessDay(string|DateTimeInterface $date, ?string $uf = null, bool $optional = false): bool
     {
-        return self::isOpen(Dates::toDayNumber($date), $uf, $optional);
+        return self::calendar($uf, $optional)(Dates::toDayNumber($date));
     }
 
     /**
@@ -43,9 +44,10 @@ final class BusinessDays
     ): string {
         $day = Dates::toDayNumber($date);
         $step = $amount <=> 0;
+        $isOpen = self::calendar($uf, $optional);
         for ($left = abs($amount); $left > 0;) {
             $day += $step;
-            if (self::isOpen($day, $uf, $optional)) {
+            if ($isOpen($day)) {
                 $left--;
             }
         }
@@ -67,10 +69,11 @@ final class BusinessDays
         $last = Dates::toDayNumber($end);
         $day = Dates::toDayNumber($start);
         $step = $last <=> $day;
+        $isOpen = self::calendar($uf, $optional);
         $count = 0;
         while ($day !== $last) {
             $day += $step;
-            if (self::isOpen($day, $uf, $optional)) {
+            if ($isOpen($day)) {
                 $count += $step;
             }
         }
@@ -84,13 +87,38 @@ final class BusinessDays
         return self::addBusinessDays($date, 1, $uf, $optional);
     }
 
-    private static function isOpen(int $day, ?string $uf, bool $optional): bool
+    /**
+     * Diz se um número de dia é dia útil sob $uf e $optional. Os dias fechados de cada ano saem
+     * de uma só chamada a Holidays::holidays() por ano, guardada enquanto a closure vive (uma
+     * chamada de addBusinessDays() ou businessDaysBetween()), para que intervalos de milhares de
+     * anos não recalculem as regras de feriado a cada dia. Fora do intervalo de anos do
+     * capibr/holidays, Holidays::holidays() lança a exceção, como antes.
+     *
+     * @return \Closure(int): bool
+     */
+    private static function calendar(?string $uf, bool $optional): \Closure
     {
-        $weekday = Dates::weekday($day);
-        if ($weekday === 0 || $weekday === 6) {
-            return false;
-        }
+        /** @var array<string, array<string, true>> $closed */
+        $closed = [];
 
-        return !Holidays::isHoliday(Dates::toIsoDate($day), $uf, $optional);
+        return static function (int $day) use ($uf, $optional, &$closed): bool {
+            $weekday = Dates::weekday($day);
+            if ($weekday === 0 || $weekday === 6) {
+                return false;
+            }
+            $date = Dates::toIsoDate($day);
+            // O ano é tudo antes do último '-m-d' (o ano 10000 tem cinco dígitos).
+            $year = substr($date, 0, -6);
+            if (!isset($closed[$year])) {
+                $closed[$year] = [];
+                foreach (Holidays::holidays((int) $year, $uf) as $holiday) {
+                    if ($optional || $holiday->type !== HolidayType::Optional) {
+                        $closed[$year][$holiday->date] = true;
+                    }
+                }
+            }
+
+            return !isset($closed[$year][$date]);
+        };
     }
 }

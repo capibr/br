@@ -70,3 +70,11 @@ it('keeps optional days off open by default', function () {
         ->and(BusinessDays::nextBusinessDay('2026-02-13'))->toBe('2026-02-16')
         ->and(BusinessDays::isBusinessDay('2026-02-16'))->toBeTrue();
 });
+
+it('adds one million business days quickly, with the same answer as day by day', function () {
+    $started = microtime(true);
+    expect(BusinessDays::addBusinessDays('2026-01-01', 1_000_000))->toBe('5971-03-03')
+        ->and(BusinessDays::businessDaysBetween('2026-01-01', '5971-03-03'))->toBe(1_000_000);
+    // Sem o cache, cada chamada levava segundos; o limite é folgado para máquinas lentas.
+    expect(microtime(true) - $started)->toBeLessThan(30.0);
+});

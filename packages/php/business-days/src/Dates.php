@@ -51,10 +51,14 @@ final class Dates
         return (new DateTimeImmutable('@' . $dayNumber * 86400))->format('Y-m-d');
     }
 
-    /** Dia da semana de um número de dia: 0 é domingo, 6 é sábado. */
+    /**
+     * Dia da semana de um número de dia: 0 é domingo, 6 é sábado. O dia 0 (1970-01-01) foi uma
+     * quinta-feira (4); o resto em PHP leva o sinal do dividendo, então os dias antes de 1970
+     * dão um resto de -6 a 0, que o + 11 traz de volta para 0 a 6.
+     */
     public static function weekday(int $dayNumber): int
     {
-        return (int) (new DateTimeImmutable('@' . $dayNumber * 86400))->format('w');
+        return ($dayNumber % 7 + 11) % 7;
     }
 
     private static function daysInMonth(int $year, int $month): int
