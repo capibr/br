@@ -177,7 +177,7 @@ export function isValid(bank: string | number, branch: string, account: string):
 
 /**
  * A agência e a conta no layout do banco: o número completado com zeros até o tamanho do
- * banco, depois um hífen e o dígito verificador (`{ agencia: '1234-3', conta: '00012345-5' }`).
+ * banco, depois um hífen e o dígito verificador (`{ branch: '1234-3', account: '00012345-5' }`).
  * Melhor esforço, não confere os dígitos: um campo que não dá para ler, ou os dois campos de
  * um banco não suportado, voltam como {@link strip} os devolve.
  */
