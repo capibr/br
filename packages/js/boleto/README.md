@@ -34,7 +34,7 @@ import {
     parse,
     strip,
     toBarcode,
-    toLinhaDigitavel,
+    toDigitableLine,
     validate,
 } from '@capibr/boleto';
 
@@ -47,17 +47,17 @@ strip('03399.02827 03356.661243 57800.201014 8 20460000027371');
 // '03399028270335666124357800201014820460000027371'
 toBarcode('03399.02827 03356.661243 57800.201014 8 20460000027371');
 // '03398204600000273719028203356661245780020101'
-toLinhaDigitavel('03398204600000273719028203356661245780020101');
+toDigitableLine('03398204600000273719028203356661245780020101');
 // '03399028270335666124357800201014820460000027371'
 generate(); // uma linha digitável de boleto bancário válida, sem máscara
-generate('arrecadacao', true); // uma linha digitável de arrecadação válida, com máscara
+generate('collection', true); // uma linha digitável de arrecadação válida, com máscara
 
 validate('03399.02828 03356.661243 57800.201014 8 20460000027371');
 // { valid: false, reason: 'bad_check_digit', normalized: '0339902828...', meta: null }
 
 parse('03399.02827 03356.661243 57800.201014 8 20460000027371');
 // {
-//   type: 'bancario', barcode: '0339820460...', linhaDigitavel: '0339902827...',
+//   type: 'bank', barcode: '0339820460...', digitableLine: '0339902827...',
 //   bankCode: '033', currencyCode: '9', dueFactor: 2046, dueDate: '2028-01-04',
 //   amountInCents: 27371, segment: null, segmentName: null, valueIdentifier: null,
 //   freeField: '9028203356661245780020101'
@@ -84,21 +84,21 @@ try {
 
 As listas comparam só os dígitos. A lista de permissão vence tudo, inclusive os dígitos
 verificadores, e um valor aceito por ela não traz `meta`. `parse()`, `toBarcode()` e
-`toLinhaDigitavel()` leem o número em si e não consultam as listas.
+`toDigitableLine()` leem o número em si e não consultam as listas.
 
 ## API
 
-| Função ou método                                 | Devolve              | O que faz                                                                               |
-| ------------------------------------------------ | -------------------- | --------------------------------------------------------------------------------------- |
-| `isValid(value)`                                 | `boolean`            | `true` quando é um boleto válido (código de barras ou linha digitável)                  |
-| `validate(value)`                                | `ValidationResult`   | `{ valid, reason, normalized, meta }`                                                   |
-| `format(value)`                                  | `string`             | Aplica a máscara da linha digitável (47 ou 48 dígitos); o resto volta só com os dígitos |
-| `strip(value)`                                   | `string`             | Tira tudo o que não é dígito                                                            |
-| `parse(value)`                                   | `BoletoInfo \| null` | Os dados do boleto, ou `null` quando ele não é válido                                   |
-| `toBarcode(value)`                               | `string \| null`     | O código de barras de 44 dígitos                                                        |
-| `toLinhaDigitavel(value)`                        | `string \| null`     | A linha digitável, só os dígitos                                                        |
-| `generate(type = 'bancario', formatted = false)` | `string`             | Uma linha digitável válida e aleatória, para dados de teste                             |
-| `new Boleto(value)`                              | `Boleto`             | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()`      |
+| Função ou método                             | Devolve              | O que faz                                                                               |
+| -------------------------------------------- | -------------------- | --------------------------------------------------------------------------------------- |
+| `isValid(value)`                             | `boolean`            | `true` quando é um boleto válido (código de barras ou linha digitável)                  |
+| `validate(value)`                            | `ValidationResult`   | `{ valid, reason, normalized, meta }`                                                   |
+| `format(value)`                              | `string`             | Aplica a máscara da linha digitável (47 ou 48 dígitos); o resto volta só com os dígitos |
+| `strip(value)`                               | `string`             | Tira tudo o que não é dígito                                                            |
+| `parse(value)`                               | `BoletoInfo \| null` | Os dados do boleto, ou `null` quando ele não é válido                                   |
+| `toBarcode(value)`                           | `string \| null`     | O código de barras de 44 dígitos                                                        |
+| `toDigitableLine(value)`                     | `string \| null`     | A linha digitável, só os dígitos                                                        |
+| `generate(type = 'bank', formatted = false)` | `string`             | Uma linha digitável válida e aleatória, para dados de teste                             |
+| `new Boleto(value)`                          | `Boleto`             | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()`      |
 
 As máscaras são `00000.00000 00000.000000 00000.000000 0 00000000000000` (bancário) e
 `00000000000-0 00000000000-0 00000000000-0 00000000000-0` (arrecadação). O código de barras não
@@ -114,13 +114,13 @@ Motivos de rejeição, na ordem em que são verificados (as listas vêm antes do
 | `invalid_format`  | Arrecadação com segmento `0` ou `8`, identificação do valor fora de `6` a `9`, linha de 48 dígitos que não começa com `8` ou linha de 47 que começa com `8` |
 | `bad_check_digit` | Um dígito verificador de campo ou o dígito verificador geral não bate                                                                                       |
 
-`meta.type` traz `bancario` ou `arrecadacao`. `parse()` devolve:
+`meta.type` traz `bank` ou `collection`. `parse()` devolve:
 
 | Campo             | Bancário                                  | Arrecadação                                                  |
 | ----------------- | ----------------------------------------- | ------------------------------------------------------------ |
-| `type`            | `'bancario'`                              | `'arrecadacao'`                                              |
+| `type`            | `'bank'`                                  | `'collection'`                                               |
 | `barcode`         | o código de barras de 44 dígitos          | o código de barras de 44 dígitos                             |
-| `linhaDigitavel`  | a linha de 47 dígitos                     | a linha de 48 dígitos                                        |
+| `digitableLine`   | a linha de 47 dígitos                     | a linha de 48 dígitos                                        |
 | `bankCode`        | o código do banco (posições 1 a 3)        | `null`                                                       |
 | `currencyCode`    | o código da moeda (posição 4)             | `null`                                                       |
 | `dueFactor`       | o fator de vencimento (posições 6 a 9)    | `null`                                                       |

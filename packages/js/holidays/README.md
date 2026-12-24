@@ -1,29 +1,30 @@
 <p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
 
-# @capibr/feriados
+# @capibr/holidays
 
 Feriados nacionais e estaduais do Brasil e pontos facultativos federais, para qualquer ano de 1950 a
 9999, em TypeScript e JavaScript. Funciona offline: as datas fixas vêm da lei de cada feriado e as
 móveis (Carnaval, Sexta-feira Santa, Corpus Christi) são contadas a partir da Páscoa. A mesma API
-existe em PHP ([`capibr/feriados`](https://github.com/capibr/br/tree/main/packages/php/feriados)),
-em Python ([`capibr-feriados`](https://github.com/capibr/br/tree/main/packages/python/feriados)) e
-em Java ([`capibr-feriados`](https://github.com/capibr/br/tree/main/packages/java/feriados)).
+existe em PHP ([`capibr/holidays`](https://github.com/capibr/br/tree/main/packages/php/holidays)),
+em Python ([`capibr-holidays`](https://github.com/capibr/br/tree/main/packages/python/holidays)) e
+em Java ([`capibr-holidays`](https://github.com/capibr/br/tree/main/packages/java/holidays)).
 
-**Documentação completa: [capibr.github.io/bibliotecas/feriados](https://capibr.github.io/bibliotecas/feriados)**
+**Documentação completa:
+[capibr.github.io/bibliotecas/holidays](https://capibr.github.io/bibliotecas/holidays)**
 
 ## Instalação
 
 ```sh
-npm install @capibr/feriados
+npm install @capibr/holidays
 ```
 
 Node.js 22 ou mais recente. Pacote ESM com tipos incluídos; em CommonJS,
-`require('@capibr/feriados')` funciona a partir do Node.js 22.12. Sem dependências.
+`require('@capibr/holidays')` funciona a partir do Node.js 22.12. Sem dependências.
 
 ## Uso
 
 ```ts
-import { easter, holidays, isHoliday, nextHoliday } from '@capibr/feriados';
+import { easter, holidays, isHoliday, nextHoliday } from '@capibr/holidays';
 
 isHoliday('2026-04-21'); // true (Tiradentes)
 isHoliday('2026-02-17'); // false: Carnaval é ponto facultativo

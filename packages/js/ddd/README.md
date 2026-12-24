@@ -82,7 +82,7 @@ Em `DddInfo`:
 
 A tabela foi lida em 23/12/2026. A Anatel republica o PGCN por despacho (o vigente é o
 Despacho Decisório nº 17/2025/PRRE/SPR); quando um código mudar, a tabela em
-`scripts/codigos-nacionais.json` é atualizada e `scripts/generate.mjs` gera de novo
+`scripts/national-codes.json` é atualizada e `scripts/generate.mjs` gera de novo
 `src/codes.ts`.
 
 ## Licença

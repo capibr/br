@@ -1,31 +1,33 @@
 <p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
 
-# @capibr/cartao
+# @capibr/payment-card
 
 Validação, formatação e geração de número de cartão de pagamento para TypeScript e JavaScript.
 Funciona offline: confere o tamanho (8 a 19 dígitos, como na ISO/IEC 7812) e o dígito verificador
 pelo algoritmo de Luhn, e tenta identificar a bandeira pelo BIN (Visa, Mastercard, American Express,
 Elo e Hipercard). Não diz se o cartão existe, está ativo ou tem limite. A mesma API existe em PHP
-([`capibr/cartao`](https://github.com/capibr/br/tree/main/packages/php/cartao)), em Python
-([`capibr-cartao`](https://github.com/capibr/br/tree/main/packages/python/cartao)) e em Java
-([`capibr-cartao`](https://github.com/capibr/br/tree/main/packages/java/cartao)).
+([`capibr/payment-card`](https://github.com/capibr/br/tree/main/packages/php/payment-card)), em
+Python
+([`capibr-payment-card`](https://github.com/capibr/br/tree/main/packages/python/payment-card)) e em
+Java ([`capibr-payment-card`](https://github.com/capibr/br/tree/main/packages/java/payment-card)).
 
-**Documentação completa: [capibr.github.io/bibliotecas/cartao](https://capibr.github.io/bibliotecas/cartao)**
+**Documentação completa:
+[capibr.github.io/bibliotecas/payment-card](https://capibr.github.io/bibliotecas/payment-card)**
 
 ## Instalação
 
 ```sh
-npm install @capibr/cartao
+npm install @capibr/payment-card
 ```
 
 Node.js 22 ou mais recente. Pacote ESM com tipos incluídos; em CommonJS,
-`require('@capibr/cartao')` funciona a partir do Node.js 22.12. Sem dependências além de
+`require('@capibr/payment-card')` funciona a partir do Node.js 22.12. Sem dependências além de
 [`@capibr/core`](../core).
 
 ## Uso
 
 ```ts
-import { format, generate, isValid, strip, validate } from '@capibr/cartao';
+import { format, generate, isValid, strip, validate } from '@capibr/payment-card';
 
 isValid('4111 1111 1111 1111'); // true
 isValid('4111 1111 1111 1112'); // false
@@ -45,12 +47,12 @@ validate('6362970000457013').meta?.brand; // 'elo'
 Com a classe você tem listas de permissão e de bloqueio e a versão que lança exceção:
 
 ```ts
-import { Cartao, ValidationException } from '@capibr/cartao';
+import { PaymentCard, ValidationException } from '@capibr/payment-card';
 
-new Cartao('4111111111111111').denyList(['4111 1111 1111 1111']).validate().reason; // 'denied'
+new PaymentCard('4111111111111111').denyList(['4111 1111 1111 1111']).validate().reason; // 'denied'
 
 try {
-    new Cartao('0000 0000 0000 0000').validateOrFail();
+    new PaymentCard('0000 0000 0000 0000').validateOrFail();
 } catch (e) {
     if (e instanceof ValidationException) {
         e.reason; // 'known_invalid'
@@ -70,7 +72,7 @@ verificador, e um valor aceito por ela não traz `meta`.
 | `format(value)`                               | `string`           | Agrupa os dígitos como no cartão; o que não tem de 12 a 19 dígitos volta sem espaços |
 | `strip(value)`                                | `string`           | Tira tudo o que não é dígito                                                         |
 | `generate(brand = 'visa', formatted = false)` | `string`           | Um número de teste da bandeira pedida                                                |
-| `new Cartao(value)`                           | `Cartao`           | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()`   |
+| `new PaymentCard(value)`                      | `PaymentCard`      | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()`   |
 
 O tipo `CardBrand` (`'visa' | 'mastercard' | 'amex' | 'elo' | 'hipercard'`) também é exportado.
 

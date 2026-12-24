@@ -1,61 +1,64 @@
 <p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
 
-# @capibr/extenso
+# @capibr/number-to-words
 
 Números, valores em reais e ordinais por extenso em português do Brasil, para TypeScript e
 JavaScript: cardinais até 999 quatrilhões, com as regras do "e", o feminino e o "de reais" dos
 milhões. A mesma API existe em PHP
-([`capibr/extenso`](https://github.com/capibr/br/tree/main/packages/php/extenso)), em Python
-([`capibr-extenso`](https://github.com/capibr/br/tree/main/packages/python/extenso)) e em Java
-([`capibr-extenso`](https://github.com/capibr/br/tree/main/packages/java/extenso)).
+([`capibr/number-to-words`](https://github.com/capibr/br/tree/main/packages/php/number-to-words)),
+em Python
+([`capibr-number-to-words`](https://github.com/capibr/br/tree/main/packages/python/number-to-words))
+e em Java
+([`capibr-number-to-words`](https://github.com/capibr/br/tree/main/packages/java/number-to-words)).
 
-**Documentação completa: [capibr.github.io/bibliotecas/extenso](https://capibr.github.io/bibliotecas/extenso)**
+**Documentação completa:
+[capibr.github.io/bibliotecas/number-to-words](https://capibr.github.io/bibliotecas/number-to-words)**
 
 ## Instalação
 
 ```sh
-npm install @capibr/extenso
+npm install @capibr/number-to-words
 ```
 
 Node.js 22 ou mais recente. Pacote ESM com tipos incluídos; em CommonJS,
-`require('@capibr/extenso')` funciona a partir do Node.js 22.12. Sem dependências.
+`require('@capibr/number-to-words')` funciona a partir do Node.js 22.12. Sem dependências.
 
 ## Uso
 
 ```ts
-import { moeda, numero, ordinal } from '@capibr/extenso';
+import { cardinal, currency, ordinal } from '@capibr/number-to-words';
 
-numero(1200); // 'mil e duzentos'
-numero(1409); // 'mil quatrocentos e nove'
-numero(2_000_000); // 'dois milhões'
-numero(200_000, { feminino: true }); // 'duzentas mil'
-numero(14, { quatorze: true }); // 'quatorze'
-numero(-5); // 'menos cinco'
-numero('999999999999999999'); // 'novecentos e noventa e nove quatrilhões ...'
+cardinal(1200); // 'mil e duzentos'
+cardinal(1409); // 'mil quatrocentos e nove'
+cardinal(2_000_000); // 'dois milhões'
+cardinal(200_000, { feminine: true }); // 'duzentas mil'
+cardinal(14, { alternateFourteen: true }); // 'quatorze'
+cardinal(-5); // 'menos cinco'
+cardinal('999999999999999999'); // 'novecentos e noventa e nove quatrilhões ...'
 
-moeda(150); // 'um real e cinquenta centavos' (um número é um valor em centavos)
-moeda('1000000'); // 'um milhão de reais' (um texto é um valor em reais)
-moeda('1458,46'); // 'mil quatrocentos e cinquenta e oito reais e quarenta e seis centavos'
+currency(150); // 'um real e cinquenta centavos' (um número é um valor em centavos)
+currency('1000000'); // 'um milhão de reais' (um texto é um valor em reais)
+currency('1458,46'); // 'mil quatrocentos e cinquenta e oito reais e quarenta e seis centavos'
 
 ordinal(21); // 'vigésimo primeiro'
-ordinal(21, { feminino: true }); // 'vigésima primeira'
+ordinal(21, { feminine: true }); // 'vigésima primeira'
 ```
 
 ## API
 
-| Função                    | Devolve  | O que faz                                                      |
-| ------------------------- | -------- | -------------------------------------------------------------- |
-| `numero(value, options)`  | `string` | Um inteiro por extenso, de zero a 999 quatrilhões (18 dígitos) |
-| `moeda(value, options)`   | `string` | Um valor em reais por extenso                                  |
-| `ordinal(value, options)` | `string` | Um ordinal por extenso, de 1 a 1.999                           |
+| Função                     | Devolve  | O que faz                                                      |
+| -------------------------- | -------- | -------------------------------------------------------------- |
+| `cardinal(value, options)` | `string` | Um inteiro por extenso, de zero a 999 quatrilhões (18 dígitos) |
+| `currency(value, options)` | `string` | Um valor em reais por extenso                                  |
+| `ordinal(value, options)`  | `string` | Um ordinal por extenso, de 1 a 1.999                           |
 
 `value` aceita `number` (inteiro seguro), `bigint` ou um texto só com dígitos ASCII e um sinal de
-menos opcional (`'-0012'`). Em `moeda()`, um `number` ou `bigint` é um valor inteiro em
-**centavos**, para fugir dos erros de ponto flutuante (`moeda(150)` é R$ 1,50); um texto é um valor
-em **reais** com até duas casas decimais depois de ponto ou vírgula (`'1.50'`, `'1,5'`), sem
-separador de milhar. As opções são `feminino` (em `numero()` e `ordinal()`) e `quatorze` (em
-`numero()` e `moeda()`). Valor fora do formato ou do intervalo lança `RangeError`; tipo errado
-lança `TypeError`.
+menos opcional (`'-0012'`). Em `currency()`, um `number` ou `bigint` é um valor inteiro em
+**centavos**, para fugir dos erros de ponto flutuante (`currency(150)` é R$ 1,50); um texto é um
+valor em **reais** com até duas casas decimais depois de ponto ou vírgula (`'1.50'`, `'1,5'`), sem
+separador de milhar. As opções são `feminine` (em `cardinal()` e `ordinal()`) e `alternateFourteen`
+(em `cardinal()` e `currency()`). Valor fora do formato ou do intervalo lança `RangeError`; tipo
+errado lança `TypeError`.
 
 ## Regras
 
@@ -66,10 +69,10 @@ lança `TypeError`.
 - **Mil** sem "um": `mil`, `mil e um`. Milhão, bilhão, trilhão e quatrilhão são substantivos:
   `um milhão`, `dois milhões`, e na moeda `um milhão de reais` quando o valor fecha em milhões
   (mas `um milhão e quinhentos mil reais`).
-- **Feminino** (`feminino`): `uma`, `duas` e as centenas (`duzentas`) nas unidades e no milhar,
+- **Feminino** (`feminine`): `uma`, `duas` e as centenas (`duzentas`) nas unidades e no milhar,
   porque mil concorda com o substantivo (`duzentas mil pessoas`); milhão e os maiores são
   masculinos (`dois milhões de pessoas`).
-- **14**: `catorze` por padrão; com `quatorze`, `quatorze`. As duas formas estão corretas.
+- **14**: `catorze` por padrão; com `alternateFourteen`, `quatorze`. As duas formas estão corretas.
 - **Moeda**: `um real`, `dois reais`, `um centavo`, `um real e cinquenta centavos`; zero é
   `zero reais`.
 - **Ordinais** de 1 a 1.999, sem hífen: `décimo primeiro`, `tricentésimo vigésimo quarto`,

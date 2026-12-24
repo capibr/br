@@ -40,7 +40,7 @@ validate('84.773.274/0001-04');
 // { valid: false, reason: 'bad_check_digit', normalized: '84773274000104', meta: null }
 
 validate('12.ABC.345/01DE-35').meta;
-// { ..., isMatriz: false, isAlphanumeric: true, ... }
+// { ..., isHeadOffice: false, isAlphanumeric: true, ... }
 ```
 
 Com a classe você tem listas de permissão e de bloqueio e a versão que lança exceção:
@@ -94,7 +94,7 @@ para que todas as linguagens deem o mesmo motivo quando a entrada tem acentos: `
 
 | Campo            | O que diz                                                          |
 | ---------------- | ------------------------------------------------------------------ |
-| `isMatriz`       | `true` quando a ordem (posições 9 a 12) é `0001`, isto é, a matriz |
+| `isHeadOffice`   | `true` quando a ordem (posições 9 a 12) é `0001`, isto é, a matriz |
 | `isAlphanumeric` | `true` quando o CNPJ tem alguma letra                              |
 
 `generate()` serve para dados de teste: os números passam na validação, mas são aleatórios
