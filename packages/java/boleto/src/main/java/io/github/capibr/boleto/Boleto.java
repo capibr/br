@@ -15,10 +15,11 @@ import java.util.regex.Pattern;
  * Valida, converte e decodifica boletos brasileiros.
  *
  * <p>Bancário (cobrança bancária, Carta-Circular 2.926 do Banco Central): código de barras de 44
- * dígitos ou linha digitável de 47 dígitos, com três dígitos verificadores de campo de módulo 10 e
- * um dígito verificador geral de módulo 11. Arrecadação (layout de arrecadação da FEBRABAN): código
- * de barras de 44 dígitos começando com 8 ou linha digitável de 48 dígitos, com dígitos
- * verificadores de módulo 10 ou 11 escolhidos pelo identificador de valor.
+ * dígitos ou linha digitável de 47 dígitos, com o código da moeda 9 (real) ou 0 (outra moeda) na
+ * posição 4, três dígitos verificadores de campo de módulo 10 e um dígito verificador geral de
+ * módulo 11. Arrecadação (layout de arrecadação da FEBRABAN): código de barras de 44 dígitos
+ * começando com 8 ou linha digitável de 48 dígitos, com dígitos verificadores de módulo 10 ou 11
+ * escolhidos pelo identificador de valor.
  */
 public final class Boleto extends AbstractValidatableDocument {
     /** Códigos de segmento da arrecadação na FEBRABAN (posição 2) e os seus nomes. */
@@ -44,6 +45,12 @@ public final class Boleto extends AbstractValidatableDocument {
      * marca a arrecadação.
      */
     private static final String BANK_FIRST_DIGITS = "012345679";
+
+    /**
+     * Os códigos de moeda (posição 4) do bancário na FEBRABAN: 9 é o real e 0 é outra moeda (com o
+     * valor em outra moeda, ou sem valor). Os demais dígitos não são definidos.
+     */
+    private static final String BANK_CURRENCIES = "90";
 
     /** Dia 1000 do ciclo do fator de vencimento que começou em 2025-02-22. */
     private static final LocalDate FACTOR_BASE = LocalDate.of(2025, 2, 22);
@@ -316,6 +323,9 @@ public final class Boleto extends AbstractValidatableDocument {
                     }
                 }
             }
+        } else if (BANK_CURRENCIES.indexOf(value.charAt(3)) < 0) {
+            // A posição 4 do código de barras (e da linha digitável) é o código da moeda.
+            return Optional.of(ReasonCode.INVALID_FORMAT);
         } else if (length == 47) {
             if (fieldFails(value, 0, 9) || fieldFails(value, 10, 20) || fieldFails(value, 21, 31)) {
                 return Optional.of(ReasonCode.BAD_CHECK_DIGIT);

@@ -18,7 +18,8 @@ import java.util.Map;
  * @param barcode o código de barras de 44 dígitos
  * @param digitableLine a linha digitável, só dígitos: 47 dígitos (bancário) ou 48 (arrecadação)
  * @param bankCode bancário: o código do banco de 3 dígitos (posições 1 a 3 do código de barras)
- * @param currencyCode bancário: o código da moeda (posição 4; 9 é o real)
+ * @param currencyCode bancário: o código da moeda (posição 4): {@code "9"} é o real e {@code "0"},
+ *     outra moeda; nenhum outro é válido
  * @param dueFactor bancário: o fator de vencimento (posições 6 a 9)
  * @param dueDate bancário: o vencimento do fator no ciclo que começou em 2025-02-22; {@code null}
  *     quando o fator é menor que 1000 (0000 indica sem vencimento)

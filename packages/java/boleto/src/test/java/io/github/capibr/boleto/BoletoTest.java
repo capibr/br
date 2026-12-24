@@ -54,6 +54,22 @@ class BoletoTest {
     }
 
     @Test
+    void acceptsOnlyTheCurrencyCodes9And0InABankBoleto() {
+        String other = "34101150000000123451090000000000000000000001";
+        assertTrue(Boleto.isValid(other));
+        assertEquals("0", Boleto.parse(other).orElseThrow().currencyCode());
+        assertTrue(Boleto.isValid("34101090070000000000000000000018115000000012345"));
+        // Mesmos campos com as moedas 1, 5 e 3: os dígitos verificadores conferem, a moeda não.
+        assertEquals(
+                ReasonCode.INVALID_FORMAT, reason("23719204600000273719028203356661245780020101"));
+        assertEquals(
+                ReasonCode.INVALID_FORMAT, reason("23756204600000273719028203356661245780020101"));
+        assertEquals(
+                ReasonCode.INVALID_FORMAT,
+                reason("23739028200335666124357800201014220460000027371"));
+    }
+
+    @Test
     void reportsTheFamilyInMeta() {
         assertEquals(
                 new ValidationResult(
