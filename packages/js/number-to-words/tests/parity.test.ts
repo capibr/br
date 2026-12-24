@@ -39,14 +39,15 @@ const here = dirname(fileURLToPath(import.meta.url));
 const spec = JSON.parse(readFileSync(findSpec(here, 'number-to-words.json'), 'utf-8')) as SpecFile;
 
 function run(c: SpecCase): string {
-    const { value, feminine, alternateFourteen } = c.args;
+    // As opções do spec têm os nomes das da API.
+    const { value } = c.args;
     switch (c.function) {
         case 'cardinal':
-            return cardinal(value, { feminine, alternateFourteen });
+            return cardinal(value, c.args);
         case 'currency':
-            return currency(value, { alternateFourteen });
+            return currency(value, c.args);
         case 'ordinal':
-            return ordinal(value, { feminine });
+            return ordinal(value, c.args);
     }
 }
 
