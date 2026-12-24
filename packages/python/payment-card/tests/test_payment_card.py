@@ -5,12 +5,18 @@ from typing import Any, cast
 import pytest
 
 from capibr import payment_card
-from capibr.payment_card import Cartao, DocumentMeta, ReasonCode, ValidationError, ValidationResult
+from capibr.payment_card import (
+    DocumentMeta,
+    PaymentCard,
+    ReasonCode,
+    ValidationError,
+    ValidationResult,
+)
 from capibr.payment_card._payment_card import BRAND_RULES, DOUBLED, GENERATE_BRANDS
 
 
 def reason(value: str) -> ReasonCode | None:
-    return Cartao(value).validate().reason
+    return PaymentCard(value).validate().reason
 
 
 def luhn(body: str) -> str:
@@ -23,17 +29,17 @@ def luhn(body: str) -> str:
 
 
 def brand(value: str) -> str | None:
-    meta = Cartao(value).validate().meta
+    meta = PaymentCard(value).validate().meta
     assert meta is not None, value
     return meta.brand
 
 
 def test_accepts_numbers_that_pass_luhn() -> None:
-    assert Cartao("4111 1111 1111 1111").validate() == ValidationResult(
+    assert PaymentCard("4111 1111 1111 1111").validate() == ValidationResult(
         True, None, "4111111111111111", DocumentMeta(brand="visa")
     )
     for value in ("79927398713", "12345674", "4111111111111111110", "30569309025904"):
-        assert Cartao(value).is_valid()
+        assert PaymentCard(value).is_valid()
 
 
 def test_rejects_numbers_that_fail_luhn() -> None:
@@ -196,43 +202,43 @@ def test_generate_brands() -> None:
 
 
 def test_format_groups_the_digits_as_printed() -> None:
-    assert Cartao("378282246310005").format() == "3782 822463 10005"
-    assert Cartao("30569309025904").format() == "3056 930902 5904"
-    assert Cartao("36000000000008").format() == "3600 000000 0008"
-    assert Cartao("38000000000006").format() == "3800 000000 0006"
-    assert Cartao("4111111111111111").format() == "4111 1111 1111 1111"
-    assert Cartao("123456789012").format() == "1234 5678 9012"
-    assert Cartao("4111111111111111110").format() == "4111 1111 1111 1111 110"
-    assert Cartao("35000000000000").format() == "3500 0000 0000 00"
-    assert Cartao("340000000000000").format() == "3400 000000 00000"
-    assert Cartao("3400000000000000").format() == "3400 0000 0000 0000"
+    assert PaymentCard("378282246310005").format() == "3782 822463 10005"
+    assert PaymentCard("30569309025904").format() == "3056 930902 5904"
+    assert PaymentCard("36000000000008").format() == "3600 000000 0008"
+    assert PaymentCard("38000000000006").format() == "3800 000000 0006"
+    assert PaymentCard("4111111111111111").format() == "4111 1111 1111 1111"
+    assert PaymentCard("123456789012").format() == "1234 5678 9012"
+    assert PaymentCard("4111111111111111110").format() == "4111 1111 1111 1111 110"
+    assert PaymentCard("35000000000000").format() == "3500 0000 0000 00"
+    assert PaymentCard("340000000000000").format() == "3400 000000 00000"
+    assert PaymentCard("3400000000000000").format() == "3400 0000 0000 0000"
 
 
 def test_format_is_best_effort() -> None:
     for value in ("12345678901", "12345678901234567890", "", "79927398713"):
-        assert Cartao(value).format() == value
+        assert PaymentCard(value).format() == value
 
 
 def test_lists_override_the_check_and_ignore_the_mask() -> None:
-    assert Cartao("4111111111111112").allow_list(["4111 1111 1111 1112"]).validate() == (
+    assert PaymentCard("4111111111111112").allow_list(["4111 1111 1111 1112"]).validate() == (
         ValidationResult(True, None, "4111111111111112", None)
     )
-    assert Cartao("4111111111111111").deny_list(["4111-1111-1111-1111"]).validate().reason is (
+    assert PaymentCard("4111111111111111").deny_list(["4111-1111-1111-1111"]).validate().reason is (
         ReasonCode.DENIED
     )
 
 
 def test_validate_or_fail() -> None:
-    assert Cartao("4111111111111111").validate_or_fail() is None  # type: ignore[func-returns-value]
+    assert PaymentCard("4111111111111111").validate_or_fail() is None  # type: ignore[func-returns-value]
     with pytest.raises(ValidationError) as caught:
-        Cartao("4111 1111 1111 1112").validate_or_fail()
+        PaymentCard("4111 1111 1111 1112").validate_or_fail()
     assert caught.value.document == "payment-card"
     assert caught.value.reason is ReasonCode.BAD_CHECK_DIGIT
     assert caught.value.normalized == "4111111111111112"
 
 
 def test_raw_and_strip() -> None:
-    doc = Cartao(" 4111-1111-1111-1111 ")
+    doc = PaymentCard(" 4111-1111-1111-1111 ")
     assert doc.raw() == " 4111-1111-1111-1111 "
     assert doc.strip() == "4111111111111111"
 
@@ -255,7 +261,7 @@ def test_exports() -> None:
     assert sorted(payment_card.__all__) == sorted(
         [
             "CardBrand",
-            "Cartao",
+            "PaymentCard",
             "DocumentMeta",
             "ReasonCode",
             "ValidationError",

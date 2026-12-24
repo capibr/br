@@ -8,7 +8,7 @@ from typing import Any, cast, get_args
 import pytest
 
 from capibr.core import use_source
-from capibr.payment_card import CardBrand, Cartao, generate, validate
+from capibr.payment_card import CardBrand, PaymentCard, generate, validate
 from capibr.payment_card._payment_card import GENERATE_BRANDS
 
 
@@ -49,7 +49,7 @@ def test_generates_valid_numbers_detected_as_the_brand(brand: CardBrand) -> None
 
 def test_visa_is_the_default() -> None:
     calls = draw([0] + [1] * 13)
-    assert Cartao.generate() == "4711111111111115"
+    assert PaymentCard.generate() == "4711111111111115"
     assert calls == [(0, 2)] + [(0, 9)] * 13
 
 
@@ -82,7 +82,7 @@ def test_rejects_an_unknown_brand() -> None:
             generate(cast(Any, brand))
     for value in (None, ["visa"], 1):
         with pytest.raises(ValueError, match=r"^Unknown card brand: "):
-            Cartao.generate(cast(Any, value))
+            PaymentCard.generate(cast(Any, value))
 
 
 def test_a_seeded_source_repeats_the_same_numbers() -> None:

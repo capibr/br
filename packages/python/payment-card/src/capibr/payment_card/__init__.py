@@ -10,38 +10,38 @@ from capibr.core import (
     ValidationException,
     ValidationResult,
 )
-from capibr.payment_card._payment_card import CardBrand, Cartao
+from capibr.payment_card._payment_card import CardBrand, PaymentCard
 
 
 def is_valid(value: str) -> bool:
     """Verdadeiro quando ``value`` tem de 8 a 19 dígitos e passa no Luhn, com separadores ou sem."""
-    return Cartao(value).is_valid()
+    return PaymentCard(value).is_valid()
 
 
 def validate(value: str) -> ValidationResult:
     """Valida ``value`` e devolve o resultado detalhado, com a bandeira em ``meta.brand``."""
-    return Cartao(value).validate()
+    return PaymentCard(value).validate()
 
 
 def format(value: str) -> str:  # noqa: A001 (o nome usado em toda linguagem da Capibr)
     """Agrupa os dígitos como impressos no cartão (fora de 12 a 19 dígitos, volta sem máscara)."""
-    return Cartao(value).format()
+    return PaymentCard(value).format()
 
 
 def strip(value: str) -> str:
     """Remove todo caractere que não é dígito."""
-    return Cartao(value).strip()
+    return PaymentCard(value).strip()
 
 
 def generate(brand: CardBrand = "visa", *, formatted: bool = False) -> str:
     """Gera um cartão de teste de ``brand`` (Visa por padrão), agrupado se ``formatted``."""
-    return Cartao.generate(brand, formatted=formatted)
+    return PaymentCard.generate(brand, formatted=formatted)
 
 
 __all__ = [
     "CardBrand",
-    "Cartao",
     "DocumentMeta",
+    "PaymentCard",
     "ReasonCode",
     "ValidationError",
     "ValidationException",
