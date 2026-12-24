@@ -71,6 +71,7 @@ jobs:
             phone_released: ${{ steps.release.outputs['packages/js/phone--release_created'] }}
             rg_released: ${{ steps.release.outputs['packages/js/rg--release_created'] }}
             bank_account_released: ${{ steps.release.outputs['packages/js/bank-account--release_created'] }}
+            ibge_released: ${{ steps.release.outputs['packages/js/ibge--release_created'] }}
             fake_data_released: ${{ steps.release.outputs['packages/js/fake-data--release_created'] }}
             faker_released: ${{ steps.release.outputs['packages/js/faker--release_created'] }}
             cli_released: ${{ steps.release.outputs['packages/js/cli--release_created'] }}
@@ -98,6 +99,7 @@ jobs:
             py_phone_released: ${{ steps.release.outputs['packages/python/phone--release_created'] }}
             py_rg_released: ${{ steps.release.outputs['packages/python/rg--release_created'] }}
             py_bank_account_released: ${{ steps.release.outputs['packages/python/bank-account--release_created'] }}
+            py_ibge_released: ${{ steps.release.outputs['packages/python/ibge--release_created'] }}
             py_fake_data_released: ${{ steps.release.outputs['packages/python/fake-data--release_created'] }}
             java_core_released: ${{ steps.release.outputs['packages/java/core--release_created'] }}
             java_cpf_released: ${{ steps.release.outputs['packages/java/cpf--release_created'] }}
@@ -123,6 +125,7 @@ jobs:
             java_phone_released: ${{ steps.release.outputs['packages/java/phone--release_created'] }}
             java_rg_released: ${{ steps.release.outputs['packages/java/rg--release_created'] }}
             java_bank_account_released: ${{ steps.release.outputs['packages/java/bank-account--release_created'] }}
+            java_ibge_released: ${{ steps.release.outputs['packages/java/ibge--release_created'] }}
             java_fake_data_released: ${{ steps.release.outputs['packages/java/fake-data--release_created'] }}
 
         steps:
@@ -163,6 +166,7 @@ jobs:
             needs.release-please.outputs.phone_released == 'true' ||
             needs.release-please.outputs.rg_released == 'true' ||
             needs.release-please.outputs.bank_account_released == 'true' ||
+            needs.release-please.outputs.ibge_released == 'true' ||
             needs.release-please.outputs.fake_data_released == 'true' ||
             needs.release-please.outputs.faker_released == 'true' ||
             needs.release-please.outputs.cli_released == 'true'
@@ -326,6 +330,11 @@ jobs:
               working-directory: packages/js/bank-account
               run: npm publish --access public
 
+            - name: Publish @capibr/ibge
+              if: needs.release-please.outputs.ibge_released == 'true'
+              working-directory: packages/js/ibge
+              run: npm publish --access public
+
             - name: Publish @capibr/fake-data
               if: needs.release-please.outputs.fake_data_released == 'true'
               working-directory: packages/js/fake-data
@@ -373,6 +382,7 @@ jobs:
             needs.release-please.outputs.py_phone_released == 'true' ||
             needs.release-please.outputs.py_rg_released == 'true' ||
             needs.release-please.outputs.py_bank_account_released == 'true' ||
+            needs.release-please.outputs.py_ibge_released == 'true' ||
             needs.release-please.outputs.py_fake_data_released == 'true')
         runs-on: ubuntu-latest
         environment: pypi
@@ -491,6 +501,10 @@ jobs:
               if: needs.release-please.outputs.py_bank_account_released == 'true'
               run: python -m build --outdir dist packages/python/bank-account
 
+            - name: Build capibr-ibge
+              if: needs.release-please.outputs.py_ibge_released == 'true'
+              run: python -m build --outdir dist packages/python/ibge
+
             - name: Build capibr-fake-data
               if: needs.release-please.outputs.py_fake_data_released == 'true'
               run: python -m build --outdir dist packages/python/fake-data
@@ -532,6 +546,7 @@ jobs:
             needs.release-please.outputs.java_phone_released == 'true' ||
             needs.release-please.outputs.java_rg_released == 'true' ||
             needs.release-please.outputs.java_bank_account_released == 'true' ||
+            needs.release-please.outputs.java_ibge_released == 'true' ||
             needs.release-please.outputs.java_fake_data_released == 'true')
         runs-on: ubuntu-latest
         environment: maven-central
@@ -589,6 +604,7 @@ jobs:
                   PHONE: ${{ needs.release-please.outputs.java_phone_released }}
                   RG: ${{ needs.release-please.outputs.java_rg_released }}
                   BANK_ACCOUNT: ${{ needs.release-please.outputs.java_bank_account_released }}
+                  IBGE: ${{ needs.release-please.outputs.java_ibge_released }}
                   FAKE_DATA: ${{ needs.release-please.outputs.java_fake_data_released }}
                   MAVEN_CENTRAL_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
                   MAVEN_CENTRAL_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
@@ -619,5 +635,6 @@ jobs:
                   if [ "$PHONE" = true ]; then modules+=(phone); fi
                   if [ "$RG" = true ]; then modules+=(rg); fi
                   if [ "$BANK_ACCOUNT" = true ]; then modules+=(bank-account); fi
+                  if [ "$IBGE" = true ]; then modules+=(ibge); fi
                   if [ "$FAKE_DATA" = true ]; then modules+=(fake-data); fi
                   mvn -B -Prelease -pl "$(IFS=,; echo "${modules[*]}")" deploy
