@@ -30,7 +30,9 @@ Só a versão mais recente de cada pacote recebe correções de segurança.
 | `@capibr/phone` (JS/TS)                           | 0.x    |   Sim   |
 | `@capibr/rg` (JS/TS)                              | 0.x    |   Sim   |
 | `@capibr/bank-account` (JS/TS)                    | 0.x    |   Sim   |
+| `@capibr/banks` (JS/TS)                           | 0.x    |   Sim   |
 | `@capibr/ibge` (JS/TS)                            | 0.x    |   Sim   |
+| `@capibr/ncm` (JS/TS)                             | 0.x    |   Sim   |
 | `@capibr/cfop` (JS/TS)                            | 0.x    |   Sim   |
 | `@capibr/fake-data` (JS/TS)                       | 0.x    |   Sim   |
 | `@capibr/faker` (JS/TS)                           | 0.x    |   Sim   |
@@ -59,7 +61,9 @@ Só a versão mais recente de cada pacote recebe correções de segurança.
 | `capibr/phone` (PHP)                              | 0.x    |   Sim   |
 | `capibr/rg` (PHP)                                 | 0.x    |   Sim   |
 | `capibr/bank-account` (PHP)                       | 0.x    |   Sim   |
+| `capibr/banks` (PHP)                              | 0.x    |   Sim   |
 | `capibr/ibge` (PHP)                               | 0.x    |   Sim   |
+| `capibr/ncm` (PHP)                                | 0.x    |   Sim   |
 | `capibr/cfop` (PHP)                               | 0.x    |   Sim   |
 | `capibr/fake-data` (PHP)                          | 0.x    |   Sim   |
 | `capibr/faker-provider` (PHP)                     | 0.x    |   Sim   |
@@ -87,7 +91,9 @@ Só a versão mais recente de cada pacote recebe correções de segurança.
 | `capibr-phone` (Python)                           | 0.x    |   Sim   |
 | `capibr-rg` (Python)                              | 0.x    |   Sim   |
 | `capibr-bank-account` (Python)                    | 0.x    |   Sim   |
+| `capibr-banks` (Python)                           | 0.x    |   Sim   |
 | `capibr-ibge` (Python)                            | 0.x    |   Sim   |
+| `capibr-ncm` (Python)                             | 0.x    |   Sim   |
 | `capibr-cfop` (Python)                            | 0.x    |   Sim   |
 | `capibr-fake-data` (Python)                       | 0.x    |   Sim   |
 | `io.github.capibr:capibr-core` (Java)             | 0.x    |   Sim   |
@@ -114,7 +120,9 @@ Só a versão mais recente de cada pacote recebe correções de segurança.
 | `io.github.capibr:capibr-phone` (Java)            | 0.x    |   Sim   |
 | `io.github.capibr:capibr-rg` (Java)               | 0.x    |   Sim   |
 | `io.github.capibr:capibr-bank-account` (Java)     | 0.x    |   Sim   |
+| `io.github.capibr:capibr-banks` (Java)            | 0.x    |   Sim   |
 | `io.github.capibr:capibr-ibge` (Java)             | 0.x    |   Sim   |
+| `io.github.capibr:capibr-ncm` (Java)              | 0.x    |   Sim   |
 | `io.github.capibr:capibr-cfop` (Java)             | 0.x    |   Sim   |
 | `io.github.capibr:capibr-fake-data` (Java)        | 0.x    |   Sim   |
 

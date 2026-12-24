@@ -63,6 +63,7 @@ npm run build          # compila na ordem do package.json, a começar pelo core
 (cd packages/php/bank-account && composer install)
 (cd packages/php/banks && composer install)
 (cd packages/php/ibge && composer install)
+(cd packages/php/ncm && composer install)
 (cd packages/php/cfop && composer install)
 (cd packages/php/fake-data && composer install)
 (cd packages/php/faker-provider && composer install)
@@ -116,6 +117,7 @@ packages/
   js/bank-account         @capibr/bank-account      agência e conta com dígito verificador em TypeScript
   js/banks                @capibr/banks             participantes do STR (bancos) em TypeScript
   js/ibge                 @capibr/ibge              estados e municípios do IBGE em TypeScript
+  js/ncm                  @capibr/ncm               Nomenclatura Comum do Mercosul (NCM) em TypeScript
   js/cfop                 @capibr/cfop              Tabela de CFOP da NF-e em TypeScript
   js/fake-data            @capibr/fake-data         dados de teste coerentes e repetíveis em TypeScript
   js/faker                @capibr/faker             plugin do Faker (@faker-js/faker) em TypeScript
@@ -146,6 +148,7 @@ packages/
   php/bank-account        capibr/bank-account       agência e conta com dígito verificador em PHP
   php/banks               capibr/banks              participantes do STR (bancos) em PHP
   php/ibge                capibr/ibge               estados e municípios do IBGE em PHP
+  php/ncm                 capibr/ncm                Nomenclatura Comum do Mercosul (NCM) em PHP
   php/cfop                capibr/cfop               Tabela de CFOP da NF-e em PHP
   php/fake-data           capibr/fake-data          dados de teste coerentes e repetíveis em PHP
   php/faker-provider      capibr/faker-provider     provider do Faker (fakerphp/faker) em PHP
@@ -175,6 +178,7 @@ packages/
   python/bank-account     capibr-bank-account       agência e conta com dígito verificador em Python (capibr.bank_account)
   python/banks            capibr-banks              participantes do STR (bancos) em Python (capibr.banks)
   python/ibge             capibr-ibge               estados e municípios do IBGE em Python (capibr.ibge)
+  python/ncm              capibr-ncm                Nomenclatura Comum do Mercosul (NCM) em Python (capibr.ncm)
   python/cfop             capibr-cfop               Tabela de CFOP da NF-e em Python (capibr.cfop)
   python/fake-data        capibr-fake-data          dados de teste coerentes e repetíveis em Python (capibr.fake_data)
   python/scripts          mutation.sh               o gate de mutação dos pacotes Python
@@ -205,6 +209,7 @@ packages/
   java/bank-account       capibr-bank-account       agência e conta com dígito verificador em Java (io.github.capibr.bankaccount)
   java/banks              capibr-banks              participantes do STR (bancos) em Java (io.github.capibr.banks)
   java/ibge               capibr-ibge               estados e municípios do IBGE em Java (io.github.capibr.ibge)
+  java/ncm                capibr-ncm                Nomenclatura Comum do Mercosul (NCM) em Java (io.github.capibr.ncm)
   java/cfop               capibr-cfop               Tabela de CFOP da NF-e em Java (io.github.capibr.cfop)
   java/fake-data          capibr-fake-data          dados de teste coerentes e repetíveis em Java (io.github.capibr.fakedata)
   java/scripts            GenerateTables.java       gera as tabelas Java de holidays, ddd e phone
@@ -234,12 +239,20 @@ spec/
   bank-account.json                                 casos de agência e conta
   banks.json                                        casos de busca por código e por ISPB
   ibge.json                                         casos de UFs e municípios do IBGE
+  ncm.json                                          casos da NCM (consulta, capítulo, busca e vigência)
   cfop.json                                         casos do CFOP (consulta, vigência e busca)
   fake-data.json                                    listas, sequência da semente e saídas esperadas
   faker.json                                        métodos das integrações com o Faker e chamadas a conferir
   schema/                                           formato dos arquivos da spec (document.schema.json e
                                                     um <pacote>.schema.json para os pacotes acima que
                                                     respondem mais do que validate()) e a lista de motivos
+scripts/
+  ci-select.js                                      escolhe os jobs do CI de cada mudança (testes em
+                                                    ci-select.test.js)
+  data/                                             geradores das tabelas embutidas a partir dos arquivos
+                                                    oficiais: banks.mjs (com banks/ParticipantesSTR.csv),
+                                                    ibge/generate.py (com o relatório da DTB 2025),
+                                                    ncm.mjs e cfop.py (que recebem o arquivo oficial)
 ```
 
 ## Antes de abrir o pull request
@@ -316,21 +329,23 @@ e o Infection.
    (`boleto`, `cep`, `chave-nfe`, `cnh`, `cnpj`, `cns`, `bank-account`, `cpf`, `ie`, `pis`, `pix`,
    `license-plate`, `renavam`, `phone` e `titulo-eleitor`), e o próprio Faker não é dependência dele
    (no npm, `@faker-js/faker` vai em `peerDependencies`; no Composer, `fakerphp/faker` vai em
-   `require-dev` e `suggest`); o `business-days` depende só do `holidays`, e o `holidays`, o
-   `number-to-words` e o `cfop` não dependem de nenhum pacote. A `cli` (só em JavaScript) é a
-   linha de comando sobre os outros pacotes e depende de todos os pacotes JavaScript menos o
-   `faker` e o `cfop` (o `fake-data` incluído), então vem por último na lista `workspaces` e na
-   publicação.
+   `require-dev` e `suggest`); o `business-days` depende só do `holidays`, o `ibge` só do `core`
+   (pela regra da UF), e o `holidays`, o `number-to-words`, o `banks`, o `ncm` e o `cfop` não
+   dependem de nenhum pacote. A `cli` (só em JavaScript) é a linha de comando sobre os outros
+   pacotes e depende de todos os pacotes JavaScript menos o `faker`, o `banks`, o `ibge`, o `ncm` e
+   o `cfop` (o `fake-data` incluído), então vem por último na lista `workspaces` e na publicação.
    Ferramentas ficam em `devDependencies` e `require-dev`. Em Python, o pacote depende de
    `capibr-core>=0.1.0,<0.2` (mais os mesmos irmãos de cima, como o `capibr-pix` de `capibr-cpf` e
-   `capibr-cnpj`) e as ferramentas ficam em `[dependency-groups]` no `pyproject.toml`.
+   `capibr-cnpj`; os que não dependem de nenhum pacote, como o `capibr-cfop`, não dependem nem dele)
+   e as ferramentas ficam em `[dependency-groups]` no `pyproject.toml`.
 9. **Python**: `mypy --strict`, ruff (lint e formatação, aspas duplas como manda a convenção do
    Python) e nomes em snake_case (`is_valid`, `allow_list`, `ReasonCode.BAD_CHECK_DIGIT`), com as
    opções booleanas só por nome (`generate(formatted=True)`).
 10. **Java**: Java 17 como mínimo, testado no 17, no 21 e no 25; Error Prone com todo aviso como
     erro e google-java-format no estilo AOSP (4 espaços, 100 colunas), os dois no JDK 21 ou mais
     recente. Coordenadas `io.github.capibr:capibr-<doc>`, pacote e módulo `io.github.capibr.<doc>`
-    e dependência só do `capibr-core` (faixa `[0.1.0,0.2)`), mais os irmãos da regra 8. Os nomes
+    e dependência só do `capibr-core` (faixa `[0.1.0,0.2)`), mais os irmãos da regra 8 (os que
+    não dependem de nenhum pacote, como o `capibr-cfop`, não dependem nem dele). Os nomes
     seguem o TypeScript em camelCase, com os atalhos como métodos estáticos da classe
     (`Cpf.isValid(v)`, `Cpf.generate(true)`) e `null` no papel do valor que não é texto
     (`invalid_format`). O que o TypeScript devolve como `null` numa consulta vem como `Optional`
@@ -393,8 +408,11 @@ e Java.
   PHP). Um arquivo da spec vale para todas as linguagens que o leem (o `spec/faker.json` roda o
   `faker` e o `faker-provider`), e as tabelas JSON de `packages/js/<pacote>/scripts/`
   (`holidays`, `ddd` e `phone`) rodam o pacote em todas as linguagens, porque os testes de
-  Python e de Java comparam as tabelas geradas com elas.
-- **Arquivos compartilhados**: o próprio `ci.yml`, a pasta `scripts/` e o
+  Python e de Java comparam as tabelas geradas com elas. Os geradores e as fontes oficiais de
+  `scripts/data/` também: `scripts/data/<pacote>.*` e `scripts/data/<pacote>/` (`banks.mjs` e
+  `banks/`, `ibge/`, `ncm.mjs`, `cfop.py`) rodam o pacote em todas as linguagens, porque escrevem
+  as tabelas de cada uma; um nome em `scripts/data/` que não é pacote roda tudo.
+- **Arquivos compartilhados**: o próprio `ci.yml`, o resto da pasta `scripts/` e o
   `spec/schema/reasons.json` rodam tudo; o `package.json` e o `package-lock.json` da raiz, o
   `eslint.config.js`, o `.nvmrc` e as configurações de TypeScript, Vitest ou Stryker da raiz
   rodam todos os pacotes JS; o `packages/python/scripts/`, todos os de Python; o
@@ -461,7 +479,8 @@ O trusted publishing é configurado no npm, não aqui. Para cada pacote (`@capib
 `@capibr/certidao`, `@capibr/payment-card`, `@capibr/cep`, `@capibr/boleto`,
 `@capibr/pix-copia-e-cola`, `@capibr/chave-nfe`, `@capibr/holidays`, `@capibr/business-days`,
 `@capibr/number-to-words`, `@capibr/ddd`, `@capibr/phone`, `@capibr/rg`, `@capibr/bank-account`,
-`@capibr/ibge`, `@capibr/ncm`, `@capibr/cfop`, `@capibr/fake-data`, `@capibr/faker` e `@capibr/cli`):
+`@capibr/banks`, `@capibr/ibge`, `@capibr/ncm`, `@capibr/cfop`, `@capibr/fake-data`,
+`@capibr/faker` e `@capibr/cli`):
 
 1. **Primeira publicação**: o npm só deixa configurar o trusted publisher num pacote que já
    existe. Se o pacote ainda não está no npm, publique a versão 0.1.0 à mão, com a sua conta
@@ -495,6 +514,7 @@ O trusted publishing é configurado no npm, não aqui. Para cada pacote (`@capib
     (cd packages/js/bank-account && npm publish --access public)
     (cd packages/js/banks && npm publish --access public)
     (cd packages/js/ibge && npm publish --access public)
+    (cd packages/js/ncm && npm publish --access public)
     (cd packages/js/cfop && npm publish --access public)
     (cd packages/js/fake-data && npm publish --access public)
     (cd packages/js/faker && npm publish --access public)

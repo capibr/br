@@ -165,8 +165,9 @@ cola traz o tipo do código (`type`) e o da chave (`keyType`), a chave de acesso
 (`type`) e a UF (`uf`) e o RG traz a UF (`uf`) e se é RG ou CIN (`type`). Os outros campos vêm
 `null`.
 
-`holidays`, `business-days`, `number-to-words`, `ddd`, `cfop`, `fake-data` e `faker` não validam um
-documento, então não têm `validate()`: cada um tem a própria API, descrita no README do pacote.
+`holidays`, `business-days`, `number-to-words`, `ddd`, `banks`, `ibge`, `ncm`, `cfop`, `fake-data` e
+`faker` não validam um documento, então não têm `validate()`: cada um tem a própria API, descrita
+no README do pacote.
 
 Os códigos de `reason`, na ordem de [`spec/schema/reasons.json`](spec/schema/reasons.json):
 
@@ -199,8 +200,8 @@ de nome.
 uma: se é válida, o motivo, o valor normalizado, o valor formatado e os metadados. O formato do
 arquivo é descrito por [`spec/schema/document.schema.json`](spec/schema/document.schema.json).
 Os pacotes que respondem mais do que `validate()` (boleto, Pix copia e cola, chave de acesso,
-feriados, dias úteis, números por extenso, DDD, telefone, RG, conta bancária, dados de teste e
-faker) têm um schema próprio, `spec/schema/<pacote>.schema.json`, apontado pelo `$schema` do
+feriados, dias úteis, números por extenso, DDD, telefone, RG, conta bancária, bancos, IBGE, NCM,
+CFOP, dados de teste e faker) têm um schema próprio, `spec/schema/<pacote>.schema.json`, apontado pelo `$schema` do
 arquivo de casos.
 
 Os testes de paridade de cada linguagem leem o mesmo arquivo
