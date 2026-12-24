@@ -13,25 +13,29 @@ built on `cpf` and `cnpj`), `holidays` (national and state holidays), `business-
 days, built on `holidays`), `number-to-words` (numbers, amounts in reais and ordinals in words),
 `ddd` (Anatel area codes), `phone` (phone numbers, built on `ddd`), `rg` (RG and the CIN, built on
 `cpf`), `bank-account` (branch and account check digits of the banks that publish their rule),
-`cfop` (the Tabela de CFOP of the NF-e Informe Técnico 2023.002: lookup, validity on a date,
-indicators, format and accent-insensitive search) and `fake-data` (coherent fake test data:
+`banks` (the STR participants listed by the Banco Central: lookup by COMPE code and by ISPB), `ibge`
+(the states and municipalities of the IBGE Divisão Territorial Brasileira 2025: lookup, check digit
+of the municipality code and accent-insensitive search, built on `core`), `ncm` (the Nomenclatura
+Comum do Mercosul: lookup with its hierarchy, chapter, format, search and validity on a date since
+2022-04-01), `cfop` (the Tabela de CFOP of the NF-e Informe Técnico 2023.002: lookup, validity on a
+date, indicators, format and accent-insensitive search) and `fake-data` (coherent fake test data:
 people, companies, vehicles and payment cards, built on the document packages, with seeded
-generation that gives the same data in every language), plus `faker`,
-the Faker integrations: `@capibr/faker`, a plugin for `@faker-js/faker`, and
-`capibr/faker-provider`, a provider for `fakerphp/faker`, both drawing the document generators from
-Faker's own seeded generator. On top of them sits `cli` (`@capibr/cli`, JavaScript only): the
-`capibr` command line over the JS packages. JS packages live in `packages/js/<name>`
-(`@capibr/<name>`, ESM, Node 22+) and are npm workspaces of the root `package.json`; PHP packages
-live in `packages/php/<name>` (`capibr/<name>`, namespace `Capibr\<Name>\`, PHP 8.3+), each with its
-own `composer.json`; Python packages live in `packages/python/<name>` (distribution `capibr-<name>`,
-import package `capibr.<name>` under the `capibr` namespace package, with `_` for the hyphen, such
-as `capibr.business_days`; Python 3.10+, src layout), each with its own `pyproject.toml`
-(hatchling). Java packages live in `packages/java/<name>` (Maven `io.github.capibr:capibr-<name>`,
-Java package and JPMS module `io.github.capibr.<name>`, without the hyphen:
-`io.github.capibr.tituloeleitor`, `io.github.capibr.businessdays`; Java 17+), modules of one Maven
-build whose parent, `packages/java/pom.xml` (`capibr-java-parent`, never published), holds the
-plugins and the gates; the flatten plugin writes each published POM without the parent. Each rule
-below names where the repository enforces it; "(no check)" means nothing but review enforces it.
+generation that gives the same data in every language), plus `faker`, the Faker integrations:
+`@capibr/faker`, a plugin for `@faker-js/faker`, and `capibr/faker-provider`, a provider for
+`fakerphp/faker`, both drawing the document generators from Faker's own seeded generator. On top of
+them sits `cli` (`@capibr/cli`, JavaScript only): the `capibr` command line over the JS packages. JS
+packages live in `packages/js/<name>` (`@capibr/<name>`, ESM, Node 22+) and are npm workspaces of
+the root `package.json`; PHP packages live in `packages/php/<name>` (`capibr/<name>`, namespace
+`Capibr\<Name>\`, PHP 8.3+), each with its own `composer.json`; Python packages live in
+`packages/python/<name>` (distribution `capibr-<name>`, import package `capibr.<name>` under the
+`capibr` namespace package, with `_` for the hyphen, such as `capibr.business_days`; Python 3.10+,
+src layout), each with its own `pyproject.toml` (hatchling). Java packages live in
+`packages/java/<name>` (Maven `io.github.capibr:capibr-<name>`, Java package and JPMS module
+`io.github.capibr.<name>`, without the hyphen: `io.github.capibr.tituloeleitor`,
+`io.github.capibr.businessdays`; Java 17+), modules of one Maven build whose parent,
+`packages/java/pom.xml` (`capibr-java-parent`, never published), holds the plugins and the gates;
+the flatten plugin writes each published POM without the parent. Each rule below names where the
+repository enforces it; "(no check)" means nothing but review enforces it.
 
 ## Commands
 
@@ -40,7 +44,8 @@ below names where the repository enforces it; "(no check)" means nothing but rev
   workspace in the order the root `package.json` lists them: `core`, `cpf`, `cnpj`, `pix`, `ie`,
   `cnh`, `renavam`, `license-plate`, `pis`, `cns`, `titulo-eleitor`, `certidao`, `payment-card`,
   `cep`, `boleto`, `pix-copia-e-cola`, `chave-nfe`, `holidays`, `business-days`,
-  `number-to-words`, `ddd`, `phone`, `rg`, `bank-account`, `cfop`, `fake-data`, `faker`, `cli`):
+  `number-to-words`, `ddd`, `phone`, `rg`, `bank-account`, `banks`, `ibge`, `ncm`, `cfop`,
+  `fake-data`, `faker`, `cli`):
   `npm run build`, `npm test`, `npm run test:coverage`, `npm run typecheck`, `npm run lint`,
   `npm run test:parity`, `npm run test:mutation`. The same names at the repo root run them in
   every workspace.
@@ -81,7 +86,8 @@ below names where the repository enforces it; "(no check)" means nothing but rev
    (a `meta` field left out is expected to be `null`), as described in
    `spec/schema/document.schema.json`. A package whose API goes beyond `validate()` (`boleto`,
    `pix-copia-e-cola`, `chave-nfe`, `holidays`, `business-days`, `number-to-words`, `ddd`, `phone`,
-   `rg`, `bank-account`, `cfop`, `fake-data`, `faker`) describes its file in its own
+   `rg`, `bank-account`, `banks`, `ibge`, `ncm`, `cfop`, `fake-data`, `faker`) describes its file
+   in its own
    `spec/schema/<name>.schema.json`, named by the file's `$schema`. A new case goes into `spec/`,
    not into one language's tests. Check: `npm run test:parity`, `composer test:parity`,
    `python -m pytest tests/test_parity.py` and `mvn -pl <name> test -Dtest=ParityTest`, all in CI.
@@ -120,8 +126,8 @@ below names where the repository enforces it; "(no check)" means nothing but rev
    scope from the `commitlint.config.js` list: every package name (`core`, `cpf`, `cnpj`, `pix`,
    `ie`, `cnh`, `renavam`, `license-plate`, `pis`, `cns`, `titulo-eleitor`, `certidao`,
    `payment-card`, `cep`, `boleto`, `pix-copia-e-cola`, `chave-nfe`, `holidays`, `business-days`,
-   `number-to-words`, `ddd`, `phone`, `rg`, `bank-account`, `cfop`, `fake-data`, `faker`,
-   `faker-provider`, `cli`) plus `js`,
+   `number-to-words`, `ddd`, `phone`, `rg`, `bank-account`, `banks`, `ibge`, `ncm`, `cfop`,
+   `fake-data`, `faker`, `faker-provider`, `cli`) plus `js`,
    `php`, `python`, `java`, `ci`, `deps`, `docs` and `spec` (a scope outside the list is an error, a
    missing scope is a warning). Merges are squash-only, so the pull request title becomes the commit
    on `main`. Check: `.github/workflows/commitlint.yml` on the PR title (bot PRs are skipped). There
@@ -138,7 +144,8 @@ below names where the repository enforces it; "(no check)" means nothing but rev
    class named after the document plus the helpers `isValid`, `validate`, `format`, `strip`,
    `generate`; the PHP class has the static shortcuts `validateValue`, `isValidValue`,
    `formatValue`, `stripValue`, `generate`. `holidays`, `business-days`, `number-to-words`, `ddd`,
-   `bank-account`, `cfop`, `fake-data` and `faker` validate no single-string document and have
+   `bank-account`, `banks`, `ibge`, `ncm`, `cfop`, `fake-data` and `faker` validate no
+   single-string document and have
    their own functions instead (see "Where things live"). `faker` is the one package whose PHP
    directory and name differ from the JS ones: `packages/php/faker-provider`
    (`capibr/faker-provider`, namespace `Capibr\FakerProvider\`, component and scope
@@ -163,17 +170,18 @@ below names where the repository enforces it; "(no check)" means nothing but rev
    Both draw the other packages' draws from Faker the way `fake-data` draws them from a seed:
    `Math.random` is `faker.number.float()` for the length of a call, and in PHP
    `Random::useSource()` gets the generator's `numberBetween()` and is then given back the source it
-   had before. `business-days` depends on `holidays` only, and `holidays`, `number-to-words` and
-   `cfop` depend on no package, not even `core` (they validate no document). `cli`, the command
-   line, is the other exception: it depends on every JS package but `faker` and `cfop` (`core`, the
-   documents, `holidays`, `business-days`, `number-to-words`, `ddd` and `fake-data`), with `^0.1.0`,
-   and on nothing from outside the repository (its argument parsing is `node:util` `parseArgs`); it
-   comes after `fake-data` and `faker`, last in the `workspaces` list and in the publish order. It
-   has no PHP, Python or Java counterpart and no `spec/cli.json`: its `tests/parity.test.ts` runs
-   the CLI over the cases of the document specs. Tooling goes in `devDependencies` / `require-dev`.
-   In development the PHP packages load their siblings through Composer `path` repositories
-   (`../core`, symlinked, with a pinned `versions` entry); npm workspaces link the JS
-   ones. (no check)
+   had before. `business-days` depends on `holidays` only, `ibge` on `core` only (its UF rule,
+   `normalizeUf`), and `holidays`, `number-to-words`, `banks`, `ncm` and `cfop` depend on no
+   package, not even `core` (they validate no document). `cli`, the command line, is the other
+   exception: it depends on every JS package but `faker`, `banks`, `ibge`, `ncm` and `cfop`
+   (`core`, the documents, `holidays`, `business-days`, `number-to-words`, `ddd` and `fake-data`),
+   with `^0.1.0`, and on nothing from outside the repository (its argument parsing is `node:util`
+   `parseArgs`); it comes after `fake-data` and `faker`, last in the `workspaces` list and in the
+   publish order. It has no PHP, Python or Java counterpart and no `spec/cli.json`: its
+   `tests/parity.test.ts` runs the CLI over the cases of the document specs. Tooling goes in
+   `devDependencies` / `require-dev`. In development the PHP packages load their siblings through
+   Composer `path` repositories (`../core`, symlinked, with a pinned `versions` entry); npm
+   workspaces link the JS ones. (no check)
 10. **Do not reformat `infection.json5`.** It is in `.prettierignore`. (no check)
 11. **Language of code, comments and docs.** Code is written in English: identifiers, file
     names, test names and commit messages. Code comments are in Brazilian Portuguese (pt-BR):
@@ -270,10 +278,11 @@ below names where the repository enforces it; "(no check)" means nothing but rev
     `Phone.generate`'s area code, `BankAccount`'s bank); `NumberToWords` takes `long`, `BigInteger`
     or `String`. A RangeError of TypeScript is an `IllegalArgumentException`. Positional booleans
     become named methods, as in `cnpj`: `ChaveNfe.generateAlphanumeric(model, formatted)` and
-    `Rg.generateCin(formatted)`. `holidays`, `number-to-words` and `cfop` depend on no package, not
-    even `capibr-core`, and `business-days` on `capibr-holidays` only. The data tables of `holidays`
-    (`Rules.java`), `ddd` (`Codes.java`) and `phone` (`ShortCodes.java`) are generated from the JSON
-    in `packages/js/<name>/scripts` by `java scripts/GenerateTables.java` (run from `packages/java`,
+    `Rg.generateCin(formatted)`. `holidays`, `number-to-words`, `banks`, `ncm` and `cfop` depend on
+    no package, not even `capibr-core`, `ibge` on `capibr-core` only (`Uf.normalize`), and
+    `business-days` on `capibr-holidays` only. The data tables of `holidays` (`Rules.java`), `ddd`
+    (`Codes.java`) and `phone` (`ShortCodes.java`) are generated from the JSON in
+    `packages/js/<name>/scripts` by `java scripts/GenerateTables.java` (run from `packages/java`,
     then `mvn spotless:apply`), and a test in each package compares the class with that JSON.
     `fake-data` replaces the source with `RandomSource.withSource` and `fromUnitInterval` over
     Mulberry32 (`Seed.java`), and its `Tables.java` is compared with the tables of
@@ -347,6 +356,33 @@ below names where the repository enforces it; "(no check)" means nothing but rev
   implement. The data tables of `holidays` (`scripts/rules.json`), `ddd`
   (`scripts/national-codes.json`) and `phone` (`scripts/public-utility-codes.json`) are generated
   from JSON sources by the `generate` scripts in each package's `scripts/`.
+- `banks`, `ibge` and `ncm` export functions too, over tables generated from official files by
+  scripts under `scripts/data/` at the repository root (`banks.mjs` with the Banco Central's
+  `banks/ParticipantesSTR.csv`, `ibge/generate.py` with the IBGE DTB 2025 municipalities report
+  beside it, `ncm.mjs` with the Siscomex NCM export); each generated file names the source, its
+  official URL, the act or version and the reference date, and so does each README. `banks`:
+  `findByCode` (the three-digit COMPE code; a participant without one is found only by
+  `findByIspb`), `findByIspb` and `all`, returning `Bank` (`src/banks.ts`, `table.ts` generated;
+  PHP class `Banks` with the readonly `Bank`; Python `capibr.banks` with `find_by_code`,
+  `find_by_ispb`, `all`, `_banks.py`, `_bank.py`, `_table.py` generated; Java `Banks` with the
+  `Bank` record, `Optional` for the lookups, package-private `Table.java` generated). `ibge`:
+  `findState` (the IBGE code or the UF, through `core`'s UF rule), `states`, `findMunicipality`,
+  `municipalities` (all, or of one state), `searchMunicipalities` (accent-insensitive, optionally
+  in one state) and `isValidMunicipalityCode` (form and check digit; the nine official codes that
+  break the check-digit rule are accepted because they are in the table), returning `StateInfo`
+  and `Municipality`, with the `Region` union (`src/ibge.ts`, `data.ts` generated; PHP class
+  `Ibge` with the readonly `StateInfo` and `Municipality` and the enum `Region`; Python
+  `capibr.ibge`, `_ibge.py`, `_records.py` with the frozen dataclasses and the `Region` `Literal`,
+  `_data.py` generated; Java `Ibge` with the `StateInfo` and `Municipality` records, the `Region`
+  enum and package-private `Data.java` generated). `ncm`: `find` (an `NcmInfo` with its
+  hierarchy), `isValid`, `isValidOn` (a code and a date, from 2022-04-01, the start of the
+  embedded history), `format`, `chapter` and `search` (`src/ncm.ts`, `data.ts` reading the
+  generated `table.ts`; PHP class `Ncm` with the readonly `NcmInfo` and `NcmItem`, `Data.php`
+  reading the generated `Table.php`; Python `capibr.ncm` with `is_valid_on`, `_ncm.py`,
+  `_info.py`, `_data.py` reading the generated `_table.py`; Java `Ncm` with the `NcmInfo` and
+  `NcmItem` records, package-private `Data.java` reading the generated `table.tsv` and
+  `history.tsv` resources). The generated tables are left out of mutation testing (Stryker
+  `mutate`) and pinned by tests of counts and known rows.
 - `cfop` exports functions too: `find`, `isValid` (a code and a reference date, `yyyy-mm-dd` or a
   `Date`, today by default), `format`, `search` and `all` (`src/cfop.ts`, with `dates.ts` and
   `fold.ts`); PHP class `Cfop` with `CfopInfo` (readonly, `toArray()`) and the enums
@@ -469,13 +505,17 @@ PHP, Python and Java jobs. The selection exists to save Actions minutes; keep it
   PHP). A spec file selects the packages that read it in every language (`spec/faker.json`:
   `faker` and `faker-provider`, through `SPEC_ALIASES`). The JSON tables in
   `packages/js/<name>/scripts/` (`holidays`, `ddd`, `phone`) select `<name>` in every
-  language, since the Python and Java tests compare their generated tables with them.
-- **Shared files**: `ci.yml`, `scripts/`, `.github/actions/` and `spec/schema/reasons.json` select
-  every package; the root `package.json`, `package-lock.json`, `eslint.config.js`, `.nvmrc` and root
-  TypeScript, Vitest or Stryker configs select every JS package; `packages/python/scripts/` and root
-  Python configs every Python package; root Composer or PHP tool configs every PHP package;
-  `packages/java/pom.xml` (the parent and aggregator), `packages/java/.mvn/` and
-  `packages/java/scripts/` every Java package. Any path the script does not know selects everything.
+  language, since the Python and Java tests compare their generated tables with them; so do the
+  generators and official sources under `scripts/data/` (`scripts/data/<name>.*` and
+  `scripts/data/<name>/`: `banks.mjs` and `banks/`, `ibge/`, `ncm.mjs`, `cfop.py`), which write
+  the tables of every language. A `scripts/data/` name that is no package selects everything.
+- **Shared files**: `ci.yml`, the rest of `scripts/`, `.github/actions/` and
+  `spec/schema/reasons.json` select every package; the root `package.json`, `package-lock.json`,
+  `eslint.config.js`, `.nvmrc` and root TypeScript, Vitest or Stryker configs select every JS
+  package; `packages/python/scripts/` and root Python configs every Python package; root Composer or
+  PHP tool configs every PHP package; `packages/java/pom.xml` (the parent and aggregator),
+  `packages/java/.mvn/` and `packages/java/scripts/` every Java package. Any path the script does
+  not know selects everything.
 - **Nothing selected**: Markdown anywhere, `LICENSE` files, `.mnema/`, `.claude/`, issue
   templates, `CODEOWNERS`, `FUNDING.yml`, `dependabot.yml`, the other workflows, the Release
   Please files, `commitlint.config.js` and the Prettier and editor configs. The `Prettier` job
