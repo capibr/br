@@ -6,6 +6,7 @@ import io.github.capibr.cnpj.Cnpj;
 import io.github.capibr.cns.Cns;
 import io.github.capibr.core.RandomSource;
 import io.github.capibr.core.ReasonCode;
+import io.github.capibr.core.Uf;
 import io.github.capibr.core.ValidationException;
 import io.github.capibr.cpf.Cpf;
 import io.github.capibr.ddd.Ddd;
@@ -323,24 +324,29 @@ public final class FakeData {
     }
 
     /**
-     * O estado informado, conferido (com as letras ASCII em maiúsculas ou minúsculas), ou um
-     * sorteado.
+     * O estado informado, lido por {@link Uf#normalize(String)} (a regra de UF de todos os
+     * pacotes), ou um sorteado.
      */
     private static String resolveUf(String uf) {
         if (uf == null) {
             return pick(Tables.UFS);
         }
-        StringBuilder value = new StringBuilder();
-        for (int i = 0; i < uf.length(); i++) {
-            char c = uf.charAt(i);
+        // O erro traz o valor dado com as letras ASCII em maiúscula, como nas outras linguagens.
+        return Uf.normalize(uf)
+                .orElseThrow(() ->
+                        new ValidationException(
+                                "fake-data", ReasonCode.UNKNOWN_UF, upperAscii(uf)));
+    }
+
+    /** Passa para maiúscula só as letras ASCII de a a z, como o strtoupper() de PHP faz. */
+    private static String upperAscii(String value) {
+        StringBuilder out = new StringBuilder();
+        for (int i = 0; i < value.length(); i++) {
+            char c = value.charAt(i);
             int letter = LOWER.indexOf(c);
-            value.append(letter >= 0 ? UPPER.charAt(letter) : c);
+            out.append(letter >= 0 ? UPPER.charAt(letter) : c);
         }
-        String code = value.toString();
-        if (!Tables.UFS.contains(code)) {
-            throw new ValidationException("fake-data", ReasonCode.UNKNOWN_UF, code);
-        }
-        return code;
+        return out.toString();
     }
 
     /** Forma ASCII em minúsculas de um nome das tabelas, para endereços de e-mail. */

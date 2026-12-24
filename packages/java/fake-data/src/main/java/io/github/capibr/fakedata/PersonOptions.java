@@ -14,8 +14,8 @@ import java.time.LocalDate;
  * @param referenceDate o dia a partir do qual as datas e as idades são contadas, como {@code
  *     YYYY-MM-DD} (do ano 1900 em diante), ou {@code null} para hoje (UTC); informe-o junto com uma
  *     semente para dados que não mudam com o tempo
- * @param uf o estado de residência (UF, com as letras ASCII em maiúsculas ou minúsculas), ou {@code
- *     null} para sortear um
+ * @param uf o estado de residência (sigla da UF com as letras ASCII em maiúsculas ou minúsculas,
+ *     com os caracteres do trim() de PHP permitidos nas pontas), ou {@code null} para sortear um
  * @param sex o sexo, ou {@code null} para sortear um
  * @param minAge a menor idade, de 18 a 100 (18 por padrão)
  * @param maxAge a maior idade, de 18 a 100 e não menor que {@code minAge} (80 por padrão)

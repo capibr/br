@@ -59,7 +59,9 @@ class DddTest {
         assertEquals(List.of("61", "62", "64"), Ddd.byUf("GO"));
         assertEquals(List.of("61"), Ddd.byUf("DF"));
         assertEquals(List.of("68"), Ddd.byUf("ac"));
-        assertEquals(List.of("63"), Ddd.byUf(" t o "));
+        assertEquals(List.of("63"), Ddd.byUf(" to\0"));
+        assertEquals(List.of(), Ddd.byUf(" t o "));
+        assertEquals(List.of(), Ddd.byUf("\fTO"));
         assertEquals(List.of("98", "99"), Ddd.byUf("\tMa\u000B"));
         assertEquals(List.of("27", "28"), Ddd.byUf("es"));
         assertEquals(List.of(), Ddd.byUf("XX"));

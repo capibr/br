@@ -14,8 +14,8 @@ import java.time.LocalDate;
  * @param referenceDate o dia a partir do qual as datas (a data de abertura) são contadas, como
  *     {@code YYYY-MM-DD} (do ano 1900 em diante), ou {@code null} para hoje (UTC); informe-o junto
  *     com uma semente para dados que não mudam com o tempo
- * @param uf o estado da sede (UF, com as letras ASCII em maiúsculas ou minúsculas), ou {@code null}
- *     para sortear um
+ * @param uf o estado da sede (sigla da UF com as letras ASCII em maiúsculas ou minúsculas, com os
+ *     caracteres do trim() de PHP permitidos nas pontas), ou {@code null} para sortear um
  * @param alphanumeric se o CNPJ é alfanumérico (o formato que a Receita Federal emite a partir de
  *     2026)
  */

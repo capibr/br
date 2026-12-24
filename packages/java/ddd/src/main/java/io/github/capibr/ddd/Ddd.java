@@ -1,5 +1,6 @@
 package io.github.capibr.ddd;
 
+import io.github.capibr.core.Uf;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -21,15 +22,6 @@ public final class Ddd {
 
     /** Um código: dois dígitos ASCII depois de um prefixo nacional 0 opcional. */
     private static final Pattern DDD = Pattern.compile("0?([0-9]{2})");
-
-    /** Espaços em branco ASCII, que um código de estado descarta. */
-    private static final Pattern WHITESPACE = Pattern.compile("[\\t\\n\\x0B\\f\\r ]");
-
-    /** As letras ASCII de a a z, em que um código de estado pode ser escrito. */
-    private static final String LOWER = "abcdefghijklmnopqrstuvwxyz";
-
-    /** A maiúscula de cada letra de {@link #LOWER}. */
-    private static final String UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
     private Ddd() {}
 
@@ -91,15 +83,14 @@ public final class Ddd {
      * Os códigos usados num estado, em ordem crescente: todo código com um município do estado na
      * tabela da Anatel ({@code byUf("GO")} inclui {@code "61"}).
      *
-     * @param uf a sigla da UF com as letras ASCII em maiúsculas ou minúsculas, espaços em branco
-     *     ASCII permitidos
+     * @param uf a sigla da UF, lida por {@link Uf#normalize(String)}: só os caracteres do trim() de
+     *     PHP saem das pontas e só as letras ASCII mudam de caixa ({@code " sp "} é SP, {@code "S
+     *     P"} não é estado)
      * @return os códigos; vazio para um estado desconhecido ou {@code null}
      */
     public static List<String> byUf(String uf) {
-        if (uf == null) {
-            return List.of();
-        }
-        String target = upper(WHITESPACE.matcher(uf).replaceAll(""));
+        // Um estado desconhecido (ou null) vira "", que não está em nenhuma lista de UFs.
+        String target = Uf.normalize(uf).orElse("");
         List<String> codes = new ArrayList<>();
         for (DddInfo entry : Codes.CODES) {
             if (entry.ufs().contains(target)) {
@@ -116,16 +107,5 @@ public final class Ddd {
      */
     public static List<DddInfo> all() {
         return Codes.CODES;
-    }
-
-    /** Passa para maiúscula só as letras ASCII de a a z, como o strtoupper() de PHP faz. */
-    private static String upper(String value) {
-        StringBuilder out = new StringBuilder();
-        for (int i = 0; i < value.length(); i++) {
-            char c = value.charAt(i);
-            int letter = LOWER.indexOf(c);
-            out.append(letter >= 0 ? UPPER.charAt(letter) : c);
-        }
-        return out.toString();
     }
 }

@@ -4,9 +4,9 @@ import io.github.capibr.core.AbstractValidatableDocument;
 import io.github.capibr.core.DocumentMeta;
 import io.github.capibr.core.RandomSource;
 import io.github.capibr.core.ReasonCode;
+import io.github.capibr.core.Uf;
 import io.github.capibr.core.ValidationResult;
 import io.github.capibr.cpf.Cpf;
-import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.regex.Pattern;
@@ -22,16 +22,6 @@ import java.util.regex.Pattern;
  * CPF e os seus dígitos verificadores são conferidos.
  */
 public final class Rg extends AbstractValidatableDocument {
-    /** As 27 unidades federativas. */
-    private static final List<String> UFS =
-            List.of(
-                    "AC", "AL", "AM", "AP", "BA", "CE", "DF", "ES", "GO", "MA", "MG", "MS", "MT",
-                    "PA", "PB", "PE", "PI", "PR", "RJ", "RN", "RO", "RR", "RS", "SC", "SE", "SP",
-                    "TO");
-
-    /** Espaços em branco ASCII, que o estado descarta. */
-    private static final Pattern WHITESPACE = Pattern.compile("[\\t\\n\\x0B\\f\\r ]");
-
     /** O que um RG descarta: espaços em branco ASCII, pontos, hifens e barras. */
     private static final Pattern SEPARATORS = Pattern.compile("[\\t\\n\\x0B\\f\\r ./-]");
 
@@ -69,13 +59,10 @@ public final class Rg extends AbstractValidatableDocument {
     public Rg(String value, RgOptions options) {
         super(value);
         Objects.requireNonNull(options, "options");
-        String state =
-                options.uf() == null
-                        ? null
-                        : upper(WHITESPACE.matcher(options.uf()).replaceAll(""));
-        this.ufUnknown = state != null && !UFS.contains(state);
-        // Um estado desconhecido torna o número inválido, então ele nunca chega ao meta().
-        this.uf = state;
+        // A UF segue a regra de todos os pacotes (Uf.normalize() do core); um valor dado que não
+        // indica estado torna o número unknown_uf.
+        this.uf = Uf.normalize(options.uf()).orElse(null);
+        this.ufUnknown = options.uf() != null && this.uf == null;
         this.cin = options.cin();
     }
 

@@ -75,7 +75,9 @@ class RgTest {
                         "123456789",
                         DocumentMeta.builder().uf("SP").type("rg").build()),
                 Rg.validate("12.345.678-9", uf("sp")));
-        assertEquals("RS", Rg.validate("1234567", uf(" r s\t")).meta().uf());
+        assertEquals("RS", Rg.validate("1234567", uf(" rs\t\0")).meta().uf());
+        assertEquals(ReasonCode.UNKNOWN_UF, reason("1234567", uf("r s")));
+        assertEquals(ReasonCode.UNKNOWN_UF, reason("1234567", uf("\fRS")));
         assertEquals("AC", Rg.validate("1234567", uf("ac")).meta().uf());
         assertEquals("TO", Rg.validate("1234567", uf("to")).meta().uf());
         for (String state : List.of("XX", "", "São Paulo", "S\u00a0P", "\u017fp", "z")) {

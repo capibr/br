@@ -5,9 +5,10 @@ package io.github.capibr.rg;
  * e os argumentos nomeados de Python. Comece com {@link #defaults()} e mude um campo com os métodos
  * {@code with}, cada um devolvendo um novo record.
  *
- * @param uf o estado emissor (sigla da UF, em maiúsculas ou minúsculas, espaços em branco ASCII
- *     permitidos), devolvido em {@code meta().uf()}; um valor que não indica nenhum estado torna o
- *     número {@code unknown_uf}; {@code null} para nenhum
+ * @param uf o estado emissor: a sigla da UF em maiúsculas ou minúsculas (só as letras ASCII), com
+ *     os caracteres do trim() de PHP permitidos nas pontas ({@code " sp "}) e nenhum outro espaço
+ *     ({@code "S P"} não é estado), devolvido em {@code meta().uf()}; um valor que não indica
+ *     nenhum estado torna o número {@code unknown_uf}; {@code null} para nenhum
  * @param cin lê o número como Carteira de Identidade Nacional, cujo número é o CPF (Decreto
  *     10.977/2022, art. 3º): validado com os dígitos verificadores do CPF
  */

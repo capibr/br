@@ -248,7 +248,8 @@ class FakeDataTest {
         assertEquals("AC", FakeData.person(person(1).withUf("ac")).uf());
         assertEquals(
                 "TO", FakeData.company(CompanyOptions.defaults().withSeed(1L).withUf("tO")).uf());
-        for (String uf : List.of("XX", " SP", "S", "", "\u017fp", "z")) {
+        assertEquals("SP", FakeData.person(person(1).withUf("\t sp\0")).uf());
+        for (String uf : List.of("XX", "S P", "\fSP", "\u00a0SP", "S", "", "\u017fp", "z")) {
             ValidationException e =
                     assertThrows(
                             ValidationException.class,
