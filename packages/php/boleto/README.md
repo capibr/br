@@ -100,6 +100,7 @@ Motivos de rejeição, na ordem em que são verificados (as listas vêm antes do
 | `denied`          | O valor está na lista de bloqueio                                                                                                                           |
 | `wrong_length`    | Não sobram 44, 47 ou 48 dígitos                                                                                                                             |
 | `invalid_format`  | Arrecadação com segmento `0` ou `8`, identificação do valor fora de `6` a `9`, linha de 48 dígitos que não começa com `8` ou linha de 47 que começa com `8` |
+| `invalid_format`  | Bancário com código da moeda (posição 4) diferente de `9` (real) e `0` (outra moeda)                                                                        |
 | `bad_check_digit` | Um dígito verificador de campo ou o dígito verificador geral não bate                                                                                       |
 
 `meta->type` traz `bank` ou `collection`. `parse()` devolve um `BoletoInfo` (e `toArray()` dá
@@ -125,11 +126,12 @@ aleatórios (sem fonte criptográfica) e não correspondem a cobrança nenhuma.
 
 ## Boleto bancário
 
-O código de barras tem 44 dígitos: banco (3), moeda (1, `9` é o real), dígito verificador geral
+O código de barras tem 44 dígitos: banco (3), moeda (1: `9` é o real e `0`, outra moeda, os dois
+únicos códigos que a FEBRABAN define; qualquer outro dá `invalid_format`), dígito verificador geral
 (1), fator de vencimento (4), valor em centavos (10) e campo livre do banco (25). A linha digitável
 tem 47 dígitos em cinco campos: os três primeiros levam o banco, a moeda e o campo livre, cada um
-com o seu dígito verificador (módulo 10); o quarto é o dígito verificador geral (módulo 11, pesos
-de 2 a 9, e `1` quando o resultado é 0, 10 ou 11); o quinto é o fator de vencimento e o valor.
+com o seu dígito verificador (módulo 10); o quarto é o dígito verificador geral (módulo 11, pesos de
+2 a 9, e `1` quando o resultado é 0, 10 ou 11); o quinto é o fator de vencimento e o valor.
 
 O **fator de vencimento** conta os dias desde 07/10/1997 e chegou a 9999 em 21/02/2025. A partir
 de 22/02/2025 ele voltou a 1000 e segue somando um por dia. `parse()` lê o fator nesse ciclo novo:
