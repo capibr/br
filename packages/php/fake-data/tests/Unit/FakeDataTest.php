@@ -201,7 +201,7 @@ describe('FakeData::person()', function () {
     });
 
     it('rejects an unknown state with unknown_uf', function () {
-        foreach (['XX', 'ZZ', 'S P', '', 'Sp ', ' SP'] as $uf) {
+        foreach (['XX', 'ZZ', 'S P', '', "\fSP", "S\u{a0}P", "\u{17f}p"] as $uf) {
             expect(fn () => FakeData::person(uf: $uf))->toThrow(ValidationException::class);
         }
         try {

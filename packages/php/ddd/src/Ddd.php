@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Capibr\Ddd;
 
+use Capibr\Core\Support\Uf;
+
 /**
  * Os Códigos Nacionais (DDD) do plano de numeração da Anatel.
  *
@@ -47,12 +49,15 @@ final class Ddd
      * Os códigos usados num estado, em ordem crescente: todo código com algum município do
      * estado na tabela da Anatel (byUf('GO') inclui '61'). Um estado desconhecido dá [].
      *
-     * @param string $uf A sigla da UF em qualquer caixa, com espaços em branco ASCII em volta permitidos.
+     * @param string $uf A sigla da UF, lida por {@see Uf::normalize()}: só o que trim() remove
+     *                   sai das pontas e só as letras ASCII mudam de caixa (' sp ' é SP, 'S P'
+     *                   não é estado).
      * @return list<string>
      */
     public static function byUf(string $uf): array
     {
-        $target = strtoupper(preg_replace('/[\x09-\x0D\x20]/', '', $uf) ?? '');
+        // Um estado desconhecido vira null, que não está em nenhuma lista de UFs: sai [].
+        $target = Uf::normalize($uf);
         $codes = [];
         foreach (Codes::ALL as $entry) {
             if (in_array($target, $entry['ufs'], true)) {

@@ -11,6 +11,7 @@ use Capibr\Cns\Cns;
 use Capibr\Core\Contracts\ReasonCode;
 use Capibr\Core\Exceptions\ValidationException;
 use Capibr\Core\Support\Random;
+use Capibr\Core\Support\Uf;
 use Capibr\Cpf\Cpf;
 use Capibr\Ddd\Ddd;
 use Capibr\Ie\Ie;
@@ -53,7 +54,8 @@ final class FakeData
      * DDD do estado, e-mail num domínio reservado e, quando pedida, uma chave PIX montada a
      * partir dos mesmos dados. Todo documento passa na validação do próprio pacote.
      *
-     * @param string|null $uf Estado de residência (UF, em qualquer caixa); sorteado quando null.
+     * @param string|null $uf Estado de residência (sigla da UF em qualquer caixa, com o que trim()
+     *                        remove permitido nas pontas); sorteado quando null.
      * @param string|null $sex 'F' ou 'M'; sorteado quando null.
      * @param int $minAge Idade mínima (18 a 100).
      * @param int $maxAge Idade máxima (18 a 100, não menor que $minAge).
@@ -150,7 +152,8 @@ final class FakeData
      * Inscrição Estadual válida para o estado, data de abertura, CEP e telefone fixo do estado e
      * um e-mail num subdomínio de example.com.
      *
-     * @param string|null $uf Estado da sede (UF, em qualquer caixa); sorteado quando null.
+     * @param string|null $uf Estado da sede (sigla da UF em qualquer caixa, com o que trim()
+     *                        remove permitido nas pontas); sorteado quando null.
      * @param bool $alphanumeric Quando true, o CNPJ é alfanumérico.
      *
      * @throws ValidationException (motivo unknown_uf) Quando $uf não é um estado brasileiro.
@@ -298,13 +301,10 @@ final class FakeData
         if ($uf === null) {
             return self::pick(Tables::UFS);
         }
-        // strtoupper() só muda letras ASCII, como faz o lado TypeScript.
-        $value = strtoupper($uf);
-        if (!in_array($value, Tables::UFS)) {
-            throw new ValidationException('fake-data', ReasonCode::UnknownUf, $value);
-        }
-
-        return $value;
+        // A regra de UF de todos os pacotes; o erro traz o valor dado com as letras ASCII em
+        // maiúscula (strtoupper() só muda essas), como o lado TypeScript.
+        return Uf::normalize($uf)
+            ?? throw new ValidationException('fake-data', ReasonCode::UnknownUf, strtoupper($uf));
     }
 
     /** Forma ASCII em minúsculas de um nome das tabelas, para endereços de e-mail. */

@@ -9,6 +9,7 @@ use Capibr\Core\Contracts\DocumentMeta;
 use Capibr\Core\Contracts\ReasonCode;
 use Capibr\Core\Contracts\ValidationResult;
 use Capibr\Core\Support\Random;
+use Capibr\Core\Support\Uf;
 
 /**
  * Valida números de IE (Inscrição Estadual), com a regra de cada um dos 27 estados.
@@ -136,14 +137,16 @@ final class Ie extends AbstractValidatableDocument
      * Resolve um estado para o seu caso do enum, ou null quando não nomeia nenhum estado brasileiro.
      *
      * Um int é lido como código IBGE. Uma string passa por trim(); uma string só de dígitos é
-     * lida como código IBGE (`'031'` é MG) e qualquer outra como sigla de UF em qualquer caixa.
+     * lida como código IBGE (`'031'` é MG) e qualquer outra como sigla de UF, por
+     * {@see Uf::normalize()} (a regra de UF de todos os pacotes).
      */
     private static function resolve(StateEnum|int|string $state): ?StateEnum
     {
         if (is_string($state)) {
             $value = trim($state);
             if (preg_match('/^[0-9]+$/', $value) !== 1) {
-                return self::byName(strtoupper($value));
+                // Uma sigla desconhecida vira '', que não é o nome de nenhum caso do enum.
+                return self::byName(Uf::normalize($state) ?? '');
             }
             $state = intval($value);
         }

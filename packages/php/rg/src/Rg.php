@@ -9,6 +9,7 @@ use Capibr\Core\Contracts\DocumentMeta;
 use Capibr\Core\Contracts\ReasonCode;
 use Capibr\Core\Contracts\ValidationResult;
 use Capibr\Core\Support\Random;
+use Capibr\Core\Support\Uf;
 use Capibr\Cpf\Cpf;
 
 /**
@@ -38,29 +39,24 @@ use Capibr\Cpf\Cpf;
  */
 final class Rg extends AbstractValidatableDocument
 {
-    /** As 27 unidades federativas. */
-    private const UFS = [
-        'AC', 'AL', 'AM', 'AP', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MG', 'MS', 'MT', 'PA',
-        'PB', 'PE', 'PI', 'PR', 'RJ', 'RN', 'RO', 'RR', 'RS', 'SC', 'SE', 'SP', 'TO',
-    ];
-
     private readonly ?string $uf;
 
     private readonly bool $ufUnknown;
 
     /**
      * @param string $value O número como foi digitado, com ou sem máscara.
-     * @param string|null $uf O estado emissor (sigla da UF, em qualquer caixa, espaços em branco
-     *                        ASCII permitidos). Volta no meta; um valor que não nomeia nenhum
-     *                        estado torna o número unknown_uf.
+     * @param string|null $uf O estado emissor: a sigla da UF em qualquer caixa (só as letras
+     *                        ASCII), com o que trim() remove permitido nas pontas (' sp ') e
+     *                        nenhum outro espaço ('S P' não é estado), lida por
+     *                        {@see Uf::normalize()}. Volta no meta; um valor que não nomeia
+     *                        nenhum estado torna o número unknown_uf.
      * @param bool $cin Lê o número como Carteira de Identidade Nacional (um CPF).
      */
     public function __construct(string $value, ?string $uf = null, private readonly bool $cin = false)
     {
         parent::__construct($value);
-        $given = $uf === null ? null : strtoupper(preg_replace('/[\x09-\x0D\x20]/', '', $uf) ?? '');
-        $this->ufUnknown = $given !== null && !in_array($given, self::UFS, true);
-        $this->uf = $this->ufUnknown ? null : $given;
+        $this->uf = $uf === null ? null : Uf::normalize($uf);
+        $this->ufUnknown = $uf !== null && $this->uf === null;
     }
 
     /** Valida $value e devolve o resultado completo (valid, reason, normalized, meta). */

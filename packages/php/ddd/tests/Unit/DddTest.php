@@ -68,11 +68,18 @@ describe('Ddd::byUf()', function () {
         expect(Ddd::byUf('GO'))->toBe(['61', '62', '64']);
     });
 
-    it('takes any case and drops ASCII whitespace', function () {
+    it('takes any case and trims the trim() set from the ends', function () {
         expect(Ddd::byUf('rj'))->toBe(['21', '22', '24']);
-        foreach (["\t", "\n", "\v", "\f", "\r", ' '] as $sep) {
-            expect(Ddd::byUf("{$sep}e{$sep}s{$sep}"))->toBe(['27', '28']);
+        foreach (["\t", "\n", "\v", "\0", "\r", ' '] as $sep) {
+            expect(Ddd::byUf("{$sep}es{$sep}"))->toBe(['27', '28']);
         }
+    });
+
+    it('keeps inner whitespace and the form feed, so the value names no state', function () {
+        foreach (["\t", "\n", "\v", "\f", "\r", ' '] as $sep) {
+            expect(Ddd::byUf("e{$sep}s"))->toBe([]);
+        }
+        expect(Ddd::byUf("\fes"))->toBe([]);
     });
 
     it('gives [] for a value that names no state', function () {
