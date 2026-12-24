@@ -17,6 +17,7 @@ from capibr.boleto import (
     ValidationResult,
 )
 from capibr.boleto._boleto import (
+    BANK_CURRENCIES,
     BANK_FIRST_DIGITS,
     FACTOR_BASE,
     SEGMENT_CODES,
@@ -60,10 +61,24 @@ def reason(value: str) -> ReasonCode | None:
     return Boleto(value).validate().reason
 
 
+def test_accepts_only_the_currency_codes_9_and_0_in_a_bank_boleto() -> None:
+    other = Boleto("34101150000000123451090000000000000000000001")
+    assert other.is_valid()
+    info = other.parse()
+    assert info is not None
+    assert info.currency_code == "0"
+    assert Boleto("34101090070000000000000000000018115000000012345").is_valid()
+    # Mesmos campos com as moedas 1, 5 e 3: os dígitos verificadores conferem, a moeda não.
+    assert reason("23719204600000273719028203356661245780020101") is ReasonCode.INVALID_FORMAT
+    assert reason("23756204600000273719028203356661245780020101") is ReasonCode.INVALID_FORMAT
+    assert reason("23739028200335666124357800201014220460000027371") is ReasonCode.INVALID_FORMAT
+
+
 def test_constants() -> None:
     assert SEGMENT_CODES == "12345679"
     assert VALUE_IDENTIFIERS == "6789"
     assert BANK_FIRST_DIGITS == "012345679"
+    assert BANK_CURRENCIES == "90"
     assert date(2025, 2, 22) == FACTOR_BASE
     assert SEGMENTS == {
         "1": "Prefeituras",

@@ -36,6 +36,10 @@ SEGMENT_CODES = "12345679"
 VALUE_IDENTIFIERS = "6789"
 """Identificadores de valor (posição 3): 6 e 7 usam módulo 10, 8 e 9 usam módulo 11."""
 
+BANK_CURRENCIES = "90"
+"""Os códigos de moeda (posição 4) do bancário na FEBRABAN: 9 é o real e 0 é outra moeda (com
+o valor em outra moeda, ou sem valor). Os demais dígitos não são definidos."""
+
 BANK_FIRST_DIGITS = "012345679"
 """Primeiros dígitos sorteados para o código do banco: tudo menos o 8, que marca a arrecadação."""
 
@@ -73,7 +77,8 @@ class BoletoInfo:
     """Bancário: o código do banco, de 3 dígitos (posições 1 a 3). None na arrecadação."""
 
     currency_code: str | None
-    """Bancário: o código da moeda (posição 4; 9 é o real). None na arrecadação."""
+    """Bancário: o código da moeda (posição 4): ``'9'`` é o real e ``'0'``, outra moeda; nenhum
+    outro é válido. None na arrecadação."""
 
     due_factor: int | None
     """Bancário: o fator de vencimento (posições 6 a 9). None na arrecadação."""
@@ -129,10 +134,10 @@ class Boleto(AbstractValidatableDocument):
     """Valida, converte e decodifica boletos brasileiros.
 
     Bancário (cobrança, Carta-Circular 2.926 do Banco Central): código de barras de 44
-    dígitos ou linha digitável de 47, com três DVs de campo em módulo 10 e um DV geral
-    em módulo 11. Arrecadação (leiaute da FEBRABAN): código de barras de 44 dígitos
-    começando com 8 ou linha digitável de 48, com DVs em módulo 10 ou 11 conforme o
-    identificador de valor.
+    dígitos ou linha digitável de 47, com o código da moeda 9 (real) ou 0 (outra moeda) na
+    posição 4, três DVs de campo em módulo 10 e um DV geral em módulo 11. Arrecadação
+    (leiaute da FEBRABAN): código de barras de 44 dígitos começando com 8 ou linha
+    digitável de 48, com DVs em módulo 10 ou 11 conforme o identificador de valor.
     """
 
     @staticmethod
@@ -184,6 +189,9 @@ class Boleto(AbstractValidatableDocument):
                 for i in range(0, 48, 12):
                     if str(_field_check_digit(value, value[i : i + 11])) != value[i + 11]:
                         return ReasonCode.BAD_CHECK_DIGIT
+        elif value[3] not in BANK_CURRENCIES:
+            # A posição 4 do código de barras (e da linha digitável) é o código da moeda.
+            return ReasonCode.INVALID_FORMAT
         elif length == 47:
             for start, end in ((0, 9), (10, 20), (21, 31)):
                 if str(_mod10(value[start:end])) != value[end]:
