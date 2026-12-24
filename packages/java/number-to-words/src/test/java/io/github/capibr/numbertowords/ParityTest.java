@@ -56,30 +56,31 @@ class ParityTest {
         JsonPrimitive value = args.getAsJsonPrimitive("value");
         String function = c.get("function").getAsString();
         if (function.equals("cardinal")) {
-            NumeroOptions options =
-                    NumeroOptions.defaults()
-                            .withFeminino(flag(args, "feminine"))
-                            .withQuatorze(flag(args, "alternateFourteen"));
+            CardinalOptions options =
+                    CardinalOptions.defaults()
+                            .withFeminine(flag(args, "feminine"))
+                            .withAlternateFourteen(flag(args, "alternateFourteen"));
             return value.isNumber()
-                    ? Extenso.numero(value.getAsLong(), options)
-                    : Extenso.numero(value.getAsString(), options);
+                    ? NumberToWords.cardinal(value.getAsLong(), options)
+                    : NumberToWords.cardinal(value.getAsString(), options);
         }
         if (function.equals("currency")) {
-            MoedaOptions options =
-                    MoedaOptions.defaults().withQuatorze(flag(args, "alternateFourteen"));
+            CurrencyOptions options =
+                    CurrencyOptions.defaults()
+                            .withAlternateFourteen(flag(args, "alternateFourteen"));
             return value.isNumber()
-                    ? Extenso.moeda(value.getAsLong(), options)
-                    : Extenso.moeda(value.getAsString(), options);
+                    ? NumberToWords.currency(value.getAsLong(), options)
+                    : NumberToWords.currency(value.getAsString(), options);
         }
         assertEquals("ordinal", function);
-        OrdinalOptions options = OrdinalOptions.defaults().withFeminino(flag(args, "feminine"));
+        OrdinalOptions options = OrdinalOptions.defaults().withFeminine(flag(args, "feminine"));
         return value.isNumber()
-                ? Extenso.ordinal(value.getAsLong(), options)
-                : Extenso.ordinal(value.getAsString(), options);
+                ? NumberToWords.ordinal(value.getAsLong(), options)
+                : NumberToWords.ordinal(value.getAsString(), options);
     }
 
     @Test
-    void isTheExtensoSpec() throws IOException {
+    void isTheNumberToWordsSpec() throws IOException {
         JsonObject spec = spec();
         assertEquals("number-to-words", spec.get("document").getAsString());
         assertTrue(spec.getAsJsonArray("cases").size() >= 30);

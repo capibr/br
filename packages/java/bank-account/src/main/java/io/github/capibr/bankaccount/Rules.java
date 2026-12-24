@@ -7,7 +7,7 @@ import java.util.function.BiFunction;
 import java.util.function.Function;
 
 /**
- * A regra de dígito verificador de cada banco suportado (interna): {@link ContaBancaria} a lê.
+ * A regra de dígito verificador de cada banco suportado (interna): {@link BankAccount} a lê.
  *
  * <p>Toda regra abaixo vem de um documento publicado pelo próprio banco; veja o README para os
  * documentos e as suas datas. Um banco só entra quando a sua regra está escrita ali.
@@ -27,7 +27,7 @@ final class Rules {
      * @param accountLength dígitos do número da conta, sem o dígito verificador (números mais
      *     curtos são completados com zeros)
      * @param letter a letra que o banco usa como dígito verificador além de 0 a 9, ou {@code ""}
-     * @param agencyDv os dígitos verificadores aceitos de uma agência de 4 dígitos, ou {@code null}
+     * @param branchDv os dígitos verificadores aceitos de uma agência de 4 dígitos, ou {@code null}
      *     quando a agência do banco não tem
      * @param accountDv os dígitos verificadores aceitos de uma conta, dada a agência e a conta
      *     completada com zeros
@@ -35,7 +35,7 @@ final class Rules {
     record BankRule(
             int accountLength,
             String letter,
-            Function<String, List<String>> agencyDv,
+            Function<String, List<String>> branchDv,
             BiFunction<String, String, List<String>> accountDv) {}
 
     private static Map<String, BankRule> rules() {
@@ -45,23 +45,23 @@ final class Rules {
                 new BankRule(
                         8,
                         "X",
-                        agency -> List.of(mod11BancoDoBrasil(agency)),
-                        (agency, account) -> List.of(mod11BancoDoBrasil(account))));
+                        branch -> List.of(mod11BancoDoBrasil(branch)),
+                        (branch, account) -> List.of(mod11BancoDoBrasil(account))));
         rules.put(
                 "033",
                 new BankRule(
-                        8, "", null, (agency, account) -> List.of(santander(agency, account))));
+                        8, "", null, (branch, account) -> List.of(santander(branch, account))));
         rules.put(
                 "237",
                 new BankRule(
                         7,
                         "P",
-                        agency -> mod11Bradesco(agency),
-                        (agency, account) -> mod11Bradesco(account)));
+                        branch -> mod11Bradesco(branch),
+                        (branch, account) -> mod11Bradesco(account)));
         rules.put(
                 "341",
                 new BankRule(
-                        5, "", null, (agency, account) -> List.of(mod10Itau(agency + account))));
+                        5, "", null, (branch, account) -> List.of(mod10Itau(branch + account))));
         return rules;
     }
 
@@ -126,8 +126,8 @@ final class Rules {
      * multiplicados por 9,7,3,1,0,0,9,7,1,3,1,9,7,3, guardando a unidade de cada produto; o dígito
      * verificador é 10 menos a unidade do total (0 quando ela é 0).
      */
-    static String santander(String agency, String account) {
-        String digits = agency + "00" + account;
+    static String santander(String branch, String account) {
+        String digits = branch + "00" + account;
         int sum = 0;
         for (int i = 0; i < SANTANDER_WEIGHTS.length; i++) {
             sum += (digit(digits, i) * SANTANDER_WEIGHTS[i]) % 10;

@@ -123,7 +123,7 @@ class BoletoTest {
     }
 
     @Test
-    void decodesABancarioBoleto() {
+    void decodesABankBoleto() {
         BoletoInfo info = Boleto.parse(SANTANDER_LINE).orElseThrow();
         assertEquals(
                 new BoletoInfo(
@@ -182,7 +182,7 @@ class BoletoTest {
     }
 
     @Test
-    void decodesAnArrecadacaoBoleto() {
+    void decodesACollectionBoleto() {
         BoletoInfo info =
                 Boleto.parse("82820000009999901231234567890123456789012345").orElseThrow();
         assertEquals(
@@ -233,7 +233,7 @@ class BoletoTest {
             }
             String head = "8" + segment + "6";
             String tail = "0".repeat(40);
-            String barcode = withArrecadacaoDigit(head, tail);
+            String barcode = withCollectionDigit(head, tail);
             BoletoInfo info = Boleto.parse(barcode).orElseThrow();
             assertEquals(segment, info.segment());
             assertEquals(names[segment - 1], info.segmentName());
@@ -241,7 +241,7 @@ class BoletoTest {
     }
 
     /** Um código de barras com o dígito verificador geral certo, achado testando os dez dígitos. */
-    private static String withArrecadacaoDigit(String head, String tail) {
+    private static String withCollectionDigit(String head, String tail) {
         for (int digit = 0; digit <= 9; digit++) {
             String barcode = head + digit + tail;
             if (Boleto.isValid(barcode)) {
@@ -252,7 +252,7 @@ class BoletoTest {
     }
 
     @Test
-    void rejectsAnArrecadacaoShapeThatIsNotOne() {
+    void rejectsACollectionShapeThatIsNotOne() {
         // 47 dígitos começando com 8: uma linha do bancário não pode começar com 8.
         assertEquals(ReasonCode.INVALID_FORMAT, reason("8" + "0".repeat(46)));
         // 48 dígitos que não começam com 8.
@@ -297,7 +297,7 @@ class BoletoTest {
     }
 
     @Test
-    void theGeneralDigitOfABancarioBarcodeIsOneForRemaindersZeroAndOne() {
+    void theGeneralDigitOfABankBarcodeIsOneForRemaindersZeroAndOne() {
         assertTrue(Boleto.isValid("00191100000000100000000000000000000000000000"));
         assertTrue(Boleto.isValid("00191100000000100000000000000000000000000001"));
         assertTrue(Boleto.isValid("00191100000000100000000000000000000000000006"));

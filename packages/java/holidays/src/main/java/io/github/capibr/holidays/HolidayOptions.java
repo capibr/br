@@ -1,8 +1,8 @@
 package io.github.capibr.holidays;
 
 /**
- * Opções de {@link Feriados#isHoliday(LocalDate, HolidayOptions)} e {@link
- * Feriados#nextHoliday(LocalDate, HolidayOptions)}: o objeto de opções de TypeScript, os argumentos
+ * Opções de {@link Holidays#isHoliday(LocalDate, HolidayOptions)} e {@link
+ * Holidays#nextHoliday(LocalDate, HolidayOptions)}: o objeto de opções de TypeScript, os argumentos
  * nomeados de PHP e os argumentos nomeados de Python. Comece com {@link #defaults()} e mude um
  * campo com os métodos {@code with}, cada um devolvendo um novo record.
  *

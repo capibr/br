@@ -1,7 +1,7 @@
 package io.github.capibr.businessdays;
 
 /**
- * Opções compartilhadas por todas as funções de {@link DiasUteis}: o objeto de opções de
+ * Opções compartilhadas por todas as funções de {@link BusinessDays}: o objeto de opções de
  * TypeScript, os argumentos nomeados de PHP e os argumentos nomeados de Python. Comece com {@link
  * #defaults()} e mude um campo com os métodos {@code with}, cada um devolvendo um novo record.
  *

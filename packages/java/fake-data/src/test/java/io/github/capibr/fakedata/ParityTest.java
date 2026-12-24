@@ -91,8 +91,8 @@ class ParityTest {
         String uf = o.has("uf") ? o.get("uf").getAsString() : null;
         switch (function) {
             case "person" -> {
-                PessoaOptions options =
-                        PessoaOptions.defaults()
+                PersonOptions options =
+                        PersonOptions.defaults()
                                 .withSeed(seed)
                                 .withFormatted(formatted)
                                 .withReferenceDate(referenceDate)
@@ -112,14 +112,14 @@ class ParityTest {
                 if (o.has("pix")) {
                     options =
                             options.withPix(
-                                    byCode(PessoaPixType.class, o.get("pix").getAsString())
+                                    byCode(PersonPixType.class, o.get("pix").getAsString())
                                             .orElseThrow(IllegalArgumentException::new));
                 }
-                return Gerador.pessoa(options).toMap();
+                return FakeData.person(options).toMap();
             }
             case "company" -> {
-                return Gerador.empresa(
-                                EmpresaOptions.defaults()
+                return FakeData.company(
+                                CompanyOptions.defaults()
                                         .withSeed(seed)
                                         .withFormatted(formatted)
                                         .withReferenceDate(referenceDate)
@@ -130,8 +130,8 @@ class ParityTest {
                         .toMap();
             }
             case "vehicle" -> {
-                return Gerador.veiculo(
-                                VeiculoOptions.defaults()
+                return FakeData.vehicle(
+                                VehicleOptions.defaults()
                                         .withSeed(seed)
                                         .withFormatted(formatted)
                                         .withReferenceDate(referenceDate)
@@ -141,8 +141,8 @@ class ParityTest {
                         .toMap();
             }
             case "paymentCard" -> {
-                CartaoOptions options =
-                        CartaoOptions.defaults()
+                PaymentCardOptions options =
+                        PaymentCardOptions.defaults()
                                 .withSeed(seed)
                                 .withFormatted(formatted)
                                 .withReferenceDate(referenceDate);
@@ -152,14 +152,14 @@ class ParityTest {
                                     byCode(CardBrand.class, o.get("brand").getAsString())
                                             .orElseThrow(IllegalArgumentException::new));
                 }
-                return Gerador.cartao(options).toMap();
+                return FakeData.paymentCard(options).toMap();
             }
             default -> throw new AssertionError(function);
         }
     }
 
     @Test
-    void isTheGeradorSpec() throws IOException {
+    void isTheFakeDataSpec() throws IOException {
         JsonObject spec = spec();
         assertEquals("fake-data", spec.get("document").getAsString());
         assertFalse(spec.getAsJsonArray("cases").isEmpty());
@@ -216,7 +216,7 @@ class ParityTest {
     @MethodSource("sequences")
     void sequencesMatchTheSpec(int index, JsonObject c) {
         List<Object> outputs =
-                Gerador.withSeed(
+                FakeData.withSeed(
                         c.get("seed").getAsLong(),
                         () -> {
                             List<Object> out = new ArrayList<>();
