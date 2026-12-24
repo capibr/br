@@ -61,6 +61,7 @@ npm run build          # compila na ordem do package.json, a começar pelo core
 (cd packages/php/phone && composer install)
 (cd packages/php/rg && composer install)
 (cd packages/php/bank-account && composer install)
+(cd packages/php/ibge && composer install)
 (cd packages/php/fake-data && composer install)
 (cd packages/php/faker-provider && composer install)
 
@@ -75,7 +76,7 @@ python -m pip install -e packages/python/core -e packages/python/cpf -e packages
     -e packages/python/pix-copia-e-cola -e packages/python/chave-nfe -e packages/python/holidays \
     -e packages/python/business-days -e packages/python/number-to-words -e packages/python/ddd \
     -e packages/python/phone -e packages/python/rg -e packages/python/bank-account \
-    -e packages/python/fake-data
+    -e packages/python/ibge -e packages/python/fake-data
 (cd packages/python/core && python -m pip install --group dev)
 
 # Java: um build Maven em packages/java, com um módulo por pacote (core, cpf, cnpj, pix, ie...)
@@ -110,6 +111,7 @@ packages/
   js/phone                @capibr/phone             telefones pelas regras da Anatel em TypeScript
   js/rg                   @capibr/rg                RG e CIN em TypeScript
   js/bank-account         @capibr/bank-account      agência e conta com dígito verificador em TypeScript
+  js/ibge                 @capibr/ibge              estados e municípios do IBGE em TypeScript
   js/fake-data            @capibr/fake-data         dados de teste coerentes e repetíveis em TypeScript
   js/faker                @capibr/faker             plugin do Faker (@faker-js/faker) em TypeScript
   js/cli                  @capibr/cli               a linha de comando capibr, sobre os pacotes JavaScript
@@ -137,6 +139,7 @@ packages/
   php/phone               capibr/phone              telefones pelas regras da Anatel em PHP
   php/rg                  capibr/rg                 RG e CIN em PHP
   php/bank-account        capibr/bank-account       agência e conta com dígito verificador em PHP
+  php/ibge                capibr/ibge               estados e municípios do IBGE em PHP
   php/fake-data           capibr/fake-data          dados de teste coerentes e repetíveis em PHP
   php/faker-provider      capibr/faker-provider     provider do Faker (fakerphp/faker) em PHP
   python/core             capibr-core               base comum em Python (capibr.core)
@@ -163,6 +166,7 @@ packages/
   python/phone            capibr-phone              telefones pelas regras da Anatel em Python (capibr.phone)
   python/rg               capibr-rg                 RG e CIN em Python (capibr.rg)
   python/bank-account     capibr-bank-account       agência e conta com dígito verificador em Python (capibr.bank_account)
+  python/ibge             capibr-ibge               estados e municípios do IBGE em Python (capibr.ibge)
   python/fake-data        capibr-fake-data          dados de teste coerentes e repetíveis em Python (capibr.fake_data)
   python/scripts          mutation.sh               o gate de mutação dos pacotes Python
   java/pom.xml            capibr-java-parent        build Maven comum dos pacotes Java (não é publicado)
@@ -190,6 +194,7 @@ packages/
   java/phone              capibr-phone              telefones pelas regras da Anatel em Java (io.github.capibr.phone)
   java/rg                 capibr-rg                 RG e CIN em Java (io.github.capibr.rg)
   java/bank-account       capibr-bank-account       agência e conta com dígito verificador em Java (io.github.capibr.bankaccount)
+  java/ibge               capibr-ibge               estados e municípios do IBGE em Java (io.github.capibr.ibge)
   java/fake-data          capibr-fake-data          dados de teste coerentes e repetíveis em Java (io.github.capibr.fakedata)
   java/scripts            GenerateTables.java       gera as tabelas Java de holidays, ddd e phone
 spec/
@@ -216,6 +221,7 @@ spec/
   phone.json                                        casos do telefone
   rg.json                                           casos do RG e da CIN
   bank-account.json                                 casos de agência e conta
+  ibge.json                                         casos de UFs e municípios do IBGE
   fake-data.json                                    listas, sequência da semente e saídas esperadas
   faker.json                                        métodos das integrações com o Faker e chamadas a conferir
   schema/                                           formato dos arquivos da spec (document.schema.json e
@@ -403,8 +409,9 @@ e Java.
   lista em `commitlint.config.js`: `core`, `cpf`, `cnpj`, `pix`, `ie`, `cnh`, `renavam`,
   `license-plate`, `pis`, `cns`, `titulo-eleitor`, `certidao`, `payment-card`, `cep`, `boleto`,
   `pix-copia-e-cola`, `chave-nfe`, `holidays`, `business-days`, `number-to-words`, `ddd`, `phone`,
-  `rg`, `bank-account`, `fake-data`, `faker`, `faker-provider`, `cli`, `js`, `php`, `python`,
-  `java`, `ci`, `deps`, `docs` ou `spec`. Exemplos: `feat(cpf): ...`, `fix(core): ...`, `docs: ...`.
+  `rg`, `bank-account`, `ibge`, `fake-data`, `faker`, `faker-provider`, `cli`, `js`, `php`,
+  `python`, `java`, `ci`, `deps`, `docs` ou `spec`. Exemplos: `feat(cpf): ...`, `fix(core): ...`,
+  `docs: ...`.
 - O merge é sempre squash, então o título do pull request vira o commit na `main` e decide a
   próxima versão: `feat` sobe a versão, `fix` e `perf` também; `docs`, `test`, `ci` e `chore`
   não geram versão. Uma mudança que quebra a API leva `!` (`feat(cpf)!: ...`).
@@ -440,7 +447,7 @@ O trusted publishing é configurado no npm, não aqui. Para cada pacote (`@capib
 `@capibr/certidao`, `@capibr/payment-card`, `@capibr/cep`, `@capibr/boleto`,
 `@capibr/pix-copia-e-cola`, `@capibr/chave-nfe`, `@capibr/holidays`, `@capibr/business-days`,
 `@capibr/number-to-words`, `@capibr/ddd`, `@capibr/phone`, `@capibr/rg`, `@capibr/bank-account`,
-`@capibr/fake-data`, `@capibr/faker` e `@capibr/cli`):
+`@capibr/ibge`, `@capibr/fake-data`, `@capibr/faker` e `@capibr/cli`):
 
 1. **Primeira publicação**: o npm só deixa configurar o trusted publisher num pacote que já
    existe. Se o pacote ainda não está no npm, publique a versão 0.1.0 à mão, com a sua conta
@@ -472,6 +479,7 @@ O trusted publishing é configurado no npm, não aqui. Para cada pacote (`@capib
     (cd packages/js/phone && npm publish --access public)
     (cd packages/js/rg && npm publish --access public)
     (cd packages/js/bank-account && npm publish --access public)
+    (cd packages/js/ibge && npm publish --access public)
     (cd packages/js/fake-data && npm publish --access public)
     (cd packages/js/faker && npm publish --access public)
     (cd packages/js/cli && npm publish --access public)
