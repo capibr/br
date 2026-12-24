@@ -9,7 +9,7 @@ from typing import TypeVar
 
 from capibr import cep as cep_package
 from capibr import cpf as cpf_package
-from capibr import phone as telefone_package
+from capibr import phone as phone_package
 from capibr.cnh import Cnh
 from capibr.cnpj import Cnpj
 from capibr.cns import Cns
@@ -18,13 +18,13 @@ from capibr.cpf import Cpf
 from capibr.ddd import all as all_ddds
 from capibr.fake_data._dates import minus_years, parse_date, today
 from capibr.fake_data._records import (
-    CartaoTeste,
-    Empresa,
-    Pessoa,
-    PessoaPixType,
+    Company,
+    Person,
+    PersonPixType,
     PixKey,
     Sex,
-    Veiculo,
+    TestPaymentCard,
+    Vehicle,
 )
 from capibr.fake_data._seed import with_seed
 from capibr.fake_data._tables import (
@@ -39,9 +39,9 @@ from capibr.fake_data._tables import (
     UFS,
 )
 from capibr.ie import Ie
-from capibr.license_plate import Placa
-from capibr.payment_card import CardBrand, Cartao
-from capibr.phone import Telefone
+from capibr.license_plate import LicensePlate
+from capibr.payment_card import CardBrand, PaymentCard
+from capibr.phone import Phone
 from capibr.pis import Pis
 from capibr.pix import Pix
 from capibr.renavam import Renavam
@@ -50,7 +50,7 @@ from capibr.titulo_eleitor import TituloEleitor
 
 _T = TypeVar("_T")
 
-PESSOA_PIX_TYPES: tuple[str, ...] = ("cpf", "email", "phone", "evp")
+PERSON_PIX_TYPES: tuple[str, ...] = ("cpf", "email", "phone", "evp")
 """Os tipos de chave PIX que uma pessoa pode receber."""
 
 ASCII_UPPER = str.maketrans(string.ascii_lowercase, string.ascii_uppercase)
@@ -60,7 +60,7 @@ TITULO_DRAWS = 10_000
 """Máximo de títulos sorteados até sair o código do estado (1 em 28 o traz, então sempre sai)."""
 
 
-def pessoa(  # noqa: PLR0913 (as opções do gerador)
+def person(  # noqa: PLR0913 (as opções do gerador)
     *,
     seed: int | None = None,
     formatted: bool = False,
@@ -69,8 +69,8 @@ def pessoa(  # noqa: PLR0913 (as opções do gerador)
     sex: Sex | None = None,
     min_age: int = 18,
     max_age: int = 80,
-    pix: PessoaPixType | None = None,
-) -> Pessoa:
+    pix: PersonPixType | None = None,
+) -> Person:
     """Uma pessoa fictícia.
 
     Nome, sexo, data de nascimento e idade, CPF, RG, CNH, título de eleitor do estado,
@@ -95,7 +95,7 @@ def pessoa(  # noqa: PLR0913 (as opções do gerador)
     _check_pix(pix)
     reference = _reference_day(reference_date)
 
-    def build() -> Pessoa:
+    def build() -> Person:
         state = _resolve_uf(uf)
         chosen_sex: Sex = sex if sex is not None else ("F" if random_int(0, 1) == 0 else "M")
         first_name = _pick(FIRST_NAMES[chosen_sex])
@@ -118,17 +118,17 @@ def pessoa(  # noqa: PLR0913 (as opções do gerador)
         cns = Cns.generate(formatted=formatted)
         cep = _cep_for(state, formatted=formatted)
         ddd = _pick(_ddds_of(state))
-        phone = Telefone.generate("landline", ddd, formatted=formatted)
-        mobile = Telefone.generate("mobile", ddd, formatted=formatted)
+        phone = Phone.generate("landline", ddd, formatted=formatted)
+        mobile = Phone.generate("mobile", ddd, formatted=formatted)
         email = f"{_fold(first_name)}.{_fold(last_name)}{random_int(10, 99)}@{_pick(EMAIL_DOMAINS)}"
 
         keys: dict[str, Callable[[], str]] = {
             "cpf": lambda: cpf_package.strip(cpf),
             "email": lambda: email,
-            "phone": lambda: f"+55{telefone_package.strip(mobile)}",
+            "phone": lambda: f"+55{phone_package.strip(mobile)}",
             "evp": lambda: Pix.generate("evp"),
         }
-        return Pessoa(
+        return Person(
             name=f"{first_name} {SURNAMES[middle]} {last_name}",
             sex=chosen_sex,
             birth_date=birth,
@@ -150,26 +150,26 @@ def pessoa(  # noqa: PLR0913 (as opções do gerador)
     return _seeded(seed, build)
 
 
-def empresa(
+def company(
     *,
     seed: int | None = None,
     formatted: bool = False,
     reference_date: datetime.date | str | None = None,
     uf: str | None = None,
     alphanumeric: bool = False,
-) -> Empresa:
+) -> Company:
     """Uma empresa fictícia.
 
     Razão social e nome fantasia, CNPJ (numérico ou, com ``alphanumeric``, alfanumérico),
     Inscrição Estadual válida para o estado, data de abertura, CEP e telefone fixo do
     estado e um e-mail num subdomínio de ``example.com``. As opções são as de
-    :func:`pessoa`. Lança :class:`ValidationError` (motivo ``unknown_uf``) quando ``uf``
+    :func:`person`. Lança :class:`ValidationError` (motivo ``unknown_uf``) quando ``uf``
     não é um estado do Brasil, e :class:`ValueError` quando outra opção está fora da
     faixa.
     """
     reference = _reference_day(reference_date)
 
-    def build() -> Empresa:
+    def build() -> Company:
         state = _resolve_uf(uf)
         surname = _pick(SURNAMES)
         activity = _pick(ACTIVITIES)
@@ -179,8 +179,8 @@ def empresa(
         ie = Ie.generate(state)
         opening_date = reference - datetime.timedelta(days=random_int(30, 14_600))
         cep = _cep_for(state, formatted=formatted)
-        phone = Telefone.generate("landline", _pick(_ddds_of(state)), formatted=formatted)
-        return Empresa(
+        phone = Phone.generate("landline", _pick(_ddds_of(state)), formatted=formatted)
+        return Company(
             legal_name=legal_name,
             trade_name=trade_name,
             cnpj=cnpj,
@@ -195,22 +195,22 @@ def empresa(
     return _seeded(seed, build)
 
 
-def veiculo(
+def vehicle(
     *,
     seed: int | None = None,
     formatted: bool = False,
     reference_date: datetime.date | str | None = None,
     old_plate: bool = False,
-) -> Veiculo:
+) -> Vehicle:
     """Um veículo fictício: placa (Mercosul, ou antiga com ``old_plate``), RENAVAM e ano do modelo.
 
     Lança :class:`ValueError` quando uma opção está fora da faixa.
     """
     year = _reference_day(reference_date).year
 
-    def build() -> Veiculo:
-        return Veiculo(
-            placa=Placa.generate(formatted=formatted, old=old_plate),
+    def build() -> Vehicle:
+        return Vehicle(
+            license_plate=LicensePlate.generate(formatted=formatted, old=old_plate),
             renavam=Renavam.generate(),
             model_year=random_int(year - 20, year + 1),
         )
@@ -218,13 +218,13 @@ def veiculo(
     return _seeded(seed, build)
 
 
-def cartao(
+def payment_card(
     *,
     seed: int | None = None,
     formatted: bool = False,
     reference_date: datetime.date | str | None = None,
     brand: CardBrand = "visa",
-) -> CartaoTeste:
+) -> TestPaymentCard:
     """Um cartão fictício para testes: um número da bandeira que passa no Luhn e uma validade.
 
     Nenhum emissor o fez, então ele não paga nada; use-o só onde um teste precisa de um
@@ -233,11 +233,11 @@ def cartao(
     """
     year = _reference_day(reference_date).year
 
-    def build() -> CartaoTeste:
-        number = Cartao.generate(brand, formatted=formatted)
+    def build() -> TestPaymentCard:
+        number = PaymentCard.generate(brand, formatted=formatted)
         month = random_int(1, 12)
         expiry_year = (year + random_int(1, 8)) % 100
-        return CartaoTeste(number=number, brand=brand, expiry=f"{month:02d}/{expiry_year:02d}")
+        return TestPaymentCard(number=number, brand=brand, expiry=f"{month:02d}/{expiry_year:02d}")
 
     return _seeded(seed, build)
 
@@ -288,8 +288,8 @@ def _ddds_of(uf: str) -> list[str]:
 def _titulo_for(uf: str) -> str:
     """Um título de eleitor emitido em ``uf``: sorteado até um trazer o código do estado."""
     code = TITULO_UF_CODES[uf]
-    titulos = (TituloEleitor.generate() for _ in range(TITULO_DRAWS))
-    return next(titulo for titulo in titulos if titulo[8:10] == code)
+    voter_ids = (TituloEleitor.generate() for _ in range(TITULO_DRAWS))
+    return next(voter_id for voter_id in voter_ids if voter_id[8:10] == code)
 
 
 def _check_sex(sex: object) -> None:
@@ -303,5 +303,5 @@ def _check_age(age: object) -> None:
 
 
 def _check_pix(pix: object) -> None:
-    if pix is not None and pix not in PESSOA_PIX_TYPES:
+    if pix is not None and pix not in PERSON_PIX_TYPES:
         raise ValueError(f"gerador: pix must be 'cpf', 'email', 'phone' or 'evp', got {pix!r}")

@@ -11,7 +11,7 @@ from capibr.payment_card import CardBrand
 Sex = Literal["F", "M"]
 """Sexo da pessoa gerada: ``F`` (feminino) ou ``M`` (masculino)."""
 
-PessoaPixType = Literal["cpf", "email", "phone", "evp"]
+PersonPixType = Literal["cpf", "email", "phone", "evp"]
 """Os tipos de chave PIX que uma pessoa gerada pode receber (pessoa não tem CNPJ)."""
 
 
@@ -19,7 +19,7 @@ PessoaPixType = Literal["cpf", "email", "phone", "evp"]
 class PixKey:
     """Uma chave PIX de uma pessoa gerada."""
 
-    type: PessoaPixType
+    type: PersonPixType
     key: str
     """A chave como o PIX a aceita, sem máscara (a chave de telefone é ``+55`` e o número)."""
 
@@ -29,10 +29,10 @@ class PixKey:
 
 
 @dataclass(frozen=True)
-class Pessoa:
+class Person:
     """Uma pessoa fictícia cujos documentos concordam entre si e com o estado.
 
-    Espelha o ``Pessoa`` do TypeScript e a classe de mesmo nome do PHP; :meth:`to_dict` dá
+    Espelha o ``Person`` do TypeScript e a classe de mesmo nome do PHP; :meth:`to_dict` dá
     as chaves em camelCase (e a data como ``YYYY-MM-DD``) das outras linguagens.
     """
 
@@ -83,7 +83,7 @@ class Pessoa:
 
 
 @dataclass(frozen=True)
-class Empresa:
+class Company:
     """Uma empresa fictícia cujos documentos concordam entre si e com o estado."""
 
     legal_name: str
@@ -117,22 +117,30 @@ class Empresa:
 
 
 @dataclass(frozen=True)
-class Veiculo:
+class Vehicle:
     """Um veículo fictício."""
 
-    placa: str
+    license_plate: str
     renavam: str
     model_year: int
     """De 20 anos antes do ano de referência até o ano seguinte a ele."""
 
     def to_dict(self) -> dict[str, str | int]:
         """Os campos como dados simples, no formato do objeto TypeScript."""
-        return {"licensePlate": self.placa, "renavam": self.renavam, "modelYear": self.model_year}
+        return {
+            "licensePlate": self.license_plate,
+            "renavam": self.renavam,
+            "modelYear": self.model_year,
+        }
 
 
 @dataclass(frozen=True)
-class CartaoTeste:
+class TestPaymentCard:
     """Um cartão de pagamento fictício, só para testes: passa no Luhn, mas nenhum emissor o fez."""
+
+    # O nome começa com Test, mas a classe não é de testes: isto evita que o pytest tente
+    # coletá-la (e avise) num módulo de testes que a importa.
+    __test__ = False
 
     number: str
     brand: CardBrand

@@ -5,32 +5,32 @@ A mesma semente dá os mesmos dados em Python, TypeScript e PHP. A versão Pytho
 """
 
 from capibr.core import ReasonCode, ValidationError, ValidationException
-from capibr.fake_data._fake_data import cartao, empresa, pessoa, veiculo
+from capibr.fake_data._fake_data import company, payment_card, person, vehicle
 from capibr.fake_data._records import (
-    CartaoTeste,
-    Empresa,
-    Pessoa,
-    PessoaPixType,
+    Company,
+    Person,
+    PersonPixType,
     PixKey,
     Sex,
-    Veiculo,
+    TestPaymentCard,
+    Vehicle,
 )
 from capibr.fake_data._seed import with_seed
 
 __all__ = [
-    "CartaoTeste",
-    "Empresa",
-    "Pessoa",
-    "PessoaPixType",
+    "Company",
+    "Person",
+    "PersonPixType",
     "PixKey",
     "ReasonCode",
     "Sex",
+    "TestPaymentCard",
     "ValidationError",
     "ValidationException",
-    "Veiculo",
-    "cartao",
-    "empresa",
-    "pessoa",
-    "veiculo",
+    "Vehicle",
+    "company",
+    "payment_card",
+    "person",
+    "vehicle",
     "with_seed",
 ]
