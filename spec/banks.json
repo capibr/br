@@ -320,6 +320,14 @@
             "bank": null
         },
         {
+            "input": "0011",
+            "bank": null
+        },
+        {
+            "input": "x001",
+            "bank": null
+        },
+        {
             "input": "1234",
             "bank": null
         },
@@ -603,6 +611,14 @@
         },
         {
             "input": "000000000",
+            "bank": null
+        },
+        {
+            "input": "000000001",
+            "bank": null
+        },
+        {
+            "input": "x00000000",
             "bank": null
         },
         {
