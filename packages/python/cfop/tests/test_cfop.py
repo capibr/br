@@ -21,6 +21,11 @@ TITLE_5102 = (
 SPACES = ["\t", "\n", "\v", "\f", "\r", " "]
 
 
+def indexed(value: object) -> str:
+    """O id de um caso parametrizado, só ASCII: o valor pode ter o que não cabe num id de teste."""
+    return repr(value).encode("utf-8").hex()
+
+
 def codes(entries: list[CfopInfo]) -> list[str]:
     return [entry.code for entry in entries]
 
@@ -110,6 +115,7 @@ class TestFind:
             ("6101", "exit", "interstate"),
             ("7101", "exit", "foreign"),
         ],
+        ids=indexed,
     )
     def test_reads_direction_and_scope(self, code: str, direction: str, scope: str) -> None:
         entry = cfop.find(code)
@@ -156,6 +162,7 @@ class TestFind:
             "\uff15\uff11\uff10\uff12",
             "٥١٠٢",
         ],
+        ids=indexed,
     )
     def test_rejects_a_value_without_the_shape(self, value: str) -> None:
         assert cfop.find(value) is None
@@ -164,7 +171,7 @@ class TestFind:
         assert cfop.find("5100") is None
         assert cfop.find(1000) is None
 
-    @pytest.mark.parametrize("value", [None, True, False, 5102.0, b"5102", ["5102"]])
+    @pytest.mark.parametrize("value", [None, True, False, 5102.0, b"5102", ["5102"]], ids=indexed)
     def test_rejects_other_types(self, value: Any) -> None:
         assert cfop.find(value) is None
 
@@ -222,6 +229,7 @@ class TestIsValid:
             "2026-01-31",
             "2026-04-30",
         ],
+        ids=indexed,
     )
     def test_takes_every_calendar_date(self, day: str) -> None:
         assert cfop.is_valid("5102", day) is (day >= "2006-01-01")
@@ -240,6 +248,7 @@ class TestIsValid:
             "2026-01-00",
             "0000-01-01",
         ],
+        ids=indexed,
     )
     def test_rejects_a_day_out_of_the_calendar(self, day: str) -> None:
         with pytest.raises(ValueError, match=rf"^{day} is not a calendar date\.$"):
@@ -265,13 +274,14 @@ class TestIsValid:
             "\uff12\uff10\uff12\uff16-12-24",
             "2026-12-24\n",
         ],
+        ids=indexed,
     )
     def test_rejects_a_string_that_is_not_yyyy_mm_dd(self, day: str) -> None:
         with pytest.raises(ValueError, match=r"^Expected a date as yyyy-mm-dd, got ") as error:
             cfop.is_valid("5102", day)
         assert str(error.value) == f'Expected a date as yyyy-mm-dd, got "{day}".'
 
-    @pytest.mark.parametrize("value", [20261224, ["2026-12-24"], b"2026-12-24"])
+    @pytest.mark.parametrize("value", [20261224, ["2026-12-24"], b"2026-12-24"], ids=indexed)
     def test_rejects_other_types(self, value: Any) -> None:
         with pytest.raises(
             TypeError, match=r"^Expected a yyyy-mm-dd string or a datetime\.date\.$"

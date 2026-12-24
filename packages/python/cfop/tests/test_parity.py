@@ -43,15 +43,18 @@ def test_lists_every_entry_each_answered_by_find() -> None:
         assert cfop.find(entry.code) == entry
 
 
-@pytest.mark.parametrize("case", SPEC["find"], ids=lambda case: repr(case["input"]))
+def ids(cases: list[Any]) -> list[str]:
+    """Nomes só com o índice: o texto de um caso pode ter o que não cabe num id de teste."""
+    return [f"case{i}" for i in range(len(cases))]
+
+
+@pytest.mark.parametrize("case", SPEC["find"], ids=ids(SPEC["find"]))
 def test_find(case: dict[str, Any]) -> None:
     info = cfop.find(case["input"])
     assert (None if info is None else info.to_dict()) == case.get("info")
 
 
-@pytest.mark.parametrize(
-    "case", SPEC["isValid"], ids=lambda case: f"{case['input']!r} {case.get('date')!r}"
-)
+@pytest.mark.parametrize("case", SPEC["isValid"], ids=ids(SPEC["isValid"]))
 def test_is_valid(case: dict[str, Any]) -> None:
     if case.get("error"):
         with pytest.raises(ValueError, match=r"."):
@@ -60,11 +63,11 @@ def test_is_valid(case: dict[str, Any]) -> None:
         assert cfop.is_valid(case["input"], case.get("date")) is case["valid"]
 
 
-@pytest.mark.parametrize("case", SPEC["format"], ids=lambda case: repr(case["input"]))
+@pytest.mark.parametrize("case", SPEC["format"], ids=ids(SPEC["format"]))
 def test_format(case: dict[str, Any]) -> None:
     assert cfop.format(case["input"]) == case["formatted"]
 
 
-@pytest.mark.parametrize("case", SPEC["search"], ids=lambda case: repr(case["text"]))
+@pytest.mark.parametrize("case", SPEC["search"], ids=ids(SPEC["search"]))
 def test_search(case: dict[str, Any]) -> None:
     assert [entry.code for entry in cfop.search(case["text"])] == case["codes"]

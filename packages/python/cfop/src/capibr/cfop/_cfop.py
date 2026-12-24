@@ -39,16 +39,17 @@ def _fold(text: str) -> str:
     return _COMBINING.sub("", text).translate(_FOLD)
 
 
-_BY_CODE = {entry.code: entry for entry in TABLE}
-"""As entradas pelo código de quatro dígitos."""
+_BY_CODE: dict[str | None, CfopInfo] = {entry.code: entry for entry in TABLE}
+"""As entradas pelo código de quatro dígitos (``None``, o código sem forma, não acha nada)."""
 
-_HAYSTACKS = tuple(_fold(f"{entry.title}\n{entry.description}") for entry in TABLE)
-"""O título e a descrição de cada entrada, já dobrados para a busca, na ordem da tabela."""
+_HAYSTACKS = tuple((entry, _fold(f"{entry.title}\n{entry.description}")) for entry in TABLE)
+"""Cada entrada com o seu título e a sua descrição já dobrados para a busca, na ordem da tabela."""
 
 
 def _normalize(code: object) -> str | None:
     """Lê um código digitado e devolve os quatro dígitos, ou ``None`` quando ele não tem a forma."""
-    if isinstance(code, bool) or not isinstance(code, (str, int)):
+    # Um bool é um int, mas str(True) não tem a forma de um CFOP: sai None do mesmo jeito.
+    if not isinstance(code, (str, int)):
         return None
     match = _SHAPE.fullmatch(str(code))
     return None if match is None else match[1] + match[2]
@@ -87,8 +88,7 @@ def find(code: str | int) -> CfopInfo | None:
     O código vem como ``int`` (``5102``) ou ``str`` (``"5102"``, ``"5.102"``, com espaços em
     branco ASCII opcionais nas pontas). Devolve ``None`` quando ele não está na tabela.
     """
-    key = _normalize(code)
-    return None if key is None else _BY_CODE.get(key)
+    return _BY_CODE.get(_normalize(code))
 
 
 def is_valid(code: str | int, date: datetime.date | str | None = None) -> bool:
@@ -126,9 +126,7 @@ def search(text: str) -> list[CfopInfo]:
         return []
     # O ``all`` deste módulo é o da tabela; o da busca é o embutido.
     return [
-        entry
-        for entry, haystack in zip(TABLE, _HAYSTACKS, strict=True)
-        if builtins.all(term in haystack for term in terms)
+        entry for entry, haystack in _HAYSTACKS if builtins.all(term in haystack for term in terms)
     ]
 
 
