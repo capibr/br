@@ -10,7 +10,7 @@ import pytest
 from capibr import ddd
 from capibr.ddd import DddInfo, all, by_uf, info, is_valid  # noqa: A004
 from capibr.ddd._codes import CODES
-from capibr.ddd._ddd import AROUND, BY_CODE, DDD, WHITESPACE
+from capibr.ddd._ddd import AROUND, BY_CODE, DDD
 
 
 def find_source(start: Path) -> Path:
@@ -36,7 +36,6 @@ def test_constants() -> None:
     assert list(BY_CODE) == [entry.ddd for entry in CODES]
     assert AROUND.pattern == r"[\t\n\v\f\r ()]"
     assert DDD.pattern == "0?([0-9]{2})"
-    assert WHITESPACE.pattern == r"[\t\n\v\f\r ]"
 
 
 def test_info() -> None:
@@ -86,7 +85,9 @@ def test_by_uf() -> None:
     assert by_uf("GO") == ["61", "62", "64"]
     assert by_uf("DF") == ["61"]
     assert by_uf("sp") == [f"{n}" for n in range(11, 20)]
-    assert by_uf(" g o\t\n\v\f\r") == ["61", "62", "64"]
+    assert by_uf(" go\t\n\v\0\r") == ["61", "62", "64"]
+    assert by_uf("g o") == []
+    assert by_uf("\fGO") == []
     assert by_uf("XX") == []
     assert by_uf("") == []
     assert by_uf("S\u00e3o") == []

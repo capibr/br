@@ -7,23 +7,20 @@ import string
 from dataclasses import dataclass
 from typing import Literal
 
-from capibr.core import AbstractValidatableDocument, DocumentMeta, ReasonCode, random_digits
+from capibr.core import (
+    AbstractValidatableDocument,
+    DocumentMeta,
+    ReasonCode,
+    normalize_uf,
+    random_digits,
+)
 from capibr.cpf import Cpf
 
 RgType = Literal["rg", "cin"]
 """``cin`` para a Carteira de Identidade Nacional (número do CPF); ``rg`` nos outros casos."""
 
-UFS: tuple[str, ...] = (
-    *("AC", "AL", "AM", "AP", "BA", "CE", "DF", "ES", "GO", "MA", "MG", "MS", "MT", "PA"),
-    *("PB", "PE", "PI", "PR", "RJ", "RN", "RO", "RR", "RS", "SC", "SE", "SP", "TO"),
-)
-"""As 27 unidades federativas."""
-
 ASCII_UPPER = str.maketrans(string.ascii_lowercase, string.ascii_uppercase)
 """Passa para maiúsculas só as letras ASCII, como o strtoupper() do PHP."""
-
-WHITESPACE = re.compile(r"[\t\n\v\f\r ]")
-"""Espaço em branco ASCII."""
 
 SEPARATORS = re.compile(r"[\t\n\v\f\r ./-]")
 """O que o RG descarta: espaço em branco ASCII, pontos, hífens e barras."""
@@ -68,18 +65,20 @@ class Rg(AbstractValidatableDocument):
     depois de descartar os separadores. Com ``cin=True`` o número é um CPF e os seus
     dígitos verificadores são conferidos.
 
-    ``uf`` é o estado emissor (sigla da UF, em qualquer caixa, com espaço em branco ASCII
-    permitido), devolvido em ``meta.uf``; um valor que não é estado faz o número dar
-    ``unknown_uf``.
+    ``uf`` é o estado emissor: a sigla da UF em qualquer caixa (só as letras ASCII), com os
+    caracteres do trim() do PHP permitidos nas pontas (``' sp '``) e nenhum outro espaço
+    (``'S P'`` não é estado), devolvido em ``meta.uf``; um valor que não é estado faz o
+    número dar ``unknown_uf``.
     """
 
     def __init__(self, value: str, *, uf: str | None = None, cin: bool = False) -> None:
         """Guarda ``value`` como foi recebido, com o estado emissor e o tipo de número."""
         super().__init__(value)
-        code = WHITESPACE.sub("", uf).translate(ASCII_UPPER) if isinstance(uf, str) else None
-        # Um estado desconhecido reprova a validação, então nunca chega a meta.
-        self._uf_unknown = code is not None and code not in UFS
-        self._uf = code
+        # A UF segue a regra de todos os pacotes (normalize_uf() do capibr.core); um texto que
+        # não indica estado reprova a validação com unknown_uf.
+        given = uf if isinstance(uf, str) else None
+        self._uf = None if given is None else normalize_uf(given)
+        self._uf_unknown = given is not None and self._uf is None
         self._cin = cin is True
 
     @staticmethod

@@ -7,7 +7,7 @@ from typing import Any, cast, get_args
 import pytest
 
 from capibr import rg
-from capibr.core import use_source
+from capibr.core import UFS, use_source
 from capibr.rg import (
     DocumentMeta,
     ReasonCode,
@@ -17,7 +17,7 @@ from capibr.rg import (
     ValidationError,
     ValidationResult,
 )
-from capibr.rg._rg import SEPARATORS, SHAPE, UFS, WHITESPACE
+from capibr.rg._rg import SEPARATORS, SHAPE
 
 
 @pytest.fixture(autouse=True)
@@ -31,10 +31,6 @@ def reason(value: str, *, uf: str | None = None, cin: bool = False) -> ReasonCod
 
 
 def test_constants() -> None:
-    assert " ".join(UFS) == (
-        "AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO"
-    )
-    assert WHITESPACE.pattern == r"[\t\n\v\f\r ]"
     assert SEPARATORS.pattern == r"[\t\n\v\f\r ./-]"
     assert SHAPE.pattern == "[0-9]*X?"
     assert get_args(RgType) == ("rg", "cin")
@@ -81,8 +77,14 @@ def test_accepts_the_27_ufs_in_any_case() -> None:
     for uf in UFS:
         assert Rg("123456789", uf=uf).validate().meta == DocumentMeta(uf=uf, type="rg")
         assert Rg("123456789", uf=uf.lower()).validate().meta == DocumentMeta(uf=uf, type="rg")
+    for sep in ("\t", "\n", "\v", "\0", "\r", " "):
+        assert Rg("123456789", uf=f"{sep}sp{sep}").info() == RgInfo("rg", "SP", False)
+
+
+def test_inner_whitespace_and_the_form_feed_are_unknown_uf() -> None:
     for sep in ("\t", "\n", "\v", "\f", "\r", " "):
-        assert Rg("123456789", uf=f"{sep}s{sep}p{sep}").info() == RgInfo("rg", "SP", False)
+        assert reason("123456789", uf=f"s{sep}p") is ReasonCode.UNKNOWN_UF
+    assert reason("123456789", uf="\fsp") is ReasonCode.UNKNOWN_UF
 
 
 def test_a_value_that_names_no_state_is_unknown_uf_after_the_shape() -> None:

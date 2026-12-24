@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 import re
-import string
 
+from capibr.core import normalize_uf
 from capibr.ddd._codes import CODES
 from capibr.ddd._info import DddInfo
 
@@ -16,12 +16,6 @@ AROUND = re.compile(r"[\t\n\v\f\r ()]")
 
 DDD = re.compile("0?([0-9]{2})")
 """Dois dígitos, com o prefixo nacional 0 opcional na frente."""
-
-WHITESPACE = re.compile(r"[\t\n\v\f\r ]")
-"""Espaço em branco ASCII."""
-
-ASCII_UPPER = str.maketrans(string.ascii_lowercase, string.ascii_uppercase)
-"""Passa só a-z para maiúsculas, como o strtoupper() do PHP (o s longo não pode virar 'S')."""
 
 
 def info(ddd: str | int) -> DddInfo | None:
@@ -41,10 +35,12 @@ def by_uf(uf: str) -> list[str]:
     """Os códigos usados num estado, em ordem crescente.
 
     Todo código com algum município do estado na tabela da Anatel (``by_uf('GO')`` inclui
-    ``'61'``). A UF é lida em qualquer caixa, com espaço em branco ASCII permitido; um
-    estado desconhecido dá ``[]``.
+    ``'61'``). A UF é lida por :func:`capibr.core.normalize_uf`: só os caracteres do trim()
+    do PHP saem das pontas e só as letras ASCII mudam de caixa (``' sp '`` é SP, ``'S P'``
+    não é estado); um estado desconhecido dá ``[]``.
     """
-    target = WHITESPACE.sub("", uf).translate(ASCII_UPPER) if isinstance(uf, str) else None
+    # Um estado desconhecido vira None, que não está em nenhuma lista de UFs: sai [].
+    target = normalize_uf(uf) if isinstance(uf, str) else None
     return [entry.ddd for entry in CODES if target in entry.ufs]
 
 

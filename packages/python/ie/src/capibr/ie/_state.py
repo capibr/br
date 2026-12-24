@@ -3,14 +3,13 @@
 from __future__ import annotations
 
 import re
-import string
 from enum import IntEnum
 from typing import TypeAlias
 
+from capibr.core import normalize_uf
+
 TRIMMED = " \t\n\r\0\v"
 """O que o trim() do PHP remove: espaço, tab, LF, CR, NUL e tab vertical."""
-
-_UPPER = str.maketrans(string.ascii_lowercase, string.ascii_uppercase)
 
 
 class StateEnum(IntEnum):
@@ -62,16 +61,16 @@ def resolve_uf(state: object) -> str | None:
 
     Um ``int`` (membro de :class:`StateEnum` incluído) é lido como código do IBGE. Uma
     ``str`` tem as pontas aparadas como no trim() do PHP; só dígitos ASCII é lida como
-    código do IBGE (``'031'`` é MG), qualquer outra coisa como sigla de UF em qualquer
-    caixa (só letras ASCII, como o strtoupper() do PHP). Qualquer outro valor não é
-    estado.
+    código do IBGE (``'031'`` é MG), qualquer outra coisa como sigla de UF, por
+    :func:`capibr.core.normalize_uf` (a regra de UF de todos os pacotes). Qualquer outro
+    valor não é estado.
     """
     if isinstance(state, str):
         value = state.strip(TRIMMED)
         if re.fullmatch("[0-9]+", value):
             return _BY_DIGITS.get(re.sub("^0+", "", value))
-        member = StateEnum.__members__.get(value.translate(_UPPER))
-        return None if member is None else member.name
+        # As 27 siglas de normalize_uf() são os nomes dos membros de StateEnum.
+        return normalize_uf(state)
     if isinstance(state, int):
         return _BY_CODE.get(state)
     return None

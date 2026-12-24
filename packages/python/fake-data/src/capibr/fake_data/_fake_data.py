@@ -13,7 +13,7 @@ from capibr import phone as phone_package
 from capibr.cnh import Cnh
 from capibr.cnpj import Cnpj
 from capibr.cns import Cns
-from capibr.core import ReasonCode, ValidationError, random_digits, random_int
+from capibr.core import ReasonCode, ValidationError, normalize_uf, random_digits, random_int
 from capibr.cpf import Cpf
 from capibr.ddd import all as all_ddds
 from capibr.fake_data._dates import minus_years, parse_date, today
@@ -81,9 +81,10 @@ def person(  # noqa: PLR0913 (as opções do gerador)
     ``seed`` (um inteiro dentro de ±(2^53 - 1)) dá os mesmos dados em toda linguagem;
     ``formatted`` aplica a máscara nos documentos que têm uma; ``reference_date``
     (``YYYY-MM-DD`` de 1900 em diante, ou um ``datetime.date``; hoje em UTC quando None) é
-    o dia a partir do qual as idades são contadas; ``uf`` é o estado (em qualquer caixa;
-    sorteado quando None); ``sex`` é ``F`` ou ``M`` (sorteado quando None); as idades vão
-    de ``min_age`` a ``max_age`` (18 a 100). Lança :class:`ValidationError` (motivo
+    o dia a partir do qual as idades são contadas; ``uf`` é o estado (sigla em qualquer
+    caixa, com os caracteres do trim() do PHP permitidos nas pontas; sorteado quando
+    None); ``sex`` é ``F`` ou ``M`` (sorteado quando None); as idades vão de ``min_age`` a
+    ``max_age`` (18 a 100). Lança :class:`ValidationError` (motivo
     ``unknown_uf``) quando ``uf`` não é um estado do Brasil, e :class:`ValueError` quando
     outra opção está fora da faixa.
     """
@@ -261,11 +262,13 @@ def _resolve_uf(uf: object) -> str:
     """O estado dado, conferido, ou um sorteado."""
     if uf is None:
         return _pick(UFS)
-    # Maiúsculas só em ASCII, como faz o strtoupper() do PHP.
-    value = uf.translate(ASCII_UPPER) if isinstance(uf, str) else str(uf)
-    if value not in UFS:
-        raise ValidationError("fake-data", ReasonCode.UNKNOWN_UF, value)
-    return value
+    # A regra de UF de todos os pacotes: normalize_uf() do capibr.core.
+    value = str(uf)
+    code = normalize_uf(value)
+    if code is None:
+        # O erro traz o valor dado com as letras ASCII em maiúscula, como o strtoupper() do PHP.
+        raise ValidationError("fake-data", ReasonCode.UNKNOWN_UF, value.translate(ASCII_UPPER))
+    return code
 
 
 def _fold(value: str) -> str:

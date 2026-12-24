@@ -270,7 +270,7 @@ def test_takes_today_in_utc_by_default(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_rejects_an_unknown_state() -> None:
-    for uf in ("XX", "ZZ", " SP", "S\u00e3o", "\u017fP"):
+    for uf in ("XX", "ZZ", "S P", "\fSP", "S\u00a0P", "S\u00e3o", "\u017fP"):
         with pytest.raises(ValidationError) as caught:
             person(uf=uf)
         assert caught.value.document == "fake-data"
