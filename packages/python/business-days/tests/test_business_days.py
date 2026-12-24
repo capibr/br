@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 import datetime
+import time
 from typing import Any, cast
 
 import pytest
 
 from capibr import business_days
 from capibr.business_days import (
+    _business_days,
     add_business_days,
     business_days_between,
     is_business_day,
@@ -18,6 +20,7 @@ from capibr.business_days._business_days import (
     MIN_YEAR,
     _parse_date,
 )
+from capibr.holidays import Holiday, holidays
 
 D = datetime.date
 
@@ -152,3 +155,43 @@ def test_exports() -> None:
         "is_business_day",
         "next_business_day",
     ]
+
+
+def test_adds_one_million_business_days_quickly() -> None:
+    started = time.perf_counter()
+    assert add_business_days("2026-01-01", 1_000_000) == datetime.date(5971, 3, 3)
+    assert business_days_between("2026-01-01", "5971-03-03") == 1_000_000
+    # Sem o cache, cada chamada levava muitos segundos; o limite é folgado para máquinas lentas.
+    assert time.perf_counter() - started < 60
+
+
+def test_computes_the_holidays_of_each_year_once_per_call(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    calls: list[tuple[int, str | None]] = []
+    real = holidays
+
+    def counting(year: int, *, uf: str | None = None) -> list[Holiday]:
+        calls.append((year, uf))
+        return real(year, uf=uf)
+
+    monkeypatch.setattr(_business_days, "holidays", counting)
+    assert add_business_days("2026-01-01", 600, uf="SP", optional=True) == add_business_days(
+        "2026-01-01", 600, uf="sp", optional=True
+    )
+    assert calls == [
+        (2026, "SP"),
+        (2027, "SP"),
+        (2028, "SP"),
+        (2026, "sp"),
+        (2027, "sp"),
+        (2028, "sp"),
+    ]
+    calls.clear()
+    assert business_days_between("2026-12-31", "2025-01-01") == -506
+    assert calls == [(2026, None), (2025, None)]
+    calls.clear()
+    assert is_business_day("2026-01-03") is False
+    assert calls == []
+    assert is_business_day("2026-01-02") is True
+    assert calls == [(2026, None)]

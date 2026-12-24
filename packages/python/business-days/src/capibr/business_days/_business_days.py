@@ -7,7 +7,7 @@ import itertools
 import math
 import re
 
-from capibr.holidays import is_holiday
+from capibr.holidays import holidays
 
 MIN_YEAR = 1950
 """Primeiro ano que ``capibr.holidays`` conhece."""
@@ -28,7 +28,7 @@ def is_business_day(
     ``optional``, ponto facultativo federal. ``date`` é um ``datetime.date`` (um
     ``datetime`` vale pela sua data) ou um texto ``yyyy-mm-dd``.
     """
-    return _is_open(_parse_date(date), uf=uf, optional=optional)
+    return _Calendar(uf=uf, optional=optional).is_open(_parse_date(date))
 
 
 def add_business_days(
@@ -47,7 +47,8 @@ def add_business_days(
         return day
     step = datetime.timedelta(days=math.copysign(1, amount))
     walk = (_shift(day, i * step) for i in itertools.count(1))
-    open_days = (other for other in walk if _is_open(other, uf=uf, optional=optional))
+    calendar = _Calendar(uf=uf, optional=optional)
+    open_days = (other for other in walk if calendar.is_open(other))
     return next(itertools.islice(open_days, abs(amount) - 1, None))
 
 
@@ -68,9 +69,10 @@ def business_days_between(
     first = _parse_date(start)
     delta = (_parse_date(end) - first).days
     step = datetime.timedelta(days=math.copysign(1, delta))
+    calendar = _Calendar(uf=uf, optional=optional)
     count = 0
     for i in range(1, abs(delta) + 1):
-        if _is_open(first + i * step, uf=uf, optional=optional):
+        if calendar.is_open(first + i * step):
             count += step.days
     return count
 
@@ -82,11 +84,33 @@ def next_business_day(
     return add_business_days(date, 1, uf=uf, optional=optional)
 
 
-def _is_open(day: datetime.date, *, uf: str | None, optional: bool) -> bool:
-    """De segunda a sexta e sem ser feriado."""
-    if day.weekday() >= 5:  # sábado (5) e domingo (6)
-        return False
-    return not is_holiday(day, uf=uf, optional=optional)
+class _Calendar:
+    """Diz se um dia é útil sob ``uf`` e ``optional``.
+
+    Os dias fechados de cada ano saem de uma só chamada a ``holidays()`` por ano, guardada
+    enquanto o objeto vive (uma chamada de :func:`add_business_days` ou
+    :func:`business_days_between`), para que intervalos de milhares de anos não recalculem
+    as regras de feriado a cada dia. Fora dos anos de 1950 a 9999, ``holidays()`` lança o
+    erro, como antes.
+    """
+
+    def __init__(self, *, uf: str | None, optional: bool) -> None:
+        """Guarda as opções; nenhum ano é calculado antes de ser pedido."""
+        self._uf = uf
+        self._optional = optional
+        self._closed: dict[int, frozenset[datetime.date]] = {}
+
+    def is_open(self, day: datetime.date) -> bool:
+        """De segunda a sexta e sem ser feriado."""
+        if day.weekday() >= 5:  # sábado (5) e domingo (6)
+            return False
+        if day.year not in self._closed:
+            self._closed[day.year] = frozenset(
+                holiday.date
+                for holiday in holidays(day.year, uf=self._uf)
+                if self._optional or holiday.type != "optional"
+            )
+        return day not in self._closed[day.year]
 
 
 def _shift(day: datetime.date, offset: datetime.timedelta) -> datetime.date:
