@@ -222,7 +222,21 @@ export function php(banks, header) {
 
 /** packages/python/banks/src/capibr/banks/_table.py, já no formato do `ruff format`. */
 export function python(banks, header) {
-    const quote = (v) => JSON.stringify(v);
+    // Um texto que passaria das 100 colunas do ruff vira uma concatenação implícita entre
+    // parênteses, quebrada nos espaços.
+    const quote = (v) => {
+        if (8 + JSON.stringify(v).length + 1 <= 100) return JSON.stringify(v);
+        const parts = [''];
+        for (const word of v.split(/(?<= )/)) {
+            const last = parts.length - 1;
+            if (parts[last] !== '' && 12 + JSON.stringify(parts[last] + word).length > 100) {
+                parts.push(word);
+            } else {
+                parts[last] += word;
+            }
+        }
+        return `(\n${parts.map((part) => `            ${JSON.stringify(part)}`).join('\n')}\n        )`;
+    };
     const lines = [
         ...comment('#', header),
         '"""Todos os participantes do STR, em ordem crescente de ISPB (interno)."""',
