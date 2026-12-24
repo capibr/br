@@ -17,7 +17,7 @@ OLD = re.compile("[A-Z]{3}[0-9]{4}")
 """Padrão antigo, LLLNNNN (como em ABC1234, escrita ABC-1234)."""
 
 
-class Placa(AbstractValidatableDocument):
+class LicensePlate(AbstractValidatableDocument):
     """Valida placas de veículos brasileiros nos dois padrões em uso.
 
     - Mercosul: três letras, um dígito, uma letra e dois dígitos (LLLNLNN, como em
@@ -45,7 +45,7 @@ class Placa(AbstractValidatableDocument):
             + _digit()
             + _digit()
         )
-        return Placa(plate).format() if formatted else plate
+        return LicensePlate(plate).format() if formatted else plate
 
     def _document_name(self) -> str:
         return "license-plate"

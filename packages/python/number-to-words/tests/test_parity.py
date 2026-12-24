@@ -6,6 +6,7 @@ Casos novos ou mudados só nesse JSON.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -29,23 +30,24 @@ SPEC: dict[str, Any] = json.loads(
 CASES: list[dict[str, Any]] = SPEC["cases"]
 
 
-# Os nomes do spec para os argumentos que a API ainda chama em português.
-ARGS = {"feminine": "feminino", "alternateFourteen": "quatorze"}
+def snake(name: str) -> str:
+    """O snake_case de um nome camelCase do spec (``alternateFourteen``: ``alternate_fourteen``)."""
+    return re.sub("[A-Z]", lambda m: f"_{m.group().lower()}", name)
 
 
 def run(case: dict[str, Any]) -> str:
-    args = {ARGS[name]: value for name, value in case["args"].items() if name != "value"}
+    args = {snake(name): value for name, value in case["args"].items() if name != "value"}
     value = case["args"]["value"]
     function = case["function"]
     if function == "cardinal":
-        return number_to_words.numero(value, **args)
+        return number_to_words.cardinal(value, **args)
     if function == "currency":
-        return number_to_words.moeda(value, **args)
+        return number_to_words.currency(value, **args)
     assert function == "ordinal"
     return number_to_words.ordinal(value, **args)
 
 
-def test_is_the_extenso_spec() -> None:
+def test_is_the_number_to_words_spec() -> None:
     assert SPEC["document"] == "number-to-words"
     assert len(CASES) >= 30
 

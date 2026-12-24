@@ -35,12 +35,12 @@ class _Whole(NamedTuple):
     digits: str
 
 
-def numero(value: int | str, *, feminino: bool = False, quatorze: bool = False) -> str:
+def cardinal(value: int | str, *, feminine: bool = False, alternate_fourteen: bool = False) -> str:
     """Um número inteiro por extenso, de zero a 999 quatrilhões (10^18 - 1).
 
     Os negativos com "menos". Aceita um ``int`` ou um texto de dígitos ASCII com um
-    sinal de menos opcional na frente. ``feminino`` dá as formas femininas (uma, duas,
-    duzentas) até o milhar (os milhões ficam no masculino); ``quatorze`` escreve 14 como
+    sinal de menos opcional na frente. ``feminine`` dá as formas femininas (uma, duas,
+    duzentas) até o milhar (os milhões ficam no masculino); ``alternate_fourteen`` escreve 14 como
     "quatorze" em vez de "catorze" (as duas formas estão certas). Lança
     :class:`TypeError` para outro tipo e :class:`ValueError` para um texto que não é
     número inteiro ou um número de mais de 18 dígitos.
@@ -48,35 +48,35 @@ def numero(value: int | str, *, feminino: bool = False, quatorze: bool = False) 
     whole = _read_whole(value)
     if len(whole.digits) > MAX_DIGITS:
         raise ValueError("Up to 999 quatrilhões (18 digits).")
-    words = _cardinal(whole.digits, feminino=feminino, quatorze=quatorze)
+    words = _spell_cardinal(whole.digits, feminine=feminine, alternate_fourteen=alternate_fourteen)
     return f"menos {words}" if whole.negative else words
 
 
-def moeda(value: int | str, *, quatorze: bool = False) -> str:
+def currency(value: int | str, *, alternate_fourteen: bool = False) -> str:
     """Um valor em reais por extenso.
 
-    Um ``int`` é um valor em centavos (``moeda(150)`` é "um real e cinquenta centavos");
+    Um ``int`` é um valor em centavos (``currency(150)`` é "um real e cinquenta centavos");
     um texto é um valor em reais com até duas casas decimais depois de ponto ou vírgula
-    (``moeda("1.50")``, ``moeda("1,5")``).
+    (``currency("1.50")``, ``currency("1,5")``).
     """
-    negative, reais, centavos = _read_money(value)
+    negative, reais, cents = _read_money(value)
     parts: list[str] = []
     if reais != "0":
         # Milhão, bilhão... redondos são substantivos: "um milhão de reais". reais não tem
         # zeros à esquerda, então terminar em seis zeros quer dizer milhões inteiros.
         unit = "real" if reais == "1" else "de reais" if reais.endswith("000000") else "reais"
-        parts.append(f"{_cardinal(reais, quatorze=quatorze)} {unit}")
-    if centavos != "0":
-        name = "centavo" if centavos == "1" else "centavos"
-        parts.append(f"{_cardinal(centavos, quatorze=quatorze)} {name}")
+        parts.append(f"{_spell_cardinal(reais, alternate_fourteen=alternate_fourteen)} {unit}")
+    if cents != "0":
+        name = "centavo" if cents == "1" else "centavos"
+        parts.append(f"{_spell_cardinal(cents, alternate_fourteen=alternate_fourteen)} {name}")
     words = " e ".join(parts) if parts else "zero reais"
     return f"menos {words}" if negative else words
 
 
-def ordinal(value: int | str, *, feminino: bool = False) -> str:
+def ordinal(value: int | str, *, feminine: bool = False) -> str:
     """Um número ordinal por extenso, de 1 (primeiro) a 1.999 (milésimo nonagésimo nono).
 
-    ``feminino`` dá as formas femininas: primeira, vigésima primeira.
+    ``feminine`` dá as formas femininas: primeira, vigésima primeira.
     """
     whole = _read_whole(value)
     n = int(whole.digits)
@@ -93,10 +93,10 @@ def ordinal(value: int | str, *, feminino: bool = False) -> str:
         if word
     ]
     # Toda palavra ordinal termina em "o"; a feminina termina em "a".
-    return " ".join(f"{word[:-1]}a" if feminino else word for word in words)
+    return " ".join(f"{word[:-1]}a" if feminine else word for word in words)
 
 
-def _cardinal(digits: str, *, feminino: bool = False, quatorze: bool) -> str:
+def _spell_cardinal(digits: str, *, feminine: bool = False, alternate_fourteen: bool) -> str:
     """As palavras de ``digits``, um número inteiro sem zeros à esquerda."""
     if digits == "0":
         return "zero"
@@ -111,14 +111,16 @@ def _cardinal(digits: str, *, feminino: bool = False, quatorze: bool) -> str:
         # 0 nas unidades, 1 nos milhares, 2 nos milhões...
         scale = len(classes) - 1 - i
         if scale == 0:
-            part = _up_to_thousand(group, feminino=feminino, quatorze=quatorze)
+            part = _up_to_thousand(group, feminine=feminine, alternate_fourteen=alternate_fourteen)
         elif scale == 1:
-            thousands = _up_to_thousand(group, feminino=feminino, quatorze=quatorze)
+            thousands = _up_to_thousand(
+                group, feminine=feminine, alternate_fourteen=alternate_fourteen
+            )
             part = "mil" if group == 1 else f"{thousands} mil"
         else:
             singular, plural = CLASSES[scale - 2]
             name = singular if group == 1 else plural
-            part = f"{_up_to_thousand(group, quatorze=quatorze)} {name}"
+            part = f"{_up_to_thousand(group, alternate_fourteen=alternate_fourteen)} {name}"
         # "e" antes de uma classe abaixo de cem ou de uma centena redonda (o dígito das
         # centenas ou os dois últimos dígitos são zero): "mil e cem", "mil e cinquenta", "um
         # milhão e duzentos mil"; nos outros casos, nada: "mil duzentos e um".
@@ -128,7 +130,7 @@ def _cardinal(digits: str, *, feminino: bool = False, quatorze: bool) -> str:
     return "".join(words)
 
 
-def _up_to_thousand(n: int, *, feminino: bool = False, quatorze: bool) -> str:
+def _up_to_thousand(n: int, *, feminine: bool = False, alternate_fourteen: bool) -> str:
     """De 1 a 999."""
     if n == 100:
         return "cem"
@@ -138,31 +140,31 @@ def _up_to_thousand(n: int, *, feminino: bool = False, quatorze: bool) -> str:
     if hundreds > 0:
         word = HUNDREDS[hundreds]
         # duzentos -> duzentas; cento não muda.
-        words.append(f"{word[:-2]}as" if feminino and hundreds > 1 else word)
+        words.append(f"{word[:-2]}as" if feminine and hundreds > 1 else word)
     if rest > 0:
-        words.append(_below_hundred(rest, feminino=feminino, quatorze=quatorze))
+        words.append(_below_hundred(rest, feminine=feminine, alternate_fourteen=alternate_fourteen))
     return " e ".join(words)
 
 
-def _below_hundred(n: int, *, feminino: bool, quatorze: bool) -> str:
+def _below_hundred(n: int, *, feminine: bool, alternate_fourteen: bool) -> str:
     """De 1 a 99."""
     if n < 20:
-        return _unit(n, feminino=feminino, quatorze=quatorze)
+        return _unit(n, feminine=feminine, alternate_fourteen=alternate_fourteen)
     tens = TENS[n // 10]
     units = n % 10
     if units == 0:
         return tens
-    return f"{tens} e {_digit(units, feminino=feminino)}"
+    return f"{tens} e {_digit(units, feminine=feminine)}"
 
 
-def _unit(n: int, *, feminino: bool, quatorze: bool) -> str:
+def _unit(n: int, *, feminine: bool, alternate_fourteen: bool) -> str:
     """De 1 a 19."""
-    return "quatorze" if quatorze and n == 14 else _digit(n, feminino=feminino)
+    return "quatorze" if alternate_fourteen and n == 14 else _digit(n, feminine=feminine)
 
 
-def _digit(n: int, *, feminino: bool) -> str:
+def _digit(n: int, *, feminine: bool) -> str:
     """De 1 a 19, com o feminino de um e dois."""
-    if feminino and n in (1, 2):
+    if feminine and n in (1, 2):
         return ("uma", "duas")[n - 1]
     return UNITS[n]
 

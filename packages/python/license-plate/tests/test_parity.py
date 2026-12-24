@@ -32,7 +32,7 @@ NULL_META = dict.fromkeys(
 )
 
 
-def test_is_the_placa_spec() -> None:
+def test_is_the_license_plate_spec() -> None:
     assert SPEC["document"] == "license-plate"
     assert CASES
 

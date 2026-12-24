@@ -19,7 +19,7 @@ class BankRule(NamedTuple):
     letter: str
     """A letra que o banco usa como DV, além dos dígitos de 0 a 9 ('' quando não há)."""
 
-    agency_dv: Callable[[str], tuple[str, ...]] | None
+    branch_dv: Callable[[str], tuple[str, ...]] | None
     """Os DVs aceitos de uma agência de 4 dígitos, ou None quando a agência não tem DV."""
 
     account_dv: Callable[[str, str], tuple[str, ...]]
@@ -79,14 +79,14 @@ SANTANDER_WEIGHTS: tuple[int, ...] = (9, 7, 3, 1, 0, 0, 9, 7, 1, 3, 1, 9, 7, 3)
 """Os pesos do Santander para agência (4) + ``00`` + conta (8), em ordem."""
 
 
-def santander(agency: str, account: str) -> str:
+def santander(branch: str, account: str) -> str:
     """O dígito verificador da conta no Santander.
 
     Agência, ``00`` e a conta de 8 dígitos multiplicadas por 9,7,3,1,0,0,9,7,1,3,1,9,7,3,
     ficando com a unidade de cada produto; o dígito verificador é 10 menos a unidade do
     total (0 quando ela é 0).
     """
-    digits = f"{agency}00{account}"
+    digits = f"{branch}00{account}"
     total = sum(int(digits[i]) * weight % 10 for i, weight in enumerate(SANTANDER_WEIGHTS))
     return str((10 - total % 10) % 10)
 
@@ -95,26 +95,26 @@ RULES: dict[str, BankRule] = {
     "001": BankRule(
         account_length=8,
         letter="X",
-        agency_dv=lambda agency: (mod11_banco_do_brasil(agency),),
-        account_dv=lambda _agency, account: (mod11_banco_do_brasil(account),),
+        branch_dv=lambda branch: (mod11_banco_do_brasil(branch),),
+        account_dv=lambda _branch, account: (mod11_banco_do_brasil(account),),
     ),
     "033": BankRule(
         account_length=8,
         letter="",
-        agency_dv=None,
-        account_dv=lambda agency, account: (santander(agency, account),),
+        branch_dv=None,
+        account_dv=lambda branch, account: (santander(branch, account),),
     ),
     "237": BankRule(
         account_length=7,
         letter="P",
-        agency_dv=mod11_bradesco,
-        account_dv=lambda _agency, account: mod11_bradesco(account),
+        branch_dv=mod11_bradesco,
+        account_dv=lambda _branch, account: mod11_bradesco(account),
     ),
     "341": BankRule(
         account_length=5,
         letter="",
-        agency_dv=None,
-        account_dv=lambda agency, account: (mod10_itau(agency + account),),
+        branch_dv=None,
+        account_dv=lambda branch, account: (mod10_itau(branch + account),),
     ),
 }
 """Os bancos suportados, pelo código COMPE."""

@@ -14,7 +14,7 @@ from capibr.core import (
 )
 
 CardBrand = Literal["visa", "mastercard", "amex", "elo", "hipercard"]
-"""As bandeiras que :meth:`Cartao.generate` sabe gerar."""
+"""As bandeiras que :meth:`PaymentCard.generate` sabe gerar."""
 
 BRAND_RULES: tuple[tuple[str, tuple[re.Pattern[str], ...]], ...] = (
     (
@@ -67,7 +67,7 @@ repetido).
 """
 
 
-class Cartao(AbstractValidatableDocument):
+class PaymentCard(AbstractValidatableDocument):
     """Valida números de cartão de pagamento (PAN) pelo algoritmo de Luhn (módulo 10, ISO/IEC 7812).
 
     A validação confere só a integridade: prova que o número é bem formado e passa no
@@ -91,7 +91,7 @@ class Cartao(AbstractValidatableDocument):
         prefixes, length = layout
         body = random_digits(length - 1, prefixes[random_int(0, len(prefixes) - 1)])
         value = f"{body}{_luhn_digit(body)}"
-        return Cartao(value).format() if formatted else value
+        return PaymentCard(value).format() if formatted else value
 
     def _document_name(self) -> str:
         return "payment-card"

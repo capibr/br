@@ -147,7 +147,7 @@ class Boleto(AbstractValidatableDocument):
             bank = BANK_FIRST_DIGITS[random_int(0, len(BANK_FIRST_DIGITS) - 1)]
             rest = random_digits(3, bank) + "9"
             tail = str(random_int(1000, 9999)) + random_digits(35)
-            barcode = f"{rest}{_mod11_bancario(rest + tail)}{tail}"
+            barcode = f"{rest}{_mod11_bank(rest + tail)}{tail}"
         elif boleto_type == "collection":
             head = (
                 "8"
@@ -155,7 +155,7 @@ class Boleto(AbstractValidatableDocument):
                 + VALUE_IDENTIFIERS[random_int(0, len(VALUE_IDENTIFIERS) - 1)]
             )
             tail = random_digits(40)
-            barcode = f"{head}{_arrecadacao_check_digit(head + tail)}{tail}"
+            barcode = f"{head}{_collection_check_digit(head + tail)}{tail}"
         else:
             raise ValueError(f"Unknown boleto type: {boleto_type}")
         line = _line_of(barcode)
@@ -291,13 +291,13 @@ def _sum11(digits: str) -> int:
     return total % 11
 
 
-def _mod11_arrecadacao(digits: str) -> int:
+def _mod11_collection(digits: str) -> int:
     """Módulo 11 da arrecadação: 11 menos o resto, e 0 quando o resto é 0 ou 1."""
     rest = _sum11(digits)
     return 0 if rest < 2 else 11 - rest
 
 
-def _mod11_bancario(digits: str) -> int:
+def _mod11_bank(digits: str) -> int:
     """Módulo 11 do bancário (DV geral): 11 menos o resto, e 1 no lugar de 0, 10 ou 11."""
     rest = _sum11(digits)
     return 1 if rest < 2 else 11 - rest
@@ -314,10 +314,10 @@ def _type_of(value: str) -> BoletoType:
 
 def _field_check_digit(value: str, field: str) -> int:
     """Módulo 10 para os identificadores de valor 6 e 7, módulo 11 para 8 e 9."""
-    return _mod10(field) if value[2] in ("6", "7") else _mod11_arrecadacao(field)
+    return _mod10(field) if value[2] in ("6", "7") else _mod11_collection(field)
 
 
-def _arrecadacao_check_digit(digits: str) -> int:
+def _collection_check_digit(digits: str) -> int:
     """O DV geral de um código de barras de arrecadação, sobre os outros 43 dígitos."""
     return _field_check_digit(digits, digits)
 
@@ -325,8 +325,8 @@ def _arrecadacao_check_digit(digits: str) -> int:
 def _general_check_digit_ok(barcode: str) -> bool:
     """Se o DV geral de um código de barras de 44 dígitos confere."""
     if barcode[0] == "8":
-        return str(_arrecadacao_check_digit(barcode[0:3] + barcode[4:])) == barcode[3]
-    return str(_mod11_bancario(barcode[0:4] + barcode[5:])) == barcode[4]
+        return str(_collection_check_digit(barcode[0:3] + barcode[4:])) == barcode[3]
+    return str(_mod11_bank(barcode[0:4] + barcode[5:])) == barcode[4]
 
 
 def _barcode_of(value: str) -> str:

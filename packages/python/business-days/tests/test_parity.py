@@ -43,7 +43,7 @@ def run(case: dict[str, Any]) -> object:
     return business_days.next_business_day(args["date"], **options).isoformat()
 
 
-def test_is_the_dias_uteis_spec() -> None:
+def test_is_the_business_days_spec() -> None:
     assert SPEC["document"] == "business-days"
     assert len(CASES) >= 30
 

@@ -27,7 +27,7 @@ SPEC: dict[str, Any] = json.loads(
 CASES: list[dict[str, Any]] = SPEC["cases"]
 
 
-def test_is_the_telefone_spec() -> None:
+def test_is_the_phone_spec() -> None:
     assert SPEC["document"] == "phone"
     assert CASES
 

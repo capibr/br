@@ -6,7 +6,7 @@ from typing import Any, cast
 import pytest
 
 from capibr import number_to_words
-from capibr.number_to_words import moeda, numero, ordinal
+from capibr.number_to_words import cardinal, currency, ordinal
 from capibr.number_to_words._number_to_words import MAX_DIGITS, MAX_ORDINAL, MONEY, WHOLE
 from capibr.number_to_words._words import (
     CLASSES,
@@ -89,101 +89,101 @@ def test_constants() -> None:
 
 
 def test_writes_every_number_below_twenty() -> None:
-    assert [numero(n) for n in range(20)] == BELOW_TWENTY
+    assert [cardinal(n) for n in range(20)] == BELOW_TWENTY
 
 
 def test_writes_the_tens() -> None:
-    assert numero(20) == "vinte"
-    assert numero(21) == "vinte e um"
-    assert numero(30) == "trinta"
-    assert numero(45) == "quarenta e cinco"
-    assert numero(50) == "cinquenta"
-    assert numero(60) == "sessenta"
-    assert numero(77) == "setenta e sete"
-    assert numero(80) == "oitenta"
-    assert numero(90) == "noventa"
-    assert numero(99) == "noventa e nove"
+    assert cardinal(20) == "vinte"
+    assert cardinal(21) == "vinte e um"
+    assert cardinal(30) == "trinta"
+    assert cardinal(45) == "quarenta e cinco"
+    assert cardinal(50) == "cinquenta"
+    assert cardinal(60) == "sessenta"
+    assert cardinal(77) == "setenta e sete"
+    assert cardinal(80) == "oitenta"
+    assert cardinal(90) == "noventa"
+    assert cardinal(99) == "noventa e nove"
 
 
 def test_writes_the_hundreds() -> None:
-    assert numero(100) == "cem"
-    assert numero(101) == "cento e um"
-    assert numero(110) == "cento e dez"
-    assert numero(200) == "duzentos"
-    assert numero(300) == "trezentos"
-    assert numero(400) == "quatrocentos"
-    assert numero(500) == "quinhentos"
-    assert numero(600) == "seiscentos"
-    assert numero(700) == "setecentos"
-    assert numero(800) == "oitocentos"
-    assert numero(999) == "novecentos e noventa e nove"
-    assert numero(200, feminino=True) == "duzentas"
-    assert numero(100, feminino=True) == "cem"
-    assert numero(101, feminino=True) == "cento e uma"
-    assert numero(302, feminino=True) == "trezentas e duas"
+    assert cardinal(100) == "cem"
+    assert cardinal(101) == "cento e um"
+    assert cardinal(110) == "cento e dez"
+    assert cardinal(200) == "duzentos"
+    assert cardinal(300) == "trezentos"
+    assert cardinal(400) == "quatrocentos"
+    assert cardinal(500) == "quinhentos"
+    assert cardinal(600) == "seiscentos"
+    assert cardinal(700) == "setecentos"
+    assert cardinal(800) == "oitocentos"
+    assert cardinal(999) == "novecentos e noventa e nove"
+    assert cardinal(200, feminine=True) == "duzentas"
+    assert cardinal(100, feminine=True) == "cem"
+    assert cardinal(101, feminine=True) == "cento e uma"
+    assert cardinal(302, feminine=True) == "trezentas e duas"
 
 
 def test_joins_the_classes() -> None:
-    assert numero(1000) == "mil"
-    assert numero(1001) == "mil e um"
-    assert numero(1099) == "mil e noventa e nove"
-    assert numero(1100) == "mil e cem"
-    assert numero(1101) == "mil cento e um"
-    assert numero(1200) == "mil e duzentos"
-    assert numero(1999) == "mil novecentos e noventa e nove"
-    assert numero(2000) == "dois mil"
-    assert numero(100000) == "cem mil"
-    assert numero(101000) == "cento e um mil"
-    assert numero(1000001) == "um milhão e um"
-    assert numero(1100100) == "um milhão e cem mil e cem"
-    assert numero(1234567) == (
+    assert cardinal(1000) == "mil"
+    assert cardinal(1001) == "mil e um"
+    assert cardinal(1099) == "mil e noventa e nove"
+    assert cardinal(1100) == "mil e cem"
+    assert cardinal(1101) == "mil cento e um"
+    assert cardinal(1200) == "mil e duzentos"
+    assert cardinal(1999) == "mil novecentos e noventa e nove"
+    assert cardinal(2000) == "dois mil"
+    assert cardinal(100000) == "cem mil"
+    assert cardinal(101000) == "cento e um mil"
+    assert cardinal(1000001) == "um milhão e um"
+    assert cardinal(1100100) == "um milhão e cem mil e cem"
+    assert cardinal(1234567) == (
         "um milhão duzentos e trinta e quatro mil quinhentos e sessenta e sete"
     )
 
 
-def test_writes_every_class_up_to_the_quatrilhoes() -> None:
-    assert numero(1_000_000) == "um milhão"
-    assert numero(2_000_000) == "dois milhões"
-    assert numero(1_000_000_000) == "um bilhão"
-    assert numero(3_000_000_000) == "três bilhões"
-    assert numero(1_000_000_000_000) == "um trilhão"
-    assert numero(4_000_000_000_000) == "quatro trilhões"
-    assert numero(1_000_000_000_000_000) == "um quatrilhão"
-    assert numero(5_000_000_000_000_000) == "cinco quatrilhões"
+def test_writes_every_class_up_to_the_quadrillions() -> None:
+    assert cardinal(1_000_000) == "um milhão"
+    assert cardinal(2_000_000) == "dois milhões"
+    assert cardinal(1_000_000_000) == "um bilhão"
+    assert cardinal(3_000_000_000) == "três bilhões"
+    assert cardinal(1_000_000_000_000) == "um trilhão"
+    assert cardinal(4_000_000_000_000) == "quatro trilhões"
+    assert cardinal(1_000_000_000_000_000) == "um quatrilhão"
+    assert cardinal(5_000_000_000_000_000) == "cinco quatrilhões"
 
 
 def test_keeps_millions_masculine_in_the_feminine() -> None:
-    assert numero(1, feminino=True) == "uma"
-    assert numero(2, feminino=True) == "duas"
-    assert numero(3, feminino=True) == "três"
-    assert numero(1001, feminino=True) == "mil e uma"
-    assert numero(201000, feminino=True) == "duzentas e uma mil"
-    assert numero(1_000_000, feminino=True) == "um milhão"
-    assert numero(2_200_002, feminino=True) == "dois milhões e duzentas mil e duas"
-    assert numero(12, feminino=True) == "doze"
-    assert numero(21, feminino=True) == "vinte e uma"
+    assert cardinal(1, feminine=True) == "uma"
+    assert cardinal(2, feminine=True) == "duas"
+    assert cardinal(3, feminine=True) == "três"
+    assert cardinal(1001, feminine=True) == "mil e uma"
+    assert cardinal(201000, feminine=True) == "duzentas e uma mil"
+    assert cardinal(1_000_000, feminine=True) == "um milhão"
+    assert cardinal(2_200_002, feminine=True) == "dois milhões e duzentas mil e duas"
+    assert cardinal(12, feminine=True) == "doze"
+    assert cardinal(21, feminine=True) == "vinte e uma"
 
 
-def test_quatorze() -> None:
-    assert numero(14, quatorze=True) == "quatorze"
-    assert numero(14) == "catorze"
-    assert numero(14_014_000, quatorze=True) == "quatorze milhões e quatorze mil"
-    assert numero(1516, quatorze=True) == "mil quinhentos e dezesseis"
-    assert numero(4, quatorze=True) == "quatro"
+def test_alternate_fourteen() -> None:
+    assert cardinal(14, alternate_fourteen=True) == "quatorze"
+    assert cardinal(14) == "catorze"
+    assert cardinal(14_014_000, alternate_fourteen=True) == "quatorze milhões e quatorze mil"
+    assert cardinal(1516, alternate_fourteen=True) == "mil quinhentos e dezesseis"
+    assert cardinal(4, alternate_fourteen=True) == "quatro"
 
 
 def test_takes_ints_and_digit_strings() -> None:
-    assert numero(-1) == "menos um"
-    assert numero(-0) == "zero"
-    assert numero("0012") == "doze"
-    assert numero("-0012") == "menos doze"
-    assert numero("000") == "zero"
-    assert numero("-0") == "zero"
-    assert numero(2**53 - 1) == (
+    assert cardinal(-1) == "menos um"
+    assert cardinal(-0) == "zero"
+    assert cardinal("0012") == "doze"
+    assert cardinal("-0012") == "menos doze"
+    assert cardinal("000") == "zero"
+    assert cardinal("-0") == "zero"
+    assert cardinal(2**53 - 1) == (
         "nove quatrilhões e sete trilhões cento e noventa e nove bilhões duzentos e cinquenta e"
         " quatro milhões setecentos e quarenta mil novecentos e noventa e um"
     )
-    assert numero(2**53) == (
+    assert cardinal(2**53) == (
         "nove quatrilhões e sete trilhões cento e noventa e nove bilhões duzentos e cinquenta e"
         " quatro milhões setecentos e quarenta mil novecentos e noventa e dois"
     )
@@ -191,72 +191,72 @@ def test_takes_ints_and_digit_strings() -> None:
 
 def test_rejects_what_is_not_a_whole_number_up_to_18_digits() -> None:
     with pytest.raises(ValueError, match=r"^Expected an integer, got '1e3'\.$"):
-        numero("1e3")
+        cardinal("1e3")
     for value in ("12 ", "--1", "+5", "", "\u0665", "1.0"):
         with pytest.raises(ValueError, match=r"^Expected an integer"):
-            numero(value)
+            cardinal(value)
     with pytest.raises(ValueError, match=r"^Up to 999 quatrilhões \(18 digits\)\.$"):
-        numero(10**18)
-    assert numero(10**18 - 1).startswith("novecentos e noventa e nove quatrilhões")
-    assert numero("000999999999999999999").startswith("novecentos e noventa e nove quatrilhões")
+        cardinal(10**18)
+    assert cardinal(10**18 - 1).startswith("novecentos e noventa e nove quatrilhões")
+    assert cardinal("000999999999999999999").startswith("novecentos e noventa e nove quatrilhões")
     for other in (None, 1.5, 2.0, True, b"1"):
         with pytest.raises(TypeError, match=r"^Expected an int or a string of digits\.$"):
-            numero(cast(Any, other))
+            cardinal(cast(Any, other))
 
 
-def test_moeda_writes_reais_and_centavos() -> None:
-    assert moeda(101) == "um real e um centavo"
-    assert moeda(100) == "um real"
-    assert moeda(199) == "um real e noventa e nove centavos"
-    assert moeda(1000) == "dez reais"
-    assert moeda(100000) == "mil reais"
-    assert moeda(9) == "nove centavos"
-    assert moeda(1) == "um centavo"
-    assert moeda(0) == "zero reais"
-    assert moeda(-150) == "menos um real e cinquenta centavos"
-    assert moeda(200, quatorze=False) == "dois reais"
+def test_currency_writes_reais_and_cents() -> None:
+    assert currency(101) == "um real e um centavo"
+    assert currency(100) == "um real"
+    assert currency(199) == "um real e noventa e nove centavos"
+    assert currency(1000) == "dez reais"
+    assert currency(100000) == "mil reais"
+    assert currency(9) == "nove centavos"
+    assert currency(1) == "um centavo"
+    assert currency(0) == "zero reais"
+    assert currency(-150) == "menos um real e cinquenta centavos"
+    assert currency(200, alternate_fourteen=False) == "dois reais"
 
 
-def test_moeda_says_de_reais_after_a_round_million() -> None:
-    assert moeda("1000000") == "um milhão de reais"
-    assert moeda("10000000") == "dez milhões de reais"
-    assert moeda("1001000000") == "um bilhão e um milhão de reais"
-    assert moeda("1000000000000") == "um trilhão de reais"
-    assert moeda("1000001") == "um milhão e um reais"
-    assert moeda("1000100") == "um milhão e cem reais"
-    assert moeda("100000") == "cem mil reais"
-    assert moeda("2000000.10") == "dois milhões de reais e dez centavos"
+def test_currency_says_de_reais_after_a_round_million() -> None:
+    assert currency("1000000") == "um milhão de reais"
+    assert currency("10000000") == "dez milhões de reais"
+    assert currency("1001000000") == "um bilhão e um milhão de reais"
+    assert currency("1000000000000") == "um trilhão de reais"
+    assert currency("1000001") == "um milhão e um reais"
+    assert currency("1000100") == "um milhão e cem reais"
+    assert currency("100000") == "cem mil reais"
+    assert currency("2000000.10") == "dois milhões de reais e dez centavos"
 
 
-def test_moeda_reads_strings_as_reais() -> None:
-    assert moeda("2") == "dois reais"
-    assert moeda("2,05") == "dois reais e cinco centavos"
-    assert moeda("2.5") == "dois reais e cinquenta centavos"
-    assert moeda("0.01") == "um centavo"
-    assert moeda("-0.00") == "zero reais"
-    assert moeda("-1") == "menos um real"
-    assert moeda("0099,90") == "noventa e nove reais e noventa centavos"
+def test_currency_reads_strings_as_reais() -> None:
+    assert currency("2") == "dois reais"
+    assert currency("2,05") == "dois reais e cinco centavos"
+    assert currency("2.5") == "dois reais e cinquenta centavos"
+    assert currency("0.01") == "um centavo"
+    assert currency("-0.00") == "zero reais"
+    assert currency("-1") == "menos um real"
+    assert currency("0099,90") == "noventa e nove reais e noventa centavos"
     with pytest.raises(
         ValueError, match=r"^Expected an amount like 1234\.56 or 1234,56, got '2,055'\.$"
     ):
-        moeda("2,055")
+        currency("2,055")
     for value in (".5", "1 000", "1,", "R$ 1,00", "1.5\n", "\u0661"):
         with pytest.raises(ValueError, match=r"^Expected an amount like"):
-            moeda(value)
+            currency(value)
     with pytest.raises(TypeError, match=r"^Expected an int or a string of digits\.$"):
-        moeda(cast(Any, 1.5))
+        currency(cast(Any, 1.5))
 
 
-def test_moeda_limits_the_reais_to_18_digits() -> None:
-    assert re.fullmatch("novecentos .*quatrilhões .* reais", moeda("999999999999999999"))
+def test_currency_limits_the_reais_to_18_digits() -> None:
+    assert re.fullmatch("novecentos .*quatrilhões .* reais", currency("999999999999999999"))
     with pytest.raises(ValueError, match=r"^Up to 999 quatrilhões de reais \(18 digits\)\.$"):
-        moeda(10**20)
-    assert moeda(10**20 - 1).endswith("noventa e nove centavos")
+        currency(10**20)
+    assert currency(10**20 - 1).endswith("noventa e nove centavos")
 
 
-def test_moeda_quatorze() -> None:
-    assert moeda(1414, quatorze=True) == "quatorze reais e quatorze centavos"
-    assert moeda(1414) == "catorze reais e catorze centavos"
+def test_currency_alternate_fourteen() -> None:
+    assert currency(1414, alternate_fourteen=True) == "quatorze reais e quatorze centavos"
+    assert currency(1414) == "catorze reais e catorze centavos"
 
 
 def test_ordinal_units_tens_and_hundreds() -> None:
@@ -275,9 +275,9 @@ def test_ordinal_units_tens_and_hundreds() -> None:
 
 
 def test_ordinal_feminine() -> None:
-    assert ordinal(1, feminino=True) == "primeira"
-    assert ordinal(1999, feminino=True) == "milésima noningentésima nonagésima nona"
-    assert ordinal(2, feminino=False) == "segundo"
+    assert ordinal(1, feminine=True) == "primeira"
+    assert ordinal(1999, feminine=True) == "milésima noningentésima nonagésima nona"
+    assert ordinal(2, feminine=False) == "segundo"
 
 
 def test_ordinal_takes_strings_and_checks_the_range() -> None:
@@ -290,4 +290,4 @@ def test_ordinal_takes_strings_and_checks_the_range() -> None:
 
 
 def test_exports() -> None:
-    assert sorted(number_to_words.__all__) == ["moeda", "numero", "ordinal"]
+    assert sorted(number_to_words.__all__) == ["cardinal", "currency", "ordinal"]

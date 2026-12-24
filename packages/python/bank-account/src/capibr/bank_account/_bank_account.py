@@ -10,9 +10,7 @@ from typing import Literal, NamedTuple
 from capibr.bank_account._rules import RULES, BankRule
 from capibr.core import ReasonCode, random_digits
 
-ContaBancariaReason = Literal[
-    "invalid_format", "wrong_length", "bad_check_digit", "unsupported_bank"
-]
+BankAccountReason = Literal["invalid_format", "wrong_length", "bad_check_digit", "unsupported_bank"]
 """Por que uma conta bancária não passou na validação.
 
 Um dos valores de :class:`ReasonCode` que se aplicam a agência ou conta
@@ -21,7 +19,7 @@ o código do banco não é de um banco cuja regra de dígito este pacote impleme
 então nunca é dada como válida).
 """
 
-ContaBancariaField = Literal["bank", "agencia", "conta"]
+BankAccountField = Literal["bank", "branch", "account"]
 """A que entrada uma validação reprovada se refere."""
 
 SEPARATORS = re.compile(r"[\t\n\v\f\r .-]")
@@ -33,33 +31,33 @@ WHITESPACE = re.compile(r"[\t\n\v\f\r ]")
 ASCII_UPPER = str.maketrans(string.ascii_lowercase, string.ascii_uppercase)
 """Passa para maiúsculas só as letras ASCII."""
 
-INVALID_FORMAT: ContaBancariaReason = ReasonCode.INVALID_FORMAT.value
-WRONG_LENGTH: ContaBancariaReason = ReasonCode.WRONG_LENGTH.value
-BAD_CHECK_DIGIT: ContaBancariaReason = ReasonCode.BAD_CHECK_DIGIT.value
+INVALID_FORMAT: BankAccountReason = ReasonCode.INVALID_FORMAT.value
+WRONG_LENGTH: BankAccountReason = ReasonCode.WRONG_LENGTH.value
+BAD_CHECK_DIGIT: BankAccountReason = ReasonCode.BAD_CHECK_DIGIT.value
 
 
 @dataclass(frozen=True)
-class ContaBancariaResult:
+class BankAccountResult:
     """Resultado detalhado de :func:`validate`.
 
-    Espelha o ``ContaBancariaResult`` do TypeScript e a classe de mesmo nome do PHP;
+    Espelha o ``BankAccountResult`` do TypeScript e a classe de mesmo nome do PHP;
     :meth:`to_dict` dá as chaves das outras linguagens (e de ``spec/``).
     """
 
     valid: bool
-    reason: ContaBancariaReason | None
+    reason: BankAccountReason | None
     """None quando válido. Por ser ``str``, é igual ao membro de :class:`ReasonCode`."""
 
-    field: ContaBancariaField | None
+    field: BankAccountField | None
     """A entrada a que o motivo se refere; None quando válido."""
 
     bank: str | None
     """O código COMPE do banco, de três dígitos (``'001'``), ou None quando não tem esse formato."""
 
-    agencia: str
+    branch: str
     """A agência como :func:`strip` a dá."""
 
-    conta: str
+    account: str
     """A conta como :func:`strip` a dá."""
 
     def to_dict(self) -> dict[str, str | bool | None]:
@@ -69,21 +67,21 @@ class ContaBancariaResult:
             "reason": self.reason,
             "field": self.field,
             "bank": self.bank,
-            "agencia": self.agencia,
-            "conta": self.conta,
+            "branch": self.branch,
+            "account": self.account,
         }
 
 
 @dataclass(frozen=True)
-class AgenciaConta:
+class BranchAndAccount:
     """Uma agência e uma conta, como :func:`format` e :func:`generate` as dão."""
 
-    agencia: str
-    conta: str
+    branch: str
+    account: str
 
     def to_dict(self) -> dict[str, str]:
         """Os campos como dados simples, no formato do objeto TypeScript."""
-        return {"agencia": self.agencia, "conta": self.conta}
+        return {"branch": self.branch, "account": self.account}
 
 
 class _Field(NamedTuple):
@@ -102,70 +100,72 @@ def strip(value: str) -> str:
     return SEPARATORS.sub("", value).translate(ASCII_UPPER) if isinstance(value, str) else ""
 
 
-def validate(bank: str | int, agencia: str, conta: str) -> ContaBancariaResult:
+def validate(bank: str | int, branch: str, account: str) -> BankAccountResult:
     """Valida a agência e a conta de um banco, dígitos verificadores incluídos.
 
     O banco escolhe a regra (veja :func:`supported_banks`); um banco cuja regra este
     pacote não implementa é ``unsupported_bank``, nunca válido. A agência é conferida
     primeiro e depois a conta, cada uma pelo formato, pelo tamanho e então pelo dígito
     verificador; ``field`` diz a qual delas o motivo se refere. ``bank`` é o código COMPE
-    como ``int`` (``1``) ou texto (``'001'``); ``agencia`` traz o dígito verificador quando
+    como ``int`` (``1``) ou texto (``'001'``); ``branch`` traz o dígito verificador quando
     a agência do banco tem um (``'1234-3'`` no Banco do Brasil, ``'1234'`` no Itaú);
-    ``conta`` é a conta com o dígito verificador (``'12345-6'``), e os zeros à esquerda
+    ``account`` é a conta com o dígito verificador (``'12345-6'``), e os zeros à esquerda
     podem ser omitidos.
     """
-    ag = strip(agencia)
-    ct = strip(conta)
+    stripped_branch = strip(branch)
+    stripped_account = strip(account)
     code = _normalize_bank(bank)
 
     def result(
-        reason: ContaBancariaReason | None, field: ContaBancariaField | None
-    ) -> ContaBancariaResult:
-        return ContaBancariaResult(reason is None, reason, field, code, ag, ct)
+        reason: BankAccountReason | None, field: BankAccountField | None
+    ) -> BankAccountResult:
+        return BankAccountResult(
+            reason is None, reason, field, code, stripped_branch, stripped_account
+        )
 
     rule = RULES.get(str(code))
     if rule is None:
         return result("unsupported_bank", "bank")
-    agency = _read_agency(rule, ag)
-    if isinstance(agency, str):
-        return result(agency, "agencia")
-    account = _read_account(rule, ct)
-    if isinstance(account, str):
-        return result(account, "conta")
-    if rule.agency_dv is not None and agency.dv not in rule.agency_dv(agency.number):
-        return result(BAD_CHECK_DIGIT, "agencia")
-    if account.dv not in rule.account_dv(agency.number, account.number):
-        return result(BAD_CHECK_DIGIT, "conta")
+    branch_field = _read_branch(rule, stripped_branch)
+    if isinstance(branch_field, str):
+        return result(branch_field, "branch")
+    account_field = _read_account(rule, stripped_account)
+    if isinstance(account_field, str):
+        return result(account_field, "account")
+    if rule.branch_dv is not None and branch_field.dv not in rule.branch_dv(branch_field.number):
+        return result(BAD_CHECK_DIGIT, "branch")
+    if account_field.dv not in rule.account_dv(branch_field.number, account_field.number):
+        return result(BAD_CHECK_DIGIT, "account")
     return result(None, None)
 
 
-def is_valid(bank: str | int, agencia: str, conta: str) -> bool:
+def is_valid(bank: str | int, branch: str, account: str) -> bool:
     """Verdadeiro quando a agência e a conta de ``bank`` são válidas, dígitos incluídos."""
-    return validate(bank, agencia, conta).valid
+    return validate(bank, branch, account).valid
 
 
-def format(bank: str | int, agencia: str, conta: str) -> AgenciaConta:  # noqa: A001 (o nome usado em toda linguagem da Capibr)
+def format(bank: str | int, branch: str, account: str) -> BranchAndAccount:  # noqa: A001 (o nome usado em toda linguagem da Capibr)
     """A agência e a conta no leiaute do banco.
 
     O número completado com zeros até o tamanho do banco, depois um hífen e o dígito
-    verificador (``AgenciaConta('1234-3', '00012345-5')``). Não confere os dígitos: um
+    verificador (``BranchAndAccount('1234-3', '00012345-5')``). Não confere os dígitos: um
     campo que não pode ser lido, ou os dois campos de um banco não suportado, voltam
     como :func:`strip` os dá.
     """
-    ag = strip(agencia)
-    ct = strip(conta)
+    stripped_branch = strip(branch)
+    stripped_account = strip(account)
     rule = _rule_of(bank)
     if rule is None:
-        return AgenciaConta(ag, ct)
-    agency = _read_agency(rule, ag)
-    account = _read_account(rule, ct)
-    return AgenciaConta(
-        ag if isinstance(agency, str) else _mask(agency),
-        ct if isinstance(account, str) else _mask(account),
+        return BranchAndAccount(stripped_branch, stripped_account)
+    branch_field = _read_branch(rule, stripped_branch)
+    account_field = _read_account(rule, stripped_account)
+    return BranchAndAccount(
+        stripped_branch if isinstance(branch_field, str) else _mask(branch_field),
+        stripped_account if isinstance(account_field, str) else _mask(account_field),
     )
 
 
-def generate(bank: str | int, *, formatted: bool = False) -> AgenciaConta:
+def generate(bank: str | int, *, formatted: bool = False) -> BranchAndAccount:
     """Gera uma agência e uma conta válidas de um banco suportado, para dados de teste.
 
     Um dígito do Bradesco que pode ser ``0`` ou ``P`` sai como ``0``. ``formatted`` as
@@ -175,11 +175,15 @@ def generate(bank: str | int, *, formatted: bool = False) -> AgenciaConta:
     rule = _rule_of(bank)
     if rule is None:
         raise ValueError(f"conta-bancaria: unsupported bank {bank!r}")
-    agency = random_digits(4)
-    account = random_digits(rule.account_length)
-    agencia = agency if rule.agency_dv is None else agency + rule.agency_dv(agency)[0]
-    conta = account + rule.account_dv(agency, account)[0]
-    return format(bank, agencia, conta) if formatted else AgenciaConta(agencia, conta)
+    branch_number = random_digits(4)
+    account_number = random_digits(rule.account_length)
+    branch = (
+        branch_number
+        if rule.branch_dv is None
+        else branch_number + rule.branch_dv(branch_number)[0]
+    )
+    account = account_number + rule.account_dv(branch_number, account_number)[0]
+    return format(bank, branch, account) if formatted else BranchAndAccount(branch, account)
 
 
 def supported_banks() -> list[str]:
@@ -211,7 +215,7 @@ def _rule_of(bank: object) -> BankRule | None:
     return RULES.get(str(_normalize_bank(bank)))
 
 
-def _read_number(number: str, dv: str, minimum: int, maximum: int) -> _Field | ContaBancariaReason:
+def _read_number(number: str, dv: str, minimum: int, maximum: int) -> _Field | BankAccountReason:
     """O número de uma agência ou conta, completado com zeros até ``maximum``, com o seu DV."""
     if re.search("[^0-9]", number):
         return INVALID_FORMAT
@@ -222,7 +226,7 @@ def _read_number(number: str, dv: str, minimum: int, maximum: int) -> _Field | C
 
 def _read_field(
     value: str, dv_chars: str | None, minimum: int, maximum: int
-) -> _Field | ContaBancariaReason:
+) -> _Field | BankAccountReason:
     """Divide uma agência ou conta sem máscara no número e no dígito verificador.
 
     O número é completado com zeros até ``maximum`` dígitos. Se não puder ser lido,
@@ -246,11 +250,11 @@ def _dv_chars(rule: BankRule) -> str:
     return string.digits + rule.letter
 
 
-def _read_agency(rule: BankRule, value: str) -> _Field | ContaBancariaReason:
-    return _read_field(value, None if rule.agency_dv is None else _dv_chars(rule), 4, 4)
+def _read_branch(rule: BankRule, value: str) -> _Field | BankAccountReason:
+    return _read_field(value, None if rule.branch_dv is None else _dv_chars(rule), 4, 4)
 
 
-def _read_account(rule: BankRule, value: str) -> _Field | ContaBancariaReason:
+def _read_account(rule: BankRule, value: str) -> _Field | BankAccountReason:
     return _read_field(value, _dv_chars(rule), 1, rule.account_length)
 
 

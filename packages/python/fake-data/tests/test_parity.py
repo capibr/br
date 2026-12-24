@@ -43,23 +43,14 @@ ERRORS: list[dict[str, Any]] = SPEC["errors"]
 
 
 def snake(name: str) -> str:
-    """O argumento em snake_case de uma opção camelCase (``referenceDate`` é ``reference_date``)."""
+    """O snake_case de um nome camelCase do spec (``referenceDate`` é ``reference_date``)."""
     return re.sub("[A-Z]", lambda m: f"_{m.group().lower()}", name)
-
-
-# O nome do spec para a função da API, que ainda tem nome em português.
-FUNCTIONS = {
-    "person": "pessoa",
-    "company": "empresa",
-    "vehicle": "veiculo",
-    "paymentCard": "cartao",
-}
 
 
 def call(function: str, options: dict[str, Any]) -> dict[str, Any]:
     """Chama um gerador com as opções do spec e devolve o seu registro como dados simples."""
     kwargs = {snake(name): value for name, value in options.items()}
-    generator = getattr(fake_data, FUNCTIONS[function])
+    generator = getattr(fake_data, snake(function))
     result: dict[str, Any] = generator(**kwargs).to_dict()
     return result
 
@@ -75,7 +66,7 @@ def error_of(function: str, options: dict[str, Any]) -> str:
     return "no error"
 
 
-def test_is_the_gerador_spec() -> None:
+def test_is_the_fake_data_spec() -> None:
     assert SPEC["document"] == "fake-data"
     assert CASES
 

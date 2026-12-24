@@ -111,14 +111,14 @@ def test_rich_result_with_the_cnpj_metadata() -> None:
 
 
 def test_is_head_office_only_for_the_order_number_0001() -> None:
-    def matriz(value: str) -> bool | None:
+    def head_office(value: str) -> bool | None:
         meta = Cnpj(value).validate().meta
         return None if meta is None else meta.is_head_office
 
-    assert matriz("84773274000103") is True
-    assert matriz("12ABC34501DE35") is False
-    assert matriz("10000765432131") is False
-    assert matriz("00000000000191") is True
+    assert head_office("84773274000103") is True
+    assert head_office("12ABC34501DE35") is False
+    assert head_office("10000765432131") is False
+    assert head_office("00000000000191") is True
 
 
 def test_is_alphanumeric_when_any_letter_is_present() -> None:
