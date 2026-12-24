@@ -25,7 +25,7 @@ describe('Banco do Brasil módulo 11', () => {
 });
 
 describe('Bradesco módulo 11', () => {
-    it('reproduces the example of the bank manual (agency 9999-6)', () => {
+    it('reproduces the example of the bank manual (branch 9999-6)', () => {
         expect(mod11Bradesco('9999')).toEqual(['6']);
     });
 
@@ -88,7 +88,7 @@ describe('RULES', () => {
             code,
             r.accountLength,
             r.letter,
-            r.agencyDv === null,
+            r.branchDv === null,
         ]);
         expect(layout).toEqual([
             ['001', 8, 'X', false],
@@ -98,13 +98,13 @@ describe('RULES', () => {
         ]);
     });
 
-    it('computes Itaú from agency + account and Santander from both, BB and Bradesco from the account', () => {
+    it('computes Itaú from branch + account and Santander from both, BB and Bradesco from the account', () => {
         expect(RULES.get('341')?.accountDv('0057', '72192')).toEqual(['0']);
         expect(RULES.get('341')?.accountDv('0058', '72192')).toEqual(['9']);
         expect(RULES.get('033')?.accountDv('2001', '01038237')).toEqual(['7']);
         expect(RULES.get('001')?.accountDv('9999', '00000002')).toEqual(['7']);
-        expect(RULES.get('001')?.agencyDv?.('0006')).toEqual(['X']);
+        expect(RULES.get('001')?.branchDv?.('0006')).toEqual(['X']);
         expect(RULES.get('237')?.accountDv('9999', '0000006')).toEqual(['0', 'P']);
-        expect(RULES.get('237')?.agencyDv?.('9999')).toEqual(['6']);
+        expect(RULES.get('237')?.branchDv?.('9999')).toEqual(['6']);
     });
 });

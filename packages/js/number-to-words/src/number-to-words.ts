@@ -8,24 +8,24 @@ import {
     UNITS,
 } from './words.js';
 
-/** Opções de `numero()`. */
-export interface NumeroOptions {
+/** Opções de `cardinal()`. */
+export interface CardinalOptions {
     /** Formas femininas (uma, duas, duzentas) até os milhares; os milhões ficam no masculino. */
-    readonly feminino?: boolean;
+    readonly feminine?: boolean;
     /** Escreve 14 como "quatorze" em vez de "catorze" (as duas formas estão certas). */
-    readonly quatorze?: boolean;
+    readonly alternateFourteen?: boolean;
 }
 
-/** Opções de `moeda()`. */
-export interface MoedaOptions {
+/** Opções de `currency()`. */
+export interface CurrencyOptions {
     /** Escreve 14 como "quatorze" em vez de "catorze" (as duas formas estão certas). */
-    readonly quatorze?: boolean;
+    readonly alternateFourteen?: boolean;
 }
 
 /** Opções de `ordinal()`. */
 export interface OrdinalOptions {
     /** Formas femininas: primeira, vigésima primeira. */
-    readonly feminino?: boolean;
+    readonly feminine?: boolean;
 }
 
 /** Um número inteiro como sinal e algarismos decimais, sem zeros à esquerda. */
@@ -45,33 +45,37 @@ const MAX_ORDINAL = 1999;
  * (10^18 - 1), os negativos com "menos". Aceita um `number` inteiro seguro, um `bigint` ou uma
  * string de dígitos ASCII com um sinal de menos opcional na frente.
  */
-export function numero(value: number | bigint | string, options: NumeroOptions = {}): string {
+export function cardinal(value: number | bigint | string, options: CardinalOptions = {}): string {
     const whole = readWhole(value);
     if (whole.digits.length > MAX_DIGITS) {
         throw new RangeError('Up to 999 quatrilhões (18 digits).');
     }
-    const words = cardinal(whole.digits, options.feminino === true, options.quatorze === true);
+    const words = spellCardinal(
+        whole.digits,
+        options.feminine === true,
+        options.alternateFourteen === true,
+    );
     return whole.negative ? `menos ${words}` : words;
 }
 
 /**
  * Um valor em reais por extenso. Um `number` ou `bigint` é um valor inteiro em centavos
- * (`moeda(150)` é "um real e cinquenta centavos"); uma string é um valor em reais com até duas
- * casas decimais depois de ponto ou vírgula (`moeda('1.50')`, `moeda('1,5')`).
+ * (`currency(150)` é "um real e cinquenta centavos"); uma string é um valor em reais com até duas
+ * casas decimais depois de ponto ou vírgula (`currency('1.50')`, `currency('1,5')`).
  */
-export function moeda(value: number | bigint | string, options: MoedaOptions = {}): string {
-    const { negative, reais, centavos } = readMoney(value);
-    const quatorze = options.quatorze === true;
+export function currency(value: number | bigint | string, options: CurrencyOptions = {}): string {
+    const { negative, reais, cents } = readMoney(value);
+    const alternateFourteen = options.alternateFourteen === true;
     const parts: string[] = [];
     if (reais !== '0') {
         // Um milhão, bilhão... redondo é substantivo: "um milhão de reais". reais não tem zeros à
         // esquerda, então terminar em seis zeros quer dizer um número inteiro de milhões.
         const unit = reais === '1' ? 'real' : reais.endsWith('000000') ? 'de reais' : 'reais';
-        parts.push(`${cardinal(reais, false, quatorze)} ${unit}`);
+        parts.push(`${spellCardinal(reais, false, alternateFourteen)} ${unit}`);
     }
-    if (centavos !== '0') {
+    if (cents !== '0') {
         parts.push(
-            `${cardinal(centavos, false, quatorze)} ${centavos === '1' ? 'centavo' : 'centavos'}`,
+            `${spellCardinal(cents, false, alternateFourteen)} ${cents === '1' ? 'centavo' : 'centavos'}`,
         );
     }
     const words = parts.length === 0 ? 'zero reais' : parts.join(' e ');
@@ -93,11 +97,11 @@ export function ordinal(value: number | bigint | string, options: OrdinalOptions
     ].filter((word) => word !== '');
     // Toda palavra ordinal termina em "o"; a feminina termina em "a".
     const gendered =
-        options.feminino === true ? words.map((word) => `${word.slice(0, -1)}a`) : words;
+        options.feminine === true ? words.map((word) => `${word.slice(0, -1)}a`) : words;
     return gendered.join(' ');
 }
 
-function cardinal(digits: string, feminino: boolean, quatorze: boolean): string {
+function spellCardinal(digits: string, feminine: boolean, alternateFourteen: boolean): string {
     if (digits === '0') {
         return 'zero';
     }
@@ -113,12 +117,12 @@ function cardinal(digits: string, feminino: boolean, quatorze: boolean): string 
         const scale = classes.length - 1 - i;
         let part: string;
         if (scale === 0) {
-            part = upToThousand(group, feminino, quatorze);
+            part = upToThousand(group, feminine, alternateFourteen);
         } else if (scale === 1) {
-            part = group === 1 ? 'mil' : `${upToThousand(group, feminino, quatorze)} mil`;
+            part = group === 1 ? 'mil' : `${upToThousand(group, feminine, alternateFourteen)} mil`;
         } else {
             const [singular, plural] = CLASSES[scale - 2] as readonly [string, string];
-            part = `${upToThousand(group, false, quatorze)} ${group === 1 ? singular : plural}`;
+            part = `${upToThousand(group, false, alternateFourteen)} ${group === 1 ? singular : plural}`;
         }
         // "e" antes de uma classe menor que cem ou de uma centena redonda (o algarismo das centenas
         // ou os dois últimos algarismos são zero): "mil e cem", "mil e cinquenta", "um milhão e
@@ -130,7 +134,7 @@ function cardinal(digits: string, feminino: boolean, quatorze: boolean): string 
 }
 
 /** De 1 a 999. */
-function upToThousand(n: number, feminino: boolean, quatorze: boolean): string {
+function upToThousand(n: number, feminine: boolean, alternateFourteen: boolean): string {
     if (n === 100) {
         return 'cem';
     }
@@ -140,29 +144,29 @@ function upToThousand(n: number, feminino: boolean, quatorze: boolean): string {
     if (hundreds > 0) {
         const word = HUNDREDS[hundreds] as string;
         // duzentos -> duzentas; cento não muda.
-        words.push(feminino && hundreds > 1 ? `${word.slice(0, -2)}as` : word);
+        words.push(feminine && hundreds > 1 ? `${word.slice(0, -2)}as` : word);
     }
     if (rest > 0) {
-        words.push(belowHundred(rest, feminino, quatorze));
+        words.push(belowHundred(rest, feminine, alternateFourteen));
     }
     return words.join(' e ');
 }
 
 /** De 1 a 99. */
-function belowHundred(n: number, feminino: boolean, quatorze: boolean): string {
+function belowHundred(n: number, feminine: boolean, alternateFourteen: boolean): string {
     if (n < 20) {
-        return unit(n, feminino, quatorze);
+        return unit(n, feminine, alternateFourteen);
     }
     const tens = TENS[Math.floor(n / 10)] as string;
     const units = n % 10;
-    return units === 0 ? tens : `${tens} e ${unit(units, feminino, quatorze)}`;
+    return units === 0 ? tens : `${tens} e ${unit(units, feminine, alternateFourteen)}`;
 }
 
-function unit(n: number, feminino: boolean, quatorze: boolean): string {
-    if (feminino && (n === 1 || n === 2)) {
+function unit(n: number, feminine: boolean, alternateFourteen: boolean): string {
+    if (feminine && (n === 1 || n === 2)) {
         return n === 1 ? 'uma' : 'duas';
     }
-    if (quatorze && n === 14) {
+    if (alternateFourteen && n === 14) {
         return 'quatorze';
     }
     return UNITS[n] as string;
@@ -189,7 +193,7 @@ function readWhole(value: unknown): Whole {
     return whole(match[1] === '-', match[2] as string);
 }
 
-function readMoney(value: unknown): Whole & { reais: string; centavos: string } {
+function readMoney(value: unknown): Whole & { reais: string; cents: string } {
     if (typeof value === 'string') {
         const match = /^(-?)(\d+)(?:[.,](\d{1,2}))?$/.exec(value);
         if (match === null) {
@@ -207,14 +211,14 @@ function readMoney(value: unknown): Whole & { reais: string; centavos: string } 
     return { negative, digits, ...split(digits) };
 }
 
-function split(digits: string): { reais: string; centavos: string } {
+function split(digits: string): { reais: string; cents: string } {
     const padded = digits.padStart(3, '0');
     // digits não tem zeros à esquerda, então reais também não tem.
     const reais = padded.slice(0, -2);
     if (reais.length > MAX_DIGITS) {
         throw new RangeError('Up to 999 quatrilhões de reais (18 digits).');
     }
-    return { reais, centavos: String(Number(padded.slice(-2))) };
+    return { reais, cents: String(Number(padded.slice(-2))) };
 }
 
 function whole(negative: boolean, raw: string): Whole {

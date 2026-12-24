@@ -1,6 +1,6 @@
 import { supportedBanks } from '@capibr/bank-account';
 import { DOCUMENTS } from './documents.js';
-import { GENERATORS, MAX_QTD } from './generators.js';
+import { GENERATORS, MAX_COUNT } from './generators.js';
 
 export type HelpTopic =
     | 'capibr'
@@ -104,7 +104,7 @@ Tipos:
 ${typeList(GENERATORS)}
 
 Opções:
-  -n, --qtd <n>          quantos gerar (1 por padrão, até ${MAX_QTD})
+  -n, --qtd <n>          quantos gerar (1 por padrão, até ${MAX_COUNT})
   -s, --semente <n>      mesma semente, mesmos dados (inteiro)
   -f, --formatado        com máscara
   --uf <UF>              ie, pessoa e empresa

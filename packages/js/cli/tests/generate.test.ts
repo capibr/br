@@ -1,25 +1,25 @@
 import { describe, expect, it } from 'vitest';
 import * as boleto from '@capibr/boleto';
-import * as cartaoPkg from '@capibr/payment-card';
+import * as paymentCardPkg from '@capibr/payment-card';
 import * as cep from '@capibr/cep';
 import * as certidao from '@capibr/certidao';
 import * as chaveNfe from '@capibr/chave-nfe';
 import * as cnh from '@capibr/cnh';
 import * as cnpj from '@capibr/cnpj';
 import * as cns from '@capibr/cns';
-import * as contaBancaria from '@capibr/bank-account';
+import * as bankAccount from '@capibr/bank-account';
 import * as cpf from '@capibr/cpf';
-import { cartao, empresa, pessoa, veiculo, withSeed } from '@capibr/fake-data';
+import { company, paymentCard, person, vehicle, withSeed } from '@capibr/fake-data';
 import * as ie from '@capibr/ie';
 import * as pis from '@capibr/pis';
 import * as pix from '@capibr/pix';
 import * as pixCopiaECola from '@capibr/pix-copia-e-cola';
-import * as placa from '@capibr/license-plate';
+import * as licensePlate from '@capibr/license-plate';
 import * as renavam from '@capibr/renavam';
 import * as rg from '@capibr/rg';
-import * as telefone from '@capibr/phone';
+import * as phone from '@capibr/phone';
 import * as tituloEleitor from '@capibr/titulo-eleitor';
-import { findGenerator, GENERATORS, MAX_QTD } from '../src/generators.js';
+import { findGenerator, GENERATORS, MAX_COUNT } from '../src/generators.js';
 import { cli, cliJson } from './helpers.js';
 
 const REFERENCE = '2026-12-23';
@@ -45,8 +45,8 @@ describe('gerar, the documents', () => {
             [['cnh'], () => cnh.generate()],
             [['renavam'], () => renavam.generate(false)],
             [['renavam', '-f'], () => renavam.generate(true)],
-            [['placa', '--antiga', '-f'], () => placa.generate(true, true)],
-            [['placa'], () => placa.generate(false, false)],
+            [['placa', '--antiga', '-f'], () => licensePlate.generate(true, true)],
+            [['placa'], () => licensePlate.generate(false, false)],
             [['pis', '-f'], () => pis.generate(true)],
             [['cns', '-f'], () => cns.generate(true)],
             [['titulo-eleitor', '-f'], () => tituloEleitor.generate(true)],
@@ -62,10 +62,10 @@ describe('gerar, the documents', () => {
                 ['nfe', '--modelo', '65', '-f', '--alfanumerico'],
                 () => chaveNfe.generate('65', true, true),
             ],
-            [['telefone'], () => telefone.generate('mobile', null, false)],
+            [['telefone'], () => phone.generate('mobile', null, false)],
             [
                 ['tel', '--tipo', 'landline', '--ddd', '65', '-f'],
-                () => telefone.generate('landline', '65', true),
+                () => phone.generate('landline', '65', true),
             ],
             [['rg'], () => rg.generate({ cin: false, formatted: false })],
             [['rg', '--cin', '-f'], () => rg.generate({ cin: true, formatted: true })],
@@ -100,17 +100,19 @@ describe('gerar, the documents', () => {
     });
 
     it('generates an agency and an account of a supported bank', async () => {
-        const made = withSeed(7, () => contaBancaria.generate('341', true));
+        const made = withSeed(7, () => bankAccount.generate('341', true));
         expect(await seeded(['conta-bancaria', '--banco', '341', '-f'])).toBe(
-            `${made.agencia} ${made.conta}\n`,
+            `${made.branch} ${made.account}\n`,
         );
-        const plain = withSeed(7, () => contaBancaria.generate('341', false));
-        expect(await seeded(['conta', '--banco', '341'])).toBe(`${plain.agencia} ${plain.conta}\n`);
+        const plain = withSeed(7, () => bankAccount.generate('341', false));
+        expect(await seeded(['conta', '--banco', '341'])).toBe(
+            `${plain.branch} ${plain.account}\n`,
+        );
         expect(await cliJson(['gerar', 'conta', '--banco', '341', '-s', '7'])).toEqual([plain]);
         expect(await cli(['gerar', 'conta', '--banco', '999'])).toEqual({
             code: 2,
             out: '',
-            err: `capibr gerar: banco não suportado: 999 (use ${contaBancaria.supportedBanks().join(', ')})\n`,
+            err: `capibr gerar: banco não suportado: 999 (use ${bankAccount.supportedBanks().join(', ')})\n`,
         });
         expect((await cli(['gerar', 'conta'])).err).toBe(
             'capibr gerar: conta-bancaria precisa de --banco (o código COMPE, como 001)\n',
@@ -150,7 +152,7 @@ describe('gerar, the documents', () => {
     it('generates every kind of phone', async () => {
         for (const type of ['satellite', 'toll_free', 'emergency', 'public_utility']) {
             const out = await seeded(['tel', '--tipo', type]);
-            expect(out).toBe(`${withSeed(7, () => telefone.generate(type as 'mobile'))}\n`);
+            expect(out).toBe(`${withSeed(7, () => phone.generate(type as 'mobile'))}\n`);
         }
     });
 
@@ -171,7 +173,7 @@ describe('gerar, the records', () => {
             formatted: true,
             referenceDate: REFERENCE,
         } as const;
-        const p = pessoa({ ...options, seed: 42 });
+        const p = person({ ...options, seed: 42 });
         const out = (
             await cli([
                 'gerar',
@@ -231,7 +233,7 @@ describe('gerar, the records', () => {
             REFERENCE,
         ])) as unknown[];
         expect(json).toEqual([
-            pessoa({
+            person({
                 seed: 1,
                 sex: 'F',
                 minAge: 30,
@@ -268,8 +270,8 @@ describe('gerar, the records', () => {
             await cli(['gerar', 'veiculo', '-n', '2', '-s', '5', '--referencia', REFERENCE])
         ).out;
         const [a, b] = withSeed(5, () => [
-            veiculo({ referenceDate: REFERENCE }),
-            veiculo({ referenceDate: REFERENCE }),
+            vehicle({ referenceDate: REFERENCE }),
+            vehicle({ referenceDate: REFERENCE }),
         ]);
         const block = (v: typeof a) =>
             `placa:         ${v.licensePlate}\nRENAVAM:       ${v.renavam}\nano do modelo: ${v.modelYear}`;
@@ -277,7 +279,7 @@ describe('gerar, the records', () => {
     });
 
     it('generates a company', async () => {
-        const e = empresa({
+        const e = company({
             seed: 3,
             uf: 'SP',
             alphanumeric: true,
@@ -313,7 +315,7 @@ describe('gerar, the records', () => {
             ].join('\n'),
         );
         expect(await cliJson(['g', 'empresa', '-s', '3', '--referencia', REFERENCE])).toEqual([
-            empresa({ seed: 3, referenceDate: REFERENCE, formatted: false, alphanumeric: false }),
+            company({ seed: 3, referenceDate: REFERENCE, formatted: false, alphanumeric: false }),
         ]);
     });
 
@@ -321,18 +323,23 @@ describe('gerar, the records', () => {
         expect(
             await cliJson(['g', 'veiculo', '--antiga', '-f', '-s', '2', '--referencia', REFERENCE]),
         ).toEqual([
-            veiculo({ seed: 2, oldPlate: true, formatted: true, referenceDate: REFERENCE }),
+            vehicle({ seed: 2, oldPlate: true, formatted: true, referenceDate: REFERENCE }),
         ]);
     });
 
     it('masks the documents of a record with -f, with or without a reference date', async () => {
         const masked = (await cliJson(['g', 'cartao', '-f', '-s', '9'])) as { number: string }[];
-        expect(masked[0]?.number).toBe(cartao({ seed: 9, formatted: true }).number);
+        expect(masked[0]?.number).toBe(paymentCard({ seed: 9, formatted: true }).number);
         expect(masked[0]?.number).toContain(' ');
     });
 
     it('generates a test card', async () => {
-        const c = cartao({ seed: 9, brand: 'amex', formatted: true, referenceDate: REFERENCE });
+        const c = paymentCard({
+            seed: 9,
+            brand: 'amex',
+            formatted: true,
+            referenceDate: REFERENCE,
+        });
         expect(
             (
                 await cli([
@@ -348,24 +355,24 @@ describe('gerar, the records', () => {
                 ])
             ).out,
         ).toBe(`número:   ${c.number}\nbandeira: amex\nvalidade: ${c.expiry}\n`);
-        const visa = cartao({ seed: 9, referenceDate: REFERENCE, formatted: false });
+        const visa = paymentCard({ seed: 9, referenceDate: REFERENCE, formatted: false });
         expect(await cliJson(['g', 'cartao', '-s', '9', '--referencia', REFERENCE])).toEqual([
             visa,
         ]);
-        expect(cartaoPkg.isValid(visa.number)).toBe(true);
+        expect(paymentCardPkg.isValid(visa.number)).toBe(true);
     });
 });
 
 describe('gerar, the usage', () => {
     it('checks --qtd and --semente', async () => {
         expect((await cli(['gerar', 'cpf', '--qtd', '0'])).err).toBe(
-            `capibr gerar: --qtd precisa ser um número inteiro de 1 a ${MAX_QTD}: 0\n`,
+            `capibr gerar: --qtd precisa ser um número inteiro de 1 a ${MAX_COUNT}: 0\n`,
         );
-        expect((await cli(['gerar', 'cpf', '-n', String(MAX_QTD + 1)])).code).toBe(2);
+        expect((await cli(['gerar', 'cpf', '-n', String(MAX_COUNT + 1)])).code).toBe(2);
         expect((await cli(['gerar', 'cpf', '-n', '1.5'])).code).toBe(2);
         expect((await cli(['gerar', 'cpf', '-n', 'abc'])).code).toBe(2);
-        expect((await cli(['gerar', 'cnh', '-n', String(MAX_QTD)])).out.split('\n')).toHaveLength(
-            MAX_QTD + 1,
+        expect((await cli(['gerar', 'cnh', '-n', String(MAX_COUNT)])).out.split('\n')).toHaveLength(
+            MAX_COUNT + 1,
         );
         expect((await cli(['gerar', 'cpf', '-s', 'x'])).err).toBe(
             `capibr gerar: --semente precisa ser um número inteiro de -${Number.MAX_SAFE_INTEGER} a ${Number.MAX_SAFE_INTEGER}: x\n`,
@@ -397,7 +404,7 @@ describe('gerar, the usage', () => {
         const result = await cli(['gerar', '--help']);
         expect(result.code).toBe(0);
         expect(result.out).toContain('Uso: capibr gerar <tipo> [opções]');
-        expect(result.out).toContain(`quantos gerar (1 por padrão, até ${MAX_QTD})`);
+        expect(result.out).toContain(`quantos gerar (1 por padrão, até ${MAX_COUNT})`);
         expect(result.out).toContain(
             '  pessoa            pessoa com documentos coerentes (atalho: person)\n',
         );

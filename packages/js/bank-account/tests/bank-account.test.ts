@@ -13,8 +13,8 @@ afterEach(() => {
     vi.restoreAllMocks();
 });
 
-const reason = (bank: string | number, agencia: string, conta: string) => {
-    const { reason: r, field } = validate(bank, agencia, conta);
+const reason = (bank: string | number, branch: string, account: string) => {
+    const { reason: r, field } = validate(bank, branch, account);
     return r === null ? null : `${field as string}:${r}`;
 };
 
@@ -57,73 +57,73 @@ describe('bank', () => {
 });
 
 describe('validation order', () => {
-    it('checks the agency before the account', () => {
-        expect(reason('001', '1234-4', '12345678-0')).toBe('agencia:bad_check_digit');
-        expect(reason('001', '12A4-3', '12345678-0')).toBe('agencia:invalid_format');
-        expect(reason('001', '1234-3', '1A')).toBe('conta:invalid_format');
+    it('checks the branch before the account', () => {
+        expect(reason('001', '1234-4', '12345678-0')).toBe('branch:bad_check_digit');
+        expect(reason('001', '12A4-3', '12345678-0')).toBe('branch:invalid_format');
+        expect(reason('001', '1234-3', '1A')).toBe('account:invalid_format');
     });
 
     it('checks the format and the length of both fields before the check digits', () => {
-        expect(reason('001', '1234-4', '1A')).toBe('conta:invalid_format');
-        expect(reason('001', '1234-4', '')).toBe('conta:wrong_length');
+        expect(reason('001', '1234-4', '1A')).toBe('account:invalid_format');
+        expect(reason('001', '1234-4', '')).toBe('account:wrong_length');
     });
 
     it('checks the format before the length', () => {
-        expect(reason('001', '12A', '1-9')).toBe('agencia:invalid_format');
-        expect(reason('341', '0057', '1234567A-0')).toBe('conta:invalid_format');
+        expect(reason('001', '12A', '1-9')).toBe('branch:invalid_format');
+        expect(reason('341', '0057', '1234567A-0')).toBe('account:invalid_format');
     });
 });
 
 describe('fields', () => {
-    it('takes the agency as exactly 4 digits, plus the check digit when the bank has one', () => {
+    it('takes the branch as exactly 4 digits, plus the check digit when the bank has one', () => {
         expect(reason('341', '0057', '72192-0')).toBeNull();
-        expect(reason('341', '057', '72192-0')).toBe('agencia:wrong_length');
-        expect(reason('341', '00057', '72192-0')).toBe('agencia:wrong_length');
-        expect(reason('341', '', '72192-0')).toBe('agencia:wrong_length');
+        expect(reason('341', '057', '72192-0')).toBe('branch:wrong_length');
+        expect(reason('341', '00057', '72192-0')).toBe('branch:wrong_length');
+        expect(reason('341', '', '72192-0')).toBe('branch:wrong_length');
         expect(reason('001', '1234-3', '1-9')).toBeNull();
-        expect(reason('001', '234-3', '1-9')).toBe('agencia:wrong_length');
-        expect(reason('001', '01234-3', '1-9')).toBe('agencia:wrong_length');
+        expect(reason('001', '234-3', '1-9')).toBe('branch:wrong_length');
+        expect(reason('001', '01234-3', '1-9')).toBe('branch:wrong_length');
     });
 
     it('takes the account with 1 digit up to the bank length, plus the check digit', () => {
-        expect(reason('341', '0057', '0')).toBe('conta:wrong_length');
-        expect(reason('341', '0057', '00072192-0')).toBe('conta:wrong_length');
-        expect(reason('341', '0057', '072192-0')).toBe('conta:wrong_length');
-        expect(reason('237', '9999-6', '01234567-4')).toBe('conta:wrong_length');
-        expect(reason('033', '2001', '001038237-7')).toBe('conta:wrong_length');
-        expect(reason('001', '1234-3', '012345678-9')).toBe('conta:wrong_length');
+        expect(reason('341', '0057', '0')).toBe('account:wrong_length');
+        expect(reason('341', '0057', '00072192-0')).toBe('account:wrong_length');
+        expect(reason('341', '0057', '072192-0')).toBe('account:wrong_length');
+        expect(reason('237', '9999-6', '01234567-4')).toBe('account:wrong_length');
+        expect(reason('033', '2001', '001038237-7')).toBe('account:wrong_length');
+        expect(reason('001', '1234-3', '012345678-9')).toBe('account:wrong_length');
     });
 
     it('takes the letter as a check digit only where the bank uses it', () => {
         expect(reason('001', '0006-X', '1-9')).toBeNull();
-        expect(reason('001', '0006-P', '1-9')).toBe('agencia:invalid_format');
-        expect(reason('237', '0006-P', '1-8')).toBe('conta:bad_check_digit');
-        expect(reason('237', '0006-X', '1-9')).toBe('agencia:invalid_format');
-        expect(reason('341', '0057', '72192-X')).toBe('conta:invalid_format');
-        expect(reason('033', '2001', '01038237-P')).toBe('conta:invalid_format');
-        expect(reason('341', '0057', '72192-S')).toBe('conta:invalid_format');
-        expect(reason('341', '0057', '72192-e')).toBe('conta:invalid_format');
+        expect(reason('001', '0006-P', '1-9')).toBe('branch:invalid_format');
+        expect(reason('237', '0006-P', '1-8')).toBe('account:bad_check_digit');
+        expect(reason('237', '0006-X', '1-9')).toBe('branch:invalid_format');
+        expect(reason('341', '0057', '72192-X')).toBe('account:invalid_format');
+        expect(reason('033', '2001', '01038237-P')).toBe('account:invalid_format');
+        expect(reason('341', '0057', '72192-S')).toBe('account:invalid_format');
+        expect(reason('341', '0057', '72192-e')).toBe('account:invalid_format');
         // Só na última posição.
-        expect(reason('001', 'X006-X', '1-9')).toBe('agencia:invalid_format');
-        expect(reason('001', '0006-X', 'X1-9')).toBe('conta:invalid_format');
+        expect(reason('001', 'X006-X', '1-9')).toBe('branch:invalid_format');
+        expect(reason('001', '0006-X', 'X1-9')).toBe('account:invalid_format');
     });
 
     it('rejects characters that strip() keeps', () => {
-        expect(reason('001', '1234/3', '1-9')).toBe('agencia:invalid_format');
-        expect(reason('001', '1234-3', '1_9')).toBe('conta:invalid_format');
-        expect(reason('001', '1234-3', '١-9')).toBe('conta:invalid_format');
+        expect(reason('001', '1234/3', '1-9')).toBe('branch:invalid_format');
+        expect(reason('001', '1234-3', '1_9')).toBe('account:invalid_format');
+        expect(reason('001', '1234-3', '١-9')).toBe('account:invalid_format');
     });
 
     it('treats values that are not strings as empty (plain JavaScript)', () => {
         expect(validate('001', null as unknown as string, '1-9')).toMatchObject({
             reason: 'wrong_length',
-            field: 'agencia',
-            agencia: '',
+            field: 'branch',
+            branch: '',
         });
         expect(validate('001', '1234-3', 123 as unknown as string)).toMatchObject({
             reason: 'wrong_length',
-            field: 'conta',
-            conta: '',
+            field: 'account',
+            account: '',
         });
     });
 });
@@ -137,13 +137,13 @@ describe('check digits', () => {
         expect(isValid('237', '9999-P', '0000014-0')).toBe(false);
     });
 
-    it('computes Itaú over the agency and the account', () => {
+    it('computes Itaú over the branch and the account', () => {
         expect(isValid('341', '0057', '72192-0')).toBe(true);
         expect(isValid('341', '0058', '72192-0')).toBe(false);
         expect(isValid('341', '0058', '72192-9')).toBe(true);
     });
 
-    it('computes Santander over the agency and the account', () => {
+    it('computes Santander over the branch and the account', () => {
         expect(isValid('033', '2001', '01038237-7')).toBe(true);
         expect(isValid('033', '2002', '01038237-7')).toBe(false);
     });
@@ -166,41 +166,41 @@ describe('strip and format', () => {
     });
 
     it('pads the number to the bank length and puts the check digit after a hyphen', () => {
-        expect(format('001', '1234-3', '1-9')).toEqual({ agencia: '1234-3', conta: '00000001-9' });
-        expect(format('341', '57', '72192-0')).toEqual({ agencia: '57', conta: '72192-0' });
-        expect(format('237', '9999-6', '14-0')).toEqual({ agencia: '9999-6', conta: '0000014-0' });
+        expect(format('001', '1234-3', '1-9')).toEqual({ branch: '1234-3', account: '00000001-9' });
+        expect(format('341', '57', '72192-0')).toEqual({ branch: '57', account: '72192-0' });
+        expect(format('237', '9999-6', '14-0')).toEqual({ branch: '9999-6', account: '0000014-0' });
         expect(format('033', '2001', '1038237-7')).toEqual({
-            agencia: '2001',
-            conta: '01038237-7',
+            branch: '2001',
+            account: '01038237-7',
         });
     });
 
     it('does not check the digits, and leaves a field it cannot read stripped', () => {
-        expect(format('001', '1234-0', '1-0')).toEqual({ agencia: '1234-0', conta: '00000001-0' });
-        expect(format('001', '12', '1A-0')).toEqual({ agencia: '12', conta: '1A0' });
-        expect(format('104', '1234', '1-0')).toEqual({ agencia: '1234', conta: '10' });
+        expect(format('001', '1234-0', '1-0')).toEqual({ branch: '1234-0', account: '00000001-0' });
+        expect(format('001', '12', '1A-0')).toEqual({ branch: '12', account: '1A0' });
+        expect(format('104', '1234', '1-0')).toEqual({ branch: '1234', account: '10' });
     });
 });
 
 describe('generate', () => {
-    it('gives a valid agency and account of each supported bank', () => {
+    it('gives a valid branch and account of each supported bank', () => {
         for (const bank of supportedBanks()) {
             for (let i = 0; i < 50; i++) {
-                const { agencia, conta } = generate(bank);
-                expect(isValid(bank, agencia, conta), `${bank} ${agencia} ${conta}`).toBe(true);
-                expect(agencia).toMatch(/^\d{4}[\dXP]?$/);
-                expect(conta).toMatch(/^\d+[\dXP]$/);
+                const { branch, account } = generate(bank);
+                expect(isValid(bank, branch, account), `${bank} ${branch} ${account}`).toBe(true);
+                expect(branch).toMatch(/^\d{4}[\dXP]?$/);
+                expect(account).toMatch(/^\d+[\dXP]$/);
             }
         }
     });
 
-    it('draws the agency and the full-length account, then appends the check digits', () => {
+    it('draws the branch and the full-length account, then appends the check digits', () => {
         vi.spyOn(Math, 'random').mockReturnValue(0);
-        expect(generate('001')).toEqual({ agencia: '00000', conta: '000000000' });
-        expect(generate(1, true)).toEqual({ agencia: '0000-0', conta: '00000000-0' });
-        expect(generate('033')).toEqual({ agencia: '0000', conta: '000000000' });
-        expect(generate('237', true)).toEqual({ agencia: '0000-0', conta: '0000000-0' });
-        expect(generate('341', true)).toEqual({ agencia: '0000', conta: '00000-0' });
+        expect(generate('001')).toEqual({ branch: '00000', account: '000000000' });
+        expect(generate(1, true)).toEqual({ branch: '0000-0', account: '00000000-0' });
+        expect(generate('033')).toEqual({ branch: '0000', account: '000000000' });
+        expect(generate('237', true)).toEqual({ branch: '0000-0', account: '0000000-0' });
+        expect(generate('341', true)).toEqual({ branch: '0000', account: '00000-0' });
     });
 
     it('gives a Bradesco remainder of 1 as 0, and appends the letter X where it comes out', () => {
@@ -210,9 +210,9 @@ describe('generate', () => {
         vi.spyOn(Math, 'random').mockImplementation(
             () => (draws[i++ % draws.length] as number) / 10,
         );
-        expect(generate('237')).toEqual({ agencia: '00060', conta: '00000060' });
+        expect(generate('237')).toEqual({ branch: '00060', account: '00000060' });
         i = 0;
-        expect(generate('001', true)).toEqual({ agencia: '0006-X', conta: '00000060-4' });
+        expect(generate('001', true)).toEqual({ branch: '0006-X', account: '00000060-4' });
     });
 
     it('throws for a bank that is not supported', () => {

@@ -3,6 +3,6 @@ import * as api from '../src/index.js';
 
 describe('public API', () => {
     it('exports the three functions', () => {
-        expect(Object.keys(api).sort()).toEqual(['moeda', 'numero', 'ordinal']);
+        expect(Object.keys(api).sort()).toEqual(['cardinal', 'currency', 'ordinal']);
     });
 });

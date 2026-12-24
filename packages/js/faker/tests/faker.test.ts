@@ -49,12 +49,12 @@ function run(br: CapibrFaker): unknown[] {
         br.cpf(),
         br.cnpj({ alphanumeric: true }),
         br.ie(),
-        br.placa(),
-        br.telefone(),
-        br.contaBancaria(),
-        br.pessoa(),
-        br.empresa(),
-        br.veiculo(),
+        br.licensePlate(),
+        br.phone(),
+        br.bankAccount(),
+        br.person(),
+        br.company(),
+        br.vehicle(),
         br.chaveNfe(),
     ];
 }
@@ -140,7 +140,7 @@ describe('capibr', () => {
         const br = capibr(new Faker({ locale: base }));
         Math.random = throwing;
         expect(isValidCpf(br.cpf())).toBe(true);
-        expect(br.pessoa().cpf).toHaveLength(11);
+        expect(br.person().cpf).toHaveLength(11);
         expect(Math.random).toBe(throwing);
     });
 
@@ -181,16 +181,16 @@ describe('capibr', () => {
         expect(() => br.ie({ uf: 'XX' })).toThrow(InvalidStateRuleException);
     });
 
-    it('draws the bank of contaBancaria() among the supported ones, the last included', () => {
-        expect(capibr(firstThen(0)).contaBancaria().bank).toBe('001');
-        expect(capibr(firstThen(0.999999)).contaBancaria().bank).toBe('341');
+    it('draws the bank of bankAccount() among the supported ones, the last included', () => {
+        expect(capibr(firstThen(0)).bankAccount().bank).toBe('001');
+        expect(capibr(firstThen(0.999999)).bankAccount().bank).toBe('341');
     });
 
-    it('writes the bank given to contaBancaria() as its three-digit code', () => {
+    it('writes the bank given to bankAccount() as its three-digit code', () => {
         const br = capibr(new Faker({ locale: base }));
-        expect(br.contaBancaria({ bank: 1 }).bank).toBe('001');
-        expect(br.contaBancaria({ bank: ' 237 ' }).bank).toBe('237');
-        expect(() => br.contaBancaria({ bank: '999' })).toThrow(RangeError);
+        expect(br.bankAccount({ bank: 1 }).bank).toBe('001');
+        expect(br.bankAccount({ bank: ' 237 ' }).bank).toBe('237');
+        expect(() => br.bankAccount({ bank: '999' })).toThrow(RangeError);
     });
 
     it("counts ages and dates from faker's reference date unless one is given", () => {
@@ -199,15 +199,15 @@ describe('capibr', () => {
         faker.setDefaultRefDate('2000-06-15T12:00:00Z');
         for (let seed = 0; seed < 50; seed++) {
             faker.seed(seed);
-            const p = br.pessoa({ minAge: 20, maxAge: 20 });
+            const p = br.person({ minAge: 20, maxAge: 20 });
             expect(p.age).toBe(20);
             expect(['1979', '1980']).toContain(p.birthDate.slice(0, 4));
-            expect(br.empresa().openingDate < '2000-06-15').toBe(true);
-            expect(br.veiculo().modelYear).toBeLessThanOrEqual(2001);
+            expect(br.company().openingDate < '2000-06-15').toBe(true);
+            expect(br.vehicle().modelYear).toBeLessThanOrEqual(2001);
         }
-        expect(br.pessoa({ minAge: 20, maxAge: 20, referenceDate: '2026-12-23' }).age).toBe(20);
+        expect(br.person({ minAge: 20, maxAge: 20, referenceDate: '2026-12-23' }).age).toBe(20);
         expect(
-            br.pessoa({ minAge: 20, maxAge: 20, referenceDate: '2026-12-23' }).birthDate,
+            br.person({ minAge: 20, maxAge: 20, referenceDate: '2026-12-23' }).birthDate,
         ).toMatch(/^200[56]-/);
     });
 
@@ -216,7 +216,7 @@ describe('capibr', () => {
         faker.setDefaultRefDate('2010-01-01T23:30:00-03:00');
         // 2010-01-02 em UTC: o ano do modelo de um veículo é no máximo o ano seguinte.
         faker.seed(0);
-        const years = Array.from({ length: 200 }, () => capibr(faker).veiculo().modelYear);
+        const years = Array.from({ length: 200 }, () => capibr(faker).vehicle().modelYear);
         expect(Math.max(...years)).toBe(2011);
         expect(Math.min(...years)).toBe(1990);
     });

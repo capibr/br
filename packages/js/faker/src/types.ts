@@ -1,7 +1,7 @@
 import type { BoletoType } from '@capibr/boleto';
-import type { EmpresaOptions, PessoaOptions, VeiculoOptions } from '@capibr/fake-data';
+import type { CompanyOptions, PersonOptions, VehicleOptions } from '@capibr/fake-data';
 import type { PixKeyType } from '@capibr/pix';
-import type { TelefoneType } from '@capibr/phone';
+import type { PhoneType } from '@capibr/phone';
 
 /** A opção `formatted` dos documentos que têm máscara. */
 export interface FormattedOptions {
@@ -26,16 +26,16 @@ export interface IeOptions {
     readonly uf?: string | number;
 }
 
-/** Opções de {@link CapibrFaker.placa}. */
-export interface PlacaOptions extends FormattedOptions {
+/** Opções de {@link CapibrFaker.licensePlate}. */
+export interface LicensePlateOptions extends FormattedOptions {
     /** Quando `true`, a placa usa o layout antigo (ABC1234) em vez do Mercosul (ABC1D23). */
     readonly old?: boolean;
 }
 
-/** Opções de {@link CapibrFaker.telefone}. */
-export interface TelefoneOptions extends FormattedOptions {
+/** Opções de {@link CapibrFaker.phone}. */
+export interface PhoneOptions extends FormattedOptions {
     /** Tipo de número, `mobile` por padrão. */
-    readonly type?: TelefoneType;
+    readonly type?: PhoneType;
     /** Código de área, nos tipos que têm um; sorteado quando omitido. */
     readonly ddd?: string | number | null;
 }
@@ -60,25 +60,25 @@ export interface ChaveNfeOptions extends FormattedOptions {
     readonly alphanumeric?: boolean;
 }
 
-/** Opções de {@link CapibrFaker.contaBancaria}. */
-export interface ContaBancariaOptions extends FormattedOptions {
+/** Opções de {@link CapibrFaker.bankAccount}. */
+export interface BankAccountOptions extends FormattedOptions {
     /** Código COMPE de um banco suportado (`'001'`, `341`); sorteado entre eles quando omitido. */
     readonly bank?: string | number;
 }
 
-/** Uma agência e uma conta de um banco, como {@link CapibrFaker.contaBancaria} as devolve. */
-export interface ContaBancariaTeste {
+/** Uma agência e uma conta de um banco, como {@link CapibrFaker.bankAccount} as devolve. */
+export interface TestBankAccount {
     /** O código COMPE de três dígitos do banco. */
     readonly bank: string;
-    readonly agencia: string;
-    readonly conta: string;
+    readonly branch: string;
+    readonly account: string;
 }
 
-/** Opções de {@link CapibrFaker.pessoa}: as de `pessoa()` de `@capibr/fake-data`, menos `seed`. */
-export type FakerPessoaOptions = Omit<PessoaOptions, 'seed'>;
+/** Opções de {@link CapibrFaker.person}: as de `person()` de `@capibr/fake-data`, menos `seed`. */
+export type FakerPersonOptions = Omit<PersonOptions, 'seed'>;
 
-/** Opções de {@link CapibrFaker.empresa}: as de `empresa()` de `@capibr/fake-data`, menos `seed`. */
-export type FakerEmpresaOptions = Omit<EmpresaOptions, 'seed'>;
+/** Opções de {@link CapibrFaker.company}: as de `company()` de `@capibr/fake-data`, menos `seed`. */
+export type FakerCompanyOptions = Omit<CompanyOptions, 'seed'>;
 
-/** Opções de {@link CapibrFaker.veiculo}: as de `veiculo()` de `@capibr/fake-data`, menos `seed`. */
-export type FakerVeiculoOptions = Omit<VeiculoOptions, 'seed'>;
+/** Opções de {@link CapibrFaker.vehicle}: as de `vehicle()` de `@capibr/fake-data`, menos `seed`. */
+export type FakerVehicleOptions = Omit<VehicleOptions, 'seed'>;

@@ -1,12 +1,12 @@
 import { describe, it, expect } from 'vitest';
-import * as placa from '../src/index.js';
+import * as licensePlate from '../src/index.js';
 import { ReasonCode, ValidationException } from '@capibr/core';
 
 describe('package entry point', () => {
     it('exports the class, the helpers and the core types', () => {
-        expect(Object.keys(placa).sort()).toEqual(
+        expect(Object.keys(licensePlate).sort()).toEqual(
             [
-                'Placa',
+                'LicensePlate',
                 'ReasonCode',
                 'ValidationException',
                 'format',
@@ -16,7 +16,7 @@ describe('package entry point', () => {
                 'validate',
             ].sort(),
         );
-        expect(placa.ReasonCode).toBe(ReasonCode);
-        expect(placa.ValidationException).toBe(ValidationException);
+        expect(licensePlate.ReasonCode).toBe(ReasonCode);
+        expect(licensePlate.ValidationException).toBe(ValidationException);
     });
 });

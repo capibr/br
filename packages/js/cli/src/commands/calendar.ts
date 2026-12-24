@@ -21,7 +21,7 @@ function holidayLine(holiday: Holiday): string {
 }
 
 /** Roda `feriados <ano>`: os feriados e pontos facultativos do ano. */
-export function feriados(args: string[], io: Io): number {
+export function holidaysCommand(args: string[], io: Io): number {
     const { positionals, values } = parse(args, ['help', 'json', 'uf']);
     if (flag(values, 'help')) {
         io.stdout(help('feriados'));
@@ -43,7 +43,7 @@ function businessOptions(values: Values): { uf: string | null; optional: boolean
 }
 
 /** Roda `dias-uteis somar <data> <n>` e `dias-uteis contar <de> <ate>`. */
-export function diasUteis(args: string[], io: Io): number {
+export function businessDaysCommand(args: string[], io: Io): number {
     const { positionals, values } = parse(args, ['help', 'json', 'uf', 'facultativos']);
     if (flag(values, 'help')) {
         io.stdout(help('dias-uteis'));

@@ -1,12 +1,12 @@
 import { describe, it, expect } from 'vitest';
-import * as cartao from '../src/index.js';
+import * as paymentCard from '../src/index.js';
 import { ReasonCode, ValidationException } from '@capibr/core';
 
 describe('package entry point', () => {
     it('exports the class, the helpers and the core types', () => {
-        expect(Object.keys(cartao).sort()).toEqual(
+        expect(Object.keys(paymentCard).sort()).toEqual(
             [
-                'Cartao',
+                'PaymentCard',
                 'ReasonCode',
                 'ValidationException',
                 'format',
@@ -16,7 +16,7 @@ describe('package entry point', () => {
                 'validate',
             ].sort(),
         );
-        expect(cartao.ReasonCode).toBe(ReasonCode);
-        expect(cartao.ValidationException).toBe(ValidationException);
+        expect(paymentCard.ReasonCode).toBe(ReasonCode);
+        expect(paymentCard.ValidationException).toBe(ValidationException);
     });
 });

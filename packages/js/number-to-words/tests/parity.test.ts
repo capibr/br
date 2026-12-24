@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { moeda, numero, ordinal } from '../src/index.js';
+import { cardinal, currency, ordinal } from '../src/index.js';
 
 interface SpecCase {
     function: 'cardinal' | 'currency' | 'ordinal';
@@ -39,14 +39,15 @@ const here = dirname(fileURLToPath(import.meta.url));
 const spec = JSON.parse(readFileSync(findSpec(here, 'number-to-words.json'), 'utf-8')) as SpecFile;
 
 function run(c: SpecCase): string {
-    const { value, feminine, alternateFourteen } = c.args;
+    // As opções do spec têm os nomes das da API.
+    const { value } = c.args;
     switch (c.function) {
         case 'cardinal':
-            return numero(value, { feminino: feminine, quatorze: alternateFourteen });
+            return cardinal(value, c.args);
         case 'currency':
-            return moeda(value, { quatorze: alternateFourteen });
+            return currency(value, c.args);
         case 'ordinal':
-            return ordinal(value, { feminino: feminine });
+            return ordinal(value, c.args);
     }
 }
 

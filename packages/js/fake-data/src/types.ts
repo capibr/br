@@ -4,10 +4,10 @@ import type { CardBrand } from '@capibr/payment-card';
 export type Sex = 'F' | 'M';
 
 /** Tipos de chave PIX que uma pessoa gerada pode receber (pessoa não tem CNPJ). */
-export type PessoaPixType = 'cpf' | 'email' | 'phone' | 'evp';
+export type PersonPixType = 'cpf' | 'email' | 'phone' | 'evp';
 
 /** Opções que todo gerador aceita. */
-export interface GeradorOptions {
+export interface FakeDataOptions {
     /**
      * Mesma semente, mesmos dados, em todas as linguagens. Qualquer inteiro dentro de
      * ±(2^53 - 1); omitida, cada chamada sorteia dados novos.
@@ -25,8 +25,8 @@ export interface GeradorOptions {
     readonly referenceDate?: string;
 }
 
-/** Opções de {@link pessoa}. */
-export interface PessoaOptions extends GeradorOptions {
+/** Opções de {@link person}. */
+export interface PersonOptions extends FakeDataOptions {
     /** Estado de residência (UF, em qualquer caixa); sorteado quando omitido. */
     readonly uf?: string;
     /** Sorteado quando omitido. */
@@ -38,11 +38,11 @@ export interface PessoaOptions extends GeradorOptions {
     /**
      * Tipo de chave PIX a incluir, montada com os dados da própria pessoa; nenhuma quando omitido.
      */
-    readonly pix?: PessoaPixType;
+    readonly pix?: PersonPixType;
 }
 
-/** Opções de {@link empresa}. */
-export interface EmpresaOptions extends GeradorOptions {
+/** Opções de {@link company}. */
+export interface CompanyOptions extends FakeDataOptions {
     /** Estado da matriz (UF, em qualquer caixa); sorteado quando omitido. */
     readonly uf?: string;
     /**
@@ -52,27 +52,27 @@ export interface EmpresaOptions extends GeradorOptions {
     readonly alphanumeric?: boolean;
 }
 
-/** Opções de {@link veiculo}. */
-export interface VeiculoOptions extends GeradorOptions {
+/** Opções de {@link vehicle}. */
+export interface VehicleOptions extends FakeDataOptions {
     /** Quando `true`, a placa usa o layout antigo (ABC1234) em vez do Mercosul (ABC1D23). */
     readonly oldPlate?: boolean;
 }
 
-/** Opções de {@link cartao}. */
-export interface CartaoOptions extends GeradorOptions {
+/** Opções de {@link paymentCard}. */
+export interface PaymentCardOptions extends FakeDataOptions {
     /** Bandeira do cartão, Visa por padrão. */
     readonly brand?: CardBrand;
 }
 
 /** Uma chave PIX de uma pessoa gerada. */
 export interface PixKey {
-    readonly type: PessoaPixType;
+    readonly type: PersonPixType;
     /** A chave como o PIX a aceita, sem máscara (a chave telefone é `+55` e o número). */
     readonly key: string;
 }
 
 /** Uma pessoa fictícia cujos documentos concordam entre si e com o estado. */
-export interface Pessoa {
+export interface Person {
     readonly name: string;
     readonly sex: Sex;
     /** `YYYY-MM-DD`. */
@@ -104,7 +104,7 @@ export interface Pessoa {
 }
 
 /** Uma empresa fictícia cujos documentos concordam entre si e com o estado. */
-export interface Empresa {
+export interface Company {
     /** Razão social. */
     readonly legalName: string;
     /** Nome fantasia. */
@@ -122,7 +122,7 @@ export interface Empresa {
 }
 
 /** Um veículo fictício. */
-export interface Veiculo {
+export interface Vehicle {
     readonly licensePlate: string;
     readonly renavam: string;
     /** De 20 anos antes do ano de referência até o ano seguinte a ele. */
@@ -130,7 +130,7 @@ export interface Veiculo {
 }
 
 /** Um cartão de pagamento fictício, só para testes: passa no Luhn, mas nenhum emissor o criou. */
-export interface CartaoTeste {
+export interface TestPaymentCard {
     readonly number: string;
     readonly brand: CardBrand;
     /** `MM/AA`, de um a oito anos depois da data de referência. */

@@ -37,7 +37,7 @@ const BRAND_RULES: ReadonlyArray<readonly [string, readonly RegExp[]]> = [
 /** Valor dobrado de cada dígito no Luhn: 2 x d, menos 9 quando passa de 9. */
 const DOUBLED: readonly number[] = [0, 2, 4, 6, 8, 1, 3, 5, 7, 9];
 
-/** Bandeiras que {@link Cartao.generate} sabe gerar. */
+/** Bandeiras que {@link PaymentCard.generate} sabe gerar. */
 export type CardBrand = 'visa' | 'mastercard' | 'amex' | 'elo' | 'hipercard';
 
 /**
@@ -62,7 +62,7 @@ const GENERATE_BRANDS: Readonly<Record<CardBrand, { prefixes: string[]; length: 
  * heurística de BIN de melhor esforço, que pode ficar desatualizada quando os emissores
  * mudam as faixas; não use para autorização.
  */
-export class Cartao extends AbstractValidatableDocument {
+export class PaymentCard extends AbstractValidatableDocument {
     protected documentName(): string {
         return 'payment-card';
     }
@@ -82,14 +82,14 @@ export class Cartao extends AbstractValidatableDocument {
 
         const { prefixes, length } = GENERATE_BRANDS[brand];
         const body = randomDigits(length - 1, prefixes[randomInt(0, prefixes.length - 1)]);
-        const value = body + Cartao.luhnDigit(body);
+        const value = body + PaymentCard.luhnDigit(body);
 
-        return formatted ? new Cartao(value).format() : value;
+        return formatted ? new PaymentCard(value).format() : value;
     }
 
     /** O dígito verificador que faz `body` seguido dele passar no Luhn. */
     private static luhnDigit(body: string): number {
-        return (10 - (Cartao.luhnSum(body, true) % 10)) % 10;
+        return (10 - (PaymentCard.luhnSum(body, true) % 10)) % 10;
     }
 
     protected doValidate(): ReasonCode | null {
@@ -106,7 +106,7 @@ export class Cartao extends AbstractValidatableDocument {
             return ReasonCode.KnownInvalid;
         }
 
-        return Cartao.luhnSum(digits, false) % 10 === 0 ? null : ReasonCode.BadCheckDigit;
+        return PaymentCard.luhnSum(digits, false) % 10 === 0 ? null : ReasonCode.BadCheckDigit;
     }
 
     /**

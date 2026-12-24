@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import * as cartao from '@capibr/payment-card';
+import * as paymentCard from '@capibr/payment-card';
 import * as cns from '@capibr/cns';
-import * as contaBancaria from '@capibr/bank-account';
-import * as placa from '@capibr/license-plate';
+import * as bankAccount from '@capibr/bank-account';
+import * as licensePlate from '@capibr/license-plate';
 import { DOCUMENTS, findDocument } from '../src/documents.js';
 import { cli, cliJson } from './helpers.js';
 
@@ -37,9 +37,9 @@ describe('validar', () => {
         expect((await cli(['v', 'pix', 'fulano@example.com'])).out).toBe(
             'fulano@example.com: válido (chave email)\n',
         );
-        const plate = placa.generate();
+        const plate = licensePlate.generate();
         expect((await cli(['v', 'placa', plate])).out).toBe(`${plate}: válido (padrão mercosul)\n`);
-        const card = cartao.generate('elo');
+        const card = paymentCard.generate('elo');
         expect((await cli(['v', 'cartao', card])).out).toBe(`${card}: válido (bandeira elo)\n`);
         const health = cns.generate();
         const type = cns.validate(health).meta?.type as string;
@@ -173,7 +173,7 @@ describe('validar', () => {
     it('gives the JSON of conta-bancaria with the field', async () => {
         expect(await cliJson(['v', 'conta', '1234-3', '12345678-9', '--banco', '001'])).toEqual({
             input: '1234-3 12345678-9',
-            ...contaBancaria.validate('001', '1234-3', '12345678-9'),
+            ...bankAccount.validate('001', '1234-3', '12345678-9'),
         });
     });
 

@@ -2,11 +2,11 @@ import { describe, expect, it } from 'vitest';
 import * as boleto from '@capibr/boleto';
 import * as chaveNfe from '@capibr/chave-nfe';
 import * as pixCopiaECola from '@capibr/pix-copia-e-cola';
-import * as telefone from '@capibr/phone';
+import * as phone from '@capibr/phone';
 import { cli, cliJson, readSpec, type SpecCase } from './helpers.js';
 
 /** Um boleto bancário de spec/boleto.json: banco 033, vencimento 2028-01-04, R$ 273,71. */
-const LINHA = '03399028270335666124357800201014820460000027371';
+const LINE = '03399028270335666124357800201014820460000027371';
 
 describe('boleto', () => {
     it('shows what a bank slip carries', async () => {
@@ -54,15 +54,15 @@ describe('boleto', () => {
     });
 
     it('reads several slips, separated by a blank line, and gives JSON', async () => {
-        const out = (await cli(['boleto'], `${LINHA}\n${LINHA}\n`)).out;
+        const out = (await cli(['boleto'], `${LINE}\n${LINE}\n`)).out;
         expect(out.split('\n\n')).toHaveLength(2);
         expect(out).toContain('valor:            R$ 273,71\n');
         expect(out).toContain('vencimento:       2028-01-04\n');
         expect(out).toContain('banco:            033\n');
-        expect(await cliJson(['boleto', LINHA])).toEqual({
-            input: LINHA,
-            ...boleto.validate(LINHA),
-            info: boleto.parse(LINHA),
+        expect(await cliJson(['boleto', LINE])).toEqual({
+            input: LINE,
+            ...boleto.validate(LINE),
+            info: boleto.parse(LINE),
         });
         expect(await cliJson(['boleto', '1'])).toEqual({
             input: '1',
@@ -253,7 +253,7 @@ describe('telefone', () => {
             ['public_utility', 'utilidade pública'],
         ];
         for (const [type, name] of kinds) {
-            const number = telefone.generate(type as telefone.TelefoneType, '11');
+            const number = phone.generate(type as phone.PhoneType, '11');
             expect((await cli(['tel', number])).out).toContain(`tipo:     ${name}\n`);
         }
     });
@@ -264,7 +264,7 @@ describe('telefone', () => {
         );
         expect(await cliJson(['tel', '190'])).toEqual({
             input: '190',
-            ...telefone.validate('190'),
+            ...phone.validate('190'),
             info: { type: 'emergency', ddd: null, uf: null, national: '190', e164: null },
         });
     });

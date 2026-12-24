@@ -1,13 +1,13 @@
 import { describe, it, expect } from 'vitest';
-import * as telefone from '../src/index.js';
+import * as phone from '../src/index.js';
 import { ReasonCode, ValidationException } from '@capibr/core';
 
 describe('package entry point', () => {
     it('exports the class, the helpers and the core types', () => {
-        expect(Object.keys(telefone).sort()).toEqual(
+        expect(Object.keys(phone).sort()).toEqual(
             [
                 'ReasonCode',
-                'Telefone',
+                'Phone',
                 'ValidationException',
                 'format',
                 'formatE164',
@@ -18,7 +18,7 @@ describe('package entry point', () => {
                 'validate',
             ].sort(),
         );
-        expect(telefone.ReasonCode).toBe(ReasonCode);
-        expect(telefone.ValidationException).toBe(ValidationException);
+        expect(phone.ReasonCode).toBe(ReasonCode);
+        expect(phone.ValidationException).toBe(ValidationException);
     });
 });

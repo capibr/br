@@ -1,18 +1,18 @@
-export { cartao, empresa, pessoa, veiculo } from './fake-data.js';
+export { company, paymentCard, person, vehicle } from './fake-data.js';
 export { withSeed } from './seed.js';
 export type {
-    CartaoOptions,
-    CartaoTeste,
-    Empresa,
-    EmpresaOptions,
-    GeradorOptions,
-    Pessoa,
-    PessoaOptions,
-    PessoaPixType,
+    Company,
+    CompanyOptions,
+    FakeDataOptions,
+    PaymentCardOptions,
+    Person,
+    PersonOptions,
+    PersonPixType,
     PixKey,
     Sex,
-    Veiculo,
-    VeiculoOptions,
+    TestPaymentCard,
+    Vehicle,
+    VehicleOptions,
 } from './types.js';
 
 // Reexportados de @capibr/core para bastar um único import.

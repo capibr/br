@@ -1,6 +1,6 @@
 /**
  * Palavras dos números de 1 a 19 (grafia brasileira: dezesseis, dezessete, dezenove); o zero é
- * escrito só por cardinal().
+ * escrito só por spellCardinal().
  */
 export const UNITS = [
     '',

@@ -3,18 +3,18 @@ export type { CapibrFaker } from './capibr.js';
 export { withFaker } from './bridge.js';
 export type { FakerLike } from './bridge.js';
 export type {
+    BankAccountOptions,
     BoletoOptions,
     ChaveNfeOptions,
     CnpjOptions,
-    ContaBancariaOptions,
-    ContaBancariaTeste,
-    FakerEmpresaOptions,
-    FakerPessoaOptions,
-    FakerVeiculoOptions,
+    FakerCompanyOptions,
+    FakerPersonOptions,
+    FakerVehicleOptions,
     FormattedOptions,
     IeOptions,
+    LicensePlateOptions,
+    PhoneOptions,
     PixKeyOptions,
-    PlacaOptions,
-    TelefoneOptions,
+    TestBankAccount,
 } from './types.js';
-export type { Empresa, Pessoa, Veiculo } from '@capibr/fake-data';
+export type { Company, Person, Vehicle } from '@capibr/fake-data';

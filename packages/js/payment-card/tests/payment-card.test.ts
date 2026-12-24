@@ -1,6 +1,6 @@
 import { afterEach, describe, it, expect, vi } from 'vitest';
 import { ValidationException } from '@capibr/core';
-import { Cartao, type CardBrand } from '../src/payment-card.js';
+import { PaymentCard, type CardBrand } from '../src/payment-card.js';
 
 afterEach(() => {
     vi.restoreAllMocks();
@@ -34,62 +34,62 @@ const NULL_META = {
     pattern: null,
 };
 
-describe(Cartao.name, () => {
+describe(PaymentCard.name, () => {
     it('accepts Luhn-valid numbers (various lengths)', () => {
-        expect(new Cartao('4111111111111111').isValid()).toBe(true);
-        expect(new Cartao('5555555555554444').isValid()).toBe(true);
-        expect(new Cartao('378282246310005').isValid()).toBe(true); // Amex, 15
-        expect(new Cartao('79927398713').isValid()).toBe(true); // clássico
+        expect(new PaymentCard('4111111111111111').isValid()).toBe(true);
+        expect(new PaymentCard('5555555555554444').isValid()).toBe(true);
+        expect(new PaymentCard('378282246310005').isValid()).toBe(true); // Amex, 15
+        expect(new PaymentCard('79927398713').isValid()).toBe(true); // clássico
     });
 
     it('ignores spaces and dashes before validating', () => {
-        expect(new Cartao('4111-1111-1111-1111').isValid()).toBe(true);
-        expect(new Cartao('4111 1111 1111 1111').isValid()).toBe(true);
+        expect(new PaymentCard('4111-1111-1111-1111').isValid()).toBe(true);
+        expect(new PaymentCard('4111 1111 1111 1111').isValid()).toBe(true);
     });
 
     it('rejects a failed Luhn check with bad_check_digit', () => {
-        expect(new Cartao('4111111111111112').validate().reason).toBe('bad_check_digit');
+        expect(new PaymentCard('4111111111111112').validate().reason).toBe('bad_check_digit');
     });
 
     it('rejects out-of-range lengths with wrong_length', () => {
-        expect(new Cartao('1234567').validate().reason).toBe('wrong_length'); // 7
-        expect(new Cartao('12345678901234567890').validate().reason).toBe('wrong_length'); // 20
-        expect(new Cartao('').validate().reason).toBe('wrong_length');
+        expect(new PaymentCard('1234567').validate().reason).toBe('wrong_length'); // 7
+        expect(new PaymentCard('12345678901234567890').validate().reason).toBe('wrong_length'); // 20
+        expect(new PaymentCard('').validate().reason).toBe('wrong_length');
     });
 
     it('checks the length before the repeated digits', () => {
-        expect(new Cartao('0000000').validate().reason).toBe('wrong_length');
-        expect(new Cartao('0'.repeat(20)).validate().reason).toBe('wrong_length');
+        expect(new PaymentCard('0000000').validate().reason).toBe('wrong_length');
+        expect(new PaymentCard('0'.repeat(20)).validate().reason).toBe('wrong_length');
     });
 
     it('detects the brand via BIN (best-effort meta)', () => {
-        expect(new Cartao('4111111111111111').validate().meta?.brand).toBe('visa');
-        expect(new Cartao('5555555555554444').validate().meta?.brand).toBe('mastercard');
-        expect(new Cartao('2223003122003222').validate().meta?.brand).toBe('mastercard'); // série 2
-        expect(new Cartao('378282246310005').validate().meta?.brand).toBe('amex');
-        expect(new Cartao('6362970000457013').validate().meta?.brand).toBe('elo');
-        expect(new Cartao('6062825624254001').validate().meta?.brand).toBe('hipercard');
+        expect(new PaymentCard('4111111111111111').validate().meta?.brand).toBe('visa');
+        expect(new PaymentCard('5555555555554444').validate().meta?.brand).toBe('mastercard');
+        expect(new PaymentCard('2223003122003222').validate().meta?.brand).toBe('mastercard'); // série 2
+        expect(new PaymentCard('378282246310005').validate().meta?.brand).toBe('amex');
+        expect(new PaymentCard('6362970000457013').validate().meta?.brand).toBe('elo');
+        expect(new PaymentCard('6062825624254001').validate().meta?.brand).toBe('hipercard');
     });
 
     it('leaves brand null for a valid but unmapped BIN (e.g. Discover)', () => {
-        const result = new Cartao('6011111111111117').validate();
+        const result = new PaymentCard('6011111111111117').validate();
         expect(result.valid).toBe(true);
         expect(result.meta).toEqual(NULL_META);
     });
 
     it('meta has the full fixed shape (all fields present, non-applicable ones null)', () => {
-        expect(new Cartao('4111111111111111').validate().meta).toEqual({
+        expect(new PaymentCard('4111111111111111').validate().meta).toEqual({
             ...NULL_META,
             brand: 'visa',
         });
     });
 
     it('rejects single-digit sequences with known_invalid (pass Luhn but not real PANs)', () => {
-        expect(new Cartao('0000000000000000').validate().reason).toBe('known_invalid');
-        expect(new Cartao('00000000').validate().reason).toBe('known_invalid');
+        expect(new PaymentCard('0000000000000000').validate().reason).toBe('known_invalid');
+        expect(new PaymentCard('00000000').validate().reason).toBe('known_invalid');
         for (let d = 0; d <= 9; d++) {
             for (const length of [8, 16, 19]) {
-                expect(new Cartao(String(d).repeat(length)).validate().reason).toBe(
+                expect(new PaymentCard(String(d).repeat(length)).validate().reason).toBe(
                     'known_invalid',
                 );
             }
@@ -98,22 +98,24 @@ describe(Cartao.name, () => {
 
     it('keeps a number where only some digits repeat', () => {
         // 0000000018: válido no Luhn, dois dígitos diferentes.
-        expect(new Cartao('0000000018').isValid()).toBe(true);
-        expect(new Cartao('1000000008').isValid()).toBe(true);
-        expect(new Cartao('00000001').validate().reason).toBe('bad_check_digit');
+        expect(new PaymentCard('0000000018').isValid()).toBe(true);
+        expect(new PaymentCard('1000000008').isValid()).toBe(true);
+        expect(new PaymentCard('00000001').validate().reason).toBe('bad_check_digit');
     });
 
-    it('validateOrFail() throws with the cartao document prefix', () => {
-        expect(() => new Cartao('4111111111111112').validateOrFail()).toThrow(ValidationException);
-        expect(() => new Cartao('4111111111111112').validateOrFail()).toThrow(
+    it('validateOrFail() throws with the payment-card document prefix', () => {
+        expect(() => new PaymentCard('4111111111111112').validateOrFail()).toThrow(
+            ValidationException,
+        );
+        expect(() => new PaymentCard('4111111111111112').validateOrFail()).toThrow(
             'payment-card: bad_check_digit',
         );
     });
 
     it('validateOrFail() returns undefined when valid and carries the context when not', () => {
-        expect(new Cartao('4111111111111111').validateOrFail()).toBeUndefined();
+        expect(new PaymentCard('4111111111111111').validateOrFail()).toBeUndefined();
         try {
-            new Cartao('4111 1111 1111 1112').validateOrFail();
+            new PaymentCard('4111 1111 1111 1112').validateOrFail();
             expect.unreachable();
         } catch (e) {
             expect(e).toBeInstanceOf(ValidationException);
@@ -229,7 +231,7 @@ describe(Cartao.name, () => {
         ['271900', 'mastercard'],
         ['272000', 'mastercard'],
     ])('maps BIN %s to brand %s', (bin, brand) => {
-        const result = new Cartao(pan(bin)).validate();
+        const result = new PaymentCard(pan(bin)).validate();
         expect(result.valid).toBe(true);
         expect(result.meta?.brand).toBe(brand);
     });
@@ -267,7 +269,7 @@ describe(Cartao.name, () => {
         ['280000', null],
         ['300000', null],
     ])('leaves BIN %s unmapped (brand %s)', (bin, brand) => {
-        const result = new Cartao(pan(bin)).validate();
+        const result = new PaymentCard(pan(bin)).validate();
         expect(result.valid).toBe(true);
         expect(result.meta?.brand).toBe(brand);
     });
@@ -288,25 +290,25 @@ describe(Cartao.name, () => {
         ['4384100', 'visa'], // BIN hipercard na posição 1
         ['4340000', 'visa'], // prefixo amex na posição 1
     ])('ignores the BIN %s when it is not at the start (expects %s)', (prefix, brand) => {
-        expect(new Cartao(pan(prefix)).validate().meta?.brand).toBe(brand);
+        expect(new PaymentCard(pan(prefix)).validate().meta?.brand).toBe(brand);
     });
 
     it('leaves the brand null when a mastercard range appears mid-PAN', () => {
         // BIN Discover: sem correspondência. O "51" embutido não pode torná-lo mastercard.
-        const result = new Cartao(pan('6011510')).validate();
+        const result = new PaymentCard(pan('6011510')).validate();
         expect(result.valid).toBe(true);
         expect(result.meta?.brand).toBeNull();
         for (const inner of ['60112221', '60112300', '60112710', '60112720']) {
-            expect(new Cartao(pan(inner)).validate().meta?.brand, inner).toBeNull();
+            expect(new PaymentCard(pan(inner)).validate().meta?.brand, inner).toBeNull();
         }
     });
 
     it('accepts the shortest and longest ISO/IEC 7812 lengths', () => {
-        expect(new Cartao('4111111111111111111').validate().reason).toBe('bad_check_digit'); // 19, falha no Luhn
-        expect(new Cartao('4111111111111111').isValid()).toBe(true); // 16
-        expect(new Cartao('12345674').isValid()).toBe(true); // 8, válido no Luhn
-        expect(new Cartao('123456740').validate().reason).toBe('bad_check_digit'); // 9
-        expect(new Cartao(luhn('411111111111111111')).isValid()).toBe(true); // 19, válido no Luhn
+        expect(new PaymentCard('4111111111111111111').validate().reason).toBe('bad_check_digit'); // 19, falha no Luhn
+        expect(new PaymentCard('4111111111111111').isValid()).toBe(true); // 16
+        expect(new PaymentCard('12345674').isValid()).toBe(true); // 8, válido no Luhn
+        expect(new PaymentCard('123456740').validate().reason).toBe('bad_check_digit'); // 9
+        expect(new PaymentCard(luhn('411111111111111111')).isValid()).toBe(true); // 19, válido no Luhn
     });
 
     it('agrees with an independent Luhn on 1,000 random numbers of every allowed length', () => {
@@ -317,9 +319,9 @@ describe(Cartao.name, () => {
                 body += String(Math.floor(Math.random() * 10));
             }
             const value = luhn(body);
-            expect(new Cartao(value).isValid(), value).toBe(true);
+            expect(new PaymentCard(value).isValid(), value).toBe(true);
             const wrong = value.slice(0, -1) + String((Number(value.slice(-1)) + 1) % 10);
-            expect(new Cartao(wrong).validate().reason, wrong).toBe('bad_check_digit');
+            expect(new PaymentCard(wrong).validate().reason, wrong).toBe('bad_check_digit');
         }
     });
 
@@ -327,29 +329,29 @@ describe(Cartao.name, () => {
         // Cada dígito de 0 a 9 numa posição dobrada, o resto zero.
         for (let d = 0; d <= 9; d++) {
             const value = luhn(`1000000${d}`);
-            expect(new Cartao(value).isValid(), value).toBe(true);
+            expect(new PaymentCard(value).isValid(), value).toBe(true);
         }
     });
 
     it('exposes the raw value via raw()', () => {
-        expect(new Cartao('4111 1111').raw()).toBe('4111 1111');
+        expect(new PaymentCard('4111 1111').raw()).toBe('4111 1111');
     });
 
     it('allowList() and denyList() compare without separators', () => {
-        const allowed = new Cartao('1234').allowList(['12-34']).validate();
+        const allowed = new PaymentCard('1234').allowList(['12-34']).validate();
         expect(allowed.valid).toBe(true);
         expect(allowed.meta).toBeNull();
         expect(
-            new Cartao('4111111111111111').denyList(['4111 1111 1111 1111']).validate().reason,
+            new PaymentCard('4111111111111111').denyList(['4111 1111 1111 1111']).validate().reason,
         ).toBe('denied');
     });
 
     it('removes non-ASCII characters, digits of other scripts included', () => {
-        expect(new Cartao('4111\u00a01111\u00a01111\u00a01111').validate().normalized).toBe(
+        expect(new PaymentCard('4111\u00a01111\u00a01111\u00a01111').validate().normalized).toBe(
             '4111111111111111',
         );
         // U+0664 é ARABIC-INDIC DIGIT FOUR: é removido, então sobram 15 uns.
-        expect(new Cartao('\u0664111111111111111').validate()).toEqual({
+        expect(new PaymentCard('\u0664111111111111111').validate()).toEqual({
             valid: false,
             reason: 'known_invalid',
             normalized: '111111111111111',
@@ -359,7 +361,7 @@ describe(Cartao.name, () => {
 
     it('reports a non-string input as invalid_format', () => {
         for (const input of [null, undefined, 4111111111111111, { v: 1 }]) {
-            const doc = new Cartao(input as unknown as string);
+            const doc = new PaymentCard(input as unknown as string);
             expect(doc.validate()).toEqual({
                 valid: false,
                 reason: 'invalid_format',
@@ -373,7 +375,7 @@ describe(Cartao.name, () => {
     it('answers a 1 MB input in linear time, without backtracking', () => {
         const MB = 1024 * 1024;
         for (const value of ['1'.repeat(MB), 'a'.repeat(MB), '1 '.repeat(MB / 2)]) {
-            const doc = new Cartao(value).denyList(['0']).allowList(['1']);
+            const doc = new PaymentCard(value).denyList(['0']).allowList(['1']);
             const result = doc.validate();
             expect(result.reason).toBe('wrong_length');
             expect(result.normalized).toBe(value.replace(/\D/g, ''));
@@ -382,38 +384,38 @@ describe(Cartao.name, () => {
     });
 });
 
-describe('Cartao.format()', () => {
+describe('PaymentCard.format()', () => {
     it('groups of four, 4-6-5 for Amex and 4-6-4 for Diners', () => {
-        expect(new Cartao('4111111111111111').format()).toBe('4111 1111 1111 1111');
-        expect(new Cartao('4111-1111-1111-1111').format()).toBe('4111 1111 1111 1111');
-        expect(new Cartao('378282246310005').format()).toBe('3782 822463 10005');
-        expect(new Cartao('341111111111111').format()).toBe('3411 111111 11111');
-        expect(new Cartao('30569309025904').format()).toBe('3056 930902 5904');
-        expect(new Cartao('36111111111111').format()).toBe('3611 111111 1111');
-        expect(new Cartao('38111111111111').format()).toBe('3811 111111 1111');
-        expect(new Cartao('35111111111111').format()).toBe('3511 1111 1111 11');
-        expect(new Cartao('3711111111111111').format()).toBe('3711 1111 1111 1111');
-        expect(new Cartao('3411111111111111').format()).toBe('3411 1111 1111 1111');
-        expect(new Cartao('9341111111111111').format()).toBe('9341 1111 1111 1111');
-        expect(new Cartao('411111111111111').format()).toBe('4111 1111 1111 111');
-        expect(new Cartao('4222222222222').format()).toBe('4222 2222 2222 2');
-        expect(new Cartao('123456789012').format()).toBe('1234 5678 9012');
-        expect(new Cartao('1234567890123456789').format()).toBe('1234 5678 9012 3456 789');
-        expect(new Cartao('12345678901').format()).toBe('12345678901');
-        expect(new Cartao('12345678901234567890').format()).toBe('12345678901234567890');
-        expect(new Cartao('4111 1111 1111 1111').strip()).toBe('4111111111111111');
+        expect(new PaymentCard('4111111111111111').format()).toBe('4111 1111 1111 1111');
+        expect(new PaymentCard('4111-1111-1111-1111').format()).toBe('4111 1111 1111 1111');
+        expect(new PaymentCard('378282246310005').format()).toBe('3782 822463 10005');
+        expect(new PaymentCard('341111111111111').format()).toBe('3411 111111 11111');
+        expect(new PaymentCard('30569309025904').format()).toBe('3056 930902 5904');
+        expect(new PaymentCard('36111111111111').format()).toBe('3611 111111 1111');
+        expect(new PaymentCard('38111111111111').format()).toBe('3811 111111 1111');
+        expect(new PaymentCard('35111111111111').format()).toBe('3511 1111 1111 11');
+        expect(new PaymentCard('3711111111111111').format()).toBe('3711 1111 1111 1111');
+        expect(new PaymentCard('3411111111111111').format()).toBe('3411 1111 1111 1111');
+        expect(new PaymentCard('9341111111111111').format()).toBe('9341 1111 1111 1111');
+        expect(new PaymentCard('411111111111111').format()).toBe('4111 1111 1111 111');
+        expect(new PaymentCard('4222222222222').format()).toBe('4222 2222 2222 2');
+        expect(new PaymentCard('123456789012').format()).toBe('1234 5678 9012');
+        expect(new PaymentCard('1234567890123456789').format()).toBe('1234 5678 9012 3456 789');
+        expect(new PaymentCard('12345678901').format()).toBe('12345678901');
+        expect(new PaymentCard('12345678901234567890').format()).toBe('12345678901234567890');
+        expect(new PaymentCard('4111 1111 1111 1111').strip()).toBe('4111111111111111');
     });
 
     it('applies the Amex and Diners groups only at their exact lengths', () => {
-        expect(new Cartao('3711111111111').format()).toBe('3711 1111 1111 1'); // 13
-        expect(new Cartao('34111111111111').format()).toBe('3411 1111 1111 11'); // 14
-        expect(new Cartao('301111111111111').format()).toBe('3011 1111 1111 111'); // 15
-        expect(new Cartao('3011111111111').format()).toBe('3011 1111 1111 1'); // 13
-        expect(new Cartao('31111111111111').format()).toBe('3111 1111 1111 11'); // 14
-        expect(new Cartao('33111111111111').format()).toBe('3311 1111 1111 11'); // 14
-        expect(new Cartao('39111111111111').format()).toBe('3911 1111 1111 11'); // 14
-        expect(new Cartao('331111111111111').format()).toBe('3311 1111 1111 111'); // 15
-        expect(new Cartao('381111111111111').format()).toBe('3811 1111 1111 111'); // 15
+        expect(new PaymentCard('3711111111111').format()).toBe('3711 1111 1111 1'); // 13
+        expect(new PaymentCard('34111111111111').format()).toBe('3411 1111 1111 11'); // 14
+        expect(new PaymentCard('301111111111111').format()).toBe('3011 1111 1111 111'); // 15
+        expect(new PaymentCard('3011111111111').format()).toBe('3011 1111 1111 1'); // 13
+        expect(new PaymentCard('31111111111111').format()).toBe('3111 1111 1111 11'); // 14
+        expect(new PaymentCard('33111111111111').format()).toBe('3311 1111 1111 11'); // 14
+        expect(new PaymentCard('39111111111111').format()).toBe('3911 1111 1111 11'); // 14
+        expect(new PaymentCard('331111111111111').format()).toBe('3311 1111 1111 111'); // 15
+        expect(new PaymentCard('381111111111111').format()).toBe('3811 1111 1111 111'); // 15
     });
 });
 
@@ -430,13 +432,13 @@ function drawRandom(draws: number[]): ReturnType<typeof vi.spyOn> {
 const pick = (k: number, n: number): number => (k + 0.5) / n;
 const digitDraws = (s: string): number[] => [...s].map((d) => pick(Number(d), 10));
 
-describe('Cartao.generate()', () => {
+describe('PaymentCard.generate()', () => {
     const brands: CardBrand[] = ['visa', 'mastercard', 'amex', 'elo', 'hipercard'];
 
     for (const brand of brands) {
         it(`generates ${brand} numbers detected as ${brand} (50 samples)`, () => {
             for (let i = 0; i < 50; i++) {
-                const result = new Cartao(Cartao.generate(brand)).validate();
+                const result = new PaymentCard(PaymentCard.generate(brand)).validate();
                 expect(result.valid).toBe(true);
                 expect(result.meta?.brand).toBe(brand);
             }
@@ -444,9 +446,9 @@ describe('Cartao.generate()', () => {
     }
 
     it('generates Visa by default, unmasked', () => {
-        const value = Cartao.generate();
+        const value = PaymentCard.generate();
         expect(value).toMatch(/^4[789]\d{14}$/);
-        expect(new Cartao(value).validate().meta?.brand).toBe('visa');
+        expect(new PaymentCard(value).validate().meta?.brand).toBe('visa');
     });
 
     it('uses every BIN prefix of the brand, at the brand length', () => {
@@ -461,7 +463,7 @@ describe('Cartao.generate()', () => {
         for (const [brand, [prefixes, length]] of Object.entries(expected)) {
             const seen = new Set<string>();
             for (let i = 0; i < 300; i++) {
-                const value = Cartao.generate(brand as CardBrand);
+                const value = PaymentCard.generate(brand as CardBrand);
                 expect(value).toHaveLength(length);
                 seen.add(prefixes.find((prefix) => value.startsWith(prefix)) ?? value);
             }
@@ -472,7 +474,7 @@ describe('Cartao.generate()', () => {
     it('computes the check digit for every possible remainder', () => {
         const digits = new Set<string>();
         for (let i = 0; i < 400; i++) {
-            digits.add(Cartao.generate().slice(-1));
+            digits.add(PaymentCard.generate().slice(-1));
         }
         expect(digits.size).toBe(10);
     });
@@ -480,28 +482,30 @@ describe('Cartao.generate()', () => {
     it('builds the number from the random draws', () => {
         // Prefixo de índice 1 da visa ('48'), depois 13 dígitos e o dígito verificador.
         const spy = drawRandom([pick(1, 3), ...digitDraws('1234567890123')]);
-        expect(Cartao.generate()).toBe(luhn('481234567890123'));
+        expect(PaymentCard.generate()).toBe(luhn('481234567890123'));
         expect(spy).toHaveBeenCalledTimes(14);
 
         drawRandom([pick(1, 2), ...digitDraws('123456789012')]);
-        expect(Cartao.generate('amex', true)).toBe(new Cartao(luhn('37123456789012')).format());
+        expect(PaymentCard.generate('amex', true)).toBe(
+            new PaymentCard(luhn('37123456789012')).format(),
+        );
     });
 
     it('reaches the last prefix of a brand', () => {
         drawRandom([0.9999, ...digitDraws('0000000000')]);
-        expect(Cartao.generate('hipercard')).toBe(luhn('637095' + '000000000'));
+        expect(PaymentCard.generate('hipercard')).toBe(luhn('637095' + '000000000'));
     });
 
     it('honors the formatted flag', () => {
-        expect(Cartao.generate('visa', true)).toMatch(/^\d{4} \d{4} \d{4} \d{4}$/);
-        expect(Cartao.generate('amex', true)).toMatch(/^3[47]\d{2} \d{6} \d{5}$/);
-        expect(Cartao.generate('visa', false)).toMatch(/^\d{16}$/);
+        expect(PaymentCard.generate('visa', true)).toMatch(/^\d{4} \d{4} \d{4} \d{4}$/);
+        expect(PaymentCard.generate('amex', true)).toMatch(/^3[47]\d{2} \d{6} \d{5}$/);
+        expect(PaymentCard.generate('visa', false)).toMatch(/^\d{16}$/);
     });
 
     it('throws a RangeError for an unknown brand', () => {
-        expect(() => Cartao.generate('discover' as CardBrand)).toThrow(
+        expect(() => PaymentCard.generate('discover' as CardBrand)).toThrow(
             new RangeError('Unknown card brand: discover'),
         );
-        expect(() => Cartao.generate('toString' as CardBrand)).toThrow(RangeError);
+        expect(() => PaymentCard.generate('toString' as CardBrand)).toThrow(RangeError);
     });
 });

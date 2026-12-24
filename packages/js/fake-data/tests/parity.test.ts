@@ -3,7 +3,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, it, expect } from 'vitest';
 import { ValidationException } from '@capibr/core';
-import { cartao, empresa, pessoa, veiculo, withSeed } from '../src/index.js';
+import { paymentCard, company, person, vehicle, withSeed } from '../src/index.js';
 import { sequence } from '../src/seed.js';
 import {
     ACTIVITIES,
@@ -57,10 +57,10 @@ const here = dirname(fileURLToPath(import.meta.url));
 const spec = JSON.parse(readFileSync(findSpec(here, 'fake-data.json'), 'utf-8')) as Spec;
 
 const generators: Record<Fn, (options: Options) => unknown> = {
-    person: (options) => pessoa(options),
-    company: (options) => empresa(options),
-    vehicle: (options) => veiculo(options),
-    paymentCard: (options) => cartao(options),
+    person,
+    company,
+    vehicle,
+    paymentCard,
 };
 
 /**

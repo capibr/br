@@ -113,10 +113,10 @@ describe(Certidao.name, () => {
             ['00188301551987600018050000056698', null], // tipo de livro sem correspondência
         ];
 
-        for (const [matricula, kind] of kinds) {
-            const result = new Certidao(matricula).validate();
-            expect(result.valid, matricula).toBe(true);
-            expect(result.meta?.type, matricula).toBe(kind);
+        for (const [value, kind] of kinds) {
+            const result = new Certidao(value).validate();
+            expect(result.valid, value).toBe(true);
+            expect(result.meta?.type, value).toBe(kind);
         }
     });
 

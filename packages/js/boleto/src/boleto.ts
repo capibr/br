@@ -107,7 +107,7 @@ function sum11(digits: string): number {
 }
 
 /** Módulo 11 da arrecadação: 11 menos o resto, 0 quando o resto é 0 ou 1. */
-function mod11Arrecadacao(digits: string): number {
+function mod11Collection(digits: string): number {
     const rest = sum11(digits);
     return rest < 2 ? 0 : 11 - rest;
 }
@@ -115,7 +115,7 @@ function mod11Arrecadacao(digits: string): number {
 /**
  * Módulo 11 do bancário (dígito verificador geral): 11 menos o resto, 1 quando isso dá 0, 10 ou 11.
  */
-function mod11Bancario(digits: string): number {
+function mod11Bank(digits: string): number {
     const rest = sum11(digits);
     return rest < 2 ? 1 : 11 - rest;
 }
@@ -148,14 +148,14 @@ export class Boleto extends AbstractValidatableDocument {
             const bank = BANK_FIRST_DIGITS[randomInt(0, BANK_FIRST_DIGITS.length - 1)] as string;
             const rest = randomDigits(3, bank) + '9';
             const tail = String(randomInt(1000, 9999)) + randomDigits(35);
-            barcode = rest + mod11Bancario(rest + tail) + tail;
+            barcode = rest + mod11Bank(rest + tail) + tail;
         } else if (type === 'collection') {
             const head =
                 '8' +
                 SEGMENT_CODES[randomInt(0, SEGMENT_CODES.length - 1)] +
                 VALUE_IDENTIFIERS[randomInt(0, VALUE_IDENTIFIERS.length - 1)];
             const tail = randomDigits(40);
-            barcode = head + Boleto.arrecadacaoCheckDigit(head + tail) + tail;
+            barcode = head + Boleto.collectionCheckDigit(head + tail) + tail;
         } else {
             throw new RangeError(`Unknown boleto type: ${String(type)}`);
         }
@@ -216,13 +216,13 @@ export class Boleto extends AbstractValidatableDocument {
 
     /** Módulo 10 para os identificadores de valor 6 e 7, módulo 11 para 8 e 9. */
     private static fieldCheckDigit(value: string, field: string): number {
-        return value[2] === '6' || value[2] === '7' ? mod10(field) : mod11Arrecadacao(field);
+        return value[2] === '6' || value[2] === '7' ? mod10(field) : mod11Collection(field);
     }
 
     /**
      * O dígito verificador geral de um código de barras de arrecadação, sobre os outros 43 dígitos.
      */
-    private static arrecadacaoCheckDigit(digits: string): number {
+    private static collectionCheckDigit(digits: string): number {
         return Boleto.fieldCheckDigit(digits, digits);
     }
 
@@ -230,9 +230,9 @@ export class Boleto extends AbstractValidatableDocument {
     private static generalCheckDigitOk(barcode: string): boolean {
         if (barcode[0] === '8') {
             const rest = barcode.slice(0, 3) + barcode.slice(4);
-            return String(Boleto.arrecadacaoCheckDigit(rest)) === barcode[3];
+            return String(Boleto.collectionCheckDigit(rest)) === barcode[3];
         }
-        return String(mod11Bancario(barcode.slice(0, 4) + barcode.slice(5))) === barcode[4];
+        return String(mod11Bank(barcode.slice(0, 4) + barcode.slice(5))) === barcode[4];
     }
 
     /**

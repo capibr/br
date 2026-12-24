@@ -13,7 +13,7 @@ export type ShortCodeType = 'emergency' | 'public_utility';
  *   números não geográficos.
  * - `emergency`, `public_utility`: códigos curtos designados, como 190 e 192.
  */
-export type TelefoneType =
+export type PhoneType =
     | 'landline'
     | 'mobile'
     | 'satellite'
@@ -24,8 +24,8 @@ export type TelefoneType =
     | ShortCodeType;
 
 /** O que um número válido é: o tipo e, quando tem código de área, o DDD e o estado. */
-export interface TelefoneInfo {
-    readonly type: TelefoneType;
+export interface PhoneInfo {
+    readonly type: PhoneType;
     /** O código de área de dois dígitos (Código Nacional), ou `null` para números sem ele. */
     readonly ddd: string | null;
     /** O estado a que o código de área pertence, ou `null` para números sem ele. */
