@@ -35,15 +35,15 @@ class GenerateTest {
     @Test
     void generatesValidBoletosOfBothFamilies() {
         for (int i = 0; i < 200; i++) {
-            String bancario = Boleto.generate();
-            String arrecadacao = Boleto.generate(BoletoType.COLLECTION);
-            BoletoInfo info = Boleto.parse(bancario).orElseThrow();
+            String bank = Boleto.generate();
+            String collection = Boleto.generate(BoletoType.COLLECTION);
+            BoletoInfo info = Boleto.parse(bank).orElseThrow();
             assertEquals(BoletoType.BANK, info.type());
-            assertEquals(47, bancario.length());
-            assertNotEquals('8', bancario.charAt(0));
+            assertEquals(47, bank.length());
+            assertNotEquals('8', bank.charAt(0));
             assertTrue(info.dueFactor() >= 1000 && info.dueFactor() <= 9999);
-            assertEquals(BoletoType.COLLECTION, Boleto.parse(arrecadacao).orElseThrow().type());
-            assertEquals(48, arrecadacao.length());
+            assertEquals(BoletoType.COLLECTION, Boleto.parse(collection).orElseThrow().type());
+            assertEquals(48, collection.length());
             assertTrue(Boleto.isValid(Boleto.generate(BoletoType.BANK)));
         }
     }
@@ -89,7 +89,7 @@ class GenerateTest {
     }
 
     @Test
-    void skipsTheEightOfArrecadacaoInTheBankCode() {
+    void skipsTheEightOfCollectionInTheBankCode() {
         RandomSource.useSource((min, max) -> max == 8 ? 8 : 0);
         assertEquals('9', Boleto.generate().charAt(0));
         RandomSource.useSource((min, max) -> max == 8 ? 7 : 0);

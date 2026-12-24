@@ -20,8 +20,8 @@ class CnpjTest {
         return new Cnpj(value).validate().reason();
     }
 
-    private static DocumentMeta meta(boolean matriz, boolean alphanumeric) {
-        return DocumentMeta.builder().isHeadOffice(matriz).isAlphanumeric(alphanumeric).build();
+    private static DocumentMeta meta(boolean headOffice, boolean alphanumeric) {
+        return DocumentMeta.builder().isHeadOffice(headOffice).isAlphanumeric(alphanumeric).build();
     }
 
     @Test

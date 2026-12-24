@@ -181,14 +181,14 @@ public final class Boleto extends AbstractValidatableDocument {
             String bank = String.valueOf(BANK_FIRST_DIGITS.charAt(randomIndex(BANK_FIRST_DIGITS)));
             String rest = RandomSource.randomDigits(3, bank) + "9";
             String tail = RandomSource.randomInt(1000, 9999) + RandomSource.randomDigits(35);
-            barcode = rest + mod11Bancario(rest + tail) + tail;
+            barcode = rest + mod11Bank(rest + tail) + tail;
         } else if (type == BoletoType.COLLECTION) {
             String head =
                     "8"
                             + SEGMENT_CODES.charAt(randomIndex(SEGMENT_CODES))
                             + VALUE_IDENTIFIERS.charAt(randomIndex(VALUE_IDENTIFIERS));
             String tail = RandomSource.randomDigits(40);
-            barcode = head + arrecadacaoCheckDigit(head + tail) + tail;
+            barcode = head + collectionCheckDigit(head + tail) + tail;
         } else {
             throw new IllegalArgumentException("Unknown boleto type: null");
         }
@@ -388,13 +388,13 @@ public final class Boleto extends AbstractValidatableDocument {
     }
 
     /** Módulo 11 da arrecadação: 11 menos o resto, 0 quando o resto é 0 ou 1. */
-    private static int mod11Arrecadacao(String digits) {
+    private static int mod11Collection(String digits) {
         int rest = sum11(digits);
         return rest < 2 ? 0 : 11 - rest;
     }
 
     /** Módulo 11 do bancário (dígito verificador geral): 11 menos o resto, 1 para 0, 10 ou 11. */
-    private static int mod11Bancario(String digits) {
+    private static int mod11Bank(String digits) {
         int rest = sum11(digits);
         return rest < 2 ? 1 : 11 - rest;
     }
@@ -411,14 +411,14 @@ public final class Boleto extends AbstractValidatableDocument {
 
     /** Módulo 10 para os identificadores de valor 6 e 7, módulo 11 para 8 e 9. */
     private static int fieldCheckDigit(String value, String field) {
-        return value.charAt(2) < '8' ? mod10(field) : mod11Arrecadacao(field);
+        return value.charAt(2) < '8' ? mod10(field) : mod11Collection(field);
     }
 
     /**
      * O dígito verificador geral de um código de barras de arrecadação, sobre os seus outros 43
      * dígitos.
      */
-    private static int arrecadacaoCheckDigit(String digits) {
+    private static int collectionCheckDigit(String digits) {
         return fieldCheckDigit(digits, digits);
     }
 
@@ -426,10 +426,9 @@ public final class Boleto extends AbstractValidatableDocument {
     private static boolean generalCheckDigitOk(String barcode) {
         if (barcode.charAt(0) == '8') {
             String rest = barcode.substring(0, 3) + barcode.substring(4);
-            return arrecadacaoCheckDigit(rest) == barcode.charAt(3) - '0';
+            return collectionCheckDigit(rest) == barcode.charAt(3) - '0';
         }
-        return mod11Bancario(barcode.substring(0, 4) + barcode.substring(5))
-                == barcode.charAt(4) - '0';
+        return mod11Bank(barcode.substring(0, 4) + barcode.substring(5)) == barcode.charAt(4) - '0';
     }
 
     /**
