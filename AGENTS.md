@@ -1,47 +1,44 @@
 # Agent rules for this repository
 
 `capibr/br` holds the Capibr packages for Brazilian documents, one package per document plus a
-shared base, each in TypeScript, PHP, Python and Java with the same API. Today: `core` (the
-base), `cpf`, `cnpj` (numeric and alphanumeric CNPJ), `pix` (PIX keys, built on `cpf` and
-`cnpj`), `ie`
+shared base, each in TypeScript, PHP, Python and Java with the same API. Today: `core` (the base),
+`cpf`, `cnpj` (numeric and alphanumeric CNPJ), `pix` (PIX keys, built on `cpf` and `cnpj`), `ie`
 (Inscrição Estadual of the 27 states), `cnh` (driver's license number), `renavam` (vehicle
-registry), `placa` (vehicle plates, Mercosul and old layout), `pis` (PIS/PASEP/NIT), `cns`
+registry), `license-plate` (vehicle plates, Mercosul and old layout), `pis` (PIS/PASEP/NIT), `cns`
 (Cartão Nacional de Saúde), `titulo-eleitor` (voter registration), `certidao` (civil registry
-certificate number), `cartao` (payment card number, Luhn), `cep` (postal code), `boleto` (bank
-and collection slips: typeable line and barcode), `pix-copia-e-cola` (the PIX BR Code, built on
-`pix`), `chave-nfe` (the 44-position access key of NF-e and the other electronic fiscal
-documents, built on `cpf` and `cnpj`), `feriados` (national and state holidays), `dias-uteis`
-(business days, built on `feriados`), `extenso` (numbers, amounts in reais and ordinals in
-words), `ddd` (Anatel area codes), `telefone` (phone numbers, built on `ddd`), `rg` (RG and
-the CIN, built on `cpf`), `conta-bancaria` (agency and account check digits of the banks that
-publish their rule) and `gerador` (coherent fake test data: people, companies, vehicles and
-payment cards, built on the document packages, with seeded generation that gives the same data
-in every language), plus `faker`, the Faker integrations: `@capibr/faker`, a plugin for
-`@faker-js/faker`, and `capibr/faker-provider`, a provider for `fakerphp/faker`, both drawing the
-document generators from Faker's own seeded generator. On top of them sits `cli`
-(`@capibr/cli`, JavaScript only): the `capibr` command line over the JS packages.
-JS packages live in `packages/js/<name>` (`@capibr/<name>`, ESM, Node 22+) and are npm
-workspaces of the root `package.json`; PHP packages live in `packages/php/<name>`
-(`capibr/<name>`, namespace `Capibr\<Name>\`, PHP 8.3+), each with its own `composer.json`;
-Python packages live in `packages/python/<name>` (distribution `capibr-<name>`, import package
-`capibr.<name>` under the `capibr` namespace package, Python 3.10+, src layout), each with its own
-`pyproject.toml` (hatchling).
-Java packages live in `packages/java/<name>` (Maven `io.github.capibr:capibr-<name>`, Java package
-and JPMS module `io.github.capibr.<name>`, without the hyphen for `titulo-eleitor`:
-`io.github.capibr.tituloeleitor`, Java 17+), modules of one Maven build whose parent,
-`packages/java/pom.xml` (`capibr-java-parent`, never published), holds the plugins and the gates;
-the flatten plugin writes each published POM without the parent.
-Each rule below names where the repository enforces it; "(no check)" means nothing but review
-enforces it.
+certificate number), `payment-card` (payment card number, Luhn), `cep` (postal code), `boleto` (bank
+and collection slips: digitable line and barcode), `pix-copia-e-cola` (the PIX BR Code, built on
+`pix`), `chave-nfe` (the 44-position access key of NF-e and the other electronic fiscal documents,
+built on `cpf` and `cnpj`), `holidays` (national and state holidays), `business-days` (business
+days, built on `holidays`), `number-to-words` (numbers, amounts in reais and ordinals in words),
+`ddd` (Anatel area codes), `phone` (phone numbers, built on `ddd`), `rg` (RG and the CIN, built on
+`cpf`), `bank-account` (branch and account check digits of the banks that publish their rule) and
+`fake-data` (coherent fake test data: people, companies, vehicles and payment cards, built on the
+document packages, with seeded generation that gives the same data in every language), plus `faker`,
+the Faker integrations: `@capibr/faker`, a plugin for `@faker-js/faker`, and
+`capibr/faker-provider`, a provider for `fakerphp/faker`, both drawing the document generators from
+Faker's own seeded generator. On top of them sits `cli` (`@capibr/cli`, JavaScript only): the
+`capibr` command line over the JS packages. JS packages live in `packages/js/<name>`
+(`@capibr/<name>`, ESM, Node 22+) and are npm workspaces of the root `package.json`; PHP packages
+live in `packages/php/<name>` (`capibr/<name>`, namespace `Capibr\<Name>\`, PHP 8.3+), each with its
+own `composer.json`; Python packages live in `packages/python/<name>` (distribution `capibr-<name>`,
+import package `capibr.<name>` under the `capibr` namespace package, with `_` for the hyphen, such
+as `capibr.business_days`; Python 3.10+, src layout), each with its own `pyproject.toml`
+(hatchling). Java packages live in `packages/java/<name>` (Maven `io.github.capibr:capibr-<name>`,
+Java package and JPMS module `io.github.capibr.<name>`, without the hyphen:
+`io.github.capibr.tituloeleitor`, `io.github.capibr.businessdays`; Java 17+), modules of one Maven
+build whose parent, `packages/java/pom.xml` (`capibr-java-parent`, never published), holds the
+plugins and the gates; the flatten plugin writes each published POM without the parent. Each rule
+below names where the repository enforces it; "(no check)" means nothing but review enforces it.
 
 ## Commands
 
 - JS, from `packages/js/<name>` (run `npm install` once at the repo root first; build a
   package's dependencies before it, or run `npm run build` at the root, which builds every
   workspace in the order the root `package.json` lists them: `core`, `cpf`, `cnpj`, `pix`, `ie`,
-  `cnh`, `renavam`, `placa`, `pis`, `cns`, `titulo-eleitor`, `certidao`, `cartao`, `cep`,
-  `boleto`, `pix-copia-e-cola`, `chave-nfe`, `feriados`, `dias-uteis`, `extenso`, `ddd`,
-  `telefone`, `rg`, `conta-bancaria`, `gerador`, `faker`, `cli`):
+  `cnh`, `renavam`, `license-plate`, `pis`, `cns`, `titulo-eleitor`, `certidao`, `payment-card`,
+  `cep`, `boleto`, `pix-copia-e-cola`, `chave-nfe`, `holidays`, `business-days`,
+  `number-to-words`, `ddd`, `phone`, `rg`, `bank-account`, `fake-data`, `faker`, `cli`):
   `npm run build`, `npm test`, `npm run test:coverage`, `npm run typecheck`, `npm run lint`,
   `npm run test:parity`, `npm run test:mutation`. The same names at the repo root run them in
   every workspace.
@@ -81,8 +78,8 @@ enforces it.
    test). Each case gives `input` and `valid`, plus `reason`, `normalized`, `formatted` and `meta`
    (a `meta` field left out is expected to be `null`), as described in
    `spec/schema/document.schema.json`. A package whose API goes beyond `validate()` (`boleto`,
-   `pix-copia-e-cola`, `chave-nfe`, `feriados`, `dias-uteis`, `extenso`, `ddd`, `telefone`, `rg`,
-   `conta-bancaria`, `gerador`, `faker`) describes its file in its own
+   `pix-copia-e-cola`, `chave-nfe`, `holidays`, `business-days`, `number-to-words`, `ddd`, `phone`,
+   `rg`, `bank-account`, `fake-data`, `faker`) describes its file in its own
    `spec/schema/<name>.schema.json`, named by the file's `$schema`. A new case goes into `spec/`,
    not into one language's tests. Check: `npm run test:parity`, `composer test:parity`,
    `python -m pytest tests/test_parity.py` and `mvn -pl <name> test -Dtest=ParityTest`, all in CI.
@@ -119,9 +116,10 @@ enforces it.
    `.github/workflows/ci.yml` (Prettier, then a `git grep` for U+2014).
 7. **Commit messages and PR titles are Conventional Commits.** `<type>(<scope>): <description>`,
    scope from the `commitlint.config.js` list: every package name (`core`, `cpf`, `cnpj`, `pix`,
-   `ie`, `cnh`, `renavam`, `placa`, `pis`, `cns`, `titulo-eleitor`, `certidao`, `cartao`, `cep`,
-   `boleto`, `pix-copia-e-cola`, `chave-nfe`, `feriados`, `dias-uteis`, `extenso`, `ddd`,
-   `telefone`, `rg`, `conta-bancaria`, `gerador`, `faker`, `faker-provider`, `cli`) plus `js`,
+   `ie`, `cnh`, `renavam`, `license-plate`, `pis`, `cns`, `titulo-eleitor`, `certidao`,
+   `payment-card`, `cep`, `boleto`, `pix-copia-e-cola`, `chave-nfe`, `holidays`, `business-days`,
+   `number-to-words`, `ddd`, `phone`, `rg`, `bank-account`, `fake-data`, `faker`,
+   `faker-provider`, `cli`) plus `js`,
    `php`, `python`, `java`, `ci`, `deps`, `docs` and `spec` (a scope outside the list is an error, a
    missing scope is a warning). Merges are squash-only, so the pull request title becomes the commit
    on `main`. Check: `.github/workflows/commitlint.yml` on the PR title (bot PRs are skipped). There
@@ -137,8 +135,8 @@ enforces it.
    package and its dependencies from its manifest (see "What CI runs"). The JS package exports a
    class named after the document plus the helpers `isValid`, `validate`, `format`, `strip`,
    `generate`; the PHP class has the static shortcuts `validateValue`, `isValidValue`,
-   `formatValue`, `stripValue`, `generate`. `feriados`, `dias-uteis`, `extenso`, `ddd`,
-   `conta-bancaria`, `gerador` and `faker` validate no single-string document and have their own
+   `formatValue`, `stripValue`, `generate`. `holidays`, `business-days`, `number-to-words`, `ddd`,
+   `bank-account`, `fake-data` and `faker` validate no single-string document and have their own
    functions instead (see "Where things live"). `faker` is the one package whose PHP directory and
    name differ from the JS ones: `packages/php/faker-provider` (`capibr/faker-provider`, namespace
    `Capibr\FakerProvider\`, component and scope `faker-provider`). (no check beyond rule 1)
@@ -146,32 +144,33 @@ enforces it.
    `"capibr/core": "^0.1"`); nothing else goes in `dependencies` / `require`. The exceptions are the
    packages built on other packages, each with the same `^0.1.0` / `^0.1` ranges: `pix`, a composite
    of other documents, also depends on `cpf` and `cnpj`; `chave-nfe` also on `cpf` and `cnpj`;
-   `pix-copia-e-cola` also on `pix`; `telefone` also on `ddd`; `rg` also on `cpf`; `gerador`, which
-   builds its records from the document packages, also on `cartao`, `cep`, `cnh`, `cnpj`, `cns`,
-   `cpf`, `ddd`, `ie`, `pis`, `pix`, `placa`, `renavam`, `rg`, `telefone` and `titulo-eleitor` (it
-   comes after them in the `workspaces` list and in the publish order). It seeds the other packages'
-   draws through PHP's `Random::useSource()` and, in TypeScript, by replacing `Math.random` for the
-   length of a call, so a change to how `core`'s `randomInt()` turns a number into a draw, or to the
-   order of the draws of any `generate()` it uses, changes the outputs pinned in
-   `spec/gerador.json`. `faker` depends on `boleto`, `cep`, `chave-nfe`, `cnh`, `cnpj`, `cns`,
-   `conta-bancaria`, `cpf`, `gerador`, `ie`, `pis`, `pix`, `placa`, `renavam`, `telefone` and
-   `titulo-eleitor` (after `gerador` in the `workspaces` list and in the publish order). Faker
-   itself is not a dependency: in TypeScript `@faker-js/faker` is a `peerDependencies` entry
-   (`^10.0.0`, the current major) and a `devDependencies` one for the tests; in PHP `fakerphp/faker`
-   is in `require-dev` and `suggest`, with a `conflict` on `<1.24`. Both draw the other packages'
-   draws from Faker the way `gerador` draws them from a seed: `Math.random` is
-   `faker.number.float()` for the length of a call, and in PHP `Random::useSource()` gets the
-   generator's `numberBetween()` and is then given back the source it had before. `dias-uteis`
-   depends on `feriados` only, and `feriados` and `extenso` depend on no package, not even `core`
-   (they validate no document). `cli`, the command line, is the other exception: it depends on every
-   JS package but `faker` (`core`, the documents, `feriados`, `dias-uteis`, `extenso`, `ddd` and
-   `gerador`), each with `^0.1.0`, and on nothing from outside the repository (its argument parsing
-   is `node:util` `parseArgs`); it comes after `gerador` and `faker`, last in the `workspaces` list
-   and in the publish order. It has no PHP, Python or Java counterpart and no `spec/cli.json`: its
-   `tests/parity.test.ts` runs the CLI over the cases of the document specs. Tooling goes in
-   `devDependencies` / `require-dev`. In development the PHP packages load their siblings through
-   Composer `path` repositories (`../core`, symlinked, with a pinned `versions` entry); npm
-   workspaces link the JS ones. (no check)
+   `pix-copia-e-cola` also on `pix`; `phone` also on `ddd`; `rg` also on `cpf`; `fake-data`, which
+   builds its records from the document packages, also on `payment-card`, `cep`, `cnh`, `cnpj`,
+   `cns`, `cpf`, `ddd`, `ie`, `pis`, `pix`, `license-plate`, `renavam`, `rg`, `phone` and
+   `titulo-eleitor` (it comes after them in the `workspaces` list and in the publish order). It
+   seeds the other packages' draws through PHP's `Random::useSource()` and, in TypeScript, by
+   replacing `Math.random` for the length of a call, so a change to how `core`'s `randomInt()` turns
+   a number into a draw, or to the order of the draws of any `generate()` it uses, changes the
+   outputs pinned in `spec/fake-data.json`. `faker` depends on `boleto`, `cep`, `chave-nfe`, `cnh`,
+   `cnpj`, `cns`, `bank-account`, `cpf`, `fake-data`, `ie`, `pis`, `pix`, `license-plate`,
+   `renavam`, `phone` and `titulo-eleitor` (after `fake-data` in the `workspaces` list and in the
+   publish order). Faker itself is not a dependency: in TypeScript `@faker-js/faker` is a
+   `peerDependencies` entry (`^10.0.0`, the current major) and a `devDependencies` one for the
+   tests; in PHP `fakerphp/faker` is in `require-dev` and `suggest`, with a `conflict` on `<1.24`.
+   Both draw the other packages' draws from Faker the way `fake-data` draws them from a seed:
+   `Math.random` is `faker.number.float()` for the length of a call, and in PHP
+   `Random::useSource()` gets the generator's `numberBetween()` and is then given back the source it
+   had before. `business-days` depends on `holidays` only, and `holidays` and `number-to-words`
+   depend on no package, not even `core` (they validate no document). `cli`, the command line, is
+   the other exception: it depends on every JS package but `faker` (`core`, the documents,
+   `holidays`, `business-days`, `number-to-words`, `ddd` and `fake-data`), each with `^0.1.0`, and
+   on nothing from outside the repository (its argument parsing is `node:util` `parseArgs`); it
+   comes after `fake-data` and `faker`, last in the `workspaces` list and in the publish order. It
+   has no PHP, Python or Java counterpart and no `spec/cli.json`: its `tests/parity.test.ts` runs
+   the CLI over the cases of the document specs. Tooling goes in `devDependencies` / `require-dev`.
+   In development the PHP packages load their siblings through Composer `path` repositories
+   (`../core`, symlinked, with a pinned `versions` entry); npm workspaces link the JS
+   ones. (no check)
 10. **Do not reformat `infection.json5`.** It is in `.prettierignore`. (no check)
 11. **Language of code, comments and docs.** Code is written in English: identifiers, file
     names, test names and commit messages. Code comments are in Brazilian Portuguese (pt-BR):
@@ -179,7 +178,15 @@ enforces it.
     in English; user-facing docs are in Brazilian Portuguese (READMEs, `CONTRIBUTING.md`,
     `CODE_OF_CONDUCT.md`, `SECURITY.md`, issue and pull request templates, CHANGELOG sections).
     Runtime strings that tests or `spec/` assert (error messages, reason codes) are behavior, not
-    comments: change one only in every language at once (rule 1). (no check)
+    comments: change one only in every language at once (rule 1). The names of Brazilian
+    documents, schemes, institutions and spec acronyms are proper names and stay as they are in
+    code, as `Iban` would in English code (`cpf`, `cnpj`, `pix`, `pix-copia-e-cola`, `boleto`,
+    `titulo-eleitor`, `certidao`, `chave-nfe`, `uf`, `BancoDoBrasil`); a generic concept gets its
+    English word (`holidays`, `phone`, `license-plate`, `branch`). Text the packages produce
+    (number words, holiday names, generated names and e-mails) is data in Portuguese. The CLI's
+    commands, options and type names (`validar`, `gerar pessoa`, `--qtd`) are its pt-BR user
+    interface and stay in Portuguese, with the English package names accepted as type aliases;
+    the code behind them is in English. (no check)
 12. **Branches and pull requests.** Branch from `main` with a descriptive name
     (`feat/cnpj`); open the pull request against `main`. (no check)
 13. **Python.** `mypy --strict` with `python_version = "3.10"`, ruff lint (the rule set in each
@@ -197,14 +204,15 @@ enforces it.
     installs the siblings in dependency order (core, then the siblings of rule 9, such as `cpf` and
     `cnpj` for `pix`, then the package), read from each `pyproject.toml` by `scripts/ci-select.js`.
     Where TypeScript takes a `type` argument, Python names it after the document
-    (`generate(boleto_type)`, `generate(telefone_type, ddd)`), and option objects become
-    keyword-only arguments (`pessoa(seed=1, reference_date="2026-12-23")`,
+    (`generate(boleto_type)`, `generate(phone_type, ddd)`), and option objects become
+    keyword-only arguments (`person(seed=1, reference_date="2026-12-23")`,
     `build(key, name, city, amount_in_cents=100)`). Dates are `datetime.date`, in and out
-    (`feriados`, `dias-uteis`, `boleto`'s `due_date`, `gerador`'s `birth_date` and `opening_date`);
+    (`holidays`, `business-days`, `boleto`'s `due_date`, `fake-data`'s `birth_date` and
+    `opening_date`);
     a string `YYYY-MM-DD` is also accepted on input, and each value object's `to_dict()` gives the
     `YYYY-MM-DD` and camelCase keys of TypeScript. `rg.format()` and `rg.strip()` take no `uf`,
     which TypeScript and PHP accept and ignore. A RangeError of TypeScript is a `ValueError` (a
-    `TypeError` for a wrong type). The data tables of `feriados`, `ddd` and `telefone` are generated
+    `TypeError` for a wrong type). The data tables of `holidays`, `ddd` and `phone` are generated
     from the same JSON sources by `scripts/generate.py` in each Python package. Check: `mypy`,
     `ruff check .` and `ruff format --check .` (CI, Python 3.13).
 14. **Java.** `release 17` (CI runs 17, 21 and 25), `-Xlint:all -Werror`, Error Prone with every
@@ -227,47 +235,47 @@ enforces it.
     are ASCII only (no `Character.isDigit`, no `toUpperCase()`), masks use `Matcher.matches()` (a
     `$` would accept a trailing line break) and byte counts are UTF-8 with a lone surrogate counted
     as 3. As in Python, a generator with no mask to apply (`cnh`, `renavam`, `titulo-eleitor`,
-    `certidao`) takes no `formatted` flag, and neither does `Placa.generate()` (a Mercosul plate has
-    no separator); the old layout is `Placa.generateOld(formatted)`, the
+    `certidao`) takes no `formatted` flag, and neither does `LicensePlate.generate()` (a Mercosul
+    plate has no separator); the old layout is `LicensePlate.generateOld(formatted)`, the
     `generate(formatted, old: true)` of the other languages. A choice that is a string union
     elsewhere is an enum whose `code()` gives the string: `PixKeyType` (`Pix.generate(type)`, EVP by
-    default) and `CardBrand` (`Cartao.generate(brand, formatted)`, Visa by default); `null` there
-    throws `IllegalArgumentException` (the `ValueError` of Python). IE: `StateEnum` is an enum with
-    `code()` (the IBGE code) and `resolve(int)` and `resolve(String)` (an `Optional`; a string is
-    trimmed as PHP's `trim()` does and uppercased in ASCII only, as in Python); each `Ie`
+    default) and `CardBrand` (`PaymentCard.generate(brand, formatted)`, Visa by default); `null`
+    there throws `IllegalArgumentException` (the `ValueError` of Python). IE: `StateEnum` is an enum
+    with `code()` (the IBGE code) and `resolve(int)` and `resolve(String)` (an `Optional`; a string
+    is trimmed as PHP's `trim()` does and uppercased in ASCII only, as in Python); each `Ie`
     constructor and static helper takes the state as a `StateEnum`, an `int` or a `String`, and a
     `null` or unknown state throws `InvalidStateRuleException` (a `ValidationException`; `generate`
     throws it with `ie` and `""`); `Ie.strip(v)` takes no state. PIX trims what PHP's `trim()`
     trims, and a pattern writes the vertical tab as `\x0B` (in Java `\v` is every vertical space). A
     value that TypeScript returns as `T | null` from a lookup comes back as an `Optional<T>`
-    (`Boleto.parse`, `toBarcode`, `toLinhaDigitavel`, `PixCopiaECola.parse`, `ChaveNfe.parse`,
-    `Ddd.info`, `Telefone.info`, `Rg.info`), while a record component stays nullable (`null` where
+    (`Boleto.parse`, `toBarcode`, `toDigitableLine`, `PixCopiaECola.parse`, `ChaveNfe.parse`,
+    `Ddd.info`, `Phone.info`, `Rg.info`), while a record component stays nullable (`null` where
     TypeScript has `null`). A TypeScript options object becomes an immutable record with a
     `defaults()` factory and `withX` methods that return a copy (`HolidayOptions`,
-    `BusinessDayOptions`, `NumeroOptions`, `MoedaOptions`, `OrdinalOptions`, `RgOptions`,
-    `PessoaOptions`, `EmpresaOptions`, `VeiculoOptions`, `CartaoOptions`;
+    `BusinessDayOptions`, `CardinalOptions`, `CurrencyOptions`, `OrdinalOptions`, `RgOptions`,
+    `PersonOptions`, `CompanyOptions`, `VehicleOptions`, `PaymentCardOptions`;
     `PixCopiaEColaOptions.of(key, merchantName, merchantCity)` for the three required fields), and
     every static helper also has the overload without it. String unions are enums with `code()`:
-    `BoletoType`, `BrCodeType`, `IssuerType`, `HolidayType`, `TelefoneType`, `RgType`,
-    `ContaBancariaReason`, `ContaBancariaField`, `Sex` and `PessoaPixType`; a `null` there throws
+    `BoletoType`, `BrCodeType`, `IssuerType`, `HolidayType`, `PhoneType`, `RgType`,
+    `BankAccountReason`, `BankAccountField`, `Sex` and `PersonPixType`; a `null` there throws
     `IllegalArgumentException`. A value outside those unions cannot be written in Java, so the
-    `gerador` parity test reads such a case of `spec/` as the `IllegalArgumentException` of looking
-    up the code. Dates are `LocalDate`, in and out (`feriados`, `dias-uteis`, `BoletoInfo.dueDate`,
-    `Pessoa.birthDate`, `Empresa.openingDate`), with a `String` overload for `YYYY-MM-DD` input;
-    `toMap()` gives the `YYYY-MM-DD` and camelCase keys of TypeScript. A value TypeScript takes as
-    `string | number` has a `String` and an `int` overload (`Ddd`, `Telefone.generate`'s area code,
-    `ContaBancaria`'s bank); `extenso` takes `long`, `BigInteger` or `String`. A RangeError of
-    TypeScript is an `IllegalArgumentException`. Positional booleans become named methods, as in
-    `cnpj`: `ChaveNfe.generateAlphanumeric(model, formatted)` and `Rg.generateCin(formatted)`.
-    `feriados` and `extenso` depend on no package, not even `capibr-core`, and `dias-uteis` on
-    `capibr-feriados` only. The data tables of `feriados` (`Rules.java`), `ddd` (`Codes.java`) and
-    `telefone` (`ShortCodes.java`) are generated from the JSON in `packages/js/<name>/scripts` by
-    `java scripts/GenerateTables.java` (run from `packages/java`, then `mvn spotless:apply`), and a
-    test in each package compares the class with that JSON. `gerador` replaces the source with
-    `RandomSource.withSource` and `fromUnitInterval` over Mulberry32 (`Seed.java`), and its
-    `Tables.java` is compared with the tables of `spec/gerador.json`. Check:
-    `mvn -pl <name> -am install` (CI: Java 17, 21 and 25; the `static-analysis` profile and PIT on
-    21, the primary version).
+    `fake-data` parity test reads such a case of `spec/` as the `IllegalArgumentException` of
+    looking up the code. Dates are `LocalDate`, in and out (`holidays`, `business-days`,
+    `BoletoInfo.dueDate`, `Person.birthDate`, `Company.openingDate`), with a `String` overload for
+    `YYYY-MM-DD` input; `toMap()` gives the `YYYY-MM-DD` and camelCase keys of TypeScript. A value
+    TypeScript takes as `string | number` has a `String` and an `int` overload (`Ddd`,
+    `Phone.generate`'s area code, `BankAccount`'s bank); `NumberToWords` takes `long`, `BigInteger`
+    or `String`. A RangeError of TypeScript is an `IllegalArgumentException`. Positional booleans
+    become named methods, as in `cnpj`: `ChaveNfe.generateAlphanumeric(model, formatted)` and
+    `Rg.generateCin(formatted)`. `holidays` and `number-to-words` depend on no package, not even
+    `capibr-core`, and `business-days` on `capibr-holidays` only. The data tables of `holidays`
+    (`Rules.java`), `ddd` (`Codes.java`) and `phone` (`ShortCodes.java`) are generated from the JSON
+    in `packages/js/<name>/scripts` by `java scripts/GenerateTables.java` (run from `packages/java`,
+    then `mvn spotless:apply`), and a test in each package compares the class with that JSON.
+    `fake-data` replaces the source with `RandomSource.withSource` and `fromUnitInterval` over
+    Mulberry32 (`Seed.java`), and its `Tables.java` is compared with the tables of
+    `spec/fake-data.json`. Check: `mvn -pl <name> -am install` (CI: Java 17, 21 and 25; the
+    `static-analysis` profile and PIT on 21, the primary version).
 
 ## Never
 
@@ -293,39 +301,43 @@ enforces it.
   `StateEnum.php`, `InvalidStateRuleException.php`. IE takes the state as a second argument;
   an unknown state throws `InvalidStateRuleException` (reason `unknown_uf`), and its spec cases
   carry a `state` field plus a `stateCases` list (`spec/schema/document.schema.json`).
-- `cnh`, `renavam`, `placa`, `pis`, `cns`, `titulo-eleitor`, `certidao`, `cartao` and `cep` follow
-  the `cpf` layout: `<name>.ts` with the class, `functions.ts`, `index.ts`, and one
-  `<Name>.php`. The classes are `Cnh`, `Renavam`, `Placa`, `Pis`, `Cns`, `TituloEleitor`
+- `cnh`, `renavam`, `license-plate`, `pis`, `cns`, `titulo-eleitor`, `certidao`, `payment-card`
+  and `cep` follow the `cpf` layout: `<name>.ts` with the class, `functions.ts`, `index.ts`, and
+  one `<Name>.php`. The classes are `Cnh`, `Renavam`, `LicensePlate` (`license-plate.ts`,
+  `LicensePlate.php`, namespace `Capibr\LicensePlate\`), `Pis`, `Cns`, `TituloEleitor`
   (`titulo-eleitor.ts`, `TituloEleitor.php`, namespace `Capibr\TituloEleitor\`), `Certidao`,
-  `Cartao` (plus the type `CardBrand`) and `Cep`. `meta` carries `pattern` for `placa`
-  (`mercosul` or `old`), `type` for `cns` and `certidao`, and `brand` for `cartao`; the others
-  return `null`.
-- `boleto`, `pix-copia-e-cola`, `chave-nfe`, `telefone` and `rg` follow the `cpf` layout too
+  `PaymentCard` (plus the type `CardBrand`) and `Cep`. `meta` carries `pattern` for
+  `license-plate` (`mercosul` or `old`), `type` for `cns` and `certidao`, and `brand` for
+  `payment-card`; the others return `null`.
+- `boleto`, `pix-copia-e-cola`, `chave-nfe`, `phone` and `rg` follow the `cpf` layout too
   (`<name>.ts` with the class, `functions.ts`, `index.ts`; `<Name>.php` plus a `<Name>Info.php`
   value object), with extra helpers on top of the usual ones: `parse` (`boleto`,
-  `pix-copia-e-cola`, `chave-nfe`), `toBarcode` and `toLinhaDigitavel` (`boleto`), `build`
-  (`pix-copia-e-cola`), `info` (`telefone`, `rg`) and `formatE164` (`telefone`). The classes are
-  `Boleto`, `PixCopiaECola`, `ChaveNfe`, `Telefone` and `Rg`. `meta` carries `type` for
-  `boleto`, `type` and `keyType` for `pix-copia-e-cola`, `uf`, `type` and `isAlphanumeric` for
-  `chave-nfe`, `type` and `uf` for `telefone`, and `uf` and `type` for `rg`. `telefone` and `rg`
-  spec cases carry `info` instead of `meta`.
-- `feriados` (`holidays`, `isHoliday`, `nextHoliday`, `easter`; PHP class `Feriados` with `Holiday`,
-  `HolidayType`, `Rules` and `Dates`), `dias-uteis` (`isBusinessDay`, `addBusinessDays`,
-  `businessDaysBetween`, `nextBusinessDay`; PHP class `DiasUteis`), `extenso` (`numero`, `moeda`,
-  `ordinal`; PHP class `Extenso`), `ddd` (`info`, `isValid`, `byUf`, `all`; PHP class `Ddd` with
-  `DddInfo`) and `conta-bancaria` (`validate`, `isValid`, `format`, `strip`, `generate`,
-  `supportedBanks`, `isSupported`; PHP class `ContaBancaria` with `ContaBancariaResult` and
-  `AgenciaConta`) export functions, not an `AbstractValidatableDocument` class. `conta-bancaria`
-  takes the bank, the agency and the account, and adds the reason `unsupported_bank` (its own, not
-  core's) for a bank whose rule it does not implement. The data tables of `feriados`, `ddd` and
-  `telefone` are generated from JSON sources by the `generate` scripts in each package's `scripts/`.
-- `gerador` exports functions, not an `AbstractValidatableDocument` class: `pessoa`, `empresa`,
-  `veiculo`, `cartao` and `withSeed` (`src/gerador.ts`, `src/seed.ts`); PHP class `Gerador`
-  with the same static methods (named arguments for the options), returning the readonly value
-  objects `Pessoa`, `Empresa`, `Veiculo`, `CartaoTeste` and `PixKey` (each with `toArray()`).
+  `pix-copia-e-cola`, `chave-nfe`), `toBarcode` and `toDigitableLine` (`boleto`), `build`
+  (`pix-copia-e-cola`), `info` (`phone`, `rg`) and `formatE164` (`phone`). The classes are
+  `Boleto`, `PixCopiaECola`, `ChaveNfe`, `Phone` and `Rg`. `meta` carries `type` for `boleto`
+  (`bank` or `collection`), `type` and `keyType` for `pix-copia-e-cola`, `uf`, `type` and
+  `isAlphanumeric` for `chave-nfe`, `type` and `uf` for `phone`, and `uf` and `type` for `rg`.
+  `phone` and `rg` spec cases carry `info` instead of `meta`.
+- `holidays` (`holidays`, `isHoliday`, `nextHoliday`, `easter`; PHP class `Holidays` with
+  `Holiday`, `HolidayType`, `Rules` and `Dates`), `business-days` (`isBusinessDay`,
+  `addBusinessDays`, `businessDaysBetween`, `nextBusinessDay`; PHP class `BusinessDays`),
+  `number-to-words` (`cardinal`, `currency`, `ordinal`; PHP class `NumberToWords`), `ddd` (`info`,
+  `isValid`, `byUf`, `all`; PHP class `Ddd` with `DddInfo`) and `bank-account` (`validate`,
+  `isValid`, `format`, `strip`, `generate`, `supportedBanks`, `isSupported`; PHP class
+  `BankAccount` with `BankAccountResult` and `BranchAndAccount`) export functions, not an
+  `AbstractValidatableDocument` class. `bank-account` takes the bank, the branch and the account,
+  and adds the reason `unsupported_bank` (its own, not core's) for a bank whose rule it does not
+  implement. The data tables of `holidays` (`scripts/rules.json`), `ddd`
+  (`scripts/national-codes.json`) and `phone` (`scripts/public-utility-codes.json`) are generated
+  from JSON sources by the `generate` scripts in each package's `scripts/`.
+- `fake-data` exports functions, not an `AbstractValidatableDocument` class: `person`, `company`,
+  `vehicle`, `paymentCard` and `withSeed` (`src/fake-data.ts`, `src/seed.ts`); PHP class
+  `FakeData` with the same static methods (named arguments for the options), returning the
+  readonly value objects `Person`, `Company`, `Vehicle`, `TestPaymentCard` and `PixKey` (each
+  with `toArray()`).
   The internal `tables.ts` / `Tables.php` (names, CEP ranges, título state codes, e-mail
   domains), `seed.ts` / `Seed.php` (Mulberry32 and the seeded source) and `dates.ts` /
-  `Dates.php` must match each other: `spec/gerador.json` carries the tables, the first numbers
+  `Dates.php` must match each other: `spec/fake-data.json` carries the tables, the first numbers
   of the sequence and seeded outputs that both parity tests compare byte for byte.
 - `packages/js/cli/src`: `bin.ts` (the `capibr` binary), `cli.ts` (`run(argv, io)`, the command
   table and the exit codes: 0 valid, 1 invalid, 2 usage error), `args.ts` (`parseArgs` options
@@ -334,7 +346,9 @@ enforces it.
   `help.ts` (every help text, in Portuguese), `output.ts` and `commands/`. Its tests run the
   CLI in-process through a fake `Io`, plus `tests/smoke.test.ts`, which spawns the built
   `dist/bin.js` (so build before testing). A new JS package that the CLI should reach gets a
-  type in `documents.ts` or `generators.ts`, or a command of its own.
+  type in `documents.ts` or `generators.ts`, or a command of its own. Command, option and type
+  names stay in Portuguese (rule 11); a package whose name differs from its CLI type gets its
+  English name as an alias (`telefone` and `phone`, `gerar pessoa` and `gerar person`).
 - `faker`: `packages/js/faker/src` has `capibr.ts` (`capibr(faker)`, which returns the methods
   bound to one Faker instance), `bridge.ts` (`withFaker`, the draw bridge) and `types.ts`;
   `packages/php/faker-provider/src/CapibrProvider.php` is the Faker provider with the same
@@ -351,42 +365,46 @@ enforces it.
   `ValidatableDocument`), `_errors.py` (`ValidationError`, alias `ValidationException`) and
   `_random.py` (`random_int`, `random_digits`, `use_source`), all exported from `__init__.py`.
   `packages/python/cpf/src/capibr/cpf`: `_cpf.py` (class `Cpf`) and `__init__.py` (the module
-  functions); `cnpj`, `pix`, `cnh`, `renavam`, `placa`, `pis`, `cns`, `titulo-eleitor` (import
-  package `capibr.titulo_eleitor`), `certidao`, `cartao` and `cep` follow the same layout
-  (`_<module>.py` with the class). `pix` exports the `Literal` `PixKeyType` and takes the key type
-  as `generate(key_type)`; `cartao` exports the `Literal` `CardBrand`; an unknown key type or
+  functions); `cnpj`, `pix`, `cnh`, `renavam`, `license-plate` (`capibr.license_plate`), `pis`,
+  `cns`, `titulo-eleitor` (import package `capibr.titulo_eleitor`), `certidao`, `payment-card`
+  (`capibr.payment_card`) and `cep` follow the same layout (`_<module>.py` with the class). `pix`
+  exports the `Literal` `PixKeyType` and takes the key type as `generate(key_type)`;
+  `payment-card` exports the `Literal` `CardBrand`; an unknown key type or
   brand raises `ValueError`. `packages/python/ie/src/capibr/ie`: `_ie.py` (class `Ie`),
   `_rules.py` (the rule of each state, internal), `_state.py` (`StateEnum`, an `IntEnum`, and
   state resolution, which trims and uppercases the way PHP's `trim()` and `strtoupper()` do) and
   `_errors.py` (`InvalidStateRuleError`, alias `InvalidStateRuleException`).
   `boleto`, `pix-copia-e-cola` (`capibr.pix_copia_e_cola`), `chave-nfe` (`capibr.chave_nfe`),
-  `telefone` and `rg` follow the `cpf` layout too, with a frozen dataclass value object next to
-  the class (`BoletoInfo`, `PixCopiaEColaInfo`, `ChaveNfeInfo`, `TelefoneInfo`, `RgInfo`).
-  `feriados` (`_feriados.py`, `_rules.py` generated), `dias-uteis` (`capibr.dias_uteis`),
-  `extenso` (`_extenso.py`, `_words.py`), `ddd` (`_ddd.py`, `_info.py`, `_codes.py` generated) and
-  `conta-bancaria` (`capibr.conta_bancaria`: `_conta_bancaria.py`, `_rules.py`) export functions.
-  `gerador`: `_gerador.py` (the generators), `_records.py` (the frozen dataclasses), `_seed.py`
-  (Mulberry32 and `with_seed`, which sets the source of `capibr.core.use_source()` and restores
-  the previous one), `_dates.py` and `_tables.py` (compared with `spec/gerador.json`).
+  `phone` (`_phone.py`, `_short_codes.py` generated) and `rg` follow the `cpf` layout too, with a
+  frozen dataclass value object next to the class (`BoletoInfo`, `PixCopiaEColaInfo`,
+  `ChaveNfeInfo`, `PhoneInfo`, `RgInfo`). `holidays` (`_holidays.py`, `_rules.py` generated),
+  `business-days` (`capibr.business_days`: `_business_days.py`), `number-to-words`
+  (`capibr.number_to_words`: `_number_to_words.py`, `_words.py`), `ddd` (`_ddd.py`, `_info.py`,
+  `_codes.py` generated) and `bank-account` (`capibr.bank_account`: `_bank_account.py`,
+  `_rules.py`) export functions. `fake-data` (`capibr.fake_data`): `_fake_data.py` (the
+  generators), `_records.py` (the frozen dataclasses), `_seed.py` (Mulberry32 and `with_seed`,
+  which sets the source of `capibr.core.use_source()` and restores the previous one), `_dates.py`
+  and `_tables.py` (compared with `spec/fake-data.json`).
   `packages/python/scripts/mutation.sh` is the shared mutation gate.
 - `packages/java/core/src/main/java/io/github/capibr/core`: `ReasonCode`, `ValidationResult`,
   `DocumentMeta` (with its `Builder`), `ValidatableDocument`, `AbstractValidatableDocument`,
   `ValidationException` and `RandomSource` (`randomInt`, `randomDigits`, `useSource`, `withSource`,
   `fromUnitInterval`). `packages/java/cpf/src/main/java/io/github/capibr/cpf/Cpf.java` holds the
-  class and its static helpers; `cnpj`, `pix`, `cnh`, `renavam`, `placa`, `pis`, `cns`,
-  `titulo-eleitor` (package `tituloeleitor`), `certidao`, `cartao` and `cep` follow the same layout,
-  `pix` with the enum `PixKeyType` and `cartao` with the enum `CardBrand`. `ie` holds `Ie.java`,
-  `Rules.java` (package-private, the rule of each state), `StateEnum.java` and
-  `InvalidStateRuleException.java`. `boleto`, `pix-copia-e-cola` (package `pixcopiaecola`),
-  `chave-nfe` (`chavenfe`), `telefone` and `rg` follow the document layout, with their info records
-  (`BoletoInfo`, `PixCopiaEColaInfo`, `ChaveNfeInfo`, `TelefoneInfo`, `RgInfo`) and enums beside the
-  class. `feriados`, `dias-uteis` (`diasuteis`), `extenso`, `ddd`, `conta-bancaria`
-  (`contabancaria`) and `gerador` are final classes of static methods (`Feriados`, `DiasUteis`,
-  `Extenso`, `Ddd`, `ContaBancaria`, `Gerador`) with their records, enums and options records; the
-  generated tables are package-private (`feriados/Rules.java`, `ddd/Codes.java`,
-  `telefone/ShortCodes.java`, `gerador/Tables.java`), as are `conta-bancaria/Rules.java` and
-  `gerador/Seed.java`. `packages/java/scripts/GenerateTables.java` writes the first three. Tests sit
-  in `src/test/java` of each package, each with a `SpecFiles` helper that finds `spec/`.
+  class and its static helpers; `cnpj`, `pix`, `cnh`, `renavam`, `license-plate` (package
+  `licenseplate`), `pis`, `cns`, `titulo-eleitor` (package `tituloeleitor`), `certidao`,
+  `payment-card` (package `paymentcard`) and `cep` follow the same layout, `pix` with the enum
+  `PixKeyType` and `payment-card` with the enum `CardBrand`. `ie` holds `Ie.java`, `Rules.java`
+  (package-private, the rule of each state), `StateEnum.java` and `InvalidStateRuleException.java`.
+  `boleto`, `pix-copia-e-cola` (package `pixcopiaecola`), `chave-nfe` (`chavenfe`), `phone` and `rg`
+  follow the document layout, with their info records (`BoletoInfo`, `PixCopiaEColaInfo`,
+  `ChaveNfeInfo`, `PhoneInfo`, `RgInfo`) and enums beside the class. `holidays`, `business-days`
+  (`businessdays`), `number-to-words` (`numbertowords`), `ddd`, `bank-account` (`bankaccount`) and
+  `fake-data` (`fakedata`) are final classes of static methods (`Holidays`, `BusinessDays`,
+  `NumberToWords`, `Ddd`, `BankAccount`, `FakeData`) with their records, enums and options records;
+  the generated tables are package-private (`holidays/Rules.java`, `ddd/Codes.java`,
+  `phone/ShortCodes.java`, `fake-data/Tables.java`), as are `bank-account/Rules.java` and
+  `fake-data/Seed.java`. `packages/java/scripts/GenerateTables.java` writes the first three. Tests
+  sit in `src/test/java` of each package, each with a `SpecFiles` helper that finds `spec/`.
 - `.github/workflows/`: `ci.yml` (select, format, JS, PHP, Python and Java matrices per package,
   CI result; see "What CI runs"), `commitlint.yml`,
   `release.yml` (Release Please, then npm trusted publishing through OIDC: no `NPM_TOKEN`; PyPI
@@ -416,10 +434,10 @@ PHP, Python and Java jobs. The selection exists to save Actions minutes; keep it
   package it depends on (from `package.json`, `composer.json`, `pyproject.toml` or `pom.xml`,
   test scope included, transitively) is affected: a `core` change selects every package of that
   language built on `core`; a `cpf` change selects `cpf`, `pix`, `pix-copia-e-cola`,
-  `chave-nfe`, `rg` and `gerador` (plus `faker` and `cli` in TypeScript, `faker-provider` in
+  `chave-nfe`, `rg` and `fake-data` (plus `faker` and `cli` in TypeScript, `faker-provider` in
   PHP). A spec file selects the packages that read it in every language (`spec/faker.json`:
   `faker` and `faker-provider`, through `SPEC_ALIASES`). The JSON tables in
-  `packages/js/<name>/scripts/` (`feriados`, `ddd`, `telefone`) select `<name>` in every
+  `packages/js/<name>/scripts/` (`holidays`, `ddd`, `phone`) select `<name>` in every
   language, since the Python and Java tests compare their generated tables with them.
 - **Shared files**: `ci.yml`, `scripts/`, `.github/actions/` and `spec/schema/reasons.json` select
   every package; the root `package.json`, `package-lock.json`, `eslint.config.js`, `.nvmrc` and root

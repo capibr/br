@@ -44,24 +44,24 @@ npm run build          # compila na ordem do package.json, a começar pelo core
 (cd packages/php/ie && composer install)
 (cd packages/php/cnh && composer install)
 (cd packages/php/renavam && composer install)
-(cd packages/php/placa && composer install)
+(cd packages/php/license-plate && composer install)
 (cd packages/php/pis && composer install)
 (cd packages/php/cns && composer install)
 (cd packages/php/titulo-eleitor && composer install)
 (cd packages/php/certidao && composer install)
-(cd packages/php/cartao && composer install)
+(cd packages/php/payment-card && composer install)
 (cd packages/php/cep && composer install)
 (cd packages/php/boleto && composer install)
 (cd packages/php/pix-copia-e-cola && composer install)
 (cd packages/php/chave-nfe && composer install)
-(cd packages/php/feriados && composer install)
-(cd packages/php/dias-uteis && composer install)
-(cd packages/php/extenso && composer install)
+(cd packages/php/holidays && composer install)
+(cd packages/php/business-days && composer install)
+(cd packages/php/number-to-words && composer install)
 (cd packages/php/ddd && composer install)
-(cd packages/php/telefone && composer install)
+(cd packages/php/phone && composer install)
 (cd packages/php/rg && composer install)
-(cd packages/php/conta-bancaria && composer install)
-(cd packages/php/gerador && composer install)
+(cd packages/php/bank-account && composer install)
+(cd packages/php/fake-data && composer install)
 (cd packages/php/faker-provider && composer install)
 
 # Python: um ambiente virtual; os pacotes irmãos vêm deste repositório, o core primeiro
@@ -69,13 +69,13 @@ python -m venv .venv && . .venv/bin/activate
 python -m pip install --upgrade 'pip>=25.1'
 python -m pip install -e packages/python/core -e packages/python/cpf -e packages/python/cnpj \
     -e packages/python/pix -e packages/python/ie -e packages/python/cnh \
-    -e packages/python/renavam -e packages/python/placa -e packages/python/pis \
+    -e packages/python/renavam -e packages/python/license-plate -e packages/python/pis \
     -e packages/python/cns -e packages/python/titulo-eleitor -e packages/python/certidao \
-    -e packages/python/cartao -e packages/python/cep -e packages/python/boleto \
-    -e packages/python/pix-copia-e-cola -e packages/python/chave-nfe -e packages/python/feriados \
-    -e packages/python/dias-uteis -e packages/python/extenso -e packages/python/ddd \
-    -e packages/python/telefone -e packages/python/rg -e packages/python/conta-bancaria \
-    -e packages/python/gerador
+    -e packages/python/payment-card -e packages/python/cep -e packages/python/boleto \
+    -e packages/python/pix-copia-e-cola -e packages/python/chave-nfe -e packages/python/holidays \
+    -e packages/python/business-days -e packages/python/number-to-words -e packages/python/ddd \
+    -e packages/python/phone -e packages/python/rg -e packages/python/bank-account \
+    -e packages/python/fake-data
 (cd packages/python/core && python -m pip install --group dev)
 
 # Java: um build Maven em packages/java, com um módulo por pacote (core, cpf, cnpj, pix, ie...)
@@ -93,24 +93,24 @@ packages/
   js/ie                   @capibr/ie                Inscrição Estadual dos 27 estados em TypeScript
   js/cnh                  @capibr/cnh               número de registro da CNH em TypeScript
   js/renavam              @capibr/renavam           RENAVAM em TypeScript
-  js/placa                @capibr/placa             placas (Mercosul e padrão antigo) em TypeScript
+  js/license-plate        @capibr/license-plate     placas (Mercosul e padrão antigo) em TypeScript
   js/pis                  @capibr/pis               PIS/PASEP/NIT em TypeScript
   js/cns                  @capibr/cns               CNS (cartão do SUS) em TypeScript
   js/titulo-eleitor       @capibr/titulo-eleitor    título de eleitor em TypeScript
   js/certidao             @capibr/certidao          matrícula das certidões do registro civil em TypeScript
-  js/cartao               @capibr/cartao            número de cartão de pagamento (Luhn) em TypeScript
+  js/payment-card         @capibr/payment-card      número de cartão de pagamento (Luhn) em TypeScript
   js/cep                  @capibr/cep               CEP em TypeScript
   js/boleto               @capibr/boleto            boletos (linha digitável e código de barras) em TypeScript
   js/pix-copia-e-cola     @capibr/pix-copia-e-cola  Pix copia e cola (BR Code) em TypeScript
   js/chave-nfe            @capibr/chave-nfe         chave de acesso da NF-e e afins em TypeScript
-  js/feriados             @capibr/feriados          feriados nacionais e estaduais em TypeScript
-  js/dias-uteis           @capibr/dias-uteis        dias úteis em TypeScript
-  js/extenso              @capibr/extenso           números, reais e ordinais por extenso em TypeScript
+  js/holidays             @capibr/holidays          feriados nacionais e estaduais em TypeScript
+  js/business-days        @capibr/business-days     dias úteis em TypeScript
+  js/number-to-words      @capibr/number-to-words   números, reais e ordinais por extenso em TypeScript
   js/ddd                  @capibr/ddd               códigos DDD da Anatel em TypeScript
-  js/telefone             @capibr/telefone          telefones pelas regras da Anatel em TypeScript
+  js/phone                @capibr/phone             telefones pelas regras da Anatel em TypeScript
   js/rg                   @capibr/rg                RG e CIN em TypeScript
-  js/conta-bancaria       @capibr/conta-bancaria    agência e conta com dígito verificador em TypeScript
-  js/gerador              @capibr/gerador           dados de teste coerentes e repetíveis em TypeScript
+  js/bank-account         @capibr/bank-account      agência e conta com dígito verificador em TypeScript
+  js/fake-data            @capibr/fake-data         dados de teste coerentes e repetíveis em TypeScript
   js/faker                @capibr/faker             plugin do Faker (@faker-js/faker) em TypeScript
   js/cli                  @capibr/cli               a linha de comando capibr, sobre os pacotes JavaScript
   php/core                capibr/core               base comum em PHP
@@ -120,24 +120,24 @@ packages/
   php/ie                  capibr/ie                 Inscrição Estadual dos 27 estados em PHP
   php/cnh                 capibr/cnh                número de registro da CNH em PHP
   php/renavam             capibr/renavam            RENAVAM em PHP
-  php/placa               capibr/placa              placas (Mercosul e padrão antigo) em PHP
+  php/license-plate       capibr/license-plate      placas (Mercosul e padrão antigo) em PHP
   php/pis                 capibr/pis                PIS/PASEP/NIT em PHP
   php/cns                 capibr/cns                CNS (cartão do SUS) em PHP
   php/titulo-eleitor      capibr/titulo-eleitor     título de eleitor em PHP
   php/certidao            capibr/certidao           matrícula das certidões do registro civil em PHP
-  php/cartao              capibr/cartao             número de cartão de pagamento (Luhn) em PHP
+  php/payment-card        capibr/payment-card       número de cartão de pagamento (Luhn) em PHP
   php/cep                 capibr/cep                CEP em PHP
   php/boleto              capibr/boleto             boletos (linha digitável e código de barras) em PHP
   php/pix-copia-e-cola    capibr/pix-copia-e-cola   Pix copia e cola (BR Code) em PHP
   php/chave-nfe           capibr/chave-nfe          chave de acesso da NF-e e afins em PHP
-  php/feriados            capibr/feriados           feriados nacionais e estaduais em PHP
-  php/dias-uteis          capibr/dias-uteis         dias úteis em PHP
-  php/extenso             capibr/extenso            números, reais e ordinais por extenso em PHP
+  php/holidays            capibr/holidays           feriados nacionais e estaduais em PHP
+  php/business-days       capibr/business-days      dias úteis em PHP
+  php/number-to-words     capibr/number-to-words    números, reais e ordinais por extenso em PHP
   php/ddd                 capibr/ddd                códigos DDD da Anatel em PHP
-  php/telefone            capibr/telefone           telefones pelas regras da Anatel em PHP
+  php/phone               capibr/phone              telefones pelas regras da Anatel em PHP
   php/rg                  capibr/rg                 RG e CIN em PHP
-  php/conta-bancaria      capibr/conta-bancaria     agência e conta com dígito verificador em PHP
-  php/gerador             capibr/gerador            dados de teste coerentes e repetíveis em PHP
+  php/bank-account        capibr/bank-account       agência e conta com dígito verificador em PHP
+  php/fake-data           capibr/fake-data          dados de teste coerentes e repetíveis em PHP
   php/faker-provider      capibr/faker-provider     provider do Faker (fakerphp/faker) em PHP
   python/core             capibr-core               base comum em Python (capibr.core)
   python/cpf              capibr-cpf                CPF em Python (capibr.cpf)
@@ -146,24 +146,24 @@ packages/
   python/ie               capibr-ie                 Inscrição Estadual dos 27 estados em Python (capibr.ie)
   python/cnh              capibr-cnh                número de registro da CNH em Python (capibr.cnh)
   python/renavam          capibr-renavam            RENAVAM em Python (capibr.renavam)
-  python/placa            capibr-placa              placas (Mercosul e padrão antigo) em Python (capibr.placa)
+  python/license-plate    capibr-license-plate      placas (Mercosul e padrão antigo) em Python (capibr.license_plate)
   python/pis              capibr-pis                PIS/PASEP/NIT em Python (capibr.pis)
   python/cns              capibr-cns                CNS (cartão do SUS) em Python (capibr.cns)
   python/titulo-eleitor   capibr-titulo-eleitor     título de eleitor em Python (capibr.titulo_eleitor)
   python/certidao         capibr-certidao           matrícula das certidões do registro civil em Python (capibr.certidao)
-  python/cartao           capibr-cartao             número de cartão de pagamento (Luhn) em Python (capibr.cartao)
+  python/payment-card     capibr-payment-card       número de cartão de pagamento (Luhn) em Python (capibr.payment_card)
   python/cep              capibr-cep                CEP em Python (capibr.cep)
   python/boleto           capibr-boleto             boletos (linha digitável e código de barras) em Python (capibr.boleto)
   python/pix-copia-e-cola capibr-pix-copia-e-cola   Pix copia e cola (BR Code) em Python (capibr.pix_copia_e_cola)
   python/chave-nfe        capibr-chave-nfe          chave de acesso da NF-e e afins em Python (capibr.chave_nfe)
-  python/feriados         capibr-feriados           feriados nacionais e estaduais em Python (capibr.feriados)
-  python/dias-uteis       capibr-dias-uteis         dias úteis em Python (capibr.dias_uteis)
-  python/extenso          capibr-extenso            números, reais e ordinais por extenso em Python (capibr.extenso)
+  python/holidays         capibr-holidays           feriados nacionais e estaduais em Python (capibr.holidays)
+  python/business-days    capibr-business-days      dias úteis em Python (capibr.business_days)
+  python/number-to-words  capibr-number-to-words    números, reais e ordinais por extenso em Python (capibr.number_to_words)
   python/ddd              capibr-ddd                códigos DDD da Anatel em Python (capibr.ddd)
-  python/telefone         capibr-telefone           telefones pelas regras da Anatel em Python (capibr.telefone)
+  python/phone            capibr-phone              telefones pelas regras da Anatel em Python (capibr.phone)
   python/rg               capibr-rg                 RG e CIN em Python (capibr.rg)
-  python/conta-bancaria   capibr-conta-bancaria     agência e conta com dígito verificador em Python (capibr.conta_bancaria)
-  python/gerador          capibr-gerador            dados de teste coerentes e repetíveis em Python (capibr.gerador)
+  python/bank-account     capibr-bank-account       agência e conta com dígito verificador em Python (capibr.bank_account)
+  python/fake-data        capibr-fake-data          dados de teste coerentes e repetíveis em Python (capibr.fake_data)
   python/scripts          mutation.sh               o gate de mutação dos pacotes Python
   java/pom.xml            capibr-java-parent        build Maven comum dos pacotes Java (não é publicado)
   java/core               capibr-core               base comum em Java (io.github.capibr.core)
@@ -173,25 +173,25 @@ packages/
   java/ie                 capibr-ie                 Inscrição Estadual dos 27 estados em Java (io.github.capibr.ie)
   java/cnh                capibr-cnh                número de registro da CNH em Java (io.github.capibr.cnh)
   java/renavam            capibr-renavam            RENAVAM em Java (io.github.capibr.renavam)
-  java/placa              capibr-placa              placas (Mercosul e padrão antigo) em Java (io.github.capibr.placa)
+  java/license-plate      capibr-license-plate      placas (Mercosul e padrão antigo) em Java (io.github.capibr.licenseplate)
   java/pis                capibr-pis                PIS/PASEP/NIT em Java (io.github.capibr.pis)
   java/cns                capibr-cns                CNS (cartão do SUS) em Java (io.github.capibr.cns)
   java/titulo-eleitor     capibr-titulo-eleitor     título de eleitor em Java (io.github.capibr.tituloeleitor)
   java/certidao           capibr-certidao           matrícula das certidões do registro civil em Java (io.github.capibr.certidao)
-  java/cartao             capibr-cartao             número de cartão de pagamento (Luhn) em Java (io.github.capibr.cartao)
+  java/payment-card       capibr-payment-card       número de cartão de pagamento (Luhn) em Java (io.github.capibr.paymentcard)
   java/cep                capibr-cep                CEP em Java (io.github.capibr.cep)
   java/boleto             capibr-boleto             boletos (linha digitável e código de barras) em Java (io.github.capibr.boleto)
   java/pix-copia-e-cola   capibr-pix-copia-e-cola   Pix copia e cola (BR Code) em Java (io.github.capibr.pixcopiaecola)
   java/chave-nfe          capibr-chave-nfe          chave de acesso da NF-e e afins em Java (io.github.capibr.chavenfe)
-  java/feriados           capibr-feriados           feriados nacionais e estaduais em Java (io.github.capibr.feriados)
-  java/dias-uteis         capibr-dias-uteis         dias úteis em Java (io.github.capibr.diasuteis)
-  java/extenso            capibr-extenso            números, reais e ordinais por extenso em Java (io.github.capibr.extenso)
+  java/holidays           capibr-holidays           feriados nacionais e estaduais em Java (io.github.capibr.holidays)
+  java/business-days      capibr-business-days      dias úteis em Java (io.github.capibr.businessdays)
+  java/number-to-words    capibr-number-to-words    números, reais e ordinais por extenso em Java (io.github.capibr.numbertowords)
   java/ddd                capibr-ddd                códigos DDD da Anatel em Java (io.github.capibr.ddd)
-  java/telefone           capibr-telefone           telefones pelas regras da Anatel em Java (io.github.capibr.telefone)
+  java/phone              capibr-phone              telefones pelas regras da Anatel em Java (io.github.capibr.phone)
   java/rg                 capibr-rg                 RG e CIN em Java (io.github.capibr.rg)
-  java/conta-bancaria     capibr-conta-bancaria     agência e conta com dígito verificador em Java (io.github.capibr.contabancaria)
-  java/gerador            capibr-gerador            dados de teste coerentes e repetíveis em Java (io.github.capibr.gerador)
-  java/scripts            GenerateTables.java       gera as tabelas Java de feriados, ddd e telefone
+  java/bank-account       capibr-bank-account       agência e conta com dígito verificador em Java (io.github.capibr.bankaccount)
+  java/fake-data          capibr-fake-data          dados de teste coerentes e repetíveis em Java (io.github.capibr.fakedata)
+  java/scripts            GenerateTables.java       gera as tabelas Java de holidays, ddd e phone
 spec/
   cpf.json                                          casos do CPF, lidos por todas as linguagens
   cnpj.json                                         casos do CNPJ
@@ -199,24 +199,24 @@ spec/
   ie.json                                           casos da IE, com o estado de cada um
   cnh.json                                          casos da CNH
   renavam.json                                      casos do RENAVAM
-  placa.json                                        casos das placas
+  license-plate.json                                casos das placas
   pis.json                                          casos do PIS/PASEP
   cns.json                                          casos do CNS
   titulo-eleitor.json                               casos do título de eleitor
   certidao.json                                     casos da matrícula das certidões
-  cartao.json                                       casos do cartão de pagamento
+  payment-card.json                                 casos do cartão de pagamento
   cep.json                                          casos do CEP
   boleto.json                                       casos do boleto
   pix-copia-e-cola.json                             casos do Pix copia e cola
   chave-nfe.json                                    casos da chave de acesso
-  feriados.json                                     feriados esperados por ano e UF
-  dias-uteis.json                                   casos dos dias úteis
-  extenso.json                                      casos do extenso
+  holidays.json                                     feriados esperados por ano e UF
+  business-days.json                                casos dos dias úteis
+  number-to-words.json                              casos dos números por extenso
   ddd.json                                          casos dos códigos DDD
-  telefone.json                                     casos do telefone
+  phone.json                                        casos do telefone
   rg.json                                           casos do RG e da CIN
-  conta-bancaria.json                               casos de agência e conta
-  gerador.json                                      listas, sequência da semente e saídas do gerador
+  bank-account.json                                 casos de agência e conta
+  fake-data.json                                    listas, sequência da semente e saídas esperadas
   faker.json                                        métodos das integrações com o Faker e chamadas a conferir
   schema/                                           formato dos arquivos da spec (document.schema.json e
                                                     um <pacote>.schema.json para os pacotes acima que
@@ -288,23 +288,22 @@ e o Infection.
    `AGENTS.md` fica em inglês; os READMEs e os documentos para quem usa os pacotes, em
    português. As mensagens de erro e os códigos de motivo que os testes e a spec conferem são
    comportamento, não comentário: só mudam em todas as linguagens ao mesmo tempo.
-8. **Dependências**: um pacote de documento depende só do `core`. As exceções são os pacotes
-   que se apoiam em outros: o `pix` e a `chave-nfe` dependem também do `cpf` e do `cnpj`, o
-   `pix-copia-e-cola` do `pix`, o `telefone` do `ddd` e o `rg` do `cpf`; o `gerador`, que monta
-   os registros com os documentos dos outros pacotes, depende de todos os que gera (`cartao`,
-   `cep`, `cnh`, `cnpj`, `cns`, `cpf`, `ddd`, `ie`, `pis`, `pix`, `placa`, `renavam`, `rg`,
-   `telefone` e `titulo-eleitor`); o `faker` depende do `gerador` e dos pacotes cujos documentos
-   gera (`boleto`, `cep`, `chave-nfe`, `cnh`, `cnpj`, `cns`, `conta-bancaria`, `cpf`, `ie`, `pis`,
-   `pix`, `placa`, `renavam`, `telefone` e `titulo-eleitor`), e o próprio Faker não é dependência
-   dele (no npm, `@faker-js/faker` vai em `peerDependencies`; no Composer, `fakerphp/faker` vai em
-   `require-dev` e `suggest`); o `dias-uteis` depende só do `feriados`, e o `feriados` e o
-   `extenso` não dependem de nenhum pacote. A `cli` (só em JavaScript) é a linha de comando sobre
-   os outros pacotes e depende de todos os pacotes JavaScript menos o `faker`, o `gerador`
-   incluído, então vem por último na lista `workspaces` e na publicação. Ferramentas
-   ficam em `devDependencies` e `require-dev`. Em Python, o pacote depende de
-   `capibr-core>=0.1.0,<0.2` (mais os mesmos irmãos de cima, como o `capibr-pix` de
-   `capibr-cpf` e `capibr-cnpj`) e as ferramentas ficam em `[dependency-groups]` no
-   `pyproject.toml`.
+8. **Dependências**: um pacote de documento depende só do `core`. As exceções são os pacotes que se
+   apoiam em outros: o `pix` e a `chave-nfe` dependem também do `cpf` e do `cnpj`, o
+   `pix-copia-e-cola` do `pix`, o `phone` do `ddd` e o `rg` do `cpf`; o `fake-data`, que monta os
+   registros com os documentos dos outros pacotes, depende de todos os que gera (`payment-card`,
+   `cep`, `cnh`, `cnpj`, `cns`, `cpf`, `ddd`, `ie`, `pis`, `pix`, `license-plate`, `renavam`, `rg`,
+   `phone` e `titulo-eleitor`); o `faker` depende do `fake-data` e dos pacotes cujos documentos gera
+   (`boleto`, `cep`, `chave-nfe`, `cnh`, `cnpj`, `cns`, `bank-account`, `cpf`, `ie`, `pis`, `pix`,
+   `license-plate`, `renavam`, `phone` e `titulo-eleitor`), e o próprio Faker não é dependência dele
+   (no npm, `@faker-js/faker` vai em `peerDependencies`; no Composer, `fakerphp/faker` vai em
+   `require-dev` e `suggest`); o `business-days` depende só do `holidays`, e o `holidays` e o
+   `number-to-words` não dependem de nenhum pacote. A `cli` (só em JavaScript) é a linha de comando
+   sobre os outros pacotes e depende de todos os pacotes JavaScript menos o `faker`, o `fake-data`
+   incluído, então vem por último na lista `workspaces` e na publicação. Ferramentas ficam em
+   `devDependencies` e `require-dev`. Em Python, o pacote depende de `capibr-core>=0.1.0,<0.2` (mais
+   os mesmos irmãos de cima, como o `capibr-pix` de `capibr-cpf` e `capibr-cnpj`) e as ferramentas
+   ficam em `[dependency-groups]` no `pyproject.toml`.
 9. **Python**: `mypy --strict`, ruff (lint e formatação, aspas duplas como manda a convenção do
    Python) e nomes em snake_case (`is_valid`, `allow_list`, `ReasonCode.BAD_CHECK_DIGIT`), com as
    opções booleanas só por nome (`generate(formatted=True)`).
@@ -317,9 +316,9 @@ e o Infection.
     (`invalid_format`). O que o TypeScript devolve como `null` numa consulta vem como `Optional`
     (`Boleto.parse(v)`, `Ddd.info(v)`); um objeto de opções vira um record imutável com
     `defaults()` e métodos `with...` (`HolidayOptions.defaults().withUf("SP")`); um texto de uma
-    lista fechada vira um enum com `code()` (`BoletoType.ARRECADACAO`); e as datas são
-    `LocalDate`, com a versão que recebe o texto `AAAA-MM-DD`. As tabelas de `feriados`, `ddd` e
-    `telefone` saem do mesmo JSON do TypeScript por `java scripts/GenerateTables.java` (rodado em
+    lista fechada vira um enum com `code()` (`BoletoType.COLLECTION`); e as datas são
+    `LocalDate`, com a versão que recebe o texto `AAAA-MM-DD`. As tabelas de `holidays`, `ddd` e
+    `phone` saem do mesmo JSON do TypeScript por `java scripts/GenerateTables.java` (rodado em
     `packages/java`, seguido de `mvn spotless:apply`).
 
 ## Adicionar um documento novo
@@ -370,10 +369,10 @@ e Java.
   `$schema` ou um pacote de que ele depende, direta ou indiretamente, segundo o `package.json`, o
   `composer.json`, o `pyproject.toml` ou o `pom.xml`. Uma mudança no `core` roda todos os pacotes
   daquela linguagem que dependem dele; uma no `cpf` roda `cpf`, `pix`, `pix-copia-e-cola`,
-  `chave-nfe`, `rg` e `gerador` (e também `faker` e `cli` em TypeScript e `faker-provider` em
+  `chave-nfe`, `rg` e `fake-data` (e também `faker` e `cli` em TypeScript e `faker-provider` em
   PHP). Um arquivo da spec vale para todas as linguagens que o leem (o `spec/faker.json` roda o
   `faker` e o `faker-provider`), e as tabelas JSON de `packages/js/<pacote>/scripts/`
-  (`feriados`, `ddd` e `telefone`) rodam o pacote em todas as linguagens, porque os testes de
+  (`holidays`, `ddd` e `phone`) rodam o pacote em todas as linguagens, porque os testes de
   Python e de Java comparam as tabelas geradas com elas.
 - **Arquivos compartilhados**: o próprio `ci.yml`, a pasta `scripts/` e o
   `spec/schema/reasons.json` rodam tudo; o `package.json` e o `package-lock.json` da raiz, o
@@ -401,11 +400,11 @@ e Java.
 
 - Commits e títulos de pull request seguem
   [Conventional Commits](https://www.conventionalcommits.org/pt-br/), em inglês, com um escopo da
-  lista em `commitlint.config.js`: `core`, `cpf`, `cnpj`, `pix`, `ie`, `cnh`, `renavam`, `placa`,
-  `pis`, `cns`, `titulo-eleitor`, `certidao`, `cartao`, `cep`, `boleto`, `pix-copia-e-cola`,
-  `chave-nfe`, `feriados`, `dias-uteis`, `extenso`, `ddd`, `telefone`, `rg`, `conta-bancaria`,
-  `gerador`, `faker`, `faker-provider`, `cli`, `js`, `php`, `python`, `java`, `ci`, `deps`,
-  `docs` ou `spec`. Exemplos: `feat(cpf): ...`, `fix(core): ...`, `docs: ...`.
+  lista em `commitlint.config.js`: `core`, `cpf`, `cnpj`, `pix`, `ie`, `cnh`, `renavam`,
+  `license-plate`, `pis`, `cns`, `titulo-eleitor`, `certidao`, `payment-card`, `cep`, `boleto`,
+  `pix-copia-e-cola`, `chave-nfe`, `holidays`, `business-days`, `number-to-words`, `ddd`, `phone`,
+  `rg`, `bank-account`, `fake-data`, `faker`, `faker-provider`, `cli`, `js`, `php`, `python`,
+  `java`, `ci`, `deps`, `docs` ou `spec`. Exemplos: `feat(cpf): ...`, `fix(core): ...`, `docs: ...`.
 - O merge é sempre squash, então o título do pull request vira o commit na `main` e decide a
   próxima versão: `feat` sobe a versão, `fix` e `perf` também; `docs`, `test`, `ci` e `chore`
   não geram versão. Uma mudança que quebra a API leva `!` (`feat(cpf)!: ...`).
@@ -437,10 +436,11 @@ Antes de 1.0, uma mudança que quebra a API sobe a versão menor (0.1.x para 0.2
 
 O trusted publishing é configurado no npm, não aqui. Para cada pacote (`@capibr/core`,
 `@capibr/cpf`, `@capibr/cnpj`, `@capibr/pix`, `@capibr/ie`, `@capibr/cnh`, `@capibr/renavam`,
-`@capibr/placa`, `@capibr/pis`, `@capibr/cns`, `@capibr/titulo-eleitor`, `@capibr/certidao`,
-`@capibr/cartao`, `@capibr/cep`, `@capibr/boleto`, `@capibr/pix-copia-e-cola`, `@capibr/chave-nfe`,
-`@capibr/feriados`, `@capibr/dias-uteis`, `@capibr/extenso`, `@capibr/ddd`, `@capibr/telefone`,
-`@capibr/rg`, `@capibr/conta-bancaria`, `@capibr/gerador`, `@capibr/faker` e `@capibr/cli`):
+`@capibr/license-plate`, `@capibr/pis`, `@capibr/cns`, `@capibr/titulo-eleitor`,
+`@capibr/certidao`, `@capibr/payment-card`, `@capibr/cep`, `@capibr/boleto`,
+`@capibr/pix-copia-e-cola`, `@capibr/chave-nfe`, `@capibr/holidays`, `@capibr/business-days`,
+`@capibr/number-to-words`, `@capibr/ddd`, `@capibr/phone`, `@capibr/rg`, `@capibr/bank-account`,
+`@capibr/fake-data`, `@capibr/faker` e `@capibr/cli`):
 
 1. **Primeira publicação**: o npm só deixa configurar o trusted publisher num pacote que já
    existe. Se o pacote ainda não está no npm, publique a versão 0.1.0 à mão, com a sua conta
@@ -455,24 +455,24 @@ O trusted publishing é configurado no npm, não aqui. Para cada pacote (`@capib
     (cd packages/js/ie && npm publish --access public)
     (cd packages/js/cnh && npm publish --access public)
     (cd packages/js/renavam && npm publish --access public)
-    (cd packages/js/placa && npm publish --access public)
+    (cd packages/js/license-plate && npm publish --access public)
     (cd packages/js/pis && npm publish --access public)
     (cd packages/js/cns && npm publish --access public)
     (cd packages/js/titulo-eleitor && npm publish --access public)
     (cd packages/js/certidao && npm publish --access public)
-    (cd packages/js/cartao && npm publish --access public)
+    (cd packages/js/payment-card && npm publish --access public)
     (cd packages/js/cep && npm publish --access public)
     (cd packages/js/boleto && npm publish --access public)
     (cd packages/js/pix-copia-e-cola && npm publish --access public)
     (cd packages/js/chave-nfe && npm publish --access public)
-    (cd packages/js/feriados && npm publish --access public)
-    (cd packages/js/dias-uteis && npm publish --access public)
-    (cd packages/js/extenso && npm publish --access public)
+    (cd packages/js/holidays && npm publish --access public)
+    (cd packages/js/business-days && npm publish --access public)
+    (cd packages/js/number-to-words && npm publish --access public)
     (cd packages/js/ddd && npm publish --access public)
-    (cd packages/js/telefone && npm publish --access public)
+    (cd packages/js/phone && npm publish --access public)
     (cd packages/js/rg && npm publish --access public)
-    (cd packages/js/conta-bancaria && npm publish --access public)
-    (cd packages/js/gerador && npm publish --access public)
+    (cd packages/js/bank-account && npm publish --access public)
+    (cd packages/js/fake-data && npm publish --access public)
     (cd packages/js/faker && npm publish --access public)
     (cd packages/js/cli && npm publish --access public)
     ```

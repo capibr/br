@@ -13,7 +13,7 @@ body:
               [política de segurança](https://github.com/capibr/br/security/policy).
 
     - type: dropdown
-      id: pacote
+      id: package
       attributes:
           label: Pacote
           options:
@@ -50,7 +50,7 @@ body:
           required: true
 
     - type: dropdown
-      id: linguagem
+      id: language
       attributes:
           label: Linguagem
           multiple: true
@@ -63,7 +63,7 @@ body:
           required: true
 
     - type: input
-      id: versao
+      id: version
       attributes:
           label: Versão do pacote
           placeholder: 0.1.0
@@ -71,7 +71,7 @@ body:
           required: true
 
     - type: textarea
-      id: reproducao
+      id: reproduction
       attributes:
           label: Como reproduzir
           description: O menor trecho de código que mostra o problema, com a entrada usada.
@@ -84,7 +84,7 @@ body:
           required: true
 
     - type: textarea
-      id: esperado
+      id: expected
       attributes:
           label: O que você esperava e o que aconteceu
           description: Inclua o resultado devolvido (`valid`, `reason`, `normalized`, `meta`) ou o erro.
@@ -92,7 +92,7 @@ body:
           required: true
 
     - type: input
-      id: ambiente
+      id: environment
       attributes:
           label: Ambiente
           description: Versão do Node.js, do PHP, do Python ou do Java e sistema operacional.
