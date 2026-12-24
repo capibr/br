@@ -1,0 +1,17 @@
+{
+    "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+    "testRunner": "vitest",
+    "tsconfigFile": "tsconfig.stryker-none.json",
+    "coverageAnalysis": "perTest",
+    "timeoutMS": 30000,
+    "mutate": ["src/**/*.ts", "!src/index.ts", "!src/data.ts"],
+    "thresholds": {
+        "high": 95,
+        "low": 90,
+        "break": 90
+    },
+    "reporters": ["json", "clear-text", "progress"],
+    "jsonReporter": {
+        "fileName": "reports/mutation/mutation.json"
+    }
+}
