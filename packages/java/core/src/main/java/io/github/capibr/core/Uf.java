@@ -52,7 +52,7 @@ public final class Uf {
         while (end > start && TRIMMED.indexOf(value.charAt(end - 1)) >= 0) {
             end--;
         }
-        StringBuilder code = new StringBuilder(end - start);
+        StringBuilder code = new StringBuilder();
         for (int i = start; i < end; i++) {
             char c = value.charAt(i);
             int letter = LOWER.indexOf(c);

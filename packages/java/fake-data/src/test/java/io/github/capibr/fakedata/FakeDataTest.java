@@ -264,6 +264,13 @@ class FakeDataTest {
                                 ValidationException.class,
                                 () -> FakeData.company(CompanyOptions.defaults().withUf("xx")))
                         .normalized());
+        // As pontas de 'a' a 'z' também sobem para maiúscula na mensagem.
+        assertEquals(
+                "AZ ",
+                assertThrows(
+                                ValidationException.class,
+                                () -> FakeData.company(CompanyOptions.defaults().withUf("az ")))
+                        .normalized());
     }
 
     @Test
