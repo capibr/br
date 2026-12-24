@@ -4,18 +4,18 @@ import { parse as parseChaveNfe } from '@capibr/chave-nfe';
 import { isValid as isValidCnh } from '@capibr/cnh';
 import { isValid as isValidCnpj } from '@capibr/cnpj';
 import { isValid as isValidCns } from '@capibr/cns';
-import { isValid as isValidConta } from '@capibr/bank-account';
+import { isValid as isValidAccount } from '@capibr/bank-account';
 import { isValid as isValidCpf } from '@capibr/cpf';
-import type { Empresa, Pessoa, Veiculo } from '@capibr/fake-data';
+import type { Company, Person, Vehicle } from '@capibr/fake-data';
 import { isValid as isValidIe, StateEnum } from '@capibr/ie';
 import { isValid as isValidPis } from '@capibr/pis';
 import { validate as validatePix } from '@capibr/pix';
-import { validate as validatePlaca } from '@capibr/license-plate';
+import { validate as validateLicensePlate } from '@capibr/license-plate';
 import { isValid as isValidRenavam } from '@capibr/renavam';
 import { isValid as isValidRg } from '@capibr/rg';
-import { info as telefoneInfo, isValid as isValidTelefone } from '@capibr/phone';
-import { isValid as isValidTitulo } from '@capibr/titulo-eleitor';
-import type { ContaBancariaTeste } from '../src/index.js';
+import { info as phoneInfo, isValid as isValidPhone } from '@capibr/phone';
+import { isValid as isValidTituloEleitor } from '@capibr/titulo-eleitor';
+import type { TestBankAccount } from '../src/index.js';
 
 /** Opções nomeadas de uma chamada, como `spec/faker.json` as dá. */
 export type Options = Record<string, string | number | boolean>;
@@ -37,7 +37,7 @@ function mask(value: string, options: Options): boolean {
     return masked(value) === (options['formatted'] === true);
 }
 
-function checkPessoa(p: Pessoa, options: Options): boolean {
+function checkPerson(p: Person, options: Options): boolean {
     const keyOk =
         options['pix'] === undefined
             ? p.pix === null
@@ -48,12 +48,12 @@ function checkPessoa(p: Pessoa, options: Options): boolean {
         isValidCpf(p.cpf) &&
         isValidRg(p.rg) &&
         isValidCnh(p.cnh) &&
-        isValidTitulo(p.tituloEleitor) &&
+        isValidTituloEleitor(p.tituloEleitor) &&
         isValidPis(p.pis) &&
         isValidCns(p.cns) &&
         isValidCep(p.cep) &&
-        telefoneInfo(p.phone)?.uf === p.uf &&
-        telefoneInfo(p.mobile)?.type === 'mobile' &&
+        phoneInfo(p.phone)?.uf === p.uf &&
+        phoneInfo(p.mobile)?.type === 'mobile' &&
         (options['uf'] === undefined || p.uf === options['uf']) &&
         (options['sex'] === undefined || p.sex === options['sex']) &&
         (options['minAge'] === undefined || p.age >= (options['minAge'] as number)) &&
@@ -63,34 +63,34 @@ function checkPessoa(p: Pessoa, options: Options): boolean {
     );
 }
 
-function checkEmpresa(e: Empresa, options: Options): boolean {
+function checkCompany(e: Company, options: Options): boolean {
     return (
         isValidCnpj(e.cnpj) &&
         isValidIe(e.ie, e.uf) &&
         isValidCep(e.cep) &&
-        telefoneInfo(e.phone)?.uf === e.uf &&
+        phoneInfo(e.phone)?.uf === e.uf &&
         (options['uf'] === undefined || e.uf === options['uf']) &&
         /[A-Z]/.test(e.cnpj) === (options['alphanumeric'] === true) &&
         masked(e.cnpj) === (options['formatted'] === true)
     );
 }
 
-function checkVeiculo(v: Veiculo, options: Options): boolean {
+function checkVehicle(v: Vehicle, options: Options): boolean {
     return (
-        validatePlaca(v.licensePlate).meta?.pattern ===
+        validateLicensePlate(v.licensePlate).meta?.pattern ===
             (options['oldPlate'] === true ? 'old' : 'mercosul') &&
         isValidRenavam(v.renavam) &&
         Number.isInteger(v.modelYear)
     );
 }
 
-function checkConta(c: ContaBancariaTeste, options: Options): boolean {
+function checkAccount(c: TestBankAccount, options: Options): boolean {
     const bank = options['bank'];
     return (
-        isValidConta(c.bank, c.agencia, c.conta) &&
+        isValidAccount(c.bank, c.branch, c.account) &&
         /^\d{3}$/.test(c.bank) &&
         (bank === undefined || Number(c.bank) === Number(bank)) &&
-        c.conta.includes('-') === (options['formatted'] === true)
+        c.account.includes('-') === (options['formatted'] === true)
     );
 }
 
@@ -107,19 +107,19 @@ export const VALIDATORS: Record<string, Check> = {
     ),
     cnh: text((v) => isValidCnh(v) && /^\d{11}$/.test(v)),
     renavam: text((v) => isValidRenavam(v) && /^\d{11}$/.test(v)),
-    placa: text(
+    licensePlate: text(
         (v, o) =>
-            validatePlaca(v).meta?.pattern === (o['old'] === true ? 'old' : 'mercosul') &&
+            validateLicensePlate(v).meta?.pattern === (o['old'] === true ? 'old' : 'mercosul') &&
             (o['old'] !== true || mask(v, o)),
     ),
     pis: text((v, o) => isValidPis(v) && mask(v, o)),
     cns: text((v, o) => isValidCns(v) && mask(v, o)),
-    tituloEleitor: text((v) => isValidTitulo(v) && /^\d{12}$/.test(v)),
+    tituloEleitor: text((v) => isValidTituloEleitor(v) && /^\d{12}$/.test(v)),
     cep: text((v, o) => isValidCep(v) && mask(v, o)),
-    telefone: text((v, o) => {
-        const info = telefoneInfo(v);
+    phone: text((v, o) => {
+        const info = phoneInfo(v);
         return (
-            isValidTelefone(v) &&
+            isValidPhone(v) &&
             info?.type === (o['type'] ?? 'mobile') &&
             (o['ddd'] === undefined || info.ddd === o['ddd'])
         );
@@ -135,8 +135,8 @@ export const VALIDATORS: Record<string, Check> = {
             mask(v, o)
         );
     }),
-    contaBancaria: (v, o) => checkConta(v as ContaBancariaTeste, o),
-    pessoa: (v, o) => checkPessoa(v as Pessoa, o),
-    empresa: (v, o) => checkEmpresa(v as Empresa, o),
-    veiculo: (v, o) => checkVeiculo(v as Veiculo, o),
+    bankAccount: (v, o) => checkAccount(v as TestBankAccount, o),
+    person: (v, o) => checkPerson(v as Person, o),
+    company: (v, o) => checkCompany(v as Company, o),
+    vehicle: (v, o) => checkVehicle(v as Vehicle, o),
 };

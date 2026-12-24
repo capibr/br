@@ -6,41 +6,41 @@ import { generate as cnh } from '@capibr/cnh';
 import { generate as cnpj } from '@capibr/cnpj';
 import { generate as cns } from '@capibr/cns';
 import {
-    generate as contaBancaria,
+    generate as bankAccount,
     supportedBanks,
-    validate as validateConta,
+    validate as validateAccount,
 } from '@capibr/bank-account';
 import { generate as cpf } from '@capibr/cpf';
 import {
-    empresa,
-    pessoa,
-    veiculo,
-    type Empresa,
-    type Pessoa,
-    type Veiculo,
+    company,
+    person,
+    vehicle,
+    type Company,
+    type Person,
+    type Vehicle,
 } from '@capibr/fake-data';
 import { generate as ie, StateEnum } from '@capibr/ie';
 import { generate as pis } from '@capibr/pis';
 import { generate as pix } from '@capibr/pix';
-import { generate as placa } from '@capibr/license-plate';
+import { generate as licensePlate } from '@capibr/license-plate';
 import { generate as renavam } from '@capibr/renavam';
-import { generate as telefone } from '@capibr/phone';
+import { generate as phone } from '@capibr/phone';
 import { generate as tituloEleitor } from '@capibr/titulo-eleitor';
 import { withFaker, type FakerLike } from './bridge.js';
 import type {
+    BankAccountOptions,
     BoletoOptions,
     ChaveNfeOptions,
     CnpjOptions,
-    ContaBancariaOptions,
-    ContaBancariaTeste,
-    FakerEmpresaOptions,
-    FakerPessoaOptions,
-    FakerVeiculoOptions,
+    FakerCompanyOptions,
+    FakerPersonOptions,
+    FakerVehicleOptions,
     FormattedOptions,
     IeOptions,
+    LicensePlateOptions,
+    PhoneOptions,
     PixKeyOptions,
-    PlacaOptions,
-    TelefoneOptions,
+    TestBankAccount,
 } from './types.js';
 
 /** As 27 UFs, na ordem do `StateEnum` de `@capibr/ie`. */
@@ -65,7 +65,7 @@ export interface CapibrFaker {
     /** Um RENAVAM válido, 11 dígitos (`@capibr/renavam`). */
     renavam(): string;
     /** Uma placa válida, Mercosul ou antiga (`@capibr/license-plate`). */
-    placa(options?: PlacaOptions): string;
+    licensePlate(options?: LicensePlateOptions): string;
     /** Um PIS/PASEP/NIT válido (`@capibr/pis`). */
     pis(options?: FormattedOptions): string;
     /** Um CNS válido, o Cartão Nacional de Saúde (`@capibr/cns`). */
@@ -75,7 +75,7 @@ export interface CapibrFaker {
     /** Um CEP válido (`@capibr/cep`). */
     cep(options?: FormattedOptions): string;
     /** Um número de telefone válido do tipo dado, celular por padrão (`@capibr/phone`). */
-    telefone(options?: TelefoneOptions): string;
+    phone(options?: PhoneOptions): string;
     /** A linha digitável de um boleto válido, bancário por padrão (`@capibr/boleto`). */
     boleto(options?: BoletoOptions): string;
     /** Uma chave PIX válida do tipo dado, chave aleatória (EVP) por padrão (`@capibr/pix`). */
@@ -86,17 +86,17 @@ export interface CapibrFaker {
      * Uma agência e uma conta válidas, dígitos verificadores incluídos, de `bank` ou de um banco
      * sorteado entre os que têm regra implementada em `@capibr/bank-account`.
      */
-    contaBancaria(options?: ContaBancariaOptions): ContaBancariaTeste;
+    bankAccount(options?: BankAccountOptions): TestBankAccount;
     /**
-     * Uma pessoa cujos documentos concordam entre si e com o estado (`pessoa()` de
+     * Uma pessoa cujos documentos concordam entre si e com o estado (`person()` de
      * `@capibr/fake-data`). As idades são contadas a partir de `referenceDate`, ou de
      * `faker.defaultRefDate()` (dia em UTC) quando ela é omitida.
      */
-    pessoa(options?: FakerPessoaOptions): Pessoa;
+    person(options?: FakerPersonOptions): Person;
     /** Uma empresa cujos documentos concordam entre si e com o estado (`@capibr/fake-data`). */
-    empresa(options?: FakerEmpresaOptions): Empresa;
+    company(options?: FakerCompanyOptions): Company;
     /** Um veículo: placa, RENAVAM e ano do modelo (`@capibr/fake-data`). */
-    veiculo(options?: FakerVeiculoOptions): Veiculo;
+    vehicle(options?: FakerVehicleOptions): Vehicle;
 }
 
 /** O dia em UTC de `faker.defaultRefDate()`, como `YYYY-MM-DD`. */
@@ -126,28 +126,27 @@ export function capibr(faker: FakerLike): CapibrFaker {
             run(() => ie(options.uf ?? (UFS[randomInt(0, UFS.length - 1)] as string))),
         cnh: () => run(() => cnh()),
         renavam: () => run(() => renavam()),
-        placa: (options = {}) => run(() => placa(options.formatted, options.old)),
+        licensePlate: (options = {}) => run(() => licensePlate(options.formatted, options.old)),
         pis: (options = {}) => run(() => pis(options.formatted)),
         cns: (options = {}) => run(() => cns(options.formatted)),
         tituloEleitor: () => run(() => tituloEleitor()),
         cep: (options = {}) => run(() => cep(options.formatted)),
-        telefone: (options = {}) =>
-            run(() => telefone(options.type, options.ddd, options.formatted)),
+        phone: (options = {}) => run(() => phone(options.type, options.ddd, options.formatted)),
         boleto: (options = {}) => run(() => boleto(options.type, options.formatted)),
         pixKey: (options = {}) => run(() => pix(options.type)),
         chaveNfe: (options = {}) =>
             run(() => chaveNfe(options.model, options.formatted, options.alphanumeric)),
-        contaBancaria: (options = {}) =>
+        bankAccount: (options = {}) =>
             run(() => {
                 const banks = supportedBanks();
                 const bank = options.bank ?? (banks[randomInt(0, banks.length - 1)] as string);
-                const { agencia, conta } = contaBancaria(bank, options.formatted);
-                // O código de três dígitos, como o conta-bancaria lê o banco dado ('1' é '001').
-                const code = validateConta(bank, agencia, conta).bank as string;
-                return { bank: code, agencia, conta };
+                const { branch, account } = bankAccount(bank, options.formatted);
+                // O código de três dígitos, como o bank-account lê o banco dado ('1' é '001').
+                const code = validateAccount(bank, branch, account).bank as string;
+                return { bank: code, branch, account };
             }),
-        pessoa: (options = {}) => run(() => pessoa(dated(options))),
-        empresa: (options = {}) => run(() => empresa(dated(options))),
-        veiculo: (options = {}) => run(() => veiculo(dated(options))),
+        person: (options = {}) => run(() => person(dated(options))),
+        company: (options = {}) => run(() => company(dated(options))),
+        vehicle: (options = {}) => run(() => vehicle(dated(options))),
     };
 }
