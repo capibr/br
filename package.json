@@ -28,6 +28,7 @@
         "packages/js/phone",
         "packages/js/rg",
         "packages/js/bank-account",
+        "packages/js/cfop",
         "packages/js/fake-data",
         "packages/js/faker",
         "packages/js/cli"
