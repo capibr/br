@@ -77,11 +77,18 @@ describe('byUf()', () => {
         expect(byUf('GO')).toEqual(['61', '62', '64']);
     });
 
-    it('takes any case and drops ASCII whitespace', () => {
+    it('takes any case and trims the PHP trim() set from the ends', () => {
         expect(byUf('rj')).toEqual(['21', '22', '24']);
-        for (const sep of ['\t', '\n', '\v', '\f', '\r', ' ']) {
-            expect(byUf(`${sep}e${sep}s${sep}`), JSON.stringify(sep)).toEqual(['27', '28']);
+        for (const sep of ['\t', '\n', '\v', '\0', '\r', ' ']) {
+            expect(byUf(`${sep}es${sep}`), JSON.stringify(sep)).toEqual(['27', '28']);
         }
+    });
+
+    it('keeps inner whitespace and the form feed, so the value names no state', () => {
+        for (const sep of ['\t', '\n', '\v', '\f', '\r', ' ']) {
+            expect(byUf(`e${sep}s`), JSON.stringify(sep)).toEqual([]);
+        }
+        expect(byUf('\fes')).toEqual([]);
     });
 
     it('gives [] for a value that names no state', () => {

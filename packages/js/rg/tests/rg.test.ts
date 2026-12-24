@@ -55,14 +55,21 @@ describe('RG shape', () => {
 });
 
 describe('issuing state', () => {
-    it('accepts the 27 UFs in any case, with ASCII whitespace, and echoes them in meta', () => {
+    it('accepts the 27 UFs in any case, trimmed as PHP trim() does, and echoes them in meta', () => {
         for (const uf of UFS.split(' ')) {
             expect(new Rg('123456789', { uf }).validate().meta?.uf).toBe(uf);
             expect(new Rg('123456789', { uf: uf.toLowerCase() }).validate().meta?.uf).toBe(uf);
         }
-        for (const sep of ['\t', '\n', '\v', '\f', '\r', ' ']) {
-            expect(new Rg('123456789', { uf: `${sep}s${sep}p${sep}` }).info()?.uf).toBe('SP');
+        for (const sep of ['\t', '\n', '\v', '\0', '\r', ' ']) {
+            expect(new Rg('123456789', { uf: `${sep}sp${sep}` }).info()?.uf).toBe('SP');
         }
+    });
+
+    it('reports inner whitespace and the form feed as unknown_uf', () => {
+        for (const sep of ['\t', '\n', '\v', '\f', '\r', ' ']) {
+            expect(reason('123456789', { uf: `s${sep}p` }), JSON.stringify(sep)).toBe('unknown_uf');
+        }
+        expect(reason('123456789', { uf: '\fsp' })).toBe('unknown_uf');
     });
 
     it('reports a value that names no state as unknown_uf, after the shape', () => {

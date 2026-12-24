@@ -194,7 +194,7 @@ describe('person()', () => {
     });
 
     it('rejects an unknown state with unknown_uf', () => {
-        for (const uf of ['XX', 'ZZ', 'S P', '', 'Sp ']) {
+        for (const uf of ['XX', 'ZZ', 'S P', '', '\fSP', 'S\u00a0P', '\u017fp']) {
             expect(() => person({ uf })).toThrow(ValidationException);
         }
         try {

@@ -1,5 +1,5 @@
 import { parseArgs } from 'node:util';
-import { UFS } from '@capibr/holidays';
+import { normalizeUf } from '@capibr/core';
 
 /** Um erro no jeito de chamar o comando: vai para a saída de erro com código de saída 2. */
 export class UsageError extends Error {
@@ -99,12 +99,13 @@ export function flag(values: Values, name: OptionName): boolean {
 }
 
 /**
- * A sigla de um estado, conferida contra as 27 UFs (em qualquer caixa, só as letras ASCII, com
- * espaços em volta permitidos).
+ * A sigla de um estado, lida pela mesma regra das bibliotecas (`normalizeUf()` do
+ * `@capibr/core`): uma das 27 UFs em qualquer caixa (só as letras ASCII), com os caracteres do
+ * trim() do PHP permitidos nas pontas.
  */
 export function uf(value: string): string {
-    const code = value.trim().replace(/[a-z]/g, (letter) => letter.toUpperCase());
-    if (!(UFS as readonly string[]).includes(code)) {
+    const code = normalizeUf(value);
+    if (code === null) {
         throw new UsageError(`UF desconhecida: ${value}`);
     }
     return code;

@@ -71,6 +71,10 @@ describe('the readers of values', () => {
         expect(() => uf('XX')).toThrow(new UsageError('UF desconhecida: XX'));
         // Só as letras ASCII mudam de caixa, como nas bibliotecas: 'ſ' não vira 'S'.
         expect(() => uf('\u017fp')).toThrow(new UsageError('UF desconhecida: \u017fp'));
+        // Só os caracteres do trim() do PHP saem das pontas: o espaço sem quebra fica.
+        expect(uf('\0sp\v')).toBe('SP');
+        expect(() => uf('\u00a0sp')).toThrow(new UsageError('UF desconhecida: \u00a0sp'));
+        expect(() => uf('s p')).toThrow(new UsageError('UF desconhecida: s p'));
     });
 
     it('checks a whole number in a range', () => {

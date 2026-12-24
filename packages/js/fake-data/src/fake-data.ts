@@ -1,4 +1,10 @@
-import { randomDigits, randomInt, ReasonCode, ValidationException } from '@capibr/core';
+import {
+    normalizeUf,
+    randomDigits,
+    randomInt,
+    ReasonCode,
+    ValidationException,
+} from '@capibr/core';
 import { PaymentCard, type CardBrand } from '@capibr/payment-card';
 import { format as formatCep } from '@capibr/cep';
 import { Cnh } from '@capibr/cnh';
@@ -63,13 +69,15 @@ function resolveUf(uf: unknown): string {
     if (uf === undefined) {
         return pick(UFS);
     }
-    // Maiúscula só nas letras ASCII, como faz o strtoupper() do PHP.
-    const value =
-        typeof uf === 'string' ? uf.replace(/[a-z]/g, (c) => c.toUpperCase()) : String(uf);
-    if (!UFS.includes(value)) {
-        throw new ValidationException('fake-data', ReasonCode.UnknownUf, value);
+    // A regra de UF de todos os pacotes: normalizeUf() do @capibr/core.
+    const value = typeof uf === 'string' ? uf : String(uf);
+    const code = normalizeUf(value);
+    if (code === null) {
+        // O erro traz o valor dado com as letras ASCII em maiúscula, como o strtoupper() do PHP.
+        const shown = value.replace(/[a-z]/g, (c) => c.toUpperCase());
+        throw new ValidationException('fake-data', ReasonCode.UnknownUf, shown);
     }
-    return value;
+    return code;
 }
 
 /** Forma ASCII em minúsculas de um nome das tabelas, para os endereços de e-mail. */
