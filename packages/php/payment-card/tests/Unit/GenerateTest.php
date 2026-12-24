@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use Capibr\Core\Support\Random;
-use Capibr\PaymentCard\Cartao;
+use Capibr\PaymentCard\PaymentCard;
 
 /**
  * Faz Random::randomInt() devolver $numbers em ordem e depois voltar a random_int().
@@ -12,7 +12,7 @@ use Capibr\PaymentCard\Cartao;
  * @param list<int> $numbers
  * @return ArrayObject<int, int>
  */
-function cartaoDraws(array $numbers): ArrayObject
+function paymentCardDraws(array $numbers): ArrayObject
 {
     $calls = new ArrayObject([0]);
     Random::useSource(function (int $min, int $max) use ($numbers, $calls): int {
@@ -29,11 +29,11 @@ afterEach(function () {
     Random::useSource(null);
 });
 
-describe('Cartao::generate()', function () {
+describe('PaymentCard::generate()', function () {
     foreach (['visa', 'mastercard', 'amex', 'elo', 'hipercard'] as $brand) {
         it("generates {$brand} numbers detected as {$brand} (50 samples)", function () use ($brand) {
             for ($i = 0; $i < 50; $i++) {
-                $result = Cartao::validateValue(Cartao::generate($brand));
+                $result = PaymentCard::validateValue(PaymentCard::generate($brand));
                 expect($result->valid)->toBeTrue()
                     ->and($result->meta?->brand)->toBe($brand);
             }
@@ -41,9 +41,9 @@ describe('Cartao::generate()', function () {
     }
 
     it('generates Visa by default, unmasked', function () {
-        $value = Cartao::generate();
+        $value = PaymentCard::generate();
         expect($value)->toMatch('/^4[789]\d{14}$/')
-            ->and(Cartao::validateValue($value)->meta?->brand)->toBe('visa');
+            ->and(PaymentCard::validateValue($value)->meta?->brand)->toBe('visa');
     });
 
     it('uses every BIN prefix of the brand, at the brand length', function () {
@@ -58,7 +58,7 @@ describe('Cartao::generate()', function () {
         foreach ($expected as $brand => [$prefixes, $length]) {
             $seen = [];
             for ($i = 0; $i < 300; $i++) {
-                $value = Cartao::generate($brand);
+                $value = PaymentCard::generate($brand);
                 expect(strlen($value))->toBe($length);
                 $match = $value;
                 foreach ($prefixes as $prefix) {
@@ -77,34 +77,34 @@ describe('Cartao::generate()', function () {
     it('computes the check digit for every possible remainder', function () {
         $digits = [];
         for ($i = 0; $i < 400; $i++) {
-            $digits[substr(Cartao::generate(), -1)] = true;
+            $digits[substr(PaymentCard::generate(), -1)] = true;
         }
         expect(count($digits))->toBe(10);
     });
 
     it('builds the number from the random draws', function () {
         // Índice de prefixo 1 da visa ('48'), depois 13 dígitos e por fim o dígito verificador.
-        $calls = cartaoDraws([1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3]);
-        expect(Cartao::generate())->toBe(cartaoLuhn('481234567890123'))
+        $calls = paymentCardDraws([1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3]);
+        expect(PaymentCard::generate())->toBe(paymentCardLuhn('481234567890123'))
             ->and($calls[0])->toBe(14);
 
-        cartaoDraws([1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2]);
-        expect(Cartao::generate('amex', true))->toBe(Cartao::formatValue(cartaoLuhn('37123456789012')));
+        paymentCardDraws([1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2]);
+        expect(PaymentCard::generate('amex', true))->toBe(PaymentCard::formatValue(paymentCardLuhn('37123456789012')));
     });
 
     it('reaches the last prefix of a brand', function () {
         Random::useSource(fn (int $min, int $max): int => $min === 0 && $max === 1 ? 1 : 0);
-        expect(Cartao::generate('hipercard'))->toBe(cartaoLuhn('637095000000000'));
+        expect(PaymentCard::generate('hipercard'))->toBe(paymentCardLuhn('637095000000000'));
     });
 
     it('honors the formatted flag', function () {
-        expect(Cartao::generate('visa', true))->toMatch('/^\d{4} \d{4} \d{4} \d{4}$/')
-            ->and(Cartao::generate('amex', true))->toMatch('/^3[47]\d{2} \d{6} \d{5}$/')
-            ->and(Cartao::generate('visa', false))->toMatch('/^\d{16}$/');
+        expect(PaymentCard::generate('visa', true))->toMatch('/^\d{4} \d{4} \d{4} \d{4}$/')
+            ->and(PaymentCard::generate('amex', true))->toMatch('/^3[47]\d{2} \d{6} \d{5}$/')
+            ->and(PaymentCard::generate('visa', false))->toMatch('/^\d{16}$/');
     });
 
     it('throws an InvalidArgumentException for an unknown brand', function () {
-        expect(fn () => Cartao::generate('discover'))
+        expect(fn () => PaymentCard::generate('discover'))
             ->toThrow(InvalidArgumentException::class, 'Unknown card brand: discover');
     });
 });

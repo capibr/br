@@ -5,13 +5,13 @@ declare(strict_types=1);
 use Capibr\Core\Contracts\DocumentMeta;
 use Capibr\Core\Contracts\ReasonCode;
 use Capibr\Core\Exceptions\ValidationException;
-use Capibr\PaymentCard\Cartao;
+use Capibr\PaymentCard\PaymentCard;
 
 /**
  * Acrescenta o dígito verificador do Luhn a $body. Escrito sem depender do validador,
  * então conferir que o resultado é válido também confere o Luhn do próprio validador.
  */
-function cartaoLuhn(string $body): string
+function paymentCardLuhn(string $body): string
 {
     $sum = 0;
     $reversed = strrev($body);
@@ -24,84 +24,84 @@ function cartaoLuhn(string $body): string
 }
 
 /** Completa um BIN num PAN de 16 dígitos: zeros até 15 dígitos e o dígito verificador no fim. */
-function cartaoPan(string $bin): string
+function paymentCardPan(string $bin): string
 {
-    return cartaoLuhn(str_pad($bin, 15, '0'));
+    return paymentCardLuhn(str_pad($bin, 15, '0'));
 }
 
-describe(Cartao::class, function () {
+describe(PaymentCard::class, function () {
 
     it('accepts Luhn-valid numbers (various lengths)', function () {
-        expect((new Cartao('4111111111111111'))->isValid())->toBeTrue()
-            ->and((new Cartao('5555555555554444'))->isValid())->toBeTrue()
-            ->and((new Cartao('378282246310005'))->isValid())->toBeTrue()  // Amex, 15
-            ->and((new Cartao('79927398713'))->isValid())->toBeTrue();     // clássico
+        expect((new PaymentCard('4111111111111111'))->isValid())->toBeTrue()
+            ->and((new PaymentCard('5555555555554444'))->isValid())->toBeTrue()
+            ->and((new PaymentCard('378282246310005'))->isValid())->toBeTrue()  // Amex, 15
+            ->and((new PaymentCard('79927398713'))->isValid())->toBeTrue();     // clássico
     });
 
     it('ignores spaces and dashes before validating', function () {
-        expect((new Cartao('4111-1111-1111-1111'))->isValid())->toBeTrue()
-            ->and((new Cartao('4111 1111 1111 1111'))->isValid())->toBeTrue();
+        expect((new PaymentCard('4111-1111-1111-1111'))->isValid())->toBeTrue()
+            ->and((new PaymentCard('4111 1111 1111 1111'))->isValid())->toBeTrue();
     });
 
     it('rejects a failed Luhn check with bad_check_digit', function () {
-        expect((new Cartao('4111111111111112'))->validate()->reason)->toBe(ReasonCode::BadCheckDigit);
+        expect((new PaymentCard('4111111111111112'))->validate()->reason)->toBe(ReasonCode::BadCheckDigit);
     });
 
     it('rejects out-of-range lengths with wrong_length', function () {
-        expect((new Cartao('1234567'))->validate()->reason)->toBe(ReasonCode::WrongLength)       // 7
-            ->and((new Cartao('12345678901234567890'))->validate()->reason)->toBe(ReasonCode::WrongLength) // 20
-            ->and((new Cartao(''))->validate()->reason)->toBe(ReasonCode::WrongLength);
+        expect((new PaymentCard('1234567'))->validate()->reason)->toBe(ReasonCode::WrongLength)       // 7
+            ->and((new PaymentCard('12345678901234567890'))->validate()->reason)->toBe(ReasonCode::WrongLength) // 20
+            ->and((new PaymentCard(''))->validate()->reason)->toBe(ReasonCode::WrongLength);
     });
 
     it('checks the length before the repeated digits', function () {
-        expect((new Cartao('0000000'))->validate()->reason)->toBe(ReasonCode::WrongLength)
-            ->and((new Cartao(str_repeat('0', 20)))->validate()->reason)->toBe(ReasonCode::WrongLength);
+        expect((new PaymentCard('0000000'))->validate()->reason)->toBe(ReasonCode::WrongLength)
+            ->and((new PaymentCard(str_repeat('0', 20)))->validate()->reason)->toBe(ReasonCode::WrongLength);
     });
 
     it('detects the brand via BIN (best-effort meta)', function () {
-        expect((new Cartao('4111111111111111'))->validate()->meta?->brand)->toBe('visa')
-            ->and((new Cartao('5555555555554444'))->validate()->meta?->brand)->toBe('mastercard')
-            ->and((new Cartao('2223003122003222'))->validate()->meta?->brand)->toBe('mastercard') // série 2
-            ->and((new Cartao('378282246310005'))->validate()->meta?->brand)->toBe('amex')
-            ->and((new Cartao('6362970000457013'))->validate()->meta?->brand)->toBe('elo')
-            ->and((new Cartao('6062825624254001'))->validate()->meta?->brand)->toBe('hipercard');
+        expect((new PaymentCard('4111111111111111'))->validate()->meta?->brand)->toBe('visa')
+            ->and((new PaymentCard('5555555555554444'))->validate()->meta?->brand)->toBe('mastercard')
+            ->and((new PaymentCard('2223003122003222'))->validate()->meta?->brand)->toBe('mastercard') // série 2
+            ->and((new PaymentCard('378282246310005'))->validate()->meta?->brand)->toBe('amex')
+            ->and((new PaymentCard('6362970000457013'))->validate()->meta?->brand)->toBe('elo')
+            ->and((new PaymentCard('6062825624254001'))->validate()->meta?->brand)->toBe('hipercard');
     });
 
     it('leaves brand null for a valid but unmapped BIN (e.g. Discover)', function () {
-        $result = (new Cartao('6011111111111117'))->validate();
+        $result = (new PaymentCard('6011111111111117'))->validate();
         expect($result->valid)->toBeTrue()
             ->and($result->meta)->toEqual(new DocumentMeta());
     });
 
     it('meta has the full fixed shape (all fields present, non-applicable ones null)', function () {
-        expect((new Cartao('4111111111111111'))->validate()->meta)->toEqual(new DocumentMeta(brand: 'visa'));
+        expect((new PaymentCard('4111111111111111'))->validate()->meta)->toEqual(new DocumentMeta(brand: 'visa'));
     });
 
     it('rejects single-digit sequences with known_invalid (pass Luhn but not real PANs)', function () {
-        expect((new Cartao('0000000000000000'))->validate()->reason)->toBe(ReasonCode::KnownInvalid)
-            ->and((new Cartao('00000000'))->validate()->reason)->toBe(ReasonCode::KnownInvalid);
+        expect((new PaymentCard('0000000000000000'))->validate()->reason)->toBe(ReasonCode::KnownInvalid)
+            ->and((new PaymentCard('00000000'))->validate()->reason)->toBe(ReasonCode::KnownInvalid);
         for ($d = 0; $d <= 9; $d++) {
             foreach ([8, 16, 19] as $length) {
-                expect((new Cartao(str_repeat((string) $d, $length)))->validate()->reason)->toBe(ReasonCode::KnownInvalid);
+                expect((new PaymentCard(str_repeat((string) $d, $length)))->validate()->reason)->toBe(ReasonCode::KnownInvalid);
             }
         }
     });
 
     it('keeps a number where only some digits repeat', function () {
-        expect((new Cartao('0000000018'))->isValid())->toBeTrue()
-            ->and((new Cartao('1000000008'))->isValid())->toBeTrue()
-            ->and((new Cartao('00000001'))->validate()->reason)->toBe(ReasonCode::BadCheckDigit);
+        expect((new PaymentCard('0000000018'))->isValid())->toBeTrue()
+            ->and((new PaymentCard('1000000008'))->isValid())->toBeTrue()
+            ->and((new PaymentCard('00000001'))->validate()->reason)->toBe(ReasonCode::BadCheckDigit);
     });
 
-    it('validateOrFail() throws with the cartao document prefix', function () {
-        expect(fn () => (new Cartao('4111111111111112'))->validateOrFail())
+    it('validateOrFail() throws with the payment-card document prefix', function () {
+        expect(fn () => (new PaymentCard('4111111111111112'))->validateOrFail())
             ->toThrow(ValidationException::class, 'payment-card: bad_check_digit');
     });
 
     it('validateOrFail() returns void when valid and carries the context when not', function () {
-        expect((new Cartao('4111111111111111'))->validateOrFail())->toBeNull();
+        expect((new PaymentCard('4111111111111111'))->validateOrFail())->toBeNull();
         try {
-            (new Cartao('4111 1111 1111 1112'))->validateOrFail();
+            (new PaymentCard('4111 1111 1111 1112'))->validateOrFail();
             $this->fail('expected a ValidationException');
         } catch (ValidationException $e) {
             expect($e->document)->toBe('payment-card')
@@ -205,7 +205,7 @@ describe(Cartao::class, function () {
     ['271900', 'mastercard'],
     ['272000', 'mastercard'],
             ] as [$bin, $brand]) {
-            $result = (new Cartao(cartaoPan($bin)))->validate();
+            $result = (new PaymentCard(paymentCardPan($bin)))->validate();
             expect($result->valid)->toBeTrue()
                 ->and($result->meta?->brand)->toBe($brand);
         }
@@ -245,7 +245,7 @@ describe(Cartao::class, function () {
     '280000',
     '300000',
             ] as $bin) {
-            $result = (new Cartao(cartaoPan($bin)))->validate();
+            $result = (new PaymentCard(paymentCardPan($bin)))->validate();
             expect($result->valid)->toBeTrue()
                 ->and($result->meta?->brand)->toBeNull();
         }
@@ -268,26 +268,26 @@ describe(Cartao::class, function () {
     ['4384100', 'visa'],
     ['4340000', 'visa'],
             ] as [$prefix, $brand]) {
-            expect((new Cartao(cartaoPan($prefix)))->validate()->meta?->brand)->toBe($brand);
+            expect((new PaymentCard(paymentCardPan($prefix)))->validate()->meta?->brand)->toBe($brand);
         }
     });
 
     it('leaves the brand null when a mastercard range appears mid-PAN', function () {
         // BIN da Discover: sem correspondência. O "51" no meio não pode torná-lo mastercard.
-        $result = (new Cartao(cartaoPan('6011510')))->validate();
+        $result = (new PaymentCard(paymentCardPan('6011510')))->validate();
         expect($result->valid)->toBeTrue()
             ->and($result->meta?->brand)->toBeNull();
         foreach (['60112221', '60112300', '60112710', '60112720'] as $inner) {
-            expect((new Cartao(cartaoPan($inner)))->validate()->meta?->brand)->toBeNull();
+            expect((new PaymentCard(paymentCardPan($inner)))->validate()->meta?->brand)->toBeNull();
         }
     });
 
     it('accepts the shortest and longest ISO/IEC 7812 lengths', function () {
-        expect((new Cartao('4111111111111111111'))->validate()->reason)->toBe(ReasonCode::BadCheckDigit) // 19, Luhn falha
-            ->and((new Cartao('4111111111111111'))->isValid())->toBeTrue() // 16
-            ->and((new Cartao('12345674'))->isValid())->toBeTrue() // 8, válido no Luhn
-            ->and((new Cartao('123456740'))->validate()->reason)->toBe(ReasonCode::BadCheckDigit) // 9
-            ->and((new Cartao(cartaoLuhn('411111111111111111')))->isValid())->toBeTrue(); // 19, válido no Luhn
+        expect((new PaymentCard('4111111111111111111'))->validate()->reason)->toBe(ReasonCode::BadCheckDigit) // 19, Luhn falha
+            ->and((new PaymentCard('4111111111111111'))->isValid())->toBeTrue() // 16
+            ->and((new PaymentCard('12345674'))->isValid())->toBeTrue() // 8, válido no Luhn
+            ->and((new PaymentCard('123456740'))->validate()->reason)->toBe(ReasonCode::BadCheckDigit) // 9
+            ->and((new PaymentCard(paymentCardLuhn('411111111111111111')))->isValid())->toBeTrue(); // 19, válido no Luhn
     });
 
     it('agrees with an independent Luhn on 1,000 random numbers of every allowed length', function () {
@@ -297,34 +297,34 @@ describe(Cartao::class, function () {
             for ($j = 1; $j < $length - 1; $j++) {
                 $body .= random_int(0, 9);
             }
-            $value = cartaoLuhn($body);
-            expect((new Cartao($value))->isValid())->toBeTrue();
+            $value = paymentCardLuhn($body);
+            expect((new PaymentCard($value))->isValid())->toBeTrue();
             $wrong = substr($value, 0, -1) . (((int) substr($value, -1) + 1) % 10);
-            expect((new Cartao($wrong))->validate()->reason)->toBe(ReasonCode::BadCheckDigit);
+            expect((new PaymentCard($wrong))->validate()->reason)->toBe(ReasonCode::BadCheckDigit);
         }
     });
 
     it('doubles a digit above 4 and subtracts 9', function () {
         for ($d = 0; $d <= 9; $d++) {
-            expect((new Cartao(cartaoLuhn("1000000{$d}")))->isValid())->toBeTrue();
+            expect((new PaymentCard(paymentCardLuhn("1000000{$d}")))->isValid())->toBeTrue();
         }
     });
 
     it('exposes the raw value via raw()', function () {
-        expect((new Cartao('4111 1111'))->raw())->toBe('4111 1111');
+        expect((new PaymentCard('4111 1111'))->raw())->toBe('4111 1111');
     });
 
     it('allowList() and denyList() compare without separators', function () {
-        $allowed = (new Cartao('1234'))->allowList(['12-34'])->validate();
+        $allowed = (new PaymentCard('1234'))->allowList(['12-34'])->validate();
         expect($allowed->valid)->toBeTrue()
             ->and($allowed->meta)->toBeNull()
-            ->and((new Cartao('4111111111111111'))->denyList(['4111 1111 1111 1111'])->validate()->reason)->toBe(ReasonCode::Denied);
+            ->and((new PaymentCard('4111111111111111'))->denyList(['4111 1111 1111 1111'])->validate()->reason)->toBe(ReasonCode::Denied);
     });
 
     it('removes non-ASCII characters, digits of other scripts included', function () {
-        expect((new Cartao("4111\u{00a0}1111\u{00a0}1111\u{00a0}1111"))->validate()->normalized)->toBe('4111111111111111');
+        expect((new PaymentCard("4111\u{00a0}1111\u{00a0}1111\u{00a0}1111"))->validate()->normalized)->toBe('4111111111111111');
         // U+0664 é ARABIC-INDIC DIGIT FOUR: removido, então sobram 15 uns.
-        $result = (new Cartao("\u{0664}111111111111111"))->validate();
+        $result = (new PaymentCard("\u{0664}111111111111111"))->validate();
         expect($result->reason)->toBe(ReasonCode::KnownInvalid)
             ->and($result->normalized)->toBe('111111111111111');
     });
@@ -332,7 +332,7 @@ describe(Cartao::class, function () {
     it('answers a 1 MB input in linear time, without backtracking', function () {
         $mb = 1024 * 1024;
         foreach ([str_repeat('1', $mb), str_repeat('a', $mb), str_repeat('1 ', $mb / 2), str_repeat("\xff", $mb)] as $value) {
-            $doc = (new Cartao($value))->denyList(['0'])->allowList(['1']);
+            $doc = (new PaymentCard($value))->denyList(['0'])->allowList(['1']);
             $result = $doc->validate();
             expect($result->reason)->toBe(ReasonCode::WrongLength)
                 ->and($doc->format())->toBe($result->normalized);
@@ -340,43 +340,43 @@ describe(Cartao::class, function () {
     });
 
     it('offers static shortcuts that mirror the TypeScript helpers', function () {
-        expect(Cartao::isValidValue('4111 1111 1111 1111'))->toBeTrue()
-            ->and(Cartao::isValidValue('4111 1111 1111 1112'))->toBeFalse()
-            ->and(Cartao::validateValue('4111-1111-1111-1111')->meta)->toEqual(new DocumentMeta(brand: 'visa'))
-            ->and(Cartao::validateValue('0000000000000000')->reason)->toBe(ReasonCode::KnownInvalid)
-            ->and(Cartao::formatValue('378282246310005'))->toBe('3782 822463 10005')
-            ->and(Cartao::stripValue('4111 1111-1111 1111'))->toBe('4111111111111111');
+        expect(PaymentCard::isValidValue('4111 1111 1111 1111'))->toBeTrue()
+            ->and(PaymentCard::isValidValue('4111 1111 1111 1112'))->toBeFalse()
+            ->and(PaymentCard::validateValue('4111-1111-1111-1111')->meta)->toEqual(new DocumentMeta(brand: 'visa'))
+            ->and(PaymentCard::validateValue('0000000000000000')->reason)->toBe(ReasonCode::KnownInvalid)
+            ->and(PaymentCard::formatValue('378282246310005'))->toBe('3782 822463 10005')
+            ->and(PaymentCard::stripValue('4111 1111-1111 1111'))->toBe('4111111111111111');
     });
 });
 
-describe('Cartao::format()', function () {
+describe('PaymentCard::format()', function () {
     it('groups of four, 4-6-5 for Amex and 4-6-4 for Diners', function () {
-        expect((new Cartao('4111111111111111'))->format())->toBe('4111 1111 1111 1111');
-        expect((new Cartao('4111-1111-1111-1111'))->format())->toBe('4111 1111 1111 1111');
-        expect((new Cartao('378282246310005'))->format())->toBe('3782 822463 10005');
-        expect((new Cartao('341111111111111'))->format())->toBe('3411 111111 11111');
-        expect((new Cartao('30569309025904'))->format())->toBe('3056 930902 5904');
-        expect((new Cartao('36111111111111'))->format())->toBe('3611 111111 1111');
-        expect((new Cartao('38111111111111'))->format())->toBe('3811 111111 1111');
-        expect((new Cartao('35111111111111'))->format())->toBe('3511 1111 1111 11');
-        expect((new Cartao('3711111111111111'))->format())->toBe('3711 1111 1111 1111');
-        expect((new Cartao('3411111111111111'))->format())->toBe('3411 1111 1111 1111');
-        expect((new Cartao('9341111111111111'))->format())->toBe('9341 1111 1111 1111');
-        expect((new Cartao('411111111111111'))->format())->toBe('4111 1111 1111 111');
-        expect((new Cartao('4222222222222'))->format())->toBe('4222 2222 2222 2');
-        expect((new Cartao('123456789012'))->format())->toBe('1234 5678 9012');
-        expect((new Cartao('1234567890123456789'))->format())->toBe('1234 5678 9012 3456 789');
-        expect((new Cartao('12345678901'))->format())->toBe('12345678901');
-        expect((new Cartao('12345678901234567890'))->format())->toBe('12345678901234567890');
-        expect((new Cartao('3711111111111'))->format())->toBe('3711 1111 1111 1');
-        expect((new Cartao('34111111111111'))->format())->toBe('3411 1111 1111 11');
-        expect((new Cartao('301111111111111'))->format())->toBe('3011 1111 1111 111');
-        expect((new Cartao('3011111111111'))->format())->toBe('3011 1111 1111 1');
-        expect((new Cartao('31111111111111'))->format())->toBe('3111 1111 1111 11');
-        expect((new Cartao('33111111111111'))->format())->toBe('3311 1111 1111 11');
-        expect((new Cartao('39111111111111'))->format())->toBe('3911 1111 1111 11');
-        expect((new Cartao('331111111111111'))->format())->toBe('3311 1111 1111 111');
-        expect((new Cartao('381111111111111'))->format())->toBe('3811 1111 1111 111');
-        expect((new Cartao('4111 1111 1111 1111'))->strip())->toBe('4111111111111111');
+        expect((new PaymentCard('4111111111111111'))->format())->toBe('4111 1111 1111 1111');
+        expect((new PaymentCard('4111-1111-1111-1111'))->format())->toBe('4111 1111 1111 1111');
+        expect((new PaymentCard('378282246310005'))->format())->toBe('3782 822463 10005');
+        expect((new PaymentCard('341111111111111'))->format())->toBe('3411 111111 11111');
+        expect((new PaymentCard('30569309025904'))->format())->toBe('3056 930902 5904');
+        expect((new PaymentCard('36111111111111'))->format())->toBe('3611 111111 1111');
+        expect((new PaymentCard('38111111111111'))->format())->toBe('3811 111111 1111');
+        expect((new PaymentCard('35111111111111'))->format())->toBe('3511 1111 1111 11');
+        expect((new PaymentCard('3711111111111111'))->format())->toBe('3711 1111 1111 1111');
+        expect((new PaymentCard('3411111111111111'))->format())->toBe('3411 1111 1111 1111');
+        expect((new PaymentCard('9341111111111111'))->format())->toBe('9341 1111 1111 1111');
+        expect((new PaymentCard('411111111111111'))->format())->toBe('4111 1111 1111 111');
+        expect((new PaymentCard('4222222222222'))->format())->toBe('4222 2222 2222 2');
+        expect((new PaymentCard('123456789012'))->format())->toBe('1234 5678 9012');
+        expect((new PaymentCard('1234567890123456789'))->format())->toBe('1234 5678 9012 3456 789');
+        expect((new PaymentCard('12345678901'))->format())->toBe('12345678901');
+        expect((new PaymentCard('12345678901234567890'))->format())->toBe('12345678901234567890');
+        expect((new PaymentCard('3711111111111'))->format())->toBe('3711 1111 1111 1');
+        expect((new PaymentCard('34111111111111'))->format())->toBe('3411 1111 1111 11');
+        expect((new PaymentCard('301111111111111'))->format())->toBe('3011 1111 1111 111');
+        expect((new PaymentCard('3011111111111'))->format())->toBe('3011 1111 1111 1');
+        expect((new PaymentCard('31111111111111'))->format())->toBe('3111 1111 1111 11');
+        expect((new PaymentCard('33111111111111'))->format())->toBe('3311 1111 1111 11');
+        expect((new PaymentCard('39111111111111'))->format())->toBe('3911 1111 1111 11');
+        expect((new PaymentCard('331111111111111'))->format())->toBe('3311 1111 1111 111');
+        expect((new PaymentCard('381111111111111'))->format())->toBe('3811 1111 1111 111');
+        expect((new PaymentCard('4111 1111 1111 1111'))->strip())->toBe('4111111111111111');
     });
 });

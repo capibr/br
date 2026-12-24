@@ -18,20 +18,20 @@ use Capibr\Core\Support\Random;
  * heurística de BIN de melhor esforço ({@see BRAND_RULES}) que pode envelhecer quando os
  * emissores mudam as faixas; não confie nela para autorização.
  *
- * Use como objeto (`(new Cartao($value))->validate()`, com listas de permissão e de bloqueio)
+ * Use como objeto (`(new PaymentCard($value))->validate()`, com listas de permissão e de bloqueio)
  * ou pelos atalhos estáticos, que espelham os auxiliares do TypeScript:
  *
  * | PHP                                    | TypeScript                   |
  * | -------------------------------------- | ---------------------------- |
- * | `Cartao::validateValue($v)`            | `validate(v)`                |
- * | `Cartao::isValidValue($v)`             | `isValid(v)`                 |
- * | `Cartao::formatValue($v)`              | `format(v)`                  |
- * | `Cartao::stripValue($v)`               | `strip(v)`                   |
- * | `Cartao::generate($brand, $formatted)` | `generate(brand, formatted)` |
+ * | `PaymentCard::validateValue($v)`            | `validate(v)`                |
+ * | `PaymentCard::isValidValue($v)`             | `isValid(v)`                 |
+ * | `PaymentCard::formatValue($v)`              | `format(v)`                  |
+ * | `PaymentCard::stripValue($v)`               | `strip(v)`                   |
+ * | `PaymentCard::generate($brand, $formatted)` | `generate(brand, formatted)` |
  *
  * @api
  */
-final class Cartao extends AbstractValidatableDocument
+final class PaymentCard extends AbstractValidatableDocument
 {
     /**
      * Detecção da bandeira pelo BIN, avaliada em ordem. Elo e Hipercard vêm antes de Visa,
