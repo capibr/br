@@ -4,6 +4,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import io.github.capibr.core.RandomSource;
+import java.time.Year;
+import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -52,7 +54,7 @@ class GenerateTest {
             assertTrue(value.matches("[0-9]{32}"), value);
             assertTrue(Certidao.validate(value).meta().type() != null, value);
             int year = Integer.parseInt(value.substring(10, 14));
-            assertTrue(year >= 1976 && year <= 2025, value);
+            assertTrue(year >= 1976 && year <= Year.now(ZoneOffset.UTC).getValue(), value);
         }
     }
 
@@ -61,7 +63,7 @@ class GenerateTest {
         List<List<Integer>> calls = draw(parts(1987, 0));
         assertEquals("00188301551987100018050000056665", Certidao.generate());
         List<List<Integer>> expected = new ArrayList<>(digits(6));
-        expected.add(List.of(1976, 2025));
+        expected.add(List.of(1976, Year.now(ZoneOffset.UTC).getValue()));
         expected.add(List.of(0, 5));
         expected.addAll(digits(15));
         assertEquals(expected, calls);

@@ -5,6 +5,8 @@ import io.github.capibr.core.DocumentMeta;
 import io.github.capibr.core.RandomSource;
 import io.github.capibr.core.ReasonCode;
 import io.github.capibr.core.ValidationResult;
+import java.time.Year;
+import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -88,9 +90,9 @@ public final class Certidao extends AbstractValidatableDocument {
 
     /**
      * Gera uma matrícula válida de 32 dígitos (sem máscara), só para dados de teste: um código de
-     * cartório sorteado, acervo 01, RCPN 55, um ano de 1976 a 2025, um dos tipos de livro
-     * conhecidos, livro, folha e termo sorteados e depois os dois dígitos verificadores. Ela não
-     * aponta para um registro real.
+     * cartório sorteado, acervo 01, RCPN 55, um ano de 1976 até o ano corrente (pelo relógio, em
+     * UTC), um dos tipos de livro conhecidos, livro, folha e termo sorteados e depois os dois
+     * dígitos verificadores. Ela não aponta para um registro real.
      *
      * @return uma matrícula que passa em {@link #validate(String)}
      */
@@ -99,7 +101,7 @@ public final class Certidao extends AbstractValidatableDocument {
                 RandomSource.randomDigits(6)
                         + "01"
                         + "55"
-                        + RandomSource.randomInt(1976, 2025)
+                        + RandomSource.randomInt(1976, Year.now(ZoneOffset.UTC).getValue())
                         + BOOK_DIGITS.get(RandomSource.randomInt(0, BOOK_DIGITS.size() - 1))
                         + RandomSource.randomDigits(5)
                         + RandomSource.randomDigits(3)
