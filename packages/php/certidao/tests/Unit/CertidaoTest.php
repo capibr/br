@@ -103,8 +103,8 @@ describe(Certidao::class, function () {
             ['00188301551987600018050000056698', null], // tipo de livro sem correspondência
         ];
 
-        foreach ($kinds as [$matricula, $kind]) {
-            $result = (new Certidao($matricula))->validate();
+        foreach ($kinds as [$number, $kind]) {
+            $result = (new Certidao($number))->validate();
             expect($result->valid)->toBeTrue()
                 ->and($result->meta?->type)->toBe($kind);
         }
