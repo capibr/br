@@ -129,7 +129,7 @@ describe('validar', () => {
         expect((await cli(['validar', 'rg', '529.982.247-24', '--cin'])).code).toBe(1);
     });
 
-    it('validates an agency and an account with --banco, naming the field at fault', async () => {
+    it('validates a branch and an account with --banco, naming the field at fault', async () => {
         expect(
             await cli(['validar', 'conta-bancaria', '1234-3', '12345678-9', '--banco', '001']),
         ).toEqual({
@@ -148,7 +148,7 @@ describe('validar', () => {
         );
     });
 
-    it('reads agency and account pairs from the input', async () => {
+    it('reads branch and account pairs from the input', async () => {
         const result = await cli(
             ['v', 'conta', '--banco', '1'],
             '  1234-3 \t 12345678-9 \n1234-3 1\n',
@@ -177,7 +177,7 @@ describe('validar', () => {
         });
     });
 
-    it('rejects a lone agency or extra words', async () => {
+    it('rejects a lone branch or extra words', async () => {
         const message =
             'capibr validar: conta-bancaria leva a agência e a conta: <agencia> <conta>\n';
         expect(await cli(['v', 'conta', '1234-3', '--banco', '001'])).toEqual({
@@ -258,7 +258,7 @@ describe('formatar', () => {
         expect((await cli(['f', 'ie', '1'])).code).toBe(2);
     });
 
-    it('formats an agency and an account', async () => {
+    it('formats a branch and an account', async () => {
         expect((await cli(['f', 'conta', '12343', '123456789', '--banco', '001'])).out).toBe(
             '1234-3 12345678-9\n',
         );

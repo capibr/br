@@ -320,20 +320,24 @@ describe('selection on a pull request', () => {
     });
 
     it('a directory with no manifest yet selects every package of its language', () => {
-        const { packages } = affected(['packages/js/novo/src/index.ts'], repo);
+        const { packages } = affected(['packages/js/brand-new/src/index.ts'], repo);
         assert.equal(packages.js.size, all('js').length);
         assert.equal(packages.php.size, 0);
     });
 
     it('a new package with its manifest selects itself only', () => {
         const withNew = structuredClone(repo);
-        withNew.languages.php.packages.push('novo');
-        withNew.languages.php.deps.novo = ['core'];
+        withNew.languages.php.packages.push('brand-new');
+        withNew.languages.php.deps['brand-new'] = ['core'];
         const { packages } = affected(
-            ['packages/php/novo/composer.json', 'packages/php/novo/src/Novo.php', 'spec/novo.json'],
+            [
+                'packages/php/brand-new/composer.json',
+                'packages/php/brand-new/src/BrandNew.php',
+                'spec/brand-new.json',
+            ],
             withNew,
         );
-        assert.deepEqual(sorted(packages.php), ['novo']);
+        assert.deepEqual(sorted(packages.php), ['brand-new']);
         assert.equal(packages.js.size, 0);
     });
 

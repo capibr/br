@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { mod10Itau, mod11BancoDoBrasil, mod11Bradesco, RULES, santander } from '../src/rules.js';
 
-describe('Banco do Brasil módulo 11', () => {
+describe('Banco do Brasil modulo 11', () => {
     it('reproduces the example of the bank manual (nosso-número 05009401448-1)', () => {
         expect(mod11BancoDoBrasil('05009401448')).toBe('1');
     });
@@ -24,7 +24,7 @@ describe('Banco do Brasil módulo 11', () => {
     });
 });
 
-describe('Bradesco módulo 11', () => {
+describe('Bradesco modulo 11', () => {
     it('reproduces the example of the bank manual (branch 9999-6)', () => {
         expect(mod11Bradesco('9999')).toEqual(['6']);
     });
@@ -46,7 +46,7 @@ describe('Bradesco módulo 11', () => {
     });
 });
 
-describe('Itaú módulo 10', () => {
+describe('Itaú modulo 10', () => {
     it('alternates the weights 2 and 1 from the right and sums the digits of the products', () => {
         expect(mod10Itau('1')).toBe('8');
         expect(mod10Itau('10')).toBe('9');

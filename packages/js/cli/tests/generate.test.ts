@@ -99,7 +99,7 @@ describe('gerar, the documents', () => {
         ]);
     });
 
-    it('generates an agency and an account of a supported bank', async () => {
+    it('generates a branch and an account of a supported bank', async () => {
         const made = withSeed(7, () => bankAccount.generate('341', true));
         expect(await seeded(['conta-bancaria', '--banco', '341', '-f'])).toBe(
             `${made.branch} ${made.account}\n`,

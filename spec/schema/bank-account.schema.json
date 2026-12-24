@@ -29,7 +29,7 @@
         "cases": {
             "type": "array",
             "minItems": 30,
-            "description": "What validate(), strip() and format() answer for each bank, agency and account. reason and field are left out of a valid case.",
+            "description": "What validate(), strip() and format() answer for each bank, branch and account. reason and field are left out of a valid case.",
             "items": {
                 "type": "object",
                 "required": ["bank", "branch", "account", "valid", "normalized", "formatted"],
