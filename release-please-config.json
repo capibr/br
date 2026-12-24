@@ -394,33 +394,19 @@
             "changelog-path": "CHANGELOG.md",
             "exclude-paths": ["packages/js/bank-account/tests"]
         },
-        "packages/js/banks": {
-            "release-type": "node",
-            "component": "banks",
-            "package-name": "@capibr/banks",
-            "changelog-path": "CHANGELOG.md",
-            "exclude-paths": ["packages/js/banks/tests"]
-        },
-        "packages/js/ibge": {
-            "release-type": "node",
-            "component": "ibge",
-            "package-name": "@capibr/ibge",
-            "changelog-path": "CHANGELOG.md",
-            "exclude-paths": ["packages/js/ibge/tests"]
-        },
-        "packages/js/ncm": {
-            "release-type": "node",
-            "component": "ncm",
-            "package-name": "@capibr/ncm",
-            "changelog-path": "CHANGELOG.md",
-            "exclude-paths": ["packages/js/ncm/tests"]
-        },
         "packages/php/bank-account": {
             "release-type": "php",
             "component": "php-bank-account",
             "package-name": "capibr/bank-account",
             "changelog-path": "CHANGELOG.md",
             "exclude-paths": ["packages/php/bank-account/tests"]
+        },
+        "packages/js/banks": {
+            "release-type": "node",
+            "component": "banks",
+            "package-name": "@capibr/banks",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/js/banks/tests"]
         },
         "packages/php/banks": {
             "release-type": "php",
@@ -429,12 +415,26 @@
             "changelog-path": "CHANGELOG.md",
             "exclude-paths": ["packages/php/banks/tests"]
         },
+        "packages/js/ibge": {
+            "release-type": "node",
+            "component": "ibge",
+            "package-name": "@capibr/ibge",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/js/ibge/tests"]
+        },
         "packages/php/ibge": {
             "release-type": "php",
             "component": "php-ibge",
             "package-name": "capibr/ibge",
             "changelog-path": "CHANGELOG.md",
             "exclude-paths": ["packages/php/ibge/tests"]
+        },
+        "packages/js/ncm": {
+            "release-type": "node",
+            "component": "ncm",
+            "package-name": "@capibr/ncm",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/js/ncm/tests"]
         },
         "packages/php/ncm": {
             "release-type": "php",
