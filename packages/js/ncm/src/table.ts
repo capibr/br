@@ -7,7 +7,7 @@
 // períodos encerrados (Histórico no período de 01/04/2022 até 24/12/2026).
 
 /** A tabela: código, descrição e início da vigência (quando não é 2022-04-01). @internal */
-export const TABLE = `01	Animais vivos.
+export const TABLE: string = `01	Animais vivos.
 0101	Cavalos, asininos e muares, vivos.
 01012	Cavalos:
 01012100	Reprodutores de raça pura
@@ -15166,7 +15166,7 @@ export const TABLE = `01	Animais vivos.
 97069000	Outras`;
 
 /** Os períodos encerrados dos códigos de oito dígitos: código, início e fim. @internal */
-export const HISTORY = `02071200	2022-04-01	2023-03-31
+export const HISTORY: string = `02071200	2022-04-01	2023-03-31
 02071400	2022-04-01	2024-07-31
 03029100	2022-04-01	2023-03-31
 03039100	2022-04-01	2023-03-31

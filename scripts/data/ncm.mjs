@@ -129,10 +129,10 @@ write(
         ...header.map((line) => `// ${line}`),
         '',
         '/** A tabela: código, descrição e início da vigência (quando não é 2022-04-01). @internal */',
-        `export const TABLE = \`${table}\`;`,
+        `export const TABLE: string = \`${table}\`;`,
         '',
         '/** Os períodos encerrados dos códigos de oito dígitos: código, início e fim. @internal */',
-        `export const HISTORY = \`${ended}\`;`,
+        `export const HISTORY: string = \`${ended}\`;`,
         '',
     ].join('\n'),
 );
