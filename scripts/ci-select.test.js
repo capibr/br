@@ -189,7 +189,7 @@ describe('selection on a pull request', () => {
         const { packages } = affected(['packages/js/core/src/support/random.ts'], repo);
         assert.deepEqual(
             sorted(packages.js),
-            allBut('js', 'banks', 'business-days', 'number-to-words', 'holidays', 'ncm'),
+            allBut('js', 'banks', 'business-days', 'cfop', 'holidays', 'ncm', 'number-to-words'),
         );
         assert.deepEqual(sorted(packages.php), []);
         assert.deepEqual(sorted(packages.python), []);
@@ -203,7 +203,7 @@ describe('selection on a pull request', () => {
         );
         assert.deepEqual(
             sorted(packages.java),
-            allBut('java', 'banks', 'business-days', 'number-to-words', 'holidays', 'ncm'),
+            allBut('java', 'banks', 'business-days', 'cfop', 'holidays', 'ncm', 'number-to-words'),
         );
         assert.equal(packages.js.size + packages.php.size + packages.python.size, 0);
     });

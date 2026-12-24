@@ -32,6 +32,7 @@ export default {
                 'banks',
                 'ibge',
                 'ncm',
+                'cfop',
                 'fake-data',
                 'faker',
                 'faker-provider',

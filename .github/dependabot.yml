@@ -64,6 +64,7 @@ updates:
           - /packages/php/banks
           - /packages/php/ibge
           - /packages/php/ncm
+          - /packages/php/cfop
           - /packages/php/fake-data
           - /packages/php/faker-provider
       schedule:
@@ -111,6 +112,7 @@ updates:
           - /packages/python/banks
           - /packages/python/ibge
           - /packages/python/ncm
+          - /packages/python/cfop
           - /packages/python/fake-data
       schedule:
           interval: weekly

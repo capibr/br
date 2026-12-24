@@ -31,6 +31,7 @@ Só a versão mais recente de cada pacote recebe correções de segurança.
 | `@capibr/rg` (JS/TS)                              | 0.x    |   Sim   |
 | `@capibr/bank-account` (JS/TS)                    | 0.x    |   Sim   |
 | `@capibr/ibge` (JS/TS)                            | 0.x    |   Sim   |
+| `@capibr/cfop` (JS/TS)                            | 0.x    |   Sim   |
 | `@capibr/fake-data` (JS/TS)                       | 0.x    |   Sim   |
 | `@capibr/faker` (JS/TS)                           | 0.x    |   Sim   |
 | `@capibr/cli` (JS/TS)                             | 0.x    |   Sim   |
@@ -59,6 +60,7 @@ Só a versão mais recente de cada pacote recebe correções de segurança.
 | `capibr/rg` (PHP)                                 | 0.x    |   Sim   |
 | `capibr/bank-account` (PHP)                       | 0.x    |   Sim   |
 | `capibr/ibge` (PHP)                               | 0.x    |   Sim   |
+| `capibr/cfop` (PHP)                               | 0.x    |   Sim   |
 | `capibr/fake-data` (PHP)                          | 0.x    |   Sim   |
 | `capibr/faker-provider` (PHP)                     | 0.x    |   Sim   |
 | `capibr-core` (Python)                            | 0.x    |   Sim   |
@@ -86,6 +88,7 @@ Só a versão mais recente de cada pacote recebe correções de segurança.
 | `capibr-rg` (Python)                              | 0.x    |   Sim   |
 | `capibr-bank-account` (Python)                    | 0.x    |   Sim   |
 | `capibr-ibge` (Python)                            | 0.x    |   Sim   |
+| `capibr-cfop` (Python)                            | 0.x    |   Sim   |
 | `capibr-fake-data` (Python)                       | 0.x    |   Sim   |
 | `io.github.capibr:capibr-core` (Java)             | 0.x    |   Sim   |
 | `io.github.capibr:capibr-cpf` (Java)              | 0.x    |   Sim   |
@@ -112,6 +115,7 @@ Só a versão mais recente de cada pacote recebe correções de segurança.
 | `io.github.capibr:capibr-rg` (Java)               | 0.x    |   Sim   |
 | `io.github.capibr:capibr-bank-account` (Java)     | 0.x    |   Sim   |
 | `io.github.capibr:capibr-ibge` (Java)             | 0.x    |   Sim   |
+| `io.github.capibr:capibr-cfop` (Java)             | 0.x    |   Sim   |
 | `io.github.capibr:capibr-fake-data` (Java)        | 0.x    |   Sim   |
 
 ## Como reportar uma vulnerabilidade

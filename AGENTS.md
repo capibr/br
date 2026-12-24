@@ -12,9 +12,11 @@ and collection slips: digitable line and barcode), `pix-copia-e-cola` (the PIX B
 built on `cpf` and `cnpj`), `holidays` (national and state holidays), `business-days` (business
 days, built on `holidays`), `number-to-words` (numbers, amounts in reais and ordinals in words),
 `ddd` (Anatel area codes), `phone` (phone numbers, built on `ddd`), `rg` (RG and the CIN, built on
-`cpf`), `bank-account` (branch and account check digits of the banks that publish their rule) and
-`fake-data` (coherent fake test data: people, companies, vehicles and payment cards, built on the
-document packages, with seeded generation that gives the same data in every language), plus `faker`,
+`cpf`), `bank-account` (branch and account check digits of the banks that publish their rule),
+`cfop` (the Tabela de CFOP of the NF-e Informe Técnico 2023.002: lookup, validity on a date,
+indicators, format and accent-insensitive search) and `fake-data` (coherent fake test data:
+people, companies, vehicles and payment cards, built on the document packages, with seeded
+generation that gives the same data in every language), plus `faker`,
 the Faker integrations: `@capibr/faker`, a plugin for `@faker-js/faker`, and
 `capibr/faker-provider`, a provider for `fakerphp/faker`, both drawing the document generators from
 Faker's own seeded generator. On top of them sits `cli` (`@capibr/cli`, JavaScript only): the
@@ -38,7 +40,7 @@ below names where the repository enforces it; "(no check)" means nothing but rev
   workspace in the order the root `package.json` lists them: `core`, `cpf`, `cnpj`, `pix`, `ie`,
   `cnh`, `renavam`, `license-plate`, `pis`, `cns`, `titulo-eleitor`, `certidao`, `payment-card`,
   `cep`, `boleto`, `pix-copia-e-cola`, `chave-nfe`, `holidays`, `business-days`,
-  `number-to-words`, `ddd`, `phone`, `rg`, `bank-account`, `fake-data`, `faker`, `cli`):
+  `number-to-words`, `ddd`, `phone`, `rg`, `bank-account`, `cfop`, `fake-data`, `faker`, `cli`):
   `npm run build`, `npm test`, `npm run test:coverage`, `npm run typecheck`, `npm run lint`,
   `npm run test:parity`, `npm run test:mutation`. The same names at the repo root run them in
   every workspace.
@@ -79,7 +81,7 @@ below names where the repository enforces it; "(no check)" means nothing but rev
    (a `meta` field left out is expected to be `null`), as described in
    `spec/schema/document.schema.json`. A package whose API goes beyond `validate()` (`boleto`,
    `pix-copia-e-cola`, `chave-nfe`, `holidays`, `business-days`, `number-to-words`, `ddd`, `phone`,
-   `rg`, `bank-account`, `fake-data`, `faker`) describes its file in its own
+   `rg`, `bank-account`, `cfop`, `fake-data`, `faker`) describes its file in its own
    `spec/schema/<name>.schema.json`, named by the file's `$schema`. A new case goes into `spec/`,
    not into one language's tests. Check: `npm run test:parity`, `composer test:parity`,
    `python -m pytest tests/test_parity.py` and `mvn -pl <name> test -Dtest=ParityTest`, all in CI.
@@ -118,7 +120,7 @@ below names where the repository enforces it; "(no check)" means nothing but rev
    scope from the `commitlint.config.js` list: every package name (`core`, `cpf`, `cnpj`, `pix`,
    `ie`, `cnh`, `renavam`, `license-plate`, `pis`, `cns`, `titulo-eleitor`, `certidao`,
    `payment-card`, `cep`, `boleto`, `pix-copia-e-cola`, `chave-nfe`, `holidays`, `business-days`,
-   `number-to-words`, `ddd`, `phone`, `rg`, `bank-account`, `fake-data`, `faker`,
+   `number-to-words`, `ddd`, `phone`, `rg`, `bank-account`, `cfop`, `fake-data`, `faker`,
    `faker-provider`, `cli`) plus `js`,
    `php`, `python`, `java`, `ci`, `deps`, `docs` and `spec` (a scope outside the list is an error, a
    missing scope is a warning). Merges are squash-only, so the pull request title becomes the commit
@@ -136,10 +138,11 @@ below names where the repository enforces it; "(no check)" means nothing but rev
    class named after the document plus the helpers `isValid`, `validate`, `format`, `strip`,
    `generate`; the PHP class has the static shortcuts `validateValue`, `isValidValue`,
    `formatValue`, `stripValue`, `generate`. `holidays`, `business-days`, `number-to-words`, `ddd`,
-   `bank-account`, `fake-data` and `faker` validate no single-string document and have their own
-   functions instead (see "Where things live"). `faker` is the one package whose PHP directory and
-   name differ from the JS ones: `packages/php/faker-provider` (`capibr/faker-provider`, namespace
-   `Capibr\FakerProvider\`, component and scope `faker-provider`). (no check beyond rule 1)
+   `bank-account`, `cfop`, `fake-data` and `faker` validate no single-string document and have
+   their own functions instead (see "Where things live"). `faker` is the one package whose PHP
+   directory and name differ from the JS ones: `packages/php/faker-provider`
+   (`capibr/faker-provider`, namespace `Capibr\FakerProvider\`, component and scope
+   `faker-provider`). (no check beyond rule 1)
 9. **Dependencies.** A document package depends on its `core` only (`"@capibr/core": "^0.1.0"`,
    `"capibr/core": "^0.1"`); nothing else goes in `dependencies` / `require`. The exceptions are the
    packages built on other packages, each with the same `^0.1.0` / `^0.1` ranges: `pix`, a composite
@@ -160,11 +163,11 @@ below names where the repository enforces it; "(no check)" means nothing but rev
    Both draw the other packages' draws from Faker the way `fake-data` draws them from a seed:
    `Math.random` is `faker.number.float()` for the length of a call, and in PHP
    `Random::useSource()` gets the generator's `numberBetween()` and is then given back the source it
-   had before. `business-days` depends on `holidays` only, and `holidays` and `number-to-words`
-   depend on no package, not even `core` (they validate no document). `cli`, the command line, is
-   the other exception: it depends on every JS package but `faker` (`core`, the documents,
-   `holidays`, `business-days`, `number-to-words`, `ddd` and `fake-data`), each with `^0.1.0`, and
-   on nothing from outside the repository (its argument parsing is `node:util` `parseArgs`); it
+   had before. `business-days` depends on `holidays` only, and `holidays`, `number-to-words` and
+   `cfop` depend on no package, not even `core` (they validate no document). `cli`, the command
+   line, is the other exception: it depends on every JS package but `faker` and `cfop` (`core`, the
+   documents, `holidays`, `business-days`, `number-to-words`, `ddd` and `fake-data`), with `^0.1.0`,
+   and on nothing from outside the repository (its argument parsing is `node:util` `parseArgs`); it
    comes after `fake-data` and `faker`, last in the `workspaces` list and in the publish order. It
    has no PHP, Python or Java counterpart and no `spec/cli.json`: its `tests/parity.test.ts` runs
    the CLI over the cases of the document specs. Tooling goes in `devDependencies` / `require-dev`.
@@ -267,8 +270,8 @@ below names where the repository enforces it; "(no check)" means nothing but rev
     `Phone.generate`'s area code, `BankAccount`'s bank); `NumberToWords` takes `long`, `BigInteger`
     or `String`. A RangeError of TypeScript is an `IllegalArgumentException`. Positional booleans
     become named methods, as in `cnpj`: `ChaveNfe.generateAlphanumeric(model, formatted)` and
-    `Rg.generateCin(formatted)`. `holidays` and `number-to-words` depend on no package, not even
-    `capibr-core`, and `business-days` on `capibr-holidays` only. The data tables of `holidays`
+    `Rg.generateCin(formatted)`. `holidays`, `number-to-words` and `cfop` depend on no package, not
+    even `capibr-core`, and `business-days` on `capibr-holidays` only. The data tables of `holidays`
     (`Rules.java`), `ddd` (`Codes.java`) and `phone` (`ShortCodes.java`) are generated from the JSON
     in `packages/js/<name>/scripts` by `java scripts/GenerateTables.java` (run from `packages/java`,
     then `mvn spotless:apply`), and a test in each package compares the class with that JSON.
@@ -344,6 +347,17 @@ below names where the repository enforces it; "(no check)" means nothing but rev
   implement. The data tables of `holidays` (`scripts/rules.json`), `ddd`
   (`scripts/national-codes.json`) and `phone` (`scripts/public-utility-codes.json`) are generated
   from JSON sources by the `generate` scripts in each package's `scripts/`.
+- `cfop` exports functions too: `find`, `isValid` (a code and a reference date, `yyyy-mm-dd` or a
+  `Date`, today by default), `format`, `search` and `all` (`src/cfop.ts`, with `dates.ts` and
+  `fold.ts`); PHP class `Cfop` with `CfopInfo` (readonly, `toArray()`) and the enums
+  `CfopDirection` and `CfopScope`; Python `capibr.cfop` (`find`, `is_valid`, `format`, `search`,
+  `all`; `_cfop.py`, `_info.py`); Java `Cfop` (static methods, `Optional` for `find` and
+  `format`) with the `CfopInfo` record and the `CfopDirection` and `CfopScope` enums. The table
+  of every language (`table.ts`, `Table.php`, `_table.py`, `Table.java`) is generated from the
+  official spreadsheet by `scripts/data/cfop.py` at the repository root, which also writes
+  `count` and `codes` of `spec/cfop.json`; the generated tables are left out of mutation testing
+  (Stryker `mutate`, Infection `excludes`; PIT does not mutate static initializers) and pinned by
+  tests of counts and known rows.
 - `fake-data` exports functions, not an `AbstractValidatableDocument` class: `person`, `company`,
   `vehicle`, `paymentCard` and `withSeed` (`src/fake-data.ts`, `src/seed.ts`); PHP class
   `FakeData` with the same static methods (named arguments for the options), returning the
