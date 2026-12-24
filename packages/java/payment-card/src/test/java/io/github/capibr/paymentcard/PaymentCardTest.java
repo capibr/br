@@ -15,9 +15,9 @@ import io.github.capibr.core.ValidationResult;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
-class CartaoTest {
+class PaymentCardTest {
     private static ReasonCode reason(String value) {
-        return new Cartao(value).validate().reason();
+        return new PaymentCard(value).validate().reason();
     }
 
     private static DocumentMeta meta() {
@@ -28,7 +28,7 @@ class CartaoTest {
     void richResultOnSuccess() {
         assertEquals(
                 new ValidationResult(true, null, "4111111111111111", meta()),
-                new Cartao(" 4111-1111-1111-1111 ").validate());
+                new PaymentCard(" 4111-1111-1111-1111 ").validate());
         assertNull(reason(" 4111-1111-1111-1111 "));
     }
 
@@ -36,12 +36,12 @@ class CartaoTest {
     void allowListedValuesCarryNoMeta() {
         assertEquals(
                 new ValidationResult(true, null, "4111111111111112", null),
-                new Cartao("4111 1111 1111 1112").allowList("4111 1111 1111 1112").validate());
+                new PaymentCard("4111 1111 1111 1112").allowList("4111 1111 1111 1112").validate());
     }
 
     @Test
-    void listMethodsReturnTheCartaoForChaining() {
-        Cartao doc = new Cartao(" 4111-1111-1111-1111 ");
+    void listMethodsReturnThePaymentCardForChaining() {
+        PaymentCard doc = new PaymentCard(" 4111-1111-1111-1111 ");
         assertSame(
                 doc,
                 doc.denyList("1").denyList(List.of("2")).allowList("3").allowList(List.of("4")));
@@ -54,11 +54,11 @@ class CartaoTest {
 
     @Test
     void validateOrFail() {
-        assertDoesNotThrow(() -> new Cartao(" 4111-1111-1111-1111 ").validateOrFail());
+        assertDoesNotThrow(() -> new PaymentCard(" 4111-1111-1111-1111 ").validateOrFail());
         ValidationException e =
                 assertThrows(
                         ValidationException.class,
-                        () -> new Cartao("4111 1111 1111 1112").validateOrFail());
+                        () -> new PaymentCard("4111 1111 1111 1112").validateOrFail());
         assertEquals("payment-card", e.document());
         assertSame(ReasonCode.BAD_CHECK_DIGIT, e.reason());
         assertEquals("4111111111111112", e.normalized());
@@ -67,7 +67,7 @@ class CartaoTest {
 
     @Test
     void rawStripAndFormat() {
-        Cartao doc = new Cartao(" 4111-1111-1111-1111 ");
+        PaymentCard doc = new PaymentCard(" 4111-1111-1111-1111 ");
         assertEquals(" 4111-1111-1111-1111 ", doc.raw());
         assertEquals("4111111111111111", doc.strip());
         assertEquals("4111 1111 1111 1111", doc.format());
@@ -77,30 +77,31 @@ class CartaoTest {
     void aNullValueIsInvalidFormat() {
         assertEquals(
                 new ValidationResult(false, ReasonCode.INVALID_FORMAT, "", null),
-                Cartao.validate(null));
-        assertFalse(Cartao.isValid(null));
-        assertFalse(new Cartao(null).allowList("").isValid());
-        assertEquals("", Cartao.strip(null));
-        assertEquals("", Cartao.format(null));
-        assertEquals("", new Cartao(null).raw());
+                PaymentCard.validate(null));
+        assertFalse(PaymentCard.isValid(null));
+        assertFalse(new PaymentCard(null).allowList("").isValid());
+        assertEquals("", PaymentCard.strip(null));
+        assertEquals("", PaymentCard.format(null));
+        assertEquals("", new PaymentCard(null).raw());
     }
 
     @Test
     void staticHelpers() {
         assertEquals(
-                new Cartao(" 4111-1111-1111-1111 ").validate(),
-                Cartao.validate(" 4111-1111-1111-1111 "));
-        assertTrue(Cartao.isValid(" 4111-1111-1111-1111 "));
-        assertFalse(Cartao.isValid("4111 1111 1111 1112"));
-        assertSame(ReasonCode.BAD_CHECK_DIGIT, Cartao.validate("4111 1111 1111 1112").reason());
-        assertEquals("4111 1111 1111 1111", Cartao.format(" 4111-1111-1111-1111 "));
-        assertEquals("4111111111111111", Cartao.strip(" 4111-1111-1111-1111 "));
+                new PaymentCard(" 4111-1111-1111-1111 ").validate(),
+                PaymentCard.validate(" 4111-1111-1111-1111 "));
+        assertTrue(PaymentCard.isValid(" 4111-1111-1111-1111 "));
+        assertFalse(PaymentCard.isValid("4111 1111 1111 1112"));
+        assertSame(
+                ReasonCode.BAD_CHECK_DIGIT, PaymentCard.validate("4111 1111 1111 1112").reason());
+        assertEquals("4111 1111 1111 1111", PaymentCard.format(" 4111-1111-1111-1111 "));
+        assertEquals("4111111111111111", PaymentCard.strip(" 4111-1111-1111-1111 "));
     }
 
     /** {@code body} seguido do dígito que o faz passar em Luhn. */
     private static String luhn(String body) {
         for (int d = 0; d <= 9; d++) {
-            if (Cartao.isValid(body + d)) {
+            if (PaymentCard.isValid(body + d)) {
                 return body + d;
             }
         }
@@ -108,14 +109,14 @@ class CartaoTest {
     }
 
     private static String brand(String value) {
-        return new Cartao(value).validate().meta().brand();
+        return new PaymentCard(value).validate().meta().brand();
     }
 
     @Test
     void acceptsNumbersThatPassLuhn() {
         for (String value :
                 List.of("79927398713", "12345674", "4111111111111111110", "30569309025904")) {
-            assertTrue(new Cartao(value).isValid(), value);
+            assertTrue(new PaymentCard(value).isValid(), value);
         }
     }
 
@@ -267,27 +268,28 @@ class CartaoTest {
         assertNull(brand(luhn("140117800000000")));
         assertNull(brand(luhn("140000000000000")));
         assertEquals(
-                DocumentMeta.builder().build(), Cartao.validate(luhn("140000000000000")).meta());
+                DocumentMeta.builder().build(),
+                PaymentCard.validate(luhn("140000000000000")).meta());
     }
 
     @Test
     void formatGroupsTheDigitsAsPrinted() {
-        assertEquals("3782 822463 10005", new Cartao("378282246310005").format());
-        assertEquals("3056 930902 5904", new Cartao("30569309025904").format());
-        assertEquals("3600 000000 0008", new Cartao("36000000000008").format());
-        assertEquals("3800 000000 0006", new Cartao("38000000000006").format());
-        assertEquals("4111 1111 1111 1111", new Cartao("4111111111111111").format());
-        assertEquals("1234 5678 9012", new Cartao("123456789012").format());
-        assertEquals("4111 1111 1111 1111 110", new Cartao("4111111111111111110").format());
-        assertEquals("3500 0000 0000 00", new Cartao("35000000000000").format());
-        assertEquals("3400 000000 00000", new Cartao("340000000000000").format());
-        assertEquals("3400 0000 0000 0000", new Cartao("3400000000000000").format());
+        assertEquals("3782 822463 10005", new PaymentCard("378282246310005").format());
+        assertEquals("3056 930902 5904", new PaymentCard("30569309025904").format());
+        assertEquals("3600 000000 0008", new PaymentCard("36000000000008").format());
+        assertEquals("3800 000000 0006", new PaymentCard("38000000000006").format());
+        assertEquals("4111 1111 1111 1111", new PaymentCard("4111111111111111").format());
+        assertEquals("1234 5678 9012", new PaymentCard("123456789012").format());
+        assertEquals("4111 1111 1111 1111 110", new PaymentCard("4111111111111111110").format());
+        assertEquals("3500 0000 0000 00", new PaymentCard("35000000000000").format());
+        assertEquals("3400 000000 00000", new PaymentCard("340000000000000").format());
+        assertEquals("3400 0000 0000 0000", new PaymentCard("3400000000000000").format());
     }
 
     @Test
     void formatIsBestEffort() {
         for (String value : List.of("12345678901", "12345678901234567890", "", "79927398713")) {
-            assertEquals(value, new Cartao(value).format());
+            assertEquals(value, new PaymentCard(value).format());
         }
     }
 

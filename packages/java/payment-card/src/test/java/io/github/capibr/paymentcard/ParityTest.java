@@ -65,7 +65,7 @@ class ParityTest {
     }
 
     @Test
-    void isTheCartaoSpec() throws IOException {
+    void isThePaymentCardSpec() throws IOException {
         JsonObject spec = spec();
         assertEquals("payment-card", spec.get("document").getAsString());
         assertFalse(spec.getAsJsonArray("cases").isEmpty());
@@ -82,7 +82,7 @@ class ParityTest {
     @MethodSource("cases")
     void matchesTheSpec(int index, JsonObject c) {
         String input = c.get("input").getAsString();
-        ValidationResult result = Cartao.validate(input);
+        ValidationResult result = PaymentCard.validate(input);
 
         assertEquals(c.get("valid").getAsBoolean(), result.valid(), "valid");
         assertEquals(
@@ -91,10 +91,10 @@ class ParityTest {
                 "reason");
         if (c.has("normalized")) {
             assertEquals(c.get("normalized").getAsString(), result.normalized(), "normalized");
-            assertEquals(c.get("normalized").getAsString(), Cartao.strip(input), "strip");
+            assertEquals(c.get("normalized").getAsString(), PaymentCard.strip(input), "strip");
         }
         if (c.has("formatted")) {
-            assertEquals(c.get("formatted").getAsString(), Cartao.format(input), "formatted");
+            assertEquals(c.get("formatted").getAsString(), PaymentCard.format(input), "formatted");
         }
         if (!result.valid()) {
             assertNull(result.meta(), "meta");

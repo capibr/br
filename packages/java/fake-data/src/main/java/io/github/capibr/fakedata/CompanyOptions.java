@@ -3,10 +3,10 @@ package io.github.capibr.fakedata;
 import java.time.LocalDate;
 
 /**
- * Opções de {@link Gerador#empresa(EmpresaOptions)}: o objeto de opções de TypeScript, os
+ * Opções de {@link FakeData#company(CompanyOptions)}: o objeto de opções de TypeScript, os
  * argumentos nomeados de PHP e os argumentos nomeados de Python. Comece com {@link #defaults()} e
  * mude um campo com os métodos {@code with}, cada um devolvendo um novo record; os valores são
- * conferidos quando {@code Gerador.empresa()} roda.
+ * conferidos quando {@code FakeData.company()} roda.
  *
  * @param seed a semente: mesma semente, mesmos dados, em toda linguagem; qualquer inteiro dentro de
  *     ±(2^53 - 1), ou {@code null} para dados novos a cada chamada
@@ -19,17 +19,17 @@ import java.time.LocalDate;
  * @param alphanumeric se o CNPJ é alfanumérico (o formato que a Receita Federal emite a partir de
  *     2026)
  */
-public record EmpresaOptions(
+public record CompanyOptions(
         Long seed, boolean formatted, String referenceDate, String uf, boolean alphanumeric) {
-    private static final EmpresaOptions DEFAULTS =
-            new EmpresaOptions(null, false, null, null, false);
+    private static final CompanyOptions DEFAULTS =
+            new CompanyOptions(null, false, null, null, false);
 
     /**
      * Sem semente, sem máscara, hoje e o padrão de cada campo.
      *
      * @return as opções
      */
-    public static EmpresaOptions defaults() {
+    public static CompanyOptions defaults() {
         return DEFAULTS;
     }
 
@@ -39,8 +39,8 @@ public record EmpresaOptions(
      * @param seed a semente, ou {@code null} para dados novos a cada chamada
      * @return as novas opções
      */
-    public EmpresaOptions withSeed(Long seed) {
-        return new EmpresaOptions(seed, formatted, referenceDate, uf, alphanumeric);
+    public CompanyOptions withSeed(Long seed) {
+        return new CompanyOptions(seed, formatted, referenceDate, uf, alphanumeric);
     }
 
     /**
@@ -49,7 +49,7 @@ public record EmpresaOptions(
      * @param seed a semente
      * @return as novas opções
      */
-    public EmpresaOptions withSeed(long seed) {
+    public CompanyOptions withSeed(long seed) {
         return withSeed(Long.valueOf(seed));
     }
 
@@ -59,8 +59,8 @@ public record EmpresaOptions(
      * @param formatted se aplica a máscara aos documentos
      * @return as novas opções
      */
-    public EmpresaOptions withFormatted(boolean formatted) {
-        return new EmpresaOptions(seed, formatted, referenceDate, uf, alphanumeric);
+    public CompanyOptions withFormatted(boolean formatted) {
+        return new CompanyOptions(seed, formatted, referenceDate, uf, alphanumeric);
     }
 
     /**
@@ -69,8 +69,8 @@ public record EmpresaOptions(
      * @param referenceDate a data como {@code YYYY-MM-DD}, ou {@code null} para hoje (UTC)
      * @return as novas opções
      */
-    public EmpresaOptions withReferenceDate(String referenceDate) {
-        return new EmpresaOptions(seed, formatted, referenceDate, uf, alphanumeric);
+    public CompanyOptions withReferenceDate(String referenceDate) {
+        return new CompanyOptions(seed, formatted, referenceDate, uf, alphanumeric);
     }
 
     /**
@@ -79,7 +79,7 @@ public record EmpresaOptions(
      * @param referenceDate a data, do ano 1900 em diante
      * @return as novas opções
      */
-    public EmpresaOptions withReferenceDate(LocalDate referenceDate) {
+    public CompanyOptions withReferenceDate(LocalDate referenceDate) {
         return withReferenceDate(referenceDate.toString());
     }
 
@@ -89,8 +89,8 @@ public record EmpresaOptions(
      * @param uf o estado, ou {@code null} para sortear um
      * @return as novas opções
      */
-    public EmpresaOptions withUf(String uf) {
-        return new EmpresaOptions(seed, formatted, referenceDate, uf, alphanumeric);
+    public CompanyOptions withUf(String uf) {
+        return new CompanyOptions(seed, formatted, referenceDate, uf, alphanumeric);
     }
 
     /**
@@ -99,7 +99,7 @@ public record EmpresaOptions(
      * @param alphanumeric se o CNPJ é alfanumérico
      * @return as novas opções
      */
-    public EmpresaOptions withAlphanumeric(boolean alphanumeric) {
-        return new EmpresaOptions(seed, formatted, referenceDate, uf, alphanumeric);
+    public CompanyOptions withAlphanumeric(boolean alphanumeric) {
+        return new CompanyOptions(seed, formatted, referenceDate, uf, alphanumeric);
     }
 }

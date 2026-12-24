@@ -47,7 +47,7 @@ class ShortCodesTest {
         assertEquals(String.join(",", expected.keySet()), String.join(",", actual.keySet()));
         assertThrows(
                 UnsupportedOperationException.class,
-                () -> ShortCodes.SHORT_CODES.put("1", TelefoneType.EMERGENCY));
+                () -> ShortCodes.SHORT_CODES.put("1", PhoneType.EMERGENCY));
     }
 
     @Test

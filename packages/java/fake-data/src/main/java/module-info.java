@@ -1,6 +1,6 @@
 /**
  * Dados de teste fictícios e coerentes, montados sobre os pacotes de documentos: {@link
- * io.github.capibr.fakedata.Gerador}.
+ * io.github.capibr.fakedata.FakeData}.
  */
 module io.github.capibr.fakedata {
     requires transitive io.github.capibr.core;

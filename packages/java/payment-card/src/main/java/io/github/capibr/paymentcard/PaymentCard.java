@@ -20,7 +20,7 @@ import java.util.regex.Pattern;
  * heurística de melhor esforço pelo BIN, que pode ficar desatualizada quando os emissores mudam as
  * faixas; não a use para autorização.
  */
-public final class Cartao extends AbstractValidatableDocument {
+public final class PaymentCard extends AbstractValidatableDocument {
     /**
      * Detecção da bandeira pelo BIN, avaliada em ordem, cada padrão casado no início do número.
      *
@@ -73,7 +73,7 @@ public final class Cartao extends AbstractValidatableDocument {
      * @param value o número do cartão como digitado; {@code null} é informado como {@code
      *     invalid_format}
      */
-    public Cartao(String value) {
+    public PaymentCard(String value) {
         super(value);
     }
 
@@ -85,7 +85,7 @@ public final class Cartao extends AbstractValidatableDocument {
      * @return se é válido
      */
     public static boolean isValid(String value) {
-        return new Cartao(value).isValid();
+        return new PaymentCard(value).isValid();
     }
 
     /**
@@ -96,7 +96,7 @@ public final class Cartao extends AbstractValidatableDocument {
      * @return o resultado
      */
     public static ValidationResult validate(String value) {
-        return new Cartao(value).validate();
+        return new PaymentCard(value).validate();
     }
 
     /**
@@ -107,7 +107,7 @@ public final class Cartao extends AbstractValidatableDocument {
      * @return o valor formatado
      */
     public static String format(String value) {
-        return new Cartao(value).format();
+        return new PaymentCard(value).format();
     }
 
     /**
@@ -117,7 +117,7 @@ public final class Cartao extends AbstractValidatableDocument {
      * @return os dígitos
      */
     public static String strip(String value) {
-        return new Cartao(value).strip();
+        return new PaymentCard(value).strip();
     }
 
     /**
@@ -164,25 +164,25 @@ public final class Cartao extends AbstractValidatableDocument {
     }
 
     @Override
-    public Cartao denyList(Iterable<String> values) {
+    public PaymentCard denyList(Iterable<String> values) {
         super.denyList(values);
         return this;
     }
 
     @Override
-    public Cartao denyList(String... values) {
+    public PaymentCard denyList(String... values) {
         super.denyList(values);
         return this;
     }
 
     @Override
-    public Cartao allowList(Iterable<String> values) {
+    public PaymentCard allowList(Iterable<String> values) {
         super.allowList(values);
         return this;
     }
 
     @Override
-    public Cartao allowList(String... values) {
+    public PaymentCard allowList(String... values) {
         super.allowList(values);
         return this;
     }

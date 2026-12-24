@@ -11,11 +11,11 @@ import io.github.capibr.cpf.Cpf;
 import io.github.capibr.ddd.Ddd;
 import io.github.capibr.ddd.DddInfo;
 import io.github.capibr.ie.Ie;
-import io.github.capibr.licenseplate.Placa;
+import io.github.capibr.licenseplate.LicensePlate;
 import io.github.capibr.paymentcard.CardBrand;
-import io.github.capibr.paymentcard.Cartao;
-import io.github.capibr.phone.Telefone;
-import io.github.capibr.phone.TelefoneType;
+import io.github.capibr.paymentcard.PaymentCard;
+import io.github.capibr.phone.Phone;
+import io.github.capibr.phone.PhoneType;
 import io.github.capibr.pis.Pis;
 import io.github.capibr.pix.Pix;
 import io.github.capibr.pix.PixKeyType;
@@ -43,7 +43,7 @@ import java.util.regex.Pattern;
  * passa pelo {@code RandomSource} de {@code capibr-core}, alimentado pela sequência Mulberry32 da
  * semente. Para dados que não mudam com o tempo, informe também uma data de referência.
  */
-public final class Gerador {
+public final class FakeData {
     /** Uma data do calendário como {@code YYYY-MM-DD}, em dígitos ASCII. */
     private static final Pattern ISO_DATE = Pattern.compile("([0-9]{4})-([0-9]{2})-([0-9]{2})");
 
@@ -53,7 +53,7 @@ public final class Gerador {
     /** A maiúscula de cada letra de {@link #LOWER}. */
     private static final String UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
-    private Gerador() {}
+    private FakeData() {}
 
     /**
      * Executa {@code action} com todo sorteio dos geradores da Capibr tirado da sequência de {@code
@@ -77,8 +77,8 @@ public final class Gerador {
      *
      * @return a pessoa
      */
-    public static Pessoa pessoa() {
-        return pessoa(PessoaOptions.defaults());
+    public static Person person() {
+        return person(PersonOptions.defaults());
     }
 
     /**
@@ -93,7 +93,7 @@ public final class Gerador {
      *     brasileiro
      * @throws IllegalArgumentException quando outra opção está fora do intervalo
      */
-    public static Pessoa pessoa(PessoaOptions options) {
+    public static Person person(PersonOptions options) {
         int minAge = checkAge(options.minAge());
         int maxAge = checkAge(options.maxAge());
         if (minAge > maxAge) {
@@ -128,13 +128,13 @@ public final class Gerador {
                     String cpf = Cpf.generate(formatted);
                     String rg = Rg.generate();
                     String cnh = Cnh.generate();
-                    String tituloEleitor = tituloFor(uf);
+                    String tituloEleitor = voterIdFor(uf);
                     String pis = Pis.generate(formatted);
                     String cns = Cns.generate(formatted);
                     String cep = cepFor(uf, formatted);
                     String ddd = pick(dddsOf(uf));
-                    String phone = Telefone.generate(TelefoneType.LANDLINE, ddd, formatted);
-                    String mobile = Telefone.generate(TelefoneType.MOBILE, ddd, formatted);
+                    String phone = Phone.generate(PhoneType.LANDLINE, ddd, formatted);
+                    String mobile = Phone.generate(PhoneType.MOBILE, ddd, formatted);
                     String email =
                             fold(firstName)
                                     + "."
@@ -148,7 +148,7 @@ public final class Gerador {
                                     : new PixKey(
                                             options.pix(),
                                             pixKey(options.pix(), cpf, email, mobile));
-                    return new Pessoa(
+                    return new Person(
                             firstName + " " + Tables.SURNAMES.get(middle) + " " + lastName,
                             sex,
                             birth,
@@ -173,8 +173,8 @@ public final class Gerador {
      *
      * @return a empresa
      */
-    public static Empresa empresa() {
-        return empresa(EmpresaOptions.defaults());
+    public static Company company() {
+        return company(CompanyOptions.defaults());
     }
 
     /**
@@ -188,7 +188,7 @@ public final class Gerador {
      *     brasileiro
      * @throws IllegalArgumentException quando outra opção está fora do intervalo
      */
-    public static Empresa empresa(EmpresaOptions options) {
+    public static Company company(CompanyOptions options) {
         LocalDate reference = referenceDay(options.referenceDate());
         boolean formatted = options.formatted();
         return seeded(
@@ -207,9 +207,8 @@ public final class Gerador {
                     String ie = Ie.generate(uf);
                     LocalDate openingDate = reference.minusDays(RandomSource.randomInt(30, 14_600));
                     String cep = cepFor(uf, formatted);
-                    String phone =
-                            Telefone.generate(TelefoneType.LANDLINE, pick(dddsOf(uf)), formatted);
-                    return new Empresa(
+                    String phone = Phone.generate(PhoneType.LANDLINE, pick(dddsOf(uf)), formatted);
+                    return new Company(
                             legalName,
                             tradeName,
                             cnpj,
@@ -227,8 +226,8 @@ public final class Gerador {
      *
      * @return o veículo
      */
-    public static Veiculo veiculo() {
-        return veiculo(VeiculoOptions.defaults());
+    public static Vehicle vehicle() {
+        return vehicle(VehicleOptions.defaults());
     }
 
     /**
@@ -238,16 +237,16 @@ public final class Gerador {
      * @return o veículo
      * @throws IllegalArgumentException quando uma opção está fora do intervalo
      */
-    public static Veiculo veiculo(VeiculoOptions options) {
+    public static Vehicle vehicle(VehicleOptions options) {
         int year = referenceDay(options.referenceDate()).getYear();
         boolean formatted = options.formatted();
         return seeded(
                 options.seed(),
                 () ->
-                        new Veiculo(
+                        new Vehicle(
                                 options.oldPlate()
-                                        ? Placa.generateOld(formatted)
-                                        : Placa.generate(),
+                                        ? LicensePlate.generateOld(formatted)
+                                        : LicensePlate.generate(),
                                 Renavam.generate(),
                                 RandomSource.randomInt(year - 20, year + 1)));
     }
@@ -257,8 +256,8 @@ public final class Gerador {
      *
      * @return o cartão
      */
-    public static CartaoTeste cartao() {
-        return cartao(CartaoOptions.defaults());
+    public static TestPaymentCard paymentCard() {
+        return paymentCard(PaymentCardOptions.defaults());
     }
 
     /**
@@ -270,17 +269,17 @@ public final class Gerador {
      * @return o cartão
      * @throws IllegalArgumentException quando uma opção está fora do intervalo
      */
-    public static CartaoTeste cartao(CartaoOptions options) {
+    public static TestPaymentCard paymentCard(PaymentCardOptions options) {
         int year = referenceDay(options.referenceDate()).getYear();
         boolean formatted = options.formatted();
         CardBrand brand = options.brand() == null ? CardBrand.VISA : options.brand();
         return seeded(
                 options.seed(),
                 () -> {
-                    String number = Cartao.generate(brand, formatted);
+                    String number = PaymentCard.generate(brand, formatted);
                     String month = twoDigits(RandomSource.randomInt(1, 12));
                     String expiryYear = twoDigits((year + RandomSource.randomInt(1, 8)) % 100);
-                    return new CartaoTeste(number, brand, month + "/" + expiryYear);
+                    return new TestPaymentCard(number, brand, month + "/" + expiryYear);
                 });
     }
 
@@ -392,21 +391,21 @@ public final class Gerador {
      * Um título de eleitor emitido em {@code uf}: os títulos são sorteados até que um traga o
      * código do estado.
      */
-    private static String tituloFor(String uf) {
+    private static String voterIdFor(String uf) {
         String code = Tables.TITULO_UF_CODES.get(uf);
-        String titulo;
+        String voterId;
         do {
-            titulo = TituloEleitor.generate();
-        } while (!titulo.substring(8, 10).equals(code));
-        return titulo;
+            voterId = TituloEleitor.generate();
+        } while (!voterId.substring(8, 10).equals(code));
+        return voterId;
     }
 
     /** A chave PIX do tipo {@code type}, montada com os próprios dados da pessoa. */
-    private static String pixKey(PessoaPixType type, String cpf, String email, String mobile) {
+    private static String pixKey(PersonPixType type, String cpf, String email, String mobile) {
         return switch (type) {
             case CPF -> Cpf.strip(cpf);
             case EMAIL -> email;
-            case PHONE -> "+55" + Telefone.strip(mobile);
+            case PHONE -> "+55" + Phone.strip(mobile);
             case EVP -> Pix.generate(PixKeyType.EVP);
         };
     }

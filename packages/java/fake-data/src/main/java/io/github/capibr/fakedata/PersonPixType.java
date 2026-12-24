@@ -2,9 +2,9 @@ package io.github.capibr.fakedata;
 
 /**
  * Tipos de chave PIX que uma pessoa gerada pode receber (uma pessoa não tem CNPJ): o {@code
- * PessoaPixType} das outras linguagens.
+ * PersonPixType} das outras linguagens.
  */
-public enum PessoaPixType {
+public enum PersonPixType {
     /** O CPF da pessoa, sem máscara. */
     CPF("cpf"),
 
@@ -19,7 +19,7 @@ public enum PessoaPixType {
 
     private final String code;
 
-    PessoaPixType(String code) {
+    PersonPixType(String code) {
         this.code = code;
     }
 

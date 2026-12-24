@@ -38,10 +38,10 @@ class GenerateTest {
 
     @Test
     void generatesValidNumbersOfEveryKind() {
-        for (TelefoneType type : TelefoneType.values()) {
+        for (PhoneType type : PhoneType.values()) {
             for (int i = 0; i < 300; i++) {
-                String value = Telefone.generate(type);
-                assertEquals(type, Telefone.info(value).orElseThrow().type(), type + " " + value);
+                String value = Phone.generate(type);
+                assertEquals(type, Phone.info(value).orElseThrow().type(), type + " " + value);
             }
         }
     }
@@ -49,84 +49,82 @@ class GenerateTest {
     @Test
     void usesMobileByDefaultAndTheRangesInUse() {
         for (int i = 0; i < 300; i++) {
-            String mobile = Telefone.generate();
+            String mobile = Phone.generate();
             assertTrue(mobile.matches("[1-9]{2}9[0-9]{8}"), mobile);
-            String landline = Telefone.generate(TelefoneType.LANDLINE);
+            String landline = Phone.generate(PhoneType.LANDLINE);
             assertTrue(landline.matches("[1-9]{2}[2-5][0-9]{7}"), landline);
-            String satellite = Telefone.generate(TelefoneType.SATELLITE);
+            String satellite = Phone.generate(PhoneType.SATELLITE);
             assertTrue(satellite.matches("[1-9]{2}700[0-9]{6}"), satellite);
         }
     }
 
     @Test
     void keepsTheAreaCodeItIsGivenInAnyAcceptedForm() {
-        assertTrue(Telefone.generate(TelefoneType.MOBILE, "61", false).matches("619[0-9]{8}"));
-        assertTrue(Telefone.generate(TelefoneType.LANDLINE, 21, false).matches("21[2-5][0-9]{7}"));
-        assertTrue(Telefone.generate(TelefoneType.MOBILE, "(011)", false).matches("119[0-9]{8}"));
-        assertTrue(Telefone.generate(TelefoneType.SATELLITE, "31", false).matches("31700[0-9]{6}"));
+        assertTrue(Phone.generate(PhoneType.MOBILE, "61", false).matches("619[0-9]{8}"));
+        assertTrue(Phone.generate(PhoneType.LANDLINE, 21, false).matches("21[2-5][0-9]{7}"));
+        assertTrue(Phone.generate(PhoneType.MOBILE, "(011)", false).matches("119[0-9]{8}"));
+        assertTrue(Phone.generate(PhoneType.SATELLITE, "31", false).matches("31700[0-9]{6}"));
     }
 
     @Test
     void drawsTheAreaCodeAmongThe67InForceWhenNoneIsGiven() {
         int count = Ddd.all().size();
         List<List<Integer>> calls = draw((min, max) -> min);
-        assertEquals("11", Telefone.generate(TelefoneType.MOBILE).substring(0, 2));
+        assertEquals("11", Phone.generate(PhoneType.MOBILE).substring(0, 2));
         assertEquals(List.of(0, count - 1), calls.get(0));
         draw((min, max) -> max);
-        assertEquals("99", Telefone.generate(TelefoneType.MOBILE).substring(0, 2));
+        assertEquals("99", Phone.generate(PhoneType.MOBILE).substring(0, 2));
         calls = draw((min, max) -> 4);
-        assertEquals("4", Telefone.generate(TelefoneType.LANDLINE, "11", false).substring(2, 3));
+        assertEquals("4", Phone.generate(PhoneType.LANDLINE, "11", false).substring(2, 3));
         assertEquals(List.of(2, 5), calls.get(0));
         draw((min, max) -> max);
-        assertEquals("5", Telefone.generate(TelefoneType.LANDLINE, "11", false).substring(2, 3));
+        assertEquals("5", Phone.generate(PhoneType.LANDLINE, "11", false).substring(2, 3));
         draw((min, max) -> min);
-        assertEquals("2", Telefone.generate(TelefoneType.LANDLINE, "11", false).substring(2, 3));
+        assertEquals("2", Phone.generate(PhoneType.LANDLINE, "11", false).substring(2, 3));
     }
 
     @Test
     void drawsAmongTheCodesAndSeriesOfTheKindAskedFor() {
         List<List<Integer>> calls = draw((min, max) -> 1);
-        assertEquals("0303", Telefone.generate(TelefoneType.SHARED_COST).substring(0, 4));
+        assertEquals("0303", Phone.generate(PhoneType.SHARED_COST).substring(0, 4));
         assertEquals(List.of(0, 1), calls.get(0));
         draw((min, max) -> 0);
-        assertEquals("0300", Telefone.generate(TelefoneType.SHARED_COST).substring(0, 4));
+        assertEquals("0300", Phone.generate(PhoneType.SHARED_COST).substring(0, 4));
         List<String> emergency = new ArrayList<>();
         ShortCodes.SHORT_CODES.forEach((code, kind) -> {
-            if (kind == TelefoneType.EMERGENCY) {
+            if (kind == PhoneType.EMERGENCY) {
                 emergency.add(code);
             }
         });
         calls = draw((min, max) -> min);
-        assertEquals("100", Telefone.generate(TelefoneType.EMERGENCY));
+        assertEquals("100", Phone.generate(PhoneType.EMERGENCY));
         assertEquals(List.of(List.of(0, emergency.size() - 1)), calls);
         draw((min, max) -> max);
-        assertEquals("911", Telefone.generate(TelefoneType.EMERGENCY));
+        assertEquals("911", Phone.generate(PhoneType.EMERGENCY));
         calls = draw((min, max) -> min);
         assertEquals(
-                "08000000000".substring(0, 4),
-                Telefone.generate(TelefoneType.TOLL_FREE).substring(0, 4));
+                "08000000000".substring(0, 4), Phone.generate(PhoneType.TOLL_FREE).substring(0, 4));
         assertEquals(List.of(0, 0), calls.get(0));
         assertEquals(8, calls.size());
     }
 
     @Test
     void ignoresTheAreaCodeForNumbersWithoutOne() {
-        assertTrue(Telefone.generate(TelefoneType.TOLL_FREE, "20", false).matches("0800[0-9]{7}"));
-        assertTrue(Telefone.generate(TelefoneType.EMERGENCY, 20, false).matches("[0-9]{3}"));
+        assertTrue(Phone.generate(PhoneType.TOLL_FREE, "20", false).matches("0800[0-9]{7}"));
+        assertTrue(Phone.generate(PhoneType.EMERGENCY, 20, false).matches("[0-9]{3}"));
     }
 
     @Test
     void formatsWhenAsked() {
         assertTrue(
-                Telefone.generate(TelefoneType.MOBILE, "11", true)
+                Phone.generate(PhoneType.MOBILE, "11", true)
                         .matches("\\(11\\) 9[0-9]{4}-[0-9]{4}"));
         assertTrue(
-                Telefone.generate(TelefoneType.LANDLINE, "11", true)
+                Phone.generate(PhoneType.LANDLINE, "11", true)
                         .matches("\\(11\\) [2-5][0-9]{3}-[0-9]{4}"));
-        assertTrue(
-                Telefone.generate(TelefoneType.TOLL_FREE, true).matches("0800 [0-9]{3} [0-9]{4}"));
-        assertTrue(Telefone.generate(TelefoneType.MOBILE, false).matches("[0-9]{2}9[0-9]{8}"));
-        assertTrue(Telefone.generate(TelefoneType.MOBILE, "11", false).matches("119[0-9]{8}"));
+        assertTrue(Phone.generate(PhoneType.TOLL_FREE, true).matches("0800 [0-9]{3} [0-9]{4}"));
+        assertTrue(Phone.generate(PhoneType.MOBILE, false).matches("[0-9]{2}9[0-9]{8}"));
+        assertTrue(Phone.generate(PhoneType.MOBILE, "11", false).matches("119[0-9]{8}"));
     }
 
     @Test
@@ -134,7 +132,7 @@ class GenerateTest {
         ValidationException e =
                 assertThrows(
                         ValidationException.class,
-                        () -> Telefone.generate(TelefoneType.MOBILE, "20", false));
+                        () -> Phone.generate(PhoneType.MOBILE, "20", false));
         assertEquals("phone", e.document());
         assertEquals(ReasonCode.UNKNOWN_UF, e.reason());
         assertEquals("20", e.normalized());
@@ -142,7 +140,7 @@ class GenerateTest {
                 "52",
                 assertThrows(
                                 ValidationException.class,
-                                () -> Telefone.generate(TelefoneType.LANDLINE, 52, false))
+                                () -> Phone.generate(PhoneType.LANDLINE, 52, false))
                         .normalized());
     }
 
@@ -150,7 +148,7 @@ class GenerateTest {
     void throwsForANullType() {
         assertEquals(
                 "telefone: unknown type null",
-                assertThrows(IllegalArgumentException.class, () -> Telefone.generate(null))
+                assertThrows(IllegalArgumentException.class, () -> Phone.generate(null))
                         .getMessage());
     }
 }

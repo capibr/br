@@ -13,7 +13,7 @@ import java.util.Map;
  * @param brand a bandeira como o seu BIN é detectado
  * @param expiry {@code MM/YY}, de um a oito anos depois da data de referência
  */
-public record CartaoTeste(String number, CardBrand brand, String expiry) {
+public record TestPaymentCard(String number, CardBrand brand, String expiry) {
 
     /**
      * Todos os componentes, sob a chave que o objeto de TypeScript e o {@code spec/} usam, com a

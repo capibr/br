@@ -25,12 +25,12 @@ import java.util.regex.Pattern;
  * de seleção de prestadora ({@code 0 21 11 ...}), espaços em branco ASCII, pontos, hifens e
  * parênteses.
  */
-public final class Telefone extends AbstractValidatableDocument {
+public final class Phone extends AbstractValidatableDocument {
     /**
      * Séries dos códigos não geográficos (Código Não Geográfico, 10 dígitos discados depois do
      * prefixo nacional 0), Resolução Anatel 749/2022, art. 18.
      */
-    private static final Map<String, TelefoneType> NON_GEOGRAPHIC = nonGeographic();
+    private static final Map<String, PhoneType> NON_GEOGRAPHIC = nonGeographic();
 
     /** O que o strip() descarta: espaços em branco ASCII, pontos, hifens e parênteses. */
     private static final Pattern SEPARATORS = Pattern.compile("[\\t\\n\\x0B\\f\\r ().-]");
@@ -67,7 +67,7 @@ public final class Telefone extends AbstractValidatableDocument {
      *
      * @param value o número como digitado; {@code null} é informado como {@code invalid_format}
      */
-    public Telefone(String value) {
+    public Phone(String value) {
         super(value);
     }
 
@@ -78,7 +78,7 @@ public final class Telefone extends AbstractValidatableDocument {
      * @return se é válido
      */
     public static boolean isValid(String value) {
-        return new Telefone(value).isValid();
+        return new Phone(value).isValid();
     }
 
     /**
@@ -89,7 +89,7 @@ public final class Telefone extends AbstractValidatableDocument {
      * @return o resultado
      */
     public static ValidationResult validate(String value) {
-        return new Telefone(value).validate();
+        return new Phone(value).validate();
     }
 
     /**
@@ -98,8 +98,8 @@ public final class Telefone extends AbstractValidatableDocument {
      * @param value o número como digitado
      * @return as informações, ou vazio quando o número não é válido
      */
-    public static Optional<TelefoneInfo> info(String value) {
-        return new Telefone(value).info();
+    public static Optional<PhoneInfo> info(String value) {
+        return new Phone(value).info();
     }
 
     /**
@@ -111,7 +111,7 @@ public final class Telefone extends AbstractValidatableDocument {
      * @return o valor formatado
      */
     public static String format(String value) {
-        return new Telefone(value).format();
+        return new Phone(value).format();
     }
 
     /**
@@ -122,7 +122,7 @@ public final class Telefone extends AbstractValidatableDocument {
      * @return a forma E.164
      */
     public static String formatE164(String value) {
-        return new Telefone(value).formatE164();
+        return new Phone(value).formatE164();
     }
 
     /**
@@ -133,7 +133,7 @@ public final class Telefone extends AbstractValidatableDocument {
      * @return o valor limpo
      */
     public static String strip(String value) {
-        return new Telefone(value).strip();
+        return new Phone(value).strip();
     }
 
     /**
@@ -142,7 +142,7 @@ public final class Telefone extends AbstractValidatableDocument {
      * @return um número que passa em {@link #validate(String)}
      */
     public static String generate() {
-        return generate(TelefoneType.MOBILE, (String) null, false);
+        return generate(PhoneType.MOBILE, (String) null, false);
     }
 
     /**
@@ -153,7 +153,7 @@ public final class Telefone extends AbstractValidatableDocument {
      * @return um número que passa em {@link #validate(String)} como esse tipo
      * @throws IllegalArgumentException quando {@code type} é {@code null}
      */
-    public static String generate(TelefoneType type) {
+    public static String generate(PhoneType type) {
         return generate(type, (String) null, false);
     }
 
@@ -166,7 +166,7 @@ public final class Telefone extends AbstractValidatableDocument {
      * @return um número que passa em {@link #validate(String)} como esse tipo
      * @throws IllegalArgumentException quando {@code type} é {@code null}
      */
-    public static String generate(TelefoneType type, boolean formatted) {
+    public static String generate(PhoneType type, boolean formatted) {
         return generate(type, (String) null, formatted);
     }
 
@@ -181,7 +181,7 @@ public final class Telefone extends AbstractValidatableDocument {
      * @throws ValidationException com o motivo {@code unknown_uf} quando {@code ddd} não é um
      *     Código Nacional em vigor (nos tipos com código de área)
      */
-    public static String generate(TelefoneType type, int ddd, boolean formatted) {
+    public static String generate(PhoneType type, int ddd, boolean formatted) {
         return generate(type, Integer.toString(ddd), formatted);
     }
 
@@ -199,7 +199,7 @@ public final class Telefone extends AbstractValidatableDocument {
      * @throws ValidationException com o motivo {@code unknown_uf} quando {@code ddd} não é um
      *     Código Nacional em vigor (nos tipos com código de área)
      */
-    public static String generate(TelefoneType type, String ddd, boolean formatted) {
+    public static String generate(PhoneType type, String ddd, boolean formatted) {
         String value = draw(type, ddd);
         return formatted ? format(value) : value;
     }
@@ -210,15 +210,15 @@ public final class Telefone extends AbstractValidatableDocument {
      *
      * @return as informações, ou vazio
      */
-    public Optional<TelefoneInfo> info() {
+    public Optional<PhoneInfo> info() {
         ValidationResult result = validate();
         DocumentMeta meta = result.meta();
         if (meta == null) {
             return Optional.empty();
         }
-        TelefoneType type = typeOf(result.normalized());
+        PhoneType type = typeOf(result.normalized());
         return Optional.of(
-                new TelefoneInfo(
+                new PhoneInfo(
                         type,
                         hasAreaCode(type) ? result.normalized().substring(0, 2) : null,
                         meta.uf()));
@@ -236,25 +236,25 @@ public final class Telefone extends AbstractValidatableDocument {
     }
 
     @Override
-    public Telefone denyList(Iterable<String> values) {
+    public Phone denyList(Iterable<String> values) {
         super.denyList(values);
         return this;
     }
 
     @Override
-    public Telefone denyList(String... values) {
+    public Phone denyList(String... values) {
         super.denyList(values);
         return this;
     }
 
     @Override
-    public Telefone allowList(Iterable<String> values) {
+    public Phone allowList(Iterable<String> values) {
         super.allowList(values);
         return this;
     }
 
     @Override
-    public Telefone allowList(String... values) {
+    public Phone allowList(String... values) {
         super.allowList(values);
         return this;
     }
@@ -333,7 +333,7 @@ public final class Telefone extends AbstractValidatableDocument {
     /** Tipo de um número válido e o estado do seu código de área, quando ele tem um. */
     @Override
     protected DocumentMeta extractMeta(String normalized) {
-        TelefoneType type = typeOf(normalized);
+        PhoneType type = typeOf(normalized);
         // Um número válido com código de área tem um código em vigor, então info() está presente
         // aqui.
         String uf =
@@ -360,7 +360,7 @@ public final class Telefone extends AbstractValidatableDocument {
         return nonGeographic.matches() ? nonGeographic.replaceFirst("$1 $2 $3") : stripped;
     }
 
-    private static String draw(TelefoneType type, String ddd) {
+    private static String draw(PhoneType type, String ddd) {
         if (type == null) {
             throw new IllegalArgumentException("telefone: unknown type null");
         }
@@ -375,10 +375,10 @@ public final class Telefone extends AbstractValidatableDocument {
                     + RandomSource.randomDigits(7);
         }
         String area = areaCode(ddd);
-        if (type == TelefoneType.MOBILE) {
+        if (type == PhoneType.MOBILE) {
             return area + "9" + RandomSource.randomDigits(8);
         }
-        return type == TelefoneType.LANDLINE
+        return type == PhoneType.LANDLINE
                 ? area + RandomSource.randomInt(2, 5) + RandomSource.randomDigits(7)
                 : area + "700" + RandomSource.randomDigits(6);
     }
@@ -395,7 +395,7 @@ public final class Telefone extends AbstractValidatableDocument {
     }
 
     /** As chaves de {@code map} cujo valor é {@code type}, em ordem. */
-    private static List<String> keysOf(Map<String, TelefoneType> map, TelefoneType type) {
+    private static List<String> keysOf(Map<String, PhoneType> map, PhoneType type) {
         List<String> keys = new ArrayList<>();
         map.forEach((key, value) -> {
             if (value == type) {
@@ -411,10 +411,10 @@ public final class Telefone extends AbstractValidatableDocument {
                 && NON_GEOGRAPHIC.containsKey(value.substring(1, 4));
     }
 
-    private static boolean hasAreaCode(TelefoneType type) {
-        return type == TelefoneType.LANDLINE
-                || type == TelefoneType.MOBILE
-                || type == TelefoneType.SATELLITE;
+    private static boolean hasAreaCode(PhoneType type) {
+        return type == PhoneType.LANDLINE
+                || type == PhoneType.MOBILE
+                || type == PhoneType.SATELLITE;
     }
 
     /**
@@ -422,8 +422,8 @@ public final class Telefone extends AbstractValidatableDocument {
      * geográfica nas posições 2 a 4: o seu código de usuário começa com 2 a 9, e toda série tem um
      * 0 no meio.
      */
-    private static TelefoneType typeOf(String n) {
-        TelefoneType shortCode = ShortCodes.SHORT_CODES.get(n);
+    private static PhoneType typeOf(String n) {
+        PhoneType shortCode = ShortCodes.SHORT_CODES.get(n);
         if (shortCode != null) {
             return shortCode;
         }
@@ -431,18 +431,18 @@ public final class Telefone extends AbstractValidatableDocument {
             return NON_GEOGRAPHIC.get(n.substring(1, 4));
         }
         if (n.length() == 10) {
-            return TelefoneType.LANDLINE;
+            return PhoneType.LANDLINE;
         }
-        return n.startsWith("700", 2) ? TelefoneType.SATELLITE : TelefoneType.MOBILE;
+        return n.startsWith("700", 2) ? PhoneType.SATELLITE : PhoneType.MOBILE;
     }
 
-    private static Map<String, TelefoneType> nonGeographic() {
-        Map<String, TelefoneType> series = new LinkedHashMap<>();
-        series.put("300", TelefoneType.SHARED_COST);
-        series.put("303", TelefoneType.SHARED_COST);
-        series.put("500", TelefoneType.DONATION);
-        series.put("800", TelefoneType.TOLL_FREE);
-        series.put("900", TelefoneType.PREMIUM_RATE);
+    private static Map<String, PhoneType> nonGeographic() {
+        Map<String, PhoneType> series = new LinkedHashMap<>();
+        series.put("300", PhoneType.SHARED_COST);
+        series.put("303", PhoneType.SHARED_COST);
+        series.put("500", PhoneType.DONATION);
+        series.put("800", PhoneType.TOLL_FREE);
+        series.put("900", PhoneType.PREMIUM_RATE);
         return series;
     }
 }

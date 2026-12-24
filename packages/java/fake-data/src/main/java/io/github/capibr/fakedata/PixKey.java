@@ -11,7 +11,7 @@ import java.util.Map;
  * @param key a chave como o PIX a recebe, sem máscara (uma chave de telefone é {@code +55} seguido
  *     do número)
  */
-public record PixKey(PessoaPixType type, String key) {
+public record PixKey(PersonPixType type, String key) {
 
     /**
      * Os componentes como dados simples, no formato do objeto de TypeScript: {@code type} (o seu

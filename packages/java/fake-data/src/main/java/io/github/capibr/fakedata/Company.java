@@ -19,7 +19,7 @@ import java.util.Map;
  * @param phone um telefone fixo com um código de área de {@code uf}
  * @param email num subdomínio de {@code example.com}, reservado para testes
  */
-public record Empresa(
+public record Company(
         String legalName,
         String tradeName,
         String cnpj,

@@ -3,10 +3,10 @@ package io.github.capibr.fakedata;
 import java.time.LocalDate;
 
 /**
- * Opções de {@link Gerador#pessoa(PessoaOptions)}: o objeto de opções de TypeScript, os argumentos
+ * Opções de {@link FakeData#person(PersonOptions)}: o objeto de opções de TypeScript, os argumentos
  * nomeados de PHP e os argumentos nomeados de Python. Comece com {@link #defaults()} e mude um
  * campo com os métodos {@code with}, cada um devolvendo um novo record; os valores são conferidos
- * quando {@code Gerador.pessoa()} roda.
+ * quando {@code FakeData.person()} roda.
  *
  * @param seed a semente: mesma semente, mesmos dados, em toda linguagem; qualquer inteiro dentro de
  *     ±(2^53 - 1), ou {@code null} para dados novos a cada chamada
@@ -22,7 +22,7 @@ import java.time.LocalDate;
  * @param pix o tipo de chave PIX a acrescentar, montada com os próprios dados da pessoa, ou {@code
  *     null} para nenhuma
  */
-public record PessoaOptions(
+public record PersonOptions(
         Long seed,
         boolean formatted,
         String referenceDate,
@@ -30,16 +30,16 @@ public record PessoaOptions(
         Sex sex,
         int minAge,
         int maxAge,
-        PessoaPixType pix) {
-    private static final PessoaOptions DEFAULTS =
-            new PessoaOptions(null, false, null, null, null, 18, 80, null);
+        PersonPixType pix) {
+    private static final PersonOptions DEFAULTS =
+            new PersonOptions(null, false, null, null, null, 18, 80, null);
 
     /**
      * Sem semente, sem máscara, hoje e o padrão de cada campo.
      *
      * @return as opções
      */
-    public static PessoaOptions defaults() {
+    public static PersonOptions defaults() {
         return DEFAULTS;
     }
 
@@ -49,8 +49,8 @@ public record PessoaOptions(
      * @param seed a semente, ou {@code null} para dados novos a cada chamada
      * @return as novas opções
      */
-    public PessoaOptions withSeed(Long seed) {
-        return new PessoaOptions(seed, formatted, referenceDate, uf, sex, minAge, maxAge, pix);
+    public PersonOptions withSeed(Long seed) {
+        return new PersonOptions(seed, formatted, referenceDate, uf, sex, minAge, maxAge, pix);
     }
 
     /**
@@ -59,7 +59,7 @@ public record PessoaOptions(
      * @param seed a semente
      * @return as novas opções
      */
-    public PessoaOptions withSeed(long seed) {
+    public PersonOptions withSeed(long seed) {
         return withSeed(Long.valueOf(seed));
     }
 
@@ -69,8 +69,8 @@ public record PessoaOptions(
      * @param formatted se aplica a máscara aos documentos
      * @return as novas opções
      */
-    public PessoaOptions withFormatted(boolean formatted) {
-        return new PessoaOptions(seed, formatted, referenceDate, uf, sex, minAge, maxAge, pix);
+    public PersonOptions withFormatted(boolean formatted) {
+        return new PersonOptions(seed, formatted, referenceDate, uf, sex, minAge, maxAge, pix);
     }
 
     /**
@@ -79,8 +79,8 @@ public record PessoaOptions(
      * @param referenceDate a data como {@code YYYY-MM-DD}, ou {@code null} para hoje (UTC)
      * @return as novas opções
      */
-    public PessoaOptions withReferenceDate(String referenceDate) {
-        return new PessoaOptions(seed, formatted, referenceDate, uf, sex, minAge, maxAge, pix);
+    public PersonOptions withReferenceDate(String referenceDate) {
+        return new PersonOptions(seed, formatted, referenceDate, uf, sex, minAge, maxAge, pix);
     }
 
     /**
@@ -89,7 +89,7 @@ public record PessoaOptions(
      * @param referenceDate a data, do ano 1900 em diante
      * @return as novas opções
      */
-    public PessoaOptions withReferenceDate(LocalDate referenceDate) {
+    public PersonOptions withReferenceDate(LocalDate referenceDate) {
         return withReferenceDate(referenceDate.toString());
     }
 
@@ -99,8 +99,8 @@ public record PessoaOptions(
      * @param uf o estado, ou {@code null} para sortear um
      * @return as novas opções
      */
-    public PessoaOptions withUf(String uf) {
-        return new PessoaOptions(seed, formatted, referenceDate, uf, sex, minAge, maxAge, pix);
+    public PersonOptions withUf(String uf) {
+        return new PersonOptions(seed, formatted, referenceDate, uf, sex, minAge, maxAge, pix);
     }
 
     /**
@@ -109,8 +109,8 @@ public record PessoaOptions(
      * @param sex o sexo, ou {@code null} para sortear um
      * @return as novas opções
      */
-    public PessoaOptions withSex(Sex sex) {
-        return new PessoaOptions(seed, formatted, referenceDate, uf, sex, minAge, maxAge, pix);
+    public PersonOptions withSex(Sex sex) {
+        return new PersonOptions(seed, formatted, referenceDate, uf, sex, minAge, maxAge, pix);
     }
 
     /**
@@ -119,8 +119,8 @@ public record PessoaOptions(
      * @param minAge a menor idade
      * @return as novas opções
      */
-    public PessoaOptions withMinAge(int minAge) {
-        return new PessoaOptions(seed, formatted, referenceDate, uf, sex, minAge, maxAge, pix);
+    public PersonOptions withMinAge(int minAge) {
+        return new PersonOptions(seed, formatted, referenceDate, uf, sex, minAge, maxAge, pix);
     }
 
     /**
@@ -129,8 +129,8 @@ public record PessoaOptions(
      * @param maxAge a maior idade
      * @return as novas opções
      */
-    public PessoaOptions withMaxAge(int maxAge) {
-        return new PessoaOptions(seed, formatted, referenceDate, uf, sex, minAge, maxAge, pix);
+    public PersonOptions withMaxAge(int maxAge) {
+        return new PersonOptions(seed, formatted, referenceDate, uf, sex, minAge, maxAge, pix);
     }
 
     /**
@@ -139,7 +139,7 @@ public record PessoaOptions(
      * @param pix o tipo de chave, ou {@code null} para nenhuma
      * @return as novas opções
      */
-    public PessoaOptions withPix(PessoaPixType pix) {
-        return new PessoaOptions(seed, formatted, referenceDate, uf, sex, minAge, maxAge, pix);
+    public PersonOptions withPix(PersonPixType pix) {
+        return new PersonOptions(seed, formatted, referenceDate, uf, sex, minAge, maxAge, pix);
     }
 }

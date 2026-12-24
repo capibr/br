@@ -2,9 +2,9 @@
  * Escreve as tabelas de dados dos pacotes de Java a partir dos arquivos JSON de que os pacotes de
  * TypeScript, PHP e Python geram as suas, para que toda linguagem tenha uma só fonte da verdade:
  *
- *   packages/js/holidays/scripts/rules.json -> feriados/.../Rules.java
+ *   packages/js/holidays/scripts/rules.json -> holidays/.../Rules.java
  *   packages/js/ddd/scripts/national-codes.json -> ddd/.../Codes.java
- *   packages/js/phone/scripts/public-utility-codes.json -> telefone/.../ShortCodes.java
+ *   packages/js/phone/scripts/public-utility-codes.json -> phone/.../ShortCodes.java
  *
  * Rode em packages/java com `java scripts/GenerateTables.java` (JDK 17+, sem dependências), depois
  * `mvn spotless:apply` e revise o diff. Os testes de cada pacote comparam a tabela gerada com o seu
@@ -28,13 +28,13 @@ public final class GenerateTables {
     public static void main(String[] args) throws IOException {
         Path java = Path.of("").toAbsolutePath();
         Path js = java.resolveSibling("js");
-        feriados(js.resolve("holidays/scripts/rules.json"), java.resolve("holidays/src/main/java/io/github/capibr/holidays/Rules.java"));
+        holidays(js.resolve("holidays/scripts/rules.json"), java.resolve("holidays/src/main/java/io/github/capibr/holidays/Rules.java"));
         ddd(js.resolve("ddd/scripts/national-codes.json"), java.resolve("ddd/src/main/java/io/github/capibr/ddd/Codes.java"));
-        telefone(js.resolve("phone/scripts/public-utility-codes.json"), java.resolve("phone/src/main/java/io/github/capibr/phone/ShortCodes.java"));
+        phone(js.resolve("phone/scripts/public-utility-codes.json"), java.resolve("phone/src/main/java/io/github/capibr/phone/ShortCodes.java"));
     }
 
     @SuppressWarnings("unchecked")
-    private static void feriados(Path source, Path target) throws IOException {
+    private static void holidays(Path source, Path target) throws IOException {
         Map<String, Object> data = (Map<String, Object>) read(source);
         List<Object> rules = (List<Object>) data.get("rules");
         Set<String> urls = new LinkedHashSet<>();
@@ -116,13 +116,13 @@ public final class GenerateTables {
     }
 
     @SuppressWarnings("unchecked")
-    private static void telefone(Path source, Path target) throws IOException {
+    private static void phone(Path source, Path target) throws IOException {
         Map<String, Object> data = (Map<String, Object>) read(source);
         StringBuilder rows = new StringBuilder();
         for (Object item : (List<Object>) data.get("codes")) {
             Map<String, Object> code = (Map<String, Object>) item;
             rows.append("        codes.put(")
-                    .append(quote(code.get("code"))).append(", TelefoneType.")
+                    .append(quote(code.get("code"))).append(", PhoneType.")
                     .append(((String) code.get("type")).toUpperCase(java.util.Locale.ROOT)).append(");\n");
         }
         write(target, """
@@ -139,12 +139,12 @@ public final class GenerateTables {
 
                 /** Todos os códigos curtos designados e o tipo de cada um, em ordem crescente (interno). */
                 final class ShortCodes {
-                    static final Map<String, TelefoneType> SHORT_CODES = codes();
+                    static final Map<String, PhoneType> SHORT_CODES = codes();
 
                     private ShortCodes() {}
 
-                    private static Map<String, TelefoneType> codes() {
-                        Map<String, TelefoneType> codes = new LinkedHashMap<>();
+                    private static Map<String, PhoneType> codes() {
+                        Map<String, PhoneType> codes = new LinkedHashMap<>();
                 %s        return Collections.unmodifiableMap(codes);
                     }
                 }

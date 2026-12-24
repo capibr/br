@@ -22,7 +22,7 @@ import java.util.regex.Pattern;
  * <p>{@code meta().pattern()} diz qual delas uma placa válida usa: {@code "mercosul"} ou {@code
  * "old"}.
  */
-public final class Placa extends AbstractValidatableDocument {
+public final class LicensePlate extends AbstractValidatableDocument {
     /** Letras de que uma placa é sorteada, na ordem em que o gerador as sorteia. */
     static final String LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
@@ -37,7 +37,7 @@ public final class Placa extends AbstractValidatableDocument {
      *
      * @param value a placa como digitada; {@code null} é informado como {@code invalid_format}
      */
-    public Placa(String value) {
+    public LicensePlate(String value) {
         super(value);
     }
 
@@ -48,7 +48,7 @@ public final class Placa extends AbstractValidatableDocument {
      * @return se é válida
      */
     public static boolean isValid(String value) {
-        return new Placa(value).isValid();
+        return new LicensePlate(value).isValid();
     }
 
     /**
@@ -58,7 +58,7 @@ public final class Placa extends AbstractValidatableDocument {
      * @return o resultado
      */
     public static ValidationResult validate(String value) {
-        return new Placa(value).validate();
+        return new LicensePlate(value).validate();
     }
 
     /**
@@ -68,7 +68,7 @@ public final class Placa extends AbstractValidatableDocument {
      * @return o valor formatado
      */
     public static String format(String value) {
-        return new Placa(value).format();
+        return new LicensePlate(value).format();
     }
 
     /**
@@ -78,7 +78,7 @@ public final class Placa extends AbstractValidatableDocument {
      * @return o valor limpo
      */
     public static String strip(String value) {
-        return new Placa(value).strip();
+        return new LicensePlate(value).strip();
     }
 
     /**
@@ -115,25 +115,25 @@ public final class Placa extends AbstractValidatableDocument {
     }
 
     @Override
-    public Placa denyList(Iterable<String> values) {
+    public LicensePlate denyList(Iterable<String> values) {
         super.denyList(values);
         return this;
     }
 
     @Override
-    public Placa denyList(String... values) {
+    public LicensePlate denyList(String... values) {
         super.denyList(values);
         return this;
     }
 
     @Override
-    public Placa allowList(Iterable<String> values) {
+    public LicensePlate allowList(Iterable<String> values) {
         super.allowList(values);
         return this;
     }
 
     @Override
-    public Placa allowList(String... values) {
+    public LicensePlate allowList(String... values) {
         super.allowList(values);
         return this;
     }

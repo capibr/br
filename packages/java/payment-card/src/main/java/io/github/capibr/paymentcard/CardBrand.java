@@ -1,9 +1,9 @@
 package io.github.capibr.paymentcard;
 
 /**
- * Bandeiras de cartão que {@link Cartao#generate(CardBrand, boolean)} sabe gerar. É o tipo {@code
- * CardBrand} das outras linguagens; {@link #code()} dá a sua string ({@code "visa"} e assim por
- * diante), a mesma que {@code meta().brand()} traz.
+ * Bandeiras de cartão que {@link PaymentCard#generate(CardBrand, boolean)} sabe gerar. É o tipo
+ * {@code CardBrand} das outras linguagens; {@link #code()} dá a sua string ({@code "visa"} e assim
+ * por diante), a mesma que {@code meta().brand()} traz.
  */
 public enum CardBrand {
     /** Visa. */

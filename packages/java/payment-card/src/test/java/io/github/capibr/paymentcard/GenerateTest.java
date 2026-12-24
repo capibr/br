@@ -45,10 +45,10 @@ class GenerateTest {
     void generatesValidNumbersDetectedAsTheBrand() {
         for (CardBrand brand : CardBrand.values()) {
             for (int i = 0; i < 200; i++) {
-                String value = Cartao.generate(brand);
+                String value = PaymentCard.generate(brand);
                 assertTrue(
                         value.matches("[0-9]{" + (brand == CardBrand.AMEX ? 15 : 16) + "}"), value);
-                assertEquals(brand.code(), Cartao.validate(value).meta().brand(), value);
+                assertEquals(brand.code(), PaymentCard.validate(value).meta().brand(), value);
             }
         }
     }
@@ -56,64 +56,65 @@ class GenerateTest {
     @Test
     void visaIsTheDefault() {
         List<List<Integer>> calls = draw(concat(new int[] {0}, repeat(1, 13)));
-        assertEquals("4711111111111115", Cartao.generate());
+        assertEquals("4711111111111115", PaymentCard.generate());
         List<List<Integer>> expected = new ArrayList<>(List.of(List.of(0, 2)));
         expected.addAll(digits(13));
         assertEquals(expected, calls);
         draw(concat(new int[] {2}, repeat(9, 13)));
-        assertEquals("4999999999999996", Cartao.generate(CardBrand.VISA));
+        assertEquals("4999999999999996", PaymentCard.generate(CardBrand.VISA));
     }
 
     @Test
     void drawsThePrefixThenTheBodyAndAppendsTheLuhnDigit() {
         List<List<Integer>> calls = draw(concat(new int[] {1}, repeat(0, 9)));
-        assertEquals("5041750000000000", Cartao.generate(CardBrand.ELO));
+        assertEquals("5041750000000000", PaymentCard.generate(CardBrand.ELO));
         List<List<Integer>> expected = new ArrayList<>(List.of(List.of(0, 2)));
         expected.addAll(digits(9));
         assertEquals(expected, calls);
         draw(concat(new int[] {1}, repeat(0, 12)));
-        assertEquals("370000000000002", Cartao.generate(CardBrand.AMEX));
+        assertEquals("370000000000002", PaymentCard.generate(CardBrand.AMEX));
         calls = draw(concat(new int[] {1}, repeat(0, 9)));
-        assertEquals("6370950000000005", Cartao.generate(CardBrand.HIPERCARD));
+        assertEquals("6370950000000005", PaymentCard.generate(CardBrand.HIPERCARD));
         assertEquals(List.of(0, 1), calls.get(0));
     }
 
     @Test
     void reachesTheLastPrefix() {
         List<List<Integer>> calls = draw(concat(new int[] {3}, repeat(0, 13)));
-        assertTrue(Cartao.generate(CardBrand.MASTERCARD).startsWith("54"));
+        assertTrue(PaymentCard.generate(CardBrand.MASTERCARD).startsWith("54"));
         assertEquals(List.of(0, 3), calls.get(0));
     }
 
     @Test
     void honorsTheFormattedFlag() {
         draw(concat(new int[] {0}, repeat(1, 13)));
-        assertEquals("4711 1111 1111 1115", Cartao.generate(CardBrand.VISA, true));
+        assertEquals("4711 1111 1111 1115", PaymentCard.generate(CardBrand.VISA, true));
         draw(concat(new int[] {1}, repeat(0, 12)));
-        assertEquals("3700 000000 00002", Cartao.generate(CardBrand.AMEX, true));
+        assertEquals("3700 000000 00002", PaymentCard.generate(CardBrand.AMEX, true));
         draw(concat(new int[] {1}, repeat(0, 12)));
-        assertEquals("370000000000002", Cartao.generate(CardBrand.AMEX, false));
+        assertEquals("370000000000002", PaymentCard.generate(CardBrand.AMEX, false));
         RandomSource.useSource(null);
         for (int i = 0; i < 50; i++) {
-            assertTrue(Cartao.isValid(Cartao.generate(CardBrand.HIPERCARD, true)));
+            assertTrue(PaymentCard.isValid(PaymentCard.generate(CardBrand.HIPERCARD, true)));
         }
     }
 
     @Test
     void rejectsANullBrand() {
         IllegalArgumentException e =
-                assertThrows(IllegalArgumentException.class, () -> Cartao.generate(null));
+                assertThrows(IllegalArgumentException.class, () -> PaymentCard.generate(null));
         assertEquals("Unknown card brand: null", e.getMessage());
-        assertThrows(IllegalArgumentException.class, () -> Cartao.generate(null, true));
+        assertThrows(IllegalArgumentException.class, () -> PaymentCard.generate(null, true));
     }
 
     @Test
     void aSeededSourceRepeatsTheSameNumbers() {
         RandomSource.useSource(RandomSource.fromUnitInterval(new Random(2026)::nextDouble));
         List<String> first =
-                java.util.Arrays.stream(CardBrand.values()).map(Cartao::generate).toList();
+                java.util.Arrays.stream(CardBrand.values()).map(PaymentCard::generate).toList();
         RandomSource.useSource(RandomSource.fromUnitInterval(new Random(2026)::nextDouble));
         assertEquals(
-                first, java.util.Arrays.stream(CardBrand.values()).map(Cartao::generate).toList());
+                first,
+                java.util.Arrays.stream(CardBrand.values()).map(PaymentCard::generate).toList());
     }
 }

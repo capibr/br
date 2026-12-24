@@ -68,7 +68,7 @@ class ParityTest {
     }
 
     @Test
-    void isTheTelefoneSpec() throws IOException {
+    void isThePhoneSpec() throws IOException {
         JsonObject spec = spec();
         assertEquals("phone", spec.get("document").getAsString());
         assertFalse(spec.getAsJsonArray("cases").isEmpty());
@@ -85,7 +85,7 @@ class ParityTest {
     @MethodSource("cases")
     void matchesTheSpec(int index, JsonObject c) {
         String input = c.get("input").getAsString();
-        ValidationResult result = Telefone.validate(input);
+        ValidationResult result = Phone.validate(input);
 
         assertEquals(c.get("valid").getAsBoolean(), result.valid(), "valid");
         assertEquals(
@@ -94,10 +94,10 @@ class ParityTest {
                 "reason");
         if (c.has("normalized")) {
             assertEquals(c.get("normalized").getAsString(), result.normalized(), "normalized");
-            assertEquals(c.get("normalized").getAsString(), Telefone.strip(input), "strip");
+            assertEquals(c.get("normalized").getAsString(), Phone.strip(input), "strip");
         }
         if (c.has("formatted")) {
-            assertEquals(c.get("formatted").getAsString(), Telefone.format(input), "formatted");
+            assertEquals(c.get("formatted").getAsString(), Phone.format(input), "formatted");
         }
         if (!result.valid()) {
             assertNull(result.meta(), "meta");
@@ -110,16 +110,16 @@ class ParityTest {
                     "meta");
         }
         if (c.has("e164")) {
-            assertEquals(c.get("e164").getAsString(), Telefone.formatE164(input), "e164");
+            assertEquals(c.get("e164").getAsString(), Phone.formatE164(input), "e164");
         }
         if (c.has("info")) {
             JsonElement info = c.get("info");
             assertEquals(
                     info.isJsonNull() ? null : info,
-                    Telefone.info(input).map(i -> GSON.toJsonTree(i.toMap())).orElse(null),
+                    Phone.info(input).map(i -> GSON.toJsonTree(i.toMap())).orElse(null),
                     "info");
         } else {
-            assertEquals(Optional.empty(), Telefone.info(input), "info");
+            assertEquals(Optional.empty(), Phone.info(input), "info");
         }
     }
 }

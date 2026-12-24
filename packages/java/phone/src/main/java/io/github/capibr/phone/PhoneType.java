@@ -2,10 +2,10 @@ package io.github.capibr.phone;
 
 /**
  * Tipo de um número de telefone brasileiro, pelo plano de numeração da Anatel. É o {@code
- * TelefoneType} das outras linguagens; {@link #code()} dá a sua string, a mesma que {@code
+ * PhoneType} das outras linguagens; {@link #code()} dá a sua string, a mesma que {@code
  * meta().type()} traz.
  */
-public enum TelefoneType {
+public enum PhoneType {
     /** Código de usuário de 8 dígitos começando com 2 a 6 (telefonia fixa e serviço multimídia). */
     LANDLINE("landline"),
 
@@ -35,7 +35,7 @@ public enum TelefoneType {
 
     private final String code;
 
-    TelefoneType(String code) {
+    PhoneType(String code) {
         this.code = code;
     }
 

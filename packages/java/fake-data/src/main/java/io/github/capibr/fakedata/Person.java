@@ -29,7 +29,7 @@ import java.util.Map;
  *     {@code .net}, {@code .org})
  * @param pix uma chave PIX montada com os mesmos dados, ou {@code null} quando nenhuma foi pedida
  */
-public record Pessoa(
+public record Person(
         String name,
         Sex sex,
         LocalDate birthDate,

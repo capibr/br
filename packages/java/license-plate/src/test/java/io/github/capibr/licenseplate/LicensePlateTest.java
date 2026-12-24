@@ -15,9 +15,9 @@ import io.github.capibr.core.ValidationResult;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
-class PlacaTest {
+class LicensePlateTest {
     private static ReasonCode reason(String value) {
-        return new Placa(value).validate().reason();
+        return new LicensePlate(value).validate().reason();
     }
 
     private static DocumentMeta meta() {
@@ -28,7 +28,7 @@ class PlacaTest {
     void richResultOnSuccess() {
         assertEquals(
                 new ValidationResult(true, null, "ABC1234", meta()),
-                new Placa(" abc-1234 ").validate());
+                new LicensePlate(" abc-1234 ").validate());
         assertNull(reason(" abc-1234 "));
     }
 
@@ -36,12 +36,12 @@ class PlacaTest {
     void allowListedValuesCarryNoMeta() {
         assertEquals(
                 new ValidationResult(true, null, "AB1CD23", null),
-                new Placa("ab1-cd23").allowList("ab1-cd23").validate());
+                new LicensePlate("ab1-cd23").allowList("ab1-cd23").validate());
     }
 
     @Test
-    void listMethodsReturnThePlacaForChaining() {
-        Placa doc = new Placa(" abc-1234 ");
+    void listMethodsReturnTheLicensePlateForChaining() {
+        LicensePlate doc = new LicensePlate(" abc-1234 ");
         assertSame(
                 doc,
                 doc.denyList("1").denyList(List.of("2")).allowList("3").allowList(List.of("4")));
@@ -54,10 +54,11 @@ class PlacaTest {
 
     @Test
     void validateOrFail() {
-        assertDoesNotThrow(() -> new Placa(" abc-1234 ").validateOrFail());
+        assertDoesNotThrow(() -> new LicensePlate(" abc-1234 ").validateOrFail());
         ValidationException e =
                 assertThrows(
-                        ValidationException.class, () -> new Placa("ab1-cd23").validateOrFail());
+                        ValidationException.class,
+                        () -> new LicensePlate("ab1-cd23").validateOrFail());
         assertEquals("license-plate", e.document());
         assertSame(ReasonCode.INVALID_FORMAT, e.reason());
         assertEquals("AB1CD23", e.normalized());
@@ -66,7 +67,7 @@ class PlacaTest {
 
     @Test
     void rawStripAndFormat() {
-        Placa doc = new Placa(" abc-1234 ");
+        LicensePlate doc = new LicensePlate(" abc-1234 ");
         assertEquals(" abc-1234 ", doc.raw());
         assertEquals("ABC1234", doc.strip());
         assertEquals("ABC-1234", doc.format());
@@ -76,26 +77,27 @@ class PlacaTest {
     void aNullValueIsInvalidFormat() {
         assertEquals(
                 new ValidationResult(false, ReasonCode.INVALID_FORMAT, "", null),
-                Placa.validate(null));
-        assertFalse(Placa.isValid(null));
-        assertFalse(new Placa(null).allowList("").isValid());
-        assertEquals("", Placa.strip(null));
-        assertEquals("", Placa.format(null));
-        assertEquals("", new Placa(null).raw());
+                LicensePlate.validate(null));
+        assertFalse(LicensePlate.isValid(null));
+        assertFalse(new LicensePlate(null).allowList("").isValid());
+        assertEquals("", LicensePlate.strip(null));
+        assertEquals("", LicensePlate.format(null));
+        assertEquals("", new LicensePlate(null).raw());
     }
 
     @Test
     void staticHelpers() {
-        assertEquals(new Placa(" abc-1234 ").validate(), Placa.validate(" abc-1234 "));
-        assertTrue(Placa.isValid(" abc-1234 "));
-        assertFalse(Placa.isValid("ab1-cd23"));
-        assertSame(ReasonCode.INVALID_FORMAT, Placa.validate("ab1-cd23").reason());
-        assertEquals("ABC-1234", Placa.format(" abc-1234 "));
-        assertEquals("ABC1234", Placa.strip(" abc-1234 "));
+        assertEquals(
+                new LicensePlate(" abc-1234 ").validate(), LicensePlate.validate(" abc-1234 "));
+        assertTrue(LicensePlate.isValid(" abc-1234 "));
+        assertFalse(LicensePlate.isValid("ab1-cd23"));
+        assertSame(ReasonCode.INVALID_FORMAT, LicensePlate.validate("ab1-cd23").reason());
+        assertEquals("ABC-1234", LicensePlate.format(" abc-1234 "));
+        assertEquals("ABC1234", LicensePlate.strip(" abc-1234 "));
     }
 
     private static String pattern(String value) {
-        return new Placa(value).validate().meta().pattern();
+        return new LicensePlate(value).validate().meta().pattern();
     }
 
     @Test
@@ -109,7 +111,7 @@ class PlacaTest {
         assertEquals(
                 new ValidationResult(
                         true, null, "BRA1A23", DocumentMeta.builder().pattern("mercosul").build()),
-                Placa.validate("BRA1A23"));
+                LicensePlate.validate("BRA1A23"));
     }
 
     @Test
@@ -131,21 +133,22 @@ class PlacaTest {
 
     @Test
     void uppercasesAsciiLettersOnlyAndRemovesEverythingElse() {
-        assertEquals("BRA1A23", new Placa("b.r.a-1.a.2.3").strip());
+        assertEquals("BRA1A23", new LicensePlate("b.r.a-1.a.2.3").strip());
         assertEquals(
-                "BRA1A23", new Placa("\u00df\u0131\u00c1\uff21\u0663\u00e9\u00a0BRA1A23").strip());
-        assertEquals("AZ09", new Placa("@[`{az/:09").strip());
+                "BRA1A23",
+                new LicensePlate("\u00df\u0131\u00c1\uff21\u0663\u00e9\u00a0BRA1A23").strip());
+        assertEquals("AZ09", new LicensePlate("@[`{az/:09").strip());
         assertSame(ReasonCode.WRONG_LENGTH, reason("\u00dfB1C23"));
         assertSame(ReasonCode.WRONG_LENGTH, reason("\u0131BC1D23")); // i sem ponto
     }
 
     @Test
     void formatAddsTheHyphenToAnOldPlateOnly() {
-        assertEquals("ABC-1234", new Placa("abc1234").format());
-        assertEquals("ABC-1234", new Placa("ABC-1234").format());
-        assertEquals("BRA1A23", new Placa("bra-1a23").format());
+        assertEquals("ABC-1234", new LicensePlate("abc1234").format());
+        assertEquals("ABC-1234", new LicensePlate("ABC-1234").format());
+        assertEquals("BRA1A23", new LicensePlate("bra-1a23").format());
         for (String value : List.of("ABC123", "ABC12345", "AB11234", "ABCD234")) {
-            assertEquals(value, new Placa(value).format());
+            assertEquals(value, new LicensePlate(value).format());
         }
     }
 
@@ -153,6 +156,6 @@ class PlacaTest {
     void answersA1MbInputInLinearTime() {
         String value = "a".repeat(1024 * 1024);
         assertSame(ReasonCode.WRONG_LENGTH, reason(value));
-        assertEquals("A".repeat(1024 * 1024), new Placa(value).format());
+        assertEquals("A".repeat(1024 * 1024), new LicensePlate(value).format());
     }
 }
