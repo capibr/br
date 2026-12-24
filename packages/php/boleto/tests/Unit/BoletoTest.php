@@ -37,6 +37,16 @@ describe(Boleto::class, function () {
             ->and(Boleto::isValidValue('linha: ' . BOLETO_SANTANDER_LINE . '!'))->toBeTrue();
     });
 
+    it('accepts only the currency codes 9 (real) and 0 (other currency) in a bank boleto', function () {
+        expect(Boleto::isValidValue('34101150000000123451090000000000000000000001'))->toBeTrue()
+            ->and(Boleto::parseValue('34101150000000123451090000000000000000000001')?->currencyCode)->toBe('0')
+            ->and(Boleto::isValidValue('34101090070000000000000000000018115000000012345'))->toBeTrue()
+            // Mesmos campos com as moedas 1, 5 e 3: os dígitos verificadores conferem, a moeda não.
+            ->and(Boleto::validateValue('23719204600000273719028203356661245780020101')->reason)->toBe(ReasonCode::InvalidFormat)
+            ->and(Boleto::validateValue('23756204600000273719028203356661245780020101')->reason)->toBe(ReasonCode::InvalidFormat)
+            ->and(Boleto::validateValue('23739028200335666124357800201014220460000027371')->reason)->toBe(ReasonCode::InvalidFormat);
+    });
+
     it('reports the family in meta->type', function () {
         expect(Boleto::validateValue(BOLETO_SANTANDER_LINE)->meta)->toEqual(new DocumentMeta(type: 'bank'))
             ->and(Boleto::validateValue(BOLETO_SANTANDER_BARCODE)->meta?->type)->toBe('bank')

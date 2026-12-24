@@ -14,8 +14,9 @@ use Capibr\Core\Support\Random;
  * Valida, converte e decodifica boletos.
  *
  * Bancário (cobrança bancária, Carta-Circular 2.926 do Banco Central): código de barras de
- * 44 dígitos ou linha digitável de 47 dígitos, com três dígitos verificadores de campo de
- * módulo 10 e um dígito verificador geral de módulo 11. Arrecadação (layout de arrecadação
+ * 44 dígitos ou linha digitável de 47 dígitos, com o código da moeda 9 (real) ou 0 (outra
+ * moeda) na posição 4, três dígitos verificadores de campo de módulo 10 e um dígito
+ * verificador geral de módulo 11. Arrecadação (layout de arrecadação
  * da FEBRABAN): código de barras de 44 dígitos começando com 8 ou linha digitável de 48
  * dígitos, com dígitos verificadores de módulo 10 ou 11 conforme o identificador de valor.
  *
@@ -54,6 +55,12 @@ final class Boleto extends AbstractValidatableDocument
 
     /** Identificadores de valor (posição 3): 6 e 7 usam módulo 10; 8 e 9 usam módulo 11. */
     private const VALUE_IDENTIFIERS = '6789';
+
+    /**
+     * Os códigos de moeda (posição 4) do bancário na FEBRABAN: 9 é o real e 0 é outra moeda (com
+     * o valor em outra moeda, ou sem valor). Os demais dígitos não são definidos.
+     */
+    private const BANK_CURRENCIES = '90';
 
     /** Primeiros dígitos que o gerador sorteia para o código do banco: todos menos o 8, da arrecadação. */
     private const BANK_FIRST_DIGITS = '012345679';
@@ -226,6 +233,9 @@ final class Boleto extends AbstractValidatableDocument
                     }
                 }
             }
+        } elseif (!str_contains(self::BANK_CURRENCIES, $value[3])) {
+            // A posição 4 do código de barras (e da linha digitável) é o código da moeda.
+            return ReasonCode::InvalidFormat;
         } elseif ($length === 47) {
             foreach ([[0, 9], [10, 20], [21, 31]] as [$start, $end]) {
                 if ((string) self::mod10(substr($value, $start, $end - $start)) !== $value[$end]) {

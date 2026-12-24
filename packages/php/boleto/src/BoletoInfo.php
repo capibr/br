@@ -23,7 +23,7 @@ final readonly class BoletoInfo
         public string $digitableLine,
         /** Bancário: o código do banco de 3 dígitos (posições 1 a 3 do código de barras). Null na arrecadação. */
         public ?string $bankCode,
-        /** Bancário: o código da moeda (posição 4; 9 é o real). Null na arrecadação. */
+        /** Bancário: o código da moeda (posição 4): '9' é o real e '0', outra moeda; nenhum outro é válido. Null na arrecadação. */
         public ?string $currencyCode,
         /** Bancário: o fator de vencimento (posições 6 a 9). Null na arrecadação. */
         public ?int $dueFactor,
