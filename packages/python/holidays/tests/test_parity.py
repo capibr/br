@@ -48,7 +48,7 @@ def run(case: dict[str, Any]) -> object:
     return holidays.easter(args["year"]).isoformat()
 
 
-def test_is_the_feriados_spec() -> None:
+def test_is_the_holidays_spec() -> None:
     assert SPEC["document"] == "holidays"
     assert len(CASES) >= 30
 

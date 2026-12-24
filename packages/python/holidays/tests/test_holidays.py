@@ -45,7 +45,7 @@ def test_constants() -> None:
     assert ISO_DATE.pattern == "([0-9]{4})-([0-9]{2})-([0-9]{2})"
 
 
-def test_rules_are_regras_json_regenerated() -> None:
+def test_rules_are_rules_json_regenerated() -> None:
     data = json.loads(find_rules_source(Path(__file__).parent).read_text(encoding="utf-8"))
     assert list(RULES) == [
         Rule(
