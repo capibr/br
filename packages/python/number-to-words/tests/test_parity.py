@@ -29,8 +29,8 @@ SPEC: dict[str, Any] = json.loads(
 CASES: list[dict[str, Any]] = SPEC["cases"]
 
 
-# Os nomes do spec para os argumentos que a API ainda chama em português.
-ARGS = {"feminine": "feminino", "alternateFourteen": "quatorze"}
+# Os nomes do spec (camelCase) para os argumentos da API (snake_case).
+ARGS = {"feminine": "feminine", "alternateFourteen": "alternate_fourteen"}
 
 
 def run(case: dict[str, Any]) -> str:
@@ -38,14 +38,14 @@ def run(case: dict[str, Any]) -> str:
     value = case["args"]["value"]
     function = case["function"]
     if function == "cardinal":
-        return number_to_words.numero(value, **args)
+        return number_to_words.cardinal(value, **args)
     if function == "currency":
-        return number_to_words.moeda(value, **args)
+        return number_to_words.currency(value, **args)
     assert function == "ordinal"
     return number_to_words.ordinal(value, **args)
 
 
-def test_is_the_extenso_spec() -> None:
+def test_is_the_number_to_words_spec() -> None:
     assert SPEC["document"] == "number-to-words"
     assert len(CASES) >= 30
 
