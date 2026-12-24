@@ -21,7 +21,7 @@ from capibr.phone._short_codes import SHORT_CODES
 ShortCodeType = Literal["emergency", "public_utility"]
 """Tipo de um código curto designado (código de acesso a Serviço de Utilidade Pública)."""
 
-TelefoneType = Literal[
+PhoneType = Literal[
     "landline",
     "mobile",
     "satellite",
@@ -45,7 +45,7 @@ TelefoneType = Literal[
 - ``emergency``, ``public_utility``: códigos curtos designados, como 190 e 192.
 """
 
-NON_GEOGRAPHIC: dict[str, TelefoneType] = {
+NON_GEOGRAPHIC: dict[str, PhoneType] = {
     "300": "shared_cost",
     "303": "shared_cost",
     "500": "donation",
@@ -60,7 +60,7 @@ Resolução Anatel 749/2022, art. 18.
 SEPARATORS = re.compile(r"[\t\n\v\f\r ().-]")
 """O que o número descarta: espaço em branco ASCII, pontos, hífens e parênteses."""
 
-AREA_CODE_TYPES: tuple[TelefoneType, ...] = ("landline", "mobile", "satellite")
+AREA_CODE_TYPES: tuple[PhoneType, ...] = ("landline", "mobile", "satellite")
 """Os tipos de número que têm DDD."""
 
 LANDLINE = re.compile(r"([1-9][0-9])([0-9]{4})([0-9]{4})")
@@ -74,14 +74,14 @@ NON_GEOGRAPHIC_MASK = re.compile(r"(0[0-9]{3})([0-9]{3})([0-9]{4})")
 
 
 @dataclass(frozen=True)
-class TelefoneInfo:
+class PhoneInfo:
     """O que um número válido é: o seu tipo e, quando tem DDD, o DDD e o estado.
 
-    Espelha a interface ``TelefoneInfo`` do TypeScript e a classe ``TelefoneInfo`` do PHP;
+    Espelha a interface ``PhoneInfo`` do TypeScript e a classe ``PhoneInfo`` do PHP;
     :meth:`to_dict` dá as chaves das outras linguagens (e de ``spec/``).
     """
 
-    type: TelefoneType
+    type: PhoneType
     """O tipo do número."""
 
     ddd: str | None
@@ -95,7 +95,7 @@ class TelefoneInfo:
         return {"type": self.type, "ddd": self.ddd, "uf": self.uf}
 
 
-class Telefone(AbstractValidatableDocument):
+class Phone(AbstractValidatableDocument):
     """Valida telefones brasileiros pelo plano de numeração da Anatel (Resolução 749/2022).
 
     Números com DDD (fixo, celular, satélite), números não geográficos (0300, 0303, 0500,
@@ -106,7 +106,7 @@ class Telefone(AbstractValidatableDocument):
 
     @staticmethod
     def generate(
-        telefone_type: TelefoneType = "mobile",
+        phone_type: PhoneType = "mobile",
         ddd: str | int | None = None,
         *,
         formatted: bool = False,
@@ -118,10 +118,10 @@ class Telefone(AbstractValidatableDocument):
         fixos, celulares e de satélite (sorteado quando None; os outros tipos o ignoram).
         ``formatted`` devolve a forma nacional. Lança :class:`ValidationError` (motivo
         ``unknown_uf``) quando ``ddd`` não é um Código Nacional em vigor, e
-        :class:`ValueError` quando ``telefone_type`` não é um :data:`TelefoneType`.
+        :class:`ValueError` quando ``phone_type`` não é um :data:`PhoneType`.
         """
-        value = _draw(telefone_type, ddd)
-        return Telefone(value).format() if formatted else value
+        value = _draw(phone_type, ddd)
+        return Phone(value).format() if formatted else value
 
     def _document_name(self) -> str:
         return "phone"
@@ -173,10 +173,10 @@ class Telefone(AbstractValidatableDocument):
 
     def _extract_meta(self, normalized: str) -> DocumentMeta:
         """O tipo de um número válido e o estado do seu DDD, quando ele tem um."""
-        telefone_type = _type_of(normalized)
-        return DocumentMeta(type=telefone_type, uf=_uf_of(normalized, telefone_type))
+        phone_type = _type_of(normalized)
+        return DocumentMeta(type=phone_type, uf=_uf_of(normalized, phone_type))
 
-    def info(self) -> TelefoneInfo | None:
+    def info(self) -> PhoneInfo | None:
         """Tipo, DDD e estado de um número válido.
 
         None quando o número não é válido ou só foi aceito pela lista de permissão (o que
@@ -185,10 +185,10 @@ class Telefone(AbstractValidatableDocument):
         result = self.validate()
         if result.meta is None:
             return None
-        telefone_type = _type_of(result.normalized)
-        has_area_code = telefone_type in AREA_CODE_TYPES
-        return TelefoneInfo(
-            type=telefone_type,
+        phone_type = _type_of(result.normalized)
+        has_area_code = phone_type in AREA_CODE_TYPES
+        return PhoneInfo(
+            type=phone_type,
             ddd=result.normalized[:2] if has_area_code else None,
             uf=result.meta.uf,
         )
@@ -218,23 +218,23 @@ class Telefone(AbstractValidatableDocument):
         return stripped
 
 
-def _draw(telefone_type: TelefoneType, ddd: str | int | None) -> str:
+def _draw(phone_type: PhoneType, ddd: str | int | None) -> str:
     """Um número sorteado do tipo dado."""
-    short_codes = [code for code, kind in SHORT_CODES.items() if kind == telefone_type]
+    short_codes = [code for code, kind in SHORT_CODES.items() if kind == phone_type]
     if short_codes:
         return short_codes[random_int(0, len(short_codes) - 1)]
 
-    series = [code for code, kind in NON_GEOGRAPHIC.items() if kind == telefone_type]
+    series = [code for code, kind in NON_GEOGRAPHIC.items() if kind == phone_type]
     if series:
         return f"0{series[random_int(0, len(series) - 1)]}{random_digits(7)}"
 
-    if telefone_type not in AREA_CODE_TYPES:
-        raise ValueError(f"telefone: unknown type {telefone_type!r}")
+    if phone_type not in AREA_CODE_TYPES:
+        raise ValueError(f"telefone: unknown type {phone_type!r}")
 
     area = _area_code(ddd)
-    if telefone_type == "mobile":
+    if phone_type == "mobile":
         return f"{area}9{random_digits(8)}"
-    if telefone_type == "landline":
+    if phone_type == "landline":
         return f"{area}{random_int(2, 5)}{random_digits(7)}"
     return f"{area}700{random_digits(6)}"
 
@@ -255,7 +255,7 @@ def _is_non_geographic(value: str) -> bool:
     return re.fullmatch("0[0-9]{10}", value) is not None and value[1:4] in NON_GEOGRAPHIC
 
 
-def _type_of(n: str) -> TelefoneType:
+def _type_of(n: str) -> PhoneType:
     """O tipo de um número válido.
 
     Um número com DDD nunca casa uma série não geográfica nas posições 2 a 4: o código
@@ -270,9 +270,9 @@ def _type_of(n: str) -> TelefoneType:
     return "satellite" if n.startswith("700", 2) else "mobile"
 
 
-def _uf_of(normalized: str, telefone_type: TelefoneType) -> str | None:
+def _uf_of(normalized: str, phone_type: PhoneType) -> str | None:
     """O estado do DDD de um número válido que tem DDD; senão, None."""
-    if telefone_type not in AREA_CODE_TYPES:
+    if phone_type not in AREA_CODE_TYPES:
         return None
     entry = ddd_info(normalized[:2])
     # Um número válido com DDD tem um DDD em vigor.

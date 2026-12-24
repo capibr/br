@@ -13,11 +13,11 @@ from capibr.core import use_source
 from capibr.ddd import all as all_ddds
 from capibr.phone import (
     DocumentMeta,
+    Phone,
+    PhoneInfo,
+    PhoneType,
     ReasonCode,
     ShortCodeType,
-    Telefone,
-    TelefoneInfo,
-    TelefoneType,
     ValidationError,
     ValidationResult,
 )
@@ -41,11 +41,11 @@ def find_source(start: Path) -> Path:
 
 
 def reason(value: str) -> ReasonCode | None:
-    return Telefone(value).validate().reason
+    return Phone(value).validate().reason
 
 
 def kind(value: str) -> str | None:
-    found = Telefone(value).info()
+    found = Phone(value).info()
     return None if found is None else found.type
 
 
@@ -80,17 +80,13 @@ def test_constants() -> None:
     assert AREA_CODE_TYPES == ("landline", "mobile", "satellite")
     assert SEPARATORS.pattern == r"[\t\n\v\f\r ().-]"
     assert get_args(ShortCodeType) == ("emergency", "public_utility")
-    assert len(get_args(TelefoneType)) == 9
+    assert len(get_args(PhoneType)) == 9
 
 
 def test_accepts_every_area_code_in_force() -> None:
     for entry in all_ddds():
-        assert Telefone(f"{entry.ddd}23456789").info() == TelefoneInfo(
-            "landline", entry.ddd, entry.uf
-        )
-        assert Telefone(f"{entry.ddd}987654321").info() == TelefoneInfo(
-            "mobile", entry.ddd, entry.uf
-        )
+        assert Phone(f"{entry.ddd}23456789").info() == PhoneInfo("landline", entry.ddd, entry.uf)
+        assert Phone(f"{entry.ddd}987654321").info() == PhoneInfo("mobile", entry.ddd, entry.uf)
 
 
 def test_checks_the_first_digit_of_the_user_code() -> None:
@@ -130,13 +126,13 @@ def test_non_geographic_numbers() -> None:
     assert reason("0800") is ReasonCode.INVALID_FORMAT
     assert reason("0123456789") is ReasonCode.WRONG_LENGTH
     assert reason("0301123456") is ReasonCode.WRONG_LENGTH
-    assert Telefone("03011234567").strip() == "3011234567"
-    assert Telefone("08011234567").strip() == "8011234567"
+    assert Phone("03011234567").strip() == "3011234567"
+    assert Phone("08011234567").strip() == "8011234567"
 
 
 def test_short_codes() -> None:
     for code, short_type in SHORT_CODES.items():
-        assert Telefone(code).info() == TelefoneInfo(short_type, None, None)
+        assert Phone(code).info() == PhoneInfo(short_type, None, None)
     for value in ("120", "1031", "10399", "999", "0100", "01331"):
         assert reason(value) is ReasonCode.INVALID_FORMAT, value
     assert reason("12") is ReasonCode.WRONG_LENGTH
@@ -157,90 +153,90 @@ def test_rejects_any_character_it_does_not_drop() -> None:
 
 def test_not_a_string() -> None:
     assert reason(cast(Any, None)) is ReasonCode.INVALID_FORMAT
-    assert not Telefone(cast(Any, 11987654321)).is_valid()
+    assert not Phone(cast(Any, 11987654321)).is_valid()
 
 
 def test_strip_drops_the_separators() -> None:
     for sep in ("\t", "\n", "\v", "\f", "\r", " ", ".", "-", "(", ")"):
-        assert Telefone(f"11{sep}98765{sep}4321").strip() == "11987654321"
+        assert Phone(f"11{sep}98765{sep}4321").strip() == "11987654321"
 
 
 def test_strip_drops_plus_55() -> None:
-    assert Telefone("+5511987654321").strip() == "11987654321"
-    assert Telefone("+55190").strip() == "190"
-    assert Telefone("+55").strip() == ""
-    assert Telefone("+5").strip() == "+5"
-    assert Telefone("+65511987654321").strip() == "+65511987654321"
+    assert Phone("+5511987654321").strip() == "11987654321"
+    assert Phone("+55190").strip() == "190"
+    assert Phone("+55").strip() == ""
+    assert Phone("+5").strip() == "+5"
+    assert Phone("+65511987654321").strip() == "+65511987654321"
 
 
 def test_strip_drops_a_bare_55_before_10_or_11_digits() -> None:
-    assert Telefone("551123456789").strip() == "1123456789"
-    assert Telefone("5511987654321").strip() == "11987654321"
-    assert Telefone("55987654321").strip() == "55987654321"
-    assert Telefone("5523456789").strip() == "5523456789"
-    assert Telefone("55119876543210").strip() == "55119876543210"
-    assert Telefone("x5511987654321").strip() == "x5511987654321"
-    assert Telefone("5511987654321x").strip() == "5511987654321x"
+    assert Phone("551123456789").strip() == "1123456789"
+    assert Phone("5511987654321").strip() == "11987654321"
+    assert Phone("55987654321").strip() == "55987654321"
+    assert Phone("5523456789").strip() == "5523456789"
+    assert Phone("55119876543210").strip() == "55119876543210"
+    assert Phone("x5511987654321").strip() == "x5511987654321"
+    assert Phone("5511987654321x").strip() == "5511987654321x"
 
 
 def test_strip_drops_0_and_a_carrier_selection_code() -> None:
-    assert Telefone("0211123456789").strip() == "1123456789"
-    assert Telefone("02111987654321").strip() == "11987654321"
-    assert Telefone("0991123456789").strip() == "1123456789"
-    assert Telefone("0101123456789").strip() == "0101123456789"
-    assert Telefone("0011123456789").strip() == "0011123456789"
-    assert Telefone("021119876543210").strip() == "021119876543210"
-    assert Telefone("x0211123456789").strip() == "x0211123456789"
-    assert Telefone("0211123456789x").strip() == "0211123456789x"
+    assert Phone("0211123456789").strip() == "1123456789"
+    assert Phone("02111987654321").strip() == "11987654321"
+    assert Phone("0991123456789").strip() == "1123456789"
+    assert Phone("0101123456789").strip() == "0101123456789"
+    assert Phone("0011123456789").strip() == "0011123456789"
+    assert Phone("021119876543210").strip() == "021119876543210"
+    assert Phone("x0211123456789").strip() == "x0211123456789"
+    assert Phone("0211123456789x").strip() == "0211123456789x"
 
 
 def test_strip_drops_the_national_prefix() -> None:
-    assert Telefone("01123456789").strip() == "1123456789"
-    assert Telefone("011987654321").strip() == "11987654321"
-    assert Telefone("0123456789").strip() == "0123456789"
-    assert Telefone("x01123456789").strip() == "x01123456789"
-    assert Telefone("01123456789x").strip() == "01123456789x"
-    assert Telefone("0800 123 4567").strip() == "08001234567"
-    assert Telefone("0303 123 4567").strip() == "03031234567"
+    assert Phone("01123456789").strip() == "1123456789"
+    assert Phone("011987654321").strip() == "11987654321"
+    assert Phone("0123456789").strip() == "0123456789"
+    assert Phone("x01123456789").strip() == "x01123456789"
+    assert Phone("01123456789x").strip() == "01123456789x"
+    assert Phone("0800 123 4567").strip() == "08001234567"
+    assert Phone("0303 123 4567").strip() == "03031234567"
 
 
 def test_format() -> None:
-    assert Telefone("1123456789").format() == "(11) 2345-6789"
-    assert Telefone("9123456789").format() == "(91) 2345-6789"
-    assert Telefone("91987654321").format() == "(91) 98765-4321"
-    assert Telefone("11987654321").format() == "(11) 98765-4321"
-    assert Telefone("08001234567").format() == "0800 123 4567"
-    assert Telefone("190").format() == "190"
-    assert Telefone("0123456789").format() == "0123456789"
-    assert Telefone("1198765432").format() == "(11) 9876-5432"
-    assert Telefone("11234567890").format() == "(11) 23456-7890"
-    assert Telefone("119876543210").format() == "119876543210"
-    assert Telefone("080012345678").format() == "(80) 01234-5678"
-    assert Telefone("0800123456789").format() == "0800123456789"
-    assert Telefone("x1123456789").format() == "x1123456789"
-    assert Telefone("1123456789x").format() == "1123456789x"
+    assert Phone("1123456789").format() == "(11) 2345-6789"
+    assert Phone("9123456789").format() == "(91) 2345-6789"
+    assert Phone("91987654321").format() == "(91) 98765-4321"
+    assert Phone("11987654321").format() == "(11) 98765-4321"
+    assert Phone("08001234567").format() == "0800 123 4567"
+    assert Phone("190").format() == "190"
+    assert Phone("0123456789").format() == "0123456789"
+    assert Phone("1198765432").format() == "(11) 9876-5432"
+    assert Phone("11234567890").format() == "(11) 23456-7890"
+    assert Phone("119876543210").format() == "119876543210"
+    assert Phone("080012345678").format() == "(80) 01234-5678"
+    assert Phone("0800123456789").format() == "0800123456789"
+    assert Phone("x1123456789").format() == "x1123456789"
+    assert Phone("1123456789x").format() == "1123456789x"
 
 
 def test_format_e164() -> None:
-    assert Telefone("(11) 2345-6789").format_e164() == "+551123456789"
-    assert Telefone("11987654321").format_e164() == "+5511987654321"
-    assert Telefone("0800 123 4567").format_e164() == "08001234567"
-    assert Telefone("190").format_e164() == "190"
-    assert Telefone("987654321").format_e164() == "987654321"
-    assert Telefone("119876543210").format_e164() == "119876543210"
-    assert Telefone("x1123456789").format_e164() == "x1123456789"
-    assert Telefone("1123456789x").format_e164() == "1123456789x"
+    assert Phone("(11) 2345-6789").format_e164() == "+551123456789"
+    assert Phone("11987654321").format_e164() == "+5511987654321"
+    assert Phone("0800 123 4567").format_e164() == "08001234567"
+    assert Phone("190").format_e164() == "190"
+    assert Phone("987654321").format_e164() == "987654321"
+    assert Phone("119876543210").format_e164() == "119876543210"
+    assert Phone("x1123456789").format_e164() == "x1123456789"
+    assert Phone("1123456789x").format_e164() == "1123456789x"
 
 
 def test_info_and_meta() -> None:
-    assert Telefone("2345-6789").info() is None
-    allowed = Telefone("123").allow_list(["123"])
+    assert Phone("2345-6789").info() is None
+    allowed = Phone("123").allow_list(["123"])
     assert allowed.validate() == ValidationResult(True, None, "123")
     assert allowed.info() is None
-    assert Telefone("(61) 3333-4444").validate().meta == DocumentMeta(type="landline", uf="DF")
-    assert Telefone("0800 123 4567").validate().meta == DocumentMeta(type="toll_free")
-    assert Telefone("11700123456").info() == TelefoneInfo("satellite", "11", "SP")
-    assert TelefoneInfo("mobile", "11", "SP").to_dict() == {
+    assert Phone("(61) 3333-4444").validate().meta == DocumentMeta(type="landline", uf="DF")
+    assert Phone("0800 123 4567").validate().meta == DocumentMeta(type="toll_free")
+    assert Phone("11700123456").info() == PhoneInfo("satellite", "11", "SP")
+    assert PhoneInfo("mobile", "11", "SP").to_dict() == {
         "type": "mobile",
         "ddd": "11",
         "uf": "SP",
@@ -248,49 +244,49 @@ def test_info_and_meta() -> None:
 
 
 def test_lists_and_validate_or_fail() -> None:
-    denied = Telefone("+55 11 98765-4321").deny_list(["11987654321"])
+    denied = Phone("+55 11 98765-4321").deny_list(["11987654321"])
     assert denied.validate().reason is ReasonCode.DENIED
-    assert Telefone("(11) 1234-5678").allow_list(["011 1234 5678"]).is_valid()
-    Telefone("11987654321").validate_or_fail()
+    assert Phone("(11) 1234-5678").allow_list(["011 1234 5678"]).is_valid()
+    Phone("11987654321").validate_or_fail()
     with pytest.raises(ValidationError) as caught:
-        Telefone("(20) 98765-4321").validate_or_fail()
+        Phone("(20) 98765-4321").validate_or_fail()
     assert caught.value.document == "phone"
     assert caught.value.reason is ReasonCode.UNKNOWN_UF
 
 
-@pytest.mark.parametrize("telefone_type", get_args(TelefoneType))
-def test_generates_valid_numbers_of_every_kind(telefone_type: TelefoneType) -> None:
+@pytest.mark.parametrize("phone_type", get_args(PhoneType))
+def test_generates_valid_numbers_of_every_kind(phone_type: PhoneType) -> None:
     for _ in range(300):
-        value = Telefone.generate(telefone_type)
-        assert kind(value) == telefone_type, value
+        value = Phone.generate(phone_type)
+        assert kind(value) == phone_type, value
 
 
 def test_uses_mobile_by_default_and_the_ranges_in_use() -> None:
     for _ in range(300):
-        assert re.fullmatch("[1-9]{2}9[0-9]{8}", Telefone.generate())
-        assert re.fullmatch("[1-9]{2}[2-5][0-9]{7}", Telefone.generate("landline"))
-        assert re.fullmatch("[1-9]{2}700[0-9]{6}", Telefone.generate("satellite"))
+        assert re.fullmatch("[1-9]{2}9[0-9]{8}", Phone.generate())
+        assert re.fullmatch("[1-9]{2}[2-5][0-9]{7}", Phone.generate("landline"))
+        assert re.fullmatch("[1-9]{2}700[0-9]{6}", Phone.generate("satellite"))
 
 
 def test_keeps_the_area_code_it_is_given() -> None:
-    assert re.fullmatch("619[0-9]{8}", Telefone.generate("mobile", "61"))
-    assert re.fullmatch("21[2-5][0-9]{7}", Telefone.generate("landline", 21))
-    assert re.fullmatch("119[0-9]{8}", Telefone.generate("mobile", "(011)"))
-    assert re.fullmatch("11700[0-9]{6}", Telefone.generate("satellite", "11"))
+    assert re.fullmatch("619[0-9]{8}", Phone.generate("mobile", "61"))
+    assert re.fullmatch("21[2-5][0-9]{7}", Phone.generate("landline", 21))
+    assert re.fullmatch("119[0-9]{8}", Phone.generate("mobile", "(011)"))
+    assert re.fullmatch("11700[0-9]{6}", Phone.generate("satellite", "11"))
 
 
 def test_draws_the_area_code_among_the_codes_in_force() -> None:
     codes = all_ddds()
     use_source(picks(0))
-    assert Telefone.generate("mobile") == "11900000000"
+    assert Phone.generate("mobile") == "11900000000"
     use_source(picks(len(codes) - 1))
-    assert Telefone.generate("mobile")[:2] == "99"
+    assert Phone.generate("mobile")[:2] == "99"
     use_source(picks(4))
-    assert Telefone.generate("landline", "11") == "1140000000"
+    assert Phone.generate("landline", "11") == "1140000000"
     use_source(lambda _minimum, maximum: maximum)
-    assert Telefone.generate("landline", "11") == "1159999999"
-    assert Telefone.generate("satellite", "11") == "11700999999"
-    assert Telefone.generate("mobile") == "99999999999"
+    assert Phone.generate("landline", "11") == "1159999999"
+    assert Phone.generate("satellite", "11") == "11700999999"
+    assert Phone.generate("mobile") == "99999999999"
 
 
 def test_draw_ranges() -> None:
@@ -301,68 +297,68 @@ def test_draw_ranges() -> None:
         return minimum
 
     use_source(source)
-    Telefone.generate("landline")
+    Phone.generate("landline")
     assert calls == [(0, 66), (2, 5)] + [(0, 9)] * 7
     calls.clear()
-    Telefone.generate("toll_free")
+    Phone.generate("toll_free")
     assert calls == [(0, 0)] + [(0, 9)] * 7
     calls.clear()
-    Telefone.generate("emergency")
+    Phone.generate("emergency")
     emergency = [c for c, t in SHORT_CODES.items() if t == "emergency"]
     assert calls == [(0, len(emergency) - 1)]
 
 
 def test_draws_among_the_codes_and_series_of_the_kind() -> None:
     use_source(picks(1))
-    assert Telefone.generate("shared_cost")[:4] == "0303"
+    assert Phone.generate("shared_cost")[:4] == "0303"
     use_source(picks(0))
-    assert Telefone.generate("shared_cost") == "03000000000"
+    assert Phone.generate("shared_cost") == "03000000000"
     emergency = [c for c, t in SHORT_CODES.items() if t == "emergency"]
     use_source(picks(0))
-    assert Telefone.generate("emergency") == "100"
+    assert Phone.generate("emergency") == "100"
     use_source(picks(len(emergency) - 1))
-    assert Telefone.generate("emergency") == "911"
+    assert Phone.generate("emergency") == "911"
     use_source(picks(0))
-    assert Telefone.generate("public_utility") == "102"
+    assert Phone.generate("public_utility") == "102"
 
 
 def test_ignores_the_area_code_for_numbers_without_one() -> None:
-    assert re.fullmatch("0800[0-9]{7}", Telefone.generate("toll_free", "20"))
-    assert re.fullmatch("[0-9]{3,5}", Telefone.generate("emergency", "20"))
+    assert re.fullmatch("0800[0-9]{7}", Phone.generate("toll_free", "20"))
+    assert re.fullmatch("[0-9]{3,5}", Phone.generate("emergency", "20"))
 
 
 def test_formats_when_asked() -> None:
     assert re.fullmatch(
-        r"\(11\) 9[0-9]{4}-[0-9]{4}", Telefone.generate("mobile", "11", formatted=True)
+        r"\(11\) 9[0-9]{4}-[0-9]{4}", Phone.generate("mobile", "11", formatted=True)
     )
     assert re.fullmatch(
-        r"\(11\) [2-5][0-9]{3}-[0-9]{4}", Telefone.generate("landline", "11", formatted=True)
+        r"\(11\) [2-5][0-9]{3}-[0-9]{4}", Phone.generate("landline", "11", formatted=True)
     )
-    assert re.fullmatch("0800 [0-9]{3} [0-9]{4}", Telefone.generate("toll_free", formatted=True))
-    assert re.fullmatch("119[0-9]{8}", Telefone.generate("mobile", "11", formatted=False))
+    assert re.fullmatch("0800 [0-9]{3} [0-9]{4}", Phone.generate("toll_free", formatted=True))
+    assert re.fullmatch("119[0-9]{8}", Phone.generate("mobile", "11", formatted=False))
 
 
 def test_raises_for_an_area_code_not_in_force() -> None:
     with pytest.raises(ValidationError) as caught:
-        Telefone.generate("mobile", "20")
+        Phone.generate("mobile", "20")
     assert caught.value.document == "phone"
     assert caught.value.reason is ReasonCode.UNKNOWN_UF
     assert caught.value.normalized == "20"
     with pytest.raises(ValidationError) as other:
-        Telefone.generate("landline", 52)
+        Phone.generate("landline", 52)
     assert other.value.normalized == "52"
 
 
 def test_raises_for_an_unknown_kind() -> None:
     with pytest.raises(ValueError, match=r"^telefone: unknown type 'fax'$"):
-        Telefone.generate(cast(Any, "fax"))
+        Phone.generate(cast(Any, "fax"))
 
 
 def test_module_functions() -> None:
     assert phone.is_valid("(11) 98765-4321")
     assert not phone.is_valid("(11) 9876-5432")
     assert phone.validate("11987654321").meta == DocumentMeta(type="mobile", uf="SP")
-    assert phone.info("0800 123 4567") == TelefoneInfo("toll_free", None, None)
+    assert phone.info("0800 123 4567") == PhoneInfo("toll_free", None, None)
     assert phone.info("120") is None
     assert phone.format("11987654321") == "(11) 98765-4321"
     assert phone.format_e164("(11) 98765-4321") == "+5511987654321"
@@ -378,9 +374,9 @@ def test_exports() -> None:
             "DocumentMeta",
             "ReasonCode",
             "ShortCodeType",
-            "Telefone",
-            "TelefoneInfo",
-            "TelefoneType",
+            "Phone",
+            "PhoneInfo",
+            "PhoneType",
             "ValidationError",
             "ValidationException",
             "ValidationResult",

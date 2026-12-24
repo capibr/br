@@ -11,26 +11,26 @@ from capibr.core import (
     ValidationResult,
 )
 from capibr.phone._phone import (
+    Phone,
+    PhoneInfo,
+    PhoneType,
     ShortCodeType,
-    Telefone,
-    TelefoneInfo,
-    TelefoneType,
 )
 
 
 def is_valid(value: str) -> bool:
     """Verdadeiro quando ``value`` é um telefone brasileiro válido, com máscara ou sem."""
-    return Telefone(value).is_valid()
+    return Phone(value).is_valid()
 
 
 def validate(value: str) -> ValidationResult:
     """Valida ``value`` e devolve o resultado detalhado (valid, reason, normalized, meta)."""
-    return Telefone(value).validate()
+    return Phone(value).validate()
 
 
-def info(value: str) -> TelefoneInfo | None:
+def info(value: str) -> PhoneInfo | None:
     """Tipo, DDD e estado de um número válido, ou None quando ele não é válido."""
-    return Telefone(value).info()
+    return Phone(value).info()
 
 
 def format(value: str) -> str:  # noqa: A001 (o nome usado em toda linguagem da Capibr)
@@ -38,12 +38,12 @@ def format(value: str) -> str:  # noqa: A001 (o nome usado em toda linguagem da 
 
     Sem validar: um valor que não cabe em nenhuma máscara volta sem máscara.
     """
-    return Telefone(value).format()
+    return Phone(value).format()
 
 
 def format_e164(value: str) -> str:
     """Forma E.164 (``+5511987654321``) para números com DDD; os outros voltam sem máscara."""
-    return Telefone(value).format_e164()
+    return Phone(value).format_e164()
 
 
 def strip(value: str) -> str:
@@ -52,26 +52,26 @@ def strip(value: str) -> str:
     Descarta espaços em branco, pontos, hífens, parênteses, o código do país e o prefixo
     nacional (com ou sem código de seleção de prestadora).
     """
-    return Telefone(value).strip()
+    return Phone(value).strip()
 
 
 def generate(
-    telefone_type: TelefoneType = "mobile",
+    phone_type: PhoneType = "mobile",
     ddd: str | int | None = None,
     *,
     formatted: bool = False,
 ) -> str:
-    """Gera um número válido de ``telefone_type``, com ``ddd`` quando o tipo tem DDD."""
-    return Telefone.generate(telefone_type, ddd, formatted=formatted)
+    """Gera um número válido de ``phone_type``, com ``ddd`` quando o tipo tem DDD."""
+    return Phone.generate(phone_type, ddd, formatted=formatted)
 
 
 __all__ = [
     "DocumentMeta",
+    "Phone",
+    "PhoneInfo",
+    "PhoneType",
     "ReasonCode",
     "ShortCodeType",
-    "Telefone",
-    "TelefoneInfo",
-    "TelefoneType",
     "ValidationError",
     "ValidationException",
     "ValidationResult",
