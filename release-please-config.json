@@ -394,12 +394,26 @@
             "changelog-path": "CHANGELOG.md",
             "exclude-paths": ["packages/js/bank-account/tests"]
         },
+        "packages/js/banks": {
+            "release-type": "node",
+            "component": "banks",
+            "package-name": "@capibr/banks",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/js/banks/tests"]
+        },
         "packages/php/bank-account": {
             "release-type": "php",
             "component": "php-bank-account",
             "package-name": "capibr/bank-account",
             "changelog-path": "CHANGELOG.md",
             "exclude-paths": ["packages/php/bank-account/tests"]
+        },
+        "packages/php/banks": {
+            "release-type": "php",
+            "component": "php-banks",
+            "package-name": "capibr/banks",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/php/banks/tests"]
         },
         "packages/js/fake-data": {
             "release-type": "node",
@@ -603,6 +617,13 @@
             "package-name": "capibr-bank-account",
             "changelog-path": "CHANGELOG.md",
             "exclude-paths": ["packages/python/bank-account/tests"]
+        },
+        "packages/python/banks": {
+            "release-type": "python",
+            "component": "py-banks",
+            "package-name": "capibr-banks",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/python/banks/tests"]
         },
         "packages/python/fake-data": {
             "release-type": "python",
@@ -946,6 +967,20 @@
                 }
             ],
             "exclude-paths": ["packages/java/bank-account/src/test"]
+        },
+        "packages/java/banks": {
+            "release-type": "simple",
+            "component": "java-banks",
+            "package-name": "io.github.capibr:capibr-banks",
+            "changelog-path": "CHANGELOG.md",
+            "extra-files": [
+                {
+                    "type": "xml",
+                    "path": "pom.xml",
+                    "xpath": "/*[local-name()='project']/*[local-name()='version']"
+                }
+            ],
+            "exclude-paths": ["packages/java/banks/src/test"]
         },
         "packages/java/fake-data": {
             "release-type": "simple",

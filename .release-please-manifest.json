@@ -46,7 +46,9 @@
     "packages/js/rg": "0.1.0",
     "packages/php/rg": "0.1.0",
     "packages/js/bank-account": "0.1.0",
+    "packages/js/banks": "0.1.0",
     "packages/php/bank-account": "0.1.0",
+    "packages/php/banks": "0.1.0",
     "packages/js/fake-data": "0.1.0",
     "packages/php/fake-data": "0.1.0",
     "packages/js/faker": "0.1.0",
@@ -76,6 +78,7 @@
     "packages/python/phone": "0.1.0",
     "packages/python/rg": "0.1.0",
     "packages/python/bank-account": "0.1.0",
+    "packages/python/banks": "0.1.0",
     "packages/python/fake-data": "0.1.0",
     "packages/java/core": "0.1.0",
     "packages/java/cpf": "0.1.0",
@@ -101,5 +104,6 @@
     "packages/java/phone": "0.1.0",
     "packages/java/rg": "0.1.0",
     "packages/java/bank-account": "0.1.0",
+    "packages/java/banks": "0.1.0",
     "packages/java/fake-data": "0.1.0"
 }
