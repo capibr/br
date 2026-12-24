@@ -28,15 +28,15 @@ Um validador estende `AbstractValidatableDocument` e implementa `_do_validate()`
 from capibr.core import AbstractValidatableDocument, ReasonCode
 
 
-class Placa(AbstractValidatableDocument):
+class LicensePlate(AbstractValidatableDocument):
     def _document_name(self) -> str:
-        return "placa"
+        return "license-plate"
 
     def _do_validate(self) -> ReasonCode | None:
         return None if len(self.strip()) == 7 else ReasonCode.WRONG_LENGTH
 
 
-Placa("ABC-1234").validate().reason  # ReasonCode.WRONG_LENGTH
+LicensePlate("ABC-1234").validate().reason  # ReasonCode.WRONG_LENGTH
 ```
 
 A classe base cuida das listas de permissão e de bloqueio, de `is_valid()`, de
@@ -46,16 +46,16 @@ A classe base cuida das listas de permissão e de bloqueio, de `is_valid()`, de
 
 Tudo em `capibr.core`:
 
-| Nome                          | O que é                                                                                                                                  |
-| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `AbstractValidatableDocument` | Base dos validadores: `validate()`, `is_valid()`, `validate_or_fail()`, `allow_list()`, `deny_list()`, `raw()`, `strip()`, `format()`    |
-| `ValidatableDocument`         | O contrato (um `Protocol`) que a classe base cumpre                                                                                      |
-| `ReasonCode`                  | Enum (`str`) dos códigos de motivo: `invalid_format`, `wrong_length`, `bad_check_digit`, `unknown_uf`, `known_invalid`, `denied`         |
-| `ValidationResult`            | `valid`, `reason`, `normalized` e `meta`, imutável; `to_dict()` devolve o mesmo formato do objeto do TypeScript                          |
-| `DocumentMeta`                | Os metadados (`uf`, `type`, `brand`, `key_type`, `is_matriz`, `is_alphanumeric`, `pattern`); `to_dict()` usa as chaves `keyType` e afins |
-| `ValidationError`             | Lançada por `validate_or_fail()`, com `document`, `reason` e `normalized`; também exportada como `ValidationException`                   |
-| `random_int`, `random_digits` | Números aleatórios para os geradores de documentos de teste                                                                              |
-| `use_source`                  | Troca a fonte dos números; `use_source(random.Random(42).randint)` deixa a geração repetível, `use_source(None)` volta ao padrão         |
+| Nome                          | O que é                                                                                                                                       |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `AbstractValidatableDocument` | Base dos validadores: `validate()`, `is_valid()`, `validate_or_fail()`, `allow_list()`, `deny_list()`, `raw()`, `strip()`, `format()`         |
+| `ValidatableDocument`         | O contrato (um `Protocol`) que a classe base cumpre                                                                                           |
+| `ReasonCode`                  | Enum (`str`) dos códigos de motivo: `invalid_format`, `wrong_length`, `bad_check_digit`, `unknown_uf`, `known_invalid`, `denied`              |
+| `ValidationResult`            | `valid`, `reason`, `normalized` e `meta`, imutável; `to_dict()` devolve o mesmo formato do objeto do TypeScript                               |
+| `DocumentMeta`                | Os metadados (`uf`, `type`, `brand`, `key_type`, `is_head_office`, `is_alphanumeric`, `pattern`); `to_dict()` usa as chaves `keyType` e afins |
+| `ValidationError`             | Lançada por `validate_or_fail()`, com `document`, `reason` e `normalized`; também exportada como `ValidationException`                        |
+| `random_int`, `random_digits` | Números aleatórios para os geradores de documentos de teste                                                                                   |
+| `use_source`                  | Troca a fonte dos números; `use_source(random.Random(42).randint)` deixa a geração repetível, `use_source(None)` volta ao padrão              |
 
 O que uma subclasse pode sobrescrever: `_do_validate()` e `_document_name()` (obrigatórios),
 `_extract_meta()`, `_sanitize()` (por padrão tira tudo o que não é dígito de 0 a 9) e `_mask()`

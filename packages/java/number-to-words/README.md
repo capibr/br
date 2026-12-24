@@ -1,15 +1,18 @@
 <p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
 
-# capibr-extenso (Java)
+# capibr-number-to-words (Java)
 
 Números, valores em reais e ordinais por extenso em português do Brasil, para Java: de zero a 999
 quatrilhões, com feminino e com a forma `quatorze`, valores em reais com centavos e ordinais de 1 a
 1.999. Sem dependências. A mesma API existe em TypeScript
-([`@capibr/extenso`](https://github.com/capibr/br/tree/main/packages/js/extenso)), em PHP
-([`capibr/extenso`](https://github.com/capibr/br/tree/main/packages/php/extenso)) e em Python
-([`capibr-extenso`](https://github.com/capibr/br/tree/main/packages/python/extenso)).
+([`@capibr/number-to-words`](https://github.com/capibr/br/tree/main/packages/js/number-to-words)),
+em PHP
+([`capibr/number-to-words`](https://github.com/capibr/br/tree/main/packages/php/number-to-words)) e
+em Python
+([`capibr-number-to-words`](https://github.com/capibr/br/tree/main/packages/python/number-to-words)).
 
-**Documentação completa: [capibr.github.io/bibliotecas/extenso](https://capibr.github.io/bibliotecas/extenso)**
+**Documentação completa:
+[capibr.github.io/bibliotecas/number-to-words](https://capibr.github.io/bibliotecas/number-to-words)**
 
 ## Instalação
 
@@ -18,7 +21,7 @@ Maven:
 ```xml
 <dependency>
     <groupId>io.github.capibr</groupId>
-    <artifactId>capibr-extenso</artifactId>
+    <artifactId>capibr-number-to-words</artifactId>
     <version>0.1.0</version>
 </dependency>
 ```
@@ -26,42 +29,44 @@ Maven:
 Gradle:
 
 ```kotlin
-implementation("io.github.capibr:capibr-extenso:0.1.0")
+implementation("io.github.capibr:capibr-number-to-words:0.1.0")
 ```
 
 Java 17 ou mais recente. Sem dependências. O jar é o
-módulo `io.github.capibr.extenso`.
+módulo `io.github.capibr.numbertowords`.
 
 ## Uso
 
 ```java
-import io.github.capibr.extenso.Extenso;
-import io.github.capibr.extenso.NumeroOptions;
-import io.github.capibr.extenso.OrdinalOptions;
+import io.github.capibr.numbertowords.CardinalOptions;
+import io.github.capibr.numbertowords.NumberToWords;
+import io.github.capibr.numbertowords.OrdinalOptions;
 
-Extenso.numero(1234567);
+NumberToWords.cardinal(1234567);
 // "um milhão duzentos e trinta e quatro mil quinhentos e sessenta e sete"
-Extenso.numero(201000, NumeroOptions.defaults().withFeminino(true)); // "duzentas e uma mil"
-Extenso.numero("-14", NumeroOptions.defaults().withQuatorze(true));  // "menos quatorze"
-Extenso.moeda(150);          // "um real e cinquenta centavos" (um número são centavos)
-Extenso.moeda("1000000,01"); // "um milhão de reais e um centavo" (um texto são reais)
-Extenso.ordinal(21, OrdinalOptions.defaults().withFeminino(true)); // "vigésima primeira"
+NumberToWords.cardinal(201000, CardinalOptions.defaults().withFeminine(true)); // "duzentas e uma mil"
+NumberToWords.cardinal("-14", CardinalOptions.defaults().withAlternateFourteen(true));
+// "menos quatorze"
+NumberToWords.currency(150);          // "um real e cinquenta centavos" (um número são centavos)
+NumberToWords.currency("1000000,01"); // "um milhão de reais e um centavo" (um texto são reais)
+NumberToWords.ordinal(21, OrdinalOptions.defaults().withFeminine(true)); // "vigésima primeira"
 ```
 
 ## API
 
-| Java                          | TypeScript            | O que faz                                                                                         |
-| ----------------------------- | --------------------- | ------------------------------------------------------------------------------------------------- |
-| `Extenso.numero(v, options)`  | `numero(v, options)`  | Um inteiro por extenso, de zero a 999 quatrilhões                                                 |
-| `Extenso.moeda(v, options)`   | `moeda(v, options)`   | Um valor em reais: um `long` ou `BigInteger` em centavos, ou um texto em reais com até duas casas |
-| `Extenso.ordinal(v, options)` | `ordinal(v, options)` | Um ordinal de 1 a 1.999                                                                           |
+| Java                                 | TypeScript             | O que faz                                                                                         |
+| ------------------------------------ | ---------------------- | ------------------------------------------------------------------------------------------------- |
+| `NumberToWords.cardinal(v, options)` | `cardinal(v, options)` | Um inteiro por extenso, de zero a 999 quatrilhões                                                 |
+| `NumberToWords.currency(v, options)` | `currency(v, options)` | Um valor em reais: um `long` ou `BigInteger` em centavos, ou um texto em reais com até duas casas |
+| `NumberToWords.ordinal(v, options)`  | `ordinal(v, options)`  | Um ordinal de 1 a 1.999                                                                           |
 
-`numero()` aceita um `long`, um `BigInteger` (para chegar a 999 quatrilhões sem o limite do
-`long`) ou um texto de dígitos ASCII com um `-` opcional na frente; `moeda()` aceita um `long` ou
+`cardinal()` aceita um `long`, um `BigInteger` (para chegar a 999 quatrilhões sem o limite do
+`long`) ou um texto de dígitos ASCII com um `-` opcional na frente; `currency()` aceita um `long` ou
 um `BigInteger` em centavos, ou um texto em reais com até duas casas depois de um ponto ou de uma
 vírgula; `ordinal()` aceita um `long` ou um texto de dígitos. Cada método tem a versão sem
 `options`. As opções são records com `defaults()` e métodos `with...` que devolvem uma cópia:
-`NumeroOptions(feminino, quatorze)`, `MoedaOptions(quatorze)` e `OrdinalOptions(feminino)`. Um
+`CardinalOptions(feminine, alternateFourteen)`, `CurrencyOptions(alternateFourteen)` e
+`OrdinalOptions(feminine)`. Um
 valor `null`, um texto que não é número, um número de mais de 18 dígitos e um ordinal fora de 1 a
 1.999 lançam `IllegalArgumentException`.
 
@@ -74,10 +79,11 @@ valor `null`, um texto que não é número, um número de mais de 18 dígitos e 
 - **Mil** sem "um": `mil`, `mil e um`. Milhão, bilhão, trilhão e quatrilhão são substantivos:
   `um milhão`, `dois milhões`, e na moeda `um milhão de reais` quando o valor fecha em milhões
   (mas `um milhão e quinhentos mil reais`).
-- **Feminino** (`feminino`): `uma`, `duas` e as centenas (`duzentas`) nas unidades e no milhar,
+- **Feminino** (`withFeminine`): `uma`, `duas` e as centenas (`duzentas`) nas unidades e no milhar,
   porque mil concorda com o substantivo (`duzentas mil pessoas`); milhão e os maiores são
   masculinos (`dois milhões de pessoas`).
-- **14**: `catorze` por padrão; com `quatorze`, `quatorze`. As duas formas estão corretas.
+- **14**: `catorze` por padrão; com `withAlternateFourteen(true)`, `quatorze`. As duas formas estão
+  corretas.
 - **Moeda**: `um real`, `dois reais`, `um centavo`, `um real e cinquenta centavos`; zero é
   `zero reais`.
 - **Ordinais** de 1 a 1.999, sem hífen: `décimo primeiro`, `tricentésimo vigésimo quarto`,

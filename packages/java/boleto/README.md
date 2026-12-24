@@ -48,10 +48,10 @@ Boleto.format("03399028270335666124357800201014820460000027371");
 // "03399.02827 03356.661243 57800.201014 8 20460000027371"
 Boleto.toBarcode("03399.02827 03356.661243 57800.201014 8 20460000027371");
 // Optional[03398204600000273719028203356661245780020101]
-Boleto.toLinhaDigitavel("03398204600000273719028203356661245780020101");
+Boleto.toDigitableLine("03398204600000273719028203356661245780020101");
 // Optional[03399028270335666124357800201014820460000027371]
 Boleto.generate();                             // uma linha de boleto bancário, sem máscara
-Boleto.generate(BoletoType.ARRECADACAO, true); // uma linha de arrecadação, com máscara
+Boleto.generate(BoletoType.COLLECTION, true); // uma linha de arrecadação, com máscara
 
 BoletoInfo info = Boleto.parse("03399.02827 03356.661243 57800.201014 8 20460000027371").orElseThrow();
 info.bankCode();      // "033"
@@ -76,7 +76,7 @@ try {
 ```
 
 As listas comparam só os dígitos. A lista de permissão vence tudo, e um valor aceito por ela não
-traz `meta`. `parse()`, `toBarcode()` e `toLinhaDigitavel()` leem o número em si e não consultam
+traz `meta`. `parse()`, `toBarcode()` e `toDigitableLine()` leem o número em si e não consultam
 as listas.
 
 ## API
@@ -89,15 +89,15 @@ as listas.
 | `Boleto.strip(v)`                  | `strip(v)`                  | Tira tudo o que não é dígito                                                                           |
 | `Boleto.parse(v)`                  | `parse(v)`                  | `Optional<BoletoInfo>` com os dados do boleto, vazio quando ele não é válido                           |
 | `Boleto.toBarcode(v)`              | `toBarcode(v)`              | `Optional` com o código de barras de 44 dígitos                                                        |
-| `Boleto.toLinhaDigitavel(v)`       | `toLinhaDigitavel(v)`       | `Optional` com a linha digitável, só os dígitos                                                        |
+| `Boleto.toDigitableLine(v)`        | `toDigitableLine(v)`        | `Optional` com a linha digitável, só os dígitos                                                        |
 | `Boleto.generate(type, formatted)` | `generate(type, formatted)` | Uma linha digitável válida e aleatória, para dados de teste (`generate()` é bancário, sem máscara)     |
 | `new Boleto(v)`                    | `new Boleto(v)`             | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()`                     |
 
-`BoletoInfo` é um record com os componentes do TypeScript (`type`, `barcode`, `linhaDigitavel`,
+`BoletoInfo` é um record com os componentes do TypeScript (`type`, `barcode`, `digitableLine`,
 `bankCode`, `currencyCode`, `dueFactor`, `dueDate`, `amountInCents`, `segment`, `segmentName`,
 `valueIdentifier`, `freeField`); o que não se aplica à família vem `null`, `dueDate` é um
 `LocalDate` e `toMap()` dá os nomes e os valores do TypeScript. A família é o enum `BoletoType`
-(`BANCARIO` e `ARRECADACAO`, com `code()` igual ao texto do TypeScript), e `generate(null)` lança
+(`BANK` e `COLLECTION`, com `code()` igual ao texto do TypeScript), e `generate(null)` lança
 `IllegalArgumentException`.
 
 Motivos de rejeição, na ordem em que são verificados (as listas vêm antes do cálculo):

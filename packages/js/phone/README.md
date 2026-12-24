@@ -1,31 +1,32 @@
 <p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
 
-# @capibr/telefone
+# @capibr/phone
 
 Validação, formatação e geração de números de telefone do Brasil para TypeScript e JavaScript, pelas
 regras de numeração da Anatel: fixo, celular, satélite, os números não geográficos (0300, 0303,
 0500, 0800 e 0900) e os códigos de serviços de utilidade pública e de emergência (190, 192, 193 e
 outros). Funciona offline. A mesma API existe em PHP
-([`capibr/telefone`](https://github.com/capibr/br/tree/main/packages/php/telefone)), em Python
-([`capibr-telefone`](https://github.com/capibr/br/tree/main/packages/python/telefone)) e em Java
-([`capibr-telefone`](https://github.com/capibr/br/tree/main/packages/java/telefone)).
+([`capibr/phone`](https://github.com/capibr/br/tree/main/packages/php/phone)), em Python
+([`capibr-phone`](https://github.com/capibr/br/tree/main/packages/python/phone)) e em Java
+([`capibr-phone`](https://github.com/capibr/br/tree/main/packages/java/phone)).
 
-**Documentação completa: [capibr.github.io/bibliotecas/telefone](https://capibr.github.io/bibliotecas/telefone)**
+**Documentação completa:
+[capibr.github.io/bibliotecas/phone](https://capibr.github.io/bibliotecas/phone)**
 
 ## Instalação
 
 ```sh
-npm install @capibr/telefone
+npm install @capibr/phone
 ```
 
 Node.js 22 ou mais recente. Pacote ESM com tipos incluídos; em CommonJS,
-`require('@capibr/telefone')` funciona a partir do Node.js 22.12. Depende de
+`require('@capibr/phone')` funciona a partir do Node.js 22.12. Depende de
 [`@capibr/core`](../core) e de [`@capibr/ddd`](../ddd), que traz a tabela de códigos DDD.
 
 ## Uso
 
 ```ts
-import { format, formatE164, generate, info, isValid, strip, validate } from '@capibr/telefone';
+import { format, formatE164, generate, info, isValid, strip, validate } from '@capibr/phone';
 
 isValid('(11) 98765-4321'); // true
 isValid('+55 11 98765-4321'); // true
@@ -53,12 +54,12 @@ generate('toll_free', null, true); // um 0800, com máscara
 Com a classe você tem listas de permissão e de bloqueio e a versão que lança exceção:
 
 ```ts
-import { Telefone, ValidationException } from '@capibr/telefone';
+import { Phone, ValidationException } from '@capibr/phone';
 
-new Telefone('+55 11 98765-4321').denyList(['11987654321']).validate().reason; // 'denied'
+new Phone('+55 11 98765-4321').denyList(['11987654321']).validate().reason; // 'denied'
 
 try {
-    new Telefone('(20) 98765-4321').validateOrFail();
+    new Phone('(20) 98765-4321').validateOrFail();
 } catch (e) {
     if (e instanceof ValidationException) {
         e.reason; // 'unknown_uf'
@@ -70,16 +71,16 @@ As listas comparam na forma nacional, sem separadores, sem `+55` e sem o `0` do 
 
 ## API
 
-| Função ou método                                           | Devolve                | O que faz                                                                                           |
-| ---------------------------------------------------------- | ---------------------- | --------------------------------------------------------------------------------------------------- |
-| `isValid(value)`                                           | `boolean`              | `true` quando é um número válido                                                                    |
-| `validate(value)`                                          | `ValidationResult`     | `{ valid, reason, normalized, meta }`; `meta` traz `type` e `uf`                                    |
-| `info(value)`                                              | `TelefoneInfo \| null` | `{ type, ddd, uf }` de um número válido                                                             |
-| `format(value)`                                            | `string`               | Forma nacional; o que não cabe na máscara volta sem separadores                                     |
-| `formatE164(value)`                                        | `string`               | `+55` e o número, para os que têm DDD; os outros voltam sem separadores                             |
-| `strip(value)`                                             | `string`               | Forma nacional sem separadores                                                                      |
-| `generate(type = 'mobile', ddd = null, formatted = false)` | `string`               | Um número válido do tipo pedido, para dados de teste                                                |
-| `new Telefone(value)`                                      | `Telefone`             | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()`, `info()` e `formatE164()` |
+| Função ou método                                           | Devolve             | O que faz                                                                                           |
+| ---------------------------------------------------------- | ------------------- | --------------------------------------------------------------------------------------------------- |
+| `isValid(value)`                                           | `boolean`           | `true` quando é um número válido                                                                    |
+| `validate(value)`                                          | `ValidationResult`  | `{ valid, reason, normalized, meta }`; `meta` traz `type` e `uf`                                    |
+| `info(value)`                                              | `PhoneInfo \| null` | `{ type, ddd, uf }` de um número válido                                                             |
+| `format(value)`                                            | `string`            | Forma nacional; o que não cabe na máscara volta sem separadores                                     |
+| `formatE164(value)`                                        | `string`            | `+55` e o número, para os que têm DDD; os outros voltam sem separadores                             |
+| `strip(value)`                                             | `string`            | Forma nacional sem separadores                                                                      |
+| `generate(type = 'mobile', ddd = null, formatted = false)` | `string`            | Um número válido do tipo pedido, para dados de teste                                                |
+| `new Phone(value)`                                         | `Phone`             | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()`, `info()` e `formatE164()` |
 
 `generate()` lança `ValidationException` (motivo `unknown_uf`) para um DDD que não está em
 vigor e `RangeError` para um tipo desconhecido. O DDD é ignorado nos tipos sem DDD. Os números
@@ -126,7 +127,7 @@ Motivos de rejeição, na ordem em que são verificados (as listas vêm antes):
 - Anatel, [Serviços de Utilidade Pública e de Emergência](https://www.gov.br/anatel/pt-br/regulado/numeracao/codigos-nacionais/servicos-de-utilidade-publica-e-de-emergencia)
   (página atualizada em 22/06/2023): a lista de códigos de emergência e de utilidade pública,
   com as extensões dos códigos 103, 105 e 106. A lista está em
-  `scripts/codigos-utilidade-publica.json` e `scripts/generate.mjs` gera `src/short-codes.ts`.
+  `scripts/public-utility-codes.json` e `scripts/generate.mjs` gera `src/short-codes.ts`.
 - Os DDDs vêm de [`@capibr/ddd`](../ddd), que cita as próprias fontes.
 
 ## Licença

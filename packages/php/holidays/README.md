@@ -1,20 +1,21 @@
 <p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
 
-# capibr/feriados
+# capibr/holidays
 
 Feriados nacionais e estaduais do Brasil e pontos facultativos federais, para qualquer ano de 1950 a
 9999, em PHP. Funciona offline: as datas fixas vêm da lei de cada feriado e as móveis (Carnaval,
 Sexta-feira Santa, Corpus Christi) são contadas a partir da Páscoa. A mesma API existe em TypeScript
-([`@capibr/feriados`](https://github.com/capibr/br/tree/main/packages/js/feriados)), em Python
-([`capibr-feriados`](https://github.com/capibr/br/tree/main/packages/python/feriados)) e em Java
-([`capibr-feriados`](https://github.com/capibr/br/tree/main/packages/java/feriados)).
+([`@capibr/holidays`](https://github.com/capibr/br/tree/main/packages/js/holidays)), em Python
+([`capibr-holidays`](https://github.com/capibr/br/tree/main/packages/python/holidays)) e em Java
+([`capibr-holidays`](https://github.com/capibr/br/tree/main/packages/java/holidays)).
 
-**Documentação completa: [capibr.github.io/bibliotecas/feriados](https://capibr.github.io/bibliotecas/feriados)**
+**Documentação completa:
+[capibr.github.io/bibliotecas/holidays](https://capibr.github.io/bibliotecas/holidays)**
 
 ## Instalação
 
 ```sh
-composer require capibr/feriados
+composer require capibr/holidays
 ```
 
 PHP 8.3 ou mais recente. Sem dependências.
@@ -22,15 +23,15 @@ PHP 8.3 ou mais recente. Sem dependências.
 ## Uso
 
 ```php
-use Capibr\Feriados\Feriados;
+use Capibr\Holidays\Holidays;
 
-Feriados::isHoliday('2026-04-21');                  // true (Tiradentes)
-Feriados::isHoliday('2026-02-17');                  // false: Carnaval é ponto facultativo
-Feriados::isHoliday('2026-02-17', optional: true);  // true
-Feriados::isHoliday('2026-07-09', 'SP');            // true (Revolução Constitucionalista)
-Feriados::isHoliday(new DateTimeImmutable('2026-12-25 23:30')); // true
+Holidays::isHoliday('2026-04-21');                 // true (Tiradentes)
+Holidays::isHoliday('2026-02-17');                 // false: Carnaval é ponto facultativo
+Holidays::isHoliday('2026-02-17', optional: true); // true
+Holidays::isHoliday('2026-07-09', 'SP');           // true (Revolução Constitucionalista)
+Holidays::isHoliday(new DateTimeImmutable('2026-12-25 23:30')); // true
 
-$holiday = Feriados::nextHoliday('2026-12-23');
+$holiday = Holidays::nextHoliday('2026-12-23');
 $holiday->date;       // '2026-12-25'
 $holiday->name;       // 'Natal'
 $holiday->type;       // HolidayType::National
@@ -38,22 +39,22 @@ $holiday->uf;         // null
 $holiday->law;        // 'Lei nº 662/1949, art. 1º (redação da Lei nº 10.607/2002)'
 $holiday->dateTime(); // DateTimeImmutable de 2026-12-25 00:00
 
-foreach (Feriados::holidays(2026, 'ES') as $h) {
+foreach (Holidays::holidays(2026, 'ES') as $h) {
     echo $h->date, ' ', $h->type->value, ' ', $h->name, PHP_EOL;
 }
 
-Feriados::easter(2026); // '2026-04-05'
+Holidays::easter(2026); // '2026-04-05'
 ```
 
 ## API
 
 | Método                                         | Devolve         | O que faz                                                                               |
 | ---------------------------------------------- | --------------- | --------------------------------------------------------------------------------------- |
-| `Feriados::holidays($year, $uf = null)`        | `list<Holiday>` | Feriados e pontos facultativos do ano, em ordem de data; com `$uf`, os do estado também |
-| `Feriados::isHoliday($date, $uf, $optional)`   | `bool`          | `true` em feriado nacional ou do estado de `$uf`; ponto facultativo só com `$optional`  |
-| `Feriados::nextHoliday($date, $uf, $optional)` | `Holiday`       | O primeiro feriado depois de `$date` (a própria data não conta), com as mesmas regras   |
-| `Feriados::easter($year)`                      | `string`        | O domingo de Páscoa do ano                                                              |
-| `Feriados::UFS`                                | `list<string>`  | As 27 siglas, em ordem alfabética                                                       |
+| `Holidays::holidays($year, $uf = null)`        | `list<Holiday>` | Feriados e pontos facultativos do ano, em ordem de data; com `$uf`, os do estado também |
+| `Holidays::isHoliday($date, $uf, $optional)`   | `bool`          | `true` em feriado nacional ou do estado de `$uf`; ponto facultativo só com `$optional`  |
+| `Holidays::nextHoliday($date, $uf, $optional)` | `Holiday`       | O primeiro feriado depois de `$date` (a própria data não conta), com as mesmas regras   |
+| `Holidays::easter($year)`                      | `string`        | O domingo de Páscoa do ano                                                              |
+| `Holidays::UFS`                                | `list<string>`  | As 27 siglas, em ordem alfabética                                                       |
 
 `$date` é um texto `Y-m-d` ou um `DateTimeInterface` (lido pelo seu próprio dia, com
 `format('Y-m-d')` no fuso do objeto). `$uf` ignora maiúsculas e espaços em volta (`' sp '` vale

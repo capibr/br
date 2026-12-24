@@ -45,7 +45,9 @@ Os tipos de `validar`, `formatar` e `limpar` são `cpf`, `cnpj`, `pix`, `ie` (co
 `cnh`, `renavam`, `placa`, `pis`, `cns`, `titulo-eleitor`, `certidao`, `cartao`, `cep`,
 `boleto`, `pix-copia-e-cola`, `chave-nfe`, `telefone`, `rg` (com `--uf` ou `--cin`) e
 `conta-bancaria` (agência e conta, com `--banco`). `gerar` faz os mesmos documentos e também
-`pessoa`, `empresa`, `veiculo` e `cartao`, do [`@capibr/gerador`](../gerador).
+`pessoa`, `empresa`, `veiculo` e `cartao`, do [`@capibr/fake-data`](../fake-data). Os tipos
+aceitam também o nome do pacote em inglês: `phone`, `license-plate`, `payment-card` e
+`bank-account`, e no `gerar` também `person`, `company` e `vehicle`.
 
 ## Exemplos
 
@@ -104,7 +106,7 @@ capibr validar cnpj --json < cnpjs.txt > resultado.json
 ## Mesma semente, mesmos dados
 
 `gerar --semente N` dá sempre os mesmos dados, e a primeira pessoa, empresa, veículo ou cartão
-de uma semente é o mesmo que o `@capibr/gerador` devolve com `seed: N` (e o gerador das outras
+de uma semente é o mesmo que o `@capibr/fake-data` devolve com `seed: N` (e o gerador das outras
 linguagens com a mesma semente). Para que não mude com o passar dos dias, passe também
 `--referencia AAAA-MM-DD`. Com `--qtd`, os itens seguem a mesma sequência da semente. Os dados
 gerados são fictícios e servem só para testes.

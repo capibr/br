@@ -1,16 +1,17 @@
 <p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
 
-# @capibr/gerador
+# @capibr/fake-data
 
 Gerador de dados de teste coerentes do Brasil para TypeScript e JavaScript: pessoa, empresa, veículo
 e cartão, com documentos que passam na validação dos próprios pacotes Capibr e que combinam entre si
 (o título de eleitor, o CEP, o DDD e a Inscrição Estadual são da mesma UF). Com uma semente, a mesma
 chamada devolve os mesmos dados em todas as linguagens. Funciona offline. A mesma API existe em PHP
-([`capibr/gerador`](https://github.com/capibr/br/tree/main/packages/php/gerador)), em Python
-([`capibr-gerador`](https://github.com/capibr/br/tree/main/packages/python/gerador)) e em Java
-([`capibr-gerador`](https://github.com/capibr/br/tree/main/packages/java/gerador)).
+([`capibr/fake-data`](https://github.com/capibr/br/tree/main/packages/php/fake-data)), em Python
+([`capibr-fake-data`](https://github.com/capibr/br/tree/main/packages/python/fake-data)) e em Java
+([`capibr-fake-data`](https://github.com/capibr/br/tree/main/packages/java/fake-data)).
 
-**Documentação completa: [capibr.github.io/bibliotecas/gerador](https://capibr.github.io/bibliotecas/gerador)**
+**Documentação completa:
+[capibr.github.io/bibliotecas/fake-data](https://capibr.github.io/bibliotecas/fake-data)**
 
 > Os dados são fictícios e servem só para testes, exemplos e desenvolvimento. Um número gerado
 > pode coincidir com o de uma pessoa ou empresa real: não use os dados para se passar por
@@ -19,21 +20,21 @@ chamada devolve os mesmos dados em todas as linguagens. Funciona offline. A mesm
 ## Instalação
 
 ```sh
-npm install @capibr/gerador
+npm install @capibr/fake-data
 ```
 
 Node.js 22 ou mais recente. Pacote ESM com tipos incluídos; em CommonJS,
-`require('@capibr/gerador')` funciona a partir do Node.js 22.12. Depende de
+`require('@capibr/fake-data')` funciona a partir do Node.js 22.12. Depende de
 [`@capibr/core`](../core) e dos pacotes dos documentos que gera (`cpf`, `cnpj`, `ie`, `rg`,
-`cnh`, `titulo-eleitor`, `pis`, `cns`, `cep`, `ddd`, `telefone`, `pix`, `placa`, `renavam` e
-`cartao`).
+`cnh`, `titulo-eleitor`, `pis`, `cns`, `cep`, `ddd`, `phone`, `pix`, `license-plate`, `renavam` e
+`payment-card`).
 
 ## Uso
 
 ```ts
-import { cartao, empresa, pessoa, veiculo, withSeed } from '@capibr/gerador';
+import { company, paymentCard, person, vehicle, withSeed } from '@capibr/fake-data';
 
-pessoa({ seed: 42, uf: 'MT', pix: 'email', formatted: true, referenceDate: '2026-12-23' });
+person({ seed: 42, uf: 'MT', pix: 'email', formatted: true, referenceDate: '2026-12-23' });
 // {
 //   name: 'Rodrigo Teixeira Marques',
 //   sex: 'M',
@@ -53,7 +54,7 @@ pessoa({ seed: 42, uf: 'MT', pix: 'email', formatted: true, referenceDate: '2026
 //   pix: { type: 'email', key: 'rodrigo.marques40@example.com' },
 // }
 
-empresa({ seed: 42, uf: 'SP', formatted: true, referenceDate: '2026-12-23' });
+company({ seed: 42, uf: 'SP', formatted: true, referenceDate: '2026-12-23' });
 // {
 //   legalName: 'Moreira Comércio de Calçados Ltda EPP',
 //   tradeName: 'Calçados Moreira',
@@ -66,14 +67,14 @@ empresa({ seed: 42, uf: 'SP', formatted: true, referenceDate: '2026-12-23' });
 //   email: 'contato@calcados-moreira.example.com',
 // }
 
-empresa({ uf: 'SP', alphanumeric: true }).cnpj; // um CNPJ alfanumérico, como 'O6I9MVH8VQB791'
+company({ uf: 'SP', alphanumeric: true }).cnpj; // um CNPJ alfanumérico, como 'O6I9MVH8VQB791'
 
-veiculo({ seed: 42, referenceDate: '2026-12-23' });
-// { placa: 'PLW6E52', renavam: '68428731561', modelYear: 2019 }
+vehicle({ seed: 42, referenceDate: '2026-12-23' });
+// { licensePlate: 'PLW6E52', renavam: '68428731561', modelYear: 2019 }
 
-veiculo({ oldPlate: true, formatted: true }).placa; // placa no padrão antigo, como 'PLW-6152'
+vehicle({ oldPlate: true, formatted: true }).licensePlate; // placa no padrão antigo, como 'PLW-6152'
 
-cartao({ seed: 42, brand: 'mastercard', formatted: true, referenceDate: '2026-12-23' });
+paymentCard({ seed: 42, brand: 'mastercard', formatted: true, referenceDate: '2026-12-23' });
 // { number: '5348 6152 6842 8732', brand: 'mastercard', expiry: '03/31' }
 ```
 
@@ -90,9 +91,9 @@ Para gerar vários registros a partir de uma semente só, use `withSeed()`:
 
 ```ts
 const [cliente, outroCliente, fornecedor] = withSeed(7, () => [
-    pessoa({ referenceDate: '2026-12-23' }),
-    pessoa({ referenceDate: '2026-12-23' }),
-    empresa({ referenceDate: '2026-12-23' }),
+    person({ referenceDate: '2026-12-23' }),
+    person({ referenceDate: '2026-12-23' }),
+    company({ referenceDate: '2026-12-23' }),
 ]);
 ```
 
@@ -108,12 +109,12 @@ segredos.
 
 ## API
 
-| Gerador     | Campos                                                                                                                               |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `pessoa()`  | `name`, `sex`, `birthDate`, `age`, `cpf`, `rg`, `cnh`, `tituloEleitor`, `pis`, `cns`, `uf`, `cep`, `phone`, `mobile`, `email`, `pix` |
-| `empresa()` | `legalName` (razão social), `tradeName` (nome fantasia), `cnpj`, `ie`, `uf`, `openingDate`, `cep`, `phone`, `email`                  |
-| `veiculo()` | `placa`, `renavam`, `modelYear`                                                                                                      |
-| `cartao()`  | `number`, `brand`, `expiry`                                                                                                          |
+| Gerador         | Campos                                                                                                                               |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `person()`      | `name`, `sex`, `birthDate`, `age`, `cpf`, `rg`, `cnh`, `tituloEleitor`, `pis`, `cns`, `uf`, `cep`, `phone`, `mobile`, `email`, `pix` |
+| `company()`     | `legalName` (razão social), `tradeName` (nome fantasia), `cnpj`, `ie`, `uf`, `openingDate`, `cep`, `phone`, `email`                  |
+| `vehicle()`     | `licensePlate`, `renavam`, `modelYear`                                                                                               |
+| `paymentCard()` | `number`, `brand`, `expiry`                                                                                                          |
 
 O que combina com o quê:
 
@@ -141,14 +142,14 @@ Todas são opcionais.
 | `seed`          | todos               | sorteio novo | Inteiro de -(2^53 - 1) a 2^53 - 1: mesma semente, mesmos dados, em todas as linguagens       |
 | `formatted`     | todos               | `false`      | Documentos com máscara saem mascarados (CPF, CNPJ, PIS, CNS, CEP, telefones, placa e cartão) |
 | `referenceDate` | todos               | hoje (UTC)   | Dia (`YYYY-MM-DD`, de 1900 em diante) de onde contam idade, abertura, ano e validade         |
-| `uf`            | `pessoa`, `empresa` | sorteada     | Sigla da UF, maiúsculas ou minúsculas                                                        |
-| `sex`           | `pessoa`            | sorteado     | `'F'` ou `'M'`                                                                               |
-| `minAge`        | `pessoa`            | `18`         | Idade mínima, de 18 a 100                                                                    |
-| `maxAge`        | `pessoa`            | `80`         | Idade máxima, de 18 a 100 e não menor que `minAge`                                           |
-| `pix`           | `pessoa`            | sem chave    | `'cpf'`, `'email'`, `'phone'` ou `'evp'`                                                     |
-| `alphanumeric`  | `empresa`           | `false`      | CNPJ alfanumérico                                                                            |
-| `oldPlate`      | `veiculo`           | `false`      | Placa no padrão antigo (ABC1234) em vez do Mercosul (ABC1D23)                                |
-| `brand`         | `cartao`            | `'visa'`     | `'visa'`, `'mastercard'`, `'amex'`, `'elo'` ou `'hipercard'`                                 |
+| `uf`            | `person`, `company` | sorteada     | Sigla da UF, maiúsculas ou minúsculas                                                        |
+| `sex`           | `person`            | sorteado     | `'F'` ou `'M'`                                                                               |
+| `minAge`        | `person`            | `18`         | Idade mínima, de 18 a 100                                                                    |
+| `maxAge`        | `person`            | `80`         | Idade máxima, de 18 a 100 e não menor que `minAge`                                           |
+| `pix`           | `person`            | sem chave    | `'cpf'`, `'email'`, `'phone'` ou `'evp'`                                                     |
+| `alphanumeric`  | `company`           | `false`      | CNPJ alfanumérico                                                                            |
+| `oldPlate`      | `vehicle`           | `false`      | Placa no padrão antigo (ABC1234) em vez do Mercosul (ABC1D23)                                |
+| `brand`         | `paymentCard`       | `'visa'`     | `'visa'`, `'mastercard'`, `'amex'`, `'elo'` ou `'hipercard'`                                 |
 
 Uma UF que não existe lança `ValidationException` com o motivo `unknown_uf`; as outras opções
 fora do intervalo lançam `RangeError`.
@@ -168,7 +169,7 @@ Os veículos não têm marca nem modelo.
 
 ## Cartão
 
-`cartao()` serve só para testes: o número é de uma bandeira e passa no algoritmo de Luhn, mas
+`paymentCard()` serve só para testes: o número é de uma bandeira e passa no algoritmo de Luhn, mas
 nenhum emissor o criou, então não paga nada. Use-o apenas onde um teste precisa de um número bem
 formado. Não há nome do titular nem código de segurança.
 

@@ -1,22 +1,23 @@
 <p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
 
-# capibr-conta-bancaria
+# capibr-bank-account
 
 Validação, formatação e geração de agência e conta corrente com dígito verificador para Python, dos
 bancos que publicam a própria regra: Banco do Brasil (001), Santander (033), Bradesco (237) e Itaú
 (341). Um banco cuja regra o pacote não implementa é `unsupported_bank`, nunca válido. A mesma API
 existe em TypeScript
-([`@capibr/conta-bancaria`](https://github.com/capibr/br/tree/main/packages/js/conta-bancaria)), em
-PHP ([`capibr/conta-bancaria`](https://github.com/capibr/br/tree/main/packages/php/conta-bancaria))
+([`@capibr/bank-account`](https://github.com/capibr/br/tree/main/packages/js/bank-account)), em
+PHP ([`capibr/bank-account`](https://github.com/capibr/br/tree/main/packages/php/bank-account))
 e em Java
-([`capibr-conta-bancaria`](https://github.com/capibr/br/tree/main/packages/java/conta-bancaria)).
+([`capibr-bank-account`](https://github.com/capibr/br/tree/main/packages/java/bank-account)).
 
-**Documentação completa: [capibr.github.io/bibliotecas/conta-bancaria](https://capibr.github.io/bibliotecas/conta-bancaria)**
+**Documentação completa:
+[capibr.github.io/bibliotecas/bank-account](https://capibr.github.io/bibliotecas/bank-account)**
 
 ## Instalação
 
 ```sh
-pip install capibr-conta-bancaria
+pip install capibr-bank-account
 ```
 
 Python 3.10 ou mais recente. Sem dependências além de [`capibr-core`](../core). O pacote traz tipos
@@ -25,27 +26,27 @@ Python 3.10 ou mais recente. Sem dependências além de [`capibr-core`](../core)
 ## Uso
 
 ```python
-from capibr import conta_bancaria
+from capibr import bank_account
 
-conta_bancaria.is_valid("001", "1234-3", "12345678-9")  # True
-result = conta_bancaria.validate(341, "0057", "72192-1")
-result.reason, result.field  # ('bad_check_digit', 'conta')
-conta_bancaria.format("033", "2001", "1038237-7")  # AgenciaConta(agencia='2001', conta='01038237-7')
-conta_bancaria.supported_banks()  # ['001', '033', '237', '341']
-conta_bancaria.generate("237", formatted=True)  # uma agência e uma conta válidas do Bradesco
+bank_account.is_valid("001", "1234-3", "12345678-9")  # True
+result = bank_account.validate(341, "0057", "72192-1")
+result.reason, result.field  # ('bad_check_digit', 'account')
+bank_account.format("033", "2001", "1038237-7")  # BranchAndAccount(branch='2001', account='01038237-7')
+bank_account.supported_banks()  # ['001', '033', '237', '341']
+bank_account.generate("237", formatted=True)  # uma agência e uma conta válidas do Bradesco
 ```
 
 ## API
 
-| Python                            | TypeScript                       | O que faz                                                                        |
-| --------------------------------- | -------------------------------- | -------------------------------------------------------------------------------- |
-| `validate(bank, agencia, conta)`  | `validate(bank, agencia, conta)` | `ContaBancariaResult` com `valid`, `reason`, `field`, `bank`, `agencia`, `conta` |
-| `is_valid(bank, agencia, conta)`  | `isValid(bank, agencia, conta)`  | `True` quando agência e conta são válidas, dígitos incluídos                     |
-| `format(bank, agencia, conta)`    | `format(bank, agencia, conta)`   | `AgenciaConta` no leiaute do banco                                               |
-| `strip(value)`                    | `strip(value)`                   | Tira espaços, pontos e hífens e põe as letras ASCII em maiúscula                 |
-| `generate(bank, formatted=False)` | `generate(bank, formatted)`      | `AgenciaConta` válida, para dados de teste (`ValueError` para outro banco)       |
-| `supported_banks()`               | `supportedBanks()`               | Os códigos COMPE dos bancos suportados                                           |
-| `is_supported(bank)`              | `isSupported(bank)`              | `True` para um banco suportado (`1`, `"001"`, `" 341 "`)                         |
+| Python                            | TypeScript                        | O que faz                                                                       |
+| --------------------------------- | --------------------------------- | ------------------------------------------------------------------------------- |
+| `validate(bank, branch, account)` | `validate(bank, branch, account)` | `BankAccountResult` com `valid`, `reason`, `field`, `bank`, `branch`, `account` |
+| `is_valid(bank, branch, account)` | `isValid(bank, branch, account)`  | `True` quando agência e conta são válidas, dígitos incluídos                    |
+| `format(bank, branch, account)`   | `format(bank, branch, account)`   | `BranchAndAccount` no leiaute do banco                                          |
+| `strip(value)`                    | `strip(value)`                    | Tira espaços, pontos e hífens e põe as letras ASCII em maiúscula                |
+| `generate(bank, formatted=False)` | `generate(bank, formatted)`       | `BranchAndAccount` válida, para dados de teste (`ValueError` para outro banco)  |
+| `supported_banks()`               | `supportedBanks()`                | Os códigos COMPE dos bancos suportados                                          |
+| `is_supported(bank)`              | `isSupported(bank)`               | `True` para um banco suportado (`1`, `"001"`, `" 341 "`)                        |
 
 `reason` é um texto (`"invalid_format"`, `"wrong_length"`, `"bad_check_digit"` ou
 `"unsupported_bank"`), igual ao valor do `ReasonCode` correspondente.
@@ -57,7 +58,7 @@ pode vir sem os zeros à esquerda.
 Motivos (`reason`), na ordem em que são verificados: `unsupported_bank` (o banco não está na
 lista ou o código não tem a forma de um), depois a agência e a conta, cada uma com
 `invalid_format` (caractere que não cabe), `wrong_length` (quantidade de dígitos errada) e
-`bad_check_digit`. `field` diz a qual entrada o motivo se refere: `bank`, `agencia` ou `conta`.
+`bad_check_digit`. `field` diz a qual entrada o motivo se refere: `bank`, `branch` ou `account`.
 
 | Banco               | Agência        | Conta                    | Letra no dígito |
 | ------------------- | -------------- | ------------------------ | --------------- |

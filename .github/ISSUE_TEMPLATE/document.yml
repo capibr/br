@@ -11,7 +11,7 @@ body:
               rápido.
 
     - type: dropdown
-      id: tipo
+      id: kind
       attributes:
           label: O que é
           options:
@@ -21,7 +21,7 @@ body:
           required: true
 
     - type: input
-      id: documento
+      id: document
       attributes:
           label: Documento
           placeholder: CNPJ alfanumérico, CNH, PIS, título de eleitor...
@@ -29,7 +29,7 @@ body:
           required: true
 
     - type: textarea
-      id: regra
+      id: rule
       attributes:
           label: Regra de validação
           description: Formato, tamanho, cálculo dos dígitos verificadores e o que torna um número inválido.
@@ -37,7 +37,7 @@ body:
           required: true
 
     - type: input
-      id: fonte
+      id: source
       attributes:
           label: Fonte oficial
           description: Link para a norma, nota técnica ou página do órgão que define a regra.
@@ -45,7 +45,7 @@ body:
           required: true
 
     - type: textarea
-      id: exemplos
+      id: examples
       attributes:
           label: Exemplos
           description: |
@@ -54,14 +54,14 @@ body:
               exemplo publicados pelo órgão, nunca o documento de uma pessoa real.
 
     - type: input
-      id: vigencia
+      id: effective-date
       attributes:
           label: Desde quando vale
           description: Para mudança de regra, a data em que a regra nova entra em vigor.
           placeholder: julho de 2026
 
     - type: checkboxes
-      id: contribuir
+      id: contribute
       attributes:
           label: Contribuição
           options:

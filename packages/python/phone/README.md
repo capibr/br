@@ -1,20 +1,21 @@
 <p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
 
-# capibr-telefone
+# capibr-phone
 
 Validação, formatação e geração de números de telefone do Brasil para Python pelas regras de
 numeração da Anatel: fixo, celular, satélite, 0300, 0303, 0500, 0800, 0900 e os códigos de utilidade
 pública e de emergência. Informa o tipo, o DDD e a UF. A mesma API existe em TypeScript
-([`@capibr/telefone`](https://github.com/capibr/br/tree/main/packages/js/telefone)), em PHP
-([`capibr/telefone`](https://github.com/capibr/br/tree/main/packages/php/telefone)) e em Java
-([`capibr-telefone`](https://github.com/capibr/br/tree/main/packages/java/telefone)).
+([`@capibr/phone`](https://github.com/capibr/br/tree/main/packages/js/phone)), em PHP
+([`capibr/phone`](https://github.com/capibr/br/tree/main/packages/php/phone)) e em Java
+([`capibr-phone`](https://github.com/capibr/br/tree/main/packages/java/phone)).
 
-**Documentação completa: [capibr.github.io/bibliotecas/telefone](https://capibr.github.io/bibliotecas/telefone)**
+**Documentação completa:
+[capibr.github.io/bibliotecas/phone](https://capibr.github.io/bibliotecas/phone)**
 
 ## Instalação
 
 ```sh
-pip install capibr-telefone
+pip install capibr-phone
 ```
 
 Python 3.10 ou mais recente. Depende de [`capibr-core`](../core) e [`capibr-ddd`](../ddd). O pacote
@@ -23,32 +24,32 @@ traz tipos (`py.typed`).
 ## Uso
 
 ```python
-from capibr import telefone
+from capibr import phone
 
-telefone.is_valid("+55 (11) 98765-4321")  # True
-telefone.format("11987654321")  # '(11) 98765-4321'
-telefone.format_e164("(11) 2345-6789")  # '+551123456789'
-telefone.info("0800 123 4567")  # TelefoneInfo(type='toll_free', ddd=None, uf=None)
-telefone.validate("(52) 3333-4444").reason  # ReasonCode.UNKNOWN_UF
-telefone.generate("landline", "61", formatted=True)  # um fixo de Brasília, com máscara
+phone.is_valid("+55 (11) 98765-4321")  # True
+phone.format("11987654321")  # '(11) 98765-4321'
+phone.format_e164("(11) 2345-6789")  # '+551123456789'
+phone.info("0800 123 4567")  # PhoneInfo(type='toll_free', ddd=None, uf=None)
+phone.validate("(52) 3333-4444").reason  # ReasonCode.UNKNOWN_UF
+phone.generate("landline", "61", formatted=True)  # um fixo de Brasília, com máscara
 ```
 
 ## API
 
-| Python                                                        | TypeScript                       | O que faz                                                                    |
-| ------------------------------------------------------------- | -------------------------------- | ---------------------------------------------------------------------------- |
-| `is_valid(v)`                                                 | `isValid(v)`                     | `True` quando é um número válido                                             |
-| `validate(v)`                                                 | `validate(v)`                    | `ValidationResult`; `meta` traz `type` e `uf`                                |
-| `info(v)`                                                     | `info(v)`                        | `TelefoneInfo` com `type`, `ddd` e `uf`, ou `None`                           |
-| `format(v)`                                                   | `format(v)`                      | `(11) 2345-6789`, `(11) 98765-4321`, `0800 123 4567`                         |
-| `format_e164(v)`                                              | `formatE164(v)`                  | `+5511987654321` para números com DDD                                        |
-| `strip(v)`                                                    | `strip(v)`                       | A forma nacional sem separadores, código do país e prefixos                  |
-| `generate(telefone_type="mobile", ddd=None, formatted=False)` | `generate(type, ddd, formatted)` | Um número válido do tipo, para dados de teste                                |
-| `Telefone(v)`                                                 | `new Telefone(v)`                | Mesmo comportamento, com `allow_list()`, `deny_list()`, `validate_or_fail()` |
+| Python                                                     | TypeScript                       | O que faz                                                                    |
+| ---------------------------------------------------------- | -------------------------------- | ---------------------------------------------------------------------------- |
+| `is_valid(v)`                                              | `isValid(v)`                     | `True` quando é um número válido                                             |
+| `validate(v)`                                              | `validate(v)`                    | `ValidationResult`; `meta` traz `type` e `uf`                                |
+| `info(v)`                                                  | `info(v)`                        | `PhoneInfo` com `type`, `ddd` e `uf`, ou `None`                              |
+| `format(v)`                                                | `format(v)`                      | `(11) 2345-6789`, `(11) 98765-4321`, `0800 123 4567`                         |
+| `format_e164(v)`                                           | `formatE164(v)`                  | `+5511987654321` para números com DDD                                        |
+| `strip(v)`                                                 | `strip(v)`                       | A forma nacional sem separadores, código do país e prefixos                  |
+| `generate(phone_type="mobile", ddd=None, formatted=False)` | `generate(type, ddd, formatted)` | Um número válido do tipo, para dados de teste                                |
+| `Phone(v)`                                                 | `new Phone(v)`                   | Mesmo comportamento, com `allow_list()`, `deny_list()`, `validate_or_fail()` |
 
 Um DDD fora de vigor em `generate()` lança `ValidationError` (motivo `unknown_uf`), e um tipo
 desconhecido lança `ValueError`. A lista de códigos de utilidade pública é gerada de
-`packages/js/telefone/scripts/codigos-utilidade-publica.json`, a mesma fonte do TypeScript e do PHP,
+`packages/js/phone/scripts/public-utility-codes.json`, a mesma fonte do TypeScript e do PHP,
 por `python scripts/generate.py`.
 
 ## O que é aceito
@@ -92,7 +93,7 @@ Motivos de rejeição, na ordem em que são verificados (as listas vêm antes):
 - Anatel, [Serviços de Utilidade Pública e de Emergência](https://www.gov.br/anatel/pt-br/regulado/numeracao/codigos-nacionais/servicos-de-utilidade-publica-e-de-emergencia)
   (página atualizada em 22/06/2023): a lista de códigos de emergência e de utilidade pública,
   com as extensões dos códigos 103, 105 e 106. A lista está em
-  `scripts/codigos-utilidade-publica.json` e `scripts/generate.mjs` gera `src/short-codes.ts`.
+  `scripts/public-utility-codes.json` e `scripts/generate.mjs` gera `src/short-codes.ts`.
 - Os DDDs vêm de [`@capibr/ddd`](../ddd), que cita as próprias fontes.
 
 ## Licença

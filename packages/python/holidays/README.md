@@ -1,19 +1,20 @@
 <p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
 
-# capibr-feriados
+# capibr-holidays
 
 Feriados nacionais e estaduais do Brasil e pontos facultativos federais para Python, de 1950 a 9999,
 com a base legal de cada um. Funciona offline, sem dependências. A mesma API existe em TypeScript
-([`@capibr/feriados`](https://github.com/capibr/br/tree/main/packages/js/feriados)), em PHP
-([`capibr/feriados`](https://github.com/capibr/br/tree/main/packages/php/feriados)) e em Java
-([`capibr-feriados`](https://github.com/capibr/br/tree/main/packages/java/feriados)).
+([`@capibr/holidays`](https://github.com/capibr/br/tree/main/packages/js/holidays)), em PHP
+([`capibr/holidays`](https://github.com/capibr/br/tree/main/packages/php/holidays)) e em Java
+([`capibr-holidays`](https://github.com/capibr/br/tree/main/packages/java/holidays)).
 
-**Documentação completa: [capibr.github.io/bibliotecas/feriados](https://capibr.github.io/bibliotecas/feriados)**
+**Documentação completa:
+[capibr.github.io/bibliotecas/holidays](https://capibr.github.io/bibliotecas/holidays)**
 
 ## Instalação
 
 ```sh
-pip install capibr-feriados
+pip install capibr-holidays
 ```
 
 Python 3.10 ou mais recente. Sem dependências. O pacote traz tipos (`py.typed`).
@@ -22,16 +23,16 @@ Python 3.10 ou mais recente. Sem dependências. O pacote traz tipos (`py.typed`)
 
 ```python
 import datetime
-from capibr import feriados
+from capibr import holidays
 
-feriados.is_holiday("2026-04-21")  # True (Tiradentes)
-feriados.is_holiday(datetime.date(2026, 7, 9), uf="SP")  # True (Revolução Constitucionalista)
-feriados.is_holiday("2026-02-17")  # False: Carnaval é ponto facultativo
-feriados.is_holiday("2026-02-17", optional=True)  # True
-feriados.next_holiday("2026-12-23").date  # datetime.date(2026, 12, 25)
-feriados.easter(2026)  # datetime.date(2026, 4, 5)
+holidays.is_holiday("2026-04-21")  # True (Tiradentes)
+holidays.is_holiday(datetime.date(2026, 7, 9), uf="SP")  # True (Revolução Constitucionalista)
+holidays.is_holiday("2026-02-17")  # False: Carnaval é ponto facultativo
+holidays.is_holiday("2026-02-17", optional=True)  # True
+holidays.next_holiday("2026-12-23").date  # datetime.date(2026, 12, 25)
+holidays.easter(2026)  # datetime.date(2026, 4, 5)
 
-for h in feriados.holidays(2026, uf="rj"):
+for h in holidays.holidays(2026, uf="rj"):
     print(h.date, h.name, h.type, h.uf, h.law)
 ```
 
@@ -50,7 +51,7 @@ As datas de entrada são um `datetime.date` (um `datetime` vale pelo dia do cale
 `name`, `type` (`national`, `state` ou `optional`), `uf` e `law`; `to_dict()` dá a data como
 `AAAA-MM-DD`, como no TypeScript. Um ano que não é `int` lança `TypeError`; um ano fora de 1950 a
 9999, uma data que não existe e uma UF desconhecida lançam `ValueError`. A tabela de regras é
-gerada de `packages/js/feriados/scripts/regras.json`, a mesma fonte do TypeScript e do PHP, por
+gerada de `packages/js/holidays/scripts/rules.json`, a mesma fonte do TypeScript e do PHP, por
 `python scripts/generate.py`.
 
 ## Datas são datas de calendário

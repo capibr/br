@@ -1,25 +1,28 @@
 <p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
 
-# @capibr/dias-uteis
+# @capibr/business-days
 
 Dias úteis no Brasil para TypeScript e JavaScript: confere se um dia é útil, soma e subtrai dias
 úteis e conta os dias úteis entre duas datas, com os feriados nacionais, os do estado e, se você
 quiser, os pontos facultativos federais. A mesma API existe em PHP
-([`capibr/dias-uteis`](https://github.com/capibr/br/tree/main/packages/php/dias-uteis)), em Python
-([`capibr-dias-uteis`](https://github.com/capibr/br/tree/main/packages/python/dias-uteis)) e em Java
-([`capibr-dias-uteis`](https://github.com/capibr/br/tree/main/packages/java/dias-uteis)).
+([`capibr/business-days`](https://github.com/capibr/br/tree/main/packages/php/business-days)), em
+Python
+([`capibr-business-days`](https://github.com/capibr/br/tree/main/packages/python/business-days)) e
+em Java
+([`capibr-business-days`](https://github.com/capibr/br/tree/main/packages/java/business-days)).
 
-**Documentação completa: [capibr.github.io/bibliotecas/dias-uteis](https://capibr.github.io/bibliotecas/dias-uteis)**
+**Documentação completa:
+[capibr.github.io/bibliotecas/business-days](https://capibr.github.io/bibliotecas/business-days)**
 
 ## Instalação
 
 ```sh
-npm install @capibr/dias-uteis
+npm install @capibr/business-days
 ```
 
 Node.js 22 ou mais recente. Pacote ESM com tipos incluídos; em CommonJS,
-`require('@capibr/dias-uteis')` funciona a partir do Node.js 22.12. Sem dependências além de
-[`@capibr/feriados`](../feriados).
+`require('@capibr/business-days')` funciona a partir do Node.js 22.12. Sem dependências além de
+[`@capibr/holidays`](../holidays).
 
 ## Uso
 
@@ -29,7 +32,7 @@ import {
     businessDaysBetween,
     isBusinessDay,
     nextBusinessDay,
-} from '@capibr/dias-uteis';
+} from '@capibr/business-days';
 
 isBusinessDay('2026-12-25'); // false (Natal)
 isBusinessDay('2026-02-16'); // true: Carnaval é ponto facultativo
@@ -64,8 +67,8 @@ em volta não importam) e `optional` (`true` fecha também os pontos facultativo
 
 - **Dia útil** é de segunda a sexta-feira, fora dos feriados nacionais e, com `uf`, dos feriados
   do estado. Com `optional`, os pontos facultativos federais (segunda e terça de Carnaval e Corpus
-  Christi) também deixam de ser dias úteis. Os feriados vêm de @capibr/feriados (no PHP,
-  `capibr/feriados`), com as mesmas regras, fontes e limites: anos de 1950 a 9999, sem feriados
+  Christi) também deixam de ser dias úteis. Os feriados vêm de `@capibr/holidays` (no PHP,
+  `capibr/holidays`), com as mesmas regras, fontes e limites: anos de 1950 a 9999, sem feriados
   municipais.
 - **Somar** `n` dias úteis anda dia a dia a partir de `date`, sem contar `date`, e para no `n`-ésimo
   dia útil; com `n` negativo, anda para trás. `n = 0` devolve `date` como veio, mesmo num sábado.
@@ -81,7 +84,7 @@ calendários próprios, com recessos e feriados que não estão aqui.
 ## Fontes
 
 - Os feriados e as fontes de cada um estão em
-  [@capibr/feriados](https://github.com/capibr/br/tree/main/packages/js/feriados#fontes).
+  [@capibr/holidays](https://github.com/capibr/br/tree/main/packages/js/holidays#fontes).
 - Calendário federal de 2026 (Portaria MGI nº 11.460/2025), usado nos casos de teste de 2026:
   <https://agenciagov.ebc.com.br/noticias/202512/confira-o-calendario-oficial-de-feriados-nacionais-e-pontos-facultativos-em-2026>.
 

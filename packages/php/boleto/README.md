@@ -38,10 +38,10 @@ Boleto::stripValue('03399.02827 03356.661243 57800.201014 8 20460000027371');
 // '03399028270335666124357800201014820460000027371'
 Boleto::toBarcodeValue('03399.02827 03356.661243 57800.201014 8 20460000027371');
 // '03398204600000273719028203356661245780020101'
-Boleto::toLinhaDigitavelValue('03398204600000273719028203356661245780020101');
+Boleto::toDigitableLineValue('03398204600000273719028203356661245780020101');
 // '03399028270335666124357800201014820460000027371'
 Boleto::generate();                     // uma linha digitável de boleto bancário válida, sem máscara
-Boleto::generate('arrecadacao', true);  // uma linha digitável de arrecadação válida, com máscara
+Boleto::generate('collection', true);   // uma linha digitável de arrecadação válida, com máscara
 
 $result = Boleto::validateValue('03399.02828 03356.661243 57800.201014 8 20460000027371');
 $result->valid;          // false
@@ -73,21 +73,21 @@ try {
 
 As listas comparam só os dígitos. A lista de permissão vence tudo, inclusive os dígitos
 verificadores, e um valor aceito por ela não traz `meta`. `parse()`, `toBarcode()` e
-`toLinhaDigitavel()` leem o número em si e não consultam as listas.
+`toDigitableLine()` leem o número em si e não consultam as listas.
 
 ## API
 
-| PHP                                                | TypeScript            | O que faz                                                                          |
-| -------------------------------------------------- | --------------------- | ---------------------------------------------------------------------------------- |
-| `Boleto::isValidValue($v)`                         | `isValid(v)`          | `true` quando é um boleto válido (código de barras ou linha digitável)             |
-| `Boleto::validateValue($v)`                        | `validate(v)`         | `ValidationResult` com `valid`, `reason`, `normalized` e `meta`                    |
-| `Boleto::formatValue($v)`                          | `format(v)`           | Aplica a máscara da linha digitável (47 ou 48 dígitos)                             |
-| `Boleto::stripValue($v)`                           | `strip(v)`            | Tira tudo o que não é dígito                                                       |
-| `Boleto::parseValue($v)`                           | `parse(v)`            | `BoletoInfo` com os dados do boleto, ou `null` quando ele não é válido             |
-| `Boleto::toBarcodeValue($v)`                       | `toBarcode(v)`        | O código de barras de 44 dígitos, ou `null`                                        |
-| `Boleto::toLinhaDigitavelValue($v)`                | `toLinhaDigitavel(v)` | A linha digitável, só os dígitos, ou `null`                                        |
-| `Boleto::generate($type = 'bancario', $f = false)` | `generate(type, f)`   | Uma linha digitável válida e aleatória, para dados de teste                        |
-| `new Boleto($v)`                                   | `new Boleto(v)`       | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()` |
+| PHP                                            | TypeScript           | O que faz                                                                          |
+| ---------------------------------------------- | -------------------- | ---------------------------------------------------------------------------------- |
+| `Boleto::isValidValue($v)`                     | `isValid(v)`         | `true` quando é um boleto válido (código de barras ou linha digitável)             |
+| `Boleto::validateValue($v)`                    | `validate(v)`        | `ValidationResult` com `valid`, `reason`, `normalized` e `meta`                    |
+| `Boleto::formatValue($v)`                      | `format(v)`          | Aplica a máscara da linha digitável (47 ou 48 dígitos)                             |
+| `Boleto::stripValue($v)`                       | `strip(v)`           | Tira tudo o que não é dígito                                                       |
+| `Boleto::parseValue($v)`                       | `parse(v)`           | `BoletoInfo` com os dados do boleto, ou `null` quando ele não é válido             |
+| `Boleto::toBarcodeValue($v)`                   | `toBarcode(v)`       | O código de barras de 44 dígitos, ou `null`                                        |
+| `Boleto::toDigitableLineValue($v)`             | `toDigitableLine(v)` | A linha digitável, só os dígitos, ou `null`                                        |
+| `Boleto::generate($type = 'bank', $f = false)` | `generate(type, f)`  | Uma linha digitável válida e aleatória, para dados de teste                        |
+| `new Boleto($v)`                               | `new Boleto(v)`      | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()` |
 
 As máscaras são `00000.00000 00000.000000 00000.000000 0 00000000000000` (bancário) e
 `00000000000-0 00000000000-0 00000000000-0 00000000000-0` (arrecadação). O código de barras não
@@ -102,14 +102,14 @@ Motivos de rejeição, na ordem em que são verificados (as listas vêm antes do
 | `invalid_format`  | Arrecadação com segmento `0` ou `8`, identificação do valor fora de `6` a `9`, linha de 48 dígitos que não começa com `8` ou linha de 47 que começa com `8` |
 | `bad_check_digit` | Um dígito verificador de campo ou o dígito verificador geral não bate                                                                                       |
 
-`meta->type` traz `bancario` ou `arrecadacao`. `parse()` devolve um `BoletoInfo` (e `toArray()` dá
+`meta->type` traz `bank` ou `collection`. `parse()` devolve um `BoletoInfo` (e `toArray()` dá
 os mesmos campos):
 
 | Campo             | Bancário                                  | Arrecadação                                                  |
 | ----------------- | ----------------------------------------- | ------------------------------------------------------------ |
-| `type`            | `'bancario'`                              | `'arrecadacao'`                                              |
+| `type`            | `'bank'`                                  | `'collection'`                                               |
 | `barcode`         | o código de barras de 44 dígitos          | o código de barras de 44 dígitos                             |
-| `linhaDigitavel`  | a linha de 47 dígitos                     | a linha de 48 dígitos                                        |
+| `digitableLine`   | a linha de 47 dígitos                     | a linha de 48 dígitos                                        |
 | `bankCode`        | o código do banco (posições 1 a 3)        | `null`                                                       |
 | `currencyCode`    | o código da moeda (posição 4)             | `null`                                                       |
 | `dueFactor`       | o fator de vencimento (posições 6 a 9)    | `null`                                                       |

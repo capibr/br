@@ -28,9 +28,9 @@ Um validador estende `AbstractValidatableDocument` e implementa `doValidate()`, 
 ```ts
 import { AbstractValidatableDocument, ReasonCode } from '@capibr/core';
 
-class Placa extends AbstractValidatableDocument {
+class LicensePlate extends AbstractValidatableDocument {
     protected documentName(): string {
-        return 'placa';
+        return 'license-plate';
     }
 
     protected doValidate(): ReasonCode | null {
@@ -38,7 +38,7 @@ class Placa extends AbstractValidatableDocument {
     }
 }
 
-new Placa('ABC-1234').validate();
+new LicensePlate('ABC-1234').validate();
 // { valid: false, reason: 'wrong_length', normalized: '1234', meta: null }
 ```
 
@@ -54,7 +54,7 @@ objeto) nunca lança erro: o resultado é `invalid_format`.
 | `ValidatableDocument`            | tipo          | O contrato que a classe base implementa                                                                                          |
 | `ReasonCode`                     | objeto e tipo | Os códigos de motivo: `invalid_format`, `wrong_length`, `bad_check_digit`, `unknown_uf`, `known_invalid`, `denied`               |
 | `ValidationResult`               | tipo          | `{ valid, reason, normalized, meta }`                                                                                            |
-| `DocumentMeta`, `documentMeta()` | tipo e função | Os metadados (`uf`, `type`, `brand`, `keyType`, `isMatriz`, `isAlphanumeric`, `pattern`), sempre com todos os campos             |
+| `DocumentMeta`, `documentMeta()` | tipo e função | Os metadados (`uf`, `type`, `brand`, `keyType`, `isHeadOffice`, `isAlphanumeric`, `pattern`), sempre com todos os campos         |
 | `ValidationException`            | classe        | Lançada por `validateOrFail()`, com `document`, `reason` e `normalized`                                                          |
 | `randomInt()`, `randomDigits()`  | funções       | Aleatórios para os geradores de documentos de teste (sem fonte criptográfica)                                                    |
 

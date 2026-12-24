@@ -1,21 +1,23 @@
 <p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
 
-# capibr-placa
+# capibr-license-plate
 
 Validação, formatação e geração de placas de veículos para Python, nos dois modelos em uso: o
 Mercosul (`BRA1A23`, três letras, um número, uma letra e dois números) e o antigo, cinza
 (`ABC-1234`, três letras e quatro números). Funciona offline e informa qual dos dois modelos a placa
 usa. A mesma API existe em TypeScript
-([`@capibr/placa`](https://github.com/capibr/br/tree/main/packages/js/placa)), em PHP
-([`capibr/placa`](https://github.com/capibr/br/tree/main/packages/php/placa)) e em Java
-([`capibr-placa`](https://github.com/capibr/br/tree/main/packages/java/placa)).
+([`@capibr/license-plate`](https://github.com/capibr/br/tree/main/packages/js/license-plate)), em
+PHP ([`capibr/license-plate`](https://github.com/capibr/br/tree/main/packages/php/license-plate)) e
+em Java
+([`capibr-license-plate`](https://github.com/capibr/br/tree/main/packages/java/license-plate)).
 
-**Documentação completa: [capibr.github.io/bibliotecas/placa](https://capibr.github.io/bibliotecas/placa)**
+**Documentação completa:
+[capibr.github.io/bibliotecas/license-plate](https://capibr.github.io/bibliotecas/license-plate)**
 
 ## Instalação
 
 ```sh
-pip install capibr-placa
+pip install capibr-license-plate
 ```
 
 Python 3.10 ou mais recente. Sem dependências além de [`capibr-core`](../core). O pacote traz tipos
@@ -24,31 +26,31 @@ Python 3.10 ou mais recente. Sem dependências além de [`capibr-core`](../core)
 ## Uso
 
 ```python
-from capibr import placa
+from capibr import license_plate
 
-placa.is_valid("BRA1A23")             # True (Mercosul)
-placa.is_valid("abc-1234")            # True (antiga)
-placa.is_valid("AB1CD23")             # False
-placa.format("abc1234")               # 'ABC-1234'
-placa.strip("bra-1a23")               # 'BRA1A23'
-placa.generate()                      # uma placa Mercosul válida
-placa.generate(old=True)              # uma placa antiga válida, sem hífen
-placa.generate(formatted=True, old=True)  # uma placa antiga válida, com hífen
+license_plate.is_valid("BRA1A23")             # True (Mercosul)
+license_plate.is_valid("abc-1234")            # True (antiga)
+license_plate.is_valid("AB1CD23")             # False
+license_plate.format("abc1234")               # 'ABC-1234'
+license_plate.strip("bra-1a23")               # 'BRA1A23'
+license_plate.generate()                      # uma placa Mercosul válida
+license_plate.generate(old=True)              # uma placa antiga válida, sem hífen
+license_plate.generate(formatted=True, old=True)  # uma placa antiga válida, com hífen
 
-placa.validate("abc-1234").meta.pattern  # 'old'
-placa.validate("BRA1A23").meta.pattern   # 'mercosul'
+license_plate.validate("abc-1234").meta.pattern  # 'old'
+license_plate.validate("BRA1A23").meta.pattern   # 'mercosul'
 ```
 
 Com o objeto você tem listas de permissão e de bloqueio e a versão que lança exceção:
 
 ```python
-from capibr.placa import Placa, ValidationError
+from capibr.license_plate import LicensePlate, ValidationError
 
-Placa("ABC-1234").deny_list(["abc1234"]).validate().reason  # ReasonCode.DENIED
-Placa("1234567").allow_list(["1234567"]).is_valid()         # True
+LicensePlate("ABC-1234").deny_list(["abc1234"]).validate().reason  # ReasonCode.DENIED
+LicensePlate("1234567").allow_list(["1234567"]).is_valid()         # True
 
 try:
-    Placa("AB1CD23").validate_or_fail()
+    LicensePlate("AB1CD23").validate_or_fail()
 except ValidationError as e:
     e.reason  # ReasonCode.INVALID_FORMAT
 ```
@@ -58,14 +60,14 @@ são o mesmo valor. A lista de permissão vence tudo, e um valor aceito por ela 
 
 ## API
 
-| Python                                 | TypeScript         | O que faz                                                                              |
-| -------------------------------------- | ------------------ | -------------------------------------------------------------------------------------- |
-| `is_valid(v)`                          | `isValid(v)`       | `True` quando é uma placa válida (Mercosul ou antiga), com ou sem separadores          |
-| `validate(v)`                          | `validate(v)`      | `ValidationResult` com `valid`, `reason`, `normalized` e `meta`                        |
-| `format(v)`                            | `format(v)`        | Escreve a placa antiga com hífen (`ABC-1234`); o resto volta normalizado               |
-| `strip(v)`                             | `strip(v)`         | Passa as letras para maiúsculas e tira tudo o que não é `A-Z` ou `0-9`                 |
-| `generate(formatted=False, old=False)` | `generate(f, old)` | Uma placa válida e aleatória (Mercosul, ou antiga com `old=True`), para dados de teste |
-| `Placa(v)`                             | `new Placa(v)`     | Mesmo comportamento, com `allow_list()`, `deny_list()`, `validate_or_fail()` e `raw()` |
+| Python                                 | TypeScript            | O que faz                                                                              |
+| -------------------------------------- | --------------------- | -------------------------------------------------------------------------------------- |
+| `is_valid(v)`                          | `isValid(v)`          | `True` quando é uma placa válida (Mercosul ou antiga), com ou sem separadores          |
+| `validate(v)`                          | `validate(v)`         | `ValidationResult` com `valid`, `reason`, `normalized` e `meta`                        |
+| `format(v)`                            | `format(v)`           | Escreve a placa antiga com hífen (`ABC-1234`); o resto volta normalizado               |
+| `strip(v)`                             | `strip(v)`            | Passa as letras para maiúsculas e tira tudo o que não é `A-Z` ou `0-9`                 |
+| `generate(formatted=False, old=False)` | `generate(f, old)`    | Uma placa válida e aleatória (Mercosul, ou antiga com `old=True`), para dados de teste |
+| `LicensePlate(v)`                      | `new LicensePlate(v)` | Mesmo comportamento, com `allow_list()`, `deny_list()`, `validate_or_fail()` e `raw()` |
 
 Motivos de rejeição (`ReasonCode`), na ordem em que são verificados (as listas vêm antes do padrão):
 

@@ -1,35 +1,37 @@
 <p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
 
-# capibr-dias-uteis
+# capibr-business-days
 
 Dias úteis no Brasil para Python: confere, soma e conta dias úteis considerando os feriados
 nacionais, os estaduais e, quando pedido, os pontos facultativos federais, pelos dados do
-[`capibr-feriados`](../feriados). A mesma API existe em TypeScript
-([`@capibr/dias-uteis`](https://github.com/capibr/br/tree/main/packages/js/dias-uteis)), em PHP
-([`capibr/dias-uteis`](https://github.com/capibr/br/tree/main/packages/php/dias-uteis)) e em Java
-([`capibr-dias-uteis`](https://github.com/capibr/br/tree/main/packages/java/dias-uteis)).
+[`capibr-holidays`](../holidays). A mesma API existe em TypeScript
+([`@capibr/business-days`](https://github.com/capibr/br/tree/main/packages/js/business-days)), em
+PHP ([`capibr/business-days`](https://github.com/capibr/br/tree/main/packages/php/business-days)) e
+em Java
+([`capibr-business-days`](https://github.com/capibr/br/tree/main/packages/java/business-days)).
 
-**Documentação completa: [capibr.github.io/bibliotecas/dias-uteis](https://capibr.github.io/bibliotecas/dias-uteis)**
+**Documentação completa:
+[capibr.github.io/bibliotecas/business-days](https://capibr.github.io/bibliotecas/business-days)**
 
 ## Instalação
 
 ```sh
-pip install capibr-dias-uteis
+pip install capibr-business-days
 ```
 
-Python 3.10 ou mais recente. Sem dependências além de [`capibr-feriados`](../feriados). O pacote
+Python 3.10 ou mais recente. Sem dependências além de [`capibr-holidays`](../holidays). O pacote
 traz tipos (`py.typed`).
 
 ## Uso
 
 ```python
-from capibr import dias_uteis
+from capibr import business_days
 
-dias_uteis.is_business_day("2026-12-25")  # False (Natal)
-dias_uteis.add_business_days("2026-12-23", 2)  # datetime.date(2026, 12, 28)
-dias_uteis.add_business_days("2026-07-08", 1, uf="SP")  # datetime.date(2026, 7, 10)
-dias_uteis.business_days_between("2026-01-01", "2026-12-31")  # 252
-dias_uteis.next_business_day("2026-02-13", optional=True)  # datetime.date(2026, 2, 18)
+business_days.is_business_day("2026-12-25")  # False (Natal)
+business_days.add_business_days("2026-12-23", 2)  # datetime.date(2026, 12, 28)
+business_days.add_business_days("2026-07-08", 1, uf="SP")  # datetime.date(2026, 7, 10)
+business_days.business_days_between("2026-01-01", "2026-12-31")  # 252
+business_days.next_business_day("2026-02-13", optional=True)  # datetime.date(2026, 2, 18)
 ```
 
 ## API
@@ -50,7 +52,7 @@ que não existe, um ano fora de 1950 a 9999 (também no meio da soma) e uma UF d
 
 - **Dia útil** é de segunda a sexta-feira, fora dos feriados nacionais e, com `uf`, dos feriados do
   estado. Com `optional`, os pontos facultativos federais (segunda e terça de Carnaval e Corpus
-  Christi) também deixam de ser dias úteis. Os feriados vêm do `capibr-feriados`, com as mesmas
+  Christi) também deixam de ser dias úteis. Os feriados vêm do `capibr-holidays`, com as mesmas
   regras, fontes e limites: anos de 1950 a 9999, sem feriados municipais.
 - **Somar** `n` dias úteis anda dia a dia a partir de `date`, sem contar `date`, e para no `n`-ésimo
   dia útil; com `n` negativo, anda para trás. `n = 0` devolve `date` como veio, mesmo num sábado.
@@ -66,7 +68,7 @@ calendários próprios, com recessos e feriados que não estão aqui.
 ## Fontes
 
 - Os feriados e as fontes de cada um estão em
-  [@capibr/feriados](https://github.com/capibr/br/tree/main/packages/js/feriados#fontes).
+  [@capibr/holidays](https://github.com/capibr/br/tree/main/packages/js/holidays#fontes).
 - Calendário federal de 2026 (Portaria MGI nº 11.460/2025), usado nos casos de teste de 2026:
   <https://agenciagov.ebc.com.br/noticias/202512/confira-o-calendario-oficial-de-feriados-nacionais-e-pontos-facultativos-em-2026>.
 

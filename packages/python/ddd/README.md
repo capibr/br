@@ -43,7 +43,7 @@ len(ddd.all())  # 67
 
 `DddInfo` é uma dataclass imutável com `ddd`, `uf`, `ufs` e `cities` (as duas últimas como tuplas);
 `to_dict()` dá as listas do TypeScript. A tabela é gerada de
-`packages/js/ddd/scripts/codigos-nacionais.json`, a mesma fonte do TypeScript e do PHP, por
+`packages/js/ddd/scripts/national-codes.json`, a mesma fonte do TypeScript e do PHP, por
 `python scripts/generate.py`.
 
 ## Fontes
@@ -64,7 +64,7 @@ len(ddd.all())  # 67
 
 A tabela foi lida em 23/12/2026. A Anatel republica o PGCN por despacho (o vigente é o
 Despacho Decisório nº 17/2025/PRRE/SPR); quando um código mudar, a tabela em
-`scripts/codigos-nacionais.json` é atualizada e `scripts/generate.mjs` gera de novo
+`scripts/national-codes.json` é atualizada e `scripts/generate.mjs` gera de novo
 `src/codes.ts`.
 
 ## Licença

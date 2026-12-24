@@ -1,20 +1,23 @@
 <p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
 
-# capibr-extenso
+# capibr-number-to-words
 
 Números, valores em reais e ordinais por extenso em português do Brasil, para Python: de zero a 999
 quatrilhões, com feminino e com a forma `quatorze`, valores em reais com centavos e ordinais de 1 a
 1.999. Sem dependências. A mesma API existe em TypeScript
-([`@capibr/extenso`](https://github.com/capibr/br/tree/main/packages/js/extenso)), em PHP
-([`capibr/extenso`](https://github.com/capibr/br/tree/main/packages/php/extenso)) e em Java
-([`capibr-extenso`](https://github.com/capibr/br/tree/main/packages/java/extenso)).
+([`@capibr/number-to-words`](https://github.com/capibr/br/tree/main/packages/js/number-to-words)),
+em PHP
+([`capibr/number-to-words`](https://github.com/capibr/br/tree/main/packages/php/number-to-words)) e
+em Java
+([`capibr-number-to-words`](https://github.com/capibr/br/tree/main/packages/java/number-to-words)).
 
-**Documentação completa: [capibr.github.io/bibliotecas/extenso](https://capibr.github.io/bibliotecas/extenso)**
+**Documentação completa:
+[capibr.github.io/bibliotecas/number-to-words](https://capibr.github.io/bibliotecas/number-to-words)**
 
 ## Instalação
 
 ```sh
-pip install capibr-extenso
+pip install capibr-number-to-words
 ```
 
 Python 3.10 ou mais recente. Sem dependências. O pacote traz tipos (`py.typed`).
@@ -22,23 +25,23 @@ Python 3.10 ou mais recente. Sem dependências. O pacote traz tipos (`py.typed`)
 ## Uso
 
 ```python
-from capibr import extenso
+from capibr import number_to_words
 
-extenso.numero(1234567)  # 'um milhão duzentos e trinta e quatro mil quinhentos e sessenta e sete'
-extenso.numero(201000, feminino=True)  # 'duzentas e uma mil'
-extenso.numero("-14", quatorze=True)  # 'menos quatorze'
-extenso.moeda(150)  # 'um real e cinquenta centavos' (um int são centavos)
-extenso.moeda("1000000,01")  # 'um milhão de reais e um centavo' (um texto são reais)
-extenso.ordinal(21, feminino=True)  # 'vigésima primeira'
+number_to_words.cardinal(1234567)  # 'um milhão duzentos e trinta e quatro mil quinhentos e sessenta e sete'
+number_to_words.cardinal(201000, feminine=True)  # 'duzentas e uma mil'
+number_to_words.cardinal("-14", alternate_fourteen=True)  # 'menos quatorze'
+number_to_words.currency(150)  # 'um real e cinquenta centavos' (um int são centavos)
+number_to_words.currency("1000000,01")  # 'um milhão de reais e um centavo' (um texto são reais)
+number_to_words.ordinal(21, feminine=True)  # 'vigésima primeira'
 ```
 
 ## API
 
-| Python                                      | TypeScript            | O que faz                                                                        |
-| ------------------------------------------- | --------------------- | -------------------------------------------------------------------------------- |
-| `numero(v, feminino=False, quatorze=False)` | `numero(v, options)`  | Um inteiro por extenso, de zero a 999 quatrilhões                                |
-| `moeda(v, quatorze=False)`                  | `moeda(v, options)`   | Um valor em reais: um `int` em centavos, ou um texto em reais com até duas casas |
-| `ordinal(v, feminino=False)`                | `ordinal(v, options)` | Um ordinal de 1 a 1.999                                                          |
+| Python                                                  | TypeScript             | O que faz                                                                        |
+| ------------------------------------------------------- | ---------------------- | -------------------------------------------------------------------------------- |
+| `cardinal(v, feminine=False, alternate_fourteen=False)` | `cardinal(v, options)` | Um inteiro por extenso, de zero a 999 quatrilhões                                |
+| `currency(v, alternate_fourteen=False)`                 | `currency(v, options)` | Um valor em reais: um `int` em centavos, ou um texto em reais com até duas casas |
+| `ordinal(v, feminine=False)`                            | `ordinal(v, options)`  | Um ordinal de 1 a 1.999                                                          |
 
 Os valores são um `int` (qualquer tamanho, sem o limite de inteiro seguro do JavaScript) ou um texto
 de dígitos ASCII com um `-` opcional na frente. Outro tipo (`float`, `bool`, `None`) lança
@@ -54,10 +57,11 @@ de dígitos ASCII com um `-` opcional na frente. Outro tipo (`float`, `bool`, `N
 - **Mil** sem "um": `mil`, `mil e um`. Milhão, bilhão, trilhão e quatrilhão são substantivos:
   `um milhão`, `dois milhões`, e na moeda `um milhão de reais` quando o valor fecha em milhões
   (mas `um milhão e quinhentos mil reais`).
-- **Feminino** (`feminino`): `uma`, `duas` e as centenas (`duzentas`) nas unidades e no milhar,
+- **Feminino** (`feminine`): `uma`, `duas` e as centenas (`duzentas`) nas unidades e no milhar,
   porque mil concorda com o substantivo (`duzentas mil pessoas`); milhão e os maiores são
   masculinos (`dois milhões de pessoas`).
-- **14**: `catorze` por padrão; com `quatorze`, `quatorze`. As duas formas estão corretas.
+- **14**: `catorze` por padrão; com `alternate_fourteen=True`, `quatorze`. As duas formas estão
+  corretas.
 - **Moeda**: `um real`, `dois reais`, `um centavo`, `um real e cinquenta centavos`; zero é
   `zero reais`.
 - **Ordinais** de 1 a 1.999, sem hífen: `décimo primeiro`, `tricentésimo vigésimo quarto`,

@@ -1,33 +1,34 @@
 <p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
 
-# @capibr/conta-bancaria
+# @capibr/bank-account
 
 Validação, formatação e geração de agência e conta corrente com dígito verificador para TypeScript e
 JavaScript, pelas regras que os próprios bancos publicam: Banco do Brasil (001), Santander (033),
 Bradesco (237) e Itaú (341). Um banco fora dessa lista nunca é dado como válido: a validação
 responde `unsupported_bank`. A mesma API existe em PHP
-([`capibr/conta-bancaria`](https://github.com/capibr/br/tree/main/packages/php/conta-bancaria)), em
+([`capibr/bank-account`](https://github.com/capibr/br/tree/main/packages/php/bank-account)), em
 Python
-([`capibr-conta-bancaria`](https://github.com/capibr/br/tree/main/packages/python/conta-bancaria)) e
+([`capibr-bank-account`](https://github.com/capibr/br/tree/main/packages/python/bank-account)) e
 em Java
-([`capibr-conta-bancaria`](https://github.com/capibr/br/tree/main/packages/java/conta-bancaria)).
+([`capibr-bank-account`](https://github.com/capibr/br/tree/main/packages/java/bank-account)).
 
-**Documentação completa: [capibr.github.io/bibliotecas/conta-bancaria](https://capibr.github.io/bibliotecas/conta-bancaria)**
+**Documentação completa:
+[capibr.github.io/bibliotecas/bank-account](https://capibr.github.io/bibliotecas/bank-account)**
 
 ## Instalação
 
 ```sh
-npm install @capibr/conta-bancaria
+npm install @capibr/bank-account
 ```
 
 Node.js 22 ou mais recente. Pacote ESM com tipos incluídos; em CommonJS,
-`require('@capibr/conta-bancaria')` funciona a partir do Node.js 22.12. Sem dependências além de
+`require('@capibr/bank-account')` funciona a partir do Node.js 22.12. Sem dependências além de
 [`@capibr/core`](../core).
 
 ## Uso
 
 ```ts
-import { format, generate, isValid, validate } from '@capibr/conta-bancaria';
+import { format, generate, isValid, validate } from '@capibr/bank-account';
 
 isValid('001', '1234-3', '12345678-9'); // true
 isValid(341, '0057', '72192-0'); // true, o Itaú calcula o dígito sobre agência e conta
@@ -37,29 +38,29 @@ validate('033', '2001', '01038237-8');
 // {
 //     valid: false,
 //     reason: 'bad_check_digit',
-//     field: 'conta',
+//     field: 'account',
 //     bank: '033',
-//     agencia: '2001',
-//     conta: '010382378',
+//     branch: '2001',
+//     account: '010382378',
 // }
 
 validate('104', '1234', '00100005123-0').reason; // 'unsupported_bank'
 
-format('001', '1234-3', '12345-5'); // { agencia: '1234-3', conta: '00012345-5' }
-generate('341'); // { agencia: '4821', conta: '193077' }, aleatório
+format('001', '1234-3', '12345-5'); // { branch: '1234-3', account: '00012345-5' }
+generate('341'); // { branch: '4821', account: '193077' }, aleatório
 ```
 
 ## API
 
-| Função                           | Devolve               | O que faz                                                                        |
-| -------------------------------- | --------------------- | -------------------------------------------------------------------------------- |
-| `validate(bank, agencia, conta)` | `ContaBancariaResult` | `{ valid, reason, field, bank, agencia, conta }`                                 |
-| `isValid(bank, agencia, conta)`  | `boolean`             | `true` quando agência e conta são válidas, dígitos incluídos                     |
-| `format(bank, agencia, conta)`   | `AgenciaConta`        | `{ agencia, conta }` no leiaute do banco, com zeros à esquerda e hífen no dígito |
-| `strip(value)`                   | `string`              | Tira espaços, pontos e hífens e põe as letras em maiúscula                       |
-| `generate(bank, formatted?)`     | `AgenciaConta`        | Agência e conta válidas, para testes                                             |
-| `supportedBanks()`               | `string[]`            | `['001', '033', '237', '341']`                                                   |
-| `isSupported(bank)`              | `boolean`             | `true` para um banco da lista acima                                              |
+| Função                            | Devolve             | O que faz                                                                         |
+| --------------------------------- | ------------------- | --------------------------------------------------------------------------------- |
+| `validate(bank, branch, account)` | `BankAccountResult` | `{ valid, reason, field, bank, branch, account }`                                 |
+| `isValid(bank, branch, account)`  | `boolean`           | `true` quando agência e conta são válidas, dígitos incluídos                      |
+| `format(bank, branch, account)`   | `BranchAndAccount`  | `{ branch, account }` no leiaute do banco, com zeros à esquerda e hífen no dígito |
+| `strip(value)`                    | `string`            | Tira espaços, pontos e hífens e põe as letras em maiúscula                        |
+| `generate(bank, formatted?)`      | `BranchAndAccount`  | Agência e conta válidas, para testes                                              |
+| `supportedBanks()`                | `string[]`          | `['001', '033', '237', '341']`                                                    |
+| `isSupported(bank)`               | `boolean`           | `true` para um banco da lista acima                                               |
 
 `bank` é o código COMPE, como número (`1`) ou texto (`'001'`). A agência tem 4 dígitos, mais o
 dígito verificador (DV) no Banco do Brasil e no Bradesco. A conta vai com o dígito verificador e
@@ -68,7 +69,7 @@ pode vir sem os zeros à esquerda.
 Motivos (`reason`), na ordem em que são verificados: `unsupported_bank` (o banco não está na
 lista ou o código não tem a forma de um), depois a agência e a conta, cada uma com
 `invalid_format` (caractere que não cabe), `wrong_length` (quantidade de dígitos errada) e
-`bad_check_digit`. `field` diz a qual entrada o motivo se refere: `bank`, `agencia` ou `conta`.
+`bad_check_digit`. `field` diz a qual entrada o motivo se refere: `bank`, `branch` ou `account`.
 
 | Banco               | Agência        | Conta                    | Letra no dígito |
 | ------------------- | -------------- | ------------------------ | --------------- |

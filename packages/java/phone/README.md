@@ -1,15 +1,16 @@
 <p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
 
-# capibr-telefone (Java)
+# capibr-phone (Java)
 
 Validação, formatação e geração de números de telefone do Brasil para Java pelas regras de
 numeração da Anatel: fixo, celular, satélite, 0300, 0303, 0500, 0800, 0900 e os códigos de
 utilidade pública e de emergência. Informa o tipo, o DDD e a UF. A mesma API existe em TypeScript
-([`@capibr/telefone`](https://github.com/capibr/br/tree/main/packages/js/telefone)), em PHP
-([`capibr/telefone`](https://github.com/capibr/br/tree/main/packages/php/telefone)) e em Python
-([`capibr-telefone`](https://github.com/capibr/br/tree/main/packages/python/telefone)).
+([`@capibr/phone`](https://github.com/capibr/br/tree/main/packages/js/phone)), em PHP
+([`capibr/phone`](https://github.com/capibr/br/tree/main/packages/php/phone)) e em Python
+([`capibr-phone`](https://github.com/capibr/br/tree/main/packages/python/phone)).
 
-**Documentação completa: [capibr.github.io/bibliotecas/telefone](https://capibr.github.io/bibliotecas/telefone)**
+**Documentação completa:
+[capibr.github.io/bibliotecas/phone](https://capibr.github.io/bibliotecas/phone)**
 
 ## Instalação
 
@@ -18,7 +19,7 @@ Maven:
 ```xml
 <dependency>
     <groupId>io.github.capibr</groupId>
-    <artifactId>capibr-telefone</artifactId>
+    <artifactId>capibr-phone</artifactId>
     <version>0.1.0</version>
 </dependency>
 ```
@@ -26,50 +27,50 @@ Maven:
 Gradle:
 
 ```kotlin
-implementation("io.github.capibr:capibr-telefone:0.1.0")
+implementation("io.github.capibr:capibr-phone:0.1.0")
 ```
 
 Java 17 ou mais recente. Depende de [`capibr-core`](../core) e [`capibr-ddd`](../ddd). O jar é o
-módulo `io.github.capibr.telefone`, que já traz o `io.github.capibr.ddd` e o
+módulo `io.github.capibr.phone`, que já traz o `io.github.capibr.ddd` e o
 `io.github.capibr.core` (`requires transitive`).
 
 ## Uso
 
 ```java
-import io.github.capibr.telefone.Telefone;
-import io.github.capibr.telefone.TelefoneType;
+import io.github.capibr.phone.Phone;
+import io.github.capibr.phone.PhoneType;
 
-Telefone.isValid("+55 (11) 98765-4321"); // true
-Telefone.format("11987654321");          // "(11) 98765-4321"
-Telefone.formatE164("(11) 2345-6789");   // "+551123456789"
-Telefone.info("0800 123 4567");
-// Optional[TelefoneInfo[type=toll_free, ddd=null, uf=null]]
-Telefone.validate("(52) 3333-4444").reason(); // ReasonCode.UNKNOWN_UF
-Telefone.generate(TelefoneType.LANDLINE, "61", true); // um fixo de Brasília, com máscara
+Phone.isValid("+55 (11) 98765-4321"); // true
+Phone.format("11987654321");          // "(11) 98765-4321"
+Phone.formatE164("(11) 2345-6789");   // "+551123456789"
+Phone.info("0800 123 4567");
+// Optional[PhoneInfo[type=toll_free, ddd=null, uf=null]]
+Phone.validate("(52) 3333-4444").reason(); // ReasonCode.UNKNOWN_UF
+Phone.generate(PhoneType.LANDLINE, "61", true); // um fixo de Brasília, com máscara
 ```
 
 ## API
 
-| Java                                      | TypeScript                       | O que faz                                                                             |
-| ----------------------------------------- | -------------------------------- | ------------------------------------------------------------------------------------- |
-| `Telefone.isValid(v)`                     | `isValid(v)`                     | `true` quando é um número válido                                                      |
-| `Telefone.validate(v)`                    | `validate(v)`                    | `ValidationResult`; `meta()` traz `type()` e `uf()`                                   |
-| `Telefone.info(v)`                        | `info(v)`                        | `Optional<TelefoneInfo>` com `type`, `ddd` e `uf`, vazio quando o número não é válido |
-| `Telefone.format(v)`                      | `format(v)`                      | `(11) 2345-6789`, `(11) 98765-4321`, `0800 123 4567`                                  |
-| `Telefone.formatE164(v)`                  | `formatE164(v)`                  | `+5511987654321` para números com DDD                                                 |
-| `Telefone.strip(v)`                       | `strip(v)`                       | A forma nacional sem separadores, código do país e prefixos                           |
-| `Telefone.generate(type, ddd, formatted)` | `generate(type, ddd, formatted)` | Um número válido do tipo, para dados de teste                                         |
-| `new Telefone(v)`                         | `new Telefone(v)`                | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()`    |
+| Java                                   | TypeScript                       | O que faz                                                                          |
+| -------------------------------------- | -------------------------------- | ---------------------------------------------------------------------------------- |
+| `Phone.isValid(v)`                     | `isValid(v)`                     | `true` quando é um número válido                                                   |
+| `Phone.validate(v)`                    | `validate(v)`                    | `ValidationResult`; `meta()` traz `type()` e `uf()`                                |
+| `Phone.info(v)`                        | `info(v)`                        | `Optional<PhoneInfo>` com `type`, `ddd` e `uf`, vazio quando o número não é válido |
+| `Phone.format(v)`                      | `format(v)`                      | `(11) 2345-6789`, `(11) 98765-4321`, `0800 123 4567`                               |
+| `Phone.formatE164(v)`                  | `formatE164(v)`                  | `+5511987654321` para números com DDD                                              |
+| `Phone.strip(v)`                       | `strip(v)`                       | A forma nacional sem separadores, código do país e prefixos                        |
+| `Phone.generate(type, ddd, formatted)` | `generate(type, ddd, formatted)` | Um número válido do tipo, para dados de teste                                      |
+| `new Phone(v)`                         | `new Phone(v)`                   | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()` |
 
-O tipo é o enum `TelefoneType` (`LANDLINE`, `MOBILE`, `SATELLITE`, `SHARED_COST`, `DONATION`,
+O tipo é o enum `PhoneType` (`LANDLINE`, `MOBILE`, `SATELLITE`, `SHARED_COST`, `DONATION`,
 `TOLL_FREE`, `PREMIUM_RATE`, `EMERGENCY` e `PUBLIC_UTILITY`, com `code()` igual ao texto do
 TypeScript, que é o da tabela abaixo). `generate()` tem as versões `generate()` (celular),
 `generate(type)`, `generate(type, formatted)` e `generate(type, ddd, formatted)`, com o DDD como
 texto (`null` sorteia um em vigor) ou como `int`. Um DDD fora de vigor lança `ValidationException`
-(motivo `unknown_uf`), e um tipo `null` lança `IllegalArgumentException`. `TelefoneInfo` é um
+(motivo `unknown_uf`), e um tipo `null` lança `IllegalArgumentException`. `PhoneInfo` é um
 record com `type`, `ddd` e `uf`; `toMap()` dá os nomes e os valores do TypeScript. A lista de
 códigos de utilidade pública (`ShortCodes.java`) é gerada de
-`packages/js/telefone/scripts/codigos-utilidade-publica.json`, a mesma fonte do TypeScript, do PHP
+`packages/js/phone/scripts/public-utility-codes.json`, a mesma fonte do TypeScript, do PHP
 e do Python, por `java scripts/GenerateTables.java` (rodado em `packages/java`), e um teste confere
 que as duas estão iguais.
 
@@ -114,7 +115,7 @@ Motivos de rejeição, na ordem em que são verificados (as listas vêm antes):
 - Anatel, [Serviços de Utilidade Pública e de Emergência](https://www.gov.br/anatel/pt-br/regulado/numeracao/codigos-nacionais/servicos-de-utilidade-publica-e-de-emergencia)
   (página atualizada em 22/06/2023): a lista de códigos de emergência e de utilidade pública,
   com as extensões dos códigos 103, 105 e 106. A lista está em
-  `packages/js/telefone/scripts/codigos-utilidade-publica.json` e `java scripts/GenerateTables.java`
+  `packages/js/phone/scripts/public-utility-codes.json` e `java scripts/GenerateTables.java`
   gera `ShortCodes.java`.
 - Os DDDs vêm de [`capibr-ddd`](../ddd), que cita as próprias fontes.
 

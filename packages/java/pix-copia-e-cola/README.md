@@ -63,7 +63,7 @@ PixCopiaECola.generate(PixKeyType.CPF);     // um BR Code estático válido com 
 
 `build()` recebe um `PixCopiaEColaOptions`: `of(key, merchantName, merchantCity)` traz os campos
 obrigatórios, e os métodos `withAmountInCents`, `withTxid` (`***` quando `null`),
-`withInfoAdicional`, `withPostalCode`, `withMerchantCategoryCode` (`0000` quando `null`) e
+`withAdditionalInfo`, `withPostalCode`, `withMerchantCategoryCode` (`0000` quando `null`) e
 `withUnique` devolvem uma cópia com o campo trocado. O record também pode ser montado direto pelo
 construtor, com os nove componentes na ordem do TypeScript. `build()` lança
 `IllegalArgumentException` quando um campo não cabe no BR Code.
@@ -81,7 +81,7 @@ construtor, com os nove componentes na ordem do TypeScript. `build()` lança
 | `new PixCopiaECola(v)`         | `new PixCopiaECola(v)` | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()`               |
 
 `PixCopiaEColaInfo` é um record com os componentes do TypeScript (`type`,
-`pointOfInitiationMethod`, `key`, `keyType`, `url`, `infoAdicional`, `fss` e assim por diante); o
+`pointOfInitiationMethod`, `key`, `keyType`, `url`, `additionalInfo`, `fss` e assim por diante); o
 tipo é o enum `BrCodeType` (`STATIC` e `DYNAMIC`) e o tipo da chave é o `PixKeyType` do
 [`capibr-pix`](../pix), os dois com `code()` igual ao texto do TypeScript. `toMap()` dá os nomes e
 os valores do TypeScript. `generate(null)` lança `IllegalArgumentException`.
@@ -114,7 +114,7 @@ caracteres) e o valor. Templates como o 26 e o 62 trazem outros campos dentro do
   são aceitos desde que tenham a estrutura de campos.
 - Tamanhos: `00`, `01`, `52`, `53`, `58` e `63` têm tamanho fixo (2, 2, 4, 3, 2 e 4); `54` vai até
   13 caracteres, `59` (nome) até 25, `60` (cidade) até 15, o `fss` (`26-03`) tem 8 dígitos e o
-  txid (`62-05`) vai até 25. Os limites da chave (77), do `infoAdicional` (72) e da URL (77) já
+  txid (`62-05`) vai até 25. Os limites da chave (77), do `additionalInfo` (72) e da URL (77) já
   decorrem do template de 99 caracteres com o GUI.
 - Valores: `01` é `11` ou `12`; `52` tem 4 dígitos; `53` é `986` (real); `54` tem só dígitos e no
   máximo um ponto decimal e não é zero; `58` é `BR`; o CRC tem 4 dígitos hexadecimais; o txid é
@@ -131,7 +131,7 @@ de um código dinâmico nem consulta a chave no DICT.
 
 - Banco Central do Brasil, [Manual de Padrões para Iniciação do Pix](https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/II_ManualdePadroesparaIniciacaodoPix.pdf)
   (versão 2.11.0): o campo do Pix (`br.gov.bcb.pix`, GUI sem diferença entre maiúsculas e
-  minúsculas, faixa `26` a `51`), chave, `infoAdicional`, `fss`, URL sem protocolo, txid de até 25
+  minúsculas, faixa `26` a `51`), chave, `additionalInfo`, `fss`, URL sem protocolo, txid de até 25
   letras e dígitos ou `***`, o CRC com `6304` incluído e os exemplos de BR Code estático e
   dinâmico usados nos testes.
 - Banco Central do Brasil, [Manual BR Code, versão 2.0.1](https://www.bcb.gov.br/content/estabilidadefinanceira/spb_docs/ManualBRCode.pdf):

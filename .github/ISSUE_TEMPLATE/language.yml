@@ -10,7 +10,7 @@ body:
               `core` e pelo `cpf`; os outros documentos vêm depois.
 
     - type: input
-      id: linguagem
+      id: language
       attributes:
           label: Linguagem
           placeholder: Go
@@ -18,7 +18,7 @@ body:
           required: true
 
     - type: input
-      id: versao
+      id: version
       attributes:
           label: Versão mínima
           description: A menor versão da linguagem que os pacotes aceitariam, e por quê.
@@ -27,7 +27,7 @@ body:
           required: true
 
     - type: textarea
-      id: ferramentas
+      id: tooling
       attributes:
           label: Ferramentas
           description: Gerenciador e registro de pacotes, testes, cobertura, mutação, análise estática e formatação.
@@ -46,7 +46,7 @@ body:
           required: true
 
     - type: checkboxes
-      id: contribuir
+      id: contribute
       attributes:
           label: Contribuição
           options:
