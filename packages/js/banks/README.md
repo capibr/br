@@ -86,8 +86,9 @@ arquivo foi baixado (a entrada mais recente começou a operar em 14/12/2026). S�
 participantes, 463 com código de três dígitos.
 
 O Banco Central atualiza a lista quando entra ou sai um participante. Para atualizar, troque
-`scripts/data/banks/ParticipantesSTR.csv` na raiz do repositório e rode
-`node scripts/data/banks.mjs --date=AAAA-MM-DD`, que gera a tabela das quatro linguagens.
+`scripts/data/banks/ParticipantesSTR.csv` na raiz do repositório, rode
+`node scripts/data/banks.mjs --date=AAAA-MM-DD`, que gera a tabela das quatro linguagens, e depois
+`mvn spotless:apply -pl banks` em `packages/java`.
 
 ## Licença
 
