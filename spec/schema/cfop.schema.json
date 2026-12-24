@@ -1,0 +1,150 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://github.com/capibr/spec/schema/cfop.schema.json",
+    "title": "Test cases for the CFOP (Código Fiscal de Operações e Prestações) package",
+    "type": "object",
+    "required": [
+        "document",
+        "description",
+        "count",
+        "codes",
+        "find",
+        "isValid",
+        "format",
+        "search"
+    ],
+    "additionalProperties": false,
+    "$defs": {
+        "input": {
+            "type": ["string", "integer"],
+            "description": "A code as an integer or a string."
+        },
+        "code": { "type": "string", "pattern": "^[1235-7][0-9]{3}$" },
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "info": {
+            "type": "object",
+            "required": [
+                "code",
+                "formatted",
+                "title",
+                "description",
+                "startDate",
+                "endDate",
+                "direction",
+                "scope",
+                "allowedInNfe",
+                "communication",
+                "transport",
+                "goodsReturn",
+                "shipmentReturn",
+                "annulment",
+                "shipment",
+                "fuel",
+                "fuelIndicator",
+                "ibsCbsOnlyTaxpayer"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "code": { "$ref": "#/$defs/code" },
+                "formatted": { "type": "string", "pattern": "^[1235-7]\\.[0-9]{3}$" },
+                "title": { "type": "string", "minLength": 1 },
+                "description": { "type": "string", "minLength": 1 },
+                "startDate": { "$ref": "#/$defs/date" },
+                "endDate": { "oneOf": [{ "$ref": "#/$defs/date" }, { "type": "null" }] },
+                "direction": { "enum": ["entry", "exit"] },
+                "scope": { "enum": ["state", "interstate", "foreign"] },
+                "allowedInNfe": { "type": "boolean" },
+                "communication": { "type": "boolean" },
+                "transport": { "type": "boolean" },
+                "goodsReturn": { "type": "boolean" },
+                "shipmentReturn": { "type": "boolean" },
+                "annulment": { "type": "boolean" },
+                "shipment": { "type": "boolean" },
+                "fuel": { "type": "boolean" },
+                "fuelIndicator": { "enum": [0, 1, 2] },
+                "ibsCbsOnlyTaxpayer": { "type": "boolean" }
+            }
+        }
+    },
+    "properties": {
+        "$schema": { "type": "string" },
+        "document": { "const": "cfop" },
+        "description": { "type": "string", "minLength": 1 },
+        "count": {
+            "type": "integer",
+            "description": "How many entries all() returns."
+        },
+        "codes": {
+            "type": "array",
+            "description": "The code of every entry all() returns, in order. Written by scripts/data/cfop.py.",
+            "items": { "$ref": "#/$defs/code" }
+        },
+        "find": {
+            "type": "array",
+            "minItems": 30,
+            "description": "What find() answers for each input. info is left out when find() answers null.",
+            "items": {
+                "type": "object",
+                "required": ["input"],
+                "additionalProperties": false,
+                "properties": {
+                    "input": { "$ref": "#/$defs/input" },
+                    "info": { "$ref": "#/$defs/info" }
+                }
+            }
+        },
+        "isValid": {
+            "type": "array",
+            "minItems": 20,
+            "description": "What isValid() answers for a code on a date (today when date is left out): valid, or an exception (error: true) for a date that is not a yyyy-mm-dd calendar date.",
+            "items": {
+                "type": "object",
+                "required": ["input"],
+                "additionalProperties": false,
+                "properties": {
+                    "input": { "$ref": "#/$defs/input" },
+                    "date": { "type": "string" },
+                    "valid": { "type": "boolean" },
+                    "error": { "const": true }
+                },
+                "oneOf": [
+                    { "required": ["valid"], "not": { "required": ["error"] } },
+                    { "required": ["error", "date"], "not": { "required": ["valid"] } }
+                ]
+            }
+        },
+        "format": {
+            "type": "array",
+            "minItems": 10,
+            "description": "What format() answers for each input: the code with a dot after the first digit, or null.",
+            "items": {
+                "type": "object",
+                "required": ["input", "formatted"],
+                "additionalProperties": false,
+                "properties": {
+                    "input": { "$ref": "#/$defs/input" },
+                    "formatted": {
+                        "oneOf": [
+                            { "type": "string", "pattern": "^[1235-7]\\.[0-9]{3}$" },
+                            { "type": "null" }
+                        ]
+                    }
+                }
+            }
+        },
+        "search": {
+            "type": "array",
+            "minItems": 10,
+            "description": "The codes of the entries search() answers for each text, in order.",
+            "items": {
+                "type": "object",
+                "required": ["text", "codes"],
+                "additionalProperties": false,
+                "properties": {
+                    "text": { "type": "string" },
+                    "codes": { "type": "array", "items": { "$ref": "#/$defs/code" } }
+                }
+            }
+        }
+    }
+}

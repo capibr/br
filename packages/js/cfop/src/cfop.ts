@@ -9,11 +9,13 @@ import type { CfopInfo } from './types.js';
  */
 const SHAPE = /^[\t\n\v\f\r ]*([1235-7])\.?([0-9]{3})[\t\n\v\f\r ]*$/;
 
-/** O que separa os termos de uma busca: espaços em branco ASCII. */
-const SPACES = /[\t\n\v\f\r ]+/;
+/** O que separa os termos de uma busca: um espaço em branco ASCII (os termos vazios saem depois). */
+const SPACE = /[\t\n\v\f\r ]/;
 
-/** As entradas pelo código de quatro dígitos. */
-const BY_CODE = new Map(TABLE.map((entry) => [entry.code, entry]));
+/** As entradas pelo código de quatro dígitos (`null`, o código sem forma, não acha nada). */
+const BY_CODE: ReadonlyMap<string | null, CfopInfo> = new Map(
+    TABLE.map((entry) => [entry.code, entry]),
+);
 
 /** O título e a descrição de cada entrada, já dobrados para a busca, na ordem da tabela. */
 const HAYSTACKS = TABLE.map((entry) => fold(`${entry.title}\n${entry.description}`));
@@ -48,8 +50,7 @@ export function inForce(entry: Pick<CfopInfo, 'startDate' | 'endDate'>, date: st
  *     branco ASCII opcionais nas pontas).
  */
 export function find(code: string | number): CfopInfo | null {
-    const key = normalize(code);
-    const entry = key === null ? undefined : BY_CODE.get(key);
+    const entry = BY_CODE.get(normalize(code));
     return entry === undefined ? null : { ...entry };
 }
 
@@ -80,7 +81,7 @@ export function format(code: string | number): string | null {
 /**
  * As entradas cujo título ou descrição contém todos os termos da busca, em ordem crescente de
  * código. Os termos são separados por espaços em branco ASCII; a comparação ignora acentos e
- * caixa (`'COMBUSTIVEL armazenagem'` acha `'Entrada de combustíveis ou lubrificantes para
+ * caixa (`'COMBUSTIVEIS armazenagem'` acha `'Entrada de combustíveis ou lubrificantes para
  * armazenagem.'`). Uma busca sem termos dá `[]`.
  */
 export function search(text: string): CfopInfo[] {
@@ -88,7 +89,7 @@ export function search(text: string): CfopInfo[] {
         return [];
     }
     const terms = fold(text)
-        .split(SPACES)
+        .split(SPACE)
         .filter((term) => term !== '');
     if (terms.length === 0) {
         return [];
