@@ -117,10 +117,10 @@ Motivos de rejeição, na ordem em que são verificados (as listas vêm antes do
 Não existe sequência reservada: `00000000000000000000000000000000` passa, porque os dígitos
 verificadores de uma base de zeros são zero.
 
-`generate()` serve para dados de teste: um código de cartório aleatório, acervo `01`, serviço
-`55`, um ano de 1976 a 2025, um dos tipos de livro da tabela, livro, folha e termo aleatórios e
-os dois dígitos verificadores. A matrícula passa na validação, mas não aponta para um registro
-real.
+`generate()` serve para dados de teste: um código de cartório aleatório, acervo `01`, serviço `55`,
+um ano de 1976 até o ano corrente (pelo relógio, em UTC), um dos tipos de livro da tabela, livro,
+folha e termo aleatórios e os dois dígitos verificadores. A matrícula passa na validação, mas não
+aponta para um registro real.
 
 ## Licença
 

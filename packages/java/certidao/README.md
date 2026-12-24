@@ -90,9 +90,9 @@ Não existe sequência reservada: `00000000000000000000000000000000` passa, porq
 verificadores de uma base de zeros são zero.
 
 `generate()` serve para dados de teste: um código de cartório aleatório, acervo `01`, serviço `55`,
-um ano de 1976 a 2025, um dos tipos de livro da tabela, livro, folha e termo aleatórios e os dois
-dígitos verificadores. A matrícula passa na validação, mas não aponta para um registro real. Para
-uma sequência repetível, passe uma fonte com semente:
+um ano de 1976 até o ano corrente (pelo relógio, em UTC), um dos tipos de livro da tabela, livro,
+folha e termo aleatórios e os dois dígitos verificadores. A matrícula passa na validação, mas não
+aponta para um registro real. Para uma sequência repetível, passe uma fonte com semente:
 `RandomSource.useSource(RandomSource.fromUnitInterval(new java.util.Random(42)::nextDouble))` (veja
 o [`capibr-core`](../core)).
 
