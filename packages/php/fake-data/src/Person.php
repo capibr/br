@@ -7,11 +7,11 @@ namespace Capibr\FakeData;
 /**
  * Uma pessoa fictícia cujos documentos concordam entre si e com o estado.
  *
- * Espelha o formato `Pessoa` do TypeScript, para paridade.
+ * Espelha o formato `Person` do TypeScript, para paridade.
  *
  * @api
  */
-final readonly class Pessoa
+final readonly class Person
 {
     /**
      * @param string $sex 'F' ou 'M'.

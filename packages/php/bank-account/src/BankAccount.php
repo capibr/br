@@ -13,19 +13,19 @@ use Capibr\Core\Support\Random;
  *
  * Funções estáticas que espelham as do TypeScript:
  *
- * | PHP                                              | TypeScript                       |
- * | ------------------------------------------------ | -------------------------------- |
- * | `ContaBancaria::validate($bank, $ag, $conta)`    | `validate(bank, ag, conta)`      |
- * | `ContaBancaria::isValid($bank, $ag, $conta)`     | `isValid(bank, ag, conta)`       |
- * | `ContaBancaria::format($bank, $ag, $conta)`      | `format(bank, ag, conta)`        |
- * | `ContaBancaria::strip($value)`                   | `strip(value)`                   |
- * | `ContaBancaria::generate($bank, $formatted)`     | `generate(bank, formatted)`      |
- * | `ContaBancaria::supportedBanks()`                | `supportedBanks()`               |
- * | `ContaBancaria::isSupported($bank)`              | `isSupported(bank)`              |
+ * | PHP                                               | TypeScript                        |
+ * | ------------------------------------------------- | --------------------------------- |
+ * | `BankAccount::validate($bank, $branch, $account)` | `validate(bank, branch, account)` |
+ * | `BankAccount::isValid($bank, $branch, $account)`  | `isValid(bank, branch, account)`  |
+ * | `BankAccount::format($bank, $branch, $account)`   | `format(bank, branch, account)`   |
+ * | `BankAccount::strip($value)`                      | `strip(value)`                    |
+ * | `BankAccount::generate($bank, $formatted)`        | `generate(bank, formatted)`       |
+ * | `BankAccount::supportedBanks()`                   | `supportedBanks()`                |
+ * | `BankAccount::isSupported($bank)`                 | `isSupported(bank)`               |
  *
  * @api
  */
-final class ContaBancaria
+final class BankAccount
 {
     /** O motivo dado para um banco cuja regra de dígito verificador este pacote não implementa. */
     public const UNSUPPORTED_BANK = 'unsupported_bank';
@@ -39,74 +39,74 @@ final class ContaBancaria
      * diz a qual delas o motivo se refere.
      *
      * @param int|string $bank O código COMPE como inteiro (1) ou string ('001').
-     * @param string $agencia A agência, com o dígito verificador quando a agência do banco tem um
+     * @param string $branch A agência, com o dígito verificador quando a agência do banco tem um
      *                        ('1234-3' no Banco do Brasil, '1234' no Itaú).
-     * @param string $conta A conta com o dígito verificador ('12345-6'); os zeros à esquerda
+     * @param string $account A conta com o dígito verificador ('12345-6'); os zeros à esquerda
      *                      podem ser omitidos.
      */
-    public static function validate(int|string $bank, string $agencia, string $conta): ContaBancariaResult
+    public static function validate(int|string $bank, string $branch, string $account): BankAccountResult
     {
-        $ag = self::strip($agencia);
-        $ct = self::strip($conta);
+        $branchDigits = self::strip($branch);
+        $accountDigits = self::strip($account);
         $code = self::normalizeBank($bank);
-        $result = fn (?string $reason, ?string $field): ContaBancariaResult => new ContaBancariaResult(
+        $result = fn (?string $reason, ?string $field): BankAccountResult => new BankAccountResult(
             $reason === null,
             $reason,
             $field,
             $code,
-            $ag,
-            $ct,
+            $branchDigits,
+            $accountDigits,
         );
 
         $rule = self::ruleOf($bank);
         if ($rule === null) {
             return $result(self::UNSUPPORTED_BANK, 'bank');
         }
-        $agency = self::readAgency($rule, $ag);
-        if (is_string($agency)) {
-            return $result($agency, 'agencia');
+        $branchField = self::readBranch($rule, $branchDigits);
+        if (is_string($branchField)) {
+            return $result($branchField, 'branch');
         }
-        $account = self::readAccount($rule, $ct);
-        if (is_string($account)) {
-            return $result($account, 'conta');
+        $accountField = self::readAccount($rule, $accountDigits);
+        if (is_string($accountField)) {
+            return $result($accountField, 'account');
         }
         /** @var string $code */
-        if ($rule['agencyHasDv'] && !in_array($agency['dv'], Rules::agencyDv($code, $agency['number']), true)) {
-            return $result(ReasonCode::BadCheckDigit->value, 'agencia');
+        if ($rule['branchHasDv'] && !in_array($branchField['dv'], Rules::branchDv($code, $branchField['number']), true)) {
+            return $result(ReasonCode::BadCheckDigit->value, 'branch');
         }
-        if (!in_array($account['dv'], Rules::accountDv($code, $agency['number'], $account['number']), true)) {
-            return $result(ReasonCode::BadCheckDigit->value, 'conta');
+        if (!in_array($accountField['dv'], Rules::accountDv($code, $branchField['number'], $accountField['number']), true)) {
+            return $result(ReasonCode::BadCheckDigit->value, 'account');
         }
 
         return $result(null, null);
     }
 
     /** True quando a agência e a conta de $bank são válidas, dígitos verificadores incluídos. */
-    public static function isValid(int|string $bank, string $agencia, string $conta): bool
+    public static function isValid(int|string $bank, string $branch, string $account): bool
     {
-        return self::validate($bank, $agencia, $conta)->valid;
+        return self::validate($bank, $branch, $account)->valid;
     }
 
     /**
      * A agência e a conta no layout do banco: o número completado com zeros até o tamanho do
-     * banco, depois um hífen e o dígito verificador (agencia '1234-3', conta '00012345-5').
+     * banco, depois um hífen e o dígito verificador (branch '1234-3', account '00012345-5').
      * Melhor esforço, não confere os dígitos: um campo que não pode ser lido, ou os dois campos
      * de um banco não suportado, voltam como {@see strip()} os devolve.
      */
-    public static function format(int|string $bank, string $agencia, string $conta): AgenciaConta
+    public static function format(int|string $bank, string $branch, string $account): BranchAndAccount
     {
-        $ag = self::strip($agencia);
-        $ct = self::strip($conta);
+        $branchDigits = self::strip($branch);
+        $accountDigits = self::strip($account);
         $rule = self::ruleOf($bank);
         if ($rule === null) {
-            return new AgenciaConta($ag, $ct);
+            return new BranchAndAccount($branchDigits, $accountDigits);
         }
-        $agency = self::readAgency($rule, $ag);
-        $account = self::readAccount($rule, $ct);
+        $branchField = self::readBranch($rule, $branchDigits);
+        $accountField = self::readAccount($rule, $accountDigits);
 
-        return new AgenciaConta(
-            is_string($agency) ? $ag : self::mask($agency),
-            is_string($account) ? $ct : self::mask($account),
+        return new BranchAndAccount(
+            is_string($branchField) ? $branchDigits : self::mask($branchField),
+            is_string($accountField) ? $accountDigits : self::mask($accountField),
         );
     }
 
@@ -127,7 +127,7 @@ final class ContaBancaria
      * @param bool $formatted Quando true, devolve-as como {@see format()}; senão, sem máscara.
      * @throws \InvalidArgumentException Quando o banco não é suportado.
      */
-    public static function generate(int|string $bank, bool $formatted = false): AgenciaConta
+    public static function generate(int|string $bank, bool $formatted = false): BranchAndAccount
     {
         $rule = self::ruleOf($bank);
         if ($rule === null) {
@@ -135,12 +135,12 @@ final class ContaBancaria
         }
         /** @var string $code */
         $code = self::normalizeBank($bank);
-        $agency = Random::randomDigits(4);
-        $account = Random::randomDigits($rule['accountLength']);
-        $agencia = $rule['agencyHasDv'] ? $agency . Rules::agencyDv($code, $agency)[0] : $agency;
-        $conta = $account . Rules::accountDv($code, $agency, $account)[0];
+        $branchNumber = Random::randomDigits(4);
+        $accountNumber = Random::randomDigits($rule['accountLength']);
+        $branch = $rule['branchHasDv'] ? $branchNumber . Rules::branchDv($code, $branchNumber)[0] : $branchNumber;
+        $account = $accountNumber . Rules::accountDv($code, $branchNumber, $accountNumber)[0];
 
-        return $formatted ? self::format($bank, $agencia, $conta) : new AgenciaConta($agencia, $conta);
+        return $formatted ? self::format($bank, $branch, $account) : new BranchAndAccount($branch, $account);
     }
 
     /**
@@ -175,7 +175,7 @@ final class ContaBancaria
     /**
      * A regra de um banco suportado, ou null.
      *
-     * @return array{accountLength: int, letter: string|null, agencyHasDv: bool}|null
+     * @return array{accountLength: int, letter: string|null, branchHasDv: bool}|null
      */
     private static function ruleOf(int|string $bank): ?array
     {
@@ -227,16 +227,16 @@ final class ContaBancaria
     }
 
     /**
-     * @param array{accountLength: int, letter: string|null, agencyHasDv: bool} $rule
+     * @param array{accountLength: int, letter: string|null, branchHasDv: bool} $rule
      * @return array{number: string, dv: string|null}|string
      */
-    private static function readAgency(array $rule, string $value): array|string
+    private static function readBranch(array $rule, string $value): array|string
     {
-        return self::readField($value, $rule['agencyHasDv'], $rule['letter'], 4, 4);
+        return self::readField($value, $rule['branchHasDv'], $rule['letter'], 4, 4);
     }
 
     /**
-     * @param array{accountLength: int, letter: string|null, agencyHasDv: bool} $rule
+     * @param array{accountLength: int, letter: string|null, branchHasDv: bool} $rule
      * @return array{number: string, dv: string|null}|string
      */
     private static function readAccount(array $rule, string $value): array|string

@@ -7,11 +7,11 @@ namespace Capibr\FakeData;
 /**
  * Um cartão de pagamento fictício, só para testes: passa no Luhn, mas nenhum emissor o criou.
  *
- * Espelha o formato `CartaoTeste` do TypeScript, para paridade.
+ * Espelha o formato `TestPaymentCard` do TypeScript, para paridade.
  *
  * @api
  */
-final readonly class CartaoTeste
+final readonly class TestPaymentCard
 {
     /**
      * @param string $brand Uma de 'visa', 'mastercard', 'amex', 'elo' e 'hipercard'.

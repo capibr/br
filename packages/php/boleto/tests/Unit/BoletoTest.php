@@ -89,12 +89,12 @@ describe(Boleto::class, function () {
 
     it('generates valid boletos of both families (200 samples each)', function () {
         for ($i = 0; $i < 200; $i++) {
-            $bancario = Boleto::generate();
-            $arrecadacao = Boleto::generate('collection');
-            $factor = Boleto::parseValue($bancario)?->dueFactor;
-            expect(Boleto::parseValue($bancario)?->type)->toBe('bank')
-                ->and($bancario[0])->not->toBe('8')
-                ->and(Boleto::parseValue($arrecadacao)?->type)->toBe('collection')
+            $bank = Boleto::generate();
+            $collection = Boleto::generate('collection');
+            $factor = Boleto::parseValue($bank)?->dueFactor;
+            expect(Boleto::parseValue($bank)?->type)->toBe('bank')
+                ->and($bank[0])->not->toBe('8')
+                ->and(Boleto::parseValue($collection)?->type)->toBe('collection')
                 ->and($factor)->toBeGreaterThanOrEqual(1000)
                 ->and($factor)->toBeLessThanOrEqual(9999);
         }

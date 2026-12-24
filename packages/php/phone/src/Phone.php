@@ -21,27 +21,27 @@ use Capibr\Ddd\DddInfo;
  * A entrada pode trazer o código do país (+55), o prefixo nacional 0, um código de seleção
  * de prestadora (0 21 11 ...), espaços em branco ASCII, pontos, hífens e parênteses.
  *
- * Tipos de número (o `type` do meta e de {@see TelefoneInfo}): landline (código de
+ * Tipos de número (o `type` do meta e de {@see PhoneInfo}): landline (código de
  * usuário de 8 dígitos começando com 2 a 6), mobile (9 dígitos começando com 7, 8 ou 9),
  * satellite (9 dígitos começando com 700), shared_cost (0300, 0303), donation (0500),
  * toll_free (0800), premium_rate (0900), emergency e public_utility (códigos curtos designados).
  *
- * Use como objeto (`(new Telefone($value))->validate()`, com listas de permissão e de bloqueio)
+ * Use como objeto (`(new Phone($value))->validate()`, com listas de permissão e de bloqueio)
  * ou pelos atalhos estáticos, que espelham os auxiliares do TypeScript:
  *
  * | PHP                                          | TypeScript                 |
  * | -------------------------------------------- | -------------------------- |
- * | `Telefone::validateValue($v)`                | `validate(v)`              |
- * | `Telefone::isValidValue($v)`                 | `isValid(v)`               |
- * | `Telefone::infoValue($v)`                    | `info(v)`                  |
- * | `Telefone::formatValue($v)`                  | `format(v)`                |
- * | `Telefone::formatE164Value($v)`              | `formatE164(v)`            |
- * | `Telefone::stripValue($v)`                   | `strip(v)`                 |
- * | `Telefone::generate($type, $ddd, $formatted)`| `generate(type, ddd, f)`   |
+ * | `Phone::validateValue($v)`                | `validate(v)`              |
+ * | `Phone::isValidValue($v)`                 | `isValid(v)`               |
+ * | `Phone::infoValue($v)`                    | `info(v)`                  |
+ * | `Phone::formatValue($v)`                  | `format(v)`                |
+ * | `Phone::formatE164Value($v)`              | `formatE164(v)`            |
+ * | `Phone::stripValue($v)`                   | `strip(v)`                 |
+ * | `Phone::generate($type, $ddd, $formatted)`| `generate(type, ddd, f)`   |
  *
  * @api
  */
-final class Telefone extends AbstractValidatableDocument
+final class Phone extends AbstractValidatableDocument
 {
     /** Todos os tipos de número, como `type` os nomeia. */
     public const TYPES = [
@@ -81,7 +81,7 @@ final class Telefone extends AbstractValidatableDocument
     }
 
     /** Tipo, código de área e estado de um número válido, ou null quando não é válido. */
-    public static function infoValue(string $value): ?TelefoneInfo
+    public static function infoValue(string $value): ?PhoneInfo
     {
         return (new self($value))->info();
     }
@@ -134,7 +134,7 @@ final class Telefone extends AbstractValidatableDocument
      * Tipo, código de área e estado de um número válido; null quando o número não é válido ou
      * foi aceito só pela lista de permissão (o que não prova nada sobre o formato dele).
      */
-    public function info(): ?TelefoneInfo
+    public function info(): ?PhoneInfo
     {
         $result = $this->validate();
         if ($result->meta === null) {
@@ -143,7 +143,7 @@ final class Telefone extends AbstractValidatableDocument
         /** @var string $type */
         $type = $result->meta->type;
 
-        return new TelefoneInfo(
+        return new PhoneInfo(
             $type,
             self::hasAreaCode($type) ? substr($result->normalized, 0, 2) : null,
             $result->meta->uf,

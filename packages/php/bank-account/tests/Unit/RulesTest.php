@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use Capibr\BankAccount\Rules;
 
-describe('Banco do Brasil módulo 11', function () {
+describe('Banco do Brasil modulo 11', function () {
     it('reproduces the example of the bank manual (nosso-número 05009401448-1)', function () {
         expect(Rules::mod11BancoDoBrasil('05009401448'))->toBe('1');
     });
@@ -24,8 +24,8 @@ describe('Banco do Brasil módulo 11', function () {
     });
 });
 
-describe('Bradesco módulo 11', function () {
-    it('reproduces the example of the bank manual (agency 9999-6)', function () {
+describe('Bradesco modulo 11', function () {
+    it('reproduces the example of the bank manual (branch 9999-6)', function () {
         expect(Rules::mod11Bradesco('9999'))->toBe(['6']);
     });
 
@@ -43,7 +43,7 @@ describe('Bradesco módulo 11', function () {
     });
 });
 
-describe('Itaú módulo 10', function () {
+describe('Itaú modulo 10', function () {
     it('alternates the weights 2 and 1 from the right and sums the digits of the products', function () {
         expect(Rules::mod10Itau('1'))->toBe('8')
             ->and(Rules::mod10Itau('10'))->toBe('9')
@@ -75,20 +75,20 @@ describe('Santander', function () {
 describe('Rules', function () {
     it('covers Banco do Brasil, Santander, Bradesco and Itaú, with their layout', function () {
         expect(Rules::BANKS)->toBe([
-            '001' => ['accountLength' => 8, 'letter' => 'X', 'agencyHasDv' => true],
-            '033' => ['accountLength' => 8, 'letter' => null, 'agencyHasDv' => false],
-            '237' => ['accountLength' => 7, 'letter' => 'P', 'agencyHasDv' => true],
-            '341' => ['accountLength' => 5, 'letter' => null, 'agencyHasDv' => false],
+            '001' => ['accountLength' => 8, 'letter' => 'X', 'branchHasDv' => true],
+            '033' => ['accountLength' => 8, 'letter' => null, 'branchHasDv' => false],
+            '237' => ['accountLength' => 7, 'letter' => 'P', 'branchHasDv' => true],
+            '341' => ['accountLength' => 5, 'letter' => null, 'branchHasDv' => false],
         ]);
     });
 
-    it('computes Itaú from agency + account and Santander from both, BB and Bradesco from the account', function () {
+    it('computes Itaú from branch + account and Santander from both, BB and Bradesco from the account', function () {
         expect(Rules::accountDv('341', '0057', '72192'))->toBe(['0'])
             ->and(Rules::accountDv('341', '0058', '72192'))->toBe(['9'])
             ->and(Rules::accountDv('033', '2001', '01038237'))->toBe(['7'])
             ->and(Rules::accountDv('001', '9999', '00000002'))->toBe(['7'])
-            ->and(Rules::agencyDv('001', '0006'))->toBe(['X'])
+            ->and(Rules::branchDv('001', '0006'))->toBe(['X'])
             ->and(Rules::accountDv('237', '9999', '0000006'))->toBe(['0', 'P'])
-            ->and(Rules::agencyDv('237', '9999'))->toBe(['6']);
+            ->and(Rules::branchDv('237', '9999'))->toBe(['6']);
     });
 });

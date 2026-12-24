@@ -16,14 +16,14 @@ use OutOfRangeException;
  *
  * | PHP                                              | TypeScript                                   |
  * | ------------------------------------------------ | -------------------------------------------- |
- * | `Feriados::holidays($year, $uf)`                 | `holidays(year, { uf })`                     |
- * | `Feriados::isHoliday($date, $uf, $optional)`     | `isHoliday(date, { uf, optional })`          |
- * | `Feriados::nextHoliday($date, $uf, $optional)`   | `nextHoliday(date, { uf, optional })`        |
- * | `Feriados::easter($year)`                        | `easter(year)`                               |
+ * | `Holidays::holidays($year, $uf)`                 | `holidays(year, { uf })`                     |
+ * | `Holidays::isHoliday($date, $uf, $optional)`     | `isHoliday(date, { uf, optional })`          |
+ * | `Holidays::nextHoliday($date, $uf, $optional)`   | `nextHoliday(date, { uf, optional })`        |
+ * | `Holidays::easter($year)`                        | `easter(year)`                               |
  *
  * @api
  */
-final class Feriados
+final class Holidays
 {
     /** Os 26 estados e o Distrito Federal, em ordem alfabética. */
     public const UFS = [

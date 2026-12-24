@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use Capibr\Core\Exceptions\ValidationException;
-use Capibr\FakeData\Gerador;
+use Capibr\FakeData\FakeData;
 use Capibr\FakeData\Seed;
 use Capibr\FakeData\Tables;
 
@@ -17,7 +17,7 @@ use Capibr\FakeData\Tables;
  * Sobe a partir de $start até o spec/$file mais próximo, para o teste funcionar em
  * qualquer cópia do pacote (o Infection o roda a partir de um diretório temporário).
  */
-function geradorSpecPath(string $start, string $file): string
+function fakeDataSpecPath(string $start, string $file): string
 {
     $dir = $start;
     while (!is_file($dir . '/spec/' . $file)) {
@@ -31,22 +31,16 @@ function geradorSpecPath(string $start, string $file): string
     return $dir . '/spec/' . $file;
 }
 
-/** O método de Gerador que o nome de função do spec ainda chama, até a API ser renomeada. */
-function geradorMethod(string $function): string
-{
-    return ['person' => 'pessoa', 'company' => 'empresa', 'vehicle' => 'veiculo', 'paymentCard' => 'cartao'][$function];
-}
-
 /**
  * Chama um gerador com as opções nomeadas do spec e devolve a saída como array.
  *
  * @param array<string, mixed> $options
  * @return array<string, mixed>
  */
-function geradorCall(string $function, array $options): array
+function fakeDataCall(string $function, array $options): array
 {
-    /** @var \Capibr\FakeData\Pessoa|\Capibr\FakeData\Empresa|\Capibr\FakeData\Veiculo|\Capibr\FakeData\CartaoTeste $result */
-    $result = Gerador::{geradorMethod($function)}(...$options);
+    /** @var \Capibr\FakeData\Person|\Capibr\FakeData\Company|\Capibr\FakeData\Vehicle|\Capibr\FakeData\TestPaymentCard $result */
+    $result = FakeData::{$function}(...$options);
 
     return $result->toArray();
 }
@@ -56,10 +50,10 @@ function geradorCall(string $function, array $options): array
  *
  * @param array<string, mixed> $options
  */
-function geradorError(string $function, array $options): string
+function fakeDataError(string $function, array $options): string
 {
     try {
-        Gerador::{geradorMethod($function)}(...$options);
+        FakeData::{$function}(...$options);
     } catch (ValidationException $e) {
         return $e->reason->value;
     } catch (InvalidArgumentException) {
@@ -79,7 +73,7 @@ function geradorError(string $function, array $options): string
  *     errors: list<array{function: string, options: array<string, mixed>, error: string}>,
  * } $spec
  */
-$spec = json_decode((string) file_get_contents(geradorSpecPath(__DIR__, 'fake-data.json')), true, 512, JSON_THROW_ON_ERROR);
+$spec = json_decode((string) file_get_contents(fakeDataSpecPath(__DIR__, 'fake-data.json')), true, 512, JSON_THROW_ON_ERROR);
 
 describe('Parity: spec/fake-data.json, same answers in PHP and TypeScript', function () use ($spec) {
     it('is the fake-data spec', function () use ($spec) {
@@ -111,14 +105,14 @@ describe('Parity: spec/fake-data.json, same answers in PHP and TypeScript', func
     foreach ($spec['cases'] as $i => $case) {
         $name = sprintf('case %d: %s(%s)', $i, $case['function'], json_encode($case['options'], JSON_THROW_ON_ERROR));
         it($name, function () use ($case) {
-            expect(geradorCall($case['function'], $case['options']))->toBe($case['output']);
+            expect(fakeDataCall($case['function'], $case['options']))->toBe($case['output']);
         });
     }
 
     foreach ($spec['sequences'] as $i => $sequence) {
         it("sequence {$i}: withSeed({$sequence['seed']}, ...)", function () use ($sequence) {
-            $outputs = Gerador::withSeed($sequence['seed'], static fn (): array => array_map(
-                static fn (array $call): array => geradorCall($call['function'], $call['options']),
+            $outputs = FakeData::withSeed($sequence['seed'], static fn (): array => array_map(
+                static fn (array $call): array => fakeDataCall($call['function'], $call['options']),
                 $sequence['calls'],
             ));
             expect($outputs)->toBe($sequence['outputs']);
@@ -128,7 +122,7 @@ describe('Parity: spec/fake-data.json, same answers in PHP and TypeScript', func
     foreach ($spec['errors'] as $i => $case) {
         $name = sprintf('error %d: %s(%s) is %s', $i, $case['function'], json_encode($case['options'], JSON_THROW_ON_ERROR), $case['error']);
         it($name, function () use ($case) {
-            expect(geradorError($case['function'], $case['options']))->toBe($case['error']);
+            expect(fakeDataError($case['function'], $case['options']))->toBe($case['error']);
         });
     }
 });

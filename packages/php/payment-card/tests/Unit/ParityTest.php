@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use Capibr\Core\Contracts\DocumentMeta;
-use Capibr\PaymentCard\Cartao;
+use Capibr\PaymentCard\PaymentCard;
 
 /*
  * Paridade entre linguagens: spec/payment-card.json, na raiz do repositório, é lido por este
@@ -15,7 +15,7 @@ use Capibr\PaymentCard\Cartao;
  * Sobe a partir de $start até o spec/$file mais próximo, para o teste funcionar em
  * qualquer cópia do pacote (o Infection o roda a partir de um diretório temporário).
  */
-function cartaoSpecPath(string $start, string $file): string
+function paymentCardSpecPath(string $start, string $file): string
 {
     $dir = $start;
     while (!is_file($dir . '/spec/' . $file)) {
@@ -42,7 +42,7 @@ function cartaoSpecPath(string $start, string $file): string
  *     }>,
  * } $spec
  */
-$spec = json_decode((string) file_get_contents(cartaoSpecPath(__DIR__, 'payment-card.json')), true, 512, JSON_THROW_ON_ERROR);
+$spec = json_decode((string) file_get_contents(paymentCardSpecPath(__DIR__, 'payment-card.json')), true, 512, JSON_THROW_ON_ERROR);
 
 describe('Parity: spec/payment-card.json, same answers in PHP and TypeScript', function () use ($spec) {
     it('is the payment-card spec', function () use ($spec) {
@@ -57,16 +57,16 @@ describe('Parity: spec/payment-card.json, same answers in PHP and TypeScript', f
         $name = sprintf('case %d %s %s', $i, $verb, json_encode($case['input'], JSON_THROW_ON_ERROR));
 
         it($name, function () use ($case) {
-            $result = Cartao::validateValue($case['input']);
+            $result = PaymentCard::validateValue($case['input']);
 
             expect($result->valid)->toBe($case['valid'])
                 ->and($result->reason?->value)->toBe($case['reason'] ?? null);
             if (array_key_exists('normalized', $case)) {
                 expect($result->normalized)->toBe($case['normalized'])
-                    ->and(Cartao::stripValue($case['input']))->toBe($case['normalized']);
+                    ->and(PaymentCard::stripValue($case['input']))->toBe($case['normalized']);
             }
             if (array_key_exists('formatted', $case)) {
-                expect(Cartao::formatValue($case['input']))->toBe($case['formatted']);
+                expect(PaymentCard::formatValue($case['input']))->toBe($case['formatted']);
             }
             if (!$case['valid']) {
                 expect($result->meta)->toBeNull();

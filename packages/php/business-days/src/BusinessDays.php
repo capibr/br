@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Capibr\BusinessDays;
 
-use Capibr\Holidays\Feriados;
+use Capibr\Holidays\Holidays;
 use DateTimeInterface;
 
 /**
@@ -16,14 +16,14 @@ use DateTimeInterface;
  *
  * | PHP                                                       | TypeScript                                       |
  * | --------------------------------------------------------- | ------------------------------------------------ |
- * | `DiasUteis::isBusinessDay($date, $uf, $optional)`         | `isBusinessDay(date, { uf, optional })`          |
- * | `DiasUteis::addBusinessDays($date, $n, $uf, $optional)`   | `addBusinessDays(date, n, { uf, optional })`     |
- * | `DiasUteis::businessDaysBetween($a, $b, $uf, $optional)`  | `businessDaysBetween(a, b, { uf, optional })`    |
- * | `DiasUteis::nextBusinessDay($date, $uf, $optional)`       | `nextBusinessDay(date, { uf, optional })`        |
+ * | `BusinessDays::isBusinessDay($date, $uf, $optional)`         | `isBusinessDay(date, { uf, optional })`          |
+ * | `BusinessDays::addBusinessDays($date, $n, $uf, $optional)`   | `addBusinessDays(date, n, { uf, optional })`     |
+ * | `BusinessDays::businessDaysBetween($a, $b, $uf, $optional)`  | `businessDaysBetween(a, b, { uf, optional })`    |
+ * | `BusinessDays::nextBusinessDay($date, $uf, $optional)`       | `nextBusinessDay(date, { uf, optional })`        |
  *
  * @api
  */
-final class DiasUteis
+final class BusinessDays
 {
     /** True quando $date (uma string Y-m-d ou um DateTimeInterface) é dia útil. */
     public static function isBusinessDay(string|DateTimeInterface $date, ?string $uf = null, bool $optional = false): bool
@@ -91,6 +91,6 @@ final class DiasUteis
             return false;
         }
 
-        return !Feriados::isHoliday(Dates::toIsoDate($day), $uf, $optional);
+        return !Holidays::isHoliday(Dates::toIsoDate($day), $uf, $optional);
     }
 }

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-use Capibr\Holidays\Feriados;
 use Capibr\Holidays\Holiday;
+use Capibr\Holidays\Holidays;
 use Capibr\Holidays\Rules;
 
 /** Acha packages/js/holidays/scripts/rules.json acima de $start (o Infection copia o pacote). */
-function feriadosRegrasPath(string $start): string
+function holidaysRulesPath(string $start): string
 {
     $dir = $start;
     while (!is_file($dir . '/packages/js/holidays/scripts/rules.json')) {
@@ -23,7 +23,7 @@ function feriadosRegrasPath(string $start): string
 
 it('is rules.json, regenerated (composer generate)', function () {
     /** @var array{rules: list<array<string, mixed>>} $data */
-    $data = json_decode((string) file_get_contents(feriadosRegrasPath(__DIR__)), true, 512, JSON_THROW_ON_ERROR);
+    $data = json_decode((string) file_get_contents(holidaysRulesPath(__DIR__)), true, 512, JSON_THROW_ON_ERROR);
     $expected = array_map(static fn (array $rule): array => [
         'id' => $rule['id'],
         'name' => $rule['name'],
@@ -42,7 +42,7 @@ it('is rules.json, regenerated (composer generate)', function () {
 it('names a known UF in every state rule', function () {
     foreach (Rules::ALL as $rule) {
         if ($rule['type'] === 'state') {
-            expect(Feriados::UFS)->toContain($rule['uf']);
+            expect(Holidays::UFS)->toContain($rule['uf']);
         } else {
             expect($rule['uf'])->toBeNull();
         }
@@ -52,7 +52,7 @@ it('names a known UF in every state rule', function () {
 it('applies every rule from its first year on, and not the year before', function () {
     foreach (Rules::ALL as $rule) {
         $has = fn (int $year): bool => array_filter(
-            Feriados::holidays($year, $rule['uf']),
+            Holidays::holidays($year, $rule['uf']),
             fn (Holiday $h) => $h->name === $rule['name'] && $h->uf === $rule['uf'],
         ) !== [];
         if ($rule['since'] > 1950) {

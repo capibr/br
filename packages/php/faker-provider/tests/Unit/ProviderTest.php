@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Capibr\BankAccount\ContaBancaria;
+use Capibr\BankAccount\BankAccount;
 use Capibr\Boleto\Boleto;
 use Capibr\Cep\Cep;
 use Capibr\ChaveNfe\ChaveNfe;
@@ -11,13 +11,13 @@ use Capibr\Cnpj\Cnpj;
 use Capibr\Cns\Cns;
 use Capibr\Core\Support\Random;
 use Capibr\Cpf\Cpf;
-use Capibr\FakeData\Gerador;
+use Capibr\FakeData\FakeData;
 use Capibr\FakerProvider\CapibrProvider;
 use Capibr\Ie\Ie;
 use Capibr\Ie\InvalidStateRuleException;
 use Capibr\Ie\StateEnum;
-use Capibr\LicensePlate\Placa;
-use Capibr\Phone\Telefone;
+use Capibr\LicensePlate\LicensePlate;
+use Capibr\Phone\Phone;
 use Capibr\Pis\Pis;
 use Capibr\Pix\Pix;
 use Capibr\Renavam\Renavam;
@@ -104,18 +104,18 @@ test('withFaker leaves no source when there was none', function (): void {
     expect($source)->toBeNull();
 });
 
-test('inside Gerador::withSeed(), the seeded sequence goes on after a faker call', function (): void {
+test('inside FakeData::withSeed(), the seeded sequence goes on after a faker call', function (): void {
     $faker = newFaker();
-    [$first, , $third] = Gerador::withSeed(5, static fn (): array => [Cpf::generate(), $faker->cpf(), Cpf::generate()]);
-    [$a, $b] = Gerador::withSeed(5, static fn (): array => [Cpf::generate(), Cpf::generate()]);
+    [$first, , $third] = FakeData::withSeed(5, static fn (): array => [Cpf::generate(), $faker->cpf(), Cpf::generate()]);
+    [$a, $b] = FakeData::withSeed(5, static fn (): array => [Cpf::generate(), Cpf::generate()]);
 
     expect($first)->toBe($a)->and($third)->toBe($b);
 });
 
-test('inside withFaker, the Faker draws go on after a seeded Gerador call', function (): void {
+test('inside withFaker, the Faker draws go on after a seeded FakeData call', function (): void {
     $faker = newFaker();
     $run = static fn (): array => $faker->withFaker(static fn (): array => [
-        Gerador::cartao(seed: 1)->number,
+        FakeData::paymentCard(seed: 1)->number,
         Cpf::generate(),
     ]);
     $faker->seed(7);
@@ -128,9 +128,9 @@ test('inside withFaker, the Faker draws go on after a seeded Gerador call', func
 test('gives the same values after the same seed, and others after another seed', function (): void {
     $faker = newFaker();
     $run = static fn (): array => [
-        $faker->cpf(), $faker->cnpj(alphanumeric: true), $faker->ie(), $faker->placa(),
-        $faker->telefone(), $faker->contaBancaria(), $faker->pessoa()->toArray(),
-        $faker->empresa()->toArray(), $faker->veiculo()->toArray(), $faker->chaveNfe(),
+        $faker->cpf(), $faker->cnpj(alphanumeric: true), $faker->ie(), $faker->licensePlate(),
+        $faker->phone(), $faker->bankAccount(), $faker->person()->toArray(),
+        $faker->company()->toArray(), $faker->vehicle()->toArray(), $faker->chaveNfe(),
     ];
     $faker->seed(123);
     $first = $run();
@@ -150,34 +150,34 @@ test('each method with no option gives what its package gives with the same draw
         [static fn () => $faker->ie('SP'), static fn () => Ie::generate('SP')],
         [static fn () => $faker->cnh(), static fn () => Cnh::generate()],
         [static fn () => $faker->renavam(), static fn () => Renavam::generate()],
-        [static fn () => $faker->placa(), static fn () => Placa::generate()],
+        [static fn () => $faker->licensePlate(), static fn () => LicensePlate::generate()],
         [static fn () => $faker->pis(), static fn () => Pis::generate()],
         [static fn () => $faker->cns(), static fn () => Cns::generate()],
         [static fn () => $faker->tituloEleitor(), static fn () => TituloEleitor::generate()],
         [static fn () => $faker->cep(), static fn () => Cep::generate()],
-        [static fn () => $faker->telefone(), static fn () => Telefone::generate()],
+        [static fn () => $faker->phone(), static fn () => Phone::generate()],
         [static fn () => $faker->boleto(), static fn () => Boleto::generate()],
         [static fn () => $faker->pixKey(), static fn () => Pix::generate()],
         [static fn () => $faker->chaveNfe(), static fn () => ChaveNfe::generate()],
         [
-            static fn () => $faker->contaBancaria('237'),
+            static fn () => $faker->bankAccount('237'),
             static function (): array {
-                $account = ContaBancaria::generate('237');
+                $generated = BankAccount::generate('237');
 
-                return ['bank' => '237', 'agencia' => $account->agencia, 'conta' => $account->conta];
+                return ['bank' => '237', 'branch' => $generated->branch, 'account' => $generated->account];
             },
         ],
         [
-            static fn () => $faker->pessoa(referenceDate: $date)->toArray(),
-            static fn () => Gerador::pessoa(referenceDate: $date)->toArray(),
+            static fn () => $faker->person(referenceDate: $date)->toArray(),
+            static fn () => FakeData::person(referenceDate: $date)->toArray(),
         ],
         [
-            static fn () => $faker->empresa(referenceDate: $date)->toArray(),
-            static fn () => Gerador::empresa(referenceDate: $date)->toArray(),
+            static fn () => $faker->company(referenceDate: $date)->toArray(),
+            static fn () => FakeData::company(referenceDate: $date)->toArray(),
         ],
         [
-            static fn () => $faker->veiculo(referenceDate: $date)->toArray(),
-            static fn () => Gerador::veiculo(referenceDate: $date)->toArray(),
+            static fn () => $faker->vehicle(referenceDate: $date)->toArray(),
+            static fn () => FakeData::vehicle(referenceDate: $date)->toArray(),
         ],
     ];
     foreach ($pairs as [$method, $package]) {
@@ -195,7 +195,7 @@ test('the provider can be called directly, positionally or by name', function ()
 
     expect(Cpf::isValidValue($provider->cpf(true)))->toBeTrue()
         ->and($provider->cpf(formatted: true))->toMatch('/^\d{3}\.\d{3}\.\d{3}-\d{2}$/')
-        ->and(Telefone::infoValue($provider->telefone('landline', '65'))?->uf)->toBe('MT');
+        ->and(Phone::infoValue($provider->phone('landline', '65'))?->uf)->toBe('MT');
 });
 
 test('added after the pt_BR providers, its cpf() and cnpj() take their place', function (): void {
@@ -230,25 +230,25 @@ test('passes the state given to ie() through, and rejects one that is not a UF',
         ->and(fn () => $faker->ie('XX'))->toThrow(InvalidStateRuleException::class);
 });
 
-test('draws the bank of contaBancaria() among the supported ones, the last included', function (): void {
-    expect((new CapibrProvider(firstDraw('min')))->contaBancaria()['bank'])->toBe('001')
-        ->and((new CapibrProvider(firstDraw('max')))->contaBancaria()['bank'])->toBe('341');
+test('draws the bank of bankAccount() among the supported ones, the last included', function (): void {
+    expect((new CapibrProvider(firstDraw('min')))->bankAccount()['bank'])->toBe('001')
+        ->and((new CapibrProvider(firstDraw('max')))->bankAccount()['bank'])->toBe('341');
 });
 
-test('writes the bank given to contaBancaria() as its three-digit code', function (): void {
+test('writes the bank given to bankAccount() as its three-digit code', function (): void {
     $faker = newFaker();
 
-    expect($faker->contaBancaria(1)['bank'])->toBe('001')
-        ->and($faker->contaBancaria(' 237 ')['bank'])->toBe('237')
-        ->and(fn () => $faker->contaBancaria('999'))->toThrow(InvalidArgumentException::class);
+    expect($faker->bankAccount(1)['bank'])->toBe('001')
+        ->and($faker->bankAccount(' 237 ')['bank'])->toBe('237')
+        ->and(fn () => $faker->bankAccount('999'))->toThrow(InvalidArgumentException::class);
 });
 
 test('counts ages and dates from the reference date given', function (): void {
     $faker = newFaker();
-    $p = $faker->pessoa(minAge: 20, maxAge: 20, referenceDate: '2000-06-15');
+    $p = $faker->person(minAge: 20, maxAge: 20, referenceDate: '2000-06-15');
 
     expect($p->age)->toBe(20)
         ->and(substr($p->birthDate, 0, 4))->toBeIn(['1979', '1980'])
-        ->and($faker->empresa(referenceDate: '2000-06-15')->openingDate < '2000-06-15')->toBeTrue()
-        ->and($faker->veiculo(referenceDate: '2000-06-15')->modelYear)->toBeLessThanOrEqual(2001);
+        ->and($faker->company(referenceDate: '2000-06-15')->openingDate < '2000-06-15')->toBeTrue()
+        ->and($faker->vehicle(referenceDate: '2000-06-15')->modelYear)->toBeLessThanOrEqual(2001);
 });
