@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>io.github.capibr</groupId>
+        <artifactId>capibr-java-parent</artifactId>
+        <version>0</version>
+    </parent>
+
+    <artifactId>capibr-cfop</artifactId>
+    <version>0.1.0</version>
+    <packaging>jar</packaging>
+
+    <name>capibr-cfop</name>
+    <description>Tabela de CFOP (Código Fiscal de Operações e Prestações) do Brasil, do Informe Técnico 2023.002 do Portal da NF-e: consulta, vigência, indicadores, formatação e busca sem acentos.</description>
+    <url>https://capibr.github.io/bibliotecas/cfop</url>
+</project>
