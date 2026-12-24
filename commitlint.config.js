@@ -29,6 +29,7 @@ export default {
                 'phone',
                 'rg',
                 'bank-account',
+                'cfop',
                 'fake-data',
                 'faker',
                 'faker-provider',

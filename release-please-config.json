@@ -401,6 +401,20 @@
             "changelog-path": "CHANGELOG.md",
             "exclude-paths": ["packages/php/bank-account/tests"]
         },
+        "packages/js/cfop": {
+            "release-type": "node",
+            "component": "cfop",
+            "package-name": "@capibr/cfop",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/js/cfop/tests"]
+        },
+        "packages/php/cfop": {
+            "release-type": "php",
+            "component": "php-cfop",
+            "package-name": "capibr/cfop",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/php/cfop/tests"]
+        },
         "packages/js/fake-data": {
             "release-type": "node",
             "component": "fake-data",
@@ -603,6 +617,13 @@
             "package-name": "capibr-bank-account",
             "changelog-path": "CHANGELOG.md",
             "exclude-paths": ["packages/python/bank-account/tests"]
+        },
+        "packages/python/cfop": {
+            "release-type": "python",
+            "component": "py-cfop",
+            "package-name": "capibr-cfop",
+            "changelog-path": "CHANGELOG.md",
+            "exclude-paths": ["packages/python/cfop/tests"]
         },
         "packages/python/fake-data": {
             "release-type": "python",
@@ -946,6 +967,20 @@
                 }
             ],
             "exclude-paths": ["packages/java/bank-account/src/test"]
+        },
+        "packages/java/cfop": {
+            "release-type": "simple",
+            "component": "java-cfop",
+            "package-name": "io.github.capibr:capibr-cfop",
+            "changelog-path": "CHANGELOG.md",
+            "extra-files": [
+                {
+                    "type": "xml",
+                    "path": "pom.xml",
+                    "xpath": "/*[local-name()='project']/*[local-name()='version']"
+                }
+            ],
+            "exclude-paths": ["packages/java/cfop/src/test"]
         },
         "packages/java/fake-data": {
             "release-type": "simple",

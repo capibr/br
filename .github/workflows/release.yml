@@ -71,6 +71,7 @@ jobs:
             phone_released: ${{ steps.release.outputs['packages/js/phone--release_created'] }}
             rg_released: ${{ steps.release.outputs['packages/js/rg--release_created'] }}
             bank_account_released: ${{ steps.release.outputs['packages/js/bank-account--release_created'] }}
+            cfop_released: ${{ steps.release.outputs['packages/js/cfop--release_created'] }}
             fake_data_released: ${{ steps.release.outputs['packages/js/fake-data--release_created'] }}
             faker_released: ${{ steps.release.outputs['packages/js/faker--release_created'] }}
             cli_released: ${{ steps.release.outputs['packages/js/cli--release_created'] }}
@@ -98,6 +99,7 @@ jobs:
             py_phone_released: ${{ steps.release.outputs['packages/python/phone--release_created'] }}
             py_rg_released: ${{ steps.release.outputs['packages/python/rg--release_created'] }}
             py_bank_account_released: ${{ steps.release.outputs['packages/python/bank-account--release_created'] }}
+            py_cfop_released: ${{ steps.release.outputs['packages/python/cfop--release_created'] }}
             py_fake_data_released: ${{ steps.release.outputs['packages/python/fake-data--release_created'] }}
             java_core_released: ${{ steps.release.outputs['packages/java/core--release_created'] }}
             java_cpf_released: ${{ steps.release.outputs['packages/java/cpf--release_created'] }}
@@ -123,6 +125,7 @@ jobs:
             java_phone_released: ${{ steps.release.outputs['packages/java/phone--release_created'] }}
             java_rg_released: ${{ steps.release.outputs['packages/java/rg--release_created'] }}
             java_bank_account_released: ${{ steps.release.outputs['packages/java/bank-account--release_created'] }}
+            java_cfop_released: ${{ steps.release.outputs['packages/java/cfop--release_created'] }}
             java_fake_data_released: ${{ steps.release.outputs['packages/java/fake-data--release_created'] }}
 
         steps:
@@ -163,6 +166,7 @@ jobs:
             needs.release-please.outputs.phone_released == 'true' ||
             needs.release-please.outputs.rg_released == 'true' ||
             needs.release-please.outputs.bank_account_released == 'true' ||
+            needs.release-please.outputs.cfop_released == 'true' ||
             needs.release-please.outputs.fake_data_released == 'true' ||
             needs.release-please.outputs.faker_released == 'true' ||
             needs.release-please.outputs.cli_released == 'true'
@@ -201,11 +205,12 @@ jobs:
               run: npm run build
 
             # Dependências primeiro: uma release pode depender de uma versão lançada na mesma
-            # execução (todo pacote no core, menos holidays, business-days e number-to-words; pix
-            # e chave-nfe também no cpf e no cnpj, rg no cpf, pix-copia-e-cola no pix,
+            # execução (todo pacote no core, menos holidays, business-days, number-to-words e
+            # cfop; pix e chave-nfe também no cpf e no cnpj, rg no cpf, pix-copia-e-cola no pix,
             # business-days no holidays e phone no ddd; fake-data no core e em quinze pacotes de
             # documento; faker no core, no fake-data e em quinze pacotes de documento; cli no core,
-            # no fake-data e em todo outro pacote JS menos o faker, por isso vai por último).
+            # no fake-data e em todo outro pacote JS menos o faker e o cfop, por isso vai por
+            # último).
             - name: Publish @capibr/core
               if: needs.release-please.outputs.core_released == 'true'
               working-directory: packages/js/core
@@ -326,6 +331,11 @@ jobs:
               working-directory: packages/js/bank-account
               run: npm publish --access public
 
+            - name: Publish @capibr/cfop
+              if: needs.release-please.outputs.cfop_released == 'true'
+              working-directory: packages/js/cfop
+              run: npm publish --access public
+
             - name: Publish @capibr/fake-data
               if: needs.release-please.outputs.fake_data_released == 'true'
               working-directory: packages/js/fake-data
@@ -373,6 +383,7 @@ jobs:
             needs.release-please.outputs.py_phone_released == 'true' ||
             needs.release-please.outputs.py_rg_released == 'true' ||
             needs.release-please.outputs.py_bank_account_released == 'true' ||
+            needs.release-please.outputs.py_cfop_released == 'true' ||
             needs.release-please.outputs.py_fake_data_released == 'true')
         runs-on: ubuntu-latest
         environment: pypi
@@ -491,6 +502,10 @@ jobs:
               if: needs.release-please.outputs.py_bank_account_released == 'true'
               run: python -m build --outdir dist packages/python/bank-account
 
+            - name: Build capibr-cfop
+              if: needs.release-please.outputs.py_cfop_released == 'true'
+              run: python -m build --outdir dist packages/python/cfop
+
             - name: Build capibr-fake-data
               if: needs.release-please.outputs.py_fake_data_released == 'true'
               run: python -m build --outdir dist packages/python/fake-data
@@ -532,6 +547,7 @@ jobs:
             needs.release-please.outputs.java_phone_released == 'true' ||
             needs.release-please.outputs.java_rg_released == 'true' ||
             needs.release-please.outputs.java_bank_account_released == 'true' ||
+            needs.release-please.outputs.java_cfop_released == 'true' ||
             needs.release-please.outputs.java_fake_data_released == 'true')
         runs-on: ubuntu-latest
         environment: maven-central
@@ -589,6 +605,7 @@ jobs:
                   PHONE: ${{ needs.release-please.outputs.java_phone_released }}
                   RG: ${{ needs.release-please.outputs.java_rg_released }}
                   BANK_ACCOUNT: ${{ needs.release-please.outputs.java_bank_account_released }}
+                  CFOP: ${{ needs.release-please.outputs.java_cfop_released }}
                   FAKE_DATA: ${{ needs.release-please.outputs.java_fake_data_released }}
                   MAVEN_CENTRAL_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
                   MAVEN_CENTRAL_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
@@ -619,5 +636,6 @@ jobs:
                   if [ "$PHONE" = true ]; then modules+=(phone); fi
                   if [ "$RG" = true ]; then modules+=(rg); fi
                   if [ "$BANK_ACCOUNT" = true ]; then modules+=(bank-account); fi
+                  if [ "$CFOP" = true ]; then modules+=(cfop); fi
                   if [ "$FAKE_DATA" = true ]; then modules+=(fake-data); fi
                   mvn -B -Prelease -pl "$(IFS=,; echo "${modules[*]}")" deploy

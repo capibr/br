@@ -61,6 +61,7 @@ updates:
           - /packages/php/phone
           - /packages/php/rg
           - /packages/php/bank-account
+          - /packages/php/cfop
           - /packages/php/fake-data
           - /packages/php/faker-provider
       schedule:
@@ -105,6 +106,7 @@ updates:
           - /packages/python/phone
           - /packages/python/rg
           - /packages/python/bank-account
+          - /packages/python/cfop
           - /packages/python/fake-data
       schedule:
           interval: weekly
