@@ -5,10 +5,10 @@ Banco do Brasil, Bradesco, Itaú e Santander. A versão Python de
 """
 
 from capibr.bank_account._bank_account import (
-    AgenciaConta,
-    ContaBancariaField,
-    ContaBancariaReason,
-    ContaBancariaResult,
+    BankAccountField,
+    BankAccountReason,
+    BankAccountResult,
+    BranchAndAccount,
     format,  # noqa: A004 (o nome usado em toda linguagem da Capibr)
     generate,
     is_supported,
@@ -20,10 +20,10 @@ from capibr.bank_account._bank_account import (
 from capibr.core import ReasonCode
 
 __all__ = [
-    "AgenciaConta",
-    "ContaBancariaField",
-    "ContaBancariaReason",
-    "ContaBancariaResult",
+    "BankAccountField",
+    "BankAccountReason",
+    "BankAccountResult",
+    "BranchAndAccount",
     "ReasonCode",
     "format",
     "generate",

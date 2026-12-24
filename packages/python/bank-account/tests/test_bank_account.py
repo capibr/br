@@ -8,10 +8,10 @@ import pytest
 
 from capibr import bank_account
 from capibr.bank_account import (
-    AgenciaConta,
-    ContaBancariaField,
-    ContaBancariaReason,
-    ContaBancariaResult,
+    BankAccountField,
+    BankAccountReason,
+    BankAccountResult,
+    BranchAndAccount,
     ReasonCode,
     format,  # noqa: A004
     generate,
@@ -38,8 +38,8 @@ def _restore_source() -> Iterator[None]:
     use_source(None)
 
 
-def reason(bank: str | int, agencia: str, conta: str) -> str | None:
-    result = validate(bank, agencia, conta)
+def reason(bank: str | int, branch: str, account: str) -> str | None:
+    result = validate(bank, branch, account)
     return None if result.reason is None else f"{result.field}:{result.reason}"
 
 
@@ -55,13 +55,13 @@ def sequence(numbers: list[int]) -> Callable[[int, int], int]:
 
 
 def test_types_and_rules() -> None:
-    assert get_args(ContaBancariaReason) == (
+    assert get_args(BankAccountReason) == (
         "invalid_format",
         "wrong_length",
         "bad_check_digit",
         "unsupported_bank",
     )
-    assert get_args(ContaBancariaField) == ("bank", "agencia", "conta")
+    assert get_args(BankAccountField) == ("bank", "branch", "account")
     assert SANTANDER_WEIGHTS == (9, 7, 3, 1, 0, 0, 9, 7, 1, 3, 1, 9, 7, 3)
     assert [(r.account_length, r.letter) for r in RULES.values()] == [
         (8, "X"),
@@ -69,8 +69,8 @@ def test_types_and_rules() -> None:
         (7, "P"),
         (5, ""),
     ]
-    assert RULES["033"].agency_dv is None
-    assert RULES["341"].agency_dv is None
+    assert RULES["033"].branch_dv is None
+    assert RULES["341"].branch_dv is None
 
 
 def test_check_digit_functions() -> None:
@@ -117,65 +117,65 @@ def test_lists_the_supported_banks_as_a_copy() -> None:
 
 
 def test_validation_order() -> None:
-    assert reason("001", "1234-4", "12345678-0") == "agencia:bad_check_digit"
-    assert reason("001", "12A4-3", "12345678-0") == "agencia:invalid_format"
-    assert reason("001", "1234-3", "1A") == "conta:invalid_format"
-    assert reason("001", "1234-4", "1A") == "conta:invalid_format"
-    assert reason("001", "1234-4", "") == "conta:wrong_length"
-    assert reason("001", "12A", "1-9") == "agencia:invalid_format"
-    assert reason("341", "0057", "1234567A-0") == "conta:invalid_format"
+    assert reason("001", "1234-4", "12345678-0") == "branch:bad_check_digit"
+    assert reason("001", "12A4-3", "12345678-0") == "branch:invalid_format"
+    assert reason("001", "1234-3", "1A") == "account:invalid_format"
+    assert reason("001", "1234-4", "1A") == "account:invalid_format"
+    assert reason("001", "1234-4", "") == "account:wrong_length"
+    assert reason("001", "12A", "1-9") == "branch:invalid_format"
+    assert reason("341", "0057", "1234567A-0") == "account:invalid_format"
 
 
-def test_agency_length() -> None:
+def test_branch_length() -> None:
     assert reason("341", "0057", "72192-0") is None
-    assert reason("341", "057", "72192-0") == "agencia:wrong_length"
-    assert reason("341", "00057", "72192-0") == "agencia:wrong_length"
-    assert reason("341", "", "72192-0") == "agencia:wrong_length"
+    assert reason("341", "057", "72192-0") == "branch:wrong_length"
+    assert reason("341", "00057", "72192-0") == "branch:wrong_length"
+    assert reason("341", "", "72192-0") == "branch:wrong_length"
     assert reason("001", "1234-3", "1-9") is None
-    assert reason("001", "234-3", "1-9") == "agencia:wrong_length"
-    assert reason("001", "01234-3", "1-9") == "agencia:wrong_length"
-    assert reason("001", "", "1-9") == "agencia:wrong_length"
+    assert reason("001", "234-3", "1-9") == "branch:wrong_length"
+    assert reason("001", "01234-3", "1-9") == "branch:wrong_length"
+    assert reason("001", "", "1-9") == "branch:wrong_length"
 
 
 def test_account_length() -> None:
-    assert reason("341", "0057", "0") == "conta:wrong_length"
-    assert reason("341", "0057", "00072192-0") == "conta:wrong_length"
-    assert reason("341", "0057", "072192-0") == "conta:wrong_length"
-    assert reason("237", "9999-6", "01234567-4") == "conta:wrong_length"
-    assert reason("033", "2001", "001038237-7") == "conta:wrong_length"
-    assert reason("001", "1234-3", "012345678-9") == "conta:wrong_length"
+    assert reason("341", "0057", "0") == "account:wrong_length"
+    assert reason("341", "0057", "00072192-0") == "account:wrong_length"
+    assert reason("341", "0057", "072192-0") == "account:wrong_length"
+    assert reason("237", "9999-6", "01234567-4") == "account:wrong_length"
+    assert reason("033", "2001", "001038237-7") == "account:wrong_length"
+    assert reason("001", "1234-3", "012345678-9") == "account:wrong_length"
     assert reason("341", "0057", "2-8") is None  # um dígito, completado com zeros
 
 
 def test_letter_only_where_the_bank_uses_it() -> None:
     assert reason("001", "0006-X", "1-9") is None
-    assert reason("001", "0006-P", "1-9") == "agencia:invalid_format"
-    assert reason("237", "0006-P", "1-8") == "conta:bad_check_digit"
-    assert reason("237", "0006-X", "1-9") == "agencia:invalid_format"
-    assert reason("341", "0057", "72192-X") == "conta:invalid_format"
-    assert reason("033", "2001", "01038237-P") == "conta:invalid_format"
-    assert reason("341", "0057", "72192-S") == "conta:invalid_format"
-    assert reason("341", "0057", "72192-e") == "conta:invalid_format"
-    assert reason("001", "X006-X", "1-9") == "agencia:invalid_format"
-    assert reason("001", "0006-X", "X1-9") == "conta:invalid_format"
+    assert reason("001", "0006-P", "1-9") == "branch:invalid_format"
+    assert reason("237", "0006-P", "1-8") == "account:bad_check_digit"
+    assert reason("237", "0006-X", "1-9") == "branch:invalid_format"
+    assert reason("341", "0057", "72192-X") == "account:invalid_format"
+    assert reason("033", "2001", "01038237-P") == "account:invalid_format"
+    assert reason("341", "0057", "72192-S") == "account:invalid_format"
+    assert reason("341", "0057", "72192-e") == "account:invalid_format"
+    assert reason("001", "X006-X", "1-9") == "branch:invalid_format"
+    assert reason("001", "0006-X", "X1-9") == "account:invalid_format"
 
 
 def test_rejects_characters_that_strip_keeps() -> None:
-    assert reason("001", "1234/3", "1-9") == "agencia:invalid_format"
-    assert reason("001", "1234-3", "1_9") == "conta:invalid_format"
-    assert reason("001", "1234-3", "\u0661-9") == "conta:invalid_format"
-    assert reason("341", "0\u06617", "72192-0") == "agencia:invalid_format"
+    assert reason("001", "1234/3", "1-9") == "branch:invalid_format"
+    assert reason("001", "1234-3", "1_9") == "account:invalid_format"
+    assert reason("001", "1234-3", "\u0661-9") == "account:invalid_format"
+    assert reason("341", "0\u06617", "72192-0") == "branch:invalid_format"
 
 
 def test_values_that_are_not_strings_are_empty() -> None:
     result = validate("001", cast(Any, None), "1-9")
-    assert (result.reason, result.field, result.agencia) == ("wrong_length", "agencia", "")
+    assert (result.reason, result.field, result.branch) == ("wrong_length", "branch", "")
     result = validate("001", "1234-3", cast(Any, 123))
-    assert (result.reason, result.field, result.conta) == ("wrong_length", "conta", "")
+    assert (result.reason, result.field, result.account) == ("wrong_length", "account", "")
 
 
 def test_result() -> None:
-    assert validate("001", "1234-3", "12345678-9") == ContaBancariaResult(
+    assert validate("001", "1234-3", "12345678-9") == BankAccountResult(
         True, None, None, "001", "12343", "123456789"
     )
     bad = validate("001", "1234-3", "12345678-0")
@@ -183,10 +183,10 @@ def test_result() -> None:
     assert bad.to_dict() == {
         "valid": False,
         "reason": "bad_check_digit",
-        "field": "conta",
+        "field": "account",
         "bank": "001",
-        "agencia": "12343",
-        "conta": "123456780",
+        "branch": "12343",
+        "account": "123456780",
     }
 
 
@@ -217,45 +217,45 @@ def test_strip() -> None:
 
 
 def test_format() -> None:
-    assert format("001", "1234-3", "1-9") == AgenciaConta("1234-3", "00000001-9")
-    assert format("341", "57", "72192-0") == AgenciaConta("57", "72192-0")
-    assert format("341", "0057", "72192-0") == AgenciaConta("0057", "72192-0")
-    assert format("237", "9999-6", "14-0") == AgenciaConta("9999-6", "0000014-0")
+    assert format("001", "1234-3", "1-9") == BranchAndAccount("1234-3", "00000001-9")
+    assert format("341", "57", "72192-0") == BranchAndAccount("57", "72192-0")
+    assert format("341", "0057", "72192-0") == BranchAndAccount("0057", "72192-0")
+    assert format("237", "9999-6", "14-0") == BranchAndAccount("9999-6", "0000014-0")
     assert format("033", "2001", "1038237-7").to_dict() == {
-        "agencia": "2001",
-        "conta": "01038237-7",
+        "branch": "2001",
+        "account": "01038237-7",
     }
-    assert format("001", "1234-0", "1-0") == AgenciaConta("1234-0", "00000001-0")
-    assert format("001", "12", "1A-0") == AgenciaConta("12", "1A0")
-    assert format("104", "1234", "1-0") == AgenciaConta("1234", "10")
-    assert format(1, " 1234-3 ", "1.9") == AgenciaConta("1234-3", "00000001-9")
+    assert format("001", "1234-0", "1-0") == BranchAndAccount("1234-0", "00000001-0")
+    assert format("001", "12", "1A-0") == BranchAndAccount("12", "1A0")
+    assert format("104", "1234", "1-0") == BranchAndAccount("1234", "10")
+    assert format(1, " 1234-3 ", "1.9") == BranchAndAccount("1234-3", "00000001-9")
 
 
 def test_generates_valid_accounts_of_each_bank() -> None:
     for bank in supported_banks():
         for _ in range(50):
             generated = generate(bank)
-            assert is_valid(bank, generated.agencia, generated.conta), generated
-            assert re.fullmatch("[0-9]{4}[0-9XP]?", generated.agencia)
-            assert re.fullmatch("[0-9]+[0-9XP]", generated.conta)
+            assert is_valid(bank, generated.branch, generated.account), generated
+            assert re.fullmatch("[0-9]{4}[0-9XP]?", generated.branch)
+            assert re.fullmatch("[0-9]+[0-9XP]", generated.account)
 
 
-def test_draws_the_agency_and_the_full_length_account() -> None:
+def test_draws_the_branch_and_the_full_length_account() -> None:
     use_source(lambda minimum, _maximum: minimum)
-    assert generate("001") == AgenciaConta("00000", "000000000")
-    assert generate(1, formatted=True) == AgenciaConta("0000-0", "00000000-0")
-    assert generate("033") == AgenciaConta("0000", "000000000")
-    assert generate("237", formatted=True) == AgenciaConta("0000-0", "0000000-0")
-    assert generate("341", formatted=True) == AgenciaConta("0000", "00000-0")
-    assert generate("341", formatted=False) == AgenciaConta("0000", "000000")
+    assert generate("001") == BranchAndAccount("00000", "000000000")
+    assert generate(1, formatted=True) == BranchAndAccount("0000-0", "00000000-0")
+    assert generate("033") == BranchAndAccount("0000", "000000000")
+    assert generate("237", formatted=True) == BranchAndAccount("0000-0", "0000000-0")
+    assert generate("341", formatted=True) == BranchAndAccount("0000", "00000-0")
+    assert generate("341", formatted=False) == BranchAndAccount("0000", "000000")
 
 
 def test_gives_a_bradesco_remainder_of_1_as_0() -> None:
     draws = [0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 6]
     use_source(sequence(draws))
-    assert generate("237") == AgenciaConta("00060", "00000060")
+    assert generate("237") == BranchAndAccount("00060", "00000060")
     use_source(sequence(draws))
-    assert generate("001", formatted=True) == AgenciaConta("0006-X", "00000060-4")
+    assert generate("001", formatted=True) == BranchAndAccount("0006-X", "00000060-4")
 
 
 def test_raises_for_a_bank_that_is_not_supported() -> None:
@@ -268,10 +268,10 @@ def test_raises_for_a_bank_that_is_not_supported() -> None:
 def test_exports() -> None:
     assert sorted(bank_account.__all__) == sorted(
         [
-            "AgenciaConta",
-            "ContaBancariaField",
-            "ContaBancariaReason",
-            "ContaBancariaResult",
+            "BranchAndAccount",
+            "BankAccountField",
+            "BankAccountReason",
+            "BankAccountResult",
             "ReasonCode",
             "format",
             "generate",
