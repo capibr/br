@@ -41,6 +41,12 @@ len(ddd.all())  # 67
 | `by_uf(uf)`     | `byUf(uf)`     | Os códigos usados no estado, em ordem (`[]` para uma UF desconhecida) |
 | `all()`         | `all()`        | Todos os códigos em vigor, em ordem                                   |
 
+A UF segue a regra de todos os pacotes Capibr (`normalize_uf()` do `capibr.core`): das pontas saem
+só espaço, tabulação, quebra de linha, retorno de carro, NUL e tabulação vertical (o que o `trim()`
+do PHP tira), só as letras ASCII mudam de caixa e o resultado precisa ser uma das 27 UFs. Assim
+`' sp '` vale `'SP'`, mas `'S P'`, uma sigla com espaço sem quebra (U+00A0) e `'ＳＰ'` (letras de
+largura total) não valem.
+
 `DddInfo` é uma dataclass imutável com `ddd`, `uf`, `ufs` e `cities` (as duas últimas como tuplas);
 `to_dict()` dá as listas do TypeScript. A tabela é gerada de
 `packages/js/ddd/scripts/national-codes.json`, a mesma fonte do TypeScript e do PHP, por

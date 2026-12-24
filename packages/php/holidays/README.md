@@ -57,10 +57,15 @@ Holidays::easter(2026); // '2026-04-05'
 | `Holidays::UFS`                                | `list<string>`  | As 27 siglas, em ordem alfabética                                                       |
 
 `$date` é um texto `Y-m-d` ou um `DateTimeInterface` (lido pelo seu próprio dia, com
-`format('Y-m-d')` no fuso do objeto). `$uf` ignora maiúsculas e espaços em volta (`' sp '` vale
-`'SP'`). `Holiday` tem as propriedades `date`, `name`, `type` (o enum `HolidayType`: `National`,
+`format('Y-m-d')` no fuso do objeto). `$uf` segue a regra de UF abaixo. `Holiday` tem as propriedades `date`, `name`, `type` (o enum `HolidayType`: `National`,
 `State` ou `Optional`), `uf` e `law`, e o método `dateTime()`. Quando duas regras caem no mesmo
 dia, fica uma entrada só: o feriado nacional vence o estadual, que vence o ponto facultativo.
+
+A UF segue a regra de todos os pacotes Capibr (a de `Uf::normalize()` do `capibr/core`, que este
+pacote repete sem depender do core): das pontas saem só espaço, tabulação, quebra de linha, retorno
+de carro, NUL e tabulação vertical (o que o `trim()` do PHP tira), só as letras ASCII mudam de caixa
+e o resultado precisa ser uma das 27 UFs. Assim `' sp '` vale `'SP'`, mas `'S P'`, uma sigla com
+espaço sem quebra (U+00A0) e `'ＳＰ'` (letras de largura total) não valem.
 
 Data fora do formato, data que não existe (`'2026-02-30'`), ano fora de 1950 a 9999 e UF
 desconhecida lançam `InvalidArgumentException`; `nextHoliday()` sem feriado até 9999 lança

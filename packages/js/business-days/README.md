@@ -58,10 +58,16 @@ businessDaysBetween('2026-01-01', '2026-12-31', { uf: 'SP' }); // 251
 | `nextBusinessDay(date, options)`           | `string`  | O primeiro dia útil depois de `date`                             |
 
 `date`, `start` e `end` são textos `yyyy-mm-dd` ou `Date` (lido pelo dia local). As datas
-devolvidas são textos `yyyy-mm-dd`. `options` tem `uf` (a sigla do estado; maiúsculas e espaços
-em volta não importam) e `optional` (`true` fecha também os pontos facultativos; o padrão é
+devolvidas são textos `yyyy-mm-dd`. `options` tem `uf` (a sigla do estado, pela regra de UF
+abaixo) e `optional` (`true` fecha também os pontos facultativos; o padrão é
 `false`). Data inválida, ano fora de 1950 a 9999 (inclusive ao somar) e UF desconhecida lançam
 `RangeError`; `amount` que não é inteiro lança `TypeError`.
+
+A UF segue a regra de todos os pacotes Capibr (a de `normalizeUf()` do `@capibr/core`, que este
+pacote repete sem depender do core): das pontas saem só espaço, tabulação, quebra de linha, retorno
+de carro, NUL e tabulação vertical (o que o `trim()` do PHP tira), só as letras ASCII mudam de caixa
+e o resultado precisa ser uma das 27 UFs. Assim `' sp '` vale `'SP'`, mas `'S P'`, uma sigla com
+espaço sem quebra (U+00A0) e `'ＳＰ'` (letras de largura total) não valem.
 
 ## Regras
 
@@ -75,6 +81,9 @@ em volta não importam) e `optional` (`true` fecha também os pontos facultativo
 - **Contar** de `start` até `end` anda de `start` em direção a `end` e conta os dias úteis em que
   pisa, sem contar `start` e contando `end`; para trás, o resultado é negativo. Assim
   `businessDaysBetween(d, addBusinessDays(d, n))` é sempre `n`.
+- Cada chamada calcula os feriados de um ano uma vez só, quando a caminhada entra nele, e usa a
+  mesma lista nos outros dias do ano. Assim um intervalo longo continua rápido: somar um milhão de
+  dias úteis (uns 4 mil anos) leva de décimos de segundo a poucos segundos, conforme a linguagem.
 - As datas são datas de calendário (sem hora e sem fuso): as contas são feitas em UTC, então o fuso
   da máquina nunca muda o dia. A virada do ano e os anos bissextos seguem o calendário gregoriano.
 

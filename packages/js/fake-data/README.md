@@ -154,6 +154,12 @@ Todas são opcionais.
 Uma UF que não existe lança `ValidationException` com o motivo `unknown_uf`; as outras opções
 fora do intervalo lançam `RangeError`.
 
+A UF segue a regra de todos os pacotes Capibr (`normalizeUf()` do `@capibr/core`): das pontas saem
+só espaço, tabulação, quebra de linha, retorno de carro, NUL e tabulação vertical (o que o `trim()`
+do PHP tira), só as letras ASCII mudam de caixa e o resultado precisa ser uma das 27 UFs. Assim
+`' sp '` vale `'SP'`, mas `'S P'`, uma sigla com espaço sem quebra (U+00A0) e `'ＳＰ'` (letras de
+largura total) não valem.
+
 O RG, a CNH, o título de eleitor, o RENAVAM e a IE não têm máscara oficial e saem sempre só com
 dígitos. A data de nascimento e a de abertura saem sempre em `YYYY-MM-DD`; a validade do cartão,
 em `MM/AA`. O ano do modelo vai de 20 anos antes do ano de referência até o ano seguinte; a

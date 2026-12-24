@@ -68,6 +68,12 @@ trocado; `format()` e `strip()` ignoram a UF, como no TypeScript. `RgInfo` é um
 (o enum `RgType`, `RG` ou `CIN`, com `code()` igual ao texto do TypeScript), `uf` e `checked`;
 `toMap()` dá os nomes e os valores do TypeScript.
 
+A UF segue a regra de todos os pacotes Capibr (`Uf.normalize()` do `capibr-core`): das pontas saem
+só espaço, tabulação, quebra de linha, retorno de carro, NUL e tabulação vertical (o que o `trim()`
+do PHP tira), só as letras ASCII mudam de caixa e o resultado precisa ser uma das 27 UFs. Assim
+`" sp "` vale `"SP"`, mas `"S P"`, uma sigla com espaço sem quebra (U+00A0) e `"ＳＰ"` (letras de
+largura total) não valem.
+
 Motivos de rejeição, na ordem em que são verificados (as listas vêm antes):
 
 | `reason`          | Quando                                                         |

@@ -77,6 +77,12 @@ são tirados e as letras viram maiúsculas; qualquer outro caractere fica e torn
 `invalid_format`. Letras de UF antes do número (`MG-12.345.678`) não são aceitas: passe a UF em
 `uf`.
 
+A UF segue a regra de todos os pacotes Capibr (`normalizeUf()` do `@capibr/core`): das pontas saem
+só espaço, tabulação, quebra de linha, retorno de carro, NUL e tabulação vertical (o que o `trim()`
+do PHP tira), só as letras ASCII mudam de caixa e o resultado precisa ser uma das 27 UFs. Assim
+`' sp '` vale `'SP'`, mas `'S P'`, uma sigla com espaço sem quebra (U+00A0) e `'ＳＰ'` (letras de
+largura total) não valem.
+
 Motivos de rejeição, na ordem em que são verificados (as listas vêm antes):
 
 | `reason`          | Quando                                                         |

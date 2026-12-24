@@ -47,6 +47,12 @@ rg.generate(cin=True, formatted=True)  # um CPF com máscara
 
 `format()` e `strip()` não recebem `uf`, que em TypeScript e PHP eles aceitam e ignoram.
 
+A UF segue a regra de todos os pacotes Capibr (`normalize_uf()` do `capibr.core`): das pontas saem
+só espaço, tabulação, quebra de linha, retorno de carro, NUL e tabulação vertical (o que o `trim()`
+do PHP tira), só as letras ASCII mudam de caixa e o resultado precisa ser uma das 27 UFs. Assim
+`' sp '` vale `'SP'`, mas `'S P'`, uma sigla com espaço sem quebra (U+00A0) e `'ＳＰ'` (letras de
+largura total) não valem.
+
 Motivos de rejeição, na ordem em que são verificados (as listas vêm antes):
 
 | `reason`          | Quando                                                         |

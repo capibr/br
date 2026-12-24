@@ -55,11 +55,19 @@ Tudo em `capibr.core`:
 | `DocumentMeta`                | Os metadados (`uf`, `type`, `brand`, `key_type`, `is_head_office`, `is_alphanumeric`, `pattern`); `to_dict()` usa as chaves `keyType` e afins |
 | `ValidationError`             | Lançada por `validate_or_fail()`, com `document`, `reason` e `normalized`; também exportada como `ValidationException`                        |
 | `random_int`, `random_digits` | Números aleatórios para os geradores de documentos de teste                                                                                   |
+| `normalize_uf`, `UFS`         | A regra de UF de todos os pacotes (abaixo) e as 27 siglas em ordem alfabética                                                                 |
 | `use_source`                  | Troca a fonte dos números; `use_source(random.Random(42).randint)` deixa a geração repetível, `use_source(None)` volta ao padrão              |
 
 O que uma subclasse pode sobrescrever: `_do_validate()` e `_document_name()` (obrigatórios),
 `_extract_meta()`, `_sanitize()` (por padrão tira tudo o que não é dígito de 0 a 9) e `_mask()`
 (por padrão não aplica máscara).
+
+`normalize_uf(value)` lê a sigla de um estado como todo pacote que recebe uma UF (`ie`, `holidays`,
+`business-days`, `ddd`, `rg`, `fake-data`): tira das pontas só espaço, tabulação, quebra de linha,
+retorno de carro, NUL e tabulação vertical (o que o `trim()` do PHP tira), põe em maiúscula só as
+letras ASCII e exige uma das 27 UFs; devolve a sigla, ou `None` quando o valor não indica estado.
+Assim `' sp '` vale `'SP'`, mas `'S P'`, uma sigla com espaço sem quebra (U+00A0) e `'ＳＰ'` (letras
+de largura total) não valem. `holidays` não depende do core e repete a mesma regra.
 
 Um valor que não é `str` (`None`, um número) não lança exceção: `validate()` devolve
 `invalid_format`, como no pacote TypeScript.

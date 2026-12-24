@@ -60,10 +60,18 @@ Tudo no namespace `Capibr\Core`:
 | `Contracts\DocumentMeta`                | Os metadados (`uf`, `type`, `brand`, `keyType`, `isHeadOffice`, `isAlphanumeric`, `pattern`)                                     |
 | `Exceptions\ValidationException`        | Lançada por `validateOrFail()`, com `document`, `reason` e `normalized`                                                          |
 | `Support\Random`                        | `randomInt()` e `randomDigits()` para os geradores de documentos de teste (usa `random_int()`)                                   |
+| `Support\Uf`                            | `Uf::normalize()`, a regra de UF de todos os pacotes (abaixo), e `Uf::ALL`, as 27 siglas em ordem alfabética                     |
 
 O que uma subclasse pode sobrescrever: `doValidate()` e `documentName()` (obrigatórios),
 `extractMeta()`, `sanitize()` (por padrão tira tudo o que não é dígito) e `mask()` (por padrão
 não aplica máscara).
+
+`Uf::normalize($value)` lê a sigla de um estado como todo pacote que recebe uma UF (`ie`,
+`holidays`, `business-days`, `ddd`, `rg`, `fake-data`): tira das pontas só espaço, tabulação, quebra
+de linha, retorno de carro, NUL e tabulação vertical (o que o `trim()` do PHP tira), põe em
+maiúscula só as letras ASCII e exige uma das 27 UFs; devolve a sigla, ou `null` quando o valor não
+indica estado. Assim `' sp '` vale `'SP'`, mas `'S P'`, uma sigla com espaço sem quebra (U+00A0) e
+`'ＳＰ'` (letras de largura total) não valem. `holidays` não depende do core e repete a mesma regra.
 
 ## Licença
 

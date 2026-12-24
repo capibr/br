@@ -59,6 +59,12 @@ registros são dataclasses imutáveis com os campos em snake_case; `birth_date` 
 `datetime.date`, e `to_dict()` dá os nomes e os valores do TypeScript. Uma UF desconhecida lança
 `ValidationError` (motivo `unknown_uf`); as outras opções fora do intervalo lançam `ValueError`.
 
+A UF segue a regra de todos os pacotes Capibr (`normalize_uf()` do `capibr.core`): das pontas saem
+só espaço, tabulação, quebra de linha, retorno de carro, NUL e tabulação vertical (o que o `trim()`
+do PHP tira), só as letras ASCII mudam de caixa e o resultado precisa ser uma das 27 UFs. Assim
+`' sp '` vale `'SP'`, mas `'S P'`, uma sigla com espaço sem quebra (U+00A0) e `'ＳＰ'` (letras de
+largura total) não valem.
+
 A semente substitui a fonte de `capibr.core.use_source()` enquanto a chamada roda, com a sequência
 Mulberry32 transformada em número como no `randomInt()` do TypeScript, e restaura a anterior no fim
 (também numa chamada com semente dentro de outra).

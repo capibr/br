@@ -53,11 +53,17 @@ easter(2026); // '2026-04-05'
 | `UFS`                        | `string[]`  | As 27 siglas, em ordem alfabética                                                          |
 
 `date` é um texto `yyyy-mm-dd` ou um `Date` (lido pelo dia local, com `getFullYear()`,
-`getMonth()` e `getDate()`). `uf` ignora maiúsculas e espaços em volta (`' sp '` vale `'SP'`).
+`getMonth()` e `getDate()`). `uf` segue a regra de UF abaixo.
 Cada `Holiday` traz `date` (`yyyy-mm-dd`), `name`, `type` (`'national'`, `'state'` ou
 `'optional'`), `uf` (a sigla de um feriado estadual, `null` nos nacionais) e `law` (a base legal).
 Quando duas regras caem no mesmo dia, fica uma entrada só: o feriado nacional vence o estadual, que
 vence o ponto facultativo.
+
+A UF segue a regra de todos os pacotes Capibr (a de `normalizeUf()` do `@capibr/core`, que este
+pacote repete sem depender do core): das pontas saem só espaço, tabulação, quebra de linha, retorno
+de carro, NUL e tabulação vertical (o que o `trim()` do PHP tira), só as letras ASCII mudam de caixa
+e o resultado precisa ser uma das 27 UFs. Assim `' sp '` vale `'SP'`, mas `'S P'`, uma sigla com
+espaço sem quebra (U+00A0) e `'ＳＰ'` (letras de largura total) não valem.
 
 Data fora do formato, data que não existe (`'2026-02-30'`), ano fora de 1950 a 9999 e UF
 desconhecida lançam `RangeError`; tipo errado lança `TypeError`.

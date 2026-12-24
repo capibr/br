@@ -48,6 +48,12 @@ As datas de entrada são um `datetime.date` (um `datetime` vale pelo dia do cale
 que não existe, um ano fora de 1950 a 9999 (também no meio da soma) e uma UF desconhecida lançam
 `ValueError`.
 
+A UF segue a regra de todos os pacotes Capibr (a de `normalize_uf()` do `capibr.core`, que este
+pacote repete sem depender do core): das pontas saem só espaço, tabulação, quebra de linha, retorno
+de carro, NUL e tabulação vertical (o que o `trim()` do PHP tira), só as letras ASCII mudam de caixa
+e o resultado precisa ser uma das 27 UFs. Assim `' sp '` vale `'SP'`, mas `'S P'`, uma sigla com
+espaço sem quebra (U+00A0) e `'ＳＰ'` (letras de largura total) não valem.
+
 ## Regras
 
 - **Dia útil** é de segunda a sexta-feira, fora dos feriados nacionais e, com `uf`, dos feriados do
@@ -59,6 +65,9 @@ que não existe, um ano fora de 1950 a 9999 (também no meio da soma) e uma UF d
 - **Contar** de `start` até `end` anda de `start` em direção a `end` e conta os dias úteis em que
   pisa, sem contar `start` e contando `end`; para trás, o resultado é negativo. Assim
   `business_days_between(d, add_business_days(d, n))` é sempre `n`.
+- Cada chamada calcula os feriados de um ano uma vez só, quando a caminhada entra nele, e usa a
+  mesma lista nos outros dias do ano. Assim um intervalo longo continua rápido: somar um milhão de
+  dias úteis (uns 4 mil anos) leva de décimos de segundo a poucos segundos, conforme a linguagem.
 - As datas são datas de calendário (sem hora e sem fuso): as contas são feitas em UTC, então o fuso
   da máquina nunca muda o dia. A virada do ano e os anos bissextos seguem o calendário gregoriano.
 

@@ -54,6 +54,12 @@ As datas de entrada são um `datetime.date` (um `datetime` vale pelo dia do cale
 gerada de `packages/js/holidays/scripts/rules.json`, a mesma fonte do TypeScript e do PHP, por
 `python scripts/generate.py`.
 
+A UF segue a regra de todos os pacotes Capibr (a de `normalize_uf()` do `capibr.core`, que este
+pacote repete sem depender do core): das pontas saem só espaço, tabulação, quebra de linha, retorno
+de carro, NUL e tabulação vertical (o que o `trim()` do PHP tira), só as letras ASCII mudam de caixa
+e o resultado precisa ser uma das 27 UFs. Assim `' sp '` vale `'SP'`, mas `'S P'`, uma sigla com
+espaço sem quebra (U+00A0) e `'ＳＰ'` (letras de largura total) não valem.
+
 ## Datas são datas de calendário
 
 Todas as datas são do calendário gregoriano, sem hora e sem fuso horário: `'2026-04-21'` é o dia

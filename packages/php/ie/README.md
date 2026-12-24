@@ -43,9 +43,15 @@ $result->normalized;     // '343173196451'
 Ie::validateValue('343.173.196.450', 'SP')->meta?->uf; // 'SP'
 ```
 
-O estado pode vir como sigla em qualquer caixa e com espaços (`'SP'`, `'sp'`, `' Sp '`), como o
+O estado pode vir como sigla (`'SP'`, `'sp'`, `' Sp '`, pela regra de UF abaixo), como o
 código do IBGE em `int` ou em texto (`35`, `'35'`, `'035'`) ou como `StateEnum::SP`. Qualquer
 outra coisa lança `InvalidStateRuleException`, com o motivo `unknown_uf`.
+
+A UF segue a regra de todos os pacotes Capibr (`Uf::normalize()` do `capibr/core`): das pontas saem
+só espaço, tabulação, quebra de linha, retorno de carro, NUL e tabulação vertical (o que o `trim()`
+do PHP tira), só as letras ASCII mudam de caixa e o resultado precisa ser uma das 27 UFs. Assim
+`' sp '` vale `'SP'`, mas `'S P'`, uma sigla com espaço sem quebra (U+00A0) e `'ＳＰ'` (letras de
+largura total) não valem.
 
 Com o objeto você tem listas de permissão e de bloqueio e a versão que lança exceção:
 

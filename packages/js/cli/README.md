@@ -102,6 +102,10 @@ capibr validar cnpj --json < cnpjs.txt > resultado.json
 - Código de saída: `0` quando tudo é válido, `1` quando algum valor é inválido (em `validar`,
   `boleto`, `pix`, `nfe`, `telefone` e `ddd`) e `2` em erro de uso (opção desconhecida, valor
   que falta, UF que não existe). As mensagens de erro vão para a saída de erro.
+- `--uf` segue a regra de UF de todas as bibliotecas (`normalizeUf()` do `@capibr/core`): das
+  pontas saem só espaço, tabulação, quebra de linha, retorno de carro, NUL e tabulação vertical,
+  só as letras ASCII mudam de caixa e o resultado precisa ser uma das 27 UFs (`' mt '` vale `MT`;
+  `'m t'` não vale).
 
 ## Mesma semente, mesmos dados
 

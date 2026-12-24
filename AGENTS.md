@@ -276,6 +276,19 @@ below names where the repository enforces it; "(no check)" means nothing but rev
     Mulberry32 (`Seed.java`), and its `Tables.java` is compared with the tables of
     `spec/fake-data.json`. Check: `mvn -pl <name> -am install` (CI: Java 17, 21 and 25; the
     `static-analysis` profile and PIT on 21, the primary version).
+15. **One UF input rule.** Every package that takes a state reads it the same way: `ie` (the UF
+    abbreviation; an IBGE code still goes its own way), `holidays`, `business-days`, `ddd` `byUf`,
+    `rg`, `fake-data` `person` and `company`, and the CLI `--uf`. Only what PHP's `trim()` trims
+    (space, tab, line feed, carriage return, NUL and vertical tab) leaves the ends, only ASCII
+    letters are uppercased, and the result must be one of the 27 UFs; nothing else is removed, so
+    `'S P'`, a no-break space and full-width letters name no state, and such a value fails the way
+    the package fails on any unknown UF. The rule lives in core: `normalizeUf()` and `UFS`
+    (TypeScript), `Uf::normalize()` and `Uf::ALL` (PHP), `normalize_uf()` and `UFS` (Python),
+    `Uf.normalize()` and `Uf.ALL` (Java). `holidays` depends on no package, so it keeps a private
+    copy, and `business-days` passes the state to `holidays`. The shared cases are `stateCases` in
+    `spec/ie.json`, `byUf` in `spec/ddd.json` and the `uf` cases of `spec/rg.json`,
+    `spec/holidays.json`, `spec/business-days.json` and `spec/fake-data.json`. Check: the parity
+    tests (CI).
 
 ## Never
 
@@ -290,8 +303,9 @@ below names where the repository enforces it; "(no check)" means nothing but rev
 ## Where things live
 
 - `packages/js/core/src`: `contracts/` (`reason-code.ts`, `validation-result.ts`,
-  `abstract-validatable-document.ts`), `exceptions/`, `support/random.ts`, `index.ts`.
-- `packages/php/core/src`: `Contracts/`, `Exceptions/`, `Support/Random.php`.
+  `abstract-validatable-document.ts`), `exceptions/`, `support/random.ts`, `support/uf.ts` (rule
+  15), `index.ts`.
+- `packages/php/core/src`: `Contracts/`, `Exceptions/`, `Support/Random.php`, `Support/Uf.php`.
 - `packages/js/cpf/src`: `cpf.ts` (class `Cpf`), `functions.ts` (helpers), `index.ts`.
   `packages/php/cpf/src/Cpf.php`. `cnpj` and `pix` follow the same layout (`cnpj.ts` with class
   `Cnpj`, `Cnpj.php`; `pix.ts` with class `Pix` and type `PixKeyType`, `Pix.php`).
@@ -364,7 +378,8 @@ below names where the repository enforces it; "(no check)" means nothing but rev
 - `packages/python/core/src/capibr/core`: `_reason.py` (`ReasonCode`), `_result.py`
   (`ValidationResult`, `DocumentMeta`), `_document.py` (`AbstractValidatableDocument`,
   `ValidatableDocument`), `_errors.py` (`ValidationError`, alias `ValidationException`) and
-  `_random.py` (`random_int`, `random_digits`, `use_source`), all exported from `__init__.py`.
+  `_random.py` (`random_int`, `random_digits`, `use_source`) and `_uf.py` (`normalize_uf`, `UFS`),
+  all exported from `__init__.py`.
   `packages/python/cpf/src/capibr/cpf`: `_cpf.py` (class `Cpf`) and `__init__.py` (the module
   functions); `cnpj`, `pix`, `cnh`, `renavam`, `license-plate` (`capibr.license_plate`), `pis`,
   `cns`, `titulo-eleitor` (import package `capibr.titulo_eleitor`), `certidao`, `payment-card`
@@ -389,8 +404,9 @@ below names where the repository enforces it; "(no check)" means nothing but rev
   `packages/python/scripts/mutation.sh` is the shared mutation gate.
 - `packages/java/core/src/main/java/io/github/capibr/core`: `ReasonCode`, `ValidationResult`,
   `DocumentMeta` (with its `Builder`), `ValidatableDocument`, `AbstractValidatableDocument`,
-  `ValidationException` and `RandomSource` (`randomInt`, `randomDigits`, `useSource`, `withSource`,
-  `fromUnitInterval`). `packages/java/cpf/src/main/java/io/github/capibr/cpf/Cpf.java` holds the
+  `ValidationException`, `RandomSource` (`randomInt`, `randomDigits`, `useSource`, `withSource`,
+  `fromUnitInterval`) and `Uf` (`normalize`, `ALL`).
+  `packages/java/cpf/src/main/java/io/github/capibr/cpf/Cpf.java` holds the
   class and its static helpers; `cnpj`, `pix`, `cnh`, `renavam`, `license-plate` (package
   `licenseplate`), `pis`, `cns`, `titulo-eleitor` (package `tituloeleitor`), `certidao`,
   `payment-card` (package `paymentcard`) and `cep` follow the same layout, `pix` with the enum

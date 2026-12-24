@@ -58,6 +58,12 @@ Ddd.all().size();     // 67
 | `Ddd.byUf(uf)`     | `byUf(uf)`     | Os códigos usados no estado, em ordem (lista vazia para uma UF desconhecida) |
 | `Ddd.all()`        | `all()`        | Todos os códigos em vigor, em ordem (`List<DddInfo>`)                        |
 
+A UF segue a regra de todos os pacotes Capibr (`Uf.normalize()` do `capibr-core`): das pontas saem
+só espaço, tabulação, quebra de linha, retorno de carro, NUL e tabulação vertical (o que o `trim()`
+do PHP tira), só as letras ASCII mudam de caixa e o resultado precisa ser uma das 27 UFs. Assim
+`" sp "` vale `"SP"`, mas `"S P"`, uma sigla com espaço sem quebra (U+00A0) e `"ＳＰ"` (letras de
+largura total) não valem.
+
 `info()` e `isValid()` aceitam o código como texto ou como `int`. `DddInfo` é um record com `ddd`,
 `uf`, `ufs` e `cities` (as duas últimas como listas imutáveis); `toMap()` dá os nomes do
 TypeScript. As listas devolvidas são imutáveis. A tabela (`Codes.java`) é gerada de

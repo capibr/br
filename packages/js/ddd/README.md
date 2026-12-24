@@ -53,7 +53,14 @@ all().length; // 67
 | `all()`        | `DddInfo[]`       | Os 67 códigos em vigor, em ordem crescente                                          |
 
 `ddd` pode ser número (`11`) ou texto com dois dígitos, com espaços e parênteses em volta e um
-`0` de prefixo nacional na frente (`' (011) '`). `uf` é a sigla do estado, em qualquer caixa.
+`0` de prefixo nacional na frente (`' (011) '`). `uf` é a sigla do estado, pela regra de UF abaixo; uma
+sigla que não é UF dá `[]`.
+
+A UF segue a regra de todos os pacotes Capibr (`normalizeUf()` do `@capibr/core`): das pontas saem
+só espaço, tabulação, quebra de linha, retorno de carro, NUL e tabulação vertical (o que o `trim()`
+do PHP tira), só as letras ASCII mudam de caixa e o resultado precisa ser uma das 27 UFs. Assim
+`' sp '` vale `'SP'`, mas `'S P'`, uma sigla com espaço sem quebra (U+00A0) e `'ＳＰ'` (letras de
+largura total) não valem.
 
 Em `DddInfo`:
 

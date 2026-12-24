@@ -43,9 +43,15 @@ result.normalized                            # '343173196451'
 ie.validate("343173196450", "SP").meta.uf    # 'SP'
 ```
 
-O estado entra como sigla, em maiúsculas ou minúsculas e com espaços em volta (`'SP'`, `'sp'`,
+O estado entra como sigla, pela regra de UF abaixo (`'SP'`, `'sp'`,
 `' Sp '`), como código do IBGE (`35`, `'35'`, `'035'`) ou como membro de `StateEnum`, um `IntEnum`
 com as 27 UFs. Um estado que não é UF lança `InvalidStateRuleError` (com o motivo `unknown_uf`).
+
+A UF segue a regra de todos os pacotes Capibr (`normalize_uf()` do `capibr.core`): das pontas saem
+só espaço, tabulação, quebra de linha, retorno de carro, NUL e tabulação vertical (o que o `trim()`
+do PHP tira), só as letras ASCII mudam de caixa e o resultado precisa ser uma das 27 UFs. Assim
+`' sp '` vale `'SP'`, mas `'S P'`, uma sigla com espaço sem quebra (U+00A0) e `'ＳＰ'` (letras de
+largura total) não valem.
 
 Com o objeto você tem listas de permissão e de bloqueio e a versão que lança exceção:
 
