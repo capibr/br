@@ -7,7 +7,7 @@ from collections.abc import Iterator
 import pytest
 
 from capibr.core import use_source
-from capibr.license_plate import Placa, generate, validate
+from capibr.license_plate import LicensePlate, generate, validate
 
 
 @pytest.fixture(autouse=True)
@@ -48,7 +48,7 @@ def test_generates_valid_old_plates() -> None:
 
 def test_draws_letters_and_digits_in_order() -> None:
     calls = draw([1, 17, 0, 1, 0, 2, 3])
-    assert Placa.generate() == "BRA1A23"
+    assert LicensePlate.generate() == "BRA1A23"
     assert calls == [(0, 25), (0, 25), (0, 25), (0, 9), (0, 25), (0, 9), (0, 9)]
 
 
@@ -60,7 +60,7 @@ def test_draws_a_digit_in_the_fifth_position_of_an_old_plate() -> None:
 
 def test_the_class_writes_an_old_plate_without_the_hyphen_by_default() -> None:
     draw([0, 1, 2, 1, 2, 3, 4])
-    assert Placa.generate(old=True) == "ABC1234"
+    assert LicensePlate.generate(old=True) == "ABC1234"
 
 
 def test_reaches_both_ends_of_the_alphabet() -> None:

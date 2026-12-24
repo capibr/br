@@ -6,16 +6,22 @@ from typing import Any, cast
 import pytest
 
 from capibr import license_plate
-from capibr.license_plate import DocumentMeta, Placa, ReasonCode, ValidationError, ValidationResult
+from capibr.license_plate import (
+    DocumentMeta,
+    LicensePlate,
+    ReasonCode,
+    ValidationError,
+    ValidationResult,
+)
 from capibr.license_plate._license_plate import LETTERS, MERCOSUL, OLD
 
 
 def reason(value: str) -> ReasonCode | None:
-    return Placa(value).validate().reason
+    return LicensePlate(value).validate().reason
 
 
 def pattern(value: str) -> str | None:
-    meta = Placa(value).validate().meta
+    meta = LicensePlate(value).validate().meta
     return None if meta is None else meta.pattern
 
 
@@ -27,10 +33,10 @@ def test_accepts_both_layouts() -> None:
 
 
 def test_rich_result_with_the_pattern() -> None:
-    assert Placa("abc-1234").validate() == ValidationResult(
+    assert LicensePlate("abc-1234").validate() == ValidationResult(
         True, None, "ABC1234", DocumentMeta(pattern="old")
     )
-    assert Placa("BRA1A23").validate() == ValidationResult(
+    assert LicensePlate("BRA1A23").validate() == ValidationResult(
         True, None, "BRA1A23", DocumentMeta(pattern="mercosul")
     )
 
@@ -54,38 +60,38 @@ def test_rejects_a_layout_that_is_neither() -> None:
 
 
 def test_uppercases_ascii_letters_only_and_removes_everything_else() -> None:
-    assert Placa("b.r.a-1.a.2.3").strip() == "BRA1A23"
-    assert Placa("ß\u0131Á\uff21٣é\u00a0BRA1A23").strip() == "BRA1A23"
+    assert LicensePlate("b.r.a-1.a.2.3").strip() == "BRA1A23"
+    assert LicensePlate("ß\u0131Á\uff21٣é\u00a0BRA1A23").strip() == "BRA1A23"
     assert reason("ßB1C23") is ReasonCode.WRONG_LENGTH
     assert reason("\u0131BC1D23") is ReasonCode.WRONG_LENGTH  # i sem pingo
 
 
 def test_lists_override_the_check_and_ignore_mask_and_case() -> None:
-    assert Placa("1234567").allow_list(["1234567"]).validate() == ValidationResult(
+    assert LicensePlate("1234567").allow_list(["1234567"]).validate() == ValidationResult(
         True, None, "1234567", None
     )
-    assert Placa("abc-1234").deny_list(["ABC1234"]).validate().reason is ReasonCode.DENIED
+    assert LicensePlate("abc-1234").deny_list(["ABC1234"]).validate().reason is ReasonCode.DENIED
 
 
 def test_validate_or_fail() -> None:
-    assert Placa("BRA1A23").validate_or_fail() is None  # type: ignore[func-returns-value]
+    assert LicensePlate("BRA1A23").validate_or_fail() is None  # type: ignore[func-returns-value]
     with pytest.raises(ValidationError) as caught:
-        Placa("ab1-cd23").validate_or_fail()
+        LicensePlate("ab1-cd23").validate_or_fail()
     assert caught.value.document == "license-plate"
     assert caught.value.reason is ReasonCode.INVALID_FORMAT
     assert caught.value.normalized == "AB1CD23"
 
 
 def test_format_adds_the_hyphen_to_an_old_plate_only() -> None:
-    assert Placa("abc1234").format() == "ABC-1234"
-    assert Placa("ABC-1234").format() == "ABC-1234"
-    assert Placa("bra-1a23").format() == "BRA1A23"
+    assert LicensePlate("abc1234").format() == "ABC-1234"
+    assert LicensePlate("ABC-1234").format() == "ABC-1234"
+    assert LicensePlate("bra-1a23").format() == "BRA1A23"
     for value in ("ABC123", "ABC12345", "AB11234", "ABCD234"):
-        assert Placa(value).format() == value
+        assert LicensePlate(value).format() == value
 
 
 def test_raw() -> None:
-    assert Placa(" abc-1234 ").raw() == " abc-1234 "
+    assert LicensePlate(" abc-1234 ").raw() == " abc-1234 "
 
 
 def test_a_value_that_is_not_a_str_is_invalid_format() -> None:
@@ -97,7 +103,7 @@ def test_a_value_that_is_not_a_str_is_invalid_format() -> None:
 def test_answers_a_1_mb_input_in_linear_time() -> None:
     value = "a" * 1024 * 1024
     assert reason(value) is ReasonCode.WRONG_LENGTH
-    assert re.fullmatch("A+", Placa(value).format())
+    assert re.fullmatch("A+", LicensePlate(value).format())
 
 
 def test_module_functions() -> None:
@@ -114,7 +120,7 @@ def test_exports() -> None:
     assert sorted(license_plate.__all__) == sorted(
         [
             "DocumentMeta",
-            "Placa",
+            "LicensePlate",
             "ReasonCode",
             "ValidationError",
             "ValidationException",
