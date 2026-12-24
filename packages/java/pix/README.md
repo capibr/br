@@ -96,7 +96,14 @@ Algumas decisões de formato, iguais em todas as linguagens:
   CPF ou CNPJ com todos os dígitos iguais é `bad_check_digit`.
 - O CNPJ alfanumérico ainda não é aceito como chave: só 14 dígitos contam como CNPJ.
 - O telefone segue o E.164 em geral, sem exigir o `+55`.
-- O limite de 77 do e-mail conta bytes UTF-8, como o `strlen()` do PHP: `"é"` conta como 2.
+- A chave e-mail, depois de aparadas as pontas (o que o `trim()` do PHP tira), tem de 5 a 77 bytes
+  em UTF-8 (`"é"` conta como 2) e a forma `local@domínio`: a parte local tem ao menos um caractere,
+  há um único `@`, e o domínio tem ao menos um ponto com algum caractere antes e depois dele.
+  Nenhuma parte pode ter outro `@` nem espaço em branco ASCII (espaço, tabulação, quebra de linha,
+  tabulação vertical, avanço de página, retorno de carro); qualquer outro caractere passa, inclusive
+  letras acentuadas, aspas, pontos seguidos e o espaço sem quebra (U+00A0): `"ã@b.c"`, `"a..b@c.d"`
+  e `"a@.b.c"` são aceitos, `"a@b."` e `"a@b@c.d"` não. A caixa das letras fica como veio, e nenhum
+  DNS é consultado: é um formato prático, não a RFC 5322.
 
 `Pix.generate(type)` gera chaves para dados de teste, que passam na validação mas não estão
 cadastradas no DICT: CPF e CNPJ sem máscara, e-mail no domínio reservado `example.com`, telefone
