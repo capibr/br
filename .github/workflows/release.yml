@@ -1,9 +1,21 @@
 name: Release
 
 # O Release Please lê os Conventional Commits que chegam na main e mantém um pull request de
-# release por pacote (`separate-pull-requests` no release-please-config.json). O merge de um
-# deles cria a tag com o componente (`cpf-v0.1.1` para @capibr/cpf, `php-cpf-v0.1.1` para
-# capibr/cpf; a lista completa está no release-please-config.json) e escreve o CHANGELOG.
+# release só, para todos os pacotes (`separate-pull-requests: false` no release-please-config.json,
+# título `chore: release main`), com a versão nova, a tag e o CHANGELOG de cada pacote. O merge dele
+# cria, nesta execução, uma tag e um release por pacote lançado, com o componente no nome
+# (`cpf-v0.1.1` para @capibr/cpf, `php-cpf-v0.1.1` para capibr/cpf; a lista completa está no
+# release-please-config.json), e os jobs de publicação publicam todos eles nesta mesma execução.
+#
+# O job release-please decide o que publicar com o scripts/release-plan.js: os releases criados
+# nesta tentativa, mais os pacotes cuja tag da versão atual aponta para o commit desta execução.
+# Assim, se a criação dos releases parar no meio (um limite de requisições do GitHub, por exemplo),
+# o "Re-run failed jobs" cria o resto e publica todos, inclusive os criados na primeira tentativa.
+# Cada job de publicação pula a versão que o registro já tem, então repetir uma execução nunca
+# falha por uma publicação anterior. Para publicar depois o que ficou de fora (um registro ligado
+# depois do merge, por exemplo), rode este workflow à mão a partir de uma das tags do release
+# (Run workflow, Use workflow from, a tag `core-v0.1.1`, por exemplo): o commit é o do release e
+# só sai o que falta.
 #
 # Os pacotes JS vão para o npm por trusted publishing: o npm confia neste workflow por OIDC, então
 # não existe segredo NPM_TOKEN em lugar nenhum. Cada pacote precisa do trusted publisher
@@ -46,102 +58,14 @@ jobs:
     release-please:
         name: Release Please
         runs-on: ubuntu-latest
-        timeout-minutes: 10
+        timeout-minutes: 30
         permissions:
             contents: write
             pull-requests: write
         outputs:
-            core_released: ${{ steps.release.outputs['packages/js/core--release_created'] }}
-            cpf_released: ${{ steps.release.outputs['packages/js/cpf--release_created'] }}
-            cnpj_released: ${{ steps.release.outputs['packages/js/cnpj--release_created'] }}
-            pix_released: ${{ steps.release.outputs['packages/js/pix--release_created'] }}
-            ie_released: ${{ steps.release.outputs['packages/js/ie--release_created'] }}
-            cnh_released: ${{ steps.release.outputs['packages/js/cnh--release_created'] }}
-            renavam_released: ${{ steps.release.outputs['packages/js/renavam--release_created'] }}
-            license_plate_released: ${{ steps.release.outputs['packages/js/license-plate--release_created'] }}
-            pis_released: ${{ steps.release.outputs['packages/js/pis--release_created'] }}
-            cns_released: ${{ steps.release.outputs['packages/js/cns--release_created'] }}
-            titulo_eleitor_released: ${{ steps.release.outputs['packages/js/titulo-eleitor--release_created'] }}
-            certidao_released: ${{ steps.release.outputs['packages/js/certidao--release_created'] }}
-            payment_card_released: ${{ steps.release.outputs['packages/js/payment-card--release_created'] }}
-            cep_released: ${{ steps.release.outputs['packages/js/cep--release_created'] }}
-            boleto_released: ${{ steps.release.outputs['packages/js/boleto--release_created'] }}
-            pix_copia_e_cola_released: ${{ steps.release.outputs['packages/js/pix-copia-e-cola--release_created'] }}
-            chave_nfe_released: ${{ steps.release.outputs['packages/js/chave-nfe--release_created'] }}
-            holidays_released: ${{ steps.release.outputs['packages/js/holidays--release_created'] }}
-            business_days_released: ${{ steps.release.outputs['packages/js/business-days--release_created'] }}
-            number_to_words_released: ${{ steps.release.outputs['packages/js/number-to-words--release_created'] }}
-            ddd_released: ${{ steps.release.outputs['packages/js/ddd--release_created'] }}
-            phone_released: ${{ steps.release.outputs['packages/js/phone--release_created'] }}
-            rg_released: ${{ steps.release.outputs['packages/js/rg--release_created'] }}
-            bank_account_released: ${{ steps.release.outputs['packages/js/bank-account--release_created'] }}
-            banks_released: ${{ steps.release.outputs['packages/js/banks--release_created'] }}
-            ibge_released: ${{ steps.release.outputs['packages/js/ibge--release_created'] }}
-            ncm_released: ${{ steps.release.outputs['packages/js/ncm--release_created'] }}
-            cfop_released: ${{ steps.release.outputs['packages/js/cfop--release_created'] }}
-            fake_data_released: ${{ steps.release.outputs['packages/js/fake-data--release_created'] }}
-            faker_released: ${{ steps.release.outputs['packages/js/faker--release_created'] }}
-            cli_released: ${{ steps.release.outputs['packages/js/cli--release_created'] }}
-            py_core_released: ${{ steps.release.outputs['packages/python/core--release_created'] }}
-            py_cpf_released: ${{ steps.release.outputs['packages/python/cpf--release_created'] }}
-            py_cnpj_released: ${{ steps.release.outputs['packages/python/cnpj--release_created'] }}
-            py_ie_released: ${{ steps.release.outputs['packages/python/ie--release_created'] }}
-            py_pix_released: ${{ steps.release.outputs['packages/python/pix--release_created'] }}
-            py_cnh_released: ${{ steps.release.outputs['packages/python/cnh--release_created'] }}
-            py_renavam_released: ${{ steps.release.outputs['packages/python/renavam--release_created'] }}
-            py_license_plate_released: ${{ steps.release.outputs['packages/python/license-plate--release_created'] }}
-            py_pis_released: ${{ steps.release.outputs['packages/python/pis--release_created'] }}
-            py_cns_released: ${{ steps.release.outputs['packages/python/cns--release_created'] }}
-            py_titulo_eleitor_released: ${{ steps.release.outputs['packages/python/titulo-eleitor--release_created'] }}
-            py_certidao_released: ${{ steps.release.outputs['packages/python/certidao--release_created'] }}
-            py_payment_card_released: ${{ steps.release.outputs['packages/python/payment-card--release_created'] }}
-            py_cep_released: ${{ steps.release.outputs['packages/python/cep--release_created'] }}
-            py_boleto_released: ${{ steps.release.outputs['packages/python/boleto--release_created'] }}
-            py_pix_copia_e_cola_released: ${{ steps.release.outputs['packages/python/pix-copia-e-cola--release_created'] }}
-            py_chave_nfe_released: ${{ steps.release.outputs['packages/python/chave-nfe--release_created'] }}
-            py_holidays_released: ${{ steps.release.outputs['packages/python/holidays--release_created'] }}
-            py_business_days_released: ${{ steps.release.outputs['packages/python/business-days--release_created'] }}
-            py_number_to_words_released: ${{ steps.release.outputs['packages/python/number-to-words--release_created'] }}
-            py_ddd_released: ${{ steps.release.outputs['packages/python/ddd--release_created'] }}
-            py_phone_released: ${{ steps.release.outputs['packages/python/phone--release_created'] }}
-            py_rg_released: ${{ steps.release.outputs['packages/python/rg--release_created'] }}
-            py_bank_account_released: ${{ steps.release.outputs['packages/python/bank-account--release_created'] }}
-            py_banks_released: ${{ steps.release.outputs['packages/python/banks--release_created'] }}
-            py_ibge_released: ${{ steps.release.outputs['packages/python/ibge--release_created'] }}
-            py_ncm_released: ${{ steps.release.outputs['packages/python/ncm--release_created'] }}
-            py_cfop_released: ${{ steps.release.outputs['packages/python/cfop--release_created'] }}
-            py_fake_data_released: ${{ steps.release.outputs['packages/python/fake-data--release_created'] }}
-            java_core_released: ${{ steps.release.outputs['packages/java/core--release_created'] }}
-            java_cpf_released: ${{ steps.release.outputs['packages/java/cpf--release_created'] }}
-            java_cnpj_released: ${{ steps.release.outputs['packages/java/cnpj--release_created'] }}
-            java_pix_released: ${{ steps.release.outputs['packages/java/pix--release_created'] }}
-            java_ie_released: ${{ steps.release.outputs['packages/java/ie--release_created'] }}
-            java_cnh_released: ${{ steps.release.outputs['packages/java/cnh--release_created'] }}
-            java_renavam_released: ${{ steps.release.outputs['packages/java/renavam--release_created'] }}
-            java_license_plate_released: ${{ steps.release.outputs['packages/java/license-plate--release_created'] }}
-            java_pis_released: ${{ steps.release.outputs['packages/java/pis--release_created'] }}
-            java_cns_released: ${{ steps.release.outputs['packages/java/cns--release_created'] }}
-            java_titulo_eleitor_released: ${{ steps.release.outputs['packages/java/titulo-eleitor--release_created'] }}
-            java_certidao_released: ${{ steps.release.outputs['packages/java/certidao--release_created'] }}
-            java_payment_card_released: ${{ steps.release.outputs['packages/java/payment-card--release_created'] }}
-            java_cep_released: ${{ steps.release.outputs['packages/java/cep--release_created'] }}
-            java_boleto_released: ${{ steps.release.outputs['packages/java/boleto--release_created'] }}
-            java_pix_copia_e_cola_released: ${{ steps.release.outputs['packages/java/pix-copia-e-cola--release_created'] }}
-            java_chave_nfe_released: ${{ steps.release.outputs['packages/java/chave-nfe--release_created'] }}
-            java_holidays_released: ${{ steps.release.outputs['packages/java/holidays--release_created'] }}
-            java_business_days_released: ${{ steps.release.outputs['packages/java/business-days--release_created'] }}
-            java_number_to_words_released: ${{ steps.release.outputs['packages/java/number-to-words--release_created'] }}
-            java_ddd_released: ${{ steps.release.outputs['packages/java/ddd--release_created'] }}
-            java_phone_released: ${{ steps.release.outputs['packages/java/phone--release_created'] }}
-            java_rg_released: ${{ steps.release.outputs['packages/java/rg--release_created'] }}
-            java_bank_account_released: ${{ steps.release.outputs['packages/java/bank-account--release_created'] }}
-            java_banks_released: ${{ steps.release.outputs['packages/java/banks--release_created'] }}
-            java_ibge_released: ${{ steps.release.outputs['packages/java/ibge--release_created'] }}
-            java_ncm_released: ${{ steps.release.outputs['packages/java/ncm--release_created'] }}
-            java_cfop_released: ${{ steps.release.outputs['packages/java/cfop--release_created'] }}
-            java_fake_data_released: ${{ steps.release.outputs['packages/java/fake-data--release_created'] }}
-            # Os caminhos lançados nesta execução, em JSON; o split-php lê deles os pacotes PHP.
-            paths_released: ${{ steps.release.outputs.paths_released }}
+            # Os caminhos a publicar nesta execução, em JSON e na ordem do
+            # release-please-config.json (veja o scripts/release-plan.js).
+            paths_released: ${{ steps.plan.outputs.paths_released }}
 
         steps:
             # Um pull request aberto com o GITHUB_TOKEN não dispara nenhum workflow, então o CI não
@@ -168,42 +92,37 @@ jobs:
                   config-file: release-please-config.json
                   manifest-file: .release-please-manifest.json
 
+            # O plano lê o release-please-config.json e o manifesto deste commit.
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+
+            - name: Setup Node.js
+              uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+              with:
+                  node-version: '24'
+
+            - name: List the tags
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  REPOSITORY: ${{ github.repository }}
+              run: |
+                  gh api --paginate "repos/$REPOSITORY/git/matching-refs/tags" \
+                      --jq '.[] | "\(.ref) \(.object.sha)"' > "$RUNNER_TEMP/tags.txt"
+                  echo "$(wc -l < "$RUNNER_TEMP/tags.txt") tag(s)"
+
+            - name: Plan the publish
+              id: plan
+              env:
+                  CREATED: ${{ steps.release.outputs.paths_released }}
+                  TAGS_FILE: ${{ runner.temp }}/tags.txt
+              run: node scripts/release-plan.js
+
     publish-npm:
         name: Publish to npm
         needs: [release-please]
         timeout-minutes: 30
-        if: >-
-            needs.release-please.outputs.core_released == 'true' ||
-            needs.release-please.outputs.cpf_released == 'true' ||
-            needs.release-please.outputs.cnpj_released == 'true' ||
-            needs.release-please.outputs.pix_released == 'true' ||
-            needs.release-please.outputs.ie_released == 'true' ||
-            needs.release-please.outputs.cnh_released == 'true' ||
-            needs.release-please.outputs.renavam_released == 'true' ||
-            needs.release-please.outputs.license_plate_released == 'true' ||
-            needs.release-please.outputs.pis_released == 'true' ||
-            needs.release-please.outputs.cns_released == 'true' ||
-            needs.release-please.outputs.titulo_eleitor_released == 'true' ||
-            needs.release-please.outputs.certidao_released == 'true' ||
-            needs.release-please.outputs.payment_card_released == 'true' ||
-            needs.release-please.outputs.cep_released == 'true' ||
-            needs.release-please.outputs.boleto_released == 'true' ||
-            needs.release-please.outputs.pix_copia_e_cola_released == 'true' ||
-            needs.release-please.outputs.chave_nfe_released == 'true' ||
-            needs.release-please.outputs.holidays_released == 'true' ||
-            needs.release-please.outputs.business_days_released == 'true' ||
-            needs.release-please.outputs.number_to_words_released == 'true' ||
-            needs.release-please.outputs.ddd_released == 'true' ||
-            needs.release-please.outputs.phone_released == 'true' ||
-            needs.release-please.outputs.rg_released == 'true' ||
-            needs.release-please.outputs.bank_account_released == 'true' ||
-            needs.release-please.outputs.banks_released == 'true' ||
-            needs.release-please.outputs.ibge_released == 'true' ||
-            needs.release-please.outputs.ncm_released == 'true' ||
-            needs.release-please.outputs.cfop_released == 'true' ||
-            needs.release-please.outputs.fake_data_released == 'true' ||
-            needs.release-please.outputs.faker_released == 'true' ||
-            needs.release-please.outputs.cli_released == 'true'
+        if: contains(needs.release-please.outputs.paths_released, '"packages/js/')
         runs-on: ubuntu-latest
         permissions:
             contents: read
@@ -238,167 +157,35 @@ jobs:
             - name: Build
               run: npm run build
 
-            # Dependências primeiro: uma release pode depender de uma versão lançada na mesma
-            # execução (todo pacote no core, menos holidays, business-days, number-to-words, banks,
-            # ncm e cfop; pix e chave-nfe também no cpf e no cnpj, rg no cpf, pix-copia-e-cola no
-            # pix, business-days no holidays e phone no ddd; fake-data no core e em quinze pacotes
-            # de documento; faker no core, no fake-data e em quinze pacotes de documento; cli no
-            # core, no fake-data e em todo outro pacote JS menos o faker, o banks, o ibge, o ncm e
-            # o cfop, por isso vai por último).
-            - name: Publish @capibr/core
-              if: needs.release-please.outputs.core_released == 'true'
-              working-directory: packages/js/core
-              run: npm publish --access public
-
-            - name: Publish @capibr/cpf
-              if: needs.release-please.outputs.cpf_released == 'true'
-              working-directory: packages/js/cpf
-              run: npm publish --access public
-
-            - name: Publish @capibr/cnpj
-              if: needs.release-please.outputs.cnpj_released == 'true'
-              working-directory: packages/js/cnpj
-              run: npm publish --access public
-
-            - name: Publish @capibr/pix
-              if: needs.release-please.outputs.pix_released == 'true'
-              working-directory: packages/js/pix
-              run: npm publish --access public
-
-            - name: Publish @capibr/ie
-              if: needs.release-please.outputs.ie_released == 'true'
-              working-directory: packages/js/ie
-              run: npm publish --access public
-
-            - name: Publish @capibr/cnh
-              if: needs.release-please.outputs.cnh_released == 'true'
-              working-directory: packages/js/cnh
-              run: npm publish --access public
-
-            - name: Publish @capibr/renavam
-              if: needs.release-please.outputs.renavam_released == 'true'
-              working-directory: packages/js/renavam
-              run: npm publish --access public
-
-            - name: Publish @capibr/license-plate
-              if: needs.release-please.outputs.license_plate_released == 'true'
-              working-directory: packages/js/license-plate
-              run: npm publish --access public
-
-            - name: Publish @capibr/pis
-              if: needs.release-please.outputs.pis_released == 'true'
-              working-directory: packages/js/pis
-              run: npm publish --access public
-
-            - name: Publish @capibr/cns
-              if: needs.release-please.outputs.cns_released == 'true'
-              working-directory: packages/js/cns
-              run: npm publish --access public
-
-            - name: Publish @capibr/titulo-eleitor
-              if: needs.release-please.outputs.titulo_eleitor_released == 'true'
-              working-directory: packages/js/titulo-eleitor
-              run: npm publish --access public
-
-            - name: Publish @capibr/certidao
-              if: needs.release-please.outputs.certidao_released == 'true'
-              working-directory: packages/js/certidao
-              run: npm publish --access public
-
-            - name: Publish @capibr/payment-card
-              if: needs.release-please.outputs.payment_card_released == 'true'
-              working-directory: packages/js/payment-card
-              run: npm publish --access public
-
-            - name: Publish @capibr/cep
-              if: needs.release-please.outputs.cep_released == 'true'
-              working-directory: packages/js/cep
-              run: npm publish --access public
-
-            - name: Publish @capibr/boleto
-              if: needs.release-please.outputs.boleto_released == 'true'
-              working-directory: packages/js/boleto
-              run: npm publish --access public
-
-            - name: Publish @capibr/pix-copia-e-cola
-              if: needs.release-please.outputs.pix_copia_e_cola_released == 'true'
-              working-directory: packages/js/pix-copia-e-cola
-              run: npm publish --access public
-
-            - name: Publish @capibr/chave-nfe
-              if: needs.release-please.outputs.chave_nfe_released == 'true'
-              working-directory: packages/js/chave-nfe
-              run: npm publish --access public
-
-            - name: Publish @capibr/holidays
-              if: needs.release-please.outputs.holidays_released == 'true'
-              working-directory: packages/js/holidays
-              run: npm publish --access public
-
-            - name: Publish @capibr/business-days
-              if: needs.release-please.outputs.business_days_released == 'true'
-              working-directory: packages/js/business-days
-              run: npm publish --access public
-
-            - name: Publish @capibr/number-to-words
-              if: needs.release-please.outputs.number_to_words_released == 'true'
-              working-directory: packages/js/number-to-words
-              run: npm publish --access public
-
-            - name: Publish @capibr/ddd
-              if: needs.release-please.outputs.ddd_released == 'true'
-              working-directory: packages/js/ddd
-              run: npm publish --access public
-
-            - name: Publish @capibr/phone
-              if: needs.release-please.outputs.phone_released == 'true'
-              working-directory: packages/js/phone
-              run: npm publish --access public
-
-            - name: Publish @capibr/rg
-              if: needs.release-please.outputs.rg_released == 'true'
-              working-directory: packages/js/rg
-              run: npm publish --access public
-
-            - name: Publish @capibr/bank-account
-              if: needs.release-please.outputs.bank_account_released == 'true'
-              working-directory: packages/js/bank-account
-              run: npm publish --access public
-
-            - name: Publish @capibr/banks
-              if: needs.release-please.outputs.banks_released == 'true'
-              working-directory: packages/js/banks
-              run: npm publish --access public
-
-            - name: Publish @capibr/ibge
-              if: needs.release-please.outputs.ibge_released == 'true'
-              working-directory: packages/js/ibge
-              run: npm publish --access public
-
-            - name: Publish @capibr/ncm
-              if: needs.release-please.outputs.ncm_released == 'true'
-              working-directory: packages/js/ncm
-              run: npm publish --access public
-
-            - name: Publish @capibr/cfop
-              if: needs.release-please.outputs.cfop_released == 'true'
-              working-directory: packages/js/cfop
-              run: npm publish --access public
-
-            - name: Publish @capibr/fake-data
-              if: needs.release-please.outputs.fake_data_released == 'true'
-              working-directory: packages/js/fake-data
-              run: npm publish --access public
-
-            - name: Publish @capibr/faker
-              if: needs.release-please.outputs.faker_released == 'true'
-              working-directory: packages/js/faker
-              run: npm publish --access public
-
-            - name: Publish @capibr/cli
-              if: needs.release-please.outputs.cli_released == 'true'
-              working-directory: packages/js/cli
-              run: npm publish --access public
+            # Dependências primeiro: os pacotes saem na ordem da lista `workspaces` do package.json
+            # da raiz (core primeiro, cli por último), e uma release pode depender de uma versão
+            # lançada na mesma execução (todo pacote no core, menos holidays, business-days,
+            # number-to-words, banks, ncm e cfop; pix e chave-nfe também no cpf e no cnpj, rg no
+            # cpf, pix-copia-e-cola no pix, business-days no holidays e phone no ddd; fake-data no
+            # core e em quinze pacotes de documento; faker no core, no fake-data e em quinze
+            # pacotes de documento; cli no core, no fake-data e em todo outro pacote JS menos o
+            # faker, o banks, o ibge, o ncm e o cfop). Uma versão que o npm já tem é pulada, então
+            # repetir a execução depois de uma falha publica só o que faltou.
+            - name: Publish the released packages
+              env:
+                  PATHS_RELEASED: ${{ needs.release-please.outputs.paths_released }}
+              run: |
+                  for path in $(jq -r '.workspaces[]' package.json); do
+                      if ! jq -e --arg path "$path" 'any(. == $path)' <<<"$PATHS_RELEASED" > /dev/null; then
+                          continue
+                      fi
+                      name="$(jq -r .name "$path/package.json")"
+                      version="$(jq -r .version "$path/package.json")"
+                      status="$(curl -sS -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/${name/\//%2F}/$version")"
+                      case "$status" in
+                          200) echo "$name@$version is already on npm, skipping"; continue ;;
+                          404) ;;
+                          *) echo "::error::npm registry answered $status for $name@$version"; exit 1 ;;
+                      esac
+                      echo "::group::npm publish $name@$version"
+                      (cd "$path" && npm publish --access public)
+                      echo "::endgroup::"
+                  done
 
     publish-pypi:
         name: Publish to PyPI
@@ -407,36 +194,8 @@ jobs:
         # Desligado até os trusted publishers existirem no pypi.org: defina a variável de
         # repositório PYPI_PUBLISH como "true" para ligá-lo.
         if: >-
-            vars.PYPI_PUBLISH == 'true' && (
-            needs.release-please.outputs.py_core_released == 'true' ||
-            needs.release-please.outputs.py_cpf_released == 'true' ||
-            needs.release-please.outputs.py_cnpj_released == 'true' ||
-            needs.release-please.outputs.py_ie_released == 'true' ||
-            needs.release-please.outputs.py_pix_released == 'true' ||
-            needs.release-please.outputs.py_cnh_released == 'true' ||
-            needs.release-please.outputs.py_renavam_released == 'true' ||
-            needs.release-please.outputs.py_license_plate_released == 'true' ||
-            needs.release-please.outputs.py_pis_released == 'true' ||
-            needs.release-please.outputs.py_cns_released == 'true' ||
-            needs.release-please.outputs.py_titulo_eleitor_released == 'true' ||
-            needs.release-please.outputs.py_certidao_released == 'true' ||
-            needs.release-please.outputs.py_payment_card_released == 'true' ||
-            needs.release-please.outputs.py_cep_released == 'true' ||
-            needs.release-please.outputs.py_boleto_released == 'true' ||
-            needs.release-please.outputs.py_pix_copia_e_cola_released == 'true' ||
-            needs.release-please.outputs.py_chave_nfe_released == 'true' ||
-            needs.release-please.outputs.py_holidays_released == 'true' ||
-            needs.release-please.outputs.py_business_days_released == 'true' ||
-            needs.release-please.outputs.py_number_to_words_released == 'true' ||
-            needs.release-please.outputs.py_ddd_released == 'true' ||
-            needs.release-please.outputs.py_phone_released == 'true' ||
-            needs.release-please.outputs.py_rg_released == 'true' ||
-            needs.release-please.outputs.py_bank_account_released == 'true' ||
-            needs.release-please.outputs.py_banks_released == 'true' ||
-            needs.release-please.outputs.py_ibge_released == 'true' ||
-            needs.release-please.outputs.py_ncm_released == 'true' ||
-            needs.release-please.outputs.py_cfop_released == 'true' ||
-            needs.release-please.outputs.py_fake_data_released == 'true')
+            vars.PYPI_PUBLISH == 'true' &&
+            contains(needs.release-please.outputs.paths_released, '"packages/python/')
         runs-on: ubuntu-latest
         environment: pypi
         permissions:
@@ -458,126 +217,21 @@ jobs:
 
             # Um dist/ só para todos os pacotes lançados; o PyPI não resolve dependências no
             # envio, então a ordem dentro dele não importa.
-            - name: Build capibr-core
-              if: needs.release-please.outputs.py_core_released == 'true'
-              run: python -m build --outdir dist packages/python/core
+            - name: Build the released packages
+              env:
+                  PATHS_RELEASED: ${{ needs.release-please.outputs.paths_released }}
+              run: |
+                  for path in $(jq -r '.[] | select(startswith("packages/python/"))' <<<"$PATHS_RELEASED"); do
+                      python -m build --outdir dist "$path"
+                  done
 
-            - name: Build capibr-cpf
-              if: needs.release-please.outputs.py_cpf_released == 'true'
-              run: python -m build --outdir dist packages/python/cpf
-
-            - name: Build capibr-cnpj
-              if: needs.release-please.outputs.py_cnpj_released == 'true'
-              run: python -m build --outdir dist packages/python/cnpj
-
-            - name: Build capibr-ie
-              if: needs.release-please.outputs.py_ie_released == 'true'
-              run: python -m build --outdir dist packages/python/ie
-
-            - name: Build capibr-pix
-              if: needs.release-please.outputs.py_pix_released == 'true'
-              run: python -m build --outdir dist packages/python/pix
-
-            - name: Build capibr-cnh
-              if: needs.release-please.outputs.py_cnh_released == 'true'
-              run: python -m build --outdir dist packages/python/cnh
-
-            - name: Build capibr-renavam
-              if: needs.release-please.outputs.py_renavam_released == 'true'
-              run: python -m build --outdir dist packages/python/renavam
-
-            - name: Build capibr-license-plate
-              if: needs.release-please.outputs.py_license_plate_released == 'true'
-              run: python -m build --outdir dist packages/python/license-plate
-
-            - name: Build capibr-pis
-              if: needs.release-please.outputs.py_pis_released == 'true'
-              run: python -m build --outdir dist packages/python/pis
-
-            - name: Build capibr-cns
-              if: needs.release-please.outputs.py_cns_released == 'true'
-              run: python -m build --outdir dist packages/python/cns
-
-            - name: Build capibr-titulo-eleitor
-              if: needs.release-please.outputs.py_titulo_eleitor_released == 'true'
-              run: python -m build --outdir dist packages/python/titulo-eleitor
-
-            - name: Build capibr-certidao
-              if: needs.release-please.outputs.py_certidao_released == 'true'
-              run: python -m build --outdir dist packages/python/certidao
-
-            - name: Build capibr-payment-card
-              if: needs.release-please.outputs.py_payment_card_released == 'true'
-              run: python -m build --outdir dist packages/python/payment-card
-
-            - name: Build capibr-cep
-              if: needs.release-please.outputs.py_cep_released == 'true'
-              run: python -m build --outdir dist packages/python/cep
-
-            - name: Build capibr-boleto
-              if: needs.release-please.outputs.py_boleto_released == 'true'
-              run: python -m build --outdir dist packages/python/boleto
-
-            - name: Build capibr-pix-copia-e-cola
-              if: needs.release-please.outputs.py_pix_copia_e_cola_released == 'true'
-              run: python -m build --outdir dist packages/python/pix-copia-e-cola
-
-            - name: Build capibr-chave-nfe
-              if: needs.release-please.outputs.py_chave_nfe_released == 'true'
-              run: python -m build --outdir dist packages/python/chave-nfe
-
-            - name: Build capibr-holidays
-              if: needs.release-please.outputs.py_holidays_released == 'true'
-              run: python -m build --outdir dist packages/python/holidays
-
-            - name: Build capibr-business-days
-              if: needs.release-please.outputs.py_business_days_released == 'true'
-              run: python -m build --outdir dist packages/python/business-days
-
-            - name: Build capibr-number-to-words
-              if: needs.release-please.outputs.py_number_to_words_released == 'true'
-              run: python -m build --outdir dist packages/python/number-to-words
-
-            - name: Build capibr-ddd
-              if: needs.release-please.outputs.py_ddd_released == 'true'
-              run: python -m build --outdir dist packages/python/ddd
-
-            - name: Build capibr-phone
-              if: needs.release-please.outputs.py_phone_released == 'true'
-              run: python -m build --outdir dist packages/python/phone
-
-            - name: Build capibr-rg
-              if: needs.release-please.outputs.py_rg_released == 'true'
-              run: python -m build --outdir dist packages/python/rg
-
-            - name: Build capibr-bank-account
-              if: needs.release-please.outputs.py_bank_account_released == 'true'
-              run: python -m build --outdir dist packages/python/bank-account
-
-            - name: Build capibr-banks
-              if: needs.release-please.outputs.py_banks_released == 'true'
-              run: python -m build --outdir dist packages/python/banks
-
-            - name: Build capibr-ibge
-              if: needs.release-please.outputs.py_ibge_released == 'true'
-              run: python -m build --outdir dist packages/python/ibge
-
-            - name: Build capibr-ncm
-              if: needs.release-please.outputs.py_ncm_released == 'true'
-              run: python -m build --outdir dist packages/python/ncm
-
-            - name: Build capibr-cfop
-              if: needs.release-please.outputs.py_cfop_released == 'true'
-              run: python -m build --outdir dist packages/python/cfop
-
-            - name: Build capibr-fake-data
-              if: needs.release-please.outputs.py_fake_data_released == 'true'
-              run: python -m build --outdir dist packages/python/fake-data
-
+            # skip-existing: uma versão que o PyPI já tem é pulada, então repetir a execução depois
+            # de uma falha publica só o que faltou.
             - name: Publish to PyPI (trusted publishing)
               uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
               with:
                   packages-dir: dist
+                  skip-existing: true
 
     split-php:
         name: Split PHP packages for Packagist
@@ -640,36 +294,8 @@ jobs:
         # Desligado até existirem o namespace, o token do Portal e a chave de assinatura: defina a
         # variável de repositório MAVEN_PUBLISH como "true" para ligá-lo.
         if: >-
-            vars.MAVEN_PUBLISH == 'true' && (
-            needs.release-please.outputs.java_core_released == 'true' ||
-            needs.release-please.outputs.java_cpf_released == 'true' ||
-            needs.release-please.outputs.java_cnpj_released == 'true' ||
-            needs.release-please.outputs.java_pix_released == 'true' ||
-            needs.release-please.outputs.java_ie_released == 'true' ||
-            needs.release-please.outputs.java_cnh_released == 'true' ||
-            needs.release-please.outputs.java_renavam_released == 'true' ||
-            needs.release-please.outputs.java_license_plate_released == 'true' ||
-            needs.release-please.outputs.java_pis_released == 'true' ||
-            needs.release-please.outputs.java_cns_released == 'true' ||
-            needs.release-please.outputs.java_titulo_eleitor_released == 'true' ||
-            needs.release-please.outputs.java_certidao_released == 'true' ||
-            needs.release-please.outputs.java_payment_card_released == 'true' ||
-            needs.release-please.outputs.java_cep_released == 'true' ||
-            needs.release-please.outputs.java_boleto_released == 'true' ||
-            needs.release-please.outputs.java_pix_copia_e_cola_released == 'true' ||
-            needs.release-please.outputs.java_chave_nfe_released == 'true' ||
-            needs.release-please.outputs.java_holidays_released == 'true' ||
-            needs.release-please.outputs.java_business_days_released == 'true' ||
-            needs.release-please.outputs.java_number_to_words_released == 'true' ||
-            needs.release-please.outputs.java_ddd_released == 'true' ||
-            needs.release-please.outputs.java_phone_released == 'true' ||
-            needs.release-please.outputs.java_rg_released == 'true' ||
-            needs.release-please.outputs.java_bank_account_released == 'true' ||
-            needs.release-please.outputs.java_banks_released == 'true' ||
-            needs.release-please.outputs.java_ibge_released == 'true' ||
-            needs.release-please.outputs.java_ncm_released == 'true' ||
-            needs.release-please.outputs.java_cfop_released == 'true' ||
-            needs.release-please.outputs.java_fake_data_released == 'true')
+            vars.MAVEN_PUBLISH == 'true' &&
+            contains(needs.release-please.outputs.paths_released, '"packages/java/')
         runs-on: ubuntu-latest
         environment: maven-central
         permissions:
@@ -697,72 +323,19 @@ jobs:
                   gpg-private-key: ${{ secrets.MAVEN_GPG_PRIVATE_KEY }}
                   gpg-passphrase: MAVEN_GPG_PASSPHRASE
 
-            # Um reactor só para todos os pacotes lançados: um pacote lançado junto com o core
-            # compila contra este core e o Portal recebe todos num deployment só; um pacote lançado
-            # sozinho resolve o core no Maven Central. Os gates completos rodam de novo antes.
+            # Um reactor só para todos os pacotes lançados: cada um compila contra os pacotes de
+            # que depende no próprio reactor (nunca os busca no Maven Central) e o Portal recebe
+            # todos num deployment só, publicado de uma vez (autoPublish, waitUntil published). Com
+            # ignorePublishedComponents, o plugin do Portal pergunta ao Portal, módulo a módulo, se
+            # a versão já foi publicada e deixa de fora do deployment a que já foi, então repetir a
+            # execução depois de uma falha publica só o que faltou (e, se nada falta, não envia
+            # nada). Os gates completos rodam de novo antes.
             - name: Publish the released packages
               env:
-                  CORE: ${{ needs.release-please.outputs.java_core_released }}
-                  CPF: ${{ needs.release-please.outputs.java_cpf_released }}
-                  CNPJ: ${{ needs.release-please.outputs.java_cnpj_released }}
-                  PIX: ${{ needs.release-please.outputs.java_pix_released }}
-                  IE: ${{ needs.release-please.outputs.java_ie_released }}
-                  CNH: ${{ needs.release-please.outputs.java_cnh_released }}
-                  RENAVAM: ${{ needs.release-please.outputs.java_renavam_released }}
-                  LICENSE_PLATE: ${{ needs.release-please.outputs.java_license_plate_released }}
-                  PIS: ${{ needs.release-please.outputs.java_pis_released }}
-                  CNS: ${{ needs.release-please.outputs.java_cns_released }}
-                  TITULO_ELEITOR: ${{ needs.release-please.outputs.java_titulo_eleitor_released }}
-                  CERTIDAO: ${{ needs.release-please.outputs.java_certidao_released }}
-                  PAYMENT_CARD: ${{ needs.release-please.outputs.java_payment_card_released }}
-                  CEP: ${{ needs.release-please.outputs.java_cep_released }}
-                  BOLETO: ${{ needs.release-please.outputs.java_boleto_released }}
-                  PIX_COPIA_E_COLA: ${{ needs.release-please.outputs.java_pix_copia_e_cola_released }}
-                  CHAVE_NFE: ${{ needs.release-please.outputs.java_chave_nfe_released }}
-                  HOLIDAYS: ${{ needs.release-please.outputs.java_holidays_released }}
-                  BUSINESS_DAYS: ${{ needs.release-please.outputs.java_business_days_released }}
-                  NUMBER_TO_WORDS: ${{ needs.release-please.outputs.java_number_to_words_released }}
-                  DDD: ${{ needs.release-please.outputs.java_ddd_released }}
-                  PHONE: ${{ needs.release-please.outputs.java_phone_released }}
-                  RG: ${{ needs.release-please.outputs.java_rg_released }}
-                  BANK_ACCOUNT: ${{ needs.release-please.outputs.java_bank_account_released }}
-                  BANKS: ${{ needs.release-please.outputs.java_banks_released }}
-                  IBGE: ${{ needs.release-please.outputs.java_ibge_released }}
-                  NCM: ${{ needs.release-please.outputs.java_ncm_released }}
-                  CFOP: ${{ needs.release-please.outputs.java_cfop_released }}
-                  FAKE_DATA: ${{ needs.release-please.outputs.java_fake_data_released }}
+                  PATHS_RELEASED: ${{ needs.release-please.outputs.paths_released }}
                   MAVEN_CENTRAL_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
                   MAVEN_CENTRAL_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
                   MAVEN_GPG_PASSPHRASE: ${{ secrets.MAVEN_GPG_PASSPHRASE }}
               run: |
-                  modules=()
-                  if [ "$CORE" = true ]; then modules+=(core); fi
-                  if [ "$CPF" = true ]; then modules+=(cpf); fi
-                  if [ "$CNPJ" = true ]; then modules+=(cnpj); fi
-                  if [ "$PIX" = true ]; then modules+=(pix); fi
-                  if [ "$IE" = true ]; then modules+=(ie); fi
-                  if [ "$CNH" = true ]; then modules+=(cnh); fi
-                  if [ "$RENAVAM" = true ]; then modules+=(renavam); fi
-                  if [ "$LICENSE_PLATE" = true ]; then modules+=(license-plate); fi
-                  if [ "$PIS" = true ]; then modules+=(pis); fi
-                  if [ "$CNS" = true ]; then modules+=(cns); fi
-                  if [ "$TITULO_ELEITOR" = true ]; then modules+=(titulo-eleitor); fi
-                  if [ "$CERTIDAO" = true ]; then modules+=(certidao); fi
-                  if [ "$PAYMENT_CARD" = true ]; then modules+=(payment-card); fi
-                  if [ "$CEP" = true ]; then modules+=(cep); fi
-                  if [ "$BOLETO" = true ]; then modules+=(boleto); fi
-                  if [ "$PIX_COPIA_E_COLA" = true ]; then modules+=(pix-copia-e-cola); fi
-                  if [ "$CHAVE_NFE" = true ]; then modules+=(chave-nfe); fi
-                  if [ "$HOLIDAYS" = true ]; then modules+=(holidays); fi
-                  if [ "$BUSINESS_DAYS" = true ]; then modules+=(business-days); fi
-                  if [ "$NUMBER_TO_WORDS" = true ]; then modules+=(number-to-words); fi
-                  if [ "$DDD" = true ]; then modules+=(ddd); fi
-                  if [ "$PHONE" = true ]; then modules+=(phone); fi
-                  if [ "$RG" = true ]; then modules+=(rg); fi
-                  if [ "$BANK_ACCOUNT" = true ]; then modules+=(bank-account); fi
-                  if [ "$BANKS" = true ]; then modules+=(banks); fi
-                  if [ "$IBGE" = true ]; then modules+=(ibge); fi
-                  if [ "$NCM" = true ]; then modules+=(ncm); fi
-                  if [ "$CFOP" = true ]; then modules+=(cfop); fi
-                  if [ "$FAKE_DATA" = true ]; then modules+=(fake-data); fi
-                  mvn -B -Prelease -pl "$(IFS=,; echo "${modules[*]}")" deploy
+                  modules="$(jq -r '[.[] | select(startswith("packages/java/")) | ltrimstr("packages/java/")] | join(",")' <<<"$PATHS_RELEASED")"
+                  mvn -B -Prelease -DignorePublishedComponents=true -pl "$modules" deploy
