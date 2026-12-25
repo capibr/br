@@ -4,4 +4,9 @@ packages/php/*/infection.json5
 # Os lockfiles são escritos pelas próprias ferramentas.
 package-lock.json
 packages/php/*/composer.lock
+
+# Os CHANGELOGs são escritos pelo Release Please, com o markdown dele (listas com `*`, duas linhas
+# em branco antes de cada seção); o Prettier os reescreveria e o job Prettier falharia em todo
+# pull request de release e na main depois do merge dele.
+packages/*/*/CHANGELOG.md
 .mnema/
