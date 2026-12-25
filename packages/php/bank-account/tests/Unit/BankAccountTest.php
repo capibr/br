@@ -196,20 +196,27 @@ describe('BankAccount without optional extensions', function () {
             'Capibr\\BankAccount\\' => dirname(__DIR__, 2) . '/src/',
             'Capibr\\Core\\' => dirname(__DIR__, 2) . '/vendor/capibr/core/src/',
         ];
-        $code = '$roots = ' . var_export($roots, true) . ';'
-            . 'spl_autoload_register(function ($class) use ($roots) {'
-            . 'foreach ($roots as $prefix => $dir) {'
-            . 'if (str_starts_with($class, $prefix)) {'
-            . 'require $dir . str_replace("\\\\", "/", substr($class, strlen($prefix))) . ".php";'
-            . '}'
-            . '}'
-            . '});'
-            . '$r = [];'
-            . 'foreach ([["001", "1234-3", "12345678-9"], ["001", "0006-X", "00000060-4"], ["001", "123A-3", "1"]] as [$b, $g, $a]) {'
-            . '$x = Capibr\\BankAccount\\BankAccount::validate($b, $g, $a); $r[] = [$x->valid, $x->field, $x->reason];'
-            . '}'
-            . 'echo json_encode($r);';
-        $output = shell_exec(escapeshellarg(PHP_BINARY) . ' -n -r ' . escapeshellarg($code) . ' 2>&1');
+        $script = <<<'PHP'
+            <?php
+            spl_autoload_register(function (string $class) use ($roots): void {
+                foreach ($roots as $prefix => $dir) {
+                    if (str_starts_with($class, $prefix)) {
+                        require $dir . str_replace('\\', '/', substr($class, strlen($prefix))) . '.php';
+                    }
+                }
+            });
+            $cases = [['001', '1234-3', '12345678-9'], ['001', '0006-X', '00000060-4'], ['001', '123A-3', '1']];
+            $out = [];
+            foreach ($cases as [$bank, $branch, $account]) {
+                $r = Capibr\BankAccount\BankAccount::validate($bank, $branch, $account);
+                $out[] = [$r->valid, $r->field, $r->reason];
+            }
+            echo json_encode($out);
+            PHP;
+        $file = (string) tempnam(sys_get_temp_dir(), 'capibr');
+        file_put_contents($file, str_replace('<?php', '<?php $roots = ' . var_export($roots, true) . ';', $script));
+        $output = shell_exec(escapeshellarg(PHP_BINARY) . ' -n ' . escapeshellarg($file) . ' 2>&1');
+        unlink($file);
 
         expect($output)->toBe('[[true,null,null],[true,null,null],[false,"branch","invalid_format"]]');
     });
