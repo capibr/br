@@ -1,7 +1,7 @@
 {
     "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
     "bootstrap-sha": "8ebbd9841bbd4809aa0232291df3c55a093cfb6d",
-    "separate-pull-requests": true,
+    "separate-pull-requests": false,
     "pull-request-title-pattern": "chore: release${component} ${version}",
     "group-pull-request-title-pattern": "chore: release ${branch}",
     "include-component-in-tag": true,
