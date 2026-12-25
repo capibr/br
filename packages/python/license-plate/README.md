@@ -1,18 +1,35 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/license-plate"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# capibr-license-plate
+<h1 align="center">capibr-license-plate</h1>
 
-Validação, formatação e geração de placas de veículos para Python, nos dois modelos em uso: o
-Mercosul (`BRA1A23`, três letras, um número, uma letra e dois números) e o antigo, cinza
-(`ABC-1234`, três letras e quatro números). Funciona offline e informa qual dos dois modelos a placa
-usa. A mesma API existe em TypeScript
-([`@capibr/license-plate`](https://github.com/capibr/br/tree/main/packages/js/license-plate)), em
-PHP ([`capibr/license-plate`](https://github.com/capibr/br/tree/main/packages/php/license-plate)) e
-em Java
-([`capibr-license-plate`](https://github.com/capibr/br/tree/main/packages/java/license-plate)).
+<p align="center">
+  <strong>Validação, formatação e geração de placas de veículos, no padrão Mercosul e no padrão antigo, para Python.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em TypeScript, PHP e Java.
+</p>
 
-**Documentação completa:
-[capibr.github.io/bibliotecas/license-plate](https://capibr.github.io/bibliotecas/license-plate)**
+<p align="center">
+  <a href="https://pypi.org/project/capibr-license-plate/"><img src="https://img.shields.io/pypi/v/capibr-license-plate?style=flat-square&color=1F9D55&label=pypi" alt="Versão no PyPI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://www.python.org"><img src="https://img.shields.io/pypi/pyversions/capibr-license-plate?style=flat-square&color=15402A" alt="Python"></a>
+  <a href="https://github.com/capibr/br/blob/main/packages/python/license-plate/LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/license-plate"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#license-plate">Testar no navegador</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/js/license-plate">TypeScript</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/php/license-plate">PHP</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/java/license-plate">Java</a>
+</p>
+
+<br>
+
+São os dois modelos em uso: o Mercosul (`BRA1A23`, três letras, um número, uma letra e dois números)
+e o antigo, cinza (`ABC-1234`, três letras e quatro números). Informa qual dos dois modelos a placa
+usa.
 
 ## Instalação
 
@@ -70,7 +87,9 @@ são o mesmo valor. A lista de permissão vence tudo, e um valor aceito por ela 
 | `generate(formatted=False, old=False)` | `generate(f, old)`    | Uma placa válida e aleatória (Mercosul, ou antiga com `old=True`), para dados de teste |
 | `LicensePlate(v)`                      | `new LicensePlate(v)` | Mesmo comportamento, com `allow_list()`, `deny_list()`, `validate_or_fail()` e `raw()` |
 
-Motivos de rejeição (`ReasonCode`), na ordem em que são verificados (as listas vêm antes do padrão):
+### Motivos de rejeição
+
+Os valores de `ReasonCode`, na ordem em que são verificados (as listas vêm antes do padrão):
 
 | `reason`         | Quando                                                |
 | ---------------- | ----------------------------------------------------- |
@@ -94,4 +113,5 @@ placa.
 
 ## Licença
 
-[MIT](https://github.com/capibr/br/blob/main/packages/python/license-plate/LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/python/license-plate/LICENSE) · Parte da
+[Capibr](https://github.com/capibr), ferramentas abertas para o que só existe no Brasil.

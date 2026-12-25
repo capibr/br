@@ -1,15 +1,34 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/cpf"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# capibr-cpf (Java)
+<h1 align="center">capibr-cpf (Java)</h1>
 
-Validação, formatação e geração de CPF (Cadastro de Pessoas Físicas) para Java. Funciona offline:
-confere o tamanho, as sequências reservadas (`111.111.111-11`) e os dois dígitos verificadores
-(módulo 11), e informa a região fiscal pelo nono dígito. A mesma API existe em TypeScript
-([`@capibr/cpf`](https://github.com/capibr/br/tree/main/packages/js/cpf)), em PHP
-([`capibr/cpf`](https://github.com/capibr/br/tree/main/packages/php/cpf)) e em Python
-([`capibr-cpf`](https://github.com/capibr/br/tree/main/packages/python/cpf)).
+<p align="center">
+  <strong>Validação, formatação e geração de CPF para Java.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em TypeScript, PHP e Python.
+</p>
 
-**Documentação completa: [capibr.github.io/bibliotecas/cpf](https://capibr.github.io/bibliotecas/cpf)**
+<p align="center">
+  <a href="https://central.sonatype.com/artifact/io.github.capibr/capibr-cpf"><img src="https://img.shields.io/maven-central/v/io.github.capibr/capibr-cpf?style=flat-square&color=1F9D55&label=maven%20central" alt="Versão no Maven Central"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://openjdk.org"><img src="https://img.shields.io/badge/java-17%2B-15402A?style=flat-square" alt="Java 17 ou mais recente"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/cpf"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#validador-de-cpf">Testar no navegador</a> ·
+  <a href="../../js/cpf">TypeScript</a> ·
+  <a href="../../php/cpf">PHP</a> ·
+  <a href="../../python/cpf">Python</a>
+</p>
+
+<br>
+
+Confere o tamanho, as sequências reservadas (`111.111.111-11`) e os dois dígitos verificadores
+(módulo 11), e informa a região fiscal pelo nono dígito.
 
 ## Instalação
 
@@ -87,8 +106,9 @@ permissão vence tudo, inclusive o dígito verificador, e um valor aceito por el
 | `Cpf.generate(formatted)` | `generate(f)` | Um CPF válido e aleatório, para dados de teste (`Cpf.generate()` vem sem máscara)        |
 | `new Cpf(v)`              | `new Cpf(v)`  | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()`       |
 
-Motivos de rejeição (`ReasonCode`), na ordem em que são verificados (as listas vêm antes do
-cálculo):
+### Motivos de rejeição
+
+Os valores de `ReasonCode`, na ordem em que são verificados (as listas vêm antes do cálculo):
 
 | `reason`          | Quando                                                         |
 | ----------------- | -------------------------------------------------------------- |
@@ -100,6 +120,8 @@ cálculo):
 
 Só os dígitos ASCII contam: um dígito de outra escrita (arábico-índico, de largura total) é
 tirado como qualquer outro caractere, como no TypeScript e no PHP.
+
+### Região fiscal
 
 `meta().uf()` traz a região fiscal do nono dígito, que é um grupo de estados e não um estado só:
 
@@ -119,4 +141,5 @@ linguagens; para uma sequência repetível, passe uma fonte com semente:
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](LICENSE) · Parte da [Capibr](https://github.com/capibr), ferramentas abertas para o que só
+existe no Brasil.

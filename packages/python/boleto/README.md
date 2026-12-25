@@ -1,18 +1,37 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/boleto"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# capibr-boleto
+<h1 align="center">capibr-boleto</h1>
 
-Validação, conversão, leitura e geração de boletos para Python: o **boleto bancário** (cobrança,
-código de barras de 44 dígitos e linha digitável de 47) e o **boleto de arrecadação** (contas de
-consumo, tributos e convênios, código de barras de 44 dígitos começando com 8 e linha digitável de
-48). Funciona offline: confere o tamanho, os dígitos verificadores de cada campo e o dígito
-verificador geral, converte a linha digitável em código de barras e vice-versa e informa banco,
-vencimento, valor e segmento. A mesma API existe em TypeScript
-([`@capibr/boleto`](https://github.com/capibr/br/tree/main/packages/js/boleto)), em PHP
-([`capibr/boleto`](https://github.com/capibr/br/tree/main/packages/php/boleto)) e em Java
-([`capibr-boleto`](https://github.com/capibr/br/tree/main/packages/java/boleto)).
+<p align="center">
+  <strong>Validação, conversão, leitura e geração de boletos para Python.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em TypeScript, PHP e Java.
+</p>
 
-**Documentação completa: [capibr.github.io/bibliotecas/boleto](https://capibr.github.io/bibliotecas/boleto)**
+<p align="center">
+  <a href="https://pypi.org/project/capibr-boleto/"><img src="https://img.shields.io/pypi/v/capibr-boleto?style=flat-square&color=1F9D55&label=pypi" alt="Versão no PyPI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://www.python.org"><img src="https://img.shields.io/pypi/pyversions/capibr-boleto?style=flat-square&color=15402A" alt="Python"></a>
+  <a href="https://github.com/capibr/br/blob/main/packages/python/boleto/LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/boleto"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#boleto">Testar no navegador</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/js/boleto">TypeScript</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/php/boleto">PHP</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/java/boleto">Java</a>
+</p>
+
+<br>
+
+Cobre o **boleto bancário** (cobrança, código de barras de 44 dígitos e linha digitável de 47) e o
+**boleto de arrecadação** (contas de consumo, tributos e convênios, código de barras de 44 dígitos
+começando com 8 e linha digitável de 48). Confere o tamanho, os dígitos verificadores de cada campo
+e o dígito verificador geral, converte a linha digitável em código de barras e vice-versa e informa
+banco, vencimento, valor e segmento.
 
 ## Instalação
 
@@ -82,7 +101,9 @@ consultam as listas.
 `value_identifier`, `free_field`); `due_date` é um `datetime.date` (ou `None`), e `to_dict()` dá os
 nomes e os valores do TypeScript. Um tipo desconhecido em `generate()` lança `ValueError`.
 
-Motivos de rejeição, na ordem em que são verificados (as listas vêm antes do cálculo):
+### Motivos de rejeição
+
+Na ordem em que são verificados (as listas vêm antes do cálculo):
 
 | `reason`          | Quando                                                                                                                                                      |
 | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -152,4 +173,5 @@ tipos. Por isso uma linha digitável de 47 dígitos começando com `8` é rejeit
 
 ## Licença
 
-[MIT](https://github.com/capibr/br/blob/main/packages/python/boleto/LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/python/boleto/LICENSE) · Parte da
+[Capibr](https://github.com/capibr), ferramentas abertas para o que só existe no Brasil.

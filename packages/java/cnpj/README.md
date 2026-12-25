@@ -1,16 +1,35 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/cnpj"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# capibr-cnpj (Java)
+<h1 align="center">capibr-cnpj (Java)</h1>
 
-Validação, formatação e geração de CNPJ para Java, no formato numérico e no alfanumérico que a
-Receita Federal emite a partir de julho de 2026. Funciona offline: confere o tamanho, os
-caracteres, as sequências reservadas e os dois dígitos verificadores (módulo 11), e informa se é
-matriz. A mesma API existe em TypeScript
-([`@capibr/cnpj`](https://github.com/capibr/br/tree/main/packages/js/cnpj)), em PHP
-([`capibr/cnpj`](https://github.com/capibr/br/tree/main/packages/php/cnpj)) e em Python
-([`capibr-cnpj`](https://github.com/capibr/br/tree/main/packages/python/cnpj)).
+<p align="center">
+  <strong>Validação, formatação e geração de CNPJ, numérico e alfanumérico, para Java.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em TypeScript, PHP e Python.
+</p>
 
-**Documentação completa: [capibr.github.io/bibliotecas/cnpj](https://capibr.github.io/bibliotecas/cnpj)**
+<p align="center">
+  <a href="https://central.sonatype.com/artifact/io.github.capibr/capibr-cnpj"><img src="https://img.shields.io/maven-central/v/io.github.capibr/capibr-cnpj?style=flat-square&color=1F9D55&label=maven%20central" alt="Versão no Maven Central"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://openjdk.org"><img src="https://img.shields.io/badge/java-17%2B-15402A?style=flat-square" alt="Java 17 ou mais recente"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/cnpj"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#validador-de-cnpj">Testar no navegador</a> ·
+  <a href="../../js/cnpj">TypeScript</a> ·
+  <a href="../../php/cnpj">PHP</a> ·
+  <a href="../../python/cnpj">Python</a>
+</p>
+
+<br>
+
+Aceita o formato numérico e o **CNPJ alfanumérico**, que a Receita Federal emite a partir de julho
+de 2026. Confere o tamanho, os caracteres, as sequências reservadas e os dois dígitos verificadores
+(módulo 11), e informa se é matriz.
 
 ## Instalação
 
@@ -99,8 +118,9 @@ Em vez de `generate(formatted, alphanumeric)` com dois booleanos seguidos, que �
 de ordem, o Java tem um método para cada formato; os sorteios são os mesmos das outras
 linguagens.
 
-Motivos de rejeição (`ReasonCode`), na ordem em que são verificados (as listas vêm antes do
-cálculo):
+### Motivos de rejeição
+
+Os valores de `ReasonCode`, na ordem em que são verificados (as listas vêm antes do cálculo):
 
 | `reason`          | Quando                                                                              |
 | ----------------- | ----------------------------------------------------------------------------------- |
@@ -141,4 +161,5 @@ Letras minúsculas de `a` a `z` são aceitas e convertidas para maiúsculas (`st
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](LICENSE) · Parte da [Capibr](https://github.com/capibr), ferramentas abertas para o que só
+existe no Brasil.

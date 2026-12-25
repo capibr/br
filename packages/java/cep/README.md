@@ -1,16 +1,35 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/cep"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# capibr-cep (Java)
+<h1 align="center">capibr-cep (Java)</h1>
 
-Validação, formatação e geração de CEP (Código de Endereçamento Postal) para Java. Funciona offline
-e confere só o formato: um CEP é válido quando sobram exatamente 8 dígitos depois de tirar o resto.
-O CEP não tem dígito verificador, e a faixa (estado, cidade, logradouro) fica com a sua aplicação,
-porque os Correios podem criar faixas novas a qualquer momento. A mesma API existe em TypeScript
-([`@capibr/cep`](https://github.com/capibr/br/tree/main/packages/js/cep)), em PHP
-([`capibr/cep`](https://github.com/capibr/br/tree/main/packages/php/cep)) e em Python
-([`capibr-cep`](https://github.com/capibr/br/tree/main/packages/python/cep)).
+<p align="center">
+  <strong>Validação, formatação e geração de CEP para Java.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em TypeScript, PHP e Python.
+</p>
 
-**Documentação completa: [capibr.github.io/bibliotecas/cep](https://capibr.github.io/bibliotecas/cep)**
+<p align="center">
+  <a href="https://central.sonatype.com/artifact/io.github.capibr/capibr-cep"><img src="https://img.shields.io/maven-central/v/io.github.capibr/capibr-cep?style=flat-square&color=1F9D55&label=maven%20central" alt="Versão no Maven Central"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://openjdk.org"><img src="https://img.shields.io/badge/java-17%2B-15402A?style=flat-square" alt="Java 17 ou mais recente"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/cep"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#cep">Testar no navegador</a> ·
+  <a href="../../js/cep">TypeScript</a> ·
+  <a href="../../php/cep">PHP</a> ·
+  <a href="../../python/cep">Python</a>
+</p>
+
+<br>
+
+Confere só o formato: um CEP é válido quando sobram exatamente 8 dígitos depois de tirar o resto. O
+CEP não tem dígito verificador, e a faixa (estado, cidade, logradouro) fica com a sua aplicação,
+porque os Correios podem criar faixas novas a qualquer momento.
 
 ## Instalação
 
@@ -86,8 +105,9 @@ inclusive o tamanho.
 | `Cep.generate(formatted)` | `generate(f)` | Um CEP aleatório de 8 dígitos, para dados de teste (`Cep.generate()` vem sem máscara) |
 | `new Cep(v)`              | `new Cep(v)`  | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()`    |
 
-Motivos de rejeição (`ReasonCode`), na ordem em que são verificados (as listas vêm antes do
-tamanho):
+### Motivos de rejeição
+
+Os valores de `ReasonCode`, na ordem em que são verificados (as listas vêm antes do tamanho):
 
 | `reason`         | Quando                                       |
 | ---------------- | -------------------------------------------- |
@@ -105,4 +125,5 @@ o [`capibr-core`](../core)).
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](LICENSE) · Parte da [Capibr](https://github.com/capibr), ferramentas abertas para o que só
+existe no Brasil.

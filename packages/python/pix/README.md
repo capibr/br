@@ -1,16 +1,35 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/pix"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# capibr-pix
+<h1 align="center">capibr-pix</h1>
 
-Validação e geração de chaves PIX para Python: CPF, CNPJ, e-mail, telefone e chave aleatória (EVP).
-Funciona offline: descobre o tipo da chave pelo formato, confere o dígito verificador das chaves CPF
-e CNPJ e devolve o tipo em `meta.key_type`. Não consulta o DICT do Banco Central, então não diz se a
-chave está cadastrada. A mesma API existe em TypeScript
-([`@capibr/pix`](https://github.com/capibr/br/tree/main/packages/js/pix)), em PHP
-([`capibr/pix`](https://github.com/capibr/br/tree/main/packages/php/pix)) e em Java
-([`capibr-pix`](https://github.com/capibr/br/tree/main/packages/java/pix)).
+<p align="center">
+  <strong>Validação e geração de chaves PIX para Python.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em TypeScript, PHP e Java.
+</p>
 
-**Documentação completa: [capibr.github.io/bibliotecas/pix](https://capibr.github.io/bibliotecas/pix)**
+<p align="center">
+  <a href="https://pypi.org/project/capibr-pix/"><img src="https://img.shields.io/pypi/v/capibr-pix?style=flat-square&color=1F9D55&label=pypi" alt="Versão no PyPI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://www.python.org"><img src="https://img.shields.io/pypi/pyversions/capibr-pix?style=flat-square&color=15402A" alt="Python"></a>
+  <a href="https://github.com/capibr/br/blob/main/packages/python/pix/LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/pix"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#validador-de-chave-pix">Testar no navegador</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/js/pix">TypeScript</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/php/pix">PHP</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/java/pix">Java</a>
+</p>
+
+<br>
+
+Cobre os cinco tipos de chave: CPF, CNPJ, e-mail, telefone e chave aleatória (EVP). Descobre o tipo
+da chave pelo formato, confere o dígito verificador das chaves CPF e CNPJ e devolve o tipo em
+`meta.key_type`. Não consulta o DICT do Banco Central, então não diz se a chave está cadastrada.
 
 ## Instalação
 
@@ -68,8 +87,9 @@ aceito por ela não traz `meta`. O tipo `PixKeyType` (um `Literal` com `'cpf'`, 
 | `generate(key_type="evp")` | `generate(type)` | Uma chave válida do tipo pedido, para dados de teste                                        |
 | `Pix(v)`                   | `new Pix(v)`     | Mesmo comportamento, com `allow_list()`, `deny_list()`, `validate_or_fail()` e `raw()`      |
 
-Motivos de rejeição (`ReasonCode`), na ordem em que são verificados (as listas vêm antes do
-formato):
+### Motivos de rejeição
+
+Os valores de `ReasonCode`, na ordem em que são verificados (as listas vêm antes do formato):
 
 | `reason`          | Quando                                                   |
 | ----------------- | -------------------------------------------------------- |
@@ -118,4 +138,5 @@ caracteres que o `trim()` do PHP tira. A chave não tem máscara, então `format
 
 ## Licença
 
-[MIT](https://github.com/capibr/br/blob/main/packages/python/pix/LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/python/pix/LICENSE) · Parte da
+[Capibr](https://github.com/capibr), ferramentas abertas para o que só existe no Brasil.

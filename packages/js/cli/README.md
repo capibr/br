@@ -1,13 +1,48 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/cli"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# @capibr/cli
+<h1 align="center">capibr</h1>
 
-Os pacotes Capibr na linha de comando: o `capibr` valida, formata, limpa e gera documentos
-brasileiros, lê boletos, Pix copia e cola e chaves de NF-e, lista feriados, soma e conta dias
-úteis, escreve números por extenso e diz a UF de um DDD ou o tipo de um telefone. Funciona
-offline e não depende de nada além dos próprios pacotes Capibr.
+<p align="center">
+  <strong>Documentos brasileiros na linha de comando.</strong><br>
+  Valida, formata e gera documentos, lê boletos e Pix copia e cola, conta dias úteis e escreve por extenso. Offline.
+</p>
 
-**Documentação: [capibr.github.io](https://capibr.github.io)**
+<p align="center">
+  <a href="https://www.npmjs.com/package/@capibr/cli"><img src="https://img.shields.io/npm/v/@capibr/cli?style=flat-square&color=1F9D55&label=npm" alt="Versão no npm"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://nodejs.org"><img src="https://img.shields.io/node/v/@capibr/cli?style=flat-square&color=15402A" alt="Node.js"></a>
+  <a href="https://github.com/capibr/br/blob/main/packages/js/cli/LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/cli"><b>Documentação</b></a> ·
+  <a href="#comandos">Comandos</a> ·
+  <a href="#exemplos">Exemplos</a> ·
+  <a href="#em-lote">Em lote</a>
+</p>
+
+<br>
+
+```console
+$ capibr validar cpf 529.982.247-25
+529.982.247-25: válido (UF ES-RJ)
+
+$ capibr v cnpj 11.222.333/0001-80
+11.222.333/0001-80: inválido (dígito verificador não confere)
+
+$ capibr formatar cep 78005000
+78005-000
+
+$ capibr extenso 1234,56 --reais
+mil duzentos e trinta e quatro reais e cinquenta e seis centavos
+
+$ capibr ddd 65
+DDD:     65
+UF:      MT
+cidades: Cuiabá, Várzea Grande
+```
 
 ## Instalação
 
@@ -19,7 +54,7 @@ capibr --help
 npx @capibr/cli validar cpf 529.982.247-25
 ```
 
-Node.js 22 ou mais recente.
+Node.js 22 ou mais recente. Não depende de nada além dos próprios pacotes Capibr.
 
 ## Comandos
 
@@ -53,33 +88,14 @@ aceitam também o nome do pacote em inglês: `phone`, `license-plate`, `payment-
 ## Exemplos
 
 ```sh
-$ capibr validar cpf 529.982.247-25
-529.982.247-25: válido (UF ES-RJ)
+capibr gerar cpf --qtd 3 --formatado
+capibr gerar pessoa --uf MT --pix email --semente 42 --referencia 2026-12-23
+capibr gerar empresa --uf SP --alfanumerico --json
 
-$ capibr v cnpj 11.222.333/0001-80
-11.222.333/0001-80: inválido (dígito verificador não confere)
-
-$ capibr formatar cep 78005000
-78005-000
-
-$ capibr validar conta-bancaria 1234-3 12345678-9 --banco 001
-1234-3 12345678-9: válido
-
-$ capibr gerar cpf --qtd 3 --formatado
-$ capibr gerar pessoa --uf MT --pix email --semente 42 --referencia 2026-12-23
-$ capibr gerar empresa --uf SP --alfanumerico --json
-
-$ capibr feriados 2026 --uf MT
-$ capibr dias-uteis somar 2026-12-23 5 --uf MT
-$ capibr dias-uteis contar 01/12/2026 31/12/2026
-
-$ capibr extenso 1234,56 --reais
-mil duzentos e trinta e quatro reais e cinquenta e seis centavos
-
-$ capibr ddd 65
-DDD:     65
-UF:      MT
-cidades: Cuiabá, Várzea Grande
+capibr feriados 2026 --uf MT
+capibr dias-uteis somar 2026-12-23 5 --uf MT
+capibr dias-uteis contar 01/12/2026 31/12/2026
+capibr validar conta-bancaria 1234-3 12345678-9 --banco 001
 ```
 
 ## Em lote
@@ -132,4 +148,5 @@ do processo quando nada é passado.
 
 ## Licença
 
-[MIT](https://github.com/capibr/br/blob/main/packages/js/cli/LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/js/cli/LICENSE) · Parte da
+[Capibr](https://github.com/capibr), ferramentas abertas para o que só existe no Brasil.

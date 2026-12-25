@@ -1,15 +1,34 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/cnh"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# capibr-cnh
+<h1 align="center">capibr-cnh</h1>
 
-Validação e geração do número de registro da CNH (Carteira Nacional de Habilitação) para Python.
-Funciona offline: confere o tamanho (11 dígitos), as sequências reservadas (`11111111111`) e os dois
-dígitos verificadores (módulo 11). A mesma API existe em TypeScript
-([`@capibr/cnh`](https://github.com/capibr/br/tree/main/packages/js/cnh)), em PHP
-([`capibr/cnh`](https://github.com/capibr/br/tree/main/packages/php/cnh)) e em Java
-([`capibr-cnh`](https://github.com/capibr/br/tree/main/packages/java/cnh)).
+<p align="center">
+  <strong>Validação e geração do número de registro da CNH para Python.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em TypeScript, PHP e Java.
+</p>
 
-**Documentação completa: [capibr.github.io/bibliotecas/cnh](https://capibr.github.io/bibliotecas/cnh)**
+<p align="center">
+  <a href="https://pypi.org/project/capibr-cnh/"><img src="https://img.shields.io/pypi/v/capibr-cnh?style=flat-square&color=1F9D55&label=pypi" alt="Versão no PyPI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://www.python.org"><img src="https://img.shields.io/pypi/pyversions/capibr-cnh?style=flat-square&color=15402A" alt="Python"></a>
+  <a href="https://github.com/capibr/br/blob/main/packages/python/cnh/LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/cnh"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#cnh">Testar no navegador</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/js/cnh">TypeScript</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/php/cnh">PHP</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/java/cnh">Java</a>
+</p>
+
+<br>
+
+Confere o tamanho (11 dígitos), as sequências reservadas (`11111111111`) e os dois dígitos
+verificadores (módulo 11).
 
 ## Instalação
 
@@ -66,8 +85,9 @@ de permissão vence tudo, inclusive o dígito verificador.
 | `generate()`  | `generate()`  | Um número de CNH válido e aleatório, para dados de teste                               |
 | `Cnh(v)`      | `new Cnh(v)`  | Mesmo comportamento, com `allow_list()`, `deny_list()`, `validate_or_fail()` e `raw()` |
 
-Motivos de rejeição (`ReasonCode`), na ordem em que são verificados (as listas vêm antes do
-cálculo):
+### Motivos de rejeição
+
+Os valores de `ReasonCode`, na ordem em que são verificados (as listas vêm antes do cálculo):
 
 | `reason`          | Quando                                                   |
 | ----------------- | -------------------------------------------------------- |
@@ -87,4 +107,5 @@ coincidir com a CNH de uma pessoa real. Para uma sequência repetível, passe um
 
 ## Licença
 
-[MIT](https://github.com/capibr/br/blob/main/packages/python/cnh/LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/python/cnh/LICENSE) · Parte da
+[Capibr](https://github.com/capibr), ferramentas abertas para o que só existe no Brasil.

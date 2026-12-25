@@ -1,18 +1,35 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/payment-card"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# @capibr/payment-card
+<h1 align="center">@capibr/payment-card</h1>
 
-Validação, formatação e geração de número de cartão de pagamento para TypeScript e JavaScript.
-Funciona offline: confere o tamanho (8 a 19 dígitos, como na ISO/IEC 7812) e o dígito verificador
-pelo algoritmo de Luhn, e tenta identificar a bandeira pelo BIN (Visa, Mastercard, American Express,
-Elo e Hipercard). Não diz se o cartão existe, está ativo ou tem limite. A mesma API existe em PHP
-([`capibr/payment-card`](https://github.com/capibr/br/tree/main/packages/php/payment-card)), em
-Python
-([`capibr-payment-card`](https://github.com/capibr/br/tree/main/packages/python/payment-card)) e em
-Java ([`capibr-payment-card`](https://github.com/capibr/br/tree/main/packages/java/payment-card)).
+<p align="center">
+  <strong>Validação, formatação e geração de número de cartão de pagamento para TypeScript e JavaScript.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em PHP, Python e Java.
+</p>
 
-**Documentação completa:
-[capibr.github.io/bibliotecas/payment-card](https://capibr.github.io/bibliotecas/payment-card)**
+<p align="center">
+  <a href="https://www.npmjs.com/package/@capibr/payment-card"><img src="https://img.shields.io/npm/v/@capibr/payment-card?style=flat-square&color=1F9D55&label=npm" alt="Versão no npm"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://nodejs.org"><img src="https://img.shields.io/node/v/@capibr/payment-card?style=flat-square&color=15402A" alt="Node.js"></a>
+  <a href="https://github.com/capibr/br/blob/main/packages/js/payment-card/LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/payment-card"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#payment-card">Testar no navegador</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/php/payment-card">PHP</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/python/payment-card">Python</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/java/payment-card">Java</a>
+</p>
+
+<br>
+
+Confere o tamanho (8 a 19 dígitos, como na ISO/IEC 7812) e o dígito verificador pelo algoritmo de
+Luhn, e tenta identificar a bandeira pelo BIN (Visa, Mastercard, American Express, Elo e Hipercard).
+Não diz se o cartão existe, está ativo ou tem limite.
 
 ## Instalação
 
@@ -104,7 +121,9 @@ número de 8 a 19 dígitos que passa no Luhn é válido seja qual for a bandeira
 `34` ou `37`), `4-6-4` para Diners Club (14 dígitos, `30`, `36` ou `38`) e grupos de quatro para
 os demais de 12 a 19 dígitos. Com menos de 12 ou mais de 19 dígitos, devolve só os dígitos.
 
-Motivos de rejeição, na ordem em que são verificados (as listas vêm antes do cálculo):
+### Motivos de rejeição
+
+Na ordem em que são verificados (as listas vêm antes do cálculo):
 
 | `reason`          | Quando                                                           |
 | ----------------- | ---------------------------------------------------------------- |
@@ -120,4 +139,5 @@ bandeira, mas não são cartões reais. Uma bandeira desconhecida lança `RangeE
 
 ## Licença
 
-[MIT](https://github.com/capibr/br/blob/main/packages/js/payment-card/LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/js/payment-card/LICENSE) · Parte da
+[Capibr](https://github.com/capibr), ferramentas abertas para o que só existe no Brasil.

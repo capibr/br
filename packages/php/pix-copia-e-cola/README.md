@@ -1,21 +1,38 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/pix-copia-e-cola"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# capibr/pix-copia-e-cola
+<h1 align="center">capibr/pix-copia-e-cola</h1>
 
-Leitura, validação e geração do **Pix copia e cola** para PHP: o texto do BR Code (o mesmo do QR
-Code do Pix) que a pessoa cola no aplicativo do banco. Funciona offline: confere a estrutura de
-campos (ID, tamanho e valor), os campos obrigatórios, o campo do Pix (`br.gov.bcb.pix` com chave ou
-URL), o tamanho e o conteúdo de cada campo conhecido, a chave Pix (pelo
-[`capibr/pix`](https://github.com/capibr/br/tree/main/packages/php/pix)) e o
-CRC16, e devolve os campos já separados. Também monta um BR Code estático a partir da chave, do
-nome, da cidade, do valor e do txid. A mesma API existe em TypeScript
-([`@capibr/pix-copia-e-cola`](https://github.com/capibr/br/tree/main/packages/js/pix-copia-e-cola)),
-em Python
-([`capibr-pix-copia-e-cola`](https://github.com/capibr/br/tree/main/packages/python/pix-copia-e-cola))
-e em Java
-([`capibr-pix-copia-e-cola`](https://github.com/capibr/br/tree/main/packages/java/pix-copia-e-cola)).
+<p align="center">
+  <strong>Leitura, validação e geração do Pix copia e cola (BR Code) para PHP.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em TypeScript, Python e Java.
+</p>
 
-**Documentação completa: [capibr.github.io/bibliotecas/pix-copia-e-cola](https://capibr.github.io/bibliotecas/pix-copia-e-cola)**
+<p align="center">
+  <a href="https://packagist.org/packages/capibr/pix-copia-e-cola"><img src="https://img.shields.io/packagist/v/capibr/pix-copia-e-cola?style=flat-square&color=1F9D55&label=packagist" alt="Versão no Packagist"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://www.php.net"><img src="https://img.shields.io/packagist/dependency-v/capibr/pix-copia-e-cola/php?style=flat-square&color=15402A&label=php" alt="PHP"></a>
+  <a href="https://github.com/capibr/br/blob/main/packages/php/pix-copia-e-cola/LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/pix-copia-e-cola"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#pix-copia-e-cola">Testar no navegador</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/js/pix-copia-e-cola">TypeScript</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/python/pix-copia-e-cola">Python</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/java/pix-copia-e-cola">Java</a>
+</p>
+
+<br>
+
+O Pix copia e cola é o texto do BR Code (o mesmo do QR Code do Pix) que a pessoa cola no aplicativo
+do banco. Confere a estrutura de campos (ID, tamanho e valor), os campos obrigatórios, o campo do
+Pix (`br.gov.bcb.pix` com chave ou URL), o tamanho e o conteúdo de cada campo conhecido, a chave Pix
+(pelo [`capibr/pix`](https://github.com/capibr/br/tree/main/packages/php/pix)) e o CRC16, e devolve
+os campos já separados. Também monta um BR Code estático a partir da chave, do nome, da cidade, do
+valor e do txid.
 
 ## Instalação
 
@@ -114,7 +131,9 @@ retorno de carro, NUL e tab vertical.
 | `merchantCategoryCode` | não         | O MCC, 4 dígitos; `0000` por padrão                                       |
 | `unique`               | não         | `true` escreve o campo `01` como `12`: o código paga uma vez só           |
 
-Motivos de rejeição, na ordem em que são verificados (as listas vêm antes):
+### Motivos de rejeição
+
+Na ordem em que são verificados (as listas vêm antes):
 
 | `reason`          | Quando                                                                                                                                                                                                                                                         |
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -185,4 +204,5 @@ de um código dinâmico nem consulta a chave no DICT.
 
 ## Licença
 
-[MIT](https://github.com/capibr/br/blob/main/packages/php/pix-copia-e-cola/LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/php/pix-copia-e-cola/LICENSE) · Parte da
+[Capibr](https://github.com/capibr), ferramentas abertas para o que só existe no Brasil.

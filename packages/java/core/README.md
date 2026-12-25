@@ -1,15 +1,33 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/core"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# capibr-core (Java)
+<h1 align="center">capibr-core (Java)</h1>
 
-Base compartilhada dos pacotes Capibr para Java. Você só precisa dela diretamente para escrever
-um validador novo; os pacotes de documento (como [`capibr-cpf`](../cpf)) já a trazem como
-dependência. A mesma base existe em TypeScript
-([`@capibr/core`](https://github.com/capibr/br/tree/main/packages/js/core)), em PHP
-([`capibr/core`](https://github.com/capibr/br/tree/main/packages/php/core)) e em Python
-([`capibr-core`](https://github.com/capibr/br/tree/main/packages/python/core)).
+<p align="center">
+  <strong>Base compartilhada dos pacotes Capibr para Java.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma base em TypeScript, PHP e Python.
+</p>
 
-**Documentação completa: [capibr.github.io/bibliotecas/core](https://capibr.github.io/bibliotecas/core)**
+<p align="center">
+  <a href="https://central.sonatype.com/artifact/io.github.capibr/capibr-core"><img src="https://img.shields.io/maven-central/v/io.github.capibr/capibr-core?style=flat-square&color=1F9D55&label=maven%20central" alt="Versão no Maven Central"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://openjdk.org"><img src="https://img.shields.io/badge/java-17%2B-15402A?style=flat-square" alt="Java 17 ou mais recente"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/core"><b>Documentação</b></a> ·
+  <a href="../../js/core">TypeScript</a> ·
+  <a href="../../php/core">PHP</a> ·
+  <a href="../../python/core">Python</a>
+</p>
+
+<br>
+
+Você só precisa dela diretamente para escrever um validador novo; os pacotes de documento (como
+[`capibr-cpf`](../cpf)) já a trazem como dependência.
 
 ## Instalação
 
@@ -151,4 +169,5 @@ não em código de produção concorrente.
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](LICENSE) · Parte da [Capibr](https://github.com/capibr), ferramentas abertas para o que só
+existe no Brasil.

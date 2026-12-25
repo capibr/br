@@ -1,15 +1,34 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/ie"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# capibr-ie
+<h1 align="center">capibr-ie</h1>
 
-Validação e geração de Inscrição Estadual (IE) dos 27 estados para Python. Funciona offline: cada
-estado tem a sua regra (quantidade de dígitos, dígitos iniciais fixos e cálculo dos dígitos
-verificadores), escolhida pela UF que você informa. A mesma API existe em TypeScript
-([`@capibr/ie`](https://github.com/capibr/br/tree/main/packages/js/ie)), em PHP
-([`capibr/ie`](https://github.com/capibr/br/tree/main/packages/php/ie)) e em Java
-([`capibr-ie`](https://github.com/capibr/br/tree/main/packages/java/ie)).
+<p align="center">
+  <strong>Validação e geração de Inscrição Estadual dos 27 estados para Python.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em TypeScript, PHP e Java.
+</p>
 
-**Documentação completa: [capibr.github.io/bibliotecas/ie](https://capibr.github.io/bibliotecas/ie)**
+<p align="center">
+  <a href="https://pypi.org/project/capibr-ie/"><img src="https://img.shields.io/pypi/v/capibr-ie?style=flat-square&color=1F9D55&label=pypi" alt="Versão no PyPI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://www.python.org"><img src="https://img.shields.io/pypi/pyversions/capibr-ie?style=flat-square&color=15402A" alt="Python"></a>
+  <a href="https://github.com/capibr/br/blob/main/packages/python/ie/LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/ie"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#validador-de-ie">Testar no navegador</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/js/ie">TypeScript</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/php/ie">PHP</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/java/ie">Java</a>
+</p>
+
+<br>
+
+Cada estado tem a sua regra (quantidade de dígitos, dígitos iniciais fixos e cálculo dos dígitos
+verificadores), escolhida pela UF que você informa.
 
 ## Instalação
 
@@ -92,8 +111,9 @@ de permissão vence tudo, inclusive o dígito verificador, e um valor aceito por
 | `StateEnum`             | `StateEnum`                 | As 27 UFs com o código do IBGE (`StateEnum.SP == 35`)                                  |
 | `InvalidStateRuleError` | `InvalidStateRuleException` | Lançada pelo construtor e por `generate()` quando o estado não é uma UF (`unknown_uf`) |
 
-Motivos de rejeição (`ReasonCode`), na ordem em que são verificados (as listas vêm antes do
-cálculo):
+### Motivos de rejeição
+
+Os valores de `ReasonCode`, na ordem em que são verificados (as listas vêm antes do cálculo):
 
 | `reason`          | Quando                                                                                     |
 | ----------------- | ------------------------------------------------------------------------------------------ |
@@ -145,4 +165,5 @@ semente: `capibr.core.use_source(random.Random(42).randint)`.
 
 ## Licença
 
-[MIT](https://github.com/capibr/br/blob/main/packages/python/ie/LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/python/ie/LICENSE) · Parte da
+[Capibr](https://github.com/capibr), ferramentas abertas para o que só existe no Brasil.

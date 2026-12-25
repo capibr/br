@@ -1,10 +1,36 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/ibge"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# capibr/ibge
+<h1 align="center">capibr/ibge</h1>
 
-Os estados e os municípios do Brasil para PHP, pela Divisão Territorial Brasileira (DTB) do IBGE: as 27 UFs com código IBGE, sigla, nome e grande região, e os 5.571 municípios com código IBGE de sete dígitos, nome, UF e regiões geográficas intermediária e imediata. Também confere o dígito verificador do código de município e busca municípios pelo nome, sem diferença de acento. Funciona offline, com a tabela embutida no pacote. A mesma API existe em TypeScript ([`@capibr/ibge`](https://github.com/capibr/br/tree/main/packages/js/ibge)), em Python ([`capibr-ibge`](https://github.com/capibr/br/tree/main/packages/python/ibge)) e em Java ([`capibr-ibge`](https://github.com/capibr/br/tree/main/packages/java/ibge)).
+<p align="center">
+  <strong>Estados e municípios do IBGE, com códigos, nomes, regiões e busca, para PHP.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em TypeScript, Python e Java.
+</p>
 
-**Documentação completa: [capibr.github.io/bibliotecas/ibge](https://capibr.github.io/bibliotecas/ibge)**
+<p align="center">
+  <a href="https://packagist.org/packages/capibr/ibge"><img src="https://img.shields.io/packagist/v/capibr/ibge?style=flat-square&color=1F9D55&label=packagist" alt="Versão no Packagist"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://www.php.net"><img src="https://img.shields.io/packagist/dependency-v/capibr/ibge/php?style=flat-square&color=15402A&label=php" alt="PHP"></a>
+  <a href="https://github.com/capibr/br/blob/main/packages/php/ibge/LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/ibge"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#ibge">Testar no navegador</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/js/ibge">TypeScript</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/python/ibge">Python</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/java/ibge">Java</a>
+</p>
+
+<br>
+
+Segue a Divisão Territorial Brasileira (DTB) do IBGE: as 27 UFs com código IBGE, sigla, nome e
+grande região, e os 5.571 municípios com código IBGE de sete dígitos, nome, UF e regiões geográficas
+intermediária e imediata. Também confere o dígito verificador do código de município e busca
+municípios pelo nome, sem diferença de acento. A tabela vem embutida no pacote.
 
 ## Instalação
 
@@ -107,4 +133,5 @@ nova, o CSV é trocado e o gerador roda de novo.
 
 ## Licença
 
-[MIT](https://github.com/capibr/br/blob/main/packages/php/ibge/LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/php/ibge/LICENSE) · Parte da
+[Capibr](https://github.com/capibr), ferramentas abertas para o que só existe no Brasil.

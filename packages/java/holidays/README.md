@@ -1,15 +1,33 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/holidays"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# capibr-holidays (Java)
+<h1 align="center">capibr-holidays (Java)</h1>
 
-Feriados nacionais e estaduais do Brasil e pontos facultativos federais para Java, de 1950 a 9999,
-com a base legal de cada um. Funciona offline, sem dependências. A mesma API existe em TypeScript
-([`@capibr/holidays`](https://github.com/capibr/br/tree/main/packages/js/holidays)), em PHP
-([`capibr/holidays`](https://github.com/capibr/br/tree/main/packages/php/holidays)) e em Python
-([`capibr-holidays`](https://github.com/capibr/br/tree/main/packages/python/holidays)).
+<p align="center">
+  <strong>Feriados nacionais e estaduais e pontos facultativos federais para Java.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em TypeScript, PHP e Python.
+</p>
 
-**Documentação completa:
-[capibr.github.io/bibliotecas/holidays](https://capibr.github.io/bibliotecas/holidays)**
+<p align="center">
+  <a href="https://central.sonatype.com/artifact/io.github.capibr/capibr-holidays"><img src="https://img.shields.io/maven-central/v/io.github.capibr/capibr-holidays?style=flat-square&color=1F9D55&label=maven%20central" alt="Versão no Maven Central"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://openjdk.org"><img src="https://img.shields.io/badge/java-17%2B-15402A?style=flat-square" alt="Java 17 ou mais recente"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/holidays"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#holidays">Testar no navegador</a> ·
+  <a href="../../js/holidays">TypeScript</a> ·
+  <a href="../../php/holidays">PHP</a> ·
+  <a href="../../python/holidays">Python</a>
+</p>
+
+<br>
+
+Cobre qualquer ano de 1950 a 9999, com a base legal de cada feriado.
 
 ## Instalação
 
@@ -212,4 +230,5 @@ Lidas em 23/12/2026. Cada linha das tabelas acima leva à página da sua regra.
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](LICENSE) · Parte da [Capibr](https://github.com/capibr), ferramentas abertas para o que só
+existe no Brasil.

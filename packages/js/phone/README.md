@@ -1,17 +1,35 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/phone"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# @capibr/phone
+<h1 align="center">@capibr/phone</h1>
 
-Validação, formatação e geração de números de telefone do Brasil para TypeScript e JavaScript, pelas
-regras de numeração da Anatel: fixo, celular, satélite, os números não geográficos (0300, 0303,
-0500, 0800 e 0900) e os códigos de serviços de utilidade pública e de emergência (190, 192, 193 e
-outros). Funciona offline. A mesma API existe em PHP
-([`capibr/phone`](https://github.com/capibr/br/tree/main/packages/php/phone)), em Python
-([`capibr-phone`](https://github.com/capibr/br/tree/main/packages/python/phone)) e em Java
-([`capibr-phone`](https://github.com/capibr/br/tree/main/packages/java/phone)).
+<p align="center">
+  <strong>Validação, formatação e geração de telefones, pelas regras da Anatel, para TypeScript e JavaScript.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em PHP, Python e Java.
+</p>
 
-**Documentação completa:
-[capibr.github.io/bibliotecas/phone](https://capibr.github.io/bibliotecas/phone)**
+<p align="center">
+  <a href="https://www.npmjs.com/package/@capibr/phone"><img src="https://img.shields.io/npm/v/@capibr/phone?style=flat-square&color=1F9D55&label=npm" alt="Versão no npm"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://nodejs.org"><img src="https://img.shields.io/node/v/@capibr/phone?style=flat-square&color=15402A" alt="Node.js"></a>
+  <a href="https://github.com/capibr/br/blob/main/packages/js/phone/LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/phone"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#phone">Testar no navegador</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/php/phone">PHP</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/python/phone">Python</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/java/phone">Java</a>
+</p>
+
+<br>
+
+Cobre fixo, celular, satélite, os números não geográficos (0300, 0303, 0500, 0800 e 0900) e os
+códigos de serviços de utilidade pública e de emergência (190, 192, 193 e outros), pelo plano de
+numeração da Anatel.
 
 ## Instalação
 
@@ -110,7 +128,9 @@ número `invalid_format`.
 Os intervalos de fixo (2 a 6) e de celular (7 a 9) são os que o regulamento destina; hoje os
 celulares começam com 9 e os fixos com 2 a 5, e é isso que `generate()` produz.
 
-Motivos de rejeição, na ordem em que são verificados (as listas vêm antes):
+### Motivos de rejeição
+
+Na ordem em que são verificados (as listas vêm antes):
 
 | `reason`         | Quando                                                                                                                             |
 | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
@@ -135,4 +155,5 @@ Motivos de rejeição, na ordem em que são verificados (as listas vêm antes):
 
 ## Licença
 
-[MIT](https://github.com/capibr/br/blob/main/packages/js/phone/LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/js/phone/LICENSE) · Parte da
+[Capibr](https://github.com/capibr), ferramentas abertas para o que só existe no Brasil.

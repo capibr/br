@@ -1,16 +1,35 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/fake-data"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# capibr-fake-data
+<h1 align="center">capibr-fake-data</h1>
 
-Gerador de dados de teste coerentes do Brasil para Python: pessoa, empresa, veículo e cartão, com
-documentos válidos, UF consistente e geração determinística por semente. A mesma semente dá os
-mesmos dados em Python, TypeScript, PHP e Java. A mesma API existe em TypeScript
-([`@capibr/fake-data`](https://github.com/capibr/br/tree/main/packages/js/fake-data)), em PHP
-([`capibr/fake-data`](https://github.com/capibr/br/tree/main/packages/php/fake-data)) e em Java
-([`capibr-fake-data`](https://github.com/capibr/br/tree/main/packages/java/fake-data)).
+<p align="center">
+  <strong>Dados de teste coerentes do Brasil para Python.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em TypeScript, PHP e Java.
+</p>
 
-**Documentação completa:
-[capibr.github.io/bibliotecas/fake-data](https://capibr.github.io/bibliotecas/fake-data)**
+<p align="center">
+  <a href="https://pypi.org/project/capibr-fake-data/"><img src="https://img.shields.io/pypi/v/capibr-fake-data?style=flat-square&color=1F9D55&label=pypi" alt="Versão no PyPI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://www.python.org"><img src="https://img.shields.io/pypi/pyversions/capibr-fake-data?style=flat-square&color=15402A" alt="Python"></a>
+  <a href="https://github.com/capibr/br/blob/main/packages/python/fake-data/LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/fake-data"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#fake-data">Testar no navegador</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/js/fake-data">TypeScript</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/php/fake-data">PHP</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/java/fake-data">Java</a>
+</p>
+
+<br>
+
+Gera pessoa, empresa, veículo e cartão com documentos que passam na validação dos próprios pacotes
+Capibr e que combinam entre si (o título de eleitor, o CEP, o DDD e a Inscrição Estadual são da
+mesma UF). A mesma semente dá os mesmos dados em Python, TypeScript, PHP e Java.
 
 > Os dados são fictícios e servem só para testes, exemplos e desenvolvimento. Um número gerado
 > pode coincidir com o de uma pessoa ou empresa real: não use os dados para se passar por
@@ -95,4 +114,5 @@ formado. Não há nome do titular nem código de segurança.
 
 ## Licença
 
-[MIT](https://github.com/capibr/br/blob/main/packages/python/fake-data/LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/python/fake-data/LICENSE) · Parte da
+[Capibr](https://github.com/capibr), ferramentas abertas para o que só existe no Brasil.

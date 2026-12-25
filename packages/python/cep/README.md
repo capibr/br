@@ -1,16 +1,35 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/cep"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# capibr-cep
+<h1 align="center">capibr-cep</h1>
 
-Validação, formatação e geração de CEP (Código de Endereçamento Postal) para Python. Funciona
-offline e confere só o formato: um CEP é válido quando sobram exatamente 8 dígitos depois de tirar o
-resto. O CEP não tem dígito verificador, e a faixa (estado, cidade, logradouro) fica com a sua
-aplicação, porque os Correios podem criar faixas novas a qualquer momento. A mesma API existe em
-TypeScript ([`@capibr/cep`](https://github.com/capibr/br/tree/main/packages/js/cep)), em PHP
-([`capibr/cep`](https://github.com/capibr/br/tree/main/packages/php/cep)) e em Java
-([`capibr-cep`](https://github.com/capibr/br/tree/main/packages/java/cep)).
+<p align="center">
+  <strong>Validação, formatação e geração de CEP para Python.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em TypeScript, PHP e Java.
+</p>
 
-**Documentação completa: [capibr.github.io/bibliotecas/cep](https://capibr.github.io/bibliotecas/cep)**
+<p align="center">
+  <a href="https://pypi.org/project/capibr-cep/"><img src="https://img.shields.io/pypi/v/capibr-cep?style=flat-square&color=1F9D55&label=pypi" alt="Versão no PyPI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://www.python.org"><img src="https://img.shields.io/pypi/pyversions/capibr-cep?style=flat-square&color=15402A" alt="Python"></a>
+  <a href="https://github.com/capibr/br/blob/main/packages/python/cep/LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/cep"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#cep">Testar no navegador</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/js/cep">TypeScript</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/php/cep">PHP</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/java/cep">Java</a>
+</p>
+
+<br>
+
+Confere só o formato: um CEP é válido quando sobram exatamente 8 dígitos depois de tirar o resto. O
+CEP não tem dígito verificador, e a faixa (estado, cidade, logradouro) fica com a sua aplicação,
+porque os Correios podem criar faixas novas a qualquer momento.
 
 ## Instalação
 
@@ -68,8 +87,9 @@ permissão vence tudo, inclusive o tamanho.
 | `generate(formatted=False)` | `generate(f)` | Um CEP aleatório de 8 dígitos, para dados de teste                                     |
 | `Cep(v)`                    | `new Cep(v)`  | Mesmo comportamento, com `allow_list()`, `deny_list()`, `validate_or_fail()` e `raw()` |
 
-Motivos de rejeição (`ReasonCode`), na ordem em que são verificados (as listas vêm antes do
-tamanho):
+### Motivos de rejeição
+
+Os valores de `ReasonCode`, na ordem em que são verificados (as listas vêm antes do tamanho):
 
 | `reason`         | Quando                                       |
 | ---------------- | -------------------------------------------- |
@@ -87,4 +107,5 @@ podem não existir nos Correios. Para uma sequência repetível, passe uma fonte
 
 ## Licença
 
-[MIT](https://github.com/capibr/br/blob/main/packages/python/cep/LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/python/cep/LICENSE) · Parte da
+[Capibr](https://github.com/capibr), ferramentas abertas para o que só existe no Brasil.

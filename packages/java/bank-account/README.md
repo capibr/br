@@ -1,18 +1,35 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/bank-account"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# capibr-bank-account (Java)
+<h1 align="center">capibr-bank-account (Java)</h1>
 
-Validação, formatação e geração de agência e conta corrente com dígito verificador para Java, dos
-bancos que publicam a própria regra: Banco do Brasil (001), Santander (033), Bradesco (237) e Itaú
-(341). Um banco cuja regra o pacote não implementa é `unsupported_bank`, nunca válido. A mesma API
-existe em TypeScript
-([`@capibr/bank-account`](https://github.com/capibr/br/tree/main/packages/js/bank-account)), em
-PHP ([`capibr/bank-account`](https://github.com/capibr/br/tree/main/packages/php/bank-account))
-e em Python
-([`capibr-bank-account`](https://github.com/capibr/br/tree/main/packages/python/bank-account)).
+<p align="center">
+  <strong>Agência e conta com dígito verificador do Banco do Brasil, Santander, Bradesco e Itaú para Java.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em TypeScript, PHP e Python.
+</p>
 
-**Documentação completa:
-[capibr.github.io/bibliotecas/bank-account](https://capibr.github.io/bibliotecas/bank-account)**
+<p align="center">
+  <a href="https://central.sonatype.com/artifact/io.github.capibr/capibr-bank-account"><img src="https://img.shields.io/maven-central/v/io.github.capibr/capibr-bank-account?style=flat-square&color=1F9D55&label=maven%20central" alt="Versão no Maven Central"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://openjdk.org"><img src="https://img.shields.io/badge/java-17%2B-15402A?style=flat-square" alt="Java 17 ou mais recente"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/bank-account"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#bank-account">Testar no navegador</a> ·
+  <a href="../../js/bank-account">TypeScript</a> ·
+  <a href="../../php/bank-account">PHP</a> ·
+  <a href="../../python/bank-account">Python</a>
+</p>
+
+<br>
+
+Valida, formata e gera agência e conta corrente pelas regras que os próprios bancos publicam: Banco
+do Brasil (001), Santander (033), Bradesco (237) e Itaú (341). Um banco cuja regra o pacote não
+implementa é `unsupported_bank`, nunca válido.
 
 ## Instalação
 
@@ -119,4 +136,5 @@ própria Caixa.
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](LICENSE) · Parte da [Capibr](https://github.com/capibr), ferramentas abertas para o que só
+existe no Brasil.

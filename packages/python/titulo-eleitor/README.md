@@ -1,17 +1,35 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/titulo-eleitor"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# capibr-titulo-eleitor
+<h1 align="center">capibr-titulo-eleitor</h1>
 
-Validação e geração de título de eleitor (número de inscrição eleitoral) para Python. Funciona
-offline: confere o tamanho, as sequências reservadas (`1111 1111 1111`), o código da UF (de 01 a 28)
-e os dois dígitos verificadores (módulo 11), o primeiro sobre o número sequencial e o segundo sobre
-o código da UF seguido do primeiro dígito. A mesma API existe em TypeScript
-([`@capibr/titulo-eleitor`](https://github.com/capibr/br/tree/main/packages/js/titulo-eleitor)), em
-PHP ([`capibr/titulo-eleitor`](https://github.com/capibr/br/tree/main/packages/php/titulo-eleitor))
-e em Java
-([`capibr-titulo-eleitor`](https://github.com/capibr/br/tree/main/packages/java/titulo-eleitor)).
+<p align="center">
+  <strong>Validação e geração de título de eleitor para Python.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em TypeScript, PHP e Java.
+</p>
 
-**Documentação completa: [capibr.github.io/bibliotecas/titulo-eleitor](https://capibr.github.io/bibliotecas/titulo-eleitor)**
+<p align="center">
+  <a href="https://pypi.org/project/capibr-titulo-eleitor/"><img src="https://img.shields.io/pypi/v/capibr-titulo-eleitor?style=flat-square&color=1F9D55&label=pypi" alt="Versão no PyPI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://www.python.org"><img src="https://img.shields.io/pypi/pyversions/capibr-titulo-eleitor?style=flat-square&color=15402A" alt="Python"></a>
+  <a href="https://github.com/capibr/br/blob/main/packages/python/titulo-eleitor/LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/titulo-eleitor"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#titulo-eleitor">Testar no navegador</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/js/titulo-eleitor">TypeScript</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/php/titulo-eleitor">PHP</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/java/titulo-eleitor">Java</a>
+</p>
+
+<br>
+
+Confere o tamanho, as sequências reservadas (`1111 1111 1111`), o código da UF (de 01 a 28) e os
+dois dígitos verificadores (módulo 11), o primeiro sobre o número sequencial e o segundo sobre o
+código da UF seguido do primeiro dígito.
 
 ## Instalação
 
@@ -68,8 +86,9 @@ permissão vence tudo, inclusive o dígito verificador.
 | `generate()`       | `generate(f)`          | Um título de eleitor válido e aleatório, para dados de teste (sem `formatted`: não há máscara) |
 | `TituloEleitor(v)` | `new TituloEleitor(v)` | Mesmo comportamento, com `allow_list()`, `deny_list()`, `validate_or_fail()` e `raw()`         |
 
-Motivos de rejeição (`ReasonCode`), na ordem em que são verificados (as listas vêm antes do
-cálculo):
+### Motivos de rejeição
+
+Os valores de `ReasonCode`, na ordem em que são verificados (as listas vêm antes do cálculo):
 
 | `reason`          | Quando                                              |
 | ----------------- | --------------------------------------------------- |
@@ -92,4 +111,5 @@ semente: `capibr.core.use_source(random.Random(42).randint)`.
 
 ## Licença
 
-[MIT](https://github.com/capibr/br/blob/main/packages/python/titulo-eleitor/LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/python/titulo-eleitor/LICENSE) · Parte da
+[Capibr](https://github.com/capibr), ferramentas abertas para o que só existe no Brasil.

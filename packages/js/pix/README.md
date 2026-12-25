@@ -1,16 +1,35 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/pix"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# @capibr/pix
+<h1 align="center">@capibr/pix</h1>
 
-Validação e geração de chaves PIX para TypeScript e JavaScript: CPF, CNPJ, e-mail, telefone e chave
-aleatória (EVP). Funciona offline: descobre o tipo da chave pelo formato, confere o dígito
-verificador das chaves CPF e CNPJ e devolve o tipo em `meta.keyType`. Não consulta o DICT do Banco
-Central, então não diz se a chave está cadastrada. A mesma API existe em PHP
-([`capibr/pix`](https://github.com/capibr/br/tree/main/packages/php/pix)), em Python
-([`capibr-pix`](https://github.com/capibr/br/tree/main/packages/python/pix)) e em Java
-([`capibr-pix`](https://github.com/capibr/br/tree/main/packages/java/pix)).
+<p align="center">
+  <strong>Validação e geração de chaves PIX para TypeScript e JavaScript.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em PHP, Python e Java.
+</p>
 
-**Documentação completa: [capibr.github.io/bibliotecas/pix](https://capibr.github.io/bibliotecas/pix)**
+<p align="center">
+  <a href="https://www.npmjs.com/package/@capibr/pix"><img src="https://img.shields.io/npm/v/@capibr/pix?style=flat-square&color=1F9D55&label=npm" alt="Versão no npm"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://nodejs.org"><img src="https://img.shields.io/node/v/@capibr/pix?style=flat-square&color=15402A" alt="Node.js"></a>
+  <a href="https://github.com/capibr/br/blob/main/packages/js/pix/LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/pix"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#validador-de-chave-pix">Testar no navegador</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/php/pix">PHP</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/python/pix">Python</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/java/pix">Java</a>
+</p>
+
+<br>
+
+Cobre os cinco tipos de chave: CPF, CNPJ, e-mail, telefone e chave aleatória (EVP). Descobre o tipo
+da chave pelo formato, confere o dígito verificador das chaves CPF e CNPJ e devolve o tipo em
+`meta.keyType`. Não consulta o DICT do Banco Central, então não diz se a chave está cadastrada.
 
 ## Instalação
 
@@ -90,7 +109,9 @@ espaço, a tabulação, a quebra de linha (`\n` e `\r`), o NUL e a tabulação v
 caracteres que o `trim()` do PHP tira. A chave não tem máscara, então `format()` devolve o mesmo
 que `strip()`.
 
-Motivos de rejeição, na ordem em que são verificados (as listas vêm antes do formato):
+### Motivos de rejeição
+
+Na ordem em que são verificados (as listas vêm antes do formato):
 
 | `reason`          | Quando                                                   |
 | ----------------- | -------------------------------------------------------- |
@@ -121,4 +142,5 @@ minúsculas. Um tipo desconhecido lança `RangeError`.
 
 ## Licença
 
-[MIT](https://github.com/capibr/br/blob/main/packages/js/pix/LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/js/pix/LICENSE) · Parte da
+[Capibr](https://github.com/capibr), ferramentas abertas para o que só existe no Brasil.

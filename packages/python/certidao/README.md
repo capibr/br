@@ -1,17 +1,36 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/certidao"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# capibr-certidao
+<h1 align="center">capibr-certidao</h1>
 
-Validação e geração da matrícula das certidões do registro civil (nascimento, casamento e óbito)
-para Python. A matrícula é o número nacional de 32 dígitos que o CNJ adotou no Provimento 63/2017
-(hoje consolidado no Provimento 149/2023). Funciona offline: confere o tamanho e os dois dígitos
-verificadores, e informa o tipo de certidão pelo dígito do tipo de livro. Não consulta a CRC
-Nacional, então não diz se o registro existe. A mesma API existe em TypeScript
-([`@capibr/certidao`](https://github.com/capibr/br/tree/main/packages/js/certidao)), em PHP
-([`capibr/certidao`](https://github.com/capibr/br/tree/main/packages/php/certidao)) e em Java
-([`capibr-certidao`](https://github.com/capibr/br/tree/main/packages/java/certidao)).
+<p align="center">
+  <strong>Validação e geração da matrícula das certidões de nascimento, casamento e óbito para Python.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em TypeScript, PHP e Java.
+</p>
 
-**Documentação completa: [capibr.github.io/bibliotecas/certidao](https://capibr.github.io/bibliotecas/certidao)**
+<p align="center">
+  <a href="https://pypi.org/project/capibr-certidao/"><img src="https://img.shields.io/pypi/v/capibr-certidao?style=flat-square&color=1F9D55&label=pypi" alt="Versão no PyPI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://www.python.org"><img src="https://img.shields.io/pypi/pyversions/capibr-certidao?style=flat-square&color=15402A" alt="Python"></a>
+  <a href="https://github.com/capibr/br/blob/main/packages/python/certidao/LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/certidao"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#certidao">Testar no navegador</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/js/certidao">TypeScript</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/php/certidao">PHP</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/java/certidao">Java</a>
+</p>
+
+<br>
+
+A matrícula é o número nacional de 32 dígitos que o CNJ adotou no Provimento 63/2017 (hoje
+consolidado no Provimento 149/2023). Confere o tamanho e os dois dígitos verificadores, e informa o
+tipo de certidão pelo dígito do tipo de livro. Não consulta a CRC Nacional, então não diz se o
+registro existe.
 
 ## Instalação
 
@@ -65,8 +84,9 @@ um valor aceito por ela não traz `meta`.
 | `generate()`  | `generate()`      | Uma matrícula válida e aleatória, para dados de teste                                  |
 | `Certidao(v)` | `new Certidao(v)` | Mesmo comportamento, com `allow_list()`, `deny_list()`, `validate_or_fail()` e `raw()` |
 
-Motivos de rejeição (`ReasonCode`), na ordem em que são verificados (as listas vêm antes do
-cálculo):
+### Motivos de rejeição
+
+Os valores de `ReasonCode`, na ordem em que são verificados (as listas vêm antes do cálculo):
 
 | `reason`          | Quando                                        |
 | ----------------- | --------------------------------------------- |
@@ -119,4 +139,5 @@ só os dígitos, igual a `strip()`.
 
 ## Licença
 
-[MIT](https://github.com/capibr/br/blob/main/packages/python/certidao/LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/python/certidao/LICENSE) · Parte da
+[Capibr](https://github.com/capibr), ferramentas abertas para o que só existe no Brasil.

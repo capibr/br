@@ -1,16 +1,35 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/pis"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# @capibr/pis
+<h1 align="center">@capibr/pis</h1>
 
-Validação, formatação e geração de PIS/PASEP (Programa de Integração Social) para TypeScript e
-JavaScript. O mesmo número serve de NIT e NIS, então o pacote valida todos eles. Funciona offline:
-confere o tamanho, as sequências reservadas (`111.11111.11-1`) e o dígito verificador (módulo 11 com
-pesos 3, 2, 9, 8, 7, 6, 5, 4, 3 e 2). A mesma API existe em PHP
-([`capibr/pis`](https://github.com/capibr/br/tree/main/packages/php/pis)), em Python
-([`capibr-pis`](https://github.com/capibr/br/tree/main/packages/python/pis)) e em Java
-([`capibr-pis`](https://github.com/capibr/br/tree/main/packages/java/pis)).
+<p align="center">
+  <strong>Validação, formatação e geração de PIS/PASEP para TypeScript e JavaScript.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em PHP, Python e Java.
+</p>
 
-**Documentação completa: [capibr.github.io/bibliotecas/pis](https://capibr.github.io/bibliotecas/pis)**
+<p align="center">
+  <a href="https://www.npmjs.com/package/@capibr/pis"><img src="https://img.shields.io/npm/v/@capibr/pis?style=flat-square&color=1F9D55&label=npm" alt="Versão no npm"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://nodejs.org"><img src="https://img.shields.io/node/v/@capibr/pis?style=flat-square&color=15402A" alt="Node.js"></a>
+  <a href="https://github.com/capibr/br/blob/main/packages/js/pis/LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/pis"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#pis">Testar no navegador</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/php/pis">PHP</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/python/pis">Python</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/java/pis">Java</a>
+</p>
+
+<br>
+
+O mesmo número serve de NIT e NIS, então o pacote valida todos eles. Confere o tamanho, as
+sequências reservadas (`111.11111.11-1`) e o dígito verificador (módulo 11 com pesos 3, 2, 9, 8, 7,
+6, 5, 4, 3 e 2).
 
 ## Instalação
 
@@ -69,7 +88,9 @@ de permissão vence tudo, inclusive o dígito verificador.
 | `generate(formatted = false)` | `string`           | Um PIS válido e aleatório, para dados de teste                                           |
 | `new Pis(value)`              | `Pis`              | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()`       |
 
-Motivos de rejeição, na ordem em que são verificados (as listas vêm antes do cálculo):
+### Motivos de rejeição
+
+Na ordem em que são verificados (as listas vêm antes do cálculo):
 
 | `reason`          | Quando                                                         |
 | ----------------- | -------------------------------------------------------------- |
@@ -86,4 +107,5 @@ O dígito verificador é 11 menos o resto da soma ponderada por 11; quando dá 1
 
 ## Licença
 
-[MIT](https://github.com/capibr/br/blob/main/packages/js/pis/LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/js/pis/LICENSE) · Parte da
+[Capibr](https://github.com/capibr), ferramentas abertas para o que só existe no Brasil.
