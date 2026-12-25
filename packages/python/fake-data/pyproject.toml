@@ -81,7 +81,7 @@ dev = [
 packages = ["src/capibr"]
 
 [tool.hatch.build.targets.sdist]
-include = ["src/capibr", "tests", "README.md", "LICENSE"]
+include = ["src/capibr", "README.md", "LICENSE"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
