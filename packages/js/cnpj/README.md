@@ -1,17 +1,35 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/cnpj"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# @capibr/cnpj
+<h1 align="center">@capibr/cnpj</h1>
 
-Validação, formatação e geração de CNPJ (Cadastro Nacional da Pessoa Jurídica) para TypeScript e
-JavaScript, no formato numérico e no **CNPJ alfanumérico** que a Receita Federal emite a partir de
-julho de 2026. Funciona offline: confere o tamanho, os caracteres, as sequências reservadas
-(`00.000.000/0000-00`) e os dois dígitos verificadores (módulo 11), e informa se é matriz e se é
-alfanumérico. A mesma API existe em PHP
-([`capibr/cnpj`](https://github.com/capibr/br/tree/main/packages/php/cnpj)), em Python
-([`capibr-cnpj`](https://github.com/capibr/br/tree/main/packages/python/cnpj)) e em Java
-([`capibr-cnpj`](https://github.com/capibr/br/tree/main/packages/java/cnpj)).
+<p align="center">
+  <strong>Validação, formatação e geração de CNPJ, numérico e alfanumérico, para TypeScript e JavaScript.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em PHP, Python e Java.
+</p>
 
-**Documentação completa: [capibr.github.io/bibliotecas/cnpj](https://capibr.github.io/bibliotecas/cnpj)**
+<p align="center">
+  <a href="https://www.npmjs.com/package/@capibr/cnpj"><img src="https://img.shields.io/npm/v/@capibr/cnpj?style=flat-square&color=1F9D55&label=npm" alt="Versão no npm"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://nodejs.org"><img src="https://img.shields.io/node/v/@capibr/cnpj?style=flat-square&color=15402A" alt="Node.js"></a>
+  <a href="https://github.com/capibr/br/blob/main/packages/js/cnpj/LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/cnpj"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#validador-de-cnpj">Testar no navegador</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/php/cnpj">PHP</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/python/cnpj">Python</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/java/cnpj">Java</a>
+</p>
+
+<br>
+
+Aceita o formato numérico e o **CNPJ alfanumérico**, que a Receita Federal emite a partir de julho
+de 2026. Confere o tamanho, os caracteres, as sequências reservadas (`00.000.000/0000-00`) e os dois
+dígitos verificadores (módulo 11), e informa se é matriz e se é alfanumérico.
 
 ## Instalação
 
@@ -76,7 +94,9 @@ verificador, e um valor aceito por ela não traz `meta`.
 | `generate(formatted = false, alphanumeric = false)` | `string`           | Um CNPJ válido e aleatório, para dados de teste                                              |
 | `new Cnpj(value)`                                   | `Cnpj`             | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()`           |
 
-Motivos de rejeição, na ordem em que são verificados (as listas vêm antes do cálculo):
+### Motivos de rejeição
+
+Na ordem em que são verificados (as listas vêm antes do cálculo):
 
 | `reason`          | Quando                                                                              |
 | ----------------- | ----------------------------------------------------------------------------------- |
@@ -115,4 +135,5 @@ em maiúsculas).
 
 ## Licença
 
-[MIT](https://github.com/capibr/br/blob/main/packages/js/cnpj/LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/js/cnpj/LICENSE) · Parte da
+[Capibr](https://github.com/capibr), ferramentas abertas para o que só existe no Brasil.

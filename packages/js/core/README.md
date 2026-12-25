@@ -1,16 +1,34 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/core"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# @capibr/core
+<h1 align="center">@capibr/core</h1>
 
-Base compartilhada dos pacotes Capibr para TypeScript e JavaScript. Você só precisa dela diretamente
-para escrever um validador novo; os pacotes de documento (como
-[`@capibr/cpf`](https://github.com/capibr/br/tree/main/packages/js/cpf)) já a
-instalam como dependência. A mesma base existe em PHP
-([`capibr/core`](https://github.com/capibr/br/tree/main/packages/php/core)), em Python
-([`capibr-core`](https://github.com/capibr/br/tree/main/packages/python/core)) e em Java
-([`capibr-core`](https://github.com/capibr/br/tree/main/packages/java/core)).
+<p align="center">
+  <strong>Base compartilhada dos pacotes Capibr para TypeScript e JavaScript.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma base em PHP, Python e Java.
+</p>
 
-**Documentação completa: [capibr.github.io/bibliotecas/core](https://capibr.github.io/bibliotecas/core)**
+<p align="center">
+  <a href="https://www.npmjs.com/package/@capibr/core"><img src="https://img.shields.io/npm/v/@capibr/core?style=flat-square&color=1F9D55&label=npm" alt="Versão no npm"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://nodejs.org"><img src="https://img.shields.io/node/v/@capibr/core?style=flat-square&color=15402A" alt="Node.js"></a>
+  <a href="https://github.com/capibr/br/blob/main/packages/js/core/LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/core"><b>Documentação</b></a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/php/core">PHP</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/python/core">Python</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/java/core">Java</a>
+</p>
+
+<br>
+
+Você só precisa dela diretamente para escrever um validador novo; os pacotes de documento (como
+[`@capibr/cpf`](https://github.com/capibr/br/tree/main/packages/js/cpf)) já a instalam como
+dependência.
 
 ## Instalação
 
@@ -73,4 +91,5 @@ estado. Assim `' sp '` vale `'SP'`, mas `'S P'`, uma sigla com espaço sem quebr
 
 ## Licença
 
-[MIT](https://github.com/capibr/br/blob/main/packages/js/core/LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/js/core/LICENSE) · Parte da
+[Capibr](https://github.com/capibr), ferramentas abertas para o que só existe no Brasil.

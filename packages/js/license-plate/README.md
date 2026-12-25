@@ -1,19 +1,35 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/license-plate"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# @capibr/license-plate
+<h1 align="center">@capibr/license-plate</h1>
 
-Validação, formatação e geração de placas de veículos, no padrão Mercosul e no padrão antigo, para
-TypeScript e JavaScript. Funciona offline: confere o tamanho (7 caracteres) e o padrão, Mercosul
-(três letras, um número, uma letra e dois números, como `BRA1A23`) ou antigo (três letras e quatro
-números, como `ABC-1234`), e informa qual dos dois a placa usa. A mesma API existe em PHP
-([`capibr/license-plate`](https://github.com/capibr/br/tree/main/packages/php/license-plate)), em
-Python
-([`capibr-license-plate`](https://github.com/capibr/br/tree/main/packages/python/license-plate)) e
-em Java
-([`capibr-license-plate`](https://github.com/capibr/br/tree/main/packages/java/license-plate)).
+<p align="center">
+  <strong>Validação, formatação e geração de placas de veículos, no padrão Mercosul e no padrão antigo, para TypeScript e JavaScript.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em PHP, Python e Java.
+</p>
 
-**Documentação completa:
-[capibr.github.io/bibliotecas/license-plate](https://capibr.github.io/bibliotecas/license-plate)**
+<p align="center">
+  <a href="https://www.npmjs.com/package/@capibr/license-plate"><img src="https://img.shields.io/npm/v/@capibr/license-plate?style=flat-square&color=1F9D55&label=npm" alt="Versão no npm"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://nodejs.org"><img src="https://img.shields.io/node/v/@capibr/license-plate?style=flat-square&color=15402A" alt="Node.js"></a>
+  <a href="https://github.com/capibr/br/blob/main/packages/js/license-plate/LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/license-plate"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#license-plate">Testar no navegador</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/php/license-plate">PHP</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/python/license-plate">Python</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/java/license-plate">Java</a>
+</p>
+
+<br>
+
+Confere o tamanho (7 caracteres) e o padrão, Mercosul (três letras, um número, uma letra e dois
+números, como `BRA1A23`) ou antigo (três letras e quatro números, como `ABC-1234`), e informa qual
+dos dois a placa usa.
 
 ## Instalação
 
@@ -77,7 +93,9 @@ permissão vence tudo, e um valor aceito por ela não traz `meta`.
 | `generate(formatted, old)` | `string`           | Uma placa válida para teste: Mercosul, ou antiga com `old`; `formatted` põe o hífen      |
 | `new LicensePlate(value)`  | `LicensePlate`     | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()`       |
 
-Motivos de rejeição, na ordem em que são verificados (as listas vêm antes do padrão):
+### Motivos de rejeição
+
+Na ordem em que são verificados (as listas vêm antes do padrão):
 
 | `reason`         | Quando                                                |
 | ---------------- | ----------------------------------------------------- |
@@ -100,4 +118,5 @@ placa.
 
 ## Licença
 
-[MIT](https://github.com/capibr/br/blob/main/packages/js/license-plate/LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/js/license-plate/LICENSE) · Parte da
+[Capibr](https://github.com/capibr), ferramentas abertas para o que só existe no Brasil.

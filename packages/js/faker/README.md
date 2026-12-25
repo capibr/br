@@ -1,18 +1,35 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/faker"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# @capibr/faker
+<h1 align="center">@capibr/faker</h1>
 
-Plugin do [Faker](https://fakerjs.dev) (`@faker-js/faker`) com documentos brasileiros que
-passam na validação dos pacotes Capibr: CPF, CNPJ (numérico e alfanumérico), Inscrição Estadual,
-CNH, RENAVAM, placa, PIS, CNS, título de eleitor, CEP, telefone, boleto, chave PIX, chave de
-acesso da NF-e e agência e conta bancária, além de pessoa, empresa e veículo coerentes, do
+<p align="center">
+  <strong>Plugin do Faker com documentos brasileiros válidos, para TypeScript e JavaScript.</strong><br>
+  Offline, sem outra dependência além do próprio Faker e com o equivalente em PHP.
+</p>
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/@capibr/faker"><img src="https://img.shields.io/npm/v/@capibr/faker?style=flat-square&color=1F9D55&label=npm" alt="Versão no npm"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://nodejs.org"><img src="https://img.shields.io/node/v/@capibr/faker?style=flat-square&color=15402A" alt="Node.js"></a>
+  <a href="https://github.com/capibr/br/blob/main/packages/js/faker/LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/faker"><b>Documentação</b></a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/php/faker-provider">PHP</a>
+</p>
+
+<br>
+
+Gera com o [Faker](https://fakerjs.dev) (`@faker-js/faker`) documentos que passam na validação dos
+pacotes Capibr: CPF, CNPJ (numérico e alfanumérico), Inscrição Estadual, CNH, RENAVAM, placa, PIS,
+CNS, título de eleitor, CEP, telefone, boleto, chave PIX, chave de acesso da NF-e e agência e conta
+bancária, além de pessoa, empresa e veículo coerentes, do
 [`@capibr/fake-data`](https://github.com/capibr/br/tree/main/packages/js/fake-data). Os valores saem
-do gerador do próprio Faker, então
-`faker.seed()` os torna reproduzíveis. O equivalente em PHP é o
-[`capibr/faker-provider`](https://github.com/capibr/br/tree/main/packages/php/faker-provider).
-Funciona offline.
-
-**Documentação: [capibr.github.io](https://capibr.github.io)**
+do gerador do próprio Faker, então `faker.seed()` os torna reproduzíveis.
 
 > Os dados são fictícios e servem só para testes, exemplos e desenvolvimento. Um número gerado
 > pode coincidir com o de uma pessoa ou empresa real: não use os dados para se passar por
@@ -143,4 +160,5 @@ os valores diferem entre elas.
 
 ## Licença
 
-[MIT](https://github.com/capibr/br/blob/main/packages/js/faker/LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/js/faker/LICENSE) · Parte da
+[Capibr](https://github.com/capibr), ferramentas abertas para o que só existe no Brasil.
