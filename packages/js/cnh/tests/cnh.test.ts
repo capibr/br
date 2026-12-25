@@ -21,7 +21,6 @@ function digitsOf(value: string): number[] {
 }
 
 describe(Cnh.name, () => {
-    // Portados dos testes CNHValidation do identum.
     it('validates CNH numbers as true (unmasked and with noise)', () => {
         expect(new Cnh('22522791508').isValid()).toBe(true);
         expect(new Cnh('12345678900').isValid()).toBe(true);

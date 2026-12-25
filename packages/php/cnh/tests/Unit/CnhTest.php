@@ -8,7 +8,6 @@ use Capibr\Core\Exceptions\ValidationException;
 
 describe(Cnh::class, function () {
 
-    // Portados dos testes CNHValidation do identum.
     it('validates CNH numbers as true (unmasked and with noise)', function () {
         expect((new Cnh('22522791508'))->isValid())->toBeTrue()
             ->and((new Cnh('12345678900'))->isValid())->toBeTrue()

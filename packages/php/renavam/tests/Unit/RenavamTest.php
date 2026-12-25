@@ -8,7 +8,6 @@ use Capibr\Renavam\Renavam;
 
 describe(Renavam::class, function () {
 
-    // Portados dos testes RenavamValidation do identum.
     it('validates RENAVAM (masked and unmasked) as true', function () {
         expect((new Renavam('60390908553'))->isValid())->toBeTrue()
             ->and((new Renavam('34118026873'))->isValid())->toBeTrue()

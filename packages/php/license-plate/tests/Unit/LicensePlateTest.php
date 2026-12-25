@@ -9,7 +9,6 @@ use Capibr\LicensePlate\LicensePlate;
 
 describe(LicensePlate::class, function () {
 
-    // Portados dos testes PlateMercosulValidation do identum.
     it('validates Mercosul plate masked and unmasked', function () {
         expect((new LicensePlate('BRA1A23'))->isValid())->toBeTrue()
             ->and((new LicensePlate('bra-1a23'))->isValid())->toBeTrue()
@@ -17,7 +16,7 @@ describe(LicensePlate::class, function () {
     });
 
     it('rejects wrong formats and lengths', function () {
-        // O identum rejeitava 'ABC-1234', que é o layout antigo, válido desde o commit da placa antiga.
+        // 'ABC-1234' segue o layout antigo (LLL-NNNN), que continua válido.
         expect((new LicensePlate('ABC-1234'))->isValid())->toBeTrue()
             ->and((new LicensePlate('AB1CD23'))->isValid())->toBeFalse()
             ->and((new LicensePlate('ABCD123'))->isValid())->toBeFalse()
@@ -49,7 +48,7 @@ describe(LicensePlate::class, function () {
     it('distinguishes wrong_length from invalid_format', function () {
         expect((new LicensePlate('BRA1A2'))->validate()->reason)->toBe(ReasonCode::WrongLength)
             ->and((new LicensePlate('BRA1A234'))->validate()->reason)->toBe(ReasonCode::WrongLength)
-            // O identum respondia invalid_format para 'ABC1234', o layout antigo.
+            // 'ABC1234' é o layout antigo sem máscara, então é válido e não tem reason.
             ->and((new LicensePlate('ABC1234'))->validate()->reason)->toBeNull()
             ->and((new LicensePlate('ABCD234'))->validate()->reason)->toBe(ReasonCode::InvalidFormat)
             ->and((new LicensePlate('1234567'))->validate()->reason)->toBe(ReasonCode::InvalidFormat);

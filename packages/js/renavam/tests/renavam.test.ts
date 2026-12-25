@@ -21,7 +21,6 @@ function digitsOf(value: string): number[] {
 }
 
 describe(Renavam.name, () => {
-    // Portados dos testes RenavamValidation do identum.
     it('validates RENAVAM (masked and unmasked) as true', () => {
         expect(new Renavam('60390908553').isValid()).toBe(true);
         expect(new Renavam('34118026873').isValid()).toBe(true);

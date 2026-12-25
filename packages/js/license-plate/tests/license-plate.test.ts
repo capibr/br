@@ -23,7 +23,6 @@ const MERCOSUL = documentMeta({ pattern: 'mercosul' });
 const OLD = documentMeta({ pattern: 'old' });
 
 describe(LicensePlate.name, () => {
-    // Portados dos testes PlateMercosulValidation do identum.
     it('validates Mercosul plate masked and unmasked', () => {
         expect(new LicensePlate('BRA1A23').isValid()).toBe(true);
         expect(new LicensePlate('bra-1a23').isValid()).toBe(true);
@@ -31,7 +30,7 @@ describe(LicensePlate.name, () => {
     });
 
     it('rejects wrong formats and lengths', () => {
-        // O identum rejeitava 'ABC-1234', o layout antigo, que a Capibr passou a aceitar.
+        // 'ABC-1234' segue o layout antigo (LLL-NNNN), que continua válido.
         expect(new LicensePlate('ABC-1234').isValid()).toBe(true);
         expect(new LicensePlate('AB1CD23').isValid()).toBe(false);
         expect(new LicensePlate('ABCD123').isValid()).toBe(false);
@@ -63,7 +62,7 @@ describe(LicensePlate.name, () => {
     it('distinguishes wrong_length from invalid_format', () => {
         expect(new LicensePlate('BRA1A2').validate().reason).toBe('wrong_length');
         expect(new LicensePlate('BRA1A234').validate().reason).toBe('wrong_length');
-        // O identum respondia invalid_format para 'ABC1234', o layout antigo.
+        // 'ABC1234' é o layout antigo sem máscara, então é válido e não tem reason.
         expect(new LicensePlate('ABC1234').validate().reason).toBeNull();
         expect(new LicensePlate('ABCD234').validate().reason).toBe('invalid_format');
         expect(new LicensePlate('1234567').validate().reason).toBe('invalid_format');
