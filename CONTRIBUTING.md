@@ -459,6 +459,10 @@ e Java.
 
 ## Publicação
 
+O roteiro do lançamento (a virada dos repositórios para públicos, as configurações da organização,
+do repositório e de cada registro, e a primeira publicação, passo a passo e em ordem) está em
+[docs/lancamento.md](docs/lancamento.md).
+
 As versões saem pelo [Release Please](https://github.com/googleapis/release-please)
 (`.github/workflows/release.yml`):
 
