@@ -1,18 +1,35 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/number-to-words"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# capibr/number-to-words
+<h1 align="center">capibr/number-to-words</h1>
 
-Números, valores em reais e ordinais por extenso em português do Brasil, para PHP: cardinais até 999
-quatrilhões, com as regras do "e", o feminino e o "de reais" dos milhões. A mesma API existe em
-TypeScript
-([`@capibr/number-to-words`](https://github.com/capibr/br/tree/main/packages/js/number-to-words)),
-em Python
-([`capibr-number-to-words`](https://github.com/capibr/br/tree/main/packages/python/number-to-words))
-e em Java
-([`capibr-number-to-words`](https://github.com/capibr/br/tree/main/packages/java/number-to-words)).
+<p align="center">
+  <strong>Números, valores em reais e ordinais por extenso para PHP.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em TypeScript, Python e Java.
+</p>
 
-**Documentação completa:
-[capibr.github.io/bibliotecas/number-to-words](https://capibr.github.io/bibliotecas/number-to-words)**
+<p align="center">
+  <a href="https://packagist.org/packages/capibr/number-to-words"><img src="https://img.shields.io/packagist/v/capibr/number-to-words?style=flat-square&color=1F9D55&label=packagist" alt="Versão no Packagist"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://www.php.net"><img src="https://img.shields.io/packagist/dependency-v/capibr/number-to-words/php?style=flat-square&color=15402A&label=php" alt="PHP"></a>
+  <a href="https://github.com/capibr/br/blob/main/packages/php/number-to-words/LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/number-to-words"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#number-to-words">Testar no navegador</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/js/number-to-words">TypeScript</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/python/number-to-words">Python</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/java/number-to-words">Java</a>
+</p>
+
+<br>
+
+Escreve em português do Brasil os cardinais de zero a 999 quatrilhões, com as regras do "e", o
+feminino e a forma `quatorze`, os valores em reais com centavos (com o "de reais" dos milhões) e os
+ordinais de 1 a 1.999.
 
 ## Instalação
 
@@ -104,4 +121,5 @@ este pacote segue a regra das fontes acima, aplicada a cada classe.
 
 ## Licença
 
-[MIT](https://github.com/capibr/br/blob/main/packages/php/number-to-words/LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/php/number-to-words/LICENSE) · Parte da
+[Capibr](https://github.com/capibr), ferramentas abertas para o que só existe no Brasil.

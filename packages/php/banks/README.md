@@ -1,16 +1,35 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/banks"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# capibr/banks
+<h1 align="center">capibr/banks</h1>
 
-Os bancos e demais instituições participantes do STR (Sistema de Transferência de Reservas) para
-PHP, pela lista do Banco Central: busca pelo código de três dígitos (o código COMPE dos boletos e
-das transferências) e pelo ISPB. Funciona offline, com a lista embutida no pacote. A mesma API
-existe em TypeScript
-([`@capibr/banks`](https://github.com/capibr/br/tree/main/packages/js/banks)), em Python
-([`capibr-banks`](https://github.com/capibr/br/tree/main/packages/python/banks)) e em Java
-([`capibr-banks`](https://github.com/capibr/br/tree/main/packages/java/banks)).
+<p align="center">
+  <strong>Os participantes do STR, com busca pelo código COMPE e pelo ISPB, para PHP.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em TypeScript, Python e Java.
+</p>
 
-**Documentação completa: [capibr.github.io/bibliotecas/banks](https://capibr.github.io/bibliotecas/banks)**
+<p align="center">
+  <a href="https://packagist.org/packages/capibr/banks"><img src="https://img.shields.io/packagist/v/capibr/banks?style=flat-square&color=1F9D55&label=packagist" alt="Versão no Packagist"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://www.php.net"><img src="https://img.shields.io/packagist/dependency-v/capibr/banks/php?style=flat-square&color=15402A&label=php" alt="PHP"></a>
+  <a href="https://github.com/capibr/br/blob/main/packages/php/banks/LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/banks"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#banks">Testar no navegador</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/js/banks">TypeScript</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/python/banks">Python</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/java/banks">Java</a>
+</p>
+
+<br>
+
+A lista é a dos bancos e demais instituições participantes do STR (Sistema de Transferência de
+Reservas), publicada pelo Banco Central, e a busca é pelo código de três dígitos (o código COMPE dos
+boletos e das transferências) ou pelo ISPB. A lista vem embutida no pacote.
 
 ## Instalação
 
@@ -87,4 +106,5 @@ O Banco Central atualiza a lista quando entra ou sai um participante. Para atual
 
 ## Licença
 
-[MIT](https://github.com/capibr/br/blob/main/packages/php/banks/LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/php/banks/LICENSE) · Parte da
+[Capibr](https://github.com/capibr), ferramentas abertas para o que só existe no Brasil.

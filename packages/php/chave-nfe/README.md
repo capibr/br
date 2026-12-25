@@ -1,17 +1,36 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/chave-nfe"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# capibr/chave-nfe
+<h1 align="center">capibr/chave-nfe</h1>
 
-Validação, formatação, leitura e geração da **chave de acesso** de 44 posições dos documentos
-fiscais eletrônicos para PHP: NF-e, NFC-e, CT-e, CT-e OS, MDF-e, BP-e, GTV-e, NF3e, NFCom, NFAg,
-NFGas e DC-e. Funciona offline: confere o tamanho, os caracteres (com o **CNPJ alfanumérico** do
-emitente), a UF, o mês, o modelo, o dígito verificador (módulo 11) e o CNPJ ou o CPF do emitente, e
-devolve cada campo da chave já separado. A mesma API existe em TypeScript
-([`@capibr/chave-nfe`](https://github.com/capibr/br/tree/main/packages/js/chave-nfe)), em Python
-([`capibr-chave-nfe`](https://github.com/capibr/br/tree/main/packages/python/chave-nfe)) e em Java
-([`capibr-chave-nfe`](https://github.com/capibr/br/tree/main/packages/java/chave-nfe)).
+<p align="center">
+  <strong>Validação, formatação, leitura e geração da chave de acesso da NF-e e afins para PHP.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em TypeScript, Python e Java.
+</p>
 
-**Documentação completa: [capibr.github.io/bibliotecas/chave-nfe](https://capibr.github.io/bibliotecas/chave-nfe)**
+<p align="center">
+  <a href="https://packagist.org/packages/capibr/chave-nfe"><img src="https://img.shields.io/packagist/v/capibr/chave-nfe?style=flat-square&color=1F9D55&label=packagist" alt="Versão no Packagist"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://www.php.net"><img src="https://img.shields.io/packagist/dependency-v/capibr/chave-nfe/php?style=flat-square&color=15402A&label=php" alt="PHP"></a>
+  <a href="https://github.com/capibr/br/blob/main/packages/php/chave-nfe/LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/chave-nfe"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#chave-nfe">Testar no navegador</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/js/chave-nfe">TypeScript</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/python/chave-nfe">Python</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/java/chave-nfe">Java</a>
+</p>
+
+<br>
+
+A chave de acesso tem 44 posições e o mesmo formato em todos estes documentos fiscais eletrônicos:
+NF-e, NFC-e, CT-e, CT-e OS, MDF-e, BP-e, GTV-e, NF3e, NFCom, NFAg, NFGas e DC-e. Confere o tamanho,
+os caracteres (com o **CNPJ alfanumérico** do emitente), a UF, o mês, o modelo, o dígito verificador
+(módulo 11) e o CNPJ ou o CPF do emitente, e devolve cada campo da chave já separado.
 
 ## Instalação
 
@@ -86,7 +105,9 @@ si e não consulta as listas.
 
 `generate()` com um modelo fora da tabela abaixo lança `InvalidArgumentException`.
 
-Motivos de rejeição, na ordem em que são verificados (as listas vêm antes do cálculo):
+### Motivos de rejeição
+
+Na ordem em que são verificados (as listas vêm antes do cálculo):
 
 | `reason`          | Quando                                                                                |
 | ----------------- | ------------------------------------------------------------------------------------- |
@@ -186,4 +207,5 @@ A forma de emissão (`tpEmis`) não é conferida: os valores mudam de um documen
 
 ## Licença
 
-[MIT](https://github.com/capibr/br/blob/main/packages/php/chave-nfe/LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/php/chave-nfe/LICENSE) · Parte da
+[Capibr](https://github.com/capibr), ferramentas abertas para o que só existe no Brasil.
