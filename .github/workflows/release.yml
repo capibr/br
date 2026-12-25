@@ -23,9 +23,13 @@ name: Release
 # variável de repositório MAVEN_PUBLISH como "true" (veja "Java no Maven Central" no
 # CONTRIBUTING.md).
 #
-# Os pacotes PHP não são publicados por este workflow: o Packagist lê um repositório com o
-# composer.json na raiz, e a divisão em repositórios só de leitura ainda não existe (veja "PHP no
-# Packagist" no CONTRIBUTING.md). As tags `php-<pacote>-v*` marcam as versões até lá.
+# Os pacotes PHP vão para o Packagist por repositórios espelho só de leitura: o Packagist lê um
+# repositório com o composer.json na raiz, e aqui os pacotes ficam em packages/php/<pacote>. O job
+# split-php copia o histórico de cada pacote PHP lançado para capibr/php-<pacote> (git subtree
+# split), com a tag v<versão> que o Packagist lê. Ele fica desligado até o mantenedor criar os
+# repositórios, instalar neles o GitHub App do Release Please, cadastrá-los no Packagist e definir
+# a variável de repositório PHP_SPLIT como "true" (veja "PHP no Packagist" no CONTRIBUTING.md). As
+# tags `php-<pacote>-v*` deste repositório marcam as versões de qualquer forma.
 
 on:
     push:
@@ -136,6 +140,8 @@ jobs:
             java_ncm_released: ${{ steps.release.outputs['packages/java/ncm--release_created'] }}
             java_cfop_released: ${{ steps.release.outputs['packages/java/cfop--release_created'] }}
             java_fake_data_released: ${{ steps.release.outputs['packages/java/fake-data--release_created'] }}
+            # Os caminhos lançados nesta execução, em JSON; o split-php lê deles os pacotes PHP.
+            paths_released: ${{ steps.release.outputs.paths_released }}
 
         steps:
             # Um pull request aberto com o GITHUB_TOKEN não dispara nenhum workflow, então o CI não
@@ -572,6 +578,60 @@ jobs:
               uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
               with:
                   packages-dir: dist
+
+    split-php:
+        name: Split PHP packages for Packagist
+        needs: [release-please]
+        timeout-minutes: 30
+        # Desligado até existirem os repositórios espelho e o GitHub App: defina a variável de
+        # repositório PHP_SPLIT como "true" para ligá-lo.
+        if: >-
+            vars.PHP_SPLIT == 'true' &&
+            contains(needs.release-please.outputs.paths_released, '"packages/php/')
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+
+        steps:
+            # O GITHUB_TOKEN só escreve neste repositório; o token do App escreve nos espelhos,
+            # onde o App está instalado com Contents em leitura e escrita.
+            - name: Create the GitHub App token
+              id: app-token
+              uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+              with:
+                  client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+                  private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+                  owner: ${{ github.repository_owner }}
+                  permission-contents: write
+
+            # O histórico inteiro, que o git subtree split percorre.
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  fetch-depth: 0
+                  persist-credentials: false
+
+            # Para cada pacote PHP lançado: o histórico de packages/php/<pacote> vira a main de
+            # capibr/php-<pacote> e ganha a tag v<versão> (a do .release-please-manifest.json deste
+            # commit, o do merge do pull request de release). O split é determinístico, então cada
+            # push só acrescenta commits à main do espelho. O token vai num cabeçalho, nunca na URL.
+            - name: Push each released package to its mirror
+              env:
+                  PATHS_RELEASED: ${{ needs.release-please.outputs.paths_released }}
+                  TOKEN: ${{ steps.app-token.outputs.token }}
+                  OWNER: ${{ github.repository_owner }}
+              run: |
+                  auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+                  echo "::add-mask::$auth"
+                  for path in $(printf '%s' "$PATHS_RELEASED" | jq -r '.[] | select(startswith("packages/php/"))'); do
+                      name="${path#packages/php/}"
+                      version="$(jq -r --arg path "$path" '.[$path]' .release-please-manifest.json)"
+                      remote="https://github.com/$OWNER/php-$name.git"
+                      echo "::group::$path $version -> $remote"
+                      git subtree split --quiet --prefix="$path" --branch="split-$name"
+                      git -c http.extraheader="$auth" push "$remote" "split-$name:refs/heads/main"
+                      git -c http.extraheader="$auth" push "$remote" "split-$name:refs/tags/v$version"
+                      echo "::endgroup::"
+                  done
 
     publish-maven:
         name: Publish to Maven Central
