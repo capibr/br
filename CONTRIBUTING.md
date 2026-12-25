@@ -309,7 +309,10 @@ e o Infection.
    arquivo: escreva o código de forma que todo caminho seja alcançável por um teste.
 4. **Testes de mutação**: Stryker quebra abaixo de 90 (hoje todos os pacotes estão em 100; mantenha
    assim) e Infection exige MSI 100; no Python o mutmut e no Java o PIT exigem todos os mutantes
-   mortos.
+   mortos. Os testes PHP não usam datasets do Pest (`->with(...)`): o Pest escreve cada dataset
+   como uma suíte JUnit própria e põe o valor no nome do teste, o que já fez o Infection parar sem
+   rodar mutantes e quebrou o XML de cobertura com caracteres de controle. Percorra os casos num
+   laço dentro do teste.
 5. **Tipos e estilo**: TypeScript `strict`; PHPStan nível 9 sem `ignoreErrors`; PSR-12;
    Prettier com 4 espaços, aspas simples e 100 colunas.
 6. **Sem travessão** (o caractere de U+2014) em nenhum arquivo: use vírgula, dois-pontos ou
@@ -381,8 +384,9 @@ O CPF é o modelo. Para um documento `<doc>`:
    cobertura e de mutação.
 7. **Repositório**: o pacote entra no `release-please-config.json` e no
    `.release-please-manifest.json` (um componente por linguagem: `<doc>`, `php-<doc>`, `py-<doc>`
-   e `java-<doc>`, este com o `pom.xml` em `extra-files`), no `.github/dependabot.yml` (os
-   diretórios do Composer e do pip; o Dependabot já lê todos os módulos de `packages/java`), no
+   e `java-<doc>`, este com o `pom.xml` e o `README.md` em `extra-files`), no
+   `.github/dependabot.yml` (os diretórios do Composer e do pip; o Dependabot já lê todos os
+   módulos de `packages/java`), no
    escopo do `commitlint.config.js`, na tabela do README, no `packages/java/pom.xml` (o
    `<module>`) e na lista `workspaces` do `package.json` da raiz, depois dos pacotes de que ele
    depende (a ordem da lista é a ordem do build). No `.github/workflows/release.yml`, cada
@@ -390,6 +394,8 @@ O CPF é o modelo. Para um documento `<doc>`:
    `py_<doc>_released` e `java_<doc>_released`, com `_` no lugar do hífen) e a sua condição e o seu
    passo no job que publica (`publish-npm`, `publish-pypi` e `publish-maven`). O CI não precisa
    de mudança: ele acha o pacote e as dependências dele pelo manifesto (veja "O que o CI roda").
+   O pacote PHP leva o `.gitattributes` do `cpf` (o que fica fora do zip do Packagist) e ganha o
+   seu espelho `capibr/php-<doc>`, cadastrado no Packagist (veja "PHP no Packagist").
 
 ## O que o CI roda
 
@@ -447,6 +453,9 @@ e Java.
 - O merge é sempre squash, então o título do pull request vira o commit na `main` e decide a
   próxima versão: `feat` sobe a versão, `fix` e `perf` também; `docs`, `test`, `ci` e `chore`
   não geram versão. Uma mudança que quebra a API leva `!` (`feat(cpf)!: ...`).
+- Os pull requests de release do Release Please se chamam `chore: release <componente> <versão>`
+  (`chore: release cpf 0.1.1`, `chore: release php-cpf 0.1.1`), sem escopo, e assim passam no
+  commitlint quando são abertos com o token do GitHub App (veja "Publicação").
 - Crie o branch a partir da `main` com um nome que diga o que é (`feat/cnpj`).
 - Preencha o modelo do pull request, incluindo se um agente de IA ajudou a escrever a mudança.
 
@@ -468,8 +477,58 @@ As versões saem pelo [Release Please](https://github.com/googleapis/release-ple
    quando o repositório é público; o `--provenance` não é passado porque o npm recusa a
    publicação com ele a partir de um repositório privado.
 
+Os READMEs dos pacotes JavaScript, PHP e Python são também a página do pacote no npm, no
+Packagist e no PyPI, onde um link relativo quebra; por isso eles apontam para os irmãos, a licença
+e os outros arquivos pela URL absoluta no GitHub. Os de Java, lidos só no GitHub, usam links
+relativos.
+
+Os CHANGELOGs (`packages/*/*/CHANGELOG.md`) ficam no `.prettierignore`: o Release Please os
+escreve com o markdown dele (listas com `*`, duas linhas em branco antes de cada seção), e o
+Prettier, se os reescrevesse, faria o job Prettier falhar em todo pull request de release e na
+`main` depois do merge dele. Não os formate à mão.
+
+**Token do Release Please (opcional)**: um pull request aberto com o `GITHUB_TOKEN` não dispara
+nenhum workflow, então o CI não roda nos pull requests de release e o check `CI result` nunca
+chega neles. Para o CI rodar, crie um GitHub App na organização `capibr` com as permissões
+Contents e Pull requests em leitura e escrita, instale-o no `capibr/br` e defina a variável de
+repositório `RELEASE_APP_CLIENT_ID` (o Client ID do App) e o segredo `RELEASE_APP_PRIVATE_KEY` (a
+chave privada dele). Com os dois, o job `release-please` abre os pull requests com o token do App;
+sem eles, segue com o `GITHUB_TOKEN`, como antes. O mesmo App escreve nos espelhos PHP (veja "PHP
+no Packagist").
+
 Antes de 1.0, uma mudança que quebra a API sobe a versão menor (0.1.x para 0.2.0) e `feat` e
 `fix` sobem só a versão de correção, para que `^0.1` continue valendo entre os pacotes.
+
+### O pull request do lançamento
+
+O primeiro pull request para a `main`, o do branch `integration/batch-2027-01` com todos os
+pacotes, tem regras próprias:
+
+1. **Squash com título `feat:`**: o merge é squash, com um título como
+   `feat: add the 2027-01 batch of packages`, e a descrição do pull request leva este bloco:
+
+    ```text
+    BEGIN_COMMIT_OVERRIDE
+    feat: add the 2027-01 batch of packages
+    END_COMMIT_OVERRIDE
+    ```
+
+    O GitHub põe na mensagem do squash a lista de todos os commits do branch, e o Release Please
+    leria cada um deles: alguns têm escopos antigos e ao menos um conta como mudança que quebra,
+    o que levaria todos os pacotes a 0.2.0. Com o bloco, ele lê só a linha de dentro, e cada
+    pacote sai em 0.1.1.
+
+2. **Ordem dos pull requests de release**: depois do merge, o Release Please abre um pull request
+   de release por pacote e linguagem. Faça o merge um de cada vez, esperando o workflow `Release`
+   de cada um, nesta ordem:
+    - JavaScript: comece pelo pull request que traz o `package-lock.json` (o Release Please o põe
+      num só) e siga a ordem da lista `workspaces` do `package.json` da raiz;
+    - Python: o `py-core` primeiro, depois os outros;
+    - Java: o `java-core` primeiro, e espere a publicação dele no Maven Central terminar antes do
+      merge dos dependentes; depois os outros.
+
+    Se um job de publicação falhar (um pacote que ainda não chegou ao registro, por exemplo),
+    abra a execução em **Actions** e use **Re-run failed jobs**.
 
 ### Passos do mantenedor (uma vez por pacote)
 
@@ -582,8 +641,28 @@ os dados herdados.
 ### PHP no Packagist
 
 O Packagist lê um pacote a partir de um repositório com o `composer.json` na raiz, e aqui os
-pacotes PHP ficam em `packages/php/<pacote>`. Para publicar os pacotes PHP (`capibr/core`,
-`capibr/cpf` e os demais) falta decidir e criar a divisão em repositórios só de leitura (um por
-pacote, atualizados por um workflow a cada tag `php-*`) e cadastrá-los no Packagist. Até lá, as
-tags `php-<pacote>-v*` (`php-cpf-v*`, por exemplo) marcam as versões, e os pacotes PHP podem
-ser usados por um repositório `path` ou `vcs` no Composer.
+pacotes PHP ficam em `packages/php/<pacote>`. Por isso cada pacote PHP (`capibr/core`,
+`capibr/cpf` e os demais) tem um espelho só de leitura, `capibr/php-<pacote>` (`capibr/php-cpf`,
+por exemplo), que o job `split-php` do `release.yml` atualiza: no merge de um pull request de
+release de PHP (tag `php-<pacote>-v*`), ele copia o histórico de `packages/php/<pacote>` com
+`git subtree split` para a `main` do espelho e cria nele a tag `v<versão>`, que é a que o
+Packagist lê. O `.gitattributes` de cada pacote marca `tests/`, `scripts/` e as configurações das
+ferramentas como `export-ignore`, então o zip que o Composer baixa traz só `src/`,
+`composer.json`, `README.md` e `LICENSE`. Nada se muda direto nos espelhos: tudo passa por este
+repositório. O job fica desligado até o mantenedor fazer, uma vez:
+
+1. **Espelhos**: crie na organização `capibr` um repositório público e vazio para cada pacote
+   PHP, com o nome `php-` mais o nome da pasta em `packages/php` (`php-core`, `php-cpf`, e assim
+   por diante, até `php-faker-provider`).
+2. **GitHub App**: instale nos espelhos o mesmo GitHub App do Release Please (veja "Token do
+   Release Please" em "Publicação"), com Contents em leitura e escrita. O job usa a variável
+   `RELEASE_APP_CLIENT_ID` e o segredo `RELEASE_APP_PRIVATE_KEY`.
+3. **Ligar o job**: em **Settings**, **Secrets and variables**, **Actions**, **Variables**, crie
+   a variável `PHP_SPLIT` com o valor `true`, antes do merge dos pull requests de release de PHP.
+   Um pacote lançado com o job desligado só chega ao espelho no lançamento seguinte dele.
+4. **Packagist**: depois do primeiro push de cada espelho, em packagist.org, **Submit**, informe
+   `https://github.com/capibr/php-<pacote>`. Com a conta do Packagist ligada ao GitHub, ele se
+   atualiza sozinho a cada tag nova.
+
+As tags `php-<pacote>-v*` deste repositório marcam as versões de qualquer forma, e antes do
+Packagist os pacotes PHP podem ser usados por um repositório `path` ou `vcs` no Composer.
