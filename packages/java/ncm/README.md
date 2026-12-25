@@ -1,15 +1,34 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/ncm"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# capibr-ncm (Java)
+<h1 align="center">capibr-ncm (Java)</h1>
 
-A Nomenclatura Comum do Mercosul (NCM) para Java: a tabela vigente embutida no pacote, com a
-descrição, o início da vigência e os itens acima de cada código, a formatação, a busca por texto e
-as vigências desde 2022-04-01. Funciona offline. A mesma API existe em TypeScript
-([`@capibr/ncm`](https://github.com/capibr/br/tree/main/packages/js/ncm)), em PHP
-([`capibr/ncm`](https://github.com/capibr/br/tree/main/packages/php/ncm)) e em Python
-([`capibr-ncm`](https://github.com/capibr/br/tree/main/packages/python/ncm)).
+<p align="center">
+  <strong>A tabela NCM vigente, com hierarquia, busca e vigências, para Java.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em TypeScript, PHP e Python.
+</p>
 
-**Documentação completa: [capibr.github.io/bibliotecas/ncm](https://capibr.github.io/bibliotecas/ncm)**
+<p align="center">
+  <a href="https://central.sonatype.com/artifact/io.github.capibr/capibr-ncm"><img src="https://img.shields.io/maven-central/v/io.github.capibr/capibr-ncm?style=flat-square&color=1F9D55&label=maven%20central" alt="Versão no Maven Central"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://openjdk.org"><img src="https://img.shields.io/badge/java-17%2B-15402A?style=flat-square" alt="Java 17 ou mais recente"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/ncm"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#ncm">Testar no navegador</a> ·
+  <a href="../../js/ncm">TypeScript</a> ·
+  <a href="../../php/ncm">PHP</a> ·
+  <a href="../../python/ncm">Python</a>
+</p>
+
+<br>
+
+A Nomenclatura Comum do Mercosul (NCM) vem embutida no pacote, com a descrição, o início da vigência
+e os itens acima de cada código, a formatação, a busca por texto e as vigências desde 2022-04-01.
 
 ## Instalação
 
@@ -121,4 +140,5 @@ script roda outra vez.
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](LICENSE) · Parte da [Capibr](https://github.com/capibr), ferramentas abertas para o que só
+existe no Brasil.

@@ -1,17 +1,35 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/titulo-eleitor"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# capibr-titulo-eleitor (Java)
+<h1 align="center">capibr-titulo-eleitor (Java)</h1>
 
-Validação e geração de título de eleitor (número de inscrição eleitoral) para Java. Funciona
-offline: confere o tamanho, as sequências reservadas (`1111 1111 1111`), o código da UF (de 01 a 28)
-e os dois dígitos verificadores (módulo 11), o primeiro sobre o número sequencial e o segundo sobre
-o código da UF seguido do primeiro dígito. A mesma API existe em TypeScript
-([`@capibr/titulo-eleitor`](https://github.com/capibr/br/tree/main/packages/js/titulo-eleitor)), em
-PHP ([`capibr/titulo-eleitor`](https://github.com/capibr/br/tree/main/packages/php/titulo-eleitor))
-e em Python
-([`capibr-titulo-eleitor`](https://github.com/capibr/br/tree/main/packages/python/titulo-eleitor)).
+<p align="center">
+  <strong>Validação e geração de título de eleitor para Java.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em TypeScript, PHP e Python.
+</p>
 
-**Documentação completa: [capibr.github.io/bibliotecas/titulo-eleitor](https://capibr.github.io/bibliotecas/titulo-eleitor)**
+<p align="center">
+  <a href="https://central.sonatype.com/artifact/io.github.capibr/capibr-titulo-eleitor"><img src="https://img.shields.io/maven-central/v/io.github.capibr/capibr-titulo-eleitor?style=flat-square&color=1F9D55&label=maven%20central" alt="Versão no Maven Central"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://openjdk.org"><img src="https://img.shields.io/badge/java-17%2B-15402A?style=flat-square" alt="Java 17 ou mais recente"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/titulo-eleitor"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#titulo-eleitor">Testar no navegador</a> ·
+  <a href="../../js/titulo-eleitor">TypeScript</a> ·
+  <a href="../../php/titulo-eleitor">PHP</a> ·
+  <a href="../../python/titulo-eleitor">Python</a>
+</p>
+
+<br>
+
+Confere o tamanho, as sequências reservadas (`1111 1111 1111`), o código da UF (de 01 a 28) e os
+dois dígitos verificadores (módulo 11), o primeiro sobre o número sequencial e o segundo sobre o
+código da UF seguido do primeiro dígito.
 
 ## Instalação
 
@@ -86,8 +104,9 @@ A lista de permissão vence tudo, inclusive o dígito verificador.
 | `TituloEleitor.generate()`  | `generate(f)`          | Um título válido e aleatório, para dados de teste (sem `formatted`: não há máscara) |
 | `new TituloEleitor(v)`      | `new TituloEleitor(v)` | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()`  |
 
-Motivos de rejeição (`ReasonCode`), na ordem em que são verificados (as listas vêm antes do
-cálculo):
+### Motivos de rejeição
+
+Os valores de `ReasonCode`, na ordem em que são verificados (as listas vêm antes do cálculo):
 
 | `reason`          | Quando                                              |
 | ----------------- | --------------------------------------------------- |
@@ -112,4 +131,5 @@ o [`capibr-core`](../core)).
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](LICENSE) · Parte da [Capibr](https://github.com/capibr), ferramentas abertas para o que só
+existe no Brasil.

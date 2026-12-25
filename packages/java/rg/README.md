@@ -1,14 +1,31 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/rg"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# capibr-rg (Java)
+<h1 align="center">capibr-rg (Java)</h1>
 
-Validação, formatação e geração de RG (carteira de identidade) e da Carteira de Identidade Nacional
-(CIN), que usa o número do CPF, para Java. A mesma API existe em TypeScript
-([`@capibr/rg`](https://github.com/capibr/br/tree/main/packages/js/rg)), em PHP
-([`capibr/rg`](https://github.com/capibr/br/tree/main/packages/php/rg)) e em Python
-([`capibr-rg`](https://github.com/capibr/br/tree/main/packages/python/rg)).
+<p align="center">
+  <strong>Validação, formatação e geração de RG e da Carteira de Identidade Nacional (CIN) para Java.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em TypeScript, PHP e Python.
+</p>
 
-**Documentação completa: [capibr.github.io/bibliotecas/rg](https://capibr.github.io/bibliotecas/rg)**
+<p align="center">
+  <a href="https://central.sonatype.com/artifact/io.github.capibr/capibr-rg"><img src="https://img.shields.io/maven-central/v/io.github.capibr/capibr-rg?style=flat-square&color=1F9D55&label=maven%20central" alt="Versão no Maven Central"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://openjdk.org"><img src="https://img.shields.io/badge/java-17%2B-15402A?style=flat-square" alt="Java 17 ou mais recente"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/rg"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#rg">Testar no navegador</a> ·
+  <a href="../../js/rg">TypeScript</a> ·
+  <a href="../../php/rg">PHP</a> ·
+  <a href="../../python/rg">Python</a>
+</p>
+
+<br>
 
 ## Instalação
 
@@ -78,7 +95,9 @@ do PHP tira), só as letras ASCII mudam de caixa e o resultado precisa ser uma d
 `" sp "` vale `"SP"`, mas `"S P"`, uma sigla com espaço sem quebra (U+00A0) e `"ＳＰ"` (letras de
 largura total) não valem.
 
-Motivos de rejeição, na ordem em que são verificados (as listas vêm antes):
+### Motivos de rejeição
+
+Na ordem em que são verificados (as listas vêm antes):
 
 | `reason`          | Quando                                                         |
 | ----------------- | -------------------------------------------------------------- |
@@ -128,4 +147,5 @@ Leia esta parte antes de usar o pacote.
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](LICENSE) · Parte da [Capibr](https://github.com/capibr), ferramentas abertas para o que só
+existe no Brasil.

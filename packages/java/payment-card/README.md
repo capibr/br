@@ -1,18 +1,35 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/payment-card"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# capibr-payment-card (Java)
+<h1 align="center">capibr-payment-card (Java)</h1>
 
-Validação, formatação e geração de número de cartão de pagamento para Java. Funciona offline:
-confere o tamanho (8 a 19 dígitos, como na ISO/IEC 7812) e o dígito verificador pelo algoritmo de
+<p align="center">
+  <strong>Validação, formatação e geração de número de cartão de pagamento para Java.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em TypeScript, PHP e Python.
+</p>
+
+<p align="center">
+  <a href="https://central.sonatype.com/artifact/io.github.capibr/capibr-payment-card"><img src="https://img.shields.io/maven-central/v/io.github.capibr/capibr-payment-card?style=flat-square&color=1F9D55&label=maven%20central" alt="Versão no Maven Central"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://openjdk.org"><img src="https://img.shields.io/badge/java-17%2B-15402A?style=flat-square" alt="Java 17 ou mais recente"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/payment-card"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#payment-card">Testar no navegador</a> ·
+  <a href="../../js/payment-card">TypeScript</a> ·
+  <a href="../../php/payment-card">PHP</a> ·
+  <a href="../../python/payment-card">Python</a>
+</p>
+
+<br>
+
+Confere o tamanho (8 a 19 dígitos, como na ISO/IEC 7812) e o dígito verificador pelo algoritmo de
 Luhn, e tenta identificar a bandeira pelo BIN (Visa, Mastercard, American Express, Elo e Hipercard).
-Não diz se o cartão existe, está ativo ou tem limite. A mesma API existe em TypeScript
-([`@capibr/payment-card`](https://github.com/capibr/br/tree/main/packages/js/payment-card)), em PHP
-([`capibr/payment-card`](https://github.com/capibr/br/tree/main/packages/php/payment-card)) e em
-Python
-([`capibr-payment-card`](https://github.com/capibr/br/tree/main/packages/python/payment-card)).
-
-**Documentação completa:
-[capibr.github.io/bibliotecas/payment-card](https://capibr.github.io/bibliotecas/payment-card)**
+Não diz se o cartão existe, está ativo ou tem limite.
 
 ## Instalação
 
@@ -86,8 +103,9 @@ vence tudo, inclusive o dígito verificador, e um valor aceito por ela não traz
 | `CardBrand`                              | `CardBrand`          | As cinco bandeiras do gerador; `code()` dá o texto (`"visa"`)                                            |
 | `new PaymentCard(v)`                     | `new PaymentCard(v)` | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()`                       |
 
-Motivos de rejeição (`ReasonCode`), na ordem em que são verificados (as listas vêm antes do
-cálculo):
+### Motivos de rejeição
+
+Os valores de `ReasonCode`, na ordem em que são verificados (as listas vêm antes do cálculo):
 
 | `reason`          | Quando                                                           |
 | ----------------- | ---------------------------------------------------------------- |
@@ -134,4 +152,5 @@ demais de 12 a 19 dígitos. Com menos de 12 ou mais de 19 dígitos, devolve só 
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](LICENSE) · Parte da [Capibr](https://github.com/capibr), ferramentas abertas para o que só
+existe no Brasil.

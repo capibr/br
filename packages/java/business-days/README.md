@@ -1,17 +1,34 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/business-days"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# capibr-business-days (Java)
+<h1 align="center">capibr-business-days (Java)</h1>
 
-Dias úteis no Brasil para Java: confere, soma e conta dias úteis considerando os feriados nacionais,
-os estaduais e, quando pedido, os pontos facultativos federais, pelos dados do
-[`capibr-holidays`](../holidays). A mesma API existe em TypeScript
-([`@capibr/business-days`](https://github.com/capibr/br/tree/main/packages/js/business-days)), em
-PHP ([`capibr/business-days`](https://github.com/capibr/br/tree/main/packages/php/business-days)) e
-em Python
-([`capibr-business-days`](https://github.com/capibr/br/tree/main/packages/python/business-days)).
+<p align="center">
+  <strong>Dias úteis no Brasil, com os feriados nacionais e estaduais, para Java.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em TypeScript, PHP e Python.
+</p>
 
-**Documentação completa:
-[capibr.github.io/bibliotecas/business-days](https://capibr.github.io/bibliotecas/business-days)**
+<p align="center">
+  <a href="https://central.sonatype.com/artifact/io.github.capibr/capibr-business-days"><img src="https://img.shields.io/maven-central/v/io.github.capibr/capibr-business-days?style=flat-square&color=1F9D55&label=maven%20central" alt="Versão no Maven Central"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://openjdk.org"><img src="https://img.shields.io/badge/java-17%2B-15402A?style=flat-square" alt="Java 17 ou mais recente"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/business-days"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#business-days">Testar no navegador</a> ·
+  <a href="../../js/business-days">TypeScript</a> ·
+  <a href="../../php/business-days">PHP</a> ·
+  <a href="../../python/business-days">Python</a>
+</p>
+
+<br>
+
+Confere se um dia é útil, soma e subtrai dias úteis e conta os dias úteis entre duas datas, com os
+feriados nacionais, os do estado e, se você quiser, os pontos facultativos federais.
 
 ## Instalação
 
@@ -105,4 +122,5 @@ calendários próprios, com recessos e feriados que não estão aqui.
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](LICENSE) · Parte da [Capibr](https://github.com/capibr), ferramentas abertas para o que só
+existe no Brasil.

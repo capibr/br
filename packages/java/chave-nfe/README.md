@@ -1,16 +1,36 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/chave-nfe"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# capibr-chave-nfe (Java)
+<h1 align="center">capibr-chave-nfe (Java)</h1>
 
-Validação, formatação, leitura e geração da chave de acesso de 44 posições da NF-e, NFC-e, CT-e,
-CT-e OS, MDF-e, BP-e, GTV-e, NF3e, NFCom, NFAg, NFGas e DC-e para Java. Confere o tamanho, os
-caracteres (letras só no CNPJ alfanumérico), a UF, o mês, o modelo, o dígito verificador e o CNPJ
-ou CPF do emitente, e lê cada campo da chave. A mesma API existe em TypeScript
-([`@capibr/chave-nfe`](https://github.com/capibr/br/tree/main/packages/js/chave-nfe)), em PHP
-([`capibr/chave-nfe`](https://github.com/capibr/br/tree/main/packages/php/chave-nfe)) e em Python
-([`capibr-chave-nfe`](https://github.com/capibr/br/tree/main/packages/python/chave-nfe)).
+<p align="center">
+  <strong>Validação, formatação, leitura e geração da chave de acesso da NF-e e afins para Java.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em TypeScript, PHP e Python.
+</p>
 
-**Documentação completa: [capibr.github.io/bibliotecas/chave-nfe](https://capibr.github.io/bibliotecas/chave-nfe)**
+<p align="center">
+  <a href="https://central.sonatype.com/artifact/io.github.capibr/capibr-chave-nfe"><img src="https://img.shields.io/maven-central/v/io.github.capibr/capibr-chave-nfe?style=flat-square&color=1F9D55&label=maven%20central" alt="Versão no Maven Central"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://openjdk.org"><img src="https://img.shields.io/badge/java-17%2B-15402A?style=flat-square" alt="Java 17 ou mais recente"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/chave-nfe"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#chave-nfe">Testar no navegador</a> ·
+  <a href="../../js/chave-nfe">TypeScript</a> ·
+  <a href="../../php/chave-nfe">PHP</a> ·
+  <a href="../../python/chave-nfe">Python</a>
+</p>
+
+<br>
+
+A chave de acesso tem 44 posições e o mesmo formato em todos estes documentos fiscais eletrônicos:
+NF-e, NFC-e, CT-e, CT-e OS, MDF-e, BP-e, GTV-e, NF3e, NFCom, NFAg, NFGas e DC-e. Confere o tamanho,
+os caracteres (letras só no CNPJ alfanumérico), a UF, o mês, o modelo, o dígito verificador e o CNPJ
+ou CPF do emitente, e lê cada campo da chave.
 
 ## Instalação
 
@@ -80,7 +100,9 @@ ChaveNfe.generateAlphanumeric("65", true); // uma chave de NFC-e com CNPJ alfanu
 do TypeScript. Um modelo fora da tabela abaixo, ou `null`, em `generate()` lança
 `IllegalArgumentException`.
 
-Motivos de rejeição, na ordem em que são verificados (as listas vêm antes do cálculo):
+### Motivos de rejeição
+
+Na ordem em que são verificados (as listas vêm antes do cálculo):
 
 | `reason`          | Quando                                                                                |
 | ----------------- | ------------------------------------------------------------------------------------- |
@@ -164,4 +186,5 @@ A forma de emissão (`tpEmis`) não é conferida: os valores mudam de um documen
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](LICENSE) · Parte da [Capibr](https://github.com/capibr), ferramentas abertas para o que só
+existe no Brasil.
