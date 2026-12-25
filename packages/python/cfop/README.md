@@ -1,16 +1,36 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/cfop"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# capibr-cfop
+<h1 align="center">capibr-cfop</h1>
 
-A Tabela de CFOP (Código Fiscal de Operações e Prestações) para Python, pelo Informe Técnico
-2023.002 do Portal da NF-e: os 619 códigos da versão 2.10, com título, descrição, vigência e os
-indicadores da tabela, consulta pelo código, validação numa data, formatação e busca sem acentos.
-Funciona offline, com a tabela embutida no pacote. A mesma API existe em TypeScript
-([`@capibr/cfop`](https://github.com/capibr/br/tree/main/packages/js/cfop)), em PHP
-([`capibr/cfop`](https://github.com/capibr/br/tree/main/packages/php/cfop)) e em Java
-([`capibr-cfop`](https://github.com/capibr/br/tree/main/packages/java/cfop)).
+<p align="center">
+  <strong>A tabela de CFOP da NF-e, com consulta, vigência e busca sem acentos, para Python.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em TypeScript, PHP e Java.
+</p>
 
-**Documentação completa: [capibr.github.io/bibliotecas/cfop](https://capibr.github.io/bibliotecas/cfop)**
+<p align="center">
+  <a href="https://pypi.org/project/capibr-cfop/"><img src="https://img.shields.io/pypi/v/capibr-cfop?style=flat-square&color=1F9D55&label=pypi" alt="Versão no PyPI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://www.python.org"><img src="https://img.shields.io/pypi/pyversions/capibr-cfop?style=flat-square&color=15402A" alt="Python"></a>
+  <a href="https://github.com/capibr/br/blob/main/packages/python/cfop/LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/cfop"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#cfop">Testar no navegador</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/js/cfop">TypeScript</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/php/cfop">PHP</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/java/cfop">Java</a>
+</p>
+
+<br>
+
+Segue o Informe Técnico 2023.002 do Portal da NF-e: os 619 códigos da versão 2.10 da tabela de CFOP
+(Código Fiscal de Operações e Prestações), com título, descrição, vigência e os indicadores da
+tabela, consulta pelo código, validação numa data, formatação e busca sem acentos. A tabela vem
+embutida no pacote.
 
 ## Instalação
 
@@ -133,4 +153,5 @@ arquivos gerados (o próprio script diz como).
 
 ## Licença
 
-[MIT](https://github.com/capibr/br/blob/main/packages/python/cfop/LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/python/cfop/LICENSE) · Parte da
+[Capibr](https://github.com/capibr), ferramentas abertas para o que só existe no Brasil.

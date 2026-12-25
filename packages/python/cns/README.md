@@ -1,16 +1,35 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/cns"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# capibr-cns
+<h1 align="center">capibr-cns</h1>
 
-Validação, formatação e geração de CNS (Cartão Nacional de Saúde, o cartão do SUS) para Python.
-Funciona offline e segue a rotina de validação do Ministério da Saúde: o cartão definitivo (começa
-com 1 ou 2) é montado a partir de um PIS, e o provisório (começa com 7, 8 ou 9) precisa ter a soma
-ponderada divisível por 11. A mesma API existe em TypeScript
-([`@capibr/cns`](https://github.com/capibr/br/tree/main/packages/js/cns)), em PHP
-([`capibr/cns`](https://github.com/capibr/br/tree/main/packages/php/cns)) e em Java
-([`capibr-cns`](https://github.com/capibr/br/tree/main/packages/java/cns)).
+<p align="center">
+  <strong>Validação, formatação e geração do CNS, o cartão do SUS, para Python.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em TypeScript, PHP e Java.
+</p>
 
-**Documentação completa: [capibr.github.io/bibliotecas/cns](https://capibr.github.io/bibliotecas/cns)**
+<p align="center">
+  <a href="https://pypi.org/project/capibr-cns/"><img src="https://img.shields.io/pypi/v/capibr-cns?style=flat-square&color=1F9D55&label=pypi" alt="Versão no PyPI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://www.python.org"><img src="https://img.shields.io/pypi/pyversions/capibr-cns?style=flat-square&color=15402A" alt="Python"></a>
+  <a href="https://github.com/capibr/br/blob/main/packages/python/cns/LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/cns"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#cns">Testar no navegador</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/js/cns">TypeScript</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/php/cns">PHP</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/java/cns">Java</a>
+</p>
+
+<br>
+
+Segue a rotina de validação do Ministério da Saúde: o cartão definitivo (começa com 1 ou 2) é
+montado a partir de um PIS, e o provisório (começa com 7, 8 ou 9) precisa ter a soma ponderada
+divisível por 11.
 
 ## Instalação
 
@@ -70,8 +89,9 @@ lista de permissão vence tudo, inclusive o dígito verificador, e um valor acei
 | `generate(formatted=False)` | `generate(f)` | Um CNS provisório válido e aleatório, para dados de teste                                    |
 | `Cns(v)`                    | `new Cns(v)`  | Mesmo comportamento, com `allow_list()`, `deny_list()`, `validate_or_fail()` e `raw()`       |
 
-Motivos de rejeição (`ReasonCode`), na ordem em que são verificados (as listas vêm antes do
-cálculo):
+### Motivos de rejeição
+
+Os valores de `ReasonCode`, na ordem em que são verificados (as listas vêm antes do cálculo):
 
 | `reason`          | Quando                                                              |
 | ----------------- | ------------------------------------------------------------------- |
@@ -94,4 +114,5 @@ repetível, passe uma fonte com semente: `capibr.core.use_source(random.Random(4
 
 ## Licença
 
-[MIT](https://github.com/capibr/br/blob/main/packages/python/cns/LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/python/cns/LICENSE) · Parte da
+[Capibr](https://github.com/capibr), ferramentas abertas para o que só existe no Brasil.

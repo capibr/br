@@ -1,20 +1,37 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/pix-copia-e-cola"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# capibr-pix-copia-e-cola
+<h1 align="center">capibr-pix-copia-e-cola</h1>
 
-Leitura, validação e geração do Pix copia e cola (BR Code) para Python: o texto que o pagador cola
-no app do banco. Confere a estrutura (ID, tamanho e valor de cada campo), os campos obrigatórios, a
-chave PIX (pelo [`capibr-pix`](https://github.com/capibr/br/tree/main/packages/python/pix)) e o
-CRC16, e devolve os campos lidos: chave, valor,
-recebedor, cidade, txid e os demais. Funciona offline: não busca o payload de um código dinâmico nem
-consulta o DICT. A mesma API existe em TypeScript
-([`@capibr/pix-copia-e-cola`](https://github.com/capibr/br/tree/main/packages/js/pix-copia-e-cola)),
-em PHP
-([`capibr/pix-copia-e-cola`](https://github.com/capibr/br/tree/main/packages/php/pix-copia-e-cola))
-e em Java
-([`capibr-pix-copia-e-cola`](https://github.com/capibr/br/tree/main/packages/java/pix-copia-e-cola)).
+<p align="center">
+  <strong>Leitura, validação e geração do Pix copia e cola (BR Code) para Python.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em TypeScript, PHP e Java.
+</p>
 
-**Documentação completa: [capibr.github.io/bibliotecas/pix-copia-e-cola](https://capibr.github.io/bibliotecas/pix-copia-e-cola)**
+<p align="center">
+  <a href="https://pypi.org/project/capibr-pix-copia-e-cola/"><img src="https://img.shields.io/pypi/v/capibr-pix-copia-e-cola?style=flat-square&color=1F9D55&label=pypi" alt="Versão no PyPI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://www.python.org"><img src="https://img.shields.io/pypi/pyversions/capibr-pix-copia-e-cola?style=flat-square&color=15402A" alt="Python"></a>
+  <a href="https://github.com/capibr/br/blob/main/packages/python/pix-copia-e-cola/LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/pix-copia-e-cola"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#pix-copia-e-cola">Testar no navegador</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/js/pix-copia-e-cola">TypeScript</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/php/pix-copia-e-cola">PHP</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/java/pix-copia-e-cola">Java</a>
+</p>
+
+<br>
+
+O Pix copia e cola é o texto do BR Code (o mesmo do QR Code do Pix) que a pessoa cola no aplicativo
+do banco. Confere a estrutura (ID, tamanho e valor de cada campo), os campos obrigatórios, a chave
+PIX (pelo [`capibr-pix`](https://github.com/capibr/br/tree/main/packages/python/pix)) e o CRC16, e
+devolve os campos lidos: chave, valor, recebedor, cidade, txid e os demais. Não busca o payload de
+um código dinâmico nem consulta o DICT.
 
 ## Instalação
 
@@ -60,7 +77,9 @@ padrão) e `unique`; lança `ValueError` quando um campo não cabe no BR Code.
 (`point_of_initiation_method`, `key_type`, `additional_info`, `merchant_category_code` e assim por
 diante); `to_dict()` dá os nomes do TypeScript.
 
-Motivos de rejeição, na ordem em que são verificados (as listas vêm antes):
+### Motivos de rejeição
+
+Na ordem em que são verificados (as listas vêm antes):
 
 | `reason`          | Quando                                                                                                                                                                                                                                                           |
 | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -119,4 +138,5 @@ de um código dinâmico nem consulta a chave no DICT.
 
 ## Licença
 
-[MIT](https://github.com/capibr/br/blob/main/packages/python/pix-copia-e-cola/LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/python/pix-copia-e-cola/LICENSE) · Parte da
+[Capibr](https://github.com/capibr), ferramentas abertas para o que só existe no Brasil.

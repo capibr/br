@@ -1,14 +1,34 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/ddd"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# capibr-ddd
+<h1 align="center">capibr-ddd</h1>
 
-Códigos DDD (Códigos Nacionais) do Brasil para Python, conforme o plano de numeração da Anatel: os
-67 códigos em vigor, a UF de cada um, as UFs que ele alcança e as principais cidades. A mesma API
-existe em TypeScript ([`@capibr/ddd`](https://github.com/capibr/br/tree/main/packages/js/ddd)), em
-PHP ([`capibr/ddd`](https://github.com/capibr/br/tree/main/packages/php/ddd)) e em Java
-([`capibr-ddd`](https://github.com/capibr/br/tree/main/packages/java/ddd)).
+<p align="center">
+  <strong>Os códigos DDD da Anatel, com a UF e as principais cidades de cada um, para Python.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em TypeScript, PHP e Java.
+</p>
 
-**Documentação completa: [capibr.github.io/bibliotecas/ddd](https://capibr.github.io/bibliotecas/ddd)**
+<p align="center">
+  <a href="https://pypi.org/project/capibr-ddd/"><img src="https://img.shields.io/pypi/v/capibr-ddd?style=flat-square&color=1F9D55&label=pypi" alt="Versão no PyPI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://www.python.org"><img src="https://img.shields.io/pypi/pyversions/capibr-ddd?style=flat-square&color=15402A" alt="Python"></a>
+  <a href="https://github.com/capibr/br/blob/main/packages/python/ddd/LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/ddd"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#ddd">Testar no navegador</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/js/ddd">TypeScript</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/php/ddd">PHP</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/java/ddd">Java</a>
+</p>
+
+<br>
+
+A tabela segue o plano de numeração da Anatel: os 67 códigos em vigor (os Códigos Nacionais) e, para
+cada um, a UF, as UFs que ele alcança e as principais cidades atendidas.
 
 ## Instalação
 
@@ -76,4 +96,5 @@ Despacho Decisório nº 17/2025/PRRE/SPR); quando um código mudar, a tabela em
 
 ## Licença
 
-[MIT](https://github.com/capibr/br/blob/main/packages/python/ddd/LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/python/ddd/LICENSE) · Parte da
+[Capibr](https://github.com/capibr), ferramentas abertas para o que só existe no Brasil.

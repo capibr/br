@@ -1,16 +1,36 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/chave-nfe"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# capibr-chave-nfe
+<h1 align="center">capibr-chave-nfe</h1>
 
-Validação, formatação, leitura e geração da chave de acesso de 44 posições da NF-e, NFC-e, CT-e,
-CT-e OS, MDF-e, BP-e, GTV-e, NF3e, NFCom, NFAg, NFGas e DC-e para Python. Confere o tamanho, os
-caracteres (letras só no CNPJ alfanumérico), a UF, o mês, o modelo, o dígito verificador e o CNPJ ou
-CPF do emitente, e lê cada campo da chave. A mesma API existe em TypeScript
-([`@capibr/chave-nfe`](https://github.com/capibr/br/tree/main/packages/js/chave-nfe)), em PHP
-([`capibr/chave-nfe`](https://github.com/capibr/br/tree/main/packages/php/chave-nfe)) e em Java
-([`capibr-chave-nfe`](https://github.com/capibr/br/tree/main/packages/java/chave-nfe)).
+<p align="center">
+  <strong>Validação, formatação, leitura e geração da chave de acesso da NF-e e afins para Python.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em TypeScript, PHP e Java.
+</p>
 
-**Documentação completa: [capibr.github.io/bibliotecas/chave-nfe](https://capibr.github.io/bibliotecas/chave-nfe)**
+<p align="center">
+  <a href="https://pypi.org/project/capibr-chave-nfe/"><img src="https://img.shields.io/pypi/v/capibr-chave-nfe?style=flat-square&color=1F9D55&label=pypi" alt="Versão no PyPI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://www.python.org"><img src="https://img.shields.io/pypi/pyversions/capibr-chave-nfe?style=flat-square&color=15402A" alt="Python"></a>
+  <a href="https://github.com/capibr/br/blob/main/packages/python/chave-nfe/LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/chave-nfe"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#chave-nfe">Testar no navegador</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/js/chave-nfe">TypeScript</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/php/chave-nfe">PHP</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/java/chave-nfe">Java</a>
+</p>
+
+<br>
+
+A chave de acesso tem 44 posições e o mesmo formato em todos estes documentos fiscais eletrônicos:
+NF-e, NFC-e, CT-e, CT-e OS, MDF-e, BP-e, GTV-e, NF3e, NFCom, NFAg, NFGas e DC-e. Confere o tamanho,
+os caracteres (letras só no CNPJ alfanumérico), a UF, o mês, o modelo, o dígito verificador e o CNPJ
+ou CPF do emitente, e lê cada campo da chave.
 
 ## Instalação
 
@@ -54,7 +74,9 @@ chave_nfe.generate("65", formatted=True, alphanumeric=True)  # uma chave de NFC-
 `model_name`, `model_type`, `emission_type`, `issuer_kind`, `numeric_code`, `check_digit` e os
 demais); `to_dict()` dá os nomes do TypeScript.
 
-Motivos de rejeição, na ordem em que são verificados (as listas vêm antes do cálculo):
+### Motivos de rejeição
+
+Na ordem em que são verificados (as listas vêm antes do cálculo):
 
 | `reason`          | Quando                                                                                |
 | ----------------- | ------------------------------------------------------------------------------------- |
@@ -138,4 +160,5 @@ A forma de emissão (`tpEmis`) não é conferida: os valores mudam de um documen
 
 ## Licença
 
-[MIT](https://github.com/capibr/br/blob/main/packages/python/chave-nfe/LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/python/chave-nfe/LICENSE) · Parte da
+[Capibr](https://github.com/capibr), ferramentas abertas para o que só existe no Brasil.

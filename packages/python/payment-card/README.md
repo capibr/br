@@ -1,17 +1,35 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/payment-card"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# capibr-payment-card
+<h1 align="center">capibr-payment-card</h1>
 
-Validação, formatação e geração de número de cartão de pagamento para Python. Funciona offline:
-confere o tamanho (8 a 19 dígitos, como na ISO/IEC 7812) e o dígito verificador pelo algoritmo de
+<p align="center">
+  <strong>Validação, formatação e geração de número de cartão de pagamento para Python.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em TypeScript, PHP e Java.
+</p>
+
+<p align="center">
+  <a href="https://pypi.org/project/capibr-payment-card/"><img src="https://img.shields.io/pypi/v/capibr-payment-card?style=flat-square&color=1F9D55&label=pypi" alt="Versão no PyPI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://www.python.org"><img src="https://img.shields.io/pypi/pyversions/capibr-payment-card?style=flat-square&color=15402A" alt="Python"></a>
+  <a href="https://github.com/capibr/br/blob/main/packages/python/payment-card/LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/payment-card"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#payment-card">Testar no navegador</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/js/payment-card">TypeScript</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/php/payment-card">PHP</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/java/payment-card">Java</a>
+</p>
+
+<br>
+
+Confere o tamanho (8 a 19 dígitos, como na ISO/IEC 7812) e o dígito verificador pelo algoritmo de
 Luhn, e tenta identificar a bandeira pelo BIN (Visa, Mastercard, American Express, Elo e Hipercard).
-Não diz se o cartão existe, está ativo ou tem limite. A mesma API existe em TypeScript
-([`@capibr/payment-card`](https://github.com/capibr/br/tree/main/packages/js/payment-card)), em PHP
-([`capibr/payment-card`](https://github.com/capibr/br/tree/main/packages/php/payment-card)) e em
-Java ([`capibr-payment-card`](https://github.com/capibr/br/tree/main/packages/java/payment-card)).
-
-**Documentação completa:
-[capibr.github.io/bibliotecas/payment-card](https://capibr.github.io/bibliotecas/payment-card)**
+Não diz se o cartão existe, está ativo ou tem limite.
 
 ## Instalação
 
@@ -66,8 +84,9 @@ um valor aceito por ela não traz `meta`. O tipo `CardBrand` (um `Literal` com `
 | `generate(brand="visa", formatted=False)` | `generate(b, f)`     | Um número de teste da bandeira pedida                                                        |
 | `PaymentCard(v)`                          | `new PaymentCard(v)` | Mesmo comportamento, com `allow_list()`, `deny_list()`, `validate_or_fail()` e `raw()`       |
 
-Motivos de rejeição (`ReasonCode`), na ordem em que são verificados (as listas vêm antes do
-cálculo):
+### Motivos de rejeição
+
+Os valores de `ReasonCode`, na ordem em que são verificados (as listas vêm antes do cálculo):
 
 | `reason`          | Quando                                                           |
 | ----------------- | ---------------------------------------------------------------- |
@@ -113,4 +132,5 @@ demais de 12 a 19 dígitos. Com menos de 12 ou mais de 19 dígitos, devolve só 
 
 ## Licença
 
-[MIT](https://github.com/capibr/br/blob/main/packages/python/payment-card/LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/python/payment-card/LICENSE) · Parte da
+[Capibr](https://github.com/capibr), ferramentas abertas para o que só existe no Brasil.

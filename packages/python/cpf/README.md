@@ -1,15 +1,34 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/cpf"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# capibr-cpf
+<h1 align="center">capibr-cpf</h1>
 
-Validação, formatação e geração de CPF (Cadastro de Pessoas Físicas) para Python. Funciona offline:
-confere o tamanho, as sequências reservadas (`111.111.111-11`) e os dois dígitos verificadores
-(módulo 11), e informa a região fiscal pelo nono dígito. A mesma API existe em TypeScript
-([`@capibr/cpf`](https://github.com/capibr/br/tree/main/packages/js/cpf)), em PHP
-([`capibr/cpf`](https://github.com/capibr/br/tree/main/packages/php/cpf)) e em Java
-([`capibr-cpf`](https://github.com/capibr/br/tree/main/packages/java/cpf)).
+<p align="center">
+  <strong>Validação, formatação e geração de CPF para Python.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em TypeScript, PHP e Java.
+</p>
 
-**Documentação completa: [capibr.github.io/bibliotecas/cpf](https://capibr.github.io/bibliotecas/cpf)**
+<p align="center">
+  <a href="https://pypi.org/project/capibr-cpf/"><img src="https://img.shields.io/pypi/v/capibr-cpf?style=flat-square&color=1F9D55&label=pypi" alt="Versão no PyPI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://www.python.org"><img src="https://img.shields.io/pypi/pyversions/capibr-cpf?style=flat-square&color=15402A" alt="Python"></a>
+  <a href="https://github.com/capibr/br/blob/main/packages/python/cpf/LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/cpf"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#validador-de-cpf">Testar no navegador</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/js/cpf">TypeScript</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/php/cpf">PHP</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/java/cpf">Java</a>
+</p>
+
+<br>
+
+Confere o tamanho, as sequências reservadas (`111.111.111-11`) e os dois dígitos verificadores
+(módulo 11), e informa a região fiscal pelo nono dígito.
 
 ## Instalação
 
@@ -70,8 +89,9 @@ de permissão vence tudo, inclusive o dígito verificador, e um valor aceito por
 | `generate(formatted=False)` | `generate(f)` | Um CPF válido e aleatório, para dados de teste                                           |
 | `Cpf(v)`                    | `new Cpf(v)`  | Mesmo comportamento, com `allow_list()`, `deny_list()`, `validate_or_fail()` e `raw()`   |
 
-Motivos de rejeição (`ReasonCode`), na ordem em que são verificados (as listas vêm antes do
-cálculo):
+### Motivos de rejeição
+
+Os valores de `ReasonCode`, na ordem em que são verificados (as listas vêm antes do cálculo):
 
 | `reason`          | Quando                                                         |
 | ----------------- | -------------------------------------------------------------- |
@@ -80,6 +100,8 @@ cálculo):
 | `wrong_length`    | Não sobram 11 dígitos depois de tirar o resto                  |
 | `known_invalid`   | Os 11 dígitos são iguais (`000.000.000-00` a `999.999.999-99`) |
 | `bad_check_digit` | Os dígitos verificadores não batem                             |
+
+### Região fiscal
 
 `meta.uf` traz a região fiscal do nono dígito, que é um grupo de estados e não um estado só:
 
@@ -97,4 +119,5 @@ semente: `capibr.core.use_source(random.Random(42).randint)`.
 
 ## Licença
 
-[MIT](https://github.com/capibr/br/blob/main/packages/python/cpf/LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/python/cpf/LICENSE) · Parte da
+[Capibr](https://github.com/capibr), ferramentas abertas para o que só existe no Brasil.

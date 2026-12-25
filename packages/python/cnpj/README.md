@@ -1,16 +1,35 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/cnpj"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# capibr-cnpj
+<h1 align="center">capibr-cnpj</h1>
 
-Validação, formatação e geração de CNPJ (Cadastro Nacional da Pessoa Jurídica) para Python, no
-formato numérico e no **CNPJ alfanumérico** que a Receita Federal emite a partir de julho de 2026.
-Funciona offline: confere o tamanho, os caracteres, as sequências reservadas (`00.000.000/0000-00`)
-e os dois dígitos verificadores (módulo 11), e informa se é matriz e se é alfanumérico. A mesma API
-existe em TypeScript ([`@capibr/cnpj`](https://github.com/capibr/br/tree/main/packages/js/cnpj)), em
-PHP ([`capibr/cnpj`](https://github.com/capibr/br/tree/main/packages/php/cnpj)) e em Java
-([`capibr-cnpj`](https://github.com/capibr/br/tree/main/packages/java/cnpj)).
+<p align="center">
+  <strong>Validação, formatação e geração de CNPJ, numérico e alfanumérico, para Python.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em TypeScript, PHP e Java.
+</p>
 
-**Documentação completa: [capibr.github.io/bibliotecas/cnpj](https://capibr.github.io/bibliotecas/cnpj)**
+<p align="center">
+  <a href="https://pypi.org/project/capibr-cnpj/"><img src="https://img.shields.io/pypi/v/capibr-cnpj?style=flat-square&color=1F9D55&label=pypi" alt="Versão no PyPI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://www.python.org"><img src="https://img.shields.io/pypi/pyversions/capibr-cnpj?style=flat-square&color=15402A" alt="Python"></a>
+  <a href="https://github.com/capibr/br/blob/main/packages/python/cnpj/LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/cnpj"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#validador-de-cnpj">Testar no navegador</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/js/cnpj">TypeScript</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/php/cnpj">PHP</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/java/cnpj">Java</a>
+</p>
+
+<br>
+
+Aceita o formato numérico e o **CNPJ alfanumérico**, que a Receita Federal emite a partir de julho
+de 2026. Confere o tamanho, os caracteres, as sequências reservadas (`00.000.000/0000-00`) e os dois
+dígitos verificadores (módulo 11), e informa se é matriz e se é alfanumérico.
 
 ## Instalação
 
@@ -75,8 +94,9 @@ verificador, e um valor aceito por ela não traz `meta`.
 | `generate(formatted=False, alphanumeric=False)` | `generate(f, a)` | Um CNPJ válido e aleatório, para dados de teste                                              |
 | `Cnpj(v)`                                       | `new Cnpj(v)`    | Mesmo comportamento, com `allow_list()`, `deny_list()`, `validate_or_fail()` e `raw()`       |
 
-Motivos de rejeição (`ReasonCode`), na ordem em que são verificados (as listas vêm antes do
-cálculo):
+### Motivos de rejeição
+
+Os valores de `ReasonCode`, na ordem em que são verificados (as listas vêm antes do cálculo):
 
 | `reason`          | Quando                                                                              |
 | ----------------- | ----------------------------------------------------------------------------------- |
@@ -119,4 +139,5 @@ Letras minúsculas de `a` a `z` são aceitas e convertidas para maiúsculas (`st
 
 ## Licença
 
-[MIT](https://github.com/capibr/br/blob/main/packages/python/cnpj/LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/python/cnpj/LICENSE) · Parte da
+[Capibr](https://github.com/capibr), ferramentas abertas para o que só existe no Brasil.
