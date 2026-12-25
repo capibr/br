@@ -127,7 +127,7 @@ repository enforces it; "(no check)" means nothing but review enforces it.
    characters anywhere: use commas, colons or parentheses. Check: the `format` job in
    `.github/workflows/ci.yml` (Prettier, then a `git grep` for U+2014). The package CHANGELOGs
    (`packages/*/*/CHANGELOG.md`) are in `.prettierignore`: Release Please writes them in its own
-   markdown, and Prettier would rewrite them and fail on every release pull request. Do not
+   markdown, and Prettier would rewrite them and fail on the release pull request. Do not
    format them by hand.
 7. **Commit messages and PR titles are Conventional Commits.** `<type>(<scope>): <description>`,
    scope from the `commitlint.config.js` list: every package name (`core`, `cpf`, `cnpj`, `pix`,
@@ -138,18 +138,18 @@ repository enforces it; "(no check)" means nothing but review enforces it.
    `php`, `python`, `java`, `ci`, `deps`, `docs` and `spec` (a scope outside the list is an error, a
    missing scope is a warning). Merges are squash-only, so the pull request title becomes the commit
    on `main`. Check: `.github/workflows/commitlint.yml` on the PR title (bot PRs are skipped). There
-   are no git hooks in this repository. Release Please titles its pull requests
-   `chore: release <component> <version>` (`pull-request-title-pattern` in
-   `release-please-config.json`), with no scope, so they pass commitlint when a GitHub App token
-   opens them.
+   are no git hooks in this repository. Release Please keeps one release pull request for every
+   package, titled `chore: release main` (`group-pull-request-title-pattern` in
+   `release-please-config.json`), with no scope, so it passes commitlint when a GitHub App token
+   opens it.
 8. **One package per document, in every language.** A new document gets `packages/js/<name>` and
    `packages/php/<name>` (and `packages/python/<name>` and `packages/java/<name>`, under rules 13
    and 14), a `spec/<name>.json`, and a line in `release-please-config.json` and
    `.release-please-manifest.json`, in the Composer directories of `.github/dependabot.yml`, in the
    `commitlint.config.js` scopes and in the root README table, in the `workspaces` list of the root
-   `package.json` after the packages it depends on (that list sets the build order), and in
-   `.github/workflows/release.yml` (a `<name>_released` output of the `release-please` job, with `_`
-   for the hyphen, and its condition and step in `publish-npm`). The PHP package keeps the
+   `package.json` after the packages it depends on (that list sets the build order and the npm
+   publish order; `.github/workflows/release.yml` needs no edit, since it publishes the paths
+   `scripts/release-plan.js` reads from `release-please-config.json`). The PHP package keeps the
    `.gitattributes` copied from `cpf` (what stays out of the Packagist archive) and gets a mirror,
    `capibr/php-<name>`, registered on Packagist (see "Where things live"). CI needs no edit: it
    finds the package and its dependencies from its manifest (see "What CI runs"). The JS package
@@ -217,9 +217,9 @@ repository enforces it; "(no check)" means nothing but review enforces it.
     stays with Prettier). A document package depends on `capibr-core>=0.1.0,<0.2` only (plus the
     same siblings as in rule 9), with dev tools in `[dependency-groups]`. A Python port gets
     `packages/python/<name>`, a `py-<name>` component in `release-please-config.json` and
-    `.release-please-manifest.json`, a pip directory in `.github/dependabot.yml` and a
-    `py_<name>_released` output with its condition and step in `publish-pypi`
-    (`.github/workflows/release.yml`). Its module exposes the class plus `is_valid`, `validate`,
+    `.release-please-manifest.json` and a pip directory in `.github/dependabot.yml`
+    (`publish-pypi` in `.github/workflows/release.yml` needs no edit). Its module exposes the
+    class plus `is_valid`, `validate`,
     `format`, `strip` and `generate`, with snake_case names (`allow_list`, `validate_or_fail`,
     `ReasonCode.BAD_CHECK_DIGIT`) and keyword-only boolean options (`generate(formatted=True)`). A
     generator with no mask to apply (`cnh`, `renavam`, `titulo-eleitor`, `certidao`) takes no
@@ -247,9 +247,9 @@ repository enforces it; "(no check)" means nothing but review enforces it.
     `module-info.java`, a `<module>` in `packages/java/pom.xml` and a `java-<name>` component
     (release type `simple`, the POM version and the `README.md` install snippet in `extra-files`) in
     `release-please-config.json` and
-    `.release-please-manifest.json`, a `java_<name>_released` output with its condition and line in
-    `publish-maven` (`.github/workflows/release.yml`) (CI needs no edit: `scripts/ci-select.js`
-    reads the siblings from its `pom.xml`). Its class mirrors the TypeScript API in camelCase, with
+    `.release-please-manifest.json` (neither CI nor `publish-maven` in
+    `.github/workflows/release.yml` needs an edit: `scripts/ci-select.js` reads the siblings from
+    its `pom.xml`). Its class mirrors the TypeScript API in camelCase, with
     the helpers as static methods (`Cpf.validate(v)`, `isValid`, `format`, `strip`,
     `generate(boolean formatted)`), list methods that return the class itself, `null` as the value
     that is not a string (`invalid_format`), `ReasonCode.BAD_CHECK_DIGIT` with `code()` giving the
@@ -487,18 +487,26 @@ repository enforces it; "(no check)" means nothing but review enforces it.
   sit in `src/test/java` of each package, each with a `SpecFiles` helper that finds `spec/`.
 - `.github/workflows/`: `ci.yml` (select, format, JS, PHP, Python and Java matrices per package,
   CI result; see "What CI runs"), `commitlint.yml`,
-  `release.yml` (Release Please, then npm trusted publishing through OIDC: no `NPM_TOKEN`; PyPI
+  `release.yml` (Release Please, then `scripts/release-plan.js` picks what to publish, then npm
+  trusted publishing through OIDC: no `NPM_TOKEN`; PyPI
   trusted publishing too, off until the repository variable `PYPI_PUBLISH` is `true`; Maven
   Central through the Central Portal with GPG signing, off until `MAVEN_PUBLISH` is `true`;
   `split-php`, which pushes each released PHP package to its read-only mirror
   `capibr/php-<name>` for Packagist, off until `PHP_SPLIT` is `true`; when the variable
   `RELEASE_APP_CLIENT_ID` and the secret `RELEASE_APP_PRIVATE_KEY` are set, Release Please opens
-  its pull requests with an org GitHub App token so CI runs on them, and falls back to
+  its pull request with an org GitHub App token so CI runs on it, and falls back to
   `GITHUB_TOKEN` without them),
   `codeql.yml` and `scorecard.yml` (informational, not required checks). Every action is pinned
   to a full commit SHA with its version in a comment; keep it that way.
-- Releases: `release-please-config.json` and `.release-please-manifest.json` at the root, one
-  release pull request per package. Tags: `<name>-v*` for a JS package, `php-<name>-v*` for a PHP
+- Releases: `release-please-config.json` and `.release-please-manifest.json` at the root, with
+  `separate-pull-requests: false`: one release pull request, `chore: release main`, carries the
+  new version and CHANGELOG of every package that changed (and, for JavaScript, the `^` ranges
+  between the packages and `package-lock.json`; the `node-workspace` plugin keeps `merge: false`,
+  since the manifest's own merge step already folds every package into that pull request). Each
+  package keeps its own version. Its merge triggers one `Release` run that creates every tag and
+  GitHub release and publishes every released package: npm in the root `workspaces` order (`core`
+  first), PyPI, Maven Central in one reactor (dependents compile against the reactor's `core`) and
+  the PHP mirrors. Tags: `<name>-v*` for a JS package, `php-<name>-v*` for a PHP
   one, `py-<name>-v*` for a Python one and `java-<name>-v*` for a Java one (`cpf-v*`, `php-cpf-v*`,
   `py-cpf-v*`, `java-cpf-v*`), one entry per package and language in `release-please-config.json`.
   Before 1.0 a breaking change bumps the minor and `feat`/`fix` bump the patch, so the `^0.1` ranges
@@ -517,11 +525,20 @@ repository enforces it; "(no check)" means nothing but review enforces it.
   `feat:` title and a `BEGIN_COMMIT_OVERRIDE` / `END_COMMIT_OVERRIDE` block in its description
   holding that same line: GitHub's default squash message lists every branch commit, some with
   old scopes and at least one that Release Please reads as breaking, which would take every
-  package to 0.2.0. Merge the release pull requests that follow one at a time, waiting for each
-  `Release` run: JavaScript in the root `workspaces` order, starting with the pull request that
-  carries `package-lock.json`; Python with `py-core` first; Java with `java-core` first, waiting
-  for its Maven Central publish before its dependents. Re-run the failed jobs of a publish that
-  failed.
+  package to 0.2.0. The release pull request that follows is merged like any other, once its
+  CI passes; there is no merge order.
+- When a `Release` run fails, use **Re-run failed jobs**; the run is idempotent.
+  `scripts/release-plan.js` (tests: `scripts/release-plan.test.js`) joins the releases the action
+  created in this attempt with every path whose current manifest version has its tag pointing at
+  the run's commit, so a run that stopped halfway through creating the releases (a GitHub rate
+  limit, for instance) publishes every package of the release on the retry, and never a package
+  from code other than the release commit. Each publish job skips what its registry already has:
+  `publish-npm` asks the registry for `name@version` before each `npm publish`, `publish-pypi`
+  uploads with `skip-existing`, `publish-maven` passes `ignorePublishedComponents` to the Central
+  Portal plugin, and `split-php` only pushes what the mirror already holds. A retry that fails
+  with "Duplicate release tag" passes on the next one. To publish later what a registry missed
+  (one switched on after the merge), run `Release` by hand from one of the release tags
+  (`core-v0.1.1`).
 - `.github/`: issue forms, pull request template, `dependabot.yml`, `CODEOWNERS`,
   `FUNDING.yml`.
 

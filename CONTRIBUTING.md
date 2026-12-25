@@ -389,11 +389,10 @@ O CPF é o modelo. Para um documento `<doc>`:
    módulos de `packages/java`), no
    escopo do `commitlint.config.js`, na tabela do README, no `packages/java/pom.xml` (o
    `<module>`) e na lista `workspaces` do `package.json` da raiz, depois dos pacotes de que ele
-   depende (a ordem da lista é a ordem do build). No `.github/workflows/release.yml`, cada
-   linguagem publicada ganha a sua saída no job `release-please` (`<doc>_released`,
-   `py_<doc>_released` e `java_<doc>_released`, com `_` no lugar do hífen) e a sua condição e o seu
-   passo no job que publica (`publish-npm`, `publish-pypi` e `publish-maven`). O CI não precisa
-   de mudança: ele acha o pacote e as dependências dele pelo manifesto (veja "O que o CI roda").
+   depende (a ordem da lista é a ordem do build e a da publicação no npm). Nem o CI nem o
+   `.github/workflows/release.yml` precisam de mudança: o CI acha o pacote e as dependências dele
+   pelo manifesto (veja "O que o CI roda") e o `release.yml` publica os caminhos que o
+   `scripts/release-plan.js` lê do `release-please-config.json`.
    O pacote PHP leva o `.gitattributes` do `cpf` (o que fica fora do zip do Packagist) e ganha o
    seu espelho `capibr/php-<doc>`, cadastrado no Packagist (veja "PHP no Packagist").
 
@@ -453,9 +452,8 @@ e Java.
 - O merge é sempre squash, então o título do pull request vira o commit na `main` e decide a
   próxima versão: `feat` sobe a versão, `fix` e `perf` também; `docs`, `test`, `ci` e `chore`
   não geram versão. Uma mudança que quebra a API leva `!` (`feat(cpf)!: ...`).
-- Os pull requests de release do Release Please se chamam `chore: release <componente> <versão>`
-  (`chore: release cpf 0.1.1`, `chore: release php-cpf 0.1.1`), sem escopo, e assim passam no
-  commitlint quando são abertos com o token do GitHub App (veja "Publicação").
+- O pull request de release do Release Please se chama `chore: release main`, sem escopo, e assim
+  passa no commitlint quando é aberto com o token do GitHub App (veja "Publicação").
 - Crie o branch a partir da `main` com um nome que diga o que é (`feat/cnpj`).
 - Preencha o modelo do pull request, incluindo se um agente de IA ajudou a escrever a mudança.
 
@@ -465,14 +463,18 @@ As versões saem pelo [Release Please](https://github.com/googleapis/release-ple
 (`.github/workflows/release.yml`):
 
 1. A cada push na `main`, o Release Please lê os commits e mantém **um pull request de release
-   por pacote**, com a versão nova e o CHANGELOG.
-2. Ao fazer o merge desse pull request, ele cria a tag e o release no GitHub. A tag leva o nome do
-   pacote: `<pacote>-v0.1.1` para os pacotes JavaScript (`cpf-v0.1.1`), `php-<pacote>-v0.1.1` para
+   só, para todos os pacotes** (`chore: release main`), com a versão nova e o CHANGELOG de cada
+   pacote que muda e, nos pacotes JavaScript, as faixas `^` das dependências entre eles e o
+   `package-lock.json`. Cada pacote continua com a própria versão.
+2. Ao fazer o merge desse pull request, o workflow `Release` cria, numa execução só, a tag e o
+   release no GitHub de cada pacote lançado e publica todos eles. A tag leva o nome do pacote:
+   `<pacote>-v0.1.1` para os pacotes JavaScript (`cpf-v0.1.1`), `php-<pacote>-v0.1.1` para
    os de PHP (`php-cpf-v0.1.1`), `py-<pacote>-v0.1.1` para os de Python (`py-cpf-v0.1.1`) e
    `java-<pacote>-v0.1.1` para os de Java (`java-cpf-v0.1.1`). A lista completa está no
    `release-please-config.json`.
-3. Quando a release é de um pacote JavaScript, o job `publish-npm` publica no npm com
-   `npm publish --access public`, por **trusted publishing**: o npm confia no workflow por OIDC e
+3. Para os pacotes JavaScript lançados, o job `publish-npm` publica no npm com
+   `npm publish --access public`, na ordem da lista `workspaces` do `package.json` da raiz (o
+   `core` primeiro), por **trusted publishing**: o npm confia no workflow por OIDC e
    **não existe `NPM_TOKEN`** no repositório. A proveniência sai sozinha com o trusted publishing
    quando o repositório é público; o `--provenance` não é passado porque o npm recusa a
    publicação com ele a partir de um repositório privado.
@@ -484,15 +486,15 @@ relativos.
 
 Os CHANGELOGs (`packages/*/*/CHANGELOG.md`) ficam no `.prettierignore`: o Release Please os
 escreve com o markdown dele (listas com `*`, duas linhas em branco antes de cada seção), e o
-Prettier, se os reescrevesse, faria o job Prettier falhar em todo pull request de release e na
-`main` depois do merge dele. Não os formate à mão.
+Prettier, se os reescrevesse, faria o job Prettier falhar no pull request de release e na `main`
+depois do merge dele. Não os formate à mão.
 
 **Token do Release Please (opcional)**: um pull request aberto com o `GITHUB_TOKEN` não dispara
-nenhum workflow, então o CI não roda nos pull requests de release e o check `CI result` nunca
-chega neles. Para o CI rodar, crie um GitHub App na organização `capibr` com as permissões
+nenhum workflow, então o CI não roda no pull request de release e o check `CI result` nunca
+chega nele. Para o CI rodar, crie um GitHub App na organização `capibr` com as permissões
 Contents e Pull requests em leitura e escrita, instale-o no `capibr/br` e defina a variável de
 repositório `RELEASE_APP_CLIENT_ID` (o Client ID do App) e o segredo `RELEASE_APP_PRIVATE_KEY` (a
-chave privada dele). Com os dois, o job `release-please` abre os pull requests com o token do App;
+chave privada dele). Com os dois, o job `release-please` abre o pull request com o token do App;
 sem eles, segue com o `GITHUB_TOKEN`, como antes. O mesmo App escreve nos espelhos PHP (veja "PHP
 no Packagist").
 
@@ -518,17 +520,34 @@ pacotes, tem regras próprias:
     o que levaria todos os pacotes a 0.2.0. Com o bloco, ele lê só a linha de dentro, e cada
     pacote sai em 0.1.1.
 
-2. **Ordem dos pull requests de release**: depois do merge, o Release Please abre um pull request
-   de release por pacote e linguagem. Faça o merge um de cada vez, esperando o workflow `Release`
-   de cada um, nesta ordem:
-    - JavaScript: comece pelo pull request que traz o `package-lock.json` (o Release Please o põe
-      num só) e siga a ordem da lista `workspaces` do `package.json` da raiz;
-    - Python: o `py-core` primeiro, depois os outros;
-    - Java: o `java-core` primeiro, e espere a publicação dele no Maven Central terminar antes do
-      merge dos dependentes; depois os outros.
+2. **Um pull request de release, um merge**: depois do merge, o Release Please abre um pull
+   request só, `chore: release main`, com os 119 pacotes (JavaScript, PHP, Python e Java) em
+   0.1.1. Espere o CI passar nele e faça o merge (squash, como sempre). A execução do `Release`
+   que esse merge dispara cria as 119 tags e os 119 releases e publica tudo: npm na ordem dos
+   `workspaces` (`core` primeiro), PyPI, Maven Central num reactor só (cada pacote compila contra
+   o `core` do próprio reactor) e os espelhos PHP. Não há ordem de merge a seguir.
 
-    Se um job de publicação falhar (um pacote que ainda não chegou ao registro, por exemplo),
-    abra a execução em **Actions** e use **Re-run failed jobs**.
+### Quando uma publicação falha
+
+Abra a execução do `Release` em **Actions** e use **Re-run failed jobs**. A execução pode ser
+repetida quantas vezes for preciso:
+
+- Se o job **Release Please** parou no meio da criação dos releases (um limite de requisições do
+  GitHub, por exemplo), a nova tentativa cria só os que faltam e publica todos os pacotes do
+  release, inclusive os da primeira tentativa: o `scripts/release-plan.js` junta os releases
+  criados agora com os pacotes cuja tag da versão atual aponta para o commit da execução. Se ele
+  falhar de novo com "Duplicate release tag", rode outra vez: os releases já existem todos e a
+  tentativa seguinte passa.
+- Cada job de publicação pula a versão que o registro já tem: o `publish-npm` pergunta ao npm
+  por `<pacote>@<versão>` antes de cada `npm publish`, o `publish-pypi` envia com
+  `skip-existing` e o `publish-maven` passa `ignorePublishedComponents` ao plugin do Central
+  Portal, que deixa de fora do deployment os módulos já publicados. O `split-php` só empurra de
+  novo o que já está no espelho.
+- Para publicar depois o que ficou de fora (um registro ligado depois do merge, por exemplo),
+  rode o workflow `Release` à mão a partir de uma das tags do release: **Run workflow**, **Use
+  workflow from**, a tag `core-v0.1.1`, por exemplo. O commit é o do release, então sai
+  exatamente o código lançado, e só o que falta em cada registro. Se um ambiente (`pypi`,
+  `maven-central`) só aceita a `main`, libere nele também as tags `*-v*`.
 
 ### Passos do mantenedor (uma vez por pacote)
 
@@ -605,15 +624,15 @@ desligado até o mantenedor fazer, uma vez:
 3. **Ligar o job**: em **Settings**, **Secrets and variables**, **Actions**, **Variables**, crie
    a variável `PYPI_PUBLISH` com o valor `true`.
 
-Com isso, o merge do pull request de release de um pacote Python (tag `py-<pacote>-v*`)
-constrói o pacote com `python -m build` e publica no PyPI.
+Com isso, o merge do pull request de release constrói com `python -m build` cada pacote Python
+lançado (tag `py-<pacote>-v*`) e publica todos no PyPI.
 
 ### Java no Maven Central
 
 Os pacotes Java (`io.github.capibr:capibr-core`, `capibr-cpf`, `capibr-cnpj` e os demais) saem pelo
 job `publish-maven`, que assina os arquivos com GPG e os envia pelo Central Portal da Sonatype. O
-pull request de release de um pacote Java (tag `java-<pacote>-v*`) atualiza a versão do `pom.xml` do
-pacote. O job fica desligado até o mantenedor fazer, uma vez:
+pull request de release atualiza a versão do `pom.xml` de cada pacote Java lançado (tag
+`java-<pacote>-v*`). O job fica desligado até o mantenedor fazer, uma vez:
 
 1. **Conta e namespace**: em [central.sonatype.com](https://central.sonatype.com), entre com a
    conta do GitHub e, em **Namespaces**, registre `io.github.capibr`. O Portal pede um
@@ -633,8 +652,9 @@ pacote. O job fica desligado até o mantenedor fazer, uma vez:
 5. **Ligar o job**: em **Settings**, **Secrets and variables**, **Actions**, **Variables**, crie
    a variável `MAVEN_PUBLISH` com o valor `true`.
 
-Com isso, o merge do pull request de release de um pacote Java roda os gates de novo, gera os
-jars de código-fonte e de Javadoc, assina tudo e publica no Maven Central. O POM publicado não
+Com isso, o merge do pull request de release roda os gates de novo nos pacotes Java lançados,
+gera os jars de código-fonte e de Javadoc, assina tudo e publica todos no Maven Central num
+deployment só. O POM publicado não
 aponta para o `capibr-java-parent`, que nunca é publicado: o `flatten-maven-plugin` escreve nele
 os dados herdados.
 
@@ -643,8 +663,9 @@ os dados herdados.
 O Packagist lê um pacote a partir de um repositório com o `composer.json` na raiz, e aqui os
 pacotes PHP ficam em `packages/php/<pacote>`. Por isso cada pacote PHP (`capibr/core`,
 `capibr/cpf` e os demais) tem um espelho só de leitura, `capibr/php-<pacote>` (`capibr/php-cpf`,
-por exemplo), que o job `split-php` do `release.yml` atualiza: no merge de um pull request de
-release de PHP (tag `php-<pacote>-v*`), ele copia o histórico de `packages/php/<pacote>` com
+por exemplo), que o job `split-php` do `release.yml` atualiza: no merge do pull request de
+release, para cada pacote PHP lançado (tag `php-<pacote>-v*`), ele copia o histórico de
+`packages/php/<pacote>` com
 `git subtree split` para a `main` do espelho e cria nele a tag `v<versão>`, que é a que o
 Packagist lê. O `.gitattributes` de cada pacote marca `tests/`, `scripts/` e as configurações das
 ferramentas como `export-ignore`, então o zip que o Composer baixa traz só `src/`,
@@ -658,8 +679,10 @@ repositório. O job fica desligado até o mantenedor fazer, uma vez:
    Release Please" em "Publicação"), com Contents em leitura e escrita. O job usa a variável
    `RELEASE_APP_CLIENT_ID` e o segredo `RELEASE_APP_PRIVATE_KEY`.
 3. **Ligar o job**: em **Settings**, **Secrets and variables**, **Actions**, **Variables**, crie
-   a variável `PHP_SPLIT` com o valor `true`, antes do merge dos pull requests de release de PHP.
-   Um pacote lançado com o job desligado só chega ao espelho no lançamento seguinte dele.
+   a variável `PHP_SPLIT` com o valor `true`, antes do merge do pull request de release. Um
+   pacote lançado com o job desligado chega ao espelho numa execução manual do `Release` a
+   partir de uma das tags do release (veja "Quando uma publicação falha") ou no lançamento
+   seguinte dele.
 4. **Packagist**: depois do primeiro push de cada espelho, em packagist.org, **Submit**, informe
    `https://github.com/capibr/php-<pacote>`. Com a conta do Packagist ligada ao GitHub, ele se
    atualiza sozinho a cada tag nova.
