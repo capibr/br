@@ -20,7 +20,8 @@ valor e segmento. A mesma API existe em TypeScript
 composer require capibr/boleto
 ```
 
-PHP 8.3 ou mais recente. Sem dependências além de [`capibr/core`](../core).
+PHP 8.3 ou mais recente. Sem dependências além de
+[`capibr/core`](https://github.com/capibr/br/tree/main/packages/php/core).
 
 ## Uso
 
@@ -180,4 +181,4 @@ tipos. Por isso uma linha digitável de 47 dígitos começando com `8` é rejeit
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/php/boleto/LICENSE)

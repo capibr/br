@@ -19,7 +19,7 @@ npm install @capibr/renavam
 
 Node.js 22 ou mais recente. Pacote ESM com tipos incluídos; em CommonJS,
 `require('@capibr/renavam')` funciona a partir do Node.js 22.12. Sem dependências além de
-[`@capibr/core`](../core).
+[`@capibr/core`](https://github.com/capibr/br/tree/main/packages/js/core).
 
 ## Uso
 
@@ -87,4 +87,4 @@ de 10 ou 11 vira 0. Um RENAVAM do formato antigo, de 9 dígitos, entra com dois 
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/js/renavam/LICENSE)

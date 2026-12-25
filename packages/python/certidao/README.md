@@ -19,7 +19,8 @@ Nacional, então não diz se o registro existe. A mesma API existe em TypeScript
 pip install capibr-certidao
 ```
 
-Python 3.10 ou mais recente. Sem dependências além de [`capibr-core`](../core). O pacote traz tipos
+Python 3.10 ou mais recente. Sem dependências além de
+[`capibr-core`](https://github.com/capibr/br/tree/main/packages/python/core). O pacote traz tipos
 (`py.typed`).
 
 ## Uso
@@ -118,4 +119,4 @@ só os dígitos, igual a `strip()`.
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/python/certidao/LICENSE)

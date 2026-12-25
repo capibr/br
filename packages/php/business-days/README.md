@@ -20,7 +20,8 @@ em Java
 composer require capibr/business-days
 ```
 
-PHP 8.3 ou mais recente. Sem dependências além de [`capibr/holidays`](../holidays).
+PHP 8.3 ou mais recente. Sem dependências além de
+[`capibr/holidays`](https://github.com/capibr/br/tree/main/packages/php/holidays).
 
 ## Uso
 
@@ -89,4 +90,4 @@ calendários próprios, com recessos e feriados que não estão aqui.
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/php/business-days/LICENSE)

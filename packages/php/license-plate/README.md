@@ -21,7 +21,8 @@ em Java
 composer require capibr/license-plate
 ```
 
-PHP 8.3 ou mais recente. Sem dependências além de [`capibr/core`](../core).
+PHP 8.3 ou mais recente. Sem dependências além de
+[`capibr/core`](https://github.com/capibr/br/tree/main/packages/php/core).
 
 ## Uso
 
@@ -101,4 +102,4 @@ placa.
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/php/license-plate/LICENSE)

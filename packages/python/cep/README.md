@@ -18,7 +18,8 @@ TypeScript ([`@capibr/cep`](https://github.com/capibr/br/tree/main/packages/js/c
 pip install capibr-cep
 ```
 
-Python 3.10 ou mais recente. Sem dependências além de [`capibr-core`](../core). O pacote traz
+Python 3.10 ou mais recente. Sem dependências além de
+[`capibr-core`](https://github.com/capibr/br/tree/main/packages/python/core). O pacote traz
 tipos (`py.typed`).
 
 ## Uso
@@ -86,4 +87,4 @@ podem não existir nos Correios. Para uma sequência repetível, passe uma fonte
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/python/cep/LICENSE)

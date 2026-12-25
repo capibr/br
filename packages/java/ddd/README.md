@@ -12,6 +12,8 @@ PHP ([`capibr/ddd`](https://github.com/capibr/br/tree/main/packages/php/ddd)) e 
 
 ## Instalação
 
+<!-- x-release-please-start-version -->
+
 Maven:
 
 ```xml
@@ -27,6 +29,8 @@ Gradle:
 ```kotlin
 implementation("io.github.capibr:capibr-ddd:0.1.0")
 ```
+
+<!-- x-release-please-end -->
 
 Java 17 ou mais recente. Sem dependências além de [`capibr-core`](../core). O jar é o módulo
 `io.github.capibr.ddd`, que já traz o `io.github.capibr.core` (`requires transitive`).

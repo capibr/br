@@ -16,7 +16,8 @@ PHP ([`capibr/ddd`](https://github.com/capibr/br/tree/main/packages/php/ddd)) e 
 pip install capibr-ddd
 ```
 
-Python 3.10 ou mais recente. Sem dependências além de [`capibr-core`](../core). O pacote traz tipos
+Python 3.10 ou mais recente. Sem dependências além de
+[`capibr-core`](https://github.com/capibr/br/tree/main/packages/python/core). O pacote traz tipos
 (`py.typed`).
 
 ## Uso
@@ -75,4 +76,4 @@ Despacho Decisório nº 17/2025/PRRE/SPR); quando um código mudar, a tabela em
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/python/ddd/LICENSE)

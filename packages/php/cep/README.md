@@ -18,7 +18,8 @@ porque os Correios podem criar faixas novas a qualquer momento. A mesma API exis
 composer require capibr/cep
 ```
 
-PHP 8.3 ou mais recente. Sem dependências além de [`capibr/core`](../core).
+PHP 8.3 ou mais recente. Sem dependências além de
+[`capibr/core`](https://github.com/capibr/br/tree/main/packages/php/core).
 
 ## Uso
 
@@ -87,4 +88,4 @@ podem não existir nos Correios.
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/php/cep/LICENSE)

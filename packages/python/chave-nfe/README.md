@@ -18,8 +18,11 @@ CPF do emitente, e lê cada campo da chave. A mesma API existe em TypeScript
 pip install capibr-chave-nfe
 ```
 
-Python 3.10 ou mais recente. Depende de [`capibr-core`](../core), [`capibr-cpf`](../cpf) e
-[`capibr-cnpj`](../cnpj). O pacote traz tipos (`py.typed`).
+Python 3.10 ou mais recente. Depende de
+[`capibr-core`](https://github.com/capibr/br/tree/main/packages/python/core),
+[`capibr-cpf`](https://github.com/capibr/br/tree/main/packages/python/cpf) e
+[`capibr-cnpj`](https://github.com/capibr/br/tree/main/packages/python/cnpj). O pacote traz tipos
+(`py.typed`).
 
 ## Uso
 
@@ -135,4 +138,4 @@ A forma de emissão (`tpEmis`) não é conferida: os valores mudam de um documen
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/python/chave-nfe/LICENSE)

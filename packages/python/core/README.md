@@ -3,7 +3,8 @@
 # capibr-core
 
 Base compartilhada dos pacotes Capibr para Python. Você só precisa dela diretamente para escrever um
-validador novo; os pacotes de documento (como [`capibr-cpf`](../cpf)) já a instalam como
+validador novo; os pacotes de documento (como
+[`capibr-cpf`](https://github.com/capibr/br/tree/main/packages/python/cpf)) já a instalam como
 dependência. A mesma base existe em TypeScript
 ([`@capibr/core`](https://github.com/capibr/br/tree/main/packages/js/core)), em PHP
 ([`capibr/core`](https://github.com/capibr/br/tree/main/packages/php/core)) e em Java
@@ -63,15 +64,15 @@ O que uma subclasse pode sobrescrever: `_do_validate()` e `_document_name()` (ob
 (por padrão não aplica máscara).
 
 `normalize_uf(value)` lê a sigla de um estado como todo pacote que recebe uma UF (`ie`, `holidays`,
-`business-days`, `ddd`, `rg`, `fake-data`): tira das pontas só espaço, tabulação, quebra de linha,
-retorno de carro, NUL e tabulação vertical (o que o `trim()` do PHP tira), põe em maiúscula só as
-letras ASCII e exige uma das 27 UFs; devolve a sigla, ou `None` quando o valor não indica estado.
-Assim `' sp '` vale `'SP'`, mas `'S P'`, uma sigla com espaço sem quebra (U+00A0) e `'ＳＰ'` (letras
-de largura total) não valem. `holidays` não depende do core e repete a mesma regra.
+`business-days`, `ddd`, `rg`, `ibge`, `fake-data`): tira das pontas só espaço, tabulação, quebra de
+linha, retorno de carro, NUL e tabulação vertical (o que o `trim()` do PHP tira), põe em maiúscula
+só as letras ASCII e exige uma das 27 UFs; devolve a sigla, ou `None` quando o valor não indica
+estado. Assim `' sp '` vale `'SP'`, mas `'S P'`, uma sigla com espaço sem quebra (U+00A0) e `'ＳＰ'`
+(letras de largura total) não valem. `holidays` não depende do core e repete a mesma regra.
 
 Um valor que não é `str` (`None`, um número) não lança exceção: `validate()` devolve
 `invalid_format`, como no pacote TypeScript.
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/python/core/LICENSE)

@@ -6,7 +6,8 @@ Plugin do [Faker](https://fakerjs.dev) (`@faker-js/faker`) com documentos brasil
 passam na validação dos pacotes Capibr: CPF, CNPJ (numérico e alfanumérico), Inscrição Estadual,
 CNH, RENAVAM, placa, PIS, CNS, título de eleitor, CEP, telefone, boleto, chave PIX, chave de
 acesso da NF-e e agência e conta bancária, além de pessoa, empresa e veículo coerentes, do
-[`@capibr/fake-data`](../fake-data). Os valores saem do gerador do próprio Faker, então
+[`@capibr/fake-data`](https://github.com/capibr/br/tree/main/packages/js/fake-data). Os valores saem
+do gerador do próprio Faker, então
 `faker.seed()` os torna reproduzíveis. O equivalente em PHP é o
 [`capibr/faker-provider`](https://github.com/capibr/br/tree/main/packages/php/faker-provider).
 Funciona offline.
@@ -25,7 +26,9 @@ npm install --save-dev @faker-js/faker @capibr/faker
 
 Node.js 22 ou mais recente. Pacote ESM com tipos incluídos; em CommonJS, `require('@capibr/faker')`
 funciona a partir do Node.js 22.12. O `@faker-js/faker` (versão 10) é uma _peer dependency_:
-instale-o junto. Depende de [`@capibr/core`](../core), do [`@capibr/fake-data`](../fake-data) e dos
+instale-o junto. Depende de
+[`@capibr/core`](https://github.com/capibr/br/tree/main/packages/js/core), do
+[`@capibr/fake-data`](https://github.com/capibr/br/tree/main/packages/js/fake-data) e dos
 pacotes dos documentos que gera.
 
 ## Uso
@@ -140,4 +143,4 @@ os valores diferem entre elas.
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/js/faker/LICENSE)

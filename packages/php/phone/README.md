@@ -19,7 +19,9 @@ A mesma API existe em TypeScript
 composer require capibr/phone
 ```
 
-PHP 8.3 ou mais recente. Depende de [`capibr/core`](../core) e de [`capibr/ddd`](../ddd), que
+PHP 8.3 ou mais recente. Depende de
+[`capibr/core`](https://github.com/capibr/br/tree/main/packages/php/core) e de
+[`capibr/ddd`](https://github.com/capibr/br/tree/main/packages/php/ddd), que
 traz a tabela de códigos DDD.
 
 ## Uso
@@ -127,8 +129,9 @@ Motivos de rejeição, na ordem em que são verificados (as listas vêm antes):
   (página atualizada em 22/06/2023): a lista de códigos de emergência e de utilidade pública,
   com as extensões dos códigos 103, 105 e 106. A lista está em
   `scripts/public-utility-codes.json` e `scripts/generate.php` gera `src/ShortCodes.php`.
-- Os DDDs vêm de [`capibr/ddd`](../ddd), que cita as próprias fontes.
+- Os DDDs vêm de [`capibr/ddd`](https://github.com/capibr/br/tree/main/packages/php/ddd), que cita
+  as próprias fontes.
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/php/phone/LICENSE)

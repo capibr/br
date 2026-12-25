@@ -25,7 +25,8 @@ npm install @capibr/fake-data
 
 Node.js 22 ou mais recente. Pacote ESM com tipos incluídos; em CommonJS,
 `require('@capibr/fake-data')` funciona a partir do Node.js 22.12. Depende de
-[`@capibr/core`](../core) e dos pacotes dos documentos que gera (`cpf`, `cnpj`, `ie`, `rg`,
+[`@capibr/core`](https://github.com/capibr/br/tree/main/packages/js/core) e dos pacotes dos
+documentos que gera (`cpf`, `cnpj`, `ie`, `rg`,
 `cnh`, `titulo-eleitor`, `pis`, `cns`, `cep`, `ddd`, `phone`, `pix`, `license-plate`, `renavam` e
 `payment-card`).
 
@@ -190,4 +191,4 @@ formado. Não há nome do titular nem código de segurança.
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/js/fake-data/LICENSE)

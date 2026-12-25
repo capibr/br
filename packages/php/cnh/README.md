@@ -17,7 +17,8 @@ dígitos verificadores (módulo 11). A mesma API existe em TypeScript
 composer require capibr/cnh
 ```
 
-PHP 8.3 ou mais recente. Sem dependências além de [`capibr/core`](../core).
+PHP 8.3 ou mais recente. Sem dependências além de
+[`capibr/core`](https://github.com/capibr/br/tree/main/packages/php/core).
 
 ## Uso
 
@@ -87,4 +88,4 @@ podem coincidir com a CNH de uma pessoa real.
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/php/cnh/LICENSE)

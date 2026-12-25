@@ -18,7 +18,8 @@ TypeScript ([`@capibr/cnpj`](https://github.com/capibr/br/tree/main/packages/js/
 composer require capibr/cnpj
 ```
 
-PHP 8.3 ou mais recente. Sem dependências além de [`capibr/core`](../core).
+PHP 8.3 ou mais recente. Sem dependências além de
+[`capibr/core`](https://github.com/capibr/br/tree/main/packages/php/core).
 
 ## Uso
 
@@ -115,4 +116,4 @@ vêm em maiúsculas).
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/php/cnpj/LICENSE)

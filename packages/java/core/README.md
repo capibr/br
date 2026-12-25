@@ -13,6 +13,8 @@ dependência. A mesma base existe em TypeScript
 
 ## Instalação
 
+<!-- x-release-please-start-version -->
+
 Maven:
 
 ```xml
@@ -28,6 +30,8 @@ Gradle:
 ```kotlin
 implementation("io.github.capibr:capibr-core:0.1.0")
 ```
+
+<!-- x-release-please-end -->
 
 Java 17 ou mais recente, sem dependências. O jar é um módulo (`io.github.capibr.core`) e também
 funciona no classpath.
@@ -84,12 +88,12 @@ O que uma subclasse pode sobrescrever: `doValidate()` e `documentName()` (obriga
 padrão não aplica máscara).
 
 `Uf.normalize(value)` lê a sigla de um estado como todo pacote que recebe uma UF (`ie`, `holidays`,
-`business-days`, `ddd`, `rg`, `fake-data`): tira das pontas só espaço, tabulação, quebra de linha,
-retorno de carro, NUL e tabulação vertical (o que o `trim()` do PHP tira), põe em maiúscula só as
-letras ASCII e exige uma das 27 UFs; devolve a sigla num `Optional`, vazio quando o valor não indica
-estado (ou é `null`). Assim `" sp "` vale `"SP"`, mas `"S P"`, uma sigla com espaço sem quebra
-(U+00A0) e `"ＳＰ"` (letras de largura total) não valem. `holidays` não depende do core e repete a
-mesma regra.
+`business-days`, `ddd`, `rg`, `ibge`, `fake-data`): tira das pontas só espaço, tabulação, quebra de
+linha, retorno de carro, NUL e tabulação vertical (o que o `trim()` do PHP tira), põe em maiúscula
+só as letras ASCII e exige uma das 27 UFs; devolve a sigla num `Optional`, vazio quando o valor não
+indica estado (ou é `null`). Assim `" sp "` vale `"SP"`, mas `"S P"`, uma sigla com espaço sem
+quebra (U+00A0) e `"ＳＰ"` (letras de largura total) não valem. `holidays` não depende do core e
+repete a mesma regra.
 
 Um valor `null` não lança exceção: `validate()` devolve `invalid_format`, como as outras
 linguagens fazem com um valor que não é texto.

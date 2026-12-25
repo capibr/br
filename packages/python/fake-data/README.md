@@ -22,7 +22,9 @@ mesmos dados em Python, TypeScript, PHP e Java. A mesma API existe em TypeScript
 pip install capibr-fake-data
 ```
 
-Python 3.10 ou mais recente. Depende de [`capibr-core`](../core) e dos pacotes de documentos
+Python 3.10 ou mais recente. Depende de
+[`capibr-core`](https://github.com/capibr/br/tree/main/packages/python/core) e dos pacotes de
+documentos
 (`capibr-cpf`, `capibr-cnpj`, `capibr-ie`, `capibr-phone` e os demais). O pacote traz tipos
 (`py.typed`).
 
@@ -93,4 +95,4 @@ formado. Não há nome do titular nem código de segurança.
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/python/fake-data/LICENSE)

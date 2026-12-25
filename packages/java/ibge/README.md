@@ -8,6 +8,10 @@ Os estados e os municípios do Brasil para Java, pela Divisão Territorial Brasi
 
 ## Instalação
 
+<!-- x-release-please-start-version -->
+
+Maven:
+
 ```xml
 <dependency>
     <groupId>io.github.capibr</groupId>
@@ -15,6 +19,14 @@ Os estados e os municípios do Brasil para Java, pela Divisão Territorial Brasi
     <version>0.1.0</version>
 </dependency>
 ```
+
+Gradle:
+
+```kotlin
+implementation("io.github.capibr:capibr-ibge:0.1.0")
+```
+
+<!-- x-release-please-end -->
 
 Java 17 ou mais recente. Sem dependências além de [`capibr-core`](../core). Módulo JPMS
 `io.github.capibr.ibge`.

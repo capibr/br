@@ -18,7 +18,8 @@ npm install @capibr/cnh
 ```
 
 Node.js 22 ou mais recente. Pacote ESM com tipos incluídos; em CommonJS, `require('@capibr/cnh')`
-funciona a partir do Node.js 22.12. Sem dependências além de [`@capibr/core`](../core).
+funciona a partir do Node.js 22.12. Sem dependências além de
+[`@capibr/core`](https://github.com/capibr/br/tree/main/packages/js/core).
 
 ## Uso
 
@@ -85,4 +86,4 @@ o segundo perde 2 (somando 11 se ficar negativo); um segundo dígito 10 vira 0.
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/js/cnh/LICENSE)

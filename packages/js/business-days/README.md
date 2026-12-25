@@ -22,7 +22,7 @@ npm install @capibr/business-days
 
 Node.js 22 ou mais recente. Pacote ESM com tipos incluídos; em CommonJS,
 `require('@capibr/business-days')` funciona a partir do Node.js 22.12. Sem dependências além de
-[`@capibr/holidays`](../holidays).
+[`@capibr/holidays`](https://github.com/capibr/br/tree/main/packages/js/holidays).
 
 ## Uso
 
@@ -99,4 +99,4 @@ calendários próprios, com recessos e feriados que não estão aqui.
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/js/business-days/LICENSE)

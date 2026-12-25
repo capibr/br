@@ -19,8 +19,10 @@ devolve cada campo da chave já separado. A mesma API existe em TypeScript
 composer require capibr/chave-nfe
 ```
 
-PHP 8.3 ou mais recente. Depende de [`capibr/core`](../core), [`capibr/cpf`](../cpf) e
-[`capibr/cnpj`](../cnpj), que conferem o emitente.
+PHP 8.3 ou mais recente. Depende de
+[`capibr/core`](https://github.com/capibr/br/tree/main/packages/php/core),
+[`capibr/cpf`](https://github.com/capibr/br/tree/main/packages/php/cpf) e
+[`capibr/cnpj`](https://github.com/capibr/br/tree/main/packages/php/cnpj), que conferem o emitente.
 
 ## Uso
 
@@ -184,4 +186,4 @@ A forma de emissão (`tpEmis`) não é conferida: os valores mudam de um documen
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/php/chave-nfe/LICENSE)

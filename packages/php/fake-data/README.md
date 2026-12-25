@@ -23,7 +23,9 @@ devolve os mesmos dados em todas as linguagens. Funciona offline. A mesma API ex
 composer require capibr/fake-data
 ```
 
-PHP 8.3 ou mais recente. Depende de [`capibr/core`](../core) e dos pacotes dos documentos que
+PHP 8.3 ou mais recente. Depende de
+[`capibr/core`](https://github.com/capibr/br/tree/main/packages/php/core) e dos pacotes dos
+documentos que
 gera (`cpf`, `cnpj`, `ie`, `rg`, `cnh`, `titulo-eleitor`, `pis`, `cns`, `cep`, `ddd`,
 `phone`, `pix`, `license-plate`, `renavam` e `payment-card`).
 
@@ -171,4 +173,4 @@ número bem formado. Não há nome do titular nem código de segurança.
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/php/fake-data/LICENSE)

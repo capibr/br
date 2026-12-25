@@ -18,7 +18,8 @@ ponderada divisível por 11. A mesma API existe em TypeScript
 composer require capibr/cns
 ```
 
-PHP 8.3 ou mais recente. Sem dependências além de [`capibr/core`](../core).
+PHP 8.3 ou mais recente. Sem dependências além de
+[`capibr/core`](https://github.com/capibr/br/tree/main/packages/php/core).
 
 ## Uso
 
@@ -96,4 +97,4 @@ validação, mas são aleatórios e podem coincidir com o cartão de uma pessoa 
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/php/cns/LICENSE)

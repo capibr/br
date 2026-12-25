@@ -92,4 +92,4 @@ O Banco Central atualiza a lista quando entra ou sai um participante. Para atual
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/js/banks/LICENSE)

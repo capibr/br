@@ -22,7 +22,7 @@ npm install @capibr/boleto
 
 Node.js 22 ou mais recente. Pacote ESM com tipos incluídos; em CommonJS,
 `require('@capibr/boleto')` funciona a partir do Node.js 22.12. Sem dependências além de
-[`@capibr/core`](../core).
+[`@capibr/core`](https://github.com/capibr/br/tree/main/packages/js/core).
 
 ## Uso
 
@@ -191,4 +191,4 @@ tipos. Por isso uma linha digitável de 47 dígitos começando com `8` é rejeit
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/js/boleto/LICENSE)

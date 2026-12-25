@@ -18,6 +18,8 @@ mesmos dados em Java, TypeScript, PHP e Python. A mesma API existe em TypeScript
 
 ## Instalação
 
+<!-- x-release-please-start-version -->
+
 Maven:
 
 ```xml
@@ -33,6 +35,8 @@ Gradle:
 ```kotlin
 implementation("io.github.capibr:capibr-fake-data:0.1.0")
 ```
+
+<!-- x-release-please-end -->
 
 Java 17 ou mais recente. Depende de [`capibr-core`](../core) e dos pacotes de documentos
 (`capibr-cpf`, `capibr-cnpj`, `capibr-ie`, `capibr-phone` e os demais). O jar é o módulo

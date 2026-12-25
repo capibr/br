@@ -17,8 +17,9 @@ npm install @capibr/rg
 ```
 
 Node.js 22 ou mais recente. Pacote ESM com tipos incluídos; em CommonJS, `require('@capibr/rg')`
-funciona a partir do Node.js 22.12. Depende de [`@capibr/core`](../core) e de
-[`@capibr/cpf`](../cpf), usado para a CIN.
+funciona a partir do Node.js 22.12. Depende de
+[`@capibr/core`](https://github.com/capibr/br/tree/main/packages/js/core) e de
+[`@capibr/cpf`](https://github.com/capibr/br/tree/main/packages/js/cpf), usado para a CIN.
 
 ## Uso
 
@@ -115,7 +116,8 @@ Leia esta parte antes de usar o pacote.
 - **CIN: o dígito verificador do CPF.** O número da Carteira de Identidade Nacional é o CPF
   (Decreto nº 10.977/2022, art. 3º; Lei nº 7.116/1983, art. 3º, § 1º, na redação da Lei
   nº 14.534/2023). Com `cin: true` o número é validado pelo
-  [`@capibr/cpf`](../cpf), com os dois dígitos verificadores, e `checked` vem `true`.
+  [`@capibr/cpf`](https://github.com/capibr/br/tree/main/packages/js/cpf), com os dois dígitos
+  verificadores, e `checked` vem `true`.
 - **Estado.** A UF emissora é opcional. Quando vem, é devolvida em `meta.uf`; uma sigla que não
   é de estado torna o número `unknown_uf`. A UF não muda a regra, já que nenhuma foi confirmada.
 
@@ -129,8 +131,10 @@ Leia esta parte antes de usar o pacote.
   art. 3º (o número de inscrição no CPF é o registro geral nacional da Carteira de Identidade),
   art. 11, IV, e art. 25 (as carteiras antigas valem por dez anos da entrada em vigor do
   decreto).
-- A validação do CPF segue o [`@capibr/cpf`](../cpf), que cita as próprias fontes.
+- A validação do CPF segue o
+  [`@capibr/cpf`](https://github.com/capibr/br/tree/main/packages/js/cpf), que cita as próprias
+  fontes.
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/js/rg/LICENSE)

@@ -19,7 +19,8 @@ Java ([`capibr-payment-card`](https://github.com/capibr/br/tree/main/packages/ja
 pip install capibr-payment-card
 ```
 
-Python 3.10 ou mais recente. Sem dependências além de [`capibr-core`](../core). O pacote traz tipos
+Python 3.10 ou mais recente. Sem dependências além de
+[`capibr-core`](https://github.com/capibr/br/tree/main/packages/python/core). O pacote traz tipos
 (`py.typed`).
 
 ## Uso
@@ -112,4 +113,4 @@ demais de 12 a 19 dígitos. Com menos de 12 ou mais de 19 dígitos, devolve só 
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/python/payment-card/LICENSE)

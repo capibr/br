@@ -138,4 +138,4 @@ arquivos gerados (o próprio script diz como).
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/js/cfop/LICENSE)

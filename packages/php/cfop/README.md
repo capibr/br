@@ -132,4 +132,4 @@ arquivos gerados (o próprio script diz como).
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/php/cfop/LICENSE)

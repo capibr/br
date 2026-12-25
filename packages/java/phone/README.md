@@ -14,6 +14,8 @@ utilidade pública e de emergência. Informa o tipo, o DDD e a UF. A mesma API e
 
 ## Instalação
 
+<!-- x-release-please-start-version -->
+
 Maven:
 
 ```xml
@@ -29,6 +31,8 @@ Gradle:
 ```kotlin
 implementation("io.github.capibr:capibr-phone:0.1.0")
 ```
+
+<!-- x-release-please-end -->
 
 Java 17 ou mais recente. Depende de [`capibr-core`](../core) e [`capibr-ddd`](../ddd). O jar é o
 módulo `io.github.capibr.phone`, que já traz o `io.github.capibr.ddd` e o

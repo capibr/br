@@ -20,7 +20,8 @@ em Java
 composer require capibr/titulo-eleitor
 ```
 
-PHP 8.3 ou mais recente. Sem dependências além de [`capibr/core`](../core).
+PHP 8.3 ou mais recente. Sem dependências além de
+[`capibr/core`](https://github.com/capibr/br/tree/main/packages/php/core).
 
 ## Uso
 
@@ -93,4 +94,4 @@ podem coincidir com o título de uma pessoa real.
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/php/titulo-eleitor/LICENSE)

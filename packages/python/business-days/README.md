@@ -4,7 +4,8 @@
 
 Dias úteis no Brasil para Python: confere, soma e conta dias úteis considerando os feriados
 nacionais, os estaduais e, quando pedido, os pontos facultativos federais, pelos dados do
-[`capibr-holidays`](../holidays). A mesma API existe em TypeScript
+[`capibr-holidays`](https://github.com/capibr/br/tree/main/packages/python/holidays). A mesma API
+existe em TypeScript
 ([`@capibr/business-days`](https://github.com/capibr/br/tree/main/packages/js/business-days)), em
 PHP ([`capibr/business-days`](https://github.com/capibr/br/tree/main/packages/php/business-days)) e
 em Java
@@ -19,7 +20,8 @@ em Java
 pip install capibr-business-days
 ```
 
-Python 3.10 ou mais recente. Sem dependências além de [`capibr-holidays`](../holidays). O pacote
+Python 3.10 ou mais recente. Sem dependências além de
+[`capibr-holidays`](https://github.com/capibr/br/tree/main/packages/python/holidays). O pacote
 traz tipos (`py.typed`).
 
 ## Uso
@@ -83,4 +85,4 @@ calendários próprios, com recessos e feriados que não estão aqui.
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/python/business-days/LICENSE)

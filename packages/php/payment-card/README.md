@@ -20,7 +20,8 @@ Java ([`capibr-payment-card`](https://github.com/capibr/br/tree/main/packages/ja
 composer require capibr/payment-card
 ```
 
-PHP 8.3 ou mais recente. Sem dependências além de [`capibr/core`](../core).
+PHP 8.3 ou mais recente. Sem dependências além de
+[`capibr/core`](https://github.com/capibr/br/tree/main/packages/php/core).
 
 ## Uso
 
@@ -120,4 +121,4 @@ como dessa bandeira, mas não são cartões reais. Uma bandeira desconhecida lan
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/php/payment-card/LICENSE)

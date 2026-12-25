@@ -14,6 +14,8 @@ porque os Correios podem criar faixas novas a qualquer momento. A mesma API exis
 
 ## Instalação
 
+<!-- x-release-please-start-version -->
+
 Maven:
 
 ```xml
@@ -29,6 +31,8 @@ Gradle:
 ```kotlin
 implementation("io.github.capibr:capibr-cep:0.1.0")
 ```
+
+<!-- x-release-please-end -->
 
 Java 17 ou mais recente. Sem dependências além de [`capibr-core`](../core). O jar é o módulo
 `io.github.capibr.cep`, que já traz o `io.github.capibr.core` (`requires transitive`).

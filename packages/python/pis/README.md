@@ -18,7 +18,8 @@ sequências reservadas (`111.11111.11-1`) e o dígito verificador (módulo 11 co
 pip install capibr-pis
 ```
 
-Python 3.10 ou mais recente. Sem dependências além de [`capibr-core`](../core). O pacote traz tipos
+Python 3.10 ou mais recente. Sem dependências além de
+[`capibr-core`](https://github.com/capibr/br/tree/main/packages/python/core). O pacote traz tipos
 (`py.typed`).
 
 ## Uso
@@ -86,4 +87,4 @@ coincidir com o PIS de uma pessoa real. Para uma sequência repetível, passe um
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/python/pis/LICENSE)

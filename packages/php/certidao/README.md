@@ -19,7 +19,8 @@ Nacional, então não diz se o registro existe. A mesma API existe em TypeScript
 composer require capibr/certidao
 ```
 
-PHP 8.3 ou mais recente. Sem dependências além de [`capibr/core`](../core).
+PHP 8.3 ou mais recente. Sem dependências além de
+[`capibr/core`](https://github.com/capibr/br/tree/main/packages/php/core).
 
 ## Uso
 
@@ -124,4 +125,4 @@ aponta para um registro real.
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/php/certidao/LICENSE)

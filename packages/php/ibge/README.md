@@ -12,7 +12,8 @@ Os estados e os municípios do Brasil para PHP, pela Divisão Territorial Brasil
 composer require capibr/ibge
 ```
 
-PHP 8.3 ou mais recente. Sem dependências além de [`capibr/core`](../core).
+PHP 8.3 ou mais recente. Sem dependências além de
+[`capibr/core`](https://github.com/capibr/br/tree/main/packages/php/core).
 
 ## Uso
 
@@ -106,4 +107,4 @@ nova, o CSV é trocado e o gerador roda de novo.
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/php/ibge/LICENSE)
