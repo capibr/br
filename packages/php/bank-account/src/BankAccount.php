@@ -219,7 +219,8 @@ final class BankAccount
             return ReasonCode::WrongLength->value;
         }
         $dv = substr($value, -1);
-        if (!ctype_digit($dv) && $dv !== $letter) {
+        // preg_match e não ctype_digit: a ext-ctype pode faltar, e o pacote só pede o núcleo do PHP.
+        if (preg_match('/\D/', $dv) === 1 && $dv !== $letter) {
             return ReasonCode::InvalidFormat->value;
         }
 
