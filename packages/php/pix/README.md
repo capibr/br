@@ -18,8 +18,11 @@ chave está cadastrada. A mesma API existe em TypeScript
 composer require capibr/pix
 ```
 
-PHP 8.3 ou mais recente. Depende de [`capibr/core`](../core), [`capibr/cpf`](../cpf) e
-[`capibr/cnpj`](../cnpj), que validam as chaves CPF e CNPJ.
+PHP 8.3 ou mais recente. Depende de
+[`capibr/core`](https://github.com/capibr/br/tree/main/packages/php/core),
+[`capibr/cpf`](https://github.com/capibr/br/tree/main/packages/php/cpf) e
+[`capibr/cnpj`](https://github.com/capibr/br/tree/main/packages/php/cnpj), que validam as chaves CPF
+e CNPJ.
 
 ## Uso
 
@@ -119,4 +122,4 @@ telefone celular brasileiro (`+55`, um DDD que existe e 9 dígitos começando po
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/php/pix/LICENSE)

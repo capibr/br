@@ -17,7 +17,8 @@ verificadores), escolhida pela UF que você informa. A mesma API existe em TypeS
 pip install capibr-ie
 ```
 
-Python 3.10 ou mais recente. Sem dependências além de [`capibr-core`](../core). O pacote traz
+Python 3.10 ou mais recente. Sem dependências além de
+[`capibr-core`](https://github.com/capibr/br/tree/main/packages/python/core). O pacote traz
 tipos (`py.typed`).
 
 ## Uso
@@ -144,4 +145,4 @@ semente: `capibr.core.use_source(random.Random(42).randint)`.
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/python/ie/LICENSE)

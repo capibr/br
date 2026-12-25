@@ -17,7 +17,8 @@ confere o tamanho, as sequências reservadas (`111.111.111-11`) e os dois dígit
 pip install capibr-cpf
 ```
 
-Python 3.10 ou mais recente. Sem dependências além de [`capibr-core`](../core). O pacote traz
+Python 3.10 ou mais recente. Sem dependências além de
+[`capibr-core`](https://github.com/capibr/br/tree/main/packages/python/core). O pacote traz
 tipos (`py.typed`).
 
 ## Uso
@@ -96,4 +97,4 @@ semente: `capibr.core.use_source(random.Random(42).randint)`.
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/python/cpf/LICENSE)

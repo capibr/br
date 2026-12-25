@@ -21,7 +21,9 @@ npm install @capibr/chave-nfe
 
 Node.js 22 ou mais recente. Pacote ESM com tipos incluídos; em CommonJS,
 `require('@capibr/chave-nfe')` funciona a partir do Node.js 22.12. Depende de
-[`@capibr/core`](../core), [`@capibr/cpf`](../cpf) e [`@capibr/cnpj`](../cnpj), que conferem o
+[`@capibr/core`](https://github.com/capibr/br/tree/main/packages/js/core),
+[`@capibr/cpf`](https://github.com/capibr/br/tree/main/packages/js/cpf) e
+[`@capibr/cnpj`](https://github.com/capibr/br/tree/main/packages/js/cnpj), que conferem o
 emitente.
 
 ## Uso
@@ -187,4 +189,4 @@ A forma de emissão (`tpEmis`) não é conferida: os valores mudam de um documen
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/js/chave-nfe/LICENSE)

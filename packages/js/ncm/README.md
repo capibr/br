@@ -115,4 +115,4 @@ script roda outra vez.
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/js/ncm/LICENSE)

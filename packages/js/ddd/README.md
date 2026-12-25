@@ -18,7 +18,8 @@ npm install @capibr/ddd
 ```
 
 Node.js 22 ou mais recente. Pacote ESM com tipos incluídos; em CommonJS, `require('@capibr/ddd')`
-funciona a partir do Node.js 22.12. Sem dependências além de [`@capibr/core`](../core).
+funciona a partir do Node.js 22.12. Sem dependências além de
+[`@capibr/core`](https://github.com/capibr/br/tree/main/packages/js/core).
 
 ## Uso
 
@@ -94,4 +95,4 @@ Despacho Decisório nº 17/2025/PRRE/SPR); quando um código mudar, a tabela em
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/js/ddd/LICENSE)

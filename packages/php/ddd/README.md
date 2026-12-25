@@ -17,7 +17,8 @@ no pacote. A mesma API existe em TypeScript
 composer require capibr/ddd
 ```
 
-PHP 8.3 ou mais recente. Sem dependências além de [`capibr/core`](../core).
+PHP 8.3 ou mais recente. Sem dependências além de
+[`capibr/core`](https://github.com/capibr/br/tree/main/packages/php/core).
 
 ## Uso
 
@@ -90,4 +91,4 @@ Despacho Decisório nº 17/2025/PRRE/SPR); quando um código mudar, a tabela em
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/php/ddd/LICENSE)

@@ -194,4 +194,4 @@ Lidas em 23/12/2026. Cada linha das tabelas acima leva à página da sua regra.
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/js/holidays/LICENSE)

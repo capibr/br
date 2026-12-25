@@ -20,7 +20,8 @@ vencimento, valor e segmento. A mesma API existe em TypeScript
 pip install capibr-boleto
 ```
 
-Python 3.10 ou mais recente. Sem dependências além de [`capibr-core`](../core). O pacote traz tipos
+Python 3.10 ou mais recente. Sem dependências além de
+[`capibr-core`](https://github.com/capibr/br/tree/main/packages/python/core). O pacote traz tipos
 (`py.typed`).
 
 ## Uso
@@ -151,4 +152,4 @@ tipos. Por isso uma linha digitável de 47 dígitos começando com `8` é rejeit
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/python/boleto/LICENSE)

@@ -20,7 +20,8 @@ npm install @capibr/cnpj
 ```
 
 Node.js 22 ou mais recente. Pacote ESM com tipos incluídos; em CommonJS, `require('@capibr/cnpj')`
-funciona a partir do Node.js 22.12. Sem dependências além de [`@capibr/core`](../core).
+funciona a partir do Node.js 22.12. Sem dependências além de
+[`@capibr/core`](https://github.com/capibr/br/tree/main/packages/js/core).
 
 ## Uso
 
@@ -114,4 +115,4 @@ em maiúsculas).
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/js/cnpj/LICENSE)

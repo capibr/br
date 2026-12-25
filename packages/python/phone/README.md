@@ -18,7 +18,9 @@ pública e de emergência. Informa o tipo, o DDD e a UF. A mesma API existe em T
 pip install capibr-phone
 ```
 
-Python 3.10 ou mais recente. Depende de [`capibr-core`](../core) e [`capibr-ddd`](../ddd). O pacote
+Python 3.10 ou mais recente. Depende de
+[`capibr-core`](https://github.com/capibr/br/tree/main/packages/python/core) e
+[`capibr-ddd`](https://github.com/capibr/br/tree/main/packages/python/ddd). O pacote
 traz tipos (`py.typed`).
 
 ## Uso
@@ -94,8 +96,9 @@ Motivos de rejeição, na ordem em que são verificados (as listas vêm antes):
   (página atualizada em 22/06/2023): a lista de códigos de emergência e de utilidade pública,
   com as extensões dos códigos 103, 105 e 106. A lista está em
   `scripts/public-utility-codes.json` e `scripts/generate.mjs` gera `src/short-codes.ts`.
-- Os DDDs vêm de [`@capibr/ddd`](../ddd), que cita as próprias fontes.
+- Os DDDs vêm de [`@capibr/ddd`](https://github.com/capibr/br/tree/main/packages/python/ddd), que
+  cita as próprias fontes.
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/python/phone/LICENSE)

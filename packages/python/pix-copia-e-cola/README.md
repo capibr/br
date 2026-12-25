@@ -4,7 +4,8 @@
 
 Leitura, validação e geração do Pix copia e cola (BR Code) para Python: o texto que o pagador cola
 no app do banco. Confere a estrutura (ID, tamanho e valor de cada campo), os campos obrigatórios, a
-chave PIX (pelo [`capibr-pix`](../pix)) e o CRC16, e devolve os campos lidos: chave, valor,
+chave PIX (pelo [`capibr-pix`](https://github.com/capibr/br/tree/main/packages/python/pix)) e o
+CRC16, e devolve os campos lidos: chave, valor,
 recebedor, cidade, txid e os demais. Funciona offline: não busca o payload de um código dinâmico nem
 consulta o DICT. A mesma API existe em TypeScript
 ([`@capibr/pix-copia-e-cola`](https://github.com/capibr/br/tree/main/packages/js/pix-copia-e-cola)),
@@ -21,7 +22,9 @@ e em Java
 pip install capibr-pix-copia-e-cola
 ```
 
-Python 3.10 ou mais recente. Depende de [`capibr-core`](../core) e [`capibr-pix`](../pix) (que traz
+Python 3.10 ou mais recente. Depende de
+[`capibr-core`](https://github.com/capibr/br/tree/main/packages/python/core) e
+[`capibr-pix`](https://github.com/capibr/br/tree/main/packages/python/pix) (que traz
 `capibr-cpf` e `capibr-cnpj`). O pacote traz tipos (`py.typed`).
 
 ## Uso
@@ -116,4 +119,4 @@ de um código dinâmico nem consulta a chave no DICT.
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/python/pix-copia-e-cola/LICENSE)

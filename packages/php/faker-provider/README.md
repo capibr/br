@@ -6,7 +6,8 @@ Provider do [Faker](https://fakerphp.org) (`fakerphp/faker`) com documentos bras
 passam na validação dos pacotes Capibr: CPF, CNPJ (numérico e alfanumérico), Inscrição Estadual,
 CNH, RENAVAM, placa, PIS, CNS, título de eleitor, CEP, telefone, boleto, chave PIX, chave de
 acesso da NF-e e agência e conta bancária, além de pessoa, empresa e veículo coerentes, do
-[`capibr/fake-data`](../fake-data). Os valores saem do gerador do próprio Faker, então
+[`capibr/fake-data`](https://github.com/capibr/br/tree/main/packages/php/fake-data). Os valores saem
+do gerador do próprio Faker, então
 `$faker->seed()` os torna reproduzíveis. O equivalente em TypeScript é o
 [`@capibr/faker`](https://github.com/capibr/br/tree/main/packages/js/faker). Funciona offline.
 
@@ -24,7 +25,9 @@ composer require --dev fakerphp/faker capibr/faker-provider
 
 PHP 8.3 ou mais recente e `fakerphp/faker` 1.24 ou mais recente (o Composer recusa versões
 mais antigas). O Faker não é dependência deste pacote: instale-o junto, como no comando acima.
-Depende de [`capibr/core`](../core), do [`capibr/fake-data`](../fake-data) e dos pacotes dos
+Depende de [`capibr/core`](https://github.com/capibr/br/tree/main/packages/php/core), do
+[`capibr/fake-data`](https://github.com/capibr/br/tree/main/packages/php/fake-data) e dos pacotes
+dos
 documentos que gera.
 
 ## Uso
@@ -114,4 +117,4 @@ linguagem segue o gerador do seu Faker, e os valores diferem entre elas.
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/php/faker-provider/LICENSE)

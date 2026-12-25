@@ -17,7 +17,8 @@ verificador (módulo 11). A mesma API existe em TypeScript
 composer require capibr/renavam
 ```
 
-PHP 8.3 ou mais recente. Sem dependências além de [`capibr/core`](../core).
+PHP 8.3 ou mais recente. Sem dependências além de
+[`capibr/core`](https://github.com/capibr/br/tree/main/packages/php/core).
 
 ## Uso
 
@@ -88,4 +89,4 @@ podem coincidir com o RENAVAM de um veículo real.
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/php/renavam/LICENSE)

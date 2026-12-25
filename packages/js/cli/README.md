@@ -45,7 +45,8 @@ Os tipos de `validar`, `formatar` e `limpar` são `cpf`, `cnpj`, `pix`, `ie` (co
 `cnh`, `renavam`, `placa`, `pis`, `cns`, `titulo-eleitor`, `certidao`, `cartao`, `cep`,
 `boleto`, `pix-copia-e-cola`, `chave-nfe`, `telefone`, `rg` (com `--uf` ou `--cin`) e
 `conta-bancaria` (agência e conta, com `--banco`). `gerar` faz os mesmos documentos e também
-`pessoa`, `empresa`, `veiculo` e `cartao`, do [`@capibr/fake-data`](../fake-data). Os tipos
+`pessoa`, `empresa`, `veiculo` e `cartao`, do
+[`@capibr/fake-data`](https://github.com/capibr/br/tree/main/packages/js/fake-data). Os tipos
 aceitam também o nome do pacote em inglês: `phone`, `license-plate`, `payment-card` e
 `bank-account`, e no `gerar` também `person`, `company` e `vehicle`.
 
@@ -131,4 +132,4 @@ do processo quando nada é passado.
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/js/cli/LICENSE)

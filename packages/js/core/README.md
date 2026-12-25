@@ -3,7 +3,8 @@
 # @capibr/core
 
 Base compartilhada dos pacotes Capibr para TypeScript e JavaScript. Você só precisa dela diretamente
-para escrever um validador novo; os pacotes de documento (como [`@capibr/cpf`](../cpf)) já a
+para escrever um validador novo; os pacotes de documento (como
+[`@capibr/cpf`](https://github.com/capibr/br/tree/main/packages/js/cpf)) já a
 instalam como dependência. A mesma base existe em PHP
 ([`capibr/core`](https://github.com/capibr/br/tree/main/packages/php/core)), em Python
 ([`capibr-core`](https://github.com/capibr/br/tree/main/packages/python/core)) e em Java
@@ -72,4 +73,4 @@ de largura total) não valem. `holidays` não depende do core e repete a mesma r
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/js/core/LICENSE)

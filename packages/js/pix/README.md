@@ -19,8 +19,11 @@ npm install @capibr/pix
 ```
 
 Node.js 22 ou mais recente. Pacote ESM com tipos incluídos; em CommonJS, `require('@capibr/pix')`
-funciona a partir do Node.js 22.12. Depende de [`@capibr/core`](../core),
-[`@capibr/cpf`](../cpf) e [`@capibr/cnpj`](../cnpj), que validam as chaves CPF e CNPJ.
+funciona a partir do Node.js 22.12. Depende de
+[`@capibr/core`](https://github.com/capibr/br/tree/main/packages/js/core),
+[`@capibr/cpf`](https://github.com/capibr/br/tree/main/packages/js/cpf) e
+[`@capibr/cnpj`](https://github.com/capibr/br/tree/main/packages/js/cnpj), que validam as chaves CPF
+e CNPJ.
 
 ## Uso
 
@@ -118,4 +121,4 @@ minúsculas. Um tipo desconhecido lança `RangeError`.
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/js/pix/LICENSE)

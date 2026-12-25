@@ -3,7 +3,8 @@
 # capibr-core
 
 Base compartilhada dos pacotes Capibr para Python. Você só precisa dela diretamente para escrever um
-validador novo; os pacotes de documento (como [`capibr-cpf`](../cpf)) já a instalam como
+validador novo; os pacotes de documento (como
+[`capibr-cpf`](https://github.com/capibr/br/tree/main/packages/python/cpf)) já a instalam como
 dependência. A mesma base existe em TypeScript
 ([`@capibr/core`](https://github.com/capibr/br/tree/main/packages/js/core)), em PHP
 ([`capibr/core`](https://github.com/capibr/br/tree/main/packages/php/core)) e em Java
@@ -74,4 +75,4 @@ Um valor que não é `str` (`None`, um número) não lança exceção: `validate
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/python/core/LICENSE)

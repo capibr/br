@@ -107,4 +107,4 @@ este pacote segue a regra das fontes acima, aplicada a cada classe.
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/js/number-to-words/LICENSE)

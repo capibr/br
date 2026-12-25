@@ -5,7 +5,8 @@
 Leitura, validação e geração do **Pix copia e cola** para PHP: o texto do BR Code (o mesmo do QR
 Code do Pix) que a pessoa cola no aplicativo do banco. Funciona offline: confere a estrutura de
 campos (ID, tamanho e valor), os campos obrigatórios, o campo do Pix (`br.gov.bcb.pix` com chave ou
-URL), o tamanho e o conteúdo de cada campo conhecido, a chave Pix (pelo [`capibr/pix`](../pix)) e o
+URL), o tamanho e o conteúdo de cada campo conhecido, a chave Pix (pelo
+[`capibr/pix`](https://github.com/capibr/br/tree/main/packages/php/pix)) e o
 CRC16, e devolve os campos já separados. Também monta um BR Code estático a partir da chave, do
 nome, da cidade, do valor e do txid. A mesma API existe em TypeScript
 ([`@capibr/pix-copia-e-cola`](https://github.com/capibr/br/tree/main/packages/js/pix-copia-e-cola)),
@@ -22,7 +23,9 @@ e em Java
 composer require capibr/pix-copia-e-cola
 ```
 
-PHP 8.3 ou mais recente. Depende de [`capibr/core`](../core) e [`capibr/pix`](../pix), que
+PHP 8.3 ou mais recente. Depende de
+[`capibr/core`](https://github.com/capibr/br/tree/main/packages/php/core) e
+[`capibr/pix`](https://github.com/capibr/br/tree/main/packages/php/pix), que
 classifica a chave.
 
 ## Uso
@@ -182,4 +185,4 @@ de um código dinâmico nem consulta a chave no DICT.
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/php/pix-copia-e-cola/LICENSE)

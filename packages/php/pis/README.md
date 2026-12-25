@@ -18,7 +18,8 @@ sequências reservadas (`111.11111.11-1`) e o dígito verificador (módulo 11 co
 composer require capibr/pis
 ```
 
-PHP 8.3 ou mais recente. Sem dependências além de [`capibr/core`](../core).
+PHP 8.3 ou mais recente. Sem dependências além de
+[`capibr/core`](https://github.com/capibr/br/tree/main/packages/php/core).
 
 ## Uso
 
@@ -87,4 +88,4 @@ podem coincidir com o PIS de uma pessoa real.
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/php/pis/LICENSE)

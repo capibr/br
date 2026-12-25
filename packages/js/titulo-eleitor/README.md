@@ -22,7 +22,7 @@ npm install @capibr/titulo-eleitor
 
 Node.js 22 ou mais recente. Pacote ESM com tipos incluídos; em CommonJS,
 `require('@capibr/titulo-eleitor')` funciona a partir do Node.js 22.12. Sem dependências além de
-[`@capibr/core`](../core).
+[`@capibr/core`](https://github.com/capibr/br/tree/main/packages/js/core).
 
 ## Uso
 
@@ -92,4 +92,4 @@ dígito com pesos 7, 8 e 9. Nos dois, resto 10 vira 0.
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/js/titulo-eleitor/LICENSE)

@@ -17,7 +17,8 @@ dígitos verificadores (módulo 11). A mesma API existe em TypeScript
 pip install capibr-cnh
 ```
 
-Python 3.10 ou mais recente. Sem dependências além de [`capibr-core`](../core). O pacote traz tipos
+Python 3.10 ou mais recente. Sem dependências além de
+[`capibr-core`](https://github.com/capibr/br/tree/main/packages/python/core). O pacote traz tipos
 (`py.typed`).
 
 ## Uso
@@ -86,4 +87,4 @@ coincidir com a CNH de uma pessoa real. Para uma sequência repetível, passe um
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/python/cnh/LICENSE)

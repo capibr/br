@@ -12,7 +12,8 @@ Os estados e os municípios do Brasil para Python, pela Divisão Territorial Bra
 pip install capibr-ibge
 ```
 
-Python 3.10 ou mais recente. Sem dependências além de [`capibr-core`](../core). O pacote traz tipos
+Python 3.10 ou mais recente. Sem dependências além de
+[`capibr-core`](https://github.com/capibr/br/tree/main/packages/python/core). O pacote traz tipos
 (`py.typed`).
 
 ## Uso
@@ -104,4 +105,4 @@ nova, o CSV é trocado e o gerador roda de novo.
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/python/ibge/LICENSE)

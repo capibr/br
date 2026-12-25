@@ -18,7 +18,8 @@ PHP ([`capibr/cnpj`](https://github.com/capibr/br/tree/main/packages/php/cnpj)) 
 pip install capibr-cnpj
 ```
 
-Python 3.10 ou mais recente. Sem dependências além de [`capibr-core`](../core). O pacote traz
+Python 3.10 ou mais recente. Sem dependências além de
+[`capibr-core`](https://github.com/capibr/br/tree/main/packages/python/core). O pacote traz
 tipos (`py.typed`).
 
 ## Uso
@@ -118,4 +119,4 @@ Letras minúsculas de `a` a `z` são aceitas e convertidas para maiúsculas (`st
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/python/cnpj/LICENSE)

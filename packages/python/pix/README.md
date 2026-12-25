@@ -18,8 +18,11 @@ chave está cadastrada. A mesma API existe em TypeScript
 pip install capibr-pix
 ```
 
-Python 3.10 ou mais recente. Depende de [`capibr-core`](../core), [`capibr-cpf`](../cpf) e
-[`capibr-cnpj`](../cnpj). O pacote traz tipos (`py.typed`).
+Python 3.10 ou mais recente. Depende de
+[`capibr-core`](https://github.com/capibr/br/tree/main/packages/python/core),
+[`capibr-cpf`](https://github.com/capibr/br/tree/main/packages/python/cpf) e
+[`capibr-cnpj`](https://github.com/capibr/br/tree/main/packages/python/cnpj). O pacote traz tipos
+(`py.typed`).
 
 ## Uso
 
@@ -115,4 +118,4 @@ caracteres que o `trim()` do PHP tira. A chave não tem máscara, então `format
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/python/pix/LICENSE)

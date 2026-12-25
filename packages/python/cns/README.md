@@ -18,7 +18,8 @@ ponderada divisível por 11. A mesma API existe em TypeScript
 pip install capibr-cns
 ```
 
-Python 3.10 ou mais recente. Sem dependências além de [`capibr-core`](../core). O pacote traz tipos
+Python 3.10 ou mais recente. Sem dependências além de
+[`capibr-core`](https://github.com/capibr/br/tree/main/packages/python/core). O pacote traz tipos
 (`py.typed`).
 
 ## Uso
@@ -93,4 +94,4 @@ repetível, passe uma fonte com semente: `capibr.core.use_source(random.Random(4
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/python/cns/LICENSE)
