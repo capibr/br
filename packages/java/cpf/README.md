@@ -13,6 +13,8 @@ confere o tamanho, as sequências reservadas (`111.111.111-11`) e os dois dígit
 
 ## Instalação
 
+<!-- x-release-please-start-version -->
+
 Maven:
 
 ```xml
@@ -28,6 +30,8 @@ Gradle:
 ```kotlin
 implementation("io.github.capibr:capibr-cpf:0.1.0")
 ```
+
+<!-- x-release-please-end -->
 
 Java 17 ou mais recente. Sem dependências além de [`capibr-core`](../core). O jar é o módulo
 `io.github.capibr.cpf`, que já traz o `io.github.capibr.core` (`requires transitive`).

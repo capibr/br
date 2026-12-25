@@ -17,6 +17,8 @@ e em Python
 
 ## Instalação
 
+<!-- x-release-please-start-version -->
+
 Maven:
 
 ```xml
@@ -32,6 +34,8 @@ Gradle:
 ```kotlin
 implementation("io.github.capibr:capibr-pix-copia-e-cola:0.1.0")
 ```
+
+<!-- x-release-please-end -->
 
 Java 17 ou mais recente. Depende de [`capibr-core`](../core) e [`capibr-pix`](../pix) (que traz
 `capibr-cpf` e `capibr-cnpj`). O jar é o módulo `io.github.capibr.pixcopiaecola`, que já traz o

@@ -14,6 +14,8 @@ se a chave está cadastrada. A mesma API existe em TypeScript
 
 ## Instalação
 
+<!-- x-release-please-start-version -->
+
 Maven:
 
 ```xml
@@ -29,6 +31,8 @@ Gradle:
 ```kotlin
 implementation("io.github.capibr:capibr-pix:0.1.0")
 ```
+
+<!-- x-release-please-end -->
 
 Java 17 ou mais recente. Depende de [`capibr-core`](../core), [`capibr-cpf`](../cpf) e
 [`capibr-cnpj`](../cnpj). O jar é o módulo `io.github.capibr.pix`, que já traz o

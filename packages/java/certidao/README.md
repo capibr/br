@@ -15,6 +15,8 @@ Nacional, então não diz se o registro existe. A mesma API existe em TypeScript
 
 ## Instalação
 
+<!-- x-release-please-start-version -->
+
 Maven:
 
 ```xml
@@ -30,6 +32,8 @@ Gradle:
 ```kotlin
 implementation("io.github.capibr:capibr-certidao:0.1.0")
 ```
+
+<!-- x-release-please-end -->
 
 Java 17 ou mais recente. Sem dependências além de [`capibr-core`](../core). O jar é o módulo
 `io.github.capibr.certidao`, que já traz o `io.github.capibr.core` (`requires transitive`).

@@ -12,6 +12,8 @@ Validação, formatação e geração de RG (carteira de identidade) e da Cartei
 
 ## Instalação
 
+<!-- x-release-please-start-version -->
+
 Maven:
 
 ```xml
@@ -27,6 +29,8 @@ Gradle:
 ```kotlin
 implementation("io.github.capibr:capibr-rg:0.1.0")
 ```
+
+<!-- x-release-please-end -->
 
 Java 17 ou mais recente. Depende de [`capibr-core`](../core) e [`capibr-cpf`](../cpf). O jar é o
 módulo `io.github.capibr.rg`, que já traz o `io.github.capibr.core` (`requires transitive`).

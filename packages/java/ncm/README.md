@@ -13,6 +13,8 @@ as vigências desde 2022-04-01. Funciona offline. A mesma API existe em TypeScri
 
 ## Instalação
 
+<!-- x-release-please-start-version -->
+
 Maven:
 
 ```xml
@@ -28,6 +30,8 @@ Gradle:
 ```kotlin
 implementation("io.github.capibr:capibr-ncm:0.1.0")
 ```
+
+<!-- x-release-please-end -->
 
 Java 17 ou mais recente. Sem dependências. O jar é o módulo `io.github.capibr.ncm`.
 

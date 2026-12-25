@@ -13,6 +13,8 @@ em PHP ([`capibr/banks`](https://github.com/capibr/br/tree/main/packages/php/ban
 
 ## Instalação
 
+<!-- x-release-please-start-version -->
+
 Maven:
 
 ```xml
@@ -28,6 +30,8 @@ Gradle:
 ```kotlin
 implementation("io.github.capibr:capibr-banks:0.1.0")
 ```
+
+<!-- x-release-please-end -->
 
 Java 17 ou mais recente. Sem dependências. O jar é o módulo `io.github.capibr.banks`.
 
