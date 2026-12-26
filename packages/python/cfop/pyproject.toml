@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "capibr-cfop"
-version = "0.1.0"
+version = "0.1.1"
 description = "Tabela de CFOP (Código Fiscal de Operações e Prestações) do Brasil, do Informe Técnico 2023.002 do Portal da NF-e: consulta, vigência, indicadores, formatação e busca sem acentos."
 readme = "README.md"
 license = "MIT"

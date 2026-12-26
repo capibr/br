@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "capibr-rg"
-version = "0.1.0"
+version = "0.1.1"
 description = "Validação, formatação e geração de RG (carteira de identidade) e da Carteira de Identidade Nacional (CIN), que usa o número do CPF."
 readme = "README.md"
 license = "MIT"

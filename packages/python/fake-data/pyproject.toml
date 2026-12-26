@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "capibr-fake-data"
-version = "0.1.0"
+version = "0.1.1"
 description = "Gerador de dados de teste coerentes do Brasil (pessoa, empresa, veículo e cartão), com documentos válidos, UF consistente e geração determinística por semente, igual em TypeScript e PHP."
 readme = "README.md"
 license = "MIT"

@@ -42,14 +42,14 @@ Maven:
 <dependency>
     <groupId>io.github.capibr</groupId>
     <artifactId>capibr-ibge</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
 </dependency>
 ```
 
 Gradle:
 
 ```kotlin
-implementation("io.github.capibr:capibr-ibge:0.1.0")
+implementation("io.github.capibr:capibr-ibge:0.1.1")
 ```
 
 <!-- x-release-please-end -->
