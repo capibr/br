@@ -1,6 +1,6 @@
 {
     "name": "@capibr/fake-data",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Gerador de dados de teste coerentes do Brasil (pessoa, empresa, veículo e cartão), com documentos válidos, UF consistente e geração determinística por semente, igual em TypeScript e PHP.",
     "license": "MIT",
     "author": {
@@ -68,22 +68,22 @@
         "access": "public"
     },
     "dependencies": {
-        "@capibr/core": "^0.1.0",
-        "@capibr/payment-card": "^0.1.0",
-        "@capibr/cep": "^0.1.0",
-        "@capibr/cnh": "^0.1.0",
-        "@capibr/cnpj": "^0.1.0",
-        "@capibr/cns": "^0.1.0",
-        "@capibr/cpf": "^0.1.0",
-        "@capibr/ddd": "^0.1.0",
-        "@capibr/ie": "^0.1.0",
-        "@capibr/pis": "^0.1.0",
-        "@capibr/pix": "^0.1.0",
-        "@capibr/license-plate": "^0.1.0",
-        "@capibr/renavam": "^0.1.0",
-        "@capibr/rg": "^0.1.0",
-        "@capibr/phone": "^0.1.0",
-        "@capibr/titulo-eleitor": "^0.1.0"
+        "@capibr/core": "^0.1.1",
+        "@capibr/payment-card": "^0.1.1",
+        "@capibr/cep": "^0.1.1",
+        "@capibr/cnh": "^0.1.1",
+        "@capibr/cnpj": "^0.1.1",
+        "@capibr/cns": "^0.1.1",
+        "@capibr/cpf": "^0.1.1",
+        "@capibr/ddd": "^0.1.1",
+        "@capibr/ie": "^0.1.1",
+        "@capibr/pis": "^0.1.1",
+        "@capibr/pix": "^0.1.1",
+        "@capibr/license-plate": "^0.1.1",
+        "@capibr/renavam": "^0.1.1",
+        "@capibr/rg": "^0.1.1",
+        "@capibr/phone": "^0.1.1",
+        "@capibr/titulo-eleitor": "^0.1.1"
     },
     "devDependencies": {
         "@stryker-mutator/core": "^10.1.1",

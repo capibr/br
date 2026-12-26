@@ -1,6 +1,6 @@
 {
     "name": "@capibr/boleto",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Validação, conversão e geração de boletos (bancários e de arrecadação): linha digitável, código de barras, vencimento e valor.",
     "license": "MIT",
     "author": {
@@ -70,7 +70,7 @@
         "access": "public"
     },
     "dependencies": {
-        "@capibr/core": "^0.1.0"
+        "@capibr/core": "^0.1.1"
     },
     "devDependencies": {
         "@stryker-mutator/core": "^10.1.1",

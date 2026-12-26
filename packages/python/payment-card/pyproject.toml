@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "capibr-payment-card"
-version = "0.1.0"
+version = "0.1.1"
 description = "Validação, formatação e geração de números de cartão de pagamento (Luhn), com a bandeira."
 readme = "README.md"
 license = "MIT"

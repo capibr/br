@@ -1,6 +1,6 @@
 {
     "name": "@capibr/banks",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Bancos e instituições participantes do STR, pela lista do Banco Central: busca pelo código de três dígitos (COMPE) e pelo ISPB.",
     "license": "MIT",
     "author": {

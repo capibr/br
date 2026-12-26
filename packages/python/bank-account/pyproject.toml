@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "capibr-bank-account"
-version = "0.1.0"
+version = "0.1.1"
 description = "Validação, formatação e geração de agência e conta corrente com dígito verificador dos bancos brasileiros cuja regra é publicada pelo próprio banco (Banco do Brasil, Bradesco, Itaú e Santander)."
 readme = "README.md"
 license = "MIT"

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "capibr-phone"
-version = "0.1.0"
+version = "0.1.1"
 description = "Validação, formatação e geração de números de telefone do Brasil (fixo, celular, 0800 e serviços de utilidade pública) pelas regras de numeração da Anatel."
 readme = "README.md"
 license = "MIT"

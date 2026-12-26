@@ -1,6 +1,6 @@
 {
     "name": "@capibr/ncm",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Nomenclatura Comum do Mercosul (NCM): a tabela vigente embutida, com consulta por código, hierarquia, formatação, busca por texto e as vigências desde 2022.",
     "license": "MIT",
     "author": {

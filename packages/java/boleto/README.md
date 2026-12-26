@@ -43,14 +43,14 @@ Maven:
 <dependency>
     <groupId>io.github.capibr</groupId>
     <artifactId>capibr-boleto</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
 </dependency>
 ```
 
 Gradle:
 
 ```kotlin
-implementation("io.github.capibr:capibr-boleto:0.1.0")
+implementation("io.github.capibr:capibr-boleto:0.1.1")
 ```
 
 <!-- x-release-please-end -->

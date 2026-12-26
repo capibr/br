@@ -41,14 +41,14 @@ Maven:
 <dependency>
     <groupId>io.github.capibr</groupId>
     <artifactId>capibr-bank-account</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
 </dependency>
 ```
 
 Gradle:
 
 ```kotlin
-implementation("io.github.capibr:capibr-bank-account:0.1.0")
+implementation("io.github.capibr:capibr-bank-account:0.1.1")
 ```
 
 <!-- x-release-please-end -->

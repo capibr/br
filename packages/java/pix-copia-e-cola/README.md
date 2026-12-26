@@ -42,14 +42,14 @@ Maven:
 <dependency>
     <groupId>io.github.capibr</groupId>
     <artifactId>capibr-pix-copia-e-cola</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
 </dependency>
 ```
 
 Gradle:
 
 ```kotlin
-implementation("io.github.capibr:capibr-pix-copia-e-cola:0.1.0")
+implementation("io.github.capibr:capibr-pix-copia-e-cola:0.1.1")
 ```
 
 <!-- x-release-please-end -->
