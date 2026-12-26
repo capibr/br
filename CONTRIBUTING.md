@@ -550,7 +550,7 @@ repetida quantas vezes for preciso:
 - Para publicar depois o que ficou de fora (um registro ligado depois do merge, por exemplo),
   rode o workflow `Release` à mão a partir de uma das tags do release: **Run workflow**, **Use
   workflow from**, a tag `core-v0.1.1`, por exemplo. O commit é o do release, então sai
-  exatamente o código lançado, e só o que falta em cada registro. Se um ambiente (`pypi`,
+  exatamente o código lançado, e só o que falta em cada registro. Se um ambiente (`pypi-<pacote>`,
   `maven-central`) só aceita a `main`, libere nele também as tags `*-v*`.
 
 ### Passos do mantenedor (uma vez por pacote)
@@ -591,15 +591,18 @@ desligado até o mantenedor fazer, uma vez:
 1. **Publicador pendente**: em pypi.org, **Your projects**, **Publishing**, **Add a new pending
    publisher**, para cada pacote: nome do projeto (`capibr-core`, `capibr-cpf`, `capibr-cnpj` e
    assim por diante, um por pasta de `packages/python`),
-   dono `capibr`, repositório `br`, workflow `release.yml`, ambiente `pypi`. O PyPI aceita o
-   publicador antes de o projeto existir, então não é preciso publicar nada à mão.
-2. **Ambiente**: em GitHub, **Settings**, **Environments**, crie o ambiente `pypi` (pode exigir
-   aprovação de quem revisa antes de publicar).
+   dono `capibr`, repositório `br`, workflow `release.yml` e o ambiente do pacote,
+   `pypi-<pasta>` (`pypi-core`, `pypi-cpf` e assim por diante). O PyPI aceita o publicador antes
+   de o projeto existir, então não é preciso publicar nada à mão, mas aceita só um publicador
+   pendente por combinação de repositório, workflow e ambiente; por isso cada pacote tem o seu.
+2. **Ambientes**: o GitHub cria sozinho o ambiente `pypi-<pasta>` de cada pacote na primeira
+   publicação. Para exigir aprovação antes de publicar, crie-os antes em **Settings**,
+   **Environments**.
 3. **Ligar o job**: em **Settings**, **Secrets and variables**, **Actions**, **Variables**, crie
    a variável `PYPI_PUBLISH` com o valor `true`.
 
 Com isso, o merge do pull request de release constrói com `python -m build` cada pacote Python
-lançado (tag `py-<pacote>-v*`) e publica todos no PyPI.
+lançado (tag `py-<pacote>-v*`) e publica cada um no PyPI, num job por pacote.
 
 ### Java no Maven Central
 
