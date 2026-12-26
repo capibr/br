@@ -1,6 +1,6 @@
 {
     "name": "@capibr/cns",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Validação, formatação e geração de CNS (Cartão Nacional de Saúde).",
     "license": "MIT",
     "author": {
@@ -70,7 +70,7 @@
         "access": "public"
     },
     "dependencies": {
-        "@capibr/core": "^0.1.0"
+        "@capibr/core": "^0.1.1"
     },
     "devDependencies": {
         "@stryker-mutator/core": "^10.1.1",

@@ -1,6 +1,6 @@
 {
     "name": "@capibr/core",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Base compartilhada dos validadores Capibr: ReasonCode, ValidationResult, contrato e classe base de documentos.",
     "license": "MIT",
     "author": {

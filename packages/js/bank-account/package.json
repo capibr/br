@@ -1,6 +1,6 @@
 {
     "name": "@capibr/bank-account",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Validação, formatação e geração de agência e conta corrente com dígito verificador dos bancos brasileiros cuja regra é publicada pelo próprio banco (Banco do Brasil, Bradesco, Itaú e Santander).",
     "license": "MIT",
     "author": {
@@ -68,7 +68,7 @@
         "access": "public"
     },
     "dependencies": {
-        "@capibr/core": "^0.1.0"
+        "@capibr/core": "^0.1.1"
     },
     "devDependencies": {
         "@stryker-mutator/core": "^10.1.1",

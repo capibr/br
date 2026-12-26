@@ -1,6 +1,6 @@
 {
     "name": "@capibr/pix",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Validação e geração de chaves PIX (CPF, CNPJ, e-mail, telefone e chave aleatória), com o tipo da chave.",
     "license": "MIT",
     "author": {
@@ -67,9 +67,9 @@
         "access": "public"
     },
     "dependencies": {
-        "@capibr/core": "^0.1.0",
-        "@capibr/cnpj": "^0.1.0",
-        "@capibr/cpf": "^0.1.0"
+        "@capibr/core": "^0.1.1",
+        "@capibr/cnpj": "^0.1.1",
+        "@capibr/cpf": "^0.1.1"
     },
     "devDependencies": {
         "@stryker-mutator/core": "^10.1.1",

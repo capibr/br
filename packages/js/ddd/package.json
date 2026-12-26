@@ -1,6 +1,6 @@
 {
     "name": "@capibr/ddd",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Códigos DDD (Códigos Nacionais) do Brasil conforme o plano de numeração da Anatel, com a UF e as principais cidades de cada código.",
     "license": "MIT",
     "author": {
@@ -68,7 +68,7 @@
         "access": "public"
     },
     "dependencies": {
-        "@capibr/core": "^0.1.0"
+        "@capibr/core": "^0.1.1"
     },
     "devDependencies": {
         "@stryker-mutator/core": "^10.1.1",
