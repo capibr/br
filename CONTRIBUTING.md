@@ -565,49 +565,19 @@ O trusted publishing é configurado no npm, não aqui. Para cada pacote (`@capib
 `@capibr/faker` e `@capibr/cli`):
 
 1. **Primeira publicação**: o npm só deixa configurar o trusted publisher num pacote que já
-   existe. Se o pacote ainda não está no npm, publique a versão 0.1.0 à mão, com a sua conta
-   (2FA ativo) e a partir da `main`:
-
-    ```sh
-    npm run build
-    (cd packages/js/core && npm publish --access public)
-    (cd packages/js/cpf && npm publish --access public)
-    (cd packages/js/cnpj && npm publish --access public)
-    (cd packages/js/pix && npm publish --access public)
-    (cd packages/js/ie && npm publish --access public)
-    (cd packages/js/cnh && npm publish --access public)
-    (cd packages/js/renavam && npm publish --access public)
-    (cd packages/js/license-plate && npm publish --access public)
-    (cd packages/js/pis && npm publish --access public)
-    (cd packages/js/cns && npm publish --access public)
-    (cd packages/js/titulo-eleitor && npm publish --access public)
-    (cd packages/js/certidao && npm publish --access public)
-    (cd packages/js/payment-card && npm publish --access public)
-    (cd packages/js/cep && npm publish --access public)
-    (cd packages/js/boleto && npm publish --access public)
-    (cd packages/js/pix-copia-e-cola && npm publish --access public)
-    (cd packages/js/chave-nfe && npm publish --access public)
-    (cd packages/js/holidays && npm publish --access public)
-    (cd packages/js/business-days && npm publish --access public)
-    (cd packages/js/number-to-words && npm publish --access public)
-    (cd packages/js/ddd && npm publish --access public)
-    (cd packages/js/phone && npm publish --access public)
-    (cd packages/js/rg && npm publish --access public)
-    (cd packages/js/bank-account && npm publish --access public)
-    (cd packages/js/banks && npm publish --access public)
-    (cd packages/js/ibge && npm publish --access public)
-    (cd packages/js/ncm && npm publish --access public)
-    (cd packages/js/cfop && npm publish --access public)
-    (cd packages/js/fake-data && npm publish --access public)
-    (cd packages/js/faker && npm publish --access public)
-    (cd packages/js/cli && npm publish --access public)
-    ```
-
+   existe. Para a primeira versão, crie em npmjs.com, **Access Tokens**, **Generate New Token**,
+   um token granular com leitura e escrita no escopo `@capibr`, que ignore o 2FA e expire em
+   poucos dias, e salve-o no segredo de repositório `NPM_TOKEN` (em **Settings**, **Secrets and
+   variables**, **Actions**). O job `publish-npm` publica com ele os pacotes que ainda não têm
+   trusted publisher. Quem preferir publica a 0.1.0 à mão, a partir da `main`, com
+   `npm run build` e `npm publish --access public` em cada pasta de `packages/js`, na ordem da
+   lista acima.
 2. **Trusted publisher**: em npmjs.com, abra o pacote, **Settings**, **Trusted publishing**,
    escolha **GitHub Actions** e preencha: organização `capibr`, repositório `br`, workflow
    `release.yml`, ambiente em branco.
 3. **Feche a porta dos tokens**: na mesma página, em **Publishing access**, marque a opção que
-   exige 2FA e não aceita tokens. Daí em diante só o workflow publica.
+   exige 2FA e não aceita tokens, apague o segredo `NPM_TOKEN` e revogue o token. Daí em diante
+   só o workflow publica, pelo trusted publishing.
 
 Sem o passo 2, o job `publish-npm` falha com erro 404 ao publicar.
 

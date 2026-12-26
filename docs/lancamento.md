@@ -32,8 +32,8 @@ Cada passo diz:
 
 As fases vão em ordem; dentro de cada fase, os passos também. Os prazos que mais pesam:
 
-1. O trusted publisher do npm precisa da primeira publicação em até **2 dias** depois de criado
-   (passo 3.5).
+1. O trusted publisher do npm só se configura depois que o pacote existe, e a primeira versão sai
+   com um token temporário (passos 3.4 e 3.5).
 2. Segredos de ambiente e revisores obrigatórios só existem em repositório público no plano Free
    (passos 1.6 e 3.2).
 3. O namespace do Maven Central pode levar dias para ser verificado (passo 0.10): comece cedo.
@@ -287,7 +287,7 @@ As fases vão em ordem; dentro de cada fase, os passos também. Os prazos que ma
 - **Quem**: o dono.
 - **O quê**:
     - npm: 2FA em modo **Authorization and writes** e papel de dono ou admin na org `@capibr`.
-      Nada mais agora: o trusted publisher tem prazo de 2 dias (passo 3.5);
+      Nada mais agora: o token e o trusted publisher vêm nos passos 3.4 e 3.5;
     - Packagist: entrar com o GitHub e, em github.com/settings/applications, no app do Packagist,
       **Grant** (ou **Request**) o acesso à org `capibr`, para o Packagist instalar o hook de
       atualização nos espelhos.
@@ -517,8 +517,8 @@ As fases vão em ordem; dentro de cada fase, os passos também. Os prazos que ma
 
 ## Fase 3: primeira publicação e registros
 
-Os passos 3.1 a 3.5 acontecem entre o passo 2.6 e o merge do pull request de release (3.6). O
-passo 3.5 é o último antes do merge, por causa do prazo de 2 dias do npm.
+Os passos 3.1 a 3.4 acontecem entre o passo 2.6 e o merge do pull request de release (3.6). O
+passo 3.5 vem depois do 3.7, porque o npm só aceita o trusted publisher num pacote que já existe.
 
 ### 3.1 PyPI: publicadores pendentes
 
@@ -546,25 +546,19 @@ passo 3.5 é o último antes do merge, por causa do prazo de 2 dias do npm.
   `true`.
 - **Desfaz?** Sim.
 
-### 3.4 npm: publicar a 0.1.0 à mão
+### 3.4 npm: token temporário para a primeira publicação
 
-- **Quem**: o dono (credencial dele, 2FA).
-- **Por quê**: o npm só cria o trusted publisher num pacote que já existe.
-- **O quê**: num clone limpo da `main` (o commit do merge do passo 2.5, antes do merge do pull
-  request de release), `npm ci`, `npm run build` e as 31 publicações na ordem da lista do
-  CONTRIBUTING.md ("Passos do mantenedor"), `core` primeiro e `cli` por último. Cada publicação
-  pede o código do 2FA. Essa 0.1.0 sai sem proveniência; a 0.1.1 do workflow sai com ela.
-- **Como conferir**:
-
-    ```sh
-    for p in $(jq -r '.workspaces[]' package.json); do
-        n=$(jq -r .name "$p/package.json"); echo "$n $(npm view "$n" version)"
-    done
-    ```
-
-    lista as 31 em 0.1.0.
-
-- **Desfaz?** O npm só deixa despublicar em 72 horas e com regras; trate como definitivo.
+- **Quem**: o dono (credencial dele).
+- **Por quê**: o npm só cria o trusted publisher num pacote que já existe, então a primeira versão
+  (a 0.1.1 do pull request de release) sai com um token.
+- **Onde**: npmjs.com > **Access Tokens** > **Generate New Token** > **Granular Access Token**.
+- **O quê**: leitura e escrita nos pacotes e no escopo `@capibr`, **Bypass two-factor
+  authentication** marcado, validade de 7 dias. Cole o token no segredo de repositório
+  `NPM_TOKEN` do capibr/br. O job `publish-npm` usa o token só enquanto o pacote não tem trusted
+  publisher.
+- **Como conferir**: o segredo `NPM_TOKEN` aparece em **Settings** > **Secrets and variables** >
+  **Actions**.
+- **Desfaz?** Sim: apagar o segredo e revogar o token (passo 3.8).
 
 ### 3.5 npm: trusted publisher de cada pacote
 
@@ -576,10 +570,7 @@ passo 3.5 é o último antes do merge, por causa do prazo de 2 dias do npm.
   `release.yml` roda `npm publish`, que falha sem essa permissão. Pela linha de comando (npm 11.15
   ou mais novo, com 2FA), o equivalente é `npm trust github <pacote> --file release.yml` com as
   opções de repositório e `--allow-publish` (confira com `npm trust --help` antes).
-- **Prazo**: a documentação do npm diz que uma configuração nova precisa da primeira publicação
-  em até 2 dias, senão expira e não pode mais ser usada nem editada (só apagada e recriada). Faça
-  este passo só quando o pull request de release estiver verde e o merge (3.6) puder sair no mesmo
-  dia.
+- **Quando**: depois do passo 3.7, com os 31 pacotes já no npm pelo token do passo 3.4.
 - **Como conferir**: cada pacote mostra a configuração com a permissão de publicar.
 - **Desfaz?** Sim: apagar a configuração.
 
@@ -603,7 +594,8 @@ passo 3.5 é o último antes do merge, por causa do prazo de 2 dias do npm.
 
 - **Quem**: o dono.
 - **Onde**: npmjs.com > o pacote > **Settings** > **Publishing access**.
-- **O quê**: **Require two-factor authentication and disallow tokens**, nos 31 pacotes.
+- **O quê**: **Require two-factor authentication and disallow tokens**, nos 31 pacotes; depois,
+  apague o segredo `NPM_TOKEN` do capibr/br e revogue o token no npmjs.com.
 - **Como conferir**: `npm view @capibr/core@0.1.1 --json | jq '.dist.attestations'` mostra a
   proveniência (sai sozinha com o repositório público).
 - **Desfaz?** Sim.
