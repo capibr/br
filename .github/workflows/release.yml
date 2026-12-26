@@ -67,6 +67,8 @@ jobs:
             # Os caminhos a publicar nesta execução, em JSON e na ordem do
             # release-please-config.json (veja o scripts/release-plan.js).
             paths_released: ${{ steps.plan.outputs.paths_released }}
+            # As pastas de packages/python lançadas, em JSON (["cpf", "cnpj"], por exemplo).
+            python_packages: ${{ steps.python.outputs.packages }}
 
         steps:
             # Um pull request aberto com o GITHUB_TOKEN não dispara nenhum workflow, então o CI não
@@ -118,6 +120,15 @@ jobs:
                   CREATED: ${{ steps.release.outputs.paths_released }}
                   TAGS_FILE: ${{ runner.temp }}/tags.txt
               run: node scripts/release-plan.js
+
+            - name: List the released Python packages
+              id: python
+              env:
+                  PATHS_RELEASED: ${{ steps.plan.outputs.paths_released }}
+              run: |
+                  packages="$(jq -c '[.[] | select(startswith("packages/python/")) | ltrimstr("packages/python/")]' <<<"${PATHS_RELEASED:-[]}")"
+                  echo "packages=$packages" >> "$GITHUB_OUTPUT"
+                  echo "Python: $packages"
 
     publish-npm:
         name: Publish to npm
@@ -196,16 +207,24 @@ jobs:
                   done
 
     publish-pypi:
-        name: Publish to PyPI
+        name: Publish ${{ matrix.package }} to PyPI
         needs: [release-please]
         timeout-minutes: 30
         # Desligado até os trusted publishers existirem no pypi.org: defina a variável de
         # repositório PYPI_PUBLISH como "true" para ligá-lo.
         if: >-
             vars.PYPI_PUBLISH == 'true' &&
-            contains(needs.release-please.outputs.paths_released, '"packages/python/')
+            needs.release-please.outputs.python_packages != '' &&
+            needs.release-please.outputs.python_packages != '[]'
+        # Um job e um ambiente por pacote: o PyPI aceita um publicador pendente por combinação de
+        # repositório, workflow e ambiente, então cada projeto (capibr-<pacote>) tem o seu ambiente
+        # (pypi-<pacote>), e os 29 publicadores pendentes podem existir ao mesmo tempo.
+        strategy:
+            fail-fast: false
+            matrix:
+                package: ${{ fromJSON(needs.release-please.outputs.python_packages) }}
         runs-on: ubuntu-latest
-        environment: pypi
+        environment: pypi-${{ matrix.package }}
         permissions:
             contents: read
             id-token: write
@@ -223,15 +242,10 @@ jobs:
             - name: Install the build frontend
               run: python -m pip install --upgrade build
 
-            # Um dist/ só para todos os pacotes lançados; o PyPI não resolve dependências no
-            # envio, então a ordem dentro dele não importa.
-            - name: Build the released packages
+            - name: Build the package
               env:
-                  PATHS_RELEASED: ${{ needs.release-please.outputs.paths_released }}
-              run: |
-                  for path in $(jq -r '.[] | select(startswith("packages/python/"))' <<<"$PATHS_RELEASED"); do
-                      python -m build --outdir dist "$path"
-                  done
+                  PACKAGE: ${{ matrix.package }}
+              run: python -m build --outdir dist "packages/python/$PACKAGE"
 
             # skip-existing: uma versão que o PyPI já tem é pulada, então repetir a execução depois
             # de uma falha publica só o que faltou.

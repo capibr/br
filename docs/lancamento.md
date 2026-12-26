@@ -439,7 +439,8 @@ As fases vão em ordem; dentro de cada fase, os passos também. Os prazos que ma
 - **Onde**: `br` > **Settings** > **Environments** > **New environment**. No plano Free,
   revisores obrigatórios e segredos de ambiente só existem em repositório público.
 - **O quê**:
-    - `pypi`: **Required reviewers** com o dono (sem **Prevent self-review**, senão ele não
+    - `pypi-<pacote>` (um por pacote Python, que o GitHub também cria sozinho na primeira
+      publicação): **Required reviewers** com o dono (sem **Prevent self-review**, senão ele não
       aprova as próprias publicações); **Deployment branches and tags** em **Selected branches and
       tags**, com o branch `main` e a tag `*-v*` (para a execução manual a partir de uma tag, como
       diz "Quando uma publicação falha" no CONTRIBUTING.md);
@@ -527,7 +528,8 @@ passo 3.5 vem depois do 3.7, porque o npm só aceita o trusted publisher num pac
   se o passo 0.11 criou uma) > **Add a new pending publisher**, **GitHub**.
 - **O quê**: um por pacote, 29 ao todo (`capibr-core`, `capibr-cpf`, ... `capibr-fake-data`, um por
   pasta de `packages/python`): owner `capibr`, repositório `br`, workflow `release.yml`, ambiente
-  `pypi`. Depois, no `br`, **Settings** > **Secrets and variables** > **Actions** >
+  `pypi-<pasta>` (`pypi-core`, `pypi-cpf`, ...), porque o PyPI aceita só um publicador pendente
+  por combinação de repositório, workflow e ambiente. Depois, no `br`, **Settings** > **Secrets and variables** > **Actions** >
   **Variables**: `PYPI_PUBLISH` = `true`.
 - **Como conferir**: a lista de publicadores pendentes tem 29 linhas com os dados acima.
 - **Desfaz?** Sim: apagar os publicadores e a variável.
