@@ -17,12 +17,13 @@ name: Release
 # (Run workflow, Use workflow from, a tag `core-v0.1.1`, por exemplo): o commit é o do release e
 # só sai o que falta.
 #
-# Os pacotes JS vão para o npm por trusted publishing: o npm confia neste workflow por OIDC, então
-# não existe segredo NPM_TOKEN em lugar nenhum. Cada pacote precisa do trusted publisher
-# configurado uma vez no npmjs.com (veja "Publicação" no CONTRIBUTING.md); até lá o passo de
-# publicação falha com 404 e nada é publicado. A proveniência sai sozinha com o trusted
-# publishing quando o repositório é público; `--provenance` não é passado porque o npm recusa a
-# publicação com ele a partir de um repositório privado.
+# Os pacotes JS vão para o npm por trusted publishing: o npm confia neste workflow por OIDC.
+# Cada pacote precisa do trusted publisher configurado uma vez no npmjs.com (veja "Publicação" no
+# CONTRIBUTING.md), e o npm só aceita essa configuração num pacote que já existe. Por isso a
+# primeira publicação sai com o segredo NPM_TOKEN, um token granular e temporário do dono; depois
+# dela o dono configura o trusted publisher e apaga o segredo. Sem um nem outro, o passo de
+# publicação falha com 404 e nada é publicado. `--provenance` registra a origem de cada versão
+# nos dois caminhos, já que o repositório é público.
 #
 # Os pacotes Python vão para o PyPI do mesmo jeito, pelo trusted publishing do PyPI (OIDC, sem
 # token). O job publish-pypi fica desligado até o mantenedor cadastrar os trusted publishers no
@@ -166,9 +167,16 @@ jobs:
             # pacotes de documento; cli no core, no fake-data e em todo outro pacote JS menos o
             # faker, o banks, o ibge, o ncm e o cfop). Uma versão que o npm já tem é pulada, então
             # repetir a execução depois de uma falha publica só o que faltou.
+            # Primeira publicação: o npm só aceita o trusted publisher num pacote que já existe.
+            # Enquanto o segredo NPM_TOKEN existir (um token granular e temporário do dono, com
+            # escrita no escopo @capibr), o npm publica com ele; um pacote com trusted publisher
+            # configurado usa o OIDC mesmo assim. Depois da primeira publicação, o dono configura
+            # o trusted publisher de cada pacote e apaga o segredo e o token. A proveniência sai
+            # nos dois caminhos, porque o job tem id-token: write.
             - name: Publish the released packages
               env:
                   PATHS_RELEASED: ${{ needs.release-please.outputs.paths_released }}
+                  NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
               run: |
                   for path in $(jq -r '.workspaces[]' package.json); do
                       if ! jq -e --arg path "$path" 'any(. == $path)' <<<"$PATHS_RELEASED" > /dev/null; then
@@ -183,7 +191,7 @@ jobs:
                           *) echo "::error::npm registry answered $status for $name@$version"; exit 1 ;;
                       esac
                       echo "::group::npm publish $name@$version"
-                      (cd "$path" && npm publish --access public)
+                      (cd "$path" && npm publish --access public --provenance)
                       echo "::endgroup::"
                   done
 
