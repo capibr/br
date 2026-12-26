@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "capibr-cnh"
-version = "0.1.0"
+version = "0.1.1"
 description = "Validação e geração do número de registro da CNH (Carteira Nacional de Habilitação)."
 readme = "README.md"
 license = "MIT"

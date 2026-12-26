@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "capibr-certidao"
-version = "0.1.0"
+version = "0.1.1"
 description = "Validação e geração da matrícula das certidões do registro civil (nascimento, casamento e óbito)."
 readme = "README.md"
 license = "MIT"

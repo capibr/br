@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "capibr-chave-nfe"
-version = "0.1.0"
+version = "0.1.1"
 description = "Validação, formatação, leitura e geração da chave de acesso de 44 posições da NF-e, NFC-e, CT-e, MDF-e e outros documentos fiscais eletrônicos."
 readme = "README.md"
 license = "MIT"
