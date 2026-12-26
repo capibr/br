@@ -116,7 +116,7 @@ describe(Cep.name, () => {
     });
 
     it('answers a 1 MB input in linear time, without backtracking', () => {
-        // Guards against a regular expression that backtracks: the run would take minutes.
+        // Protege contra uma expressão regular com retrocesso: a execução levaria minutos.
         const MB = 1024 * 1024;
         for (const value of ['1'.repeat(MB), 'a'.repeat(MB), '1.'.repeat(MB / 2)]) {
             const cep = new Cep(value).denyList(['0']).allowList(['1']);
@@ -151,7 +151,7 @@ describe('Cep.generate()', () => {
     });
 
     it('builds the number from eight random digits', () => {
-        // floor(r * 10) gives the digit: 0.75 -> 7, 0.85 -> 8, 0.05 -> 0, ...
+        // floor(r * 10) dá o dígito: 0.75 -> 7, 0.85 -> 8, 0.05 -> 0, ...
         const draws = [0.75, 0.85, 0.05, 0.05, 0.05, 0.15, 0.25, 0.35];
         const spy = vi.spyOn(Math, 'random');
         for (const r of draws) {

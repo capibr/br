@@ -1,7 +1,12 @@
-# Infection reads json5; Prettier rewrites the quoting style.
+# O Infection lê json5; o Prettier reescreveria o estilo das aspas.
 packages/php/*/infection.json5
 
-# Lock files are written by their tools.
+# Os lockfiles são escritos pelas próprias ferramentas.
 package-lock.json
 packages/php/*/composer.lock
+
+# Os CHANGELOGs são escritos pelo Release Please, com o markdown dele (listas com `*`, duas linhas
+# em branco antes de cada seção); o Prettier os reescreveria e o job Prettier falharia em todo
+# pull request de release e na main depois do merge dele.
+packages/*/*/CHANGELOG.md
 .mnema/

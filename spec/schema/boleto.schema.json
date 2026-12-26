@@ -65,7 +65,7 @@
                             "keyType": {
                                 "type": ["string", "null"]
                             },
-                            "isMatriz": {
+                            "isHeadOffice": {
                                 "type": ["boolean", "null"]
                             },
                             "isAlphanumeric": {
@@ -87,7 +87,7 @@
                                 "required": [
                                     "type",
                                     "barcode",
-                                    "linhaDigitavel",
+                                    "digitableLine",
                                     "bankCode",
                                     "currencyCode",
                                     "dueFactor",
@@ -101,13 +101,13 @@
                                 "additionalProperties": false,
                                 "properties": {
                                     "type": {
-                                        "enum": ["bancario", "arrecadacao"]
+                                        "enum": ["bank", "collection"]
                                     },
                                     "barcode": {
                                         "type": "string",
                                         "pattern": "^\\d{44}$"
                                     },
-                                    "linhaDigitavel": {
+                                    "digitableLine": {
                                         "type": "string",
                                         "pattern": "^(\\d{47}|\\d{48})$"
                                     },

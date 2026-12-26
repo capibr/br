@@ -1,10 +1,10 @@
-# Default owner for everything in the repository.
+# Dono padrão de tudo no repositório.
 * @felipesauer
 
-# Workflows, release and publishing configuration get an explicit owner.
+# Workflows e configuração de release e publicação têm dono explícito.
 /.github/ @felipesauer
 /release-please-config.json @felipesauer
 /.release-please-manifest.json @felipesauer
 
-# The shared cases are the contract between the languages.
+# Os casos compartilhados são o contrato entre as linguagens.
 /spec/ @felipesauer

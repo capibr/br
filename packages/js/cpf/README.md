@@ -1,13 +1,34 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/cpf"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# @capibr/cpf
+<h1 align="center">@capibr/cpf</h1>
 
-Validação, formatação e geração de CPF (Cadastro de Pessoas Físicas) para TypeScript e
-JavaScript. Funciona offline: confere o tamanho, as sequências reservadas (`111.111.111-11`) e
-os dois dígitos verificadores (módulo 11), e informa a região fiscal pelo nono dígito. A mesma
-API existe em PHP, no pacote [`capibr/cpf`](https://github.com/capibr/br/tree/main/packages/php/cpf).
+<p align="center">
+  <strong>Validação, formatação e geração de CPF para TypeScript e JavaScript.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em PHP, Python e Java.
+</p>
 
-**Documentação completa: [capibr.github.io/bibliotecas/cpf](https://capibr.github.io/bibliotecas/cpf)**
+<p align="center">
+  <a href="https://www.npmjs.com/package/@capibr/cpf"><img src="https://img.shields.io/npm/v/@capibr/cpf?style=flat-square&color=1F9D55&label=npm" alt="Versão no npm"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://nodejs.org"><img src="https://img.shields.io/node/v/@capibr/cpf?style=flat-square&color=15402A" alt="Node.js"></a>
+  <a href="https://github.com/capibr/br/blob/main/packages/js/cpf/LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/cpf"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#validador-de-cpf">Testar no navegador</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/php/cpf">PHP</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/python/cpf">Python</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/java/cpf">Java</a>
+</p>
+
+<br>
+
+Confere o tamanho, as sequências reservadas (`111.111.111-11`) e os dois dígitos verificadores
+(módulo 11), e informa a região fiscal pelo nono dígito.
 
 ## Instalação
 
@@ -16,7 +37,8 @@ npm install @capibr/cpf
 ```
 
 Node.js 22 ou mais recente. Pacote ESM com tipos incluídos; em CommonJS, `require('@capibr/cpf')`
-funciona a partir do Node.js 22.12. Sem dependências além de [`@capibr/core`](../core).
+funciona a partir do Node.js 22.12. Sem dependências além de
+[`@capibr/core`](https://github.com/capibr/br/tree/main/packages/js/core).
 
 ## Uso
 
@@ -68,7 +90,9 @@ de permissão vence tudo, inclusive o dígito verificador, e um valor aceito por
 | `generate(formatted = false)` | `string`           | Um CPF válido e aleatório, para dados de teste                                           |
 | `new Cpf(value)`              | `Cpf`              | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()`       |
 
-Motivos de rejeição, na ordem em que são verificados (as listas vêm antes do cálculo):
+### Motivos de rejeição
+
+Na ordem em que são verificados (as listas vêm antes do cálculo):
 
 | `reason`          | Quando                                                         |
 | ----------------- | -------------------------------------------------------------- |
@@ -77,6 +101,8 @@ Motivos de rejeição, na ordem em que são verificados (as listas vêm antes do
 | `wrong_length`    | Não sobram 11 dígitos depois de tirar o resto                  |
 | `known_invalid`   | Os 11 dígitos são iguais (`000.000.000-00` a `999.999.999-99`) |
 | `bad_check_digit` | Os dígitos verificadores não batem                             |
+
+### Região fiscal
 
 `meta.uf` traz a região fiscal do nono dígito, que é um grupo de estados e não um estado só:
 
@@ -93,4 +119,5 @@ Motivos de rejeição, na ordem em que são verificados (as listas vêm antes do
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/js/cpf/LICENSE) · Parte da
+[Capibr](https://github.com/capibr), ferramentas abertas para o que só existe no Brasil.

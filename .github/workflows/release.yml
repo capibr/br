@@ -1,18 +1,47 @@
 name: Release
 
-# Release Please reads the Conventional Commits that land on main and keeps one release pull
-# request per package (`separate-pull-requests` in release-please-config.json). Merging one tags
-# it with its component (`cpf-v0.1.1` for @capibr/cpf, `php-cpf-v0.1.1` for capibr/cpf; the
-# full list is in release-please-config.json) and writes its CHANGELOG.
+# O Release Please lê os Conventional Commits que chegam na main e mantém um pull request de
+# release só, para todos os pacotes (`separate-pull-requests: false` no release-please-config.json,
+# título `chore: release main`), com a versão nova, a tag e o CHANGELOG de cada pacote. O merge dele
+# cria, nesta execução, uma tag e um release por pacote lançado, com o componente no nome
+# (`cpf-v0.1.1` para @capibr/cpf, `php-cpf-v0.1.1` para capibr/cpf; a lista completa está no
+# release-please-config.json), e os jobs de publicação publicam todos eles nesta mesma execução.
 #
-# The JS packages go to npm with trusted publishing: npm trusts this workflow through OIDC, so
-# there is no NPM_TOKEN secret anywhere. Each package needs its trusted publisher set once on
-# npmjs.com (see "Publicação" in CONTRIBUTING.md); until then the publish step fails with 404.
+# O job release-please decide o que publicar com o scripts/release-plan.js: os releases criados
+# nesta tentativa, mais os pacotes cuja tag da versão atual aponta para o commit desta execução.
+# Assim, se a criação dos releases parar no meio (um limite de requisições do GitHub, por exemplo),
+# o "Re-run failed jobs" cria o resto e publica todos, inclusive os criados na primeira tentativa.
+# Cada job de publicação pula a versão que o registro já tem, então repetir uma execução nunca
+# falha por uma publicação anterior. Para publicar depois o que ficou de fora (um registro ligado
+# depois do merge, por exemplo), rode este workflow à mão a partir de uma das tags do release
+# (Run workflow, Use workflow from, a tag `core-v0.1.1`, por exemplo): o commit é o do release e
+# só sai o que falta.
 #
-# The Python packages go to PyPI the same way, through PyPI trusted publishing (OIDC, no
-# token). The publish-pypi job stays off until the maintainer registers the trusted publishers
-# on pypi.org and sets the repository variable PYPI_PUBLISH to "true" (see "Python no PyPI" in
+# Os pacotes JS vão para o npm por trusted publishing: o npm confia neste workflow por OIDC, então
+# não existe segredo NPM_TOKEN em lugar nenhum. Cada pacote precisa do trusted publisher
+# configurado uma vez no npmjs.com (veja "Publicação" no CONTRIBUTING.md); até lá o passo de
+# publicação falha com 404 e nada é publicado. A proveniência sai sozinha com o trusted
+# publishing quando o repositório é público; `--provenance` não é passado porque o npm recusa a
+# publicação com ele a partir de um repositório privado.
+#
+# Os pacotes Python vão para o PyPI do mesmo jeito, pelo trusted publishing do PyPI (OIDC, sem
+# token). O job publish-pypi fica desligado até o mantenedor cadastrar os trusted publishers no
+# pypi.org e definir a variável de repositório PYPI_PUBLISH como "true" (veja "Python no PyPI" no
 # CONTRIBUTING.md).
+#
+# Os pacotes Java vão para o Maven Central (io.github.capibr) pelo Central Portal, assinados com
+# GPG. O job publish-maven fica desligado até o mantenedor verificar o namespace, criar o token do
+# Portal e a chave de assinatura, guardá-los como segredos do ambiente maven-central e definir a
+# variável de repositório MAVEN_PUBLISH como "true" (veja "Java no Maven Central" no
+# CONTRIBUTING.md).
+#
+# Os pacotes PHP vão para o Packagist por repositórios espelho só de leitura: o Packagist lê um
+# repositório com o composer.json na raiz, e aqui os pacotes ficam em packages/php/<pacote>. O job
+# split-php copia o histórico de cada pacote PHP lançado para capibr/php-<pacote> (git subtree
+# split), com a tag v<versão> que o Packagist lê. Ele fica desligado até o mantenedor criar os
+# repositórios, instalar neles o GitHub App do Release Please, cadastrá-los no Packagist e definir
+# a variável de repositório PHP_SPLIT como "true" (veja "PHP no Packagist" no CONTRIBUTING.md). As
+# tags `php-<pacote>-v*` deste repositório marcam as versões de qualquer forma.
 
 on:
     push:
@@ -29,77 +58,71 @@ jobs:
     release-please:
         name: Release Please
         runs-on: ubuntu-latest
+        timeout-minutes: 30
         permissions:
             contents: write
             pull-requests: write
         outputs:
-            core_released: ${{ steps.release.outputs['packages/js/core--release_created'] }}
-            cpf_released: ${{ steps.release.outputs['packages/js/cpf--release_created'] }}
-            cnpj_released: ${{ steps.release.outputs['packages/js/cnpj--release_created'] }}
-            pix_released: ${{ steps.release.outputs['packages/js/pix--release_created'] }}
-            ie_released: ${{ steps.release.outputs['packages/js/ie--release_created'] }}
-            cnh_released: ${{ steps.release.outputs['packages/js/cnh--release_created'] }}
-            renavam_released: ${{ steps.release.outputs['packages/js/renavam--release_created'] }}
-            placa_released: ${{ steps.release.outputs['packages/js/placa--release_created'] }}
-            pis_released: ${{ steps.release.outputs['packages/js/pis--release_created'] }}
-            cns_released: ${{ steps.release.outputs['packages/js/cns--release_created'] }}
-            titulo_eleitor_released: ${{ steps.release.outputs['packages/js/titulo-eleitor--release_created'] }}
-            certidao_released: ${{ steps.release.outputs['packages/js/certidao--release_created'] }}
-            cartao_released: ${{ steps.release.outputs['packages/js/cartao--release_created'] }}
-            cep_released: ${{ steps.release.outputs['packages/js/cep--release_created'] }}
-            boleto_released: ${{ steps.release.outputs['packages/js/boleto--release_created'] }}
-            pix_copia_e_cola_released: ${{ steps.release.outputs['packages/js/pix-copia-e-cola--release_created'] }}
-            chave_nfe_released: ${{ steps.release.outputs['packages/js/chave-nfe--release_created'] }}
-            feriados_released: ${{ steps.release.outputs['packages/js/feriados--release_created'] }}
-            dias_uteis_released: ${{ steps.release.outputs['packages/js/dias-uteis--release_created'] }}
-            extenso_released: ${{ steps.release.outputs['packages/js/extenso--release_created'] }}
-            ddd_released: ${{ steps.release.outputs['packages/js/ddd--release_created'] }}
-            telefone_released: ${{ steps.release.outputs['packages/js/telefone--release_created'] }}
-            rg_released: ${{ steps.release.outputs['packages/js/rg--release_created'] }}
-            conta_bancaria_released: ${{ steps.release.outputs['packages/js/conta-bancaria--release_created'] }}
-            gerador_released: ${{ steps.release.outputs['packages/js/gerador--release_created'] }}
-            py_core_released: ${{ steps.release.outputs['packages/python/core--release_created'] }}
-            py_cpf_released: ${{ steps.release.outputs['packages/python/cpf--release_created'] }}
-            py_cnpj_released: ${{ steps.release.outputs['packages/python/cnpj--release_created'] }}
+            # Os caminhos a publicar nesta execução, em JSON e na ordem do
+            # release-please-config.json (veja o scripts/release-plan.js).
+            paths_released: ${{ steps.plan.outputs.paths_released }}
 
         steps:
+            # Um pull request aberto com o GITHUB_TOKEN não dispara nenhum workflow, então o CI não
+            # roda nos pull requests de release e o check `CI result` nunca chega. Com um GitHub App
+            # da organização instalado neste repositório (Contents e Pull requests em leitura e
+            # escrita), a variável RELEASE_APP_CLIENT_ID e o segredo RELEASE_APP_PRIVATE_KEY, o
+            # Release Please abre os pull requests com o token do App e o CI roda neles; sem as
+            # duas, ele segue com o GITHUB_TOKEN (veja "Publicação" no CONTRIBUTING.md).
+            - name: Create the GitHub App token
+              id: app-token
+              if: vars.RELEASE_APP_CLIENT_ID != ''
+              uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+              with:
+                  client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+                  private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+                  permission-contents: write
+                  permission-pull-requests: write
+
             - name: Run Release Please
               id: release
               uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
               with:
-                  token: ${{ secrets.GITHUB_TOKEN }}
+                  token: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}
                   config-file: release-please-config.json
                   manifest-file: .release-please-manifest.json
+
+            # O plano lê o release-please-config.json e o manifesto deste commit.
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+
+            - name: Setup Node.js
+              uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+              with:
+                  node-version: '24'
+
+            - name: List the tags
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  REPOSITORY: ${{ github.repository }}
+              run: |
+                  gh api --paginate "repos/$REPOSITORY/git/matching-refs/tags" \
+                      --jq '.[] | "\(.ref) \(.object.sha)"' > "$RUNNER_TEMP/tags.txt"
+                  echo "$(wc -l < "$RUNNER_TEMP/tags.txt") tag(s)"
+
+            - name: Plan the publish
+              id: plan
+              env:
+                  CREATED: ${{ steps.release.outputs.paths_released }}
+                  TAGS_FILE: ${{ runner.temp }}/tags.txt
+              run: node scripts/release-plan.js
 
     publish-npm:
         name: Publish to npm
         needs: [release-please]
-        if: >-
-            needs.release-please.outputs.core_released == 'true' ||
-            needs.release-please.outputs.cpf_released == 'true' ||
-            needs.release-please.outputs.cnpj_released == 'true' ||
-            needs.release-please.outputs.pix_released == 'true' ||
-            needs.release-please.outputs.ie_released == 'true' ||
-            needs.release-please.outputs.cnh_released == 'true' ||
-            needs.release-please.outputs.renavam_released == 'true' ||
-            needs.release-please.outputs.placa_released == 'true' ||
-            needs.release-please.outputs.pis_released == 'true' ||
-            needs.release-please.outputs.cns_released == 'true' ||
-            needs.release-please.outputs.titulo_eleitor_released == 'true' ||
-            needs.release-please.outputs.certidao_released == 'true' ||
-            needs.release-please.outputs.cartao_released == 'true' ||
-            needs.release-please.outputs.cep_released == 'true' ||
-            needs.release-please.outputs.boleto_released == 'true' ||
-            needs.release-please.outputs.pix_copia_e_cola_released == 'true' ||
-            needs.release-please.outputs.chave_nfe_released == 'true' ||
-            needs.release-please.outputs.feriados_released == 'true' ||
-            needs.release-please.outputs.dias_uteis_released == 'true' ||
-            needs.release-please.outputs.extenso_released == 'true' ||
-            needs.release-please.outputs.ddd_released == 'true' ||
-            needs.release-please.outputs.telefone_released == 'true' ||
-            needs.release-please.outputs.rg_released == 'true' ||
-            needs.release-please.outputs.conta_bancaria_released == 'true' ||
-            needs.release-please.outputs.gerador_released == 'true'
+        timeout-minutes: 30
+        if: contains(needs.release-please.outputs.paths_released, '"packages/js/')
         runs-on: ubuntu-latest
         permissions:
             contents: read
@@ -116,7 +139,7 @@ jobs:
                   node-version: '24'
                   registry-url: 'https://registry.npmjs.org'
 
-            # Trusted publishing (OIDC) needs npm 11.5.1 or newer.
+            # O trusted publishing (OIDC) precisa do npm 11.5.1 ou mais novo.
             - name: Check the npm version
               run: |
                   required=11.5.1
@@ -129,150 +152,50 @@ jobs:
             - name: Install dependencies
               run: npm ci --ignore-scripts
 
-            # Builds every workspace in the order of the root package.json (core first), so each
-            # package compiles against the built packages it depends on.
+            # Compila todos os workspaces na ordem do package.json da raiz (core primeiro), para que
+            # cada pacote compile contra os pacotes de que depende já compilados.
             - name: Build
               run: npm run build
 
-            # Dependencies first: a release may depend on a version released in the same run
-            # (every document on core except feriados, dias-uteis and extenso; pix and chave-nfe
-            # also on cpf and cnpj, rg on cpf, pix-copia-e-cola on pix, dias-uteis on feriados and
-            # telefone on ddd; gerador on core and fifteen document packages, so it goes last).
-            - name: Publish @capibr/core
-              if: needs.release-please.outputs.core_released == 'true'
-              working-directory: packages/js/core
-              run: npm publish --access public --provenance
-
-            - name: Publish @capibr/cpf
-              if: needs.release-please.outputs.cpf_released == 'true'
-              working-directory: packages/js/cpf
-              run: npm publish --access public --provenance
-
-            - name: Publish @capibr/cnpj
-              if: needs.release-please.outputs.cnpj_released == 'true'
-              working-directory: packages/js/cnpj
-              run: npm publish --access public --provenance
-
-            - name: Publish @capibr/pix
-              if: needs.release-please.outputs.pix_released == 'true'
-              working-directory: packages/js/pix
-              run: npm publish --access public --provenance
-
-            - name: Publish @capibr/ie
-              if: needs.release-please.outputs.ie_released == 'true'
-              working-directory: packages/js/ie
-              run: npm publish --access public --provenance
-
-            - name: Publish @capibr/cnh
-              if: needs.release-please.outputs.cnh_released == 'true'
-              working-directory: packages/js/cnh
-              run: npm publish --access public --provenance
-
-            - name: Publish @capibr/renavam
-              if: needs.release-please.outputs.renavam_released == 'true'
-              working-directory: packages/js/renavam
-              run: npm publish --access public --provenance
-
-            - name: Publish @capibr/placa
-              if: needs.release-please.outputs.placa_released == 'true'
-              working-directory: packages/js/placa
-              run: npm publish --access public --provenance
-
-            - name: Publish @capibr/pis
-              if: needs.release-please.outputs.pis_released == 'true'
-              working-directory: packages/js/pis
-              run: npm publish --access public --provenance
-
-            - name: Publish @capibr/cns
-              if: needs.release-please.outputs.cns_released == 'true'
-              working-directory: packages/js/cns
-              run: npm publish --access public --provenance
-
-            - name: Publish @capibr/titulo-eleitor
-              if: needs.release-please.outputs.titulo_eleitor_released == 'true'
-              working-directory: packages/js/titulo-eleitor
-              run: npm publish --access public --provenance
-
-            - name: Publish @capibr/certidao
-              if: needs.release-please.outputs.certidao_released == 'true'
-              working-directory: packages/js/certidao
-              run: npm publish --access public --provenance
-
-            - name: Publish @capibr/cartao
-              if: needs.release-please.outputs.cartao_released == 'true'
-              working-directory: packages/js/cartao
-              run: npm publish --access public --provenance
-
-            - name: Publish @capibr/cep
-              if: needs.release-please.outputs.cep_released == 'true'
-              working-directory: packages/js/cep
-              run: npm publish --access public --provenance
-
-            - name: Publish @capibr/boleto
-              if: needs.release-please.outputs.boleto_released == 'true'
-              working-directory: packages/js/boleto
-              run: npm publish --access public --provenance
-
-            - name: Publish @capibr/pix-copia-e-cola
-              if: needs.release-please.outputs.pix_copia_e_cola_released == 'true'
-              working-directory: packages/js/pix-copia-e-cola
-              run: npm publish --access public --provenance
-
-            - name: Publish @capibr/chave-nfe
-              if: needs.release-please.outputs.chave_nfe_released == 'true'
-              working-directory: packages/js/chave-nfe
-              run: npm publish --access public --provenance
-
-            - name: Publish @capibr/feriados
-              if: needs.release-please.outputs.feriados_released == 'true'
-              working-directory: packages/js/feriados
-              run: npm publish --access public --provenance
-
-            - name: Publish @capibr/dias-uteis
-              if: needs.release-please.outputs.dias_uteis_released == 'true'
-              working-directory: packages/js/dias-uteis
-              run: npm publish --access public --provenance
-
-            - name: Publish @capibr/extenso
-              if: needs.release-please.outputs.extenso_released == 'true'
-              working-directory: packages/js/extenso
-              run: npm publish --access public --provenance
-
-            - name: Publish @capibr/ddd
-              if: needs.release-please.outputs.ddd_released == 'true'
-              working-directory: packages/js/ddd
-              run: npm publish --access public --provenance
-
-            - name: Publish @capibr/telefone
-              if: needs.release-please.outputs.telefone_released == 'true'
-              working-directory: packages/js/telefone
-              run: npm publish --access public --provenance
-
-            - name: Publish @capibr/rg
-              if: needs.release-please.outputs.rg_released == 'true'
-              working-directory: packages/js/rg
-              run: npm publish --access public --provenance
-
-            - name: Publish @capibr/conta-bancaria
-              if: needs.release-please.outputs.conta_bancaria_released == 'true'
-              working-directory: packages/js/conta-bancaria
-              run: npm publish --access public --provenance
-
-            - name: Publish @capibr/gerador
-              if: needs.release-please.outputs.gerador_released == 'true'
-              working-directory: packages/js/gerador
-              run: npm publish --access public --provenance
+            # Dependências primeiro: os pacotes saem na ordem da lista `workspaces` do package.json
+            # da raiz (core primeiro, cli por último), e uma release pode depender de uma versão
+            # lançada na mesma execução (todo pacote no core, menos holidays, business-days,
+            # number-to-words, banks, ncm e cfop; pix e chave-nfe também no cpf e no cnpj, rg no
+            # cpf, pix-copia-e-cola no pix, business-days no holidays e phone no ddd; fake-data no
+            # core e em quinze pacotes de documento; faker no core, no fake-data e em quinze
+            # pacotes de documento; cli no core, no fake-data e em todo outro pacote JS menos o
+            # faker, o banks, o ibge, o ncm e o cfop). Uma versão que o npm já tem é pulada, então
+            # repetir a execução depois de uma falha publica só o que faltou.
+            - name: Publish the released packages
+              env:
+                  PATHS_RELEASED: ${{ needs.release-please.outputs.paths_released }}
+              run: |
+                  for path in $(jq -r '.workspaces[]' package.json); do
+                      if ! jq -e --arg path "$path" 'any(. == $path)' <<<"$PATHS_RELEASED" > /dev/null; then
+                          continue
+                      fi
+                      name="$(jq -r .name "$path/package.json")"
+                      version="$(jq -r .version "$path/package.json")"
+                      status="$(curl -sS -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/${name/\//%2F}/$version")"
+                      case "$status" in
+                          200) echo "$name@$version is already on npm, skipping"; continue ;;
+                          404) ;;
+                          *) echo "::error::npm registry answered $status for $name@$version"; exit 1 ;;
+                      esac
+                      echo "::group::npm publish $name@$version"
+                      (cd "$path" && npm publish --access public)
+                      echo "::endgroup::"
+                  done
 
     publish-pypi:
         name: Publish to PyPI
         needs: [release-please]
-        # Off until the trusted publishers exist on pypi.org: set the repository variable
-        # PYPI_PUBLISH to "true" to turn it on.
+        timeout-minutes: 30
+        # Desligado até os trusted publishers existirem no pypi.org: defina a variável de
+        # repositório PYPI_PUBLISH como "true" para ligá-lo.
         if: >-
-            vars.PYPI_PUBLISH == 'true' && (
-            needs.release-please.outputs.py_core_released == 'true' ||
-            needs.release-please.outputs.py_cpf_released == 'true' ||
-            needs.release-please.outputs.py_cnpj_released == 'true')
+            vars.PYPI_PUBLISH == 'true' &&
+            contains(needs.release-please.outputs.paths_released, '"packages/python/')
         runs-on: ubuntu-latest
         environment: pypi
         permissions:
@@ -292,21 +215,127 @@ jobs:
             - name: Install the build frontend
               run: python -m pip install --upgrade build
 
-            # One dist/ for every released package; PyPI does not resolve dependencies at
-            # upload time, so the order inside it does not matter.
-            - name: Build capibr-core
-              if: needs.release-please.outputs.py_core_released == 'true'
-              run: python -m build --outdir dist packages/python/core
+            # Um dist/ só para todos os pacotes lançados; o PyPI não resolve dependências no
+            # envio, então a ordem dentro dele não importa.
+            - name: Build the released packages
+              env:
+                  PATHS_RELEASED: ${{ needs.release-please.outputs.paths_released }}
+              run: |
+                  for path in $(jq -r '.[] | select(startswith("packages/python/"))' <<<"$PATHS_RELEASED"); do
+                      python -m build --outdir dist "$path"
+                  done
 
-            - name: Build capibr-cpf
-              if: needs.release-please.outputs.py_cpf_released == 'true'
-              run: python -m build --outdir dist packages/python/cpf
-
-            - name: Build capibr-cnpj
-              if: needs.release-please.outputs.py_cnpj_released == 'true'
-              run: python -m build --outdir dist packages/python/cnpj
-
+            # skip-existing: uma versão que o PyPI já tem é pulada, então repetir a execução depois
+            # de uma falha publica só o que faltou.
             - name: Publish to PyPI (trusted publishing)
               uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
               with:
                   packages-dir: dist
+                  skip-existing: true
+
+    split-php:
+        name: Split PHP packages for Packagist
+        needs: [release-please]
+        timeout-minutes: 30
+        # Desligado até existirem os repositórios espelho e o GitHub App: defina a variável de
+        # repositório PHP_SPLIT como "true" para ligá-lo.
+        if: >-
+            vars.PHP_SPLIT == 'true' &&
+            contains(needs.release-please.outputs.paths_released, '"packages/php/')
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+
+        steps:
+            # O GITHUB_TOKEN só escreve neste repositório; o token do App escreve nos espelhos,
+            # onde o App está instalado com Contents em leitura e escrita.
+            - name: Create the GitHub App token
+              id: app-token
+              uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+              with:
+                  client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+                  private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+                  owner: ${{ github.repository_owner }}
+                  permission-contents: write
+
+            # O histórico inteiro, que o git subtree split percorre.
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  fetch-depth: 0
+                  persist-credentials: false
+
+            # Para cada pacote PHP lançado: o histórico de packages/php/<pacote> vira a main de
+            # capibr/php-<pacote> e ganha a tag v<versão> (a do .release-please-manifest.json deste
+            # commit, o do merge do pull request de release). O split é determinístico, então cada
+            # push só acrescenta commits à main do espelho. O token vai num cabeçalho, nunca na URL.
+            - name: Push each released package to its mirror
+              env:
+                  PATHS_RELEASED: ${{ needs.release-please.outputs.paths_released }}
+                  TOKEN: ${{ steps.app-token.outputs.token }}
+                  OWNER: ${{ github.repository_owner }}
+              run: |
+                  auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+                  echo "::add-mask::$auth"
+                  for path in $(printf '%s' "$PATHS_RELEASED" | jq -r '.[] | select(startswith("packages/php/"))'); do
+                      name="${path#packages/php/}"
+                      version="$(jq -r --arg path "$path" '.[$path]' .release-please-manifest.json)"
+                      remote="https://github.com/$OWNER/php-$name.git"
+                      echo "::group::$path $version -> $remote"
+                      git subtree split --quiet --prefix="$path" --branch="split-$name"
+                      git -c http.extraheader="$auth" push "$remote" "split-$name:refs/heads/main"
+                      git -c http.extraheader="$auth" push "$remote" "split-$name:refs/tags/v$version"
+                      echo "::endgroup::"
+                  done
+
+    publish-maven:
+        name: Publish to Maven Central
+        needs: [release-please]
+        timeout-minutes: 90
+        # Desligado até existirem o namespace, o token do Portal e a chave de assinatura: defina a
+        # variável de repositório MAVEN_PUBLISH como "true" para ligá-lo.
+        if: >-
+            vars.MAVEN_PUBLISH == 'true' &&
+            contains(needs.release-please.outputs.paths_released, '"packages/java/')
+        runs-on: ubuntu-latest
+        environment: maven-central
+        permissions:
+            contents: read
+
+        defaults:
+            run:
+                working-directory: packages/java
+
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+
+            # Escreve o servidor `central` do ~/.m2/settings.xml a partir das duas variáveis de
+            # ambiente abaixo e importa a chave de assinatura no GPG do runner.
+            - name: Setup Java
+              uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+              with:
+                  distribution: temurin
+                  java-version: '21'
+                  server-id: central
+                  server-username: MAVEN_CENTRAL_USERNAME
+                  server-password: MAVEN_CENTRAL_PASSWORD
+                  gpg-private-key: ${{ secrets.MAVEN_GPG_PRIVATE_KEY }}
+                  gpg-passphrase: MAVEN_GPG_PASSPHRASE
+
+            # Um reactor só para todos os pacotes lançados: cada um compila contra os pacotes de
+            # que depende no próprio reactor (nunca os busca no Maven Central) e o Portal recebe
+            # todos num deployment só, publicado de uma vez (autoPublish, waitUntil published). Com
+            # ignorePublishedComponents, o plugin do Portal pergunta ao Portal, módulo a módulo, se
+            # a versão já foi publicada e deixa de fora do deployment a que já foi, então repetir a
+            # execução depois de uma falha publica só o que faltou (e, se nada falta, não envia
+            # nada). Os gates completos rodam de novo antes.
+            - name: Publish the released packages
+              env:
+                  PATHS_RELEASED: ${{ needs.release-please.outputs.paths_released }}
+                  MAVEN_CENTRAL_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+                  MAVEN_CENTRAL_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+                  MAVEN_GPG_PASSPHRASE: ${{ secrets.MAVEN_GPG_PASSPHRASE }}
+              run: |
+                  modules="$(jq -r '[.[] | select(startswith("packages/java/")) | ltrimstr("packages/java/")] | join(",")' <<<"$PATHS_RELEASED")"
+                  mvn -B -Prelease -DignorePublishedComponents=true -pl "$modules" deploy

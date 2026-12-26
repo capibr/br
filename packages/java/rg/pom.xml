@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>io.github.capibr</groupId>
+        <artifactId>capibr-java-parent</artifactId>
+        <version>0</version>
+    </parent>
+
+    <artifactId>capibr-rg</artifactId>
+    <version>0.1.0</version>
+    <packaging>jar</packaging>
+
+    <name>capibr-rg</name>
+    <description>Validação, formatação e geração do RG (carteira de identidade) e da Carteira de Identidade Nacional (CIN), cujo número é o CPF.</description>
+    <url>https://capibr.github.io/bibliotecas/rg</url>
+
+    <dependencies>
+        <dependency>
+            <groupId>io.github.capibr</groupId>
+            <artifactId>capibr-core</artifactId>
+            <version>${capibr.range}</version>
+        </dependency>
+        <dependency>
+            <groupId>io.github.capibr</groupId>
+            <artifactId>capibr-cpf</artifactId>
+            <version>${capibr.range}</version>
+        </dependency>
+    </dependencies>
+</project>

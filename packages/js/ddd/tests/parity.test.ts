@@ -12,8 +12,8 @@ interface SpecFile {
 }
 
 /**
- * Walks up from `start` to the nearest `spec/<file>`. A fixed relative path breaks when the
- * tests run from a copy of the package, such as the Stryker sandbox under `.stryker-tmp/`.
+ * Sobe a partir de `start` até o `spec/<file>` mais próximo. Um caminho relativo fixo quebra
+ * quando os testes rodam de uma cópia do pacote, como a sandbox do Stryker em `.stryker-tmp/`.
  */
 function findSpec(start: string, file: string): string {
     let dir = start;
@@ -33,7 +33,7 @@ function findSpec(start: string, file: string): string {
 const here = dirname(fileURLToPath(import.meta.url));
 const spec = JSON.parse(readFileSync(findSpec(here, 'ddd.json'), 'utf-8')) as SpecFile;
 
-describe('Parity: spec/ddd.json, same answers in PHP and TypeScript', () => {
+describe('Parity: spec/ddd.json, same answers in every language', () => {
     it('is the DDD spec', () => {
         expect(spec.document).toBe('ddd');
         expect(spec.cases.length).toBeGreaterThan(0);

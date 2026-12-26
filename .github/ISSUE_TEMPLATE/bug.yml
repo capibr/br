@@ -13,7 +13,7 @@ body:
               [política de segurança](https://github.com/capibr/br/security/policy).
 
     - type: dropdown
-      id: pacote
+      id: package
       attributes:
           label: Pacote
           options:
@@ -23,42 +23,51 @@ body:
               - ie
               - cnh
               - renavam
-              - placa
+              - license-plate
               - pis
               - cns
               - titulo-eleitor
               - certidao
-              - cartao
+              - payment-card
               - cep
               - boleto
               - pix-copia-e-cola
               - chave-nfe
-              - feriados
-              - dias-uteis
-              - extenso
+              - holidays
+              - business-days
+              - number-to-words
               - ddd
-              - telefone
+              - phone
               - rg
-              - conta-bancaria
-              - gerador
+              - bank-account
+              - banks
+              - ibge
+              - ncm
+              - cfop
+              - fake-data
+              - faker
+              - faker-provider
+              - cli
               - core
               - Outro (diga abaixo)
       validations:
           required: true
 
     - type: dropdown
-      id: linguagem
+      id: language
       attributes:
           label: Linguagem
           multiple: true
           options:
               - TypeScript / JavaScript (npm)
               - PHP (Composer)
+              - Python (pip)
+              - Java (Maven)
       validations:
           required: true
 
     - type: input
-      id: versao
+      id: version
       attributes:
           label: Versão do pacote
           placeholder: 0.1.0
@@ -66,7 +75,7 @@ body:
           required: true
 
     - type: textarea
-      id: reproducao
+      id: reproduction
       attributes:
           label: Como reproduzir
           description: O menor trecho de código que mostra o problema, com a entrada usada.
@@ -79,7 +88,7 @@ body:
           required: true
 
     - type: textarea
-      id: esperado
+      id: expected
       attributes:
           label: O que você esperava e o que aconteceu
           description: Inclua o resultado devolvido (`valid`, `reason`, `normalized`, `meta`) ou o erro.
@@ -87,8 +96,8 @@ body:
           required: true
 
     - type: input
-      id: ambiente
+      id: environment
       attributes:
           label: Ambiente
-          description: Versão do Node.js ou do PHP e sistema operacional.
-          placeholder: Node 24.1 no Linux, PHP 8.4 no macOS
+          description: Versão do Node.js, do PHP, do Python ou do Java e sistema operacional.
+          placeholder: Node 24.1 no Linux, PHP 8.4 no macOS, Java 21 no Windows

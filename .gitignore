@@ -28,14 +28,19 @@ packages/python/*/.ruff_cache/
 __pycache__/
 *.egg-info/
 
-# IDE
+# Java
+packages/java/target/
+packages/java/*/target/
+.flattened-pom.xml
+
+# Editores
 .idea/
 .vscode/
 *.swp
 *.swo
 *~
 
-# OS
+# Sistema operacional
 .DS_Store
 Thumbs.db
 

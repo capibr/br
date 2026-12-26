@@ -1,10 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import * as chave from '../src/index.js';
+import * as chaveNfe from '../src/index.js';
 import { ReasonCode, ValidationException } from '@capibr/core';
 
 describe('package entry point', () => {
     it('exports the class, the helpers and the core types', () => {
-        expect(Object.keys(chave).sort()).toEqual(
+        expect(Object.keys(chaveNfe).sort()).toEqual(
             [
                 'ChaveNfe',
                 'ReasonCode',
@@ -17,7 +17,7 @@ describe('package entry point', () => {
                 'validate',
             ].sort(),
         );
-        expect(chave.ReasonCode).toBe(ReasonCode);
-        expect(chave.ValidationException).toBe(ValidationException);
+        expect(chaveNfe.ReasonCode).toBe(ReasonCode);
+        expect(chaveNfe.ValidationException).toBe(ValidationException);
     });
 });

@@ -41,6 +41,7 @@ classifiers = [
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Typing :: Typed",
 ]
 
@@ -63,7 +64,7 @@ dev = [
 packages = ["src/capibr"]
 
 [tool.hatch.build.targets.sdist]
-include = ["src/capibr", "tests", "README.md", "LICENSE"]
+include = ["src/capibr", "README.md", "LICENSE"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -92,7 +93,7 @@ files = ["src", "tests"]
 line-length = 100
 target-version = "py310"
 src = ["src", "tests"]
-# Markdown belongs to Prettier, like the rest of the repository.
+# O Markdown fica com o Prettier, como no resto do repositório.
 extend-exclude = ["*.md"]
 
 [tool.ruff.lint]
@@ -103,7 +104,8 @@ ignore = ["D203", "D213", "D401", "PLR2004"]
 known-first-party = ["capibr"]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["D", "PLR0913", "B005"]  # B005: `cpf.strip(v)` and the like are module functions
+# B005: o cnpj.strip(v) dos testes é a função do pacote, não o str.strip().
+"tests/**" = ["D", "PLR0913", "B005"]
 
 [tool.ruff.format]
 quote-style = "double"

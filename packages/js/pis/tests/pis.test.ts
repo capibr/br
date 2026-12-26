@@ -6,7 +6,7 @@ afterEach(() => {
     vi.restoreAllMocks();
 });
 
-/** Makes Math.random() return, in order, the values that draw each digit of `digits`. */
+/** Faz Math.random() devolver, em ordem, os valores que sorteiam cada dígito de `digits`. */
 function drawDigits(digits: string): ReturnType<typeof vi.spyOn> {
     const spy = vi.spyOn(Math, 'random');
     for (const d of digits) {
@@ -25,14 +25,14 @@ describe(Pis.name, () => {
     });
 
     it('hits the dv==10 and dv==11 edge cases (dv coerced to 0)', () => {
-        expect(new Pis('40000000000').isValid()).toBe(true); // remainder 1, 11 - 1 = 10
-        expect(new Pis('76000000000').isValid()).toBe(true); // remainder 0, 11 - 0 = 11
+        expect(new Pis('40000000000').isValid()).toBe(true); // resto 1, 11 - 1 = 10
+        expect(new Pis('76000000000').isValid()).toBe(true); // resto 0, 11 - 0 = 11
     });
 
     it('keeps 11 - remainder when it is a single digit', () => {
-        expect(new Pis('00000000019').isValid()).toBe(true); // remainder 2, dv 9
-        expect(new Pis('00000000108').isValid()).toBe(true); // remainder 3, dv 8
-        expect(new Pis('12032531242').isValid()).toBe(true); // remainder 9, dv 2
+        expect(new Pis('00000000019').isValid()).toBe(true); // resto 2, dv 9
+        expect(new Pis('00000000108').isValid()).toBe(true); // resto 3, dv 8
+        expect(new Pis('12032531242').isValid()).toBe(true); // resto 9, dv 2
     });
 
     it('rejects PIS with wrong DV or length or repeated digits', () => {
@@ -61,7 +61,7 @@ describe(Pis.name, () => {
     });
 
     it('accepts a number where only some digits repeat', () => {
-        // 1111111111 + dv: remainder of 1 * (3+2+9+8+7+6+5+4+3+2) = 49 is 5, dv 6.
+        // 1111111111 + dv: o resto de 1 * (3+2+9+8+7+6+5+4+3+2) = 49 é 5, dv 6.
         expect(new Pis('11111111116').isValid()).toBe(true);
     });
 
@@ -161,7 +161,7 @@ describe(Pis.name, () => {
     });
 
     it('answers a 1 MB input in linear time, without backtracking', () => {
-        // Guards against a regular expression that backtracks: the run would take minutes.
+        // Protege contra uma expressão regular com retrocesso: a execução levaria minutos.
         const MB = 1024 * 1024;
         for (const value of ['1'.repeat(MB), 'a'.repeat(MB), '1.'.repeat(MB / 2)]) {
             const pis = new Pis(value).denyList(['0']).allowList(['1']);

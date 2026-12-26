@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace Capibr\Ddd;
 
+use Capibr\Core\Support\Uf;
+
 /**
- * The Códigos Nacionais (DDD) of Anatel's numbering plan.
+ * Os Códigos Nacionais (DDD) do plano de numeração da Anatel.
  *
- * Static functions that mirror the TypeScript ones:
+ * Funções estáticas que espelham as do TypeScript:
  *
  * | PHP                   | TypeScript      |
  * | --------------------- | --------------- |
@@ -21,9 +23,9 @@ namespace Capibr\Ddd;
 final class Ddd
 {
     /**
-     * The code's entry, or null when it is not a Código Nacional in force.
+     * A entrada do código, ou null quando ele não é um Código Nacional em vigor.
      *
-     * @param int|string $ddd The code as an integer (11) or a string ('11', '(11)', '011').
+     * @param int|string $ddd O código como inteiro (11) ou string ('11', '(11)', '011').
      */
     public static function info(int|string $ddd): ?DddInfo
     {
@@ -37,22 +39,25 @@ final class Ddd
         return null;
     }
 
-    /** True when $ddd is a Código Nacional in force ('11', '(61)', '011', 11). */
+    /** True quando $ddd é um Código Nacional em vigor ('11', '(61)', '011', 11). */
     public static function isValid(int|string $ddd): bool
     {
         return self::info($ddd) !== null;
     }
 
     /**
-     * The codes used in a state, in ascending order: every code with a municipality of the
-     * state in Anatel's table (byUf('GO') includes '61'). An unknown state gives [].
+     * Os códigos usados num estado, em ordem crescente: todo código com algum município do
+     * estado na tabela da Anatel (byUf('GO') inclui '61'). Um estado desconhecido dá [].
      *
-     * @param string $uf The UF abbreviation in any case, ASCII whitespace around it allowed.
+     * @param string $uf A sigla da UF, lida por {@see Uf::normalize()}: só o que trim() remove
+     *                   sai das pontas e só as letras ASCII mudam de caixa (' sp ' é SP, 'S P'
+     *                   não é estado).
      * @return list<string>
      */
     public static function byUf(string $uf): array
     {
-        $target = strtoupper(preg_replace('/[\x09-\x0D\x20]/', '', $uf) ?? '');
+        // Um estado desconhecido vira null, que não está em nenhuma lista de UFs: sai [].
+        $target = Uf::normalize($uf);
         $codes = [];
         foreach (Codes::ALL as $entry) {
             if (in_array($target, $entry['ufs'], true)) {
@@ -64,7 +69,7 @@ final class Ddd
     }
 
     /**
-     * Every Código Nacional in force, in ascending order of the code.
+     * Todos os Códigos Nacionais em vigor, em ordem crescente do código.
      *
      * @return list<DddInfo>
      */
@@ -77,9 +82,9 @@ final class Ddd
     }
 
     /**
-     * Reads a DDD as typed: an integer, or a string with optional ASCII whitespace and
-     * parentheses around it (' (11) ') and an optional leading national prefix 0 ('011').
-     * Returns the two digits, or null when the value is not shaped like a DDD.
+     * Lê um DDD como foi digitado: um inteiro, ou uma string com espaços em branco ASCII e
+     * parênteses opcionais em volta (' (11) ') e o prefixo nacional 0 opcional no início ('011').
+     * Devolve os dois dígitos, ou null quando o valor não tem formato de DDD.
      */
     private static function normalize(int|string $ddd): ?string
     {

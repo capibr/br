@@ -1,13 +1,35 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/ddd"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# @capibr/ddd
+<h1 align="center">@capibr/ddd</h1>
 
-Os códigos DDD (Códigos Nacionais) do Brasil para TypeScript e JavaScript, pela tabela da
-Anatel: os 67 códigos em vigor, o estado de cada um e municípios atendidos por ele. Funciona
-offline, com a tabela embutida no pacote. A mesma API existe em PHP, no pacote
-[`capibr/ddd`](https://github.com/capibr/br/tree/main/packages/php/ddd).
+<p align="center">
+  <strong>Os códigos DDD da Anatel, com a UF e as principais cidades de cada um, para TypeScript e JavaScript.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em PHP, Python e Java.
+</p>
 
-**Documentação completa: [capibr.github.io/bibliotecas/ddd](https://capibr.github.io/bibliotecas/ddd)**
+<p align="center">
+  <a href="https://www.npmjs.com/package/@capibr/ddd"><img src="https://img.shields.io/npm/v/@capibr/ddd?style=flat-square&color=1F9D55&label=npm" alt="Versão no npm"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://nodejs.org"><img src="https://img.shields.io/node/v/@capibr/ddd?style=flat-square&color=15402A" alt="Node.js"></a>
+  <a href="https://github.com/capibr/br/blob/main/packages/js/ddd/LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/ddd"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#ddd">Testar no navegador</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/php/ddd">PHP</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/python/ddd">Python</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/java/ddd">Java</a>
+</p>
+
+<br>
+
+A tabela segue o plano de numeração da Anatel: os 67 códigos em vigor (os Códigos Nacionais) e, para
+cada um, a UF, as UFs que ele alcança e as principais cidades atendidas. A tabela vem embutida no
+pacote.
 
 ## Instalação
 
@@ -16,7 +38,8 @@ npm install @capibr/ddd
 ```
 
 Node.js 22 ou mais recente. Pacote ESM com tipos incluídos; em CommonJS, `require('@capibr/ddd')`
-funciona a partir do Node.js 22.12. Sem dependências além de [`@capibr/core`](../core).
+funciona a partir do Node.js 22.12. Sem dependências além de
+[`@capibr/core`](https://github.com/capibr/br/tree/main/packages/js/core).
 
 ## Uso
 
@@ -51,7 +74,14 @@ all().length; // 67
 | `all()`        | `DddInfo[]`       | Os 67 códigos em vigor, em ordem crescente                                          |
 
 `ddd` pode ser número (`11`) ou texto com dois dígitos, com espaços e parênteses em volta e um
-`0` de prefixo nacional na frente (`' (011) '`). `uf` é a sigla do estado, em qualquer caixa.
+`0` de prefixo nacional na frente (`' (011) '`). `uf` é a sigla do estado, pela regra de UF abaixo; uma
+sigla que não é UF dá `[]`.
+
+A UF segue a regra de todos os pacotes Capibr (`normalizeUf()` do `@capibr/core`): das pontas saem
+só espaço, tabulação, quebra de linha, retorno de carro, NUL e tabulação vertical (o que o `trim()`
+do PHP tira), só as letras ASCII mudam de caixa e o resultado precisa ser uma das 27 UFs. Assim
+`' sp '` vale `'SP'`, mas `'S P'`, uma sigla com espaço sem quebra (U+00A0) e `'ＳＰ'` (letras de
+largura total) não valem.
 
 Em `DddInfo`:
 
@@ -80,9 +110,10 @@ Em `DddInfo`:
 
 A tabela foi lida em 23/12/2026. A Anatel republica o PGCN por despacho (o vigente é o
 Despacho Decisório nº 17/2025/PRRE/SPR); quando um código mudar, a tabela em
-`scripts/codigos-nacionais.json` é atualizada e `scripts/generate.mjs` gera de novo
+`scripts/national-codes.json` é atualizada e `scripts/generate.mjs` gera de novo
 `src/codes.ts`.
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/js/ddd/LICENSE) · Parte da
+[Capibr](https://github.com/capibr), ferramentas abertas para o que só existe no Brasil.

@@ -1,10 +1,12 @@
 version: 2
 
-# Updates come grouped so that a weekly round is a few pull requests, not one per package:
-# minor and patch bumps travel together, and each major comes alone to be read with care.
-# Commit prefixes use scopes from commitlint.config.js.
+# As atualizações vêm agrupadas para que a rodada semanal seja de poucos pull requests, não um por
+# pacote: minor e patch viajam juntos, e cada major vem sozinho para ser lido com cuidado. Os
+# prefixos de commit usam escopos do commitlint.config.js. Os pacotes Capibr entre si ficam de
+# fora em todo ecossistema: eles usam faixas (^0.1, >=0.1.0,<0.2, [0.1.0,0.2)) que uma release
+# não precisa subir, e o Release Please cuida das versões.
 updates:
-    # Root tooling and every JS workspace share one lockfile at the root.
+    # As ferramentas da raiz e todos os workspaces JS dividem um lockfile só, na raiz.
     - package-ecosystem: npm
       directory: /
       schedule:
@@ -16,22 +18,23 @@ updates:
       commit-message:
           prefix: 'chore(deps)'
       groups:
-          # Vitest and its @vitest/* packages are released in lockstep: bumping one alone
-          # breaks the install, so they travel in one pull request.
+          # O Vitest e os pacotes @vitest/* saem juntos: subir um sozinho quebra a instalação,
+          # então eles viajam num pull request só.
           vitest:
               patterns: ['vitest', '@vitest/*']
           npm-minor-patch:
               patterns: ['*']
               update-types: [minor, patch]
       ignore:
-          # Stryker's Vitest runner does not support Vitest 5 yet (stryker-js #6210): every
-          # covered mutant survives. Drop these once the runner supports it.
+          # O runner de Vitest do Stryker ainda não suporta o Vitest 5 (stryker-js #6210): todo
+          # mutante coberto sobrevive. Tire estas linhas quando o runner suportar.
           - dependency-name: 'vitest'
             update-types: ['version-update:semver-major']
           - dependency-name: '@vitest/*'
             update-types: ['version-update:semver-major']
+          - dependency-name: '@capibr/*'
 
-    # Each PHP package has its own composer.json.
+    # Cada pacote PHP tem o próprio composer.json.
     - package-ecosystem: composer
       directories:
           - /packages/php/core
@@ -41,24 +44,29 @@ updates:
           - /packages/php/ie
           - /packages/php/cnh
           - /packages/php/renavam
-          - /packages/php/placa
+          - /packages/php/license-plate
           - /packages/php/pis
           - /packages/php/cns
           - /packages/php/titulo-eleitor
           - /packages/php/certidao
-          - /packages/php/cartao
+          - /packages/php/payment-card
           - /packages/php/cep
           - /packages/php/boleto
           - /packages/php/pix-copia-e-cola
           - /packages/php/chave-nfe
-          - /packages/php/feriados
-          - /packages/php/dias-uteis
-          - /packages/php/extenso
+          - /packages/php/holidays
+          - /packages/php/business-days
+          - /packages/php/number-to-words
           - /packages/php/ddd
-          - /packages/php/telefone
+          - /packages/php/phone
           - /packages/php/rg
-          - /packages/php/conta-bancaria
-          - /packages/php/gerador
+          - /packages/php/bank-account
+          - /packages/php/banks
+          - /packages/php/ibge
+          - /packages/php/ncm
+          - /packages/php/cfop
+          - /packages/php/fake-data
+          - /packages/php/faker-provider
       schedule:
           interval: weekly
           day: monday
@@ -71,13 +79,41 @@ updates:
           composer-minor-patch:
               patterns: ['*']
               update-types: [minor, patch]
+      ignore:
+          - dependency-name: 'capibr/*'
 
-    # Each Python package has its own pyproject.toml (dev tools in [dependency-groups]).
+    # Cada pacote Python tem o próprio pyproject.toml (ferramentas de dev em [dependency-groups]).
     - package-ecosystem: pip
       directories:
           - /packages/python/core
           - /packages/python/cpf
           - /packages/python/cnpj
+          - /packages/python/ie
+          - /packages/python/pix
+          - /packages/python/cnh
+          - /packages/python/renavam
+          - /packages/python/license-plate
+          - /packages/python/pis
+          - /packages/python/cns
+          - /packages/python/titulo-eleitor
+          - /packages/python/certidao
+          - /packages/python/payment-card
+          - /packages/python/cep
+          - /packages/python/boleto
+          - /packages/python/pix-copia-e-cola
+          - /packages/python/chave-nfe
+          - /packages/python/holidays
+          - /packages/python/business-days
+          - /packages/python/number-to-words
+          - /packages/python/ddd
+          - /packages/python/phone
+          - /packages/python/rg
+          - /packages/python/bank-account
+          - /packages/python/banks
+          - /packages/python/ibge
+          - /packages/python/ncm
+          - /packages/python/cfop
+          - /packages/python/fake-data
       schedule:
           interval: weekly
           day: monday
@@ -90,6 +126,26 @@ updates:
           pip-minor-patch:
               patterns: ['*']
               update-types: [minor, patch]
+      ignore:
+          - dependency-name: 'capibr-*'
+
+    # Os pacotes Java são módulos de um build Maven só (packages/java/pom.xml).
+    - package-ecosystem: maven
+      directory: /packages/java
+      schedule:
+          interval: weekly
+          day: monday
+          time: '09:00'
+          timezone: America/Sao_Paulo
+      open-pull-requests-limit: 5
+      commit-message:
+          prefix: 'chore(java)'
+      groups:
+          maven-minor-patch:
+              patterns: ['*']
+              update-types: [minor, patch]
+      ignore:
+          - dependency-name: 'io.github.capibr:*'
 
     - package-ecosystem: github-actions
       directory: /

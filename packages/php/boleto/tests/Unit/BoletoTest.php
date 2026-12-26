@@ -9,10 +9,10 @@ use Capibr\Core\Contracts\ReasonCode;
 use Capibr\Core\Exceptions\ValidationException;
 use Capibr\Core\Support\Random;
 
-/** Santander's worked example (Cash Management, Código de Barras, Cobrança, v36). */
+/** Exemplo resolvido do Santander (Cash Management, Código de Barras, Cobrança, v36). */
 const BOLETO_SANTANDER_LINE = '03399028270335666124357800201014820460000027371';
 const BOLETO_SANTANDER_BARCODE = '03398204600000273719028203356661245780020101';
-/** Bradesco's worked example (Manual 4008.524.0121, v17). */
+/** Exemplo resolvido do Bradesco (Manual 4008.524.0121, v17). */
 const BOLETO_BRADESCO_LINE = '23790.03102 40031.772003 28009.527905 7 10010000000000';
 
 afterEach(function () {
@@ -37,10 +37,20 @@ describe(Boleto::class, function () {
             ->and(Boleto::isValidValue('linha: ' . BOLETO_SANTANDER_LINE . '!'))->toBeTrue();
     });
 
+    it('accepts only the currency codes 9 (real) and 0 (other currency) in a bank boleto', function () {
+        expect(Boleto::isValidValue('34101150000000123451090000000000000000000001'))->toBeTrue()
+            ->and(Boleto::parseValue('34101150000000123451090000000000000000000001')?->currencyCode)->toBe('0')
+            ->and(Boleto::isValidValue('34101090070000000000000000000018115000000012345'))->toBeTrue()
+            // Mesmos campos com as moedas 1, 5 e 3: os dígitos verificadores conferem, a moeda não.
+            ->and(Boleto::validateValue('23719204600000273719028203356661245780020101')->reason)->toBe(ReasonCode::InvalidFormat)
+            ->and(Boleto::validateValue('23756204600000273719028203356661245780020101')->reason)->toBe(ReasonCode::InvalidFormat)
+            ->and(Boleto::validateValue('23739028200335666124357800201014220460000027371')->reason)->toBe(ReasonCode::InvalidFormat);
+    });
+
     it('reports the family in meta->type', function () {
-        expect(Boleto::validateValue(BOLETO_SANTANDER_LINE)->meta)->toEqual(new DocumentMeta(type: 'bancario'))
-            ->and(Boleto::validateValue(BOLETO_SANTANDER_BARCODE)->meta?->type)->toBe('bancario')
-            ->and(Boleto::validateValue(Boleto::generate('arrecadacao'))->meta?->type)->toBe('arrecadacao');
+        expect(Boleto::validateValue(BOLETO_SANTANDER_LINE)->meta)->toEqual(new DocumentMeta(type: 'bank'))
+            ->and(Boleto::validateValue(BOLETO_SANTANDER_BARCODE)->meta?->type)->toBe('bank')
+            ->and(Boleto::validateValue(Boleto::generate('collection'))->meta?->type)->toBe('collection');
     });
 
     it('throws a ValidationException with the reason from validateOrFail()', function () {
@@ -72,15 +82,15 @@ describe(Boleto::class, function () {
             ->and(Boleto::parseValue(BOLETO_SANTANDER_LINE))->toBeInstanceOf(BoletoInfo::class);
     });
 
-    it('converts between the barcode and the typeable line', function () {
+    it('converts between the barcode and the digitable line', function () {
         expect(Boleto::toBarcodeValue(BOLETO_SANTANDER_LINE))->toBe(BOLETO_SANTANDER_BARCODE)
-            ->and(Boleto::toLinhaDigitavelValue(BOLETO_SANTANDER_BARCODE))->toBe(BOLETO_SANTANDER_LINE)
-            ->and(Boleto::toLinhaDigitavelValue(BOLETO_SANTANDER_LINE))->toBe(BOLETO_SANTANDER_LINE)
+            ->and(Boleto::toDigitableLineValue(BOLETO_SANTANDER_BARCODE))->toBe(BOLETO_SANTANDER_LINE)
+            ->and(Boleto::toDigitableLineValue(BOLETO_SANTANDER_LINE))->toBe(BOLETO_SANTANDER_LINE)
             ->and(Boleto::toBarcodeValue('1'))->toBeNull()
-            ->and(Boleto::toLinhaDigitavelValue('1'))->toBeNull();
+            ->and(Boleto::toDigitableLineValue('1'))->toBeNull();
     });
 
-    it('masks typeable lines of 47 and 48 digits and nothing else', function () {
+    it('masks digitable lines of 47 and 48 digits and nothing else', function () {
         expect(Boleto::formatValue(str_repeat('1', 47)))->toBe('11111.11111 11111.111111 11111.111111 1 11111111111111')
             ->and(Boleto::formatValue(str_repeat('1', 48)))->toBe('11111111111-1 11111111111-1 11111111111-1 11111111111-1')
             ->and(Boleto::formatValue(str_repeat('1', 44)))->toBe(str_repeat('1', 44))
@@ -89,12 +99,12 @@ describe(Boleto::class, function () {
 
     it('generates valid boletos of both families (200 samples each)', function () {
         for ($i = 0; $i < 200; $i++) {
-            $bancario = Boleto::generate();
-            $arrecadacao = Boleto::generate('arrecadacao');
-            $factor = Boleto::parseValue($bancario)?->dueFactor;
-            expect(Boleto::parseValue($bancario)?->type)->toBe('bancario')
-                ->and($bancario[0])->not->toBe('8')
-                ->and(Boleto::parseValue($arrecadacao)?->type)->toBe('arrecadacao')
+            $bank = Boleto::generate();
+            $collection = Boleto::generate('collection');
+            $factor = Boleto::parseValue($bank)?->dueFactor;
+            expect(Boleto::parseValue($bank)?->type)->toBe('bank')
+                ->and($bank[0])->not->toBe('8')
+                ->and(Boleto::parseValue($collection)?->type)->toBe('collection')
                 ->and($factor)->toBeGreaterThanOrEqual(1000)
                 ->and($factor)->toBeLessThanOrEqual(9999);
         }
@@ -103,11 +113,11 @@ describe(Boleto::class, function () {
     it('draws every part of the generated boleto from its range', function () {
         Random::useSource(fn (int $min, int $max): int => $min);
         expect(Boleto::generate())->toBe('00090000010000000000000000000000110000000000000')
-            ->and(Boleto::generate('arrecadacao'))->toBe('816900000000000000000000000000000000000000000000');
+            ->and(Boleto::generate('collection'))->toBe('816900000000000000000000000000000000000000000000');
         Random::useSource(fn (int $min, int $max): int => $max);
         expect(Boleto::generate())->toBe('99999999999999999999099999999990799999999999999')
-            ->and(Boleto::generate('arrecadacao'))->toBe('899099999994999999999997999999999997999999999997')
-            ->and(Boleto::generate('bancario', true))->toBe('99999.99999 99999.999990 99999.999990 7 99999999999999');
+            ->and(Boleto::generate('collection'))->toBe('899099999994999999999997999999999997999999999997')
+            ->and(Boleto::generate('bank', true))->toBe('99999.99999 99999.999990 99999.999990 7 99999999999999');
     });
 
     it('throws an InvalidArgumentException for an unknown type', function () {

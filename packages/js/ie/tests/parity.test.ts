@@ -30,8 +30,8 @@ interface SpecFile {
 }
 
 /**
- * Walks up from `start` to the nearest `spec/<file>`. A fixed relative path breaks when the
- * tests run from a copy of the package, such as the Stryker sandbox under `.stryker-tmp/`.
+ * Sobe a partir de `start` até o `spec/<file>` mais próximo. Um caminho relativo fixo quebra
+ * quando os testes rodam de uma cópia do pacote, como a sandbox do Stryker em `.stryker-tmp/`.
  */
 function findSpec(start: string, file: string): string {
     let dir = start;
@@ -49,8 +49,8 @@ function findSpec(start: string, file: string): string {
 }
 
 /**
- * validate() as the spec reads it: an unknown state throws InvalidStateRuleException from
- * the constructor, and its reason and normalized value stand in for the result.
+ * validate() como o spec o lê: um estado desconhecido lança InvalidStateRuleException no
+ * construtor, e o motivo e o valor normalizado dela fazem as vezes do resultado.
  */
 function outcome(input: string, state: string) {
     try {
@@ -65,7 +65,7 @@ function outcome(input: string, state: string) {
 const here = dirname(fileURLToPath(import.meta.url));
 const spec = JSON.parse(readFileSync(findSpec(here, 'ie.json'), 'utf-8')) as SpecFile;
 
-describe('Parity: spec/ie.json, same answers in PHP and TypeScript', () => {
+describe('Parity: spec/ie.json, same answers in every language', () => {
     it('is the IE spec', () => {
         expect(spec.document).toBe('ie');
         expect(spec.cases.length).toBeGreaterThan(0);
@@ -88,7 +88,7 @@ describe('Parity: spec/ie.json, same answers in PHP and TypeScript', () => {
             if (!c.valid) {
                 expect(result.meta).toBeNull();
             } else if (c.meta !== undefined) {
-                // A field the spec leaves out is expected to be null.
+                // Um campo que o spec omite deve valer null.
                 expect(result.meta).toEqual(c.meta === null ? null : documentMeta(c.meta));
             }
         });

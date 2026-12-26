@@ -1,6 +1,6 @@
-"""Validation, formatting and generation of CPF (Cadastro de Pessoas Físicas).
+"""Validação, formatação e geração de CPF (Cadastro de Pessoas Físicas).
 
-The Python counterpart of ``@capibr/cpf`` (TypeScript) and ``capibr/cpf`` (PHP).
+A versão Python de ``@capibr/cpf`` (TypeScript) e ``capibr/cpf`` (PHP).
 """
 
 from capibr.core import (
@@ -14,27 +14,27 @@ from capibr.cpf._cpf import Cpf
 
 
 def is_valid(value: str) -> bool:
-    """True when ``value`` is a valid CPF, masked or not."""
+    """Verdadeiro quando ``value`` é um CPF válido, com máscara ou sem."""
     return Cpf(value).is_valid()
 
 
 def validate(value: str) -> ValidationResult:
-    """Validates ``value`` and returns the rich result (valid, reason, normalized, meta)."""
+    """Valida ``value`` e devolve o resultado detalhado (valid, reason, normalized, meta)."""
     return Cpf(value).validate()
 
 
-def format(value: str) -> str:  # noqa: A001 (the name every Capibr language uses)
-    """Applies the mask 000.000.000-00 (a value that does not fit is returned stripped)."""
+def format(value: str) -> str:  # noqa: A001 (o nome usado em toda linguagem da Capibr)
+    """Aplica a máscara 000.000.000-00 (um valor que não cabe volta sem máscara)."""
     return Cpf(value).format()
 
 
 def strip(value: str) -> str:
-    """Removes every character that is not a digit."""
+    """Remove todo caractere que não é dígito."""
     return Cpf(value).strip()
 
 
 def generate(*, formatted: bool = False) -> str:
-    """Generates a valid CPF, masked when ``formatted`` is true."""
+    """Gera um CPF válido, com máscara quando ``formatted`` é verdadeiro."""
     return Cpf.generate(formatted=formatted)
 
 

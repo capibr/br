@@ -65,7 +65,7 @@ def test_allow_listed_values_carry_no_meta() -> None:
 def test_rejects_bad_check_digits() -> None:
     assert reason("529.982.247-24") is ReasonCode.BAD_CHECK_DIGIT
     assert reason("529.982.247-35") is ReasonCode.BAD_CHECK_DIGIT
-    # Right DV1 with a wrong DV2, and the other way round.
+    # DV1 certo com DV2 errado, e o contrário.
     assert reason("86460012023") is ReasonCode.BAD_CHECK_DIGIT
     assert reason("86460012008") is ReasonCode.BAD_CHECK_DIGIT
 

@@ -1,15 +1,35 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/titulo-eleitor"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# @capibr/titulo-eleitor
+<h1 align="center">@capibr/titulo-eleitor</h1>
 
-Validação e geração de título de eleitor (número de inscrição eleitoral) para TypeScript e
-JavaScript. Funciona offline: confere o tamanho, as sequências reservadas (`1111 1111 1111`), o
-código da UF (de 01 a 28) e os dois dígitos verificadores (módulo 11), o primeiro sobre o número
-sequencial e o segundo sobre o código da UF seguido do primeiro dígito. A mesma API existe em
-PHP, no pacote
-[`capibr/titulo-eleitor`](https://github.com/capibr/br/tree/main/packages/php/titulo-eleitor).
+<p align="center">
+  <strong>Validação e geração de título de eleitor para TypeScript e JavaScript.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em PHP, Python e Java.
+</p>
 
-**Documentação completa: [capibr.github.io/bibliotecas/titulo-eleitor](https://capibr.github.io/bibliotecas/titulo-eleitor)**
+<p align="center">
+  <a href="https://www.npmjs.com/package/@capibr/titulo-eleitor"><img src="https://img.shields.io/npm/v/@capibr/titulo-eleitor?style=flat-square&color=1F9D55&label=npm" alt="Versão no npm"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://nodejs.org"><img src="https://img.shields.io/node/v/@capibr/titulo-eleitor?style=flat-square&color=15402A" alt="Node.js"></a>
+  <a href="https://github.com/capibr/br/blob/main/packages/js/titulo-eleitor/LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/titulo-eleitor"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#titulo-eleitor">Testar no navegador</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/php/titulo-eleitor">PHP</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/python/titulo-eleitor">Python</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/java/titulo-eleitor">Java</a>
+</p>
+
+<br>
+
+Confere o tamanho, as sequências reservadas (`1111 1111 1111`), o código da UF (de 01 a 28) e os
+dois dígitos verificadores (módulo 11), o primeiro sobre o número sequencial e o segundo sobre o
+código da UF seguido do primeiro dígito.
 
 ## Instalação
 
@@ -19,7 +39,7 @@ npm install @capibr/titulo-eleitor
 
 Node.js 22 ou mais recente. Pacote ESM com tipos incluídos; em CommonJS,
 `require('@capibr/titulo-eleitor')` funciona a partir do Node.js 22.12. Sem dependências além de
-[`@capibr/core`](../core).
+[`@capibr/core`](https://github.com/capibr/br/tree/main/packages/js/core).
 
 ## Uso
 
@@ -67,7 +87,9 @@ lista de permissão vence tudo, inclusive os dígitos verificadores.
 | `generate(formatted?)`     | `string`           | Um título válido e aleatório, para dados de teste (`formatted` é aceito e não muda nada) |
 | `new TituloEleitor(value)` | `TituloEleitor`    | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()`       |
 
-Motivos de rejeição, na ordem em que são verificados (as listas vêm antes do cálculo):
+### Motivos de rejeição
+
+Na ordem em que são verificados (as listas vêm antes do cálculo):
 
 | `reason`          | Quando                                              |
 | ----------------- | --------------------------------------------------- |
@@ -89,4 +111,5 @@ dígito com pesos 7, 8 e 9. Nos dois, resto 10 vira 0.
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/js/titulo-eleitor/LICENSE) · Parte da
+[Capibr](https://github.com/capibr), ferramentas abertas para o que só existe no Brasil.

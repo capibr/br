@@ -1,11 +1,12 @@
 name: CodeQL
 
-# GitHub's static analysis for the TypeScript packages and for the workflows themselves. It reads
-# the code for known weakness patterns (a regular expression that backtracks, a workflow that runs
-# text it did not write). CodeQL has no PHP support; PHPStan covers that side in ci.yml.
+# Análise estática do GitHub para os pacotes TypeScript, Python e Java e para os próprios
+# workflows. Ela procura no código padrões de fraqueza conhecidos (uma expressão regular que faz
+# backtracking, um workflow que executa texto que não escreveu). O CodeQL não tem suporte a PHP;
+# o PHPStan cobre esse lado no ci.yml.
 #
-# It is not a required check: an alert asks for the maintainer's judgement in the Security tab.
-# The weekly run exists because the queries improve without a commit here.
+# Não é um check obrigatório: um alerta pede o julgamento do mantenedor na aba Security. A
+# execução semanal existe porque as consultas melhoram sem nenhum commit aqui.
 
 on:
     push:
@@ -13,7 +14,7 @@ on:
     pull_request:
         branches: [main]
     schedule:
-        # Tuesdays, 05:00 UTC.
+        # Terças, 05:00 UTC.
         - cron: '0 5 * * 2'
     workflow_dispatch:
 
@@ -27,7 +28,8 @@ concurrency:
 jobs:
     analyze:
         name: Analyze (${{ matrix.language }})
-        # Code scanning needs a public repository on the free plan; skip it while br is private.
+        # O code scanning precisa de repositório público no plano gratuito; pula enquanto o br for
+        # privado.
         if: ${{ !github.event.repository.private }}
         runs-on: ubuntu-latest
         timeout-minutes: 30
@@ -38,7 +40,7 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                language: [javascript-typescript, actions]
+                language: [javascript-typescript, python, java-kotlin, actions]
 
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

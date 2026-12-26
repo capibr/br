@@ -7,13 +7,13 @@
         "name": "Felipe Sauer",
         "url": "https://github.com/felipesauer"
     },
-    "homepage": "https://capibr.github.io",
+    "homepage": "https://capibr.github.io/bibliotecas/core",
     "bugs": {
         "url": "https://github.com/capibr/br/issues"
     },
     "repository": {
         "type": "git",
-        "url": "https://github.com/capibr/br",
+        "url": "git+https://github.com/capibr/br.git",
         "directory": "packages/js/core"
     },
     "funding": {
@@ -68,6 +68,6 @@
         "@stryker-mutator/vitest-runner": "^10.1.1",
         "@vitest/coverage-v8": "^4.1.12",
         "typescript": "^7.0.2",
-        "vitest": "^4.1.2"
+        "vitest": "^4.1.12"
     }
 }

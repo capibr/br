@@ -1,13 +1,34 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/cnh"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# @capibr/cnh
+<h1 align="center">@capibr/cnh</h1>
 
-Validação e geração do número de registro da CNH (Carteira Nacional de Habilitação) para
-TypeScript e JavaScript. Funciona offline: confere o tamanho (11 dígitos), as sequências
-reservadas (`11111111111`) e os dois dígitos verificadores (módulo 11). A mesma API existe em
-PHP, no pacote [`capibr/cnh`](https://github.com/capibr/br/tree/main/packages/php/cnh).
+<p align="center">
+  <strong>Validação e geração do número de registro da CNH para TypeScript e JavaScript.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em PHP, Python e Java.
+</p>
 
-**Documentação completa: [capibr.github.io/bibliotecas/cnh](https://capibr.github.io/bibliotecas/cnh)**
+<p align="center">
+  <a href="https://www.npmjs.com/package/@capibr/cnh"><img src="https://img.shields.io/npm/v/@capibr/cnh?style=flat-square&color=1F9D55&label=npm" alt="Versão no npm"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://nodejs.org"><img src="https://img.shields.io/node/v/@capibr/cnh?style=flat-square&color=15402A" alt="Node.js"></a>
+  <a href="https://github.com/capibr/br/blob/main/packages/js/cnh/LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/cnh"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#cnh">Testar no navegador</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/php/cnh">PHP</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/python/cnh">Python</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/java/cnh">Java</a>
+</p>
+
+<br>
+
+Confere o tamanho (11 dígitos), as sequências reservadas (`11111111111`) e os dois dígitos
+verificadores (módulo 11).
 
 ## Instalação
 
@@ -16,7 +37,8 @@ npm install @capibr/cnh
 ```
 
 Node.js 22 ou mais recente. Pacote ESM com tipos incluídos; em CommonJS, `require('@capibr/cnh')`
-funciona a partir do Node.js 22.12. Sem dependências além de [`@capibr/core`](../core).
+funciona a partir do Node.js 22.12. Sem dependências além de
+[`@capibr/core`](https://github.com/capibr/br/tree/main/packages/js/core).
 
 ## Uso
 
@@ -64,7 +86,9 @@ de permissão vence tudo, inclusive o dígito verificador.
 | `generate()`      | `string`           | Um número de CNH válido e aleatório, para dados de teste                           |
 | `new Cnh(value)`  | `Cnh`              | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()` |
 
-Motivos de rejeição, na ordem em que são verificados (as listas vêm antes do cálculo):
+### Motivos de rejeição
+
+Na ordem em que são verificados (as listas vêm antes do cálculo):
 
 | `reason`          | Quando                                                   |
 | ----------------- | -------------------------------------------------------- |
@@ -76,11 +100,12 @@ Motivos de rejeição, na ordem em que são verificados (as listas vêm antes do
 
 Os dígitos verificadores saem dos 9 primeiros dígitos. O primeiro é a soma com pesos de 9 a 1,
 módulo 11; o segundo, a soma com pesos de 1 a 9, módulo 11. Quando o primeiro dá 10, ele vira 0 e
-o segundo perde 2 (somando 9 se ficar negativo); um segundo dígito 10 vira 0.
+o segundo perde 2 (somando 11 se ficar negativo); um segundo dígito 10 vira 0.
 
 `generate()` serve para dados de teste: os números passam na validação, mas são aleatórios
 (sem fonte criptográfica) e podem coincidir com a CNH de uma pessoa real.
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/js/cnh/LICENSE) · Parte da
+[Capibr](https://github.com/capibr), ferramentas abertas para o que só existe no Brasil.

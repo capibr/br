@@ -39,7 +39,7 @@ class TestDocumentMeta:
             "type": None,
             "brand": None,
             "keyType": None,
-            "isMatriz": None,
+            "isHeadOffice": None,
             "isAlphanumeric": None,
             "pattern": None,
         }
@@ -50,7 +50,7 @@ class TestDocumentMeta:
             type="definitive",
             brand="visa",
             key_type="email",
-            is_matriz=True,
+            is_head_office=True,
             is_alphanumeric=False,
             pattern="mercosul",
         )
@@ -59,7 +59,7 @@ class TestDocumentMeta:
             "type": "definitive",
             "brand": "visa",
             "keyType": "email",
-            "isMatriz": True,
+            "isHeadOffice": True,
             "isAlphanumeric": False,
             "pattern": "mercosul",
         }

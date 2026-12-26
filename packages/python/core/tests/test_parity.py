@@ -1,4 +1,4 @@
-"""Parity: ReasonCode matches spec/schema/reasons.json, read by every language."""
+"""Paridade: ReasonCode confere com spec/schema/reasons.json, lido por toda linguagem."""
 
 from __future__ import annotations
 
@@ -11,10 +11,10 @@ from capibr.core import ReasonCode
 
 
 def find_spec(start: Path, file: str) -> Path:
-    """Walks up from ``start`` to the nearest ``spec/<file>``.
+    """Sobe a partir de ``start`` até o ``spec/<file>`` mais próximo.
 
-    A fixed relative path breaks when the tests run from a copy of the package, such
-    as the mutmut sandbox under ``mutants/``.
+    Um caminho relativo fixo quebra quando os testes rodam numa cópia do pacote, como
+    a área do mutmut em ``mutants/``.
     """
     for directory in (start, *start.parents):
         candidate = directory / "spec" / file

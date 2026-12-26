@@ -8,7 +8,7 @@ describe(documentMeta.name, () => {
             type: null,
             brand: null,
             keyType: null,
-            isMatriz: null,
+            isHeadOffice: null,
             isAlphanumeric: null,
             pattern: null,
         });
@@ -21,7 +21,7 @@ describe(documentMeta.name, () => {
                 type: 'definitive',
                 brand: 'visa',
                 keyType: 'email',
-                isMatriz: true,
+                isHeadOffice: true,
                 isAlphanumeric: false,
                 pattern: 'mercosul',
             }),
@@ -30,25 +30,25 @@ describe(documentMeta.name, () => {
             type: 'definitive',
             brand: 'visa',
             keyType: 'email',
-            isMatriz: true,
+            isHeadOffice: true,
             isAlphanumeric: false,
             pattern: 'mercosul',
         });
     });
 
     it('keeps a false boolean as false, not null', () => {
-        const meta = documentMeta({ isMatriz: false, isAlphanumeric: false });
-        expect(meta.isMatriz).toBe(false);
+        const meta = documentMeta({ isHeadOffice: false, isAlphanumeric: false });
+        expect(meta.isHeadOffice).toBe(false);
         expect(meta.isAlphanumeric).toBe(false);
     });
 
-    it('always has the same keys, in the same order as the PHP DocumentMeta', () => {
+    it('always has the same keys, in the same order as the DocumentMeta of the other languages', () => {
         expect(Object.keys(documentMeta({ uf: 'MT' }))).toEqual([
             'uf',
             'type',
             'brand',
             'keyType',
-            'isMatriz',
+            'isHeadOffice',
             'isAlphanumeric',
             'pattern',
         ]);

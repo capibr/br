@@ -6,7 +6,7 @@ afterEach(() => {
     vi.restoreAllMocks();
 });
 
-/** Makes Math.random() return, in order, the values that draw `indexes` from `size` options. */
+/** Faz Math.random() devolver, em ordem, os valores que sorteiam `indexes` entre `size` opções. */
 function draw(size: number, indexes: number[]): ReturnType<typeof vi.spyOn> {
     const spy = vi.spyOn(Math, 'random');
     for (const i of indexes) {
@@ -15,7 +15,7 @@ function draw(size: number, indexes: number[]): ReturnType<typeof vi.spyOn> {
     return spy;
 }
 
-/** Index of each character of `chars` in 0-9A-Z. */
+/** Índice de cada caractere de `chars` em 0-9A-Z. */
 function indexesOf(chars: string): number[] {
     return [...chars].map((c) => '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'.indexOf(c));
 }
@@ -114,7 +114,7 @@ describe(Cnpj.name, () => {
     });
 
     it('counts the length in UTF-8 bytes, as PHP does', () => {
-        // 'é' is one UTF-16 unit but two UTF-8 bytes.
+        // 'é' é uma unidade UTF-16, mas dois bytes UTF-8.
         expect(new Cnpj('é' + '1'.repeat(12)).validate().reason).toBe('invalid_format');
         expect(new Cnpj('é' + '1'.repeat(13)).validate().reason).toBe('wrong_length');
         expect(new Cnpj('8477327400010é').validate().reason).toBe('wrong_length');
@@ -240,18 +240,18 @@ describe(Cnpj.name, () => {
                 type: null,
                 brand: null,
                 keyType: null,
-                isMatriz: true,
+                isHeadOffice: true,
                 isAlphanumeric: false,
                 pattern: null,
             },
         });
     });
 
-    it('meta.isMatriz is true only for the order number 0001', () => {
-        expect(new Cnpj('84773274000103').validate().meta?.isMatriz).toBe(true);
-        expect(new Cnpj('12ABC34501DE35').validate().meta?.isMatriz).toBe(false);
-        expect(new Cnpj('10000765432131').validate().meta?.isMatriz).toBe(false);
-        expect(new Cnpj('00000000000191').validate().meta?.isMatriz).toBe(true);
+    it('meta.isHeadOffice is true only for the order number 0001', () => {
+        expect(new Cnpj('84773274000103').validate().meta?.isHeadOffice).toBe(true);
+        expect(new Cnpj('12ABC34501DE35').validate().meta?.isHeadOffice).toBe(false);
+        expect(new Cnpj('10000765432131').validate().meta?.isHeadOffice).toBe(false);
+        expect(new Cnpj('00000000000191').validate().meta?.isHeadOffice).toBe(true);
     });
 
     it('meta.isAlphanumeric is true when any letter is present', () => {
@@ -307,7 +307,7 @@ describe(Cnpj.name, () => {
     });
 
     it('answers a 1 MB input in linear time, without backtracking', () => {
-        // Guards against a regular expression that backtracks: the run would take minutes.
+        // Protege contra uma expressão regular com retrocesso: a execução levaria minutos.
         const MB = 1024 * 1024;
         for (const value of ['1'.repeat(MB), 'a'.repeat(MB), '1.'.repeat(MB / 2), ' '.repeat(MB)]) {
             const cnpj = new Cnpj(value).denyList(['0']).allowList(['1']);

@@ -6,10 +6,10 @@ afterEach(() => {
     vi.restoreAllMocks();
 });
 
-/** Santander's worked example (Cash Management, Código de Barras, Cobrança, v36). */
+/** O exemplo resolvido do Santander (Cash Management, Código de Barras, Cobrança, v36). */
 const SANTANDER_LINE = '03399028270335666124357800201014820460000027371';
 const SANTANDER_BARCODE = '03398204600000273719028203356661245780020101';
-/** Bradesco's worked example (Manual 4008.524.0121, v17). */
+/** O exemplo resolvido do Bradesco (Manual 4008.524.0121, v17). */
 const BRADESCO_LINE = '23790.03102 40031.772003 28009.527905 7 10010000000000';
 
 describe(Boleto.name, () => {
@@ -30,12 +30,27 @@ describe(Boleto.name, () => {
         expect(new Boleto(`linha: ${SANTANDER_LINE}!`).isValid()).toBe(true);
     });
 
-    it('reports the family in meta.type', () => {
-        expect(new Boleto(SANTANDER_LINE).validate().meta?.type).toBe('bancario');
-        expect(new Boleto(SANTANDER_BARCODE).validate().meta?.type).toBe('bancario');
-        expect(new Boleto(Boleto.generate('arrecadacao')).validate().meta?.type).toBe(
-            'arrecadacao',
+    it('accepts only the currency codes 9 (real) and 0 (other currency) in a bank boleto', () => {
+        const other = new Boleto('34101150000000123451090000000000000000000001');
+        expect(other.isValid()).toBe(true);
+        expect(other.parse()?.currencyCode).toBe('0');
+        expect(new Boleto('34101090070000000000000000000018115000000012345').isValid()).toBe(true);
+        // Mesmos campos com as moedas 1 e 5: os dígitos verificadores conferem, a moeda não.
+        expect(new Boleto('23719204600000273719028203356661245780020101').validate().reason).toBe(
+            'invalid_format',
         );
+        expect(new Boleto('23756204600000273719028203356661245780020101').validate().reason).toBe(
+            'invalid_format',
+        );
+        expect(
+            new Boleto('23739028200335666124357800201014220460000027371').validate().reason,
+        ).toBe('invalid_format');
+    });
+
+    it('reports the family in meta.type', () => {
+        expect(new Boleto(SANTANDER_LINE).validate().meta?.type).toBe('bank');
+        expect(new Boleto(SANTANDER_BARCODE).validate().meta?.type).toBe('bank');
+        expect(new Boleto(Boleto.generate('collection')).validate().meta?.type).toBe('collection');
     });
 
     it('throws a ValidationException with the reason from validateOrFail()', () => {
@@ -69,15 +84,15 @@ describe(Boleto.name, () => {
         expect(new Boleto('123').allowList(['123']).parse()).toBeNull();
     });
 
-    it('converts between the barcode and the typeable line', () => {
+    it('converts between the barcode and the digitable line', () => {
         expect(new Boleto(SANTANDER_LINE).toBarcode()).toBe(SANTANDER_BARCODE);
-        expect(new Boleto(SANTANDER_BARCODE).toLinhaDigitavel()).toBe(SANTANDER_LINE);
-        expect(new Boleto(SANTANDER_LINE).toLinhaDigitavel()).toBe(SANTANDER_LINE);
+        expect(new Boleto(SANTANDER_BARCODE).toDigitableLine()).toBe(SANTANDER_LINE);
+        expect(new Boleto(SANTANDER_LINE).toDigitableLine()).toBe(SANTANDER_LINE);
         expect(new Boleto('1').toBarcode()).toBeNull();
-        expect(new Boleto('1').toLinhaDigitavel()).toBeNull();
+        expect(new Boleto('1').toDigitableLine()).toBeNull();
     });
 
-    it('masks typeable lines of 47 and 48 digits and nothing else', () => {
+    it('masks digitable lines of 47 and 48 digits and nothing else', () => {
         expect(new Boleto('1'.repeat(47)).format()).toBe(
             '11111.11111 11111.111111 11111.111111 1 11111111111111',
         );
@@ -94,12 +109,12 @@ describe(Boleto.name, () => {
 
     it('generates valid boletos of both families (200 samples each)', () => {
         for (let i = 0; i < 200; i++) {
-            const bancario = Boleto.generate();
-            const arrecadacao = Boleto.generate('arrecadacao');
-            expect(new Boleto(bancario).parse()?.type).toBe('bancario');
-            expect(bancario[0]).not.toBe('8');
-            expect(new Boleto(arrecadacao).parse()?.type).toBe('arrecadacao');
-            const factor = new Boleto(bancario).parse()?.dueFactor as number;
+            const bank = Boleto.generate();
+            const collection = Boleto.generate('collection');
+            expect(new Boleto(bank).parse()?.type).toBe('bank');
+            expect(bank[0]).not.toBe('8');
+            expect(new Boleto(collection).parse()?.type).toBe('collection');
+            const factor = new Boleto(bank).parse()?.dueFactor as number;
             expect(factor).toBeGreaterThanOrEqual(1000);
             expect(factor).toBeLessThanOrEqual(9999);
         }
@@ -108,15 +123,15 @@ describe(Boleto.name, () => {
     it('draws every part of the generated boleto from its range', () => {
         vi.spyOn(Math, 'random').mockReturnValue(0);
         expect(Boleto.generate()).toBe('00090000010000000000000000000000110000000000000');
-        expect(Boleto.generate('arrecadacao')).toBe(
+        expect(Boleto.generate('collection')).toBe(
             '816900000000000000000000000000000000000000000000',
         );
         vi.spyOn(Math, 'random').mockReturnValue(0.9999999);
         expect(Boleto.generate()).toBe('99999999999999999999099999999990799999999999999');
-        expect(Boleto.generate('arrecadacao')).toBe(
+        expect(Boleto.generate('collection')).toBe(
             '899099999994999999999997999999999997999999999997',
         );
-        expect(Boleto.generate('bancario', true)).toBe(
+        expect(Boleto.generate('bank', true)).toBe(
             '99999.99999 99999.999990 99999.999990 7 99999999999999',
         );
     });

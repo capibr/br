@@ -102,7 +102,7 @@ describe(Cnpj::class, function () {
     });
 
     it('counts the length in bytes, as the TypeScript side does', function () {
-        // 'é' is two bytes in UTF-8.
+        // 'é' ocupa dois bytes em UTF-8.
         expect((new Cnpj('é' . str_repeat('1', 12)))->validate()->reason)->toBe(ReasonCode::InvalidFormat)
             ->and((new Cnpj('é' . str_repeat('1', 13)))->validate()->reason)->toBe(ReasonCode::WrongLength)
             ->and((new Cnpj('8477327400010é'))->validate()->reason)->toBe(ReasonCode::WrongLength)
@@ -190,14 +190,14 @@ describe(Cnpj::class, function () {
         expect($result->valid)->toBeTrue()
             ->and($result->reason)->toBeNull()
             ->and($result->normalized)->toBe('84773274000103')
-            ->and($result->meta)->toEqual(new DocumentMeta(isMatriz: true, isAlphanumeric: false));
+            ->and($result->meta)->toEqual(new DocumentMeta(isHeadOffice: true, isAlphanumeric: false));
     });
 
-    it('meta.isMatriz is true only for the order number 0001', function () {
-        expect((new Cnpj('84773274000103'))->validate()->meta?->isMatriz)->toBeTrue()
-            ->and((new Cnpj('12ABC34501DE35'))->validate()->meta?->isMatriz)->toBeFalse()
-            ->and((new Cnpj('10000765432131'))->validate()->meta?->isMatriz)->toBeFalse()
-            ->and((new Cnpj('00000000000191'))->validate()->meta?->isMatriz)->toBeTrue();
+    it('meta.isHeadOffice is true only for the order number 0001', function () {
+        expect((new Cnpj('84773274000103'))->validate()->meta?->isHeadOffice)->toBeTrue()
+            ->and((new Cnpj('12ABC34501DE35'))->validate()->meta?->isHeadOffice)->toBeFalse()
+            ->and((new Cnpj('10000765432131'))->validate()->meta?->isHeadOffice)->toBeFalse()
+            ->and((new Cnpj('00000000000191'))->validate()->meta?->isHeadOffice)->toBeTrue();
     });
 
     it('meta.isAlphanumeric is true when any letter is present', function () {
@@ -234,8 +234,8 @@ describe(Cnpj::class, function () {
     });
 
     it('answers a 1 MB input in linear time, without backtracking', function () {
-        // Guards against a regular expression that backtracks: the run would take minutes
-        // or end in a PCRE backtrack-limit error.
+        // Protege contra uma expressão regular com backtracking: a execução levaria minutos
+        // ou terminaria num erro de limite de backtracking do PCRE.
         $mb = 1024 * 1024;
         foreach ([str_repeat('1', $mb), str_repeat('a', $mb), str_repeat('1.', $mb / 2), str_repeat(' ', $mb), str_repeat("\xff", $mb)] as $value) {
             $cnpj = (new Cnpj($value))->denyList(['0'])->allowList(['1']);
@@ -251,7 +251,7 @@ describe('Cnpj static shortcuts', function () {
         $result = Cnpj::validateValue('12.abc.345/01de-35');
         expect($result->valid)->toBeTrue()
             ->and($result->normalized)->toBe('12ABC34501DE35')
-            ->and($result->meta)->toEqual(new DocumentMeta(isMatriz: false, isAlphanumeric: true))
+            ->and($result->meta)->toEqual(new DocumentMeta(isHeadOffice: false, isAlphanumeric: true))
             ->and(Cnpj::validateValue('11.111.111/1111-11')->reason)->toBe(ReasonCode::KnownInvalid);
     });
 

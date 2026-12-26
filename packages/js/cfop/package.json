@@ -1,0 +1,75 @@
+{
+    "name": "@capibr/cfop",
+    "version": "0.1.0",
+    "description": "Tabela de CFOP (Código Fiscal de Operações e Prestações) do Brasil, do Informe Técnico 2023.002 do Portal da NF-e: consulta, vigência, indicadores, formatação e busca sem acentos.",
+    "license": "MIT",
+    "author": {
+        "name": "Felipe Sauer",
+        "url": "https://github.com/felipesauer"
+    },
+    "homepage": "https://capibr.github.io/bibliotecas/cfop",
+    "bugs": {
+        "url": "https://github.com/capibr/br/issues"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/capibr/br.git",
+        "directory": "packages/js/cfop"
+    },
+    "funding": {
+        "type": "github",
+        "url": "https://github.com/sponsors/felipesauer"
+    },
+    "type": "module",
+    "sideEffects": false,
+    "files": [
+        "dist"
+    ],
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
+        },
+        "./package.json": "./package.json"
+    },
+    "keywords": [
+        "capibr",
+        "cfop",
+        "código fiscal de operações e prestações",
+        "nf-e",
+        "nfe",
+        "nota fiscal",
+        "icms",
+        "fiscal",
+        "tax",
+        "brasil",
+        "brazil",
+        "validação",
+        "validation",
+        "typescript"
+    ],
+    "scripts": {
+        "build": "tsc",
+        "test": "vitest run",
+        "test:coverage": "vitest run --coverage",
+        "test:parity": "vitest run tests/parity.test.ts",
+        "test:mutation": "stryker run",
+        "typecheck": "tsc --noEmit",
+        "lint": "eslint src/ tests/"
+    },
+    "engines": {
+        "node": ">=22"
+    },
+    "publishConfig": {
+        "access": "public"
+    },
+    "devDependencies": {
+        "@stryker-mutator/core": "^10.1.1",
+        "@stryker-mutator/vitest-runner": "^10.1.1",
+        "@vitest/coverage-v8": "^4.1.12",
+        "typescript": "^7.0.2",
+        "vitest": "^4.1.12"
+    }
+}

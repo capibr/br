@@ -1,13 +1,14 @@
 import eslint from '@eslint/js';
+import { defineConfig } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 
 /**
- * Shared ESLint configuration for all TypeScript packages in the monorepo.
- * Imported by each package eslint.config.js under packages/js/.
+ * Configuração do ESLint compartilhada por todos os pacotes TypeScript do monorepo. O
+ * eslint.config.js de cada pacote em packages/js/ só reexporta este arquivo.
  */
-export default tseslint.config(
+export default defineConfig(
     eslint.configs.recommended,
-    ...tseslint.configs.recommended,
+    tseslint.configs.recommended,
     {
         rules: {
             '@typescript-eslint/no-explicit-any': 'error',

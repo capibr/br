@@ -44,8 +44,8 @@ describe(TituloEleitor::class, function () {
     });
 
     it('validates voter titles from diverse UF codes to kill weight mutations', function () {
-        foreach (['100000000124', '100000001520', '100000002720', '100000001422', '100000002526'] as $titulo) {
-            expect((new TituloEleitor($titulo))->isValid())->toBeTrue();
+        foreach (['100000000124', '100000001520', '100000002720', '100000001422', '100000002526'] as $tituloEleitor) {
+            expect((new TituloEleitor($tituloEleitor))->isValid())->toBeTrue();
         }
     });
 
@@ -57,9 +57,9 @@ describe(TituloEleitor::class, function () {
     });
 
     it('rejects a state code outside 01-28 with unknown_uf', function () {
-        // Check digits right, state code 00, 29, 30, 35, 50, 90 or 99.
-        foreach (['123456780094', '000000009903', '123456782992', '123456783093', '100000003522', '100000005029', '123456789091', '123456789997'] as $titulo) {
-            expect((new TituloEleitor($titulo))->validate()->reason)->toBe(ReasonCode::UnknownUf);
+        // Dígitos verificadores certos, código de UF 00, 29, 30, 35, 50, 90 ou 99.
+        foreach (['123456780094', '000000009903', '123456782992', '123456783093', '100000003522', '100000005029', '123456789091', '123456789997'] as $tituloEleitor) {
+            expect((new TituloEleitor($tituloEleitor))->validate()->reason)->toBe(ReasonCode::UnknownUf);
         }
     });
 
@@ -69,8 +69,8 @@ describe(TituloEleitor::class, function () {
     });
 
     it('validates titles whose every digit carries weight', function () {
-        foreach (['876543212828', '010203040540', '999999992801', '000000000108'] as $titulo) {
-            expect((new TituloEleitor($titulo))->isValid())->toBeTrue();
+        foreach (['876543212828', '010203040540', '999999992801', '000000000108'] as $tituloEleitor) {
+            expect((new TituloEleitor($tituloEleitor))->isValid())->toBeTrue();
         }
     });
 
@@ -153,16 +153,16 @@ describe(TituloEleitor::class, function () {
     });
 
     it('answers a 1 MB input in linear time, without backtracking', function () {
-        // Guards against a regular expression that backtracks: the run would take minutes
-        // or end in a PCRE backtrack-limit error.
+        // Protege contra uma expressão regular com backtracking: a execução levaria minutos
+        // ou terminaria num erro de limite de backtracking do PCRE.
         $mb = 1024 * 1024;
         foreach ([str_repeat('1', $mb), str_repeat('a', $mb), str_repeat('1 ', $mb / 2), str_repeat("\xff", $mb)] as $value) {
-            $titulo = (new TituloEleitor($value))->denyList(['0'])->allowList(['1']);
-            $result = $titulo->validate();
+            $tituloEleitor = (new TituloEleitor($value))->denyList(['0'])->allowList(['1']);
+            $result = $tituloEleitor->validate();
             $digits = preg_replace('/\D/', '', $value);
             expect($result->reason)->toBe(ReasonCode::WrongLength)
                 ->and($result->normalized)->toBe($digits)
-                ->and($titulo->format())->toBe($digits);
+                ->and($tituloEleitor->format())->toBe($digits);
         }
     });
 });

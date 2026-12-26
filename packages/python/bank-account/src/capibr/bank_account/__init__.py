@@ -1,0 +1,35 @@
+"""Dígitos verificadores de agência e conta dos bancos brasileiros que publicam a sua regra.
+
+Banco do Brasil, Bradesco, Itaú e Santander. A versão Python de
+``@capibr/bank-account`` (TypeScript) e ``capibr/bank-account`` (PHP).
+"""
+
+from capibr.bank_account._bank_account import (
+    BankAccountField,
+    BankAccountReason,
+    BankAccountResult,
+    BranchAndAccount,
+    format,  # noqa: A004 (o nome usado em toda linguagem da Capibr)
+    generate,
+    is_supported,
+    is_valid,
+    strip,
+    supported_banks,
+    validate,
+)
+from capibr.core import ReasonCode
+
+__all__ = [
+    "BankAccountField",
+    "BankAccountReason",
+    "BankAccountResult",
+    "BranchAndAccount",
+    "ReasonCode",
+    "format",
+    "generate",
+    "is_supported",
+    "is_valid",
+    "strip",
+    "supported_banks",
+    "validate",
+]

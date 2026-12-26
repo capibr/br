@@ -1,4 +1,4 @@
-"""Exceptions raised by Capibr validators."""
+"""Exceções lançadas pelos validadores da Capibr."""
 
 from __future__ import annotations
 
@@ -6,14 +6,13 @@ from capibr.core._reason import ReasonCode
 
 
 class ValidationError(ValueError):
-    """Root exception for all validation errors.
+    """Exceção raiz de todos os erros de validação.
 
-    Catch it to handle any failure coming out of a Capibr validator. It carries
-    structured context (the document type, the machine-readable
-    :class:`ReasonCode` and the normalized input) so callers can branch
-    programmatically instead of parsing the message. It is the
-    ``ValidationException`` of the TypeScript and PHP packages, and that name is
-    exported as an alias.
+    Capture-a para tratar qualquer falha de um validador da Capibr. Ela traz o
+    contexto estruturado (o tipo de documento, o :class:`ReasonCode` legível por
+    máquina e a entrada normalizada), para que quem chama decida pelo código em vez
+    de interpretar a mensagem. É a ``ValidationException`` dos pacotes TypeScript e
+    PHP, e esse nome é exportado como apelido.
     """
 
     def __init__(self, document: str, reason: ReasonCode, normalized: str) -> None:
@@ -24,4 +23,4 @@ class ValidationError(ValueError):
 
 
 ValidationException = ValidationError
-"""The name the TypeScript and PHP packages use."""
+"""O nome usado pelos pacotes TypeScript e PHP."""

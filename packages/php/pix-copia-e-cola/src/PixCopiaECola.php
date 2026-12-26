@@ -12,18 +12,17 @@ use Capibr\Core\Support\Random;
 use Capibr\Pix\Pix;
 
 /**
- * Reads, validates and builds the PIX copia e cola: the BR Code text (EMV QRCPS
- * Merchant-Presented Mode, as the Banco Central adopts it for PIX) that a payer pastes into
- * the bank app.
+ * Lê, valida e monta o PIX copia e cola: o texto do BR Code (EMV QRCPS Merchant-Presented
+ * Mode, como o Banco Central o adota para o PIX) que o pagador cola no app do banco.
  *
- * Validation checks the structure (ID, length and value objects, 00 first and 63 last, no
- * repeated object), the mandatory objects, the PIX Merchant Account Information (GUI
- * `br.gov.bcb.pix` with a key or a URL), the length and the content of each known object,
- * the PIX key (through capibr/pix) and the CRC16. It works offline: it does not fetch the
- * payload of a dynamic code or look the key up in the DICT.
+ * A validação confere a estrutura (objetos de ID, tamanho e valor, 00 primeiro e 63 por
+ * último, nenhum objeto repetido), os objetos obrigatórios, o Merchant Account Information
+ * do PIX (GUI `br.gov.bcb.pix` com uma chave ou uma URL), o tamanho e o conteúdo de cada
+ * objeto conhecido, a chave PIX (pelo capibr/pix) e o CRC16. Funciona offline: não busca o
+ * payload de um código dinâmico nem consulta a chave no DICT.
  *
- * Use it as an object (`(new PixCopiaECola($value))->validate()`, with allow and deny lists)
- * or through the static shortcuts, which mirror the TypeScript helpers:
+ * Use como objeto (`(new PixCopiaECola($value))->validate()`, com listas de permissão e de
+ * bloqueio) ou pelos atalhos estáticos, que espelham os auxiliares do TypeScript:
  *
  * | PHP                                    | TypeScript             |
  * | -------------------------------------- | ---------------------- |
@@ -39,64 +38,67 @@ use Capibr\Pix\Pix;
  */
 final class PixCopiaECola extends AbstractValidatableDocument
 {
-    /** The GUI of the PIX arrangement in a Merchant Account Information template. */
+    /** O GUI do arranjo PIX num template de Merchant Account Information. */
     private const GUI = 'br.gov.bcb.pix';
 
-    /** Root objects every PIX BR Code carries besides 00 (first), 63 (last) and the PIX MAI (IDs as integers). */
+    /**
+     * Objetos raiz que todo BR Code PIX traz além de 00 (primeiro), 63 (último) e o MAI do PIX
+     * (IDs como inteiros).
+     */
     private const MANDATORY = [52, 53, 58, 59, 60, 62];
 
-    /** Maximum length of each root object, by ID (EMV QRCPS and Manual do BR Code tables). */
+    /** Tamanho máximo de cada objeto raiz, por ID (tabelas do EMV QRCPS e do Manual do BR Code). */
     private const ROOT_MAX = [54 => 13, 59 => 25, 60 => 15];
 
-    /** Fixed length of each root object that has one, by ID. */
+    /** Tamanho fixo de cada objeto raiz que tem um, por ID. */
     private const ROOT_FIXED = [0 => 2, 1 => 2, 52 => 4, 53 => 3, 58 => 2, 63 => 4];
 
-    /** Validates $value; meta->type is 'static' or 'dynamic' and meta->keyType the key type. */
+    /** Valida $value; meta->type é 'static' ou 'dynamic' e meta->keyType é o tipo da chave. */
     public static function validateValue(string $value): ValidationResult
     {
         return (new self($value))->validate();
     }
 
-    /** True when $value is a valid PIX copia e cola (BR Code). */
+    /** True quando $value é um PIX copia e cola (BR Code) válido. */
     public static function isValidValue(string $value): bool
     {
         return (new self($value))->isValid();
     }
 
-    /** The BR Code has no mask: returns the code without the surrounding whitespace. */
+    /** O BR Code não tem máscara: devolve o código sem os espaços em branco das pontas. */
     public static function formatValue(string $value): string
     {
         return (new self($value))->format();
     }
 
-    /** Removes the surrounding whitespace; the code itself is kept as typed. */
+    /** Remove os espaços em branco das pontas; o código em si fica como foi digitado. */
     public static function stripValue(string $value): string
     {
         return (new self($value))->strip();
     }
 
-    /** The fields of a valid BR Code (key, amount, payee, txid and the others), else null. */
+    /** Os campos de um BR Code válido (chave, valor, recebedor, txid e os demais), ou null. */
     public static function parseValue(string $value): ?PixCopiaEColaInfo
     {
         return (new self($value))->parse();
     }
 
     /**
-     * Builds a static BR Code (PIX copia e cola) from its fields.
+     * Monta um BR Code estático (PIX copia e cola) a partir dos campos.
      *
-     * @param string $key The PIX key (CPF, CNPJ, e-mail, phone in E.164 or random key).
-     * @param string $merchantName The payee's name, 1 to 25 characters.
-     * @param string $merchantCity The payee's city, 1 to 15 characters.
-     * @param int|null $amountInCents The amount in cents (positive); null lets the payer type it.
-     * @param string $txid The transaction id: 1 to 25 letters and digits, or '***' (no id).
-     * @param string|null $infoAdicional Free text shown to the payer (field 26-02).
-     * @param string|null $postalCode The payee's postal code (field 61).
-     * @param string $merchantCategoryCode Merchant Category Code, 4 digits ('0000' when not informed).
-     * @param bool $unique When true, writes field 01 as '12': the code pays only once.
+     * @param string $key A chave PIX (CPF, CNPJ, e-mail, telefone em E.164 ou chave aleatória).
+     * @param string $merchantName O nome do recebedor, de 1 a 25 caracteres.
+     * @param string $merchantCity A cidade do recebedor, de 1 a 15 caracteres.
+     * @param int|null $amountInCents O valor em centavos (positivo); null deixa o pagador digitá-lo.
+     * @param string $txid O identificador da transação: de 1 a 25 letras e dígitos, ou '***' (sem id).
+     * @param string|null $additionalInfo Texto livre mostrado ao pagador (campo 26-02).
+     * @param string|null $postalCode O CEP do recebedor (campo 61).
+     * @param string $merchantCategoryCode Merchant Category Code, 4 dígitos ('0000' quando não informado).
+     * @param bool $unique Quando true, escreve o campo 01 como '12': o código paga uma única vez.
      *
-     * @throws \InvalidArgumentException When a field does not fit the BR Code: an amount that is
-     *                                   not a positive integer of cents, a value longer than 99
-     *                                   characters, or a code that would not validate.
+     * @throws \InvalidArgumentException Quando um campo não cabe no BR Code: um valor que não é
+     *                                   inteiro positivo de centavos, um campo com mais de 99
+     *                                   caracteres ou um código que não validaria.
      */
     public static function build(
         string $key,
@@ -104,7 +106,7 @@ final class PixCopiaECola extends AbstractValidatableDocument
         string $merchantCity,
         ?int $amountInCents = null,
         string $txid = '***',
-        ?string $infoAdicional = null,
+        ?string $additionalInfo = null,
         ?string $postalCode = null,
         string $merchantCategoryCode = '0000',
         bool $unique = false,
@@ -114,7 +116,7 @@ final class PixCopiaECola extends AbstractValidatableDocument
         }
         $mai = self::tlv('00', self::GUI)
             . self::tlv('01', $key)
-            . ($infoAdicional === null ? '' : self::tlv('02', $infoAdicional));
+            . ($additionalInfo === null ? '' : self::tlv('02', $additionalInfo));
         $payload = self::tlv('00', '01')
             . ($unique ? self::tlv('01', '12') : '')
             . self::tlv('26', $mai)
@@ -140,12 +142,12 @@ final class PixCopiaECola extends AbstractValidatableDocument
     }
 
     /**
-     * Generates a valid static BR Code for test data: a generated key of the given type
-     * (a random key by default), a fictitious payee, a random amount and a random txid.
+     * Gera um BR Code estático válido para dados de teste: uma chave gerada do tipo informado
+     * (chave aleatória por padrão), um recebedor fictício, um valor e um txid sorteados.
      *
-     * @param string $keyType One of 'cpf', 'cnpj', 'email', 'phone' or 'evp'.
+     * @param string $keyType Um de 'cpf', 'cnpj', 'email', 'phone' ou 'evp'.
      *
-     * @throws \InvalidArgumentException When $keyType is not one of the five key types.
+     * @throws \InvalidArgumentException Quando $keyType não é um dos cinco tipos de chave.
      */
     public static function generate(string $keyType = 'evp'): string
     {
@@ -158,7 +160,10 @@ final class PixCopiaECola extends AbstractValidatableDocument
         );
     }
 
-    /** The parsed fields of a valid code, or null. The allow and deny lists are not consulted. */
+    /**
+     * Os campos lidos de um código válido, ou null. As listas de permissão e de bloqueio não
+     * são consultadas.
+     */
     public function parse(): ?PixCopiaEColaInfo
     {
         if ($this->doValidate() !== null) {
@@ -176,7 +181,7 @@ final class PixCopiaECola extends AbstractValidatableDocument
             key: $key,
             keyType: $key === null ? null : Pix::validateValue($key)->meta?->keyType,
             url: $mai[25] ?? null,
-            infoAdicional: $mai[2] ?? null,
+            additionalInfo: $mai[2] ?? null,
             fss: $mai[3] ?? null,
             merchantCategoryCode: $root[52],
             transactionCurrency: $root[53],
@@ -196,9 +201,9 @@ final class PixCopiaECola extends AbstractValidatableDocument
     }
 
     /**
-     * The BR Code is text: the value is kept as typed, without the surrounding whitespace
-     * that trim() removes (space, tab, line feed, carriage return, NUL and vertical tab).
-     * The TypeScript side trims the same characters.
+     * O BR Code é texto: o valor fica como foi digitado, sem os espaços em branco das pontas
+     * que trim() remove (espaço, tabulação, quebra de linha, retorno de carro, NUL e tabulação
+     * vertical). O lado TypeScript remove os mesmos caracteres.
      */
     protected function sanitize(string $value): string
     {
@@ -214,8 +219,8 @@ final class PixCopiaECola extends AbstractValidatableDocument
         }
         ['root' => $root, 'mai' => $mai, 'additional' => $additional] = $parsed;
 
-        // The key (77), infoAdicional (72) and URL (77) limits of the manual need no check of
-        // their own: they are what the 99-character template leaves next to the 14-character GUI.
+        // Os limites da chave (77), do additionalInfo (72) e da URL (77) no manual dispensam uma
+        // verificação própria: são o que o template de 99 caracteres deixa ao lado do GUI de 14.
         if (
             self::badLength($root, self::ROOT_FIXED, self::ROOT_MAX)
             || self::badLength($mai, [3 => 8], [])
@@ -224,8 +229,9 @@ final class PixCopiaECola extends AbstractValidatableDocument
             return ReasonCode::WrongLength;
         }
 
-        // An absent URL reads as '' (a present one has at least 1 character), an absent fss
-        // as '' and an absent txid as '***' (no id), so that each check below reads one value.
+        // Uma URL ausente vale '' (uma presente tem ao menos 1 caractere), um fss ausente vale ''
+        // e um txid ausente vale '***' (sem identificador), para que cada verificação abaixo
+        // leia um só valor.
         $key = $mai[1] ?? null;
         $url = $mai[25] ?? '';
         $amount = $root[54] ?? null;
@@ -257,7 +263,7 @@ final class PixCopiaECola extends AbstractValidatableDocument
         return self::crc16(substr($value, 0, -4)) === strtoupper($root[63]) ? null : ReasonCode::BadCheckDigit;
     }
 
-    /** Whether the code is static or dynamic, and the type of its PIX key. */
+    /** Se o código é estático ou dinâmico, e o tipo da chave PIX dele. */
     protected function extractMeta(string $normalized): DocumentMeta
     {
         /** @var PixCopiaEColaInfo $info */
@@ -267,10 +273,9 @@ final class PixCopiaECola extends AbstractValidatableDocument
     }
 
     /**
-     * Splits the code into its objects and finds the PIX template. Null when the text is not
-     * UTF-8, does not split into objects, repeats a root object, does not start with 00 or end
-     * with 63, lacks a mandatory object, has a template that does not split, or has no PIX
-     * template.
+     * Divide o código em objetos e acha o template do PIX. Null quando o texto não é UTF-8,
+     * não se divide em objetos, repete um objeto raiz, não começa com 00 ou não termina com 63,
+     * falta um objeto obrigatório, tem um template que não se divide ou não tem template do PIX.
      *
      * @return array{root: array<int, string>, mai: array<int, string>, additional: array<int, string>}|null
      */
@@ -313,9 +318,10 @@ final class PixCopiaECola extends AbstractValidatableDocument
     }
 
     /**
-     * Splits $value into ID, length and value objects (EMV TLV): a two-digit ID, a two-digit
-     * length from 01 to 99 counted in characters, then the value. Null when it does not split
-     * or is not UTF-8. The IDs come back as integers (00 is 0), as PHP keys an array by them.
+     * Divide $value em objetos de ID, tamanho e valor (EMV TLV): um ID de dois dígitos, um
+     * tamanho de dois dígitos de 01 a 99 contado em caracteres, depois o valor. Null quando não
+     * se divide ou não é UTF-8. Os IDs voltam como inteiros (00 é 0), já que o PHP indexa o
+     * array por eles.
      *
      * @return list<array{0: int, 1: string}>|null
      */
@@ -329,7 +335,7 @@ final class PixCopiaECola extends AbstractValidatableDocument
         $i = 0;
         $count = count($chars);
         while ($i < $count) {
-            // At most 4 characters: the ID and the length, all digits.
+            // No máximo 4 caracteres: o ID e o tamanho, todos dígitos.
             $head = implode('', array_slice($chars, $i, 4));
             $length = (int) substr($head, 2);
             if (preg_match('/\d{4}/', $head) !== 1 || $length === 0 || $i + 4 + $length > $count) {
@@ -343,7 +349,7 @@ final class PixCopiaECola extends AbstractValidatableDocument
     }
 
     /**
-     * The objects keyed by ID (the last one wins when an ID repeats).
+     * Os objetos indexados por ID (o último vence quando um ID se repete).
      *
      * @param list<array{0: int, 1: string}> $objects
      * @return array<int, string>
@@ -359,7 +365,7 @@ final class PixCopiaECola extends AbstractValidatableDocument
     }
 
     /**
-     * True when an object present in $objects breaks its length in $fixed or $max.
+     * True quando um objeto presente em $objects desrespeita seu tamanho em $fixed ou $max.
      *
      * @param array<int, string> $objects
      * @param array<int, int> $fixed
@@ -378,7 +384,7 @@ final class PixCopiaECola extends AbstractValidatableDocument
     }
 
     /**
-     * The characters (Unicode code points) of $value; empty when it is not UTF-8.
+     * Os caracteres (code points Unicode) de $value; vazio quando não é UTF-8.
      *
      * @return list<string>
      */
@@ -389,7 +395,7 @@ final class PixCopiaECola extends AbstractValidatableDocument
         return $chars === false ? [] : $chars;
     }
 
-    /** One data object written as ID, two-digit length and value. */
+    /** Um objeto de dados escrito como ID, tamanho de dois dígitos e valor. */
     private static function tlv(string $id, string $value): string
     {
         $length = count(self::chars($value));
@@ -401,8 +407,8 @@ final class PixCopiaECola extends AbstractValidatableDocument
     }
 
     /**
-     * CRC16-CCITT-FALSE (polynomial 0x1021, initial value 0xFFFF) over the bytes of $text,
-     * as 4 upper-case hexadecimal digits.
+     * CRC16-CCITT-FALSE (polinômio 0x1021, valor inicial 0xFFFF) sobre os bytes de $text,
+     * como 4 dígitos hexadecimais maiúsculos.
      */
     private static function crc16(string $text): string
     {

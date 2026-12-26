@@ -1,0 +1,70 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { describe, it, expect } from 'vitest';
+import { documentMeta, type DocumentMeta } from '@capibr/core';
+import { format, strip, validate } from '../src/functions.js';
+
+interface SpecCase {
+    input: string;
+    valid: boolean;
+    reason?: string;
+    normalized?: string;
+    formatted?: string;
+    meta?: Partial<DocumentMeta> | null;
+}
+
+interface SpecFile {
+    document: string;
+    cases: SpecCase[];
+}
+
+/**
+ * Sobe a partir de `start` até o `spec/<file>` mais próximo. Um caminho relativo fixo quebra
+ * quando os testes rodam de uma cópia do pacote, como a sandbox do Stryker em `.stryker-tmp/`.
+ */
+function findSpec(start: string, file: string): string {
+    let dir = start;
+    for (;;) {
+        const candidate = join(dir, 'spec', file);
+        if (existsSync(candidate)) {
+            return candidate;
+        }
+        const parent = dirname(dir);
+        if (parent === dir) {
+            throw new Error(`spec/${file} not found above ${start}`);
+        }
+        dir = parent;
+    }
+}
+
+const here = dirname(fileURLToPath(import.meta.url));
+const spec = JSON.parse(readFileSync(findSpec(here, 'license-plate.json'), 'utf-8')) as SpecFile;
+
+describe('Parity: spec/license-plate.json, same answers in every language', () => {
+    it('is the plate spec', () => {
+        expect(spec.document).toBe('license-plate');
+        expect(spec.cases.length).toBeGreaterThan(0);
+    });
+
+    for (const [i, c] of spec.cases.entries()) {
+        it(`case ${i} ${c.valid ? 'accepts' : 'rejects'} ${JSON.stringify(c.input)}`, () => {
+            const result = validate(c.input);
+            expect(result.valid).toBe(c.valid);
+            expect(result.reason).toBe(c.reason ?? null);
+            if (c.normalized !== undefined) {
+                expect(result.normalized).toBe(c.normalized);
+                expect(strip(c.input)).toBe(c.normalized);
+            }
+            if (c.formatted !== undefined) {
+                expect(format(c.input)).toBe(c.formatted);
+            }
+            if (!c.valid) {
+                expect(result.meta).toBeNull();
+            } else if (c.meta !== undefined) {
+                // Um campo que o spec omite deve valer null.
+                expect(result.meta).toEqual(c.meta === null ? null : documentMeta(c.meta));
+            }
+        });
+    }
+});

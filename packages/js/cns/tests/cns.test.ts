@@ -7,8 +7,8 @@ afterEach(() => {
 });
 
 /**
- * Makes Math.random() draw `head`: its first digit from 7-9 (randomInt(7, 9)), then each
- * following digit from 0-9.
+ * Faz Math.random() sortear `head`: o primeiro dígito entre 7-9 (randomInt(7, 9)) e depois
+ * cada dígito seguinte entre 0-9.
  */
 function drawHead(head: string): ReturnType<typeof vi.spyOn> {
     const spy = vi.spyOn(Math, 'random');
@@ -96,8 +96,8 @@ describe(Cns.name, () => {
             );
         }
         expect(new Cns('100000000060019').validate().reason).toBe('bad_check_digit');
-        expect(new Cns('100000000000107').validate().reason).toBe('bad_check_digit'); // suffix 001 where 000 is due
-        expect(new Cns('100000000060008').validate().reason).toBe('bad_check_digit'); // suffix 000 where 001 is due
+        expect(new Cns('100000000000107').validate().reason).toBe('bad_check_digit'); // sufixo 001 onde cabe 000
+        expect(new Cns('100000000060008').validate().reason).toBe('bad_check_digit'); // sufixo 000 onde cabe 001
         expect(new Cns('100000000080001').validate().reason).toBe('bad_check_digit');
         expect(new Cns('200000000000004').validate().reason).toBe('bad_check_digit');
         expect(new Cns('700000000000004').validate().reason).toBe('bad_check_digit');
@@ -117,7 +117,7 @@ describe(Cns.name, () => {
                 type: 'definitive',
                 brand: null,
                 keyType: null,
-                isMatriz: null,
+                isHeadOffice: null,
                 isAlphanumeric: null,
                 pattern: null,
             },
@@ -193,7 +193,7 @@ describe(Cns.name, () => {
     });
 
     it('answers a 1 MB input in linear time, without backtracking', () => {
-        // Guards against a regular expression that backtracks: the run would take minutes.
+        // Protege contra uma expressão regular com retrocesso: a execução levaria minutos.
         const MB = 1024 * 1024;
         for (const value of ['1'.repeat(MB), 'a'.repeat(MB), '1 '.repeat(MB / 2)]) {
             const cns = new Cns(value).denyList(['0']).allowList(['1']);
@@ -246,7 +246,7 @@ describe('Cns.generate()', () => {
     });
 
     it('draws again when no single digit closes the sum', () => {
-        // 70000000000003 needs a last digit of 10, so a second head is drawn.
+        // 70000000000003 precisa de último dígito 10, então uma segunda cabeça é sorteada.
         const spy = drawHead('70000000000003');
         for (const r of [0.5 / 3, ...Array<number>(13).fill(0.05)]) {
             spy.mockReturnValueOnce(r);

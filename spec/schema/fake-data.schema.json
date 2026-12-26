@@ -1,0 +1,213 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://github.com/capibr/spec/schema/fake-data.schema.json",
+    "title": "Test cases for @capibr/fake-data and capibr/fake-data",
+    "description": "The tables both languages draw from, the first numbers of the seeded sequence, seeded calls of each generator with the exact output they must give in both languages, withSeed() sequences and rejected options.",
+    "type": "object",
+    "required": ["document", "description", "tables", "random", "cases", "sequences", "errors"],
+    "additionalProperties": false,
+    "$defs": {
+        "uf": { "type": "string", "pattern": "^[A-Z]{2}$" },
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "names": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "type": "string", "minLength": 1 }
+        },
+        "seed": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+        },
+        "options": {
+            "description": "Named options, the same names in both languages (TypeScript options object, PHP named arguments).",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "uf": { "type": "string" },
+                "sex": { "type": "string" },
+                "minAge": { "type": "integer" },
+                "maxAge": { "type": "integer" },
+                "pix": { "type": "string" },
+                "alphanumeric": { "type": "boolean" },
+                "oldPlate": { "type": "boolean" },
+                "brand": { "type": "string" },
+                "seed": { "type": "integer" },
+                "formatted": { "type": "boolean" },
+                "referenceDate": { "type": "string" }
+            }
+        },
+        "function": { "enum": ["person", "company", "vehicle", "paymentCard"] },
+        "call": {
+            "type": "object",
+            "required": ["function", "options"],
+            "additionalProperties": false,
+            "properties": {
+                "function": { "$ref": "#/$defs/function" },
+                "options": { "$ref": "#/$defs/options" }
+            }
+        },
+        "output": {
+            "description": "What the generator returns: the TypeScript object, the PHP value object's toArray().",
+            "type": "object"
+        }
+    },
+    "properties": {
+        "$schema": { "type": "string" },
+        "document": { "const": "fake-data" },
+        "description": { "type": "string", "minLength": 1 },
+        "tables": {
+            "type": "object",
+            "required": [
+                "ufs",
+                "firstNames",
+                "surnames",
+                "activities",
+                "companySuffixes",
+                "cepRanges",
+                "tituloUfCodes",
+                "emailDomains",
+                "fold"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "ufs": {
+                    "type": "array",
+                    "minItems": 27,
+                    "maxItems": 27,
+                    "uniqueItems": true,
+                    "items": { "$ref": "#/$defs/uf" }
+                },
+                "firstNames": {
+                    "type": "object",
+                    "required": ["F", "M"],
+                    "additionalProperties": false,
+                    "properties": {
+                        "F": { "$ref": "#/$defs/names" },
+                        "M": { "$ref": "#/$defs/names" }
+                    }
+                },
+                "surnames": { "$ref": "#/$defs/names" },
+                "activities": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "type": "object",
+                        "required": ["legal", "trade"],
+                        "additionalProperties": false,
+                        "properties": {
+                            "legal": { "type": "string", "minLength": 1 },
+                            "trade": { "type": "string", "minLength": 1 }
+                        }
+                    }
+                },
+                "companySuffixes": { "$ref": "#/$defs/names" },
+                "cepRanges": {
+                    "type": "object",
+                    "minProperties": 27,
+                    "maxProperties": 27,
+                    "propertyNames": { "$ref": "#/$defs/uf" },
+                    "additionalProperties": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                            "type": "array",
+                            "minItems": 2,
+                            "maxItems": 2,
+                            "items": { "type": "integer", "minimum": 1000, "maximum": 99999 }
+                        }
+                    }
+                },
+                "tituloUfCodes": {
+                    "type": "object",
+                    "minProperties": 27,
+                    "maxProperties": 27,
+                    "propertyNames": { "$ref": "#/$defs/uf" },
+                    "additionalProperties": {
+                        "type": "string",
+                        "pattern": "^(0[1-9]|1[0-9]|2[0-7])$"
+                    }
+                },
+                "emailDomains": { "$ref": "#/$defs/names" },
+                "fold": {
+                    "type": "object",
+                    "minProperties": 1,
+                    "additionalProperties": { "type": "string", "pattern": "^[a-z]$" }
+                }
+            }
+        },
+        "random": {
+            "type": "array",
+            "minItems": 1,
+            "description": "The first unsigned 32-bit numbers of the Mulberry32 sequence of each seed.",
+            "items": {
+                "type": "object",
+                "required": ["seed", "values"],
+                "additionalProperties": false,
+                "properties": {
+                    "seed": { "$ref": "#/$defs/seed" },
+                    "values": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": { "type": "integer", "minimum": 0, "maximum": 4294967295 }
+                    }
+                }
+            }
+        },
+        "cases": {
+            "type": "array",
+            "minItems": 30,
+            "description": "One seeded call each (options.seed is required) and its exact output.",
+            "items": {
+                "type": "object",
+                "required": ["function", "options", "output"],
+                "additionalProperties": false,
+                "properties": {
+                    "function": { "$ref": "#/$defs/function" },
+                    "options": {
+                        "allOf": [
+                            { "$ref": "#/$defs/options" },
+                            { "required": ["seed", "referenceDate"] }
+                        ]
+                    },
+                    "output": { "$ref": "#/$defs/output" }
+                }
+            }
+        },
+        "sequences": {
+            "type": "array",
+            "minItems": 1,
+            "description": "withSeed(seed, ...) running the calls in order; outputs are their results.",
+            "items": {
+                "type": "object",
+                "required": ["seed", "calls", "outputs"],
+                "additionalProperties": false,
+                "properties": {
+                    "seed": { "$ref": "#/$defs/seed" },
+                    "calls": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": { "$ref": "#/$defs/call" }
+                    },
+                    "outputs": { "type": "array", "items": { "$ref": "#/$defs/output" } }
+                }
+            }
+        },
+        "errors": {
+            "type": "array",
+            "minItems": 1,
+            "description": "Options a generator rejects: unknown_uf (ValidationException) or invalid_argument (RangeError in TypeScript, InvalidArgumentException in PHP).",
+            "items": {
+                "type": "object",
+                "required": ["function", "options", "error"],
+                "additionalProperties": false,
+                "properties": {
+                    "function": { "$ref": "#/$defs/function" },
+                    "options": { "$ref": "#/$defs/options" },
+                    "error": { "enum": ["unknown_uf", "invalid_argument"] }
+                }
+            }
+        }
+    }
+}

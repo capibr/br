@@ -6,11 +6,11 @@ import {
     parse,
     strip,
     toBarcode,
-    toLinhaDigitavel,
+    toDigitableLine,
     validate,
 } from '../src/functions.js';
 
-/** Santander's worked example (Cash Management, Código de Barras, Cobrança, v36). */
+/** O exemplo resolvido do Santander (Cash Management, Código de Barras, Cobrança, v36). */
 const SANTANDER = '033990282.7 0335666124.3 5780020101.4 8 20460000027371';
 const SANTANDER_LINE = '03399028270335666124357800201014820460000027371';
 const SANTANDER_BARCODE = '03398204600000273719028203356661245780020101';
@@ -29,10 +29,10 @@ describe('functional helpers', () => {
             normalized: SANTANDER_LINE,
             meta: {
                 uf: null,
-                type: 'bancario',
+                type: 'bank',
                 brand: null,
                 keyType: null,
-                isMatriz: null,
+                isHeadOffice: null,
                 isAlphanumeric: null,
                 pattern: null,
             },
@@ -52,24 +52,24 @@ describe('functional helpers', () => {
         expect(strip(SANTANDER)).toBe(SANTANDER_LINE);
     });
 
-    it('parse(), toBarcode() and toLinhaDigitavel()', () => {
+    it('parse(), toBarcode() and toDigitableLine()', () => {
         expect(parse(SANTANDER)?.amountInCents).toBe(27371);
         expect(parse('123')).toBeNull();
         expect(toBarcode(SANTANDER)).toBe(SANTANDER_BARCODE);
-        expect(toLinhaDigitavel(SANTANDER_BARCODE)).toBe(SANTANDER_LINE);
+        expect(toDigitableLine(SANTANDER_BARCODE)).toBe(SANTANDER_LINE);
         expect(toBarcode('123')).toBeNull();
-        expect(toLinhaDigitavel('123')).toBeNull();
+        expect(toDigitableLine('123')).toBeNull();
     });
 
     it('generate()', () => {
         expect(generate()).toMatch(/^\d{47}$/);
-        expect(generate('bancario')).toMatch(/^\d{47}$/);
-        expect(generate('arrecadacao')).toMatch(/^8\d{47}$/);
-        expect(generate('bancario', true)).toMatch(
+        expect(generate('bank')).toMatch(/^\d{47}$/);
+        expect(generate('collection')).toMatch(/^8\d{47}$/);
+        expect(generate('bank', true)).toMatch(
             /^\d{5}\.\d{5} \d{5}\.\d{6} \d{5}\.\d{6} \d \d{14}$/,
         );
-        expect(generate('arrecadacao', true)).toMatch(/^(\d{11}-\d ){3}\d{11}-\d$/);
-        expect(generate('arrecadacao', false)).toMatch(/^\d{48}$/);
-        expect(isValid(generate('arrecadacao', true))).toBe(true);
+        expect(generate('collection', true)).toMatch(/^(\d{11}-\d ){3}\d{11}-\d$/);
+        expect(generate('collection', false)).toMatch(/^\d{48}$/);
+        expect(isValid(generate('collection', true))).toBe(true);
     });
 });

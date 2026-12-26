@@ -1,0 +1,85 @@
+"""Validação, formatação e geração de telefones brasileiros, pelas regras da Anatel.
+
+A versão Python de ``@capibr/phone`` (TypeScript) e ``capibr/phone`` (PHP).
+"""
+
+from capibr.core import (
+    DocumentMeta,
+    ReasonCode,
+    ValidationError,
+    ValidationException,
+    ValidationResult,
+)
+from capibr.phone._phone import (
+    Phone,
+    PhoneInfo,
+    PhoneType,
+    ShortCodeType,
+)
+
+
+def is_valid(value: str) -> bool:
+    """Verdadeiro quando ``value`` é um telefone brasileiro válido, com máscara ou sem."""
+    return Phone(value).is_valid()
+
+
+def validate(value: str) -> ValidationResult:
+    """Valida ``value`` e devolve o resultado detalhado (valid, reason, normalized, meta)."""
+    return Phone(value).validate()
+
+
+def info(value: str) -> PhoneInfo | None:
+    """Tipo, DDD e estado de um número válido, ou None quando ele não é válido."""
+    return Phone(value).info()
+
+
+def format(value: str) -> str:  # noqa: A001 (o nome usado em toda linguagem da Capibr)
+    """Forma nacional: ``(11) 2345-6789``, ``(11) 98765-4321``, ``0800 123 4567``.
+
+    Sem validar: um valor que não cabe em nenhuma máscara volta sem máscara.
+    """
+    return Phone(value).format()
+
+
+def format_e164(value: str) -> str:
+    """Forma E.164 (``+5511987654321``) para números com DDD; os outros voltam sem máscara."""
+    return Phone(value).format_e164()
+
+
+def strip(value: str) -> str:
+    """Forma nacional sem separadores.
+
+    Descarta espaços em branco, pontos, hífens, parênteses, o código do país e o prefixo
+    nacional (com ou sem código de seleção de prestadora).
+    """
+    return Phone(value).strip()
+
+
+def generate(
+    phone_type: PhoneType = "mobile",
+    ddd: str | int | None = None,
+    *,
+    formatted: bool = False,
+) -> str:
+    """Gera um número válido de ``phone_type``, com ``ddd`` quando o tipo tem DDD."""
+    return Phone.generate(phone_type, ddd, formatted=formatted)
+
+
+__all__ = [
+    "DocumentMeta",
+    "Phone",
+    "PhoneInfo",
+    "PhoneType",
+    "ReasonCode",
+    "ShortCodeType",
+    "ValidationError",
+    "ValidationException",
+    "ValidationResult",
+    "format",
+    "format_e164",
+    "generate",
+    "info",
+    "is_valid",
+    "strip",
+    "validate",
+]

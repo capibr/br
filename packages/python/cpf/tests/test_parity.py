@@ -1,4 +1,4 @@
-"""Parity: spec/cpf.json, read by every language. Add or change cases only in that JSON."""
+"""Paridade: spec/cpf.json, lido por toda linguagem. Casos novos ou mudados só nesse JSON."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from capibr import cpf
 
 
 def find_spec(start: Path, file: str) -> Path:
-    """Walks up from ``start`` to the nearest ``spec/<file>`` (works from ``mutants/`` too)."""
+    """Sobe a partir de ``start`` até o ``spec/<file>`` mais próximo (funciona em ``mutants/``)."""
     for directory in (start, *start.parents):
         candidate = directory / "spec" / file
         if candidate.is_file():
@@ -25,7 +25,7 @@ SPEC: dict[str, Any] = json.loads(
 )
 CASES: list[dict[str, Any]] = SPEC["cases"]
 NULL_META = dict.fromkeys(
-    ("uf", "type", "brand", "keyType", "isMatriz", "isAlphanumeric", "pattern")
+    ("uf", "type", "brand", "keyType", "isHeadOffice", "isAlphanumeric", "pattern")
 )
 
 
@@ -53,6 +53,6 @@ def test_case(case: dict[str, Any]) -> None:
     if not case["valid"]:
         assert result.meta is None
     elif "meta" in case:
-        # A field the spec leaves out is expected to be None.
+        # Um campo que o spec omite deve ser None.
         expected = None if case["meta"] is None else {**NULL_META, **case["meta"]}
         assert (None if result.meta is None else result.meta.to_dict()) == expected

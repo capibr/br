@@ -1,4 +1,4 @@
-"""The CNPJ validator, numeric and alphanumeric."""
+"""O validador de CNPJ, numérico e alfanumérico."""
 
 from __future__ import annotations
 
@@ -14,27 +14,28 @@ from capibr.core import (
 )
 
 ALPHABET = string.digits + string.ascii_uppercase
-"""Characters of the alphanumeric CNPJ body, in the order the generator draws them."""
+"""Caracteres da base do CNPJ alfanumérico, na ordem em que o gerador os sorteia."""
 
 
 class Cnpj(AbstractValidatableDocument):
-    """Validates Brazilian CNPJ (Cadastro Nacional da Pessoa Jurídica) numbers.
+    """Valida números de CNPJ (Cadastro Nacional da Pessoa Jurídica).
 
-    Accepts the numeric CNPJ and the alphanumeric CNPJ that Receita Federal issues
-    from July 2026: the first 12 positions may be digits or letters A-Z, the last two
-    (the check digits) are always digits. Both use the same Mod-11 algorithm, with
-    each character valued at its ASCII code minus 48 ('0'-'9' are 0-9, 'A'-'Z' are
-    17-42). Use it as an object (``Cnpj(value).validate()``, with allow and deny
-    lists) or through the module functions, which mirror the TypeScript helpers.
+    Aceita o CNPJ numérico e o alfanumérico que a Receita Federal emite a partir de
+    julho de 2026: as 12 primeiras posições podem ser dígitos ou letras A-Z e as duas
+    últimas (os dígitos verificadores) são sempre dígitos. Os dois usam o mesmo
+    módulo 11, com cada caractere valendo o seu código ASCII menos 48 ('0'-'9' valem
+    0-9, 'A'-'Z' valem 17-42). Use como objeto (``Cnpj(value).validate()``, com listas
+    de permissão e de bloqueio) ou pelas funções do módulo, que espelham as do
+    TypeScript.
     """
 
     @staticmethod
     def generate(*, formatted: bool = False, alphanumeric: bool = False) -> str:
-        """Generates a valid CNPJ.
+        """Gera um CNPJ válido.
 
-        ``formatted`` returns the masked form (00.000.000/0000-00). ``alphanumeric``
-        draws the first 12 positions from 0-9 and A-Z, with at least one letter;
-        otherwise they are digits only (never one digit repeated twelve times).
+        ``formatted`` devolve com máscara (00.000.000/0000-00). ``alphanumeric`` sorteia
+        as 12 primeiras posições entre 0-9 e A-Z, com pelo menos uma letra; sem ele, são
+        só dígitos (nunca um mesmo dígito repetido doze vezes).
         """
         base = _random_base(alphanumeric=alphanumeric)
         while not re.search("[A-Z]", base) if alphanumeric else _is_repeated(base):
@@ -49,12 +50,12 @@ class Cnpj(AbstractValidatableDocument):
         return "cnpj"
 
     def _sanitize(self, value: str) -> str:
-        """Removes the separators and uppercases ASCII letters.
+        """Remove os separadores e passa as letras ASCII para maiúsculas.
 
-        CNPJ keeps letters, so it cannot strip to digits only: removes ASCII
-        whitespace, '.', '/' and '-' and uppercases a-z (``str.upper()`` would also
-        change letters such as 'é' and 'ß', which TypeScript and PHP keep). Any other
-        character is kept so that validation reports it as ``invalid_format``.
+        O CNPJ mantém letras, então não basta ficar só com os dígitos: remove espaço em
+        branco ASCII, '.', '/' e '-' e passa a-z para maiúsculas (``str.upper()`` também
+        mudaria letras como 'é' e 'ß', que o TypeScript e o PHP mantêm). Qualquer outro
+        caractere fica, para que a validação o aponte como ``invalid_format``.
         """
         stripped = re.sub(r"[\t\n\v\f\r ./-]", "", value)
         return stripped.translate(str.maketrans(string.ascii_lowercase, string.ascii_uppercase))
@@ -62,17 +63,17 @@ class Cnpj(AbstractValidatableDocument):
     def _do_validate(self) -> ReasonCode | None:
         value = self._sanitize(self._raw)
 
-        # A CNPJ has exactly 14 characters, counted in UTF-8 bytes as PHP's strlen() and
-        # the TypeScript TextEncoder do (a lone surrogate counts 3, as TextEncoder's U+FFFD).
+        # O CNPJ tem 14 caracteres, contados em bytes UTF-8 como fazem o strlen() do PHP e
+        # o TextEncoder do TypeScript (um surrogate solto conta 3, como o U+FFFD dele).
         if len(value.encode("utf-8", "surrogatepass")) != 14:
             return ReasonCode.WRONG_LENGTH
 
-        # The first 12 positions are [0-9A-Z]; the check digits (13 and 14) are digits.
+        # As 12 primeiras posições são [0-9A-Z]; os DVs (13 e 14) são dígitos.
         if not re.fullmatch("[0-9A-Z]{12}[0-9]{2}", value):
             return ReasonCode.INVALID_FORMAT
 
-        # Receita Federal reserves the 14-same-digit sequences (00.000.000/0000-00 and so
-        # on). The check digits are digits, so only an all-digit value can repeat one.
+        # A Receita Federal reserva as sequências de 14 dígitos iguais (00.000.000/0000-00
+        # etc.). Os DVs são dígitos, então só um valor todo numérico repete um caractere.
         if _is_repeated(value):
             return ReasonCode.KNOWN_INVALID
 
@@ -82,14 +83,14 @@ class Cnpj(AbstractValidatableDocument):
         return None if value[12:] == f"{dv1}{dv2}" else ReasonCode.BAD_CHECK_DIGIT
 
     def _extract_meta(self, normalized: str) -> DocumentMeta:
-        """Headquarters (order number 0001 in positions 9 to 12) and the alphanumeric flag."""
+        """Matriz (número de ordem 0001 nas posições 9 a 12) e se o CNPJ é alfanumérico."""
         return DocumentMeta(
-            is_matriz=normalized[8:12] == "0001",
+            is_head_office=normalized[8:12] == "0001",
             is_alphanumeric=re.search("[A-Z]", normalized) is not None,
         )
 
     def _mask(self, stripped: str) -> str:
-        """Canonical mask XX.XXX.XXX/XXXX-00, with letters allowed in the first 12 positions."""
+        """Máscara canônica XX.XXX.XXX/XXXX-00, com letras permitidas nas 12 primeiras posições."""
         match = re.fullmatch(
             "([0-9A-Z]{2})([0-9A-Z]{3})([0-9A-Z]{3})([0-9A-Z]{4})([0-9]{2})", stripped
         )
@@ -97,18 +98,18 @@ class Cnpj(AbstractValidatableDocument):
 
 
 def _random_base(*, alphanumeric: bool) -> str:
-    """Twelve digits, or twelve characters drawn from 0-9 and A-Z."""
+    """Doze dígitos, ou doze caracteres sorteados entre 0-9 e A-Z."""
     if not alphanumeric:
         return random_digits(12)
     return "".join(ALPHABET[random_int(0, len(ALPHABET) - 1)] for _ in range(12))
 
 
 def _check_digit(chars: str) -> int:
-    """Mod-11 check digit over ``chars``.
+    """DV do módulo 11 sobre ``chars``.
 
-    Weights run 2, 3, ..., 9 from the rightmost character and start again at 2 (for
-    DV1 over 12 characters: 5 4 3 2 9 8 7 6 5 4 3 2). A remainder below 2 gives 0,
-    otherwise 11 - remainder.
+    Os pesos vão de 2 a 9 a partir do caractere mais à direita e recomeçam em 2 (no
+    DV1, sobre 12 caracteres: 5 4 3 2 9 8 7 6 5 4 3 2). Resto menor que 2 dá 0; senão,
+    11 - resto.
     """
     total = sum((ord(c) - 48) * (2 + i % 8) for i, c in enumerate(reversed(chars)))
     rest = total % 11
@@ -116,5 +117,5 @@ def _check_digit(chars: str) -> int:
 
 
 def _is_repeated(value: str) -> bool:
-    """True when every character of ``value`` is the same (000..., 111..., and so on)."""
+    """Verdadeiro quando todos os caracteres de ``value`` são iguais (000..., 111... etc.)."""
     return len(set(value)) == 1

@@ -1,0 +1,76 @@
+{
+    "name": "@capibr/banks",
+    "version": "0.1.0",
+    "description": "Bancos e instituições participantes do STR, pela lista do Banco Central: busca pelo código de três dígitos (COMPE) e pelo ISPB.",
+    "license": "MIT",
+    "author": {
+        "name": "Felipe Sauer",
+        "url": "https://github.com/felipesauer"
+    },
+    "homepage": "https://capibr.github.io/bibliotecas/banks",
+    "bugs": {
+        "url": "https://github.com/capibr/br/issues"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/capibr/br.git",
+        "directory": "packages/js/banks"
+    },
+    "funding": {
+        "type": "github",
+        "url": "https://github.com/sponsors/felipesauer"
+    },
+    "type": "module",
+    "sideEffects": false,
+    "files": [
+        "dist"
+    ],
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
+        },
+        "./package.json": "./package.json"
+    },
+    "keywords": [
+        "capibr",
+        "banks",
+        "bancos",
+        "banco",
+        "bank",
+        "ispb",
+        "compe",
+        "código do banco",
+        "bank code",
+        "str",
+        "banco central",
+        "bcb",
+        "brasil",
+        "brazil",
+        "typescript"
+    ],
+    "scripts": {
+        "build": "tsc",
+        "test": "vitest run",
+        "test:coverage": "vitest run --coverage",
+        "test:parity": "vitest run tests/parity.test.ts",
+        "test:mutation": "stryker run",
+        "typecheck": "tsc --noEmit",
+        "lint": "eslint src/ tests/"
+    },
+    "engines": {
+        "node": ">=22"
+    },
+    "publishConfig": {
+        "access": "public"
+    },
+    "devDependencies": {
+        "@stryker-mutator/core": "^10.1.1",
+        "@stryker-mutator/vitest-runner": "^10.1.1",
+        "@vitest/coverage-v8": "^4.1.12",
+        "typescript": "^7.0.2",
+        "vitest": "^4.1.12"
+    }
+}

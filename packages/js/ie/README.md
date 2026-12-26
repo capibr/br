@@ -1,13 +1,34 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/ie"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# @capibr/ie
+<h1 align="center">@capibr/ie</h1>
 
-Validação e geração de Inscrição Estadual (IE) dos 27 estados para TypeScript e JavaScript.
-Funciona offline: cada estado tem a sua regra (quantidade de dígitos, dígitos iniciais fixos e
-cálculo dos dígitos verificadores), escolhida pela UF que você informa. A mesma API existe em
-PHP, no pacote [`capibr/ie`](https://github.com/capibr/br/tree/main/packages/php/ie).
+<p align="center">
+  <strong>Validação e geração de Inscrição Estadual dos 27 estados para TypeScript e JavaScript.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em PHP, Python e Java.
+</p>
 
-**Documentação completa: [capibr.github.io/bibliotecas/ie](https://capibr.github.io/bibliotecas/ie)**
+<p align="center">
+  <a href="https://www.npmjs.com/package/@capibr/ie"><img src="https://img.shields.io/npm/v/@capibr/ie?style=flat-square&color=1F9D55&label=npm" alt="Versão no npm"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://nodejs.org"><img src="https://img.shields.io/node/v/@capibr/ie?style=flat-square&color=15402A" alt="Node.js"></a>
+  <a href="https://github.com/capibr/br/blob/main/packages/js/ie/LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/ie"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#validador-de-ie">Testar no navegador</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/php/ie">PHP</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/python/ie">Python</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/java/ie">Java</a>
+</p>
+
+<br>
+
+Cada estado tem a sua regra (quantidade de dígitos, dígitos iniciais fixos e cálculo dos dígitos
+verificadores), escolhida pela UF que você informa.
 
 ## Instalação
 
@@ -16,7 +37,8 @@ npm install @capibr/ie
 ```
 
 Node.js 22 ou mais recente. Pacote ESM com tipos incluídos; em CommonJS, `require('@capibr/ie')`
-funciona a partir do Node.js 22.12. Sem dependências além de [`@capibr/core`](../core).
+funciona a partir do Node.js 22.12. Sem dependências além de
+[`@capibr/core`](https://github.com/capibr/br/tree/main/packages/js/core).
 
 ## Uso
 
@@ -37,9 +59,15 @@ validate('343.173.196.451', 'SP');
 validate('343.173.196.450', 'SP').meta?.uf; // 'SP'
 ```
 
-O estado pode vir como sigla em qualquer caixa e com espaços (`'SP'`, `'sp'`, `' Sp '`), como o
+O estado pode vir como sigla (`'SP'`, `'sp'`, `' Sp '`, pela regra de UF abaixo), como o
 código do IBGE em número ou em texto (`35`, `'35'`, `'035'`) ou como `StateEnum.SP`. Qualquer
 outra coisa lança `InvalidStateRuleException`, com o motivo `unknown_uf`.
+
+A UF segue a regra de todos os pacotes Capibr (`normalizeUf()` do `@capibr/core`): das pontas saem
+só espaço, tabulação, quebra de linha, retorno de carro, NUL e tabulação vertical (o que o `trim()`
+do PHP tira), só as letras ASCII mudam de caixa e o resultado precisa ser uma das 27 UFs. Assim
+`' sp '` vale `'SP'`, mas `'S P'`, uma sigla com espaço sem quebra (U+00A0) e `'ＳＰ'` (letras de
+largura total) não valem.
 
 Com a classe você tem listas de permissão e de bloqueio e a versão que lança exceção:
 
@@ -81,7 +109,9 @@ traz `meta`.
 | `StateEnum`                 | objeto             | As 27 UFs com o código do IBGE (`StateEnum.SP === 35`)                                 |
 | `InvalidStateRuleException` | classe             | Lançada pelo construtor e por `generate()` quando o estado não é uma UF (`unknown_uf`) |
 
-Motivos de rejeição, na ordem em que são verificados (as listas vêm antes do cálculo):
+### Motivos de rejeição
+
+Na ordem em que são verificados (as listas vêm antes do cálculo):
 
 | `reason`          | Quando                                                                                     |
 | ----------------- | ------------------------------------------------------------------------------------------ |
@@ -132,4 +162,5 @@ fonte criptográfica) e podem coincidir com a inscrição de uma empresa real.
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/js/ie/LICENSE) · Parte da
+[Capibr](https://github.com/capibr), ferramentas abertas para o que só existe no Brasil.

@@ -65,7 +65,7 @@
                             "keyType": {
                                 "type": ["string", "null"]
                             },
-                            "isMatriz": {
+                            "isHeadOffice": {
                                 "type": ["boolean", "null"]
                             },
                             "isAlphanumeric": {

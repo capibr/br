@@ -1,0 +1,67 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://github.com/capibr/spec/schema/phone.schema.json",
+    "title": "Test cases for the phone package",
+    "type": "object",
+    "required": ["document", "description", "cases"],
+    "additionalProperties": false,
+    "properties": {
+        "$schema": { "type": "string" },
+        "document": { "const": "phone" },
+        "description": { "type": "string", "minLength": 1 },
+        "cases": {
+            "type": "array",
+            "minItems": 30,
+            "items": {
+                "type": "object",
+                "required": ["input", "valid", "normalized", "formatted", "e164"],
+                "additionalProperties": false,
+                "properties": {
+                    "input": { "type": "string" },
+                    "valid": { "type": "boolean" },
+                    "reason": {
+                        "enum": ["invalid_format", "wrong_length", "unknown_uf", "denied"]
+                    },
+                    "normalized": {
+                        "type": "string",
+                        "description": "What validate() returns as normalized and strip() returns."
+                    },
+                    "formatted": {
+                        "type": "string",
+                        "description": "What format() returns: the national form, or the normalized value when no mask fits."
+                    },
+                    "e164": {
+                        "type": "string",
+                        "description": "What formatE164() returns: +55 and the number when it has an area code, otherwise the normalized value."
+                    },
+                    "info": {
+                        "type": "object",
+                        "description": "What info() returns for a valid case. validate().meta carries the same type and uf, with every other field null.",
+                        "required": ["type", "ddd", "uf"],
+                        "additionalProperties": false,
+                        "properties": {
+                            "type": {
+                                "enum": [
+                                    "landline",
+                                    "mobile",
+                                    "satellite",
+                                    "shared_cost",
+                                    "donation",
+                                    "toll_free",
+                                    "premium_rate",
+                                    "emergency",
+                                    "public_utility"
+                                ]
+                            },
+                            "ddd": { "type": ["string", "null"] },
+                            "uf": { "type": ["string", "null"] }
+                        }
+                    }
+                },
+                "if": { "properties": { "valid": { "const": true } } },
+                "then": { "required": ["info"], "not": { "required": ["reason"] } },
+                "else": { "required": ["reason"], "not": { "required": ["info"] } }
+            }
+        }
+    }
+}

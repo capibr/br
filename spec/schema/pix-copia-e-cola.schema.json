@@ -65,7 +65,7 @@
                             "keyType": {
                                 "type": ["string", "null"]
                             },
-                            "isMatriz": {
+                            "isHeadOffice": {
                                 "type": ["boolean", "null"]
                             },
                             "isAlphanumeric": {
@@ -90,7 +90,7 @@
                                     "key",
                                     "keyType",
                                     "url",
-                                    "infoAdicional",
+                                    "additionalInfo",
                                     "fss",
                                     "merchantCategoryCode",
                                     "transactionCurrency",
@@ -119,7 +119,7 @@
                                     "url": {
                                         "type": ["string", "null"]
                                     },
-                                    "infoAdicional": {
+                                    "additionalInfo": {
                                         "type": ["string", "null"]
                                     },
                                     "fss": {
@@ -210,7 +210,7 @@
                             "txid": {
                                 "type": "string"
                             },
-                            "infoAdicional": {
+                            "additionalInfo": {
                                 "type": "string"
                             },
                             "postalCode": {

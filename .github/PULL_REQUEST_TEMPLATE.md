@@ -9,7 +9,10 @@
 ## Checklist
 
 - [ ] O título segue Conventional Commits com escopo (`feat(cpf): ...`, `fix(core): ...`)
-- [ ] A mudança está nas duas linguagens (TypeScript e PHP), com os casos em `spec/`
+- [ ] A mudança está em todas as linguagens do pacote (TypeScript, PHP, Python e Java, quando o
+      pacote existe nelas), com os casos em `spec/`
+- [ ] O código está em inglês (nomes, arquivos, testes e commits) e os comentários do código em
+      português (veja a regra 7 do CONTRIBUTING)
 - [ ] Os gates dos pacotes tocados passam (veja "Antes de abrir o pull request" no CONTRIBUTING)
 - [ ] READMEs atualizados, se a API ou o comportamento mudou
 

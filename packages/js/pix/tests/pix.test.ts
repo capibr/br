@@ -8,7 +8,7 @@ afterEach(() => {
     vi.restoreAllMocks();
 });
 
-/** Makes Math.random() return, in order, the values that draw `indexes` from `size` options. */
+/** Faz Math.random() devolver, em ordem, os valores que sorteiam `indexes` entre `size` opções. */
 function draw(size: number, indexes: number[]): ReturnType<typeof vi.spyOn> {
     const spy = vi.spyOn(Math, 'random');
     for (const i of indexes) {
@@ -49,7 +49,7 @@ describe(Pix.name, () => {
                 type: null,
                 brand: null,
                 keyType: 'email',
-                isMatriz: null,
+                isHeadOffice: null,
                 isAlphanumeric: null,
                 pattern: null,
             },
@@ -160,7 +160,7 @@ describe(Pix.name, () => {
     });
 
     it('counts the e-mail length in UTF-8 bytes, as PHP does', () => {
-        // 'é' is one UTF-16 unit but two UTF-8 bytes.
+        // 'é' é uma unidade UTF-16, mas dois bytes UTF-8.
         expect(new Pix('é' + 'a'.repeat(69) + '@x.com').isValid()).toBe(true); // 77 bytes
         expect(new Pix('éé' + 'a'.repeat(68) + '@x.com').validate().reason).toBe('invalid_format'); // 78 bytes
     });
@@ -199,11 +199,11 @@ describe(Pix.name, () => {
     });
 
     it('accepts E.164 from 3 to 15 digits (phone key)', () => {
-        expect(new Pix('+551').validate().meta?.keyType).toBe('phone'); // 3 digits
-        expect(new Pix('+' + '1'.repeat(15)).validate().meta?.keyType).toBe('phone'); // 15 digits
+        expect(new Pix('+551').validate().meta?.keyType).toBe('phone'); // 3 dígitos
+        expect(new Pix('+' + '1'.repeat(15)).validate().meta?.keyType).toBe('phone'); // 15 dígitos
         expect(new Pix('+5511987654321').validate().meta?.keyType).toBe('phone');
         expect(new Pix('+12025550123').validate().meta?.keyType).toBe('phone');
-        expect(new Pix('+90').validate().reason).toBe('invalid_format'); // 2 digits
+        expect(new Pix('+90').validate().reason).toBe('invalid_format'); // 2 dígitos
         expect(new Pix('+' + '1'.repeat(16)).validate().reason).toBe('invalid_format'); // 16
     });
 
@@ -259,7 +259,7 @@ describe(Pix.name, () => {
     });
 
     it('answers a 1 MB input in linear time, without backtracking', () => {
-        // Guards against a regular expression that backtracks: the run would take minutes.
+        // Protege contra uma expressão regular com retrocesso: a execução levaria minutos.
         const MB = 1024 * 1024;
         for (const value of [
             '1'.repeat(MB),
@@ -331,9 +331,9 @@ describe('Pix.generate()', () => {
     });
 
     it('builds the random key from hexadecimal digits, version 4 and a variant', () => {
-        // The variant first, then 30 hexadecimal digits (8 + 4 + 3 + 3 + 12).
+        // Primeiro a variante, depois 30 dígitos hexadecimais (8 + 4 + 3 + 3 + 12).
         const spy = vi.spyOn(Math, 'random');
-        spy.mockReturnValueOnce(0.5 / 4); // variant '8'
+        spy.mockReturnValueOnce(0.5 / 4); // variante '8'
         for (let i = 0; i < 30; i++) {
             spy.mockReturnValueOnce(((i % 16) + 0.5) / 16);
         }

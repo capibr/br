@@ -1,0 +1,68 @@
+name: Documento novo ou mudança de regra
+description: Pedir um documento brasileiro que ainda não existe, ou avisar que uma regra oficial mudou
+labels: [documento]
+body:
+    - type: markdown
+      attributes:
+          value: |
+              Cada documento vira um pacote em todas as linguagens (TypeScript, PHP, Python e
+              Java), com os mesmos casos de teste em `spec/`. Uma fonte oficial (Receita Federal,
+              Senatran, Banco Central, portal do órgão emissor) faz o pedido andar muito mais
+              rápido.
+
+    - type: dropdown
+      id: kind
+      attributes:
+          label: O que é
+          options:
+              - Documento novo
+              - Mudança de regra em um documento que já existe
+      validations:
+          required: true
+
+    - type: input
+      id: document
+      attributes:
+          label: Documento
+          placeholder: CNPJ alfanumérico, CNH, PIS, título de eleitor...
+      validations:
+          required: true
+
+    - type: textarea
+      id: rule
+      attributes:
+          label: Regra de validação
+          description: Formato, tamanho, cálculo dos dígitos verificadores e o que torna um número inválido.
+      validations:
+          required: true
+
+    - type: input
+      id: source
+      attributes:
+          label: Fonte oficial
+          description: Link para a norma, nota técnica ou página do órgão que define a regra.
+      validations:
+          required: true
+
+    - type: textarea
+      id: examples
+      attributes:
+          label: Exemplos
+          description: |
+              Números válidos e inválidos para virar casos em `spec/`, cada um com o motivo
+              esperado (`wrong_length`, `bad_check_digit`...). Use números fictícios ou de
+              exemplo publicados pelo órgão, nunca o documento de uma pessoa real.
+
+    - type: input
+      id: effective-date
+      attributes:
+          label: Desde quando vale
+          description: Para mudança de regra, a data em que a regra nova entra em vigor.
+          placeholder: julho de 2026
+
+    - type: checkboxes
+      id: contribute
+      attributes:
+          label: Contribuição
+          options:
+              - label: Posso abrir o pull request com o pacote ou a correção

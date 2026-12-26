@@ -1,0 +1,113 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "capibr-number-to-words"
+version = "0.1.0"
+description = "Números, valores em reais e ordinais por extenso em português do Brasil."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Felipe Sauer" }]
+requires-python = ">=3.10"
+dependencies = []
+keywords = [
+    "capibr",
+    "extenso",
+    "por extenso",
+    "número por extenso",
+    "valor por extenso",
+    "reais",
+    "numbers to words",
+    "number to words",
+    "spell out",
+    "ordinais",
+    "ordinal",
+    "cardinais",
+    "brasil",
+    "brazil",
+    "python",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Natural Language :: Portuguese (Brazilian)",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://capibr.github.io/bibliotecas/number-to-words"
+Source = "https://github.com/capibr/br/tree/main/packages/python/number-to-words"
+Issues = "https://github.com/capibr/br/issues"
+Funding = "https://github.com/sponsors/felipesauer"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-cov>=6.0",
+    "mypy>=1.15",
+    "ruff>=0.11",
+    "mutmut>=3.3",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/capibr"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/capibr", "README.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--import-mode=importlib", "--strict-markers", "-p", "no:cacheprovider"]
+filterwarnings = ["error"]
+
+[tool.coverage.run]
+branch = true
+source = ["capibr.number_to_words"]
+
+[tool.coverage.report]
+fail_under = 100
+show_missing = true
+skip_covered = true
+exclude_also = ["^\\s*\\.\\.\\.$"]
+
+[tool.mypy]
+strict = true
+python_version = "3.10"
+mypy_path = "src"
+explicit_package_bases = true
+warn_unreachable = true
+files = ["src", "tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+# O Markdown fica com o Prettier, como no resto do repositório.
+extend-exclude = ["*.md"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "N", "UP", "A", "B", "C4", "SIM", "PT", "PL", "RUF", "D"]
+ignore = ["D203", "D213", "D401", "PLR2004"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["capibr"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D", "PLR0913"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.mutmut]
+source_paths = ["src/"]
+pytest_add_cli_args_test_selection = ["tests/"]

@@ -36,7 +36,7 @@ def test_accepts_digits_and_letters_in_every_body_position() -> None:
 def test_rejects_bad_check_digits() -> None:
     for value in ("46.543.423/0001-22", "09387424300012", "A0000000000033"):
         assert reason(value) is ReasonCode.BAD_CHECK_DIGIT
-    # Right DV1 with a wrong DV2, and the other way round.
+    # DV1 certo com DV2 errado, e o contrário.
     for value in ("84773274000102", "84773274000113", "84773274000111"):
         assert reason(value) is ReasonCode.BAD_CHECK_DIGIT
 
@@ -87,38 +87,38 @@ def test_uppercases_ascii_letters_only() -> None:
     assert Cnpj("ab.cde.fgh/ijkl-80").is_valid()
     assert Cnpj("é").strip() == "é"
     assert Cnpj("ß").strip() == "ß"
-    assert Cnpj("\u0131").strip() == "\u0131"  # dotless i: str.upper() gives "I"
+    assert Cnpj("\u0131").strip() == "\u0131"  # i sem pingo: str.upper() daria "I"
 
 
 def test_counts_the_length_in_utf8_bytes() -> None:
-    # 'é' is two bytes in UTF-8.
+    # 'é' ocupa dois bytes em UTF-8.
     assert reason("é" + "1" * 12) is ReasonCode.INVALID_FORMAT
     assert reason("é" + "1" * 13) is ReasonCode.WRONG_LENGTH
     assert reason("8477327400010é") is ReasonCode.WRONG_LENGTH
     assert reason("847732740001é") is ReasonCode.INVALID_FORMAT
-    # A lone surrogate is three bytes, as TextEncoder's U+FFFD.
+    # Um surrogate solto ocupa três bytes, como o U+FFFD do TextEncoder.
     assert reason("84773274000\ud800") is ReasonCode.INVALID_FORMAT
     assert reason("847732740001\ud800") is ReasonCode.WRONG_LENGTH
 
 
 def test_rich_result_with_the_cnpj_metadata() -> None:
     assert Cnpj("84.773.274/0001-03").validate() == ValidationResult(
-        True, None, "84773274000103", DocumentMeta(is_matriz=True, is_alphanumeric=False)
+        True, None, "84773274000103", DocumentMeta(is_head_office=True, is_alphanumeric=False)
     )
     assert Cnpj("12.abc.345/01de-35").validate() == ValidationResult(
-        True, None, "12ABC34501DE35", DocumentMeta(is_matriz=False, is_alphanumeric=True)
+        True, None, "12ABC34501DE35", DocumentMeta(is_head_office=False, is_alphanumeric=True)
     )
 
 
-def test_is_matriz_only_for_the_order_number_0001() -> None:
-    def matriz(value: str) -> bool | None:
+def test_is_head_office_only_for_the_order_number_0001() -> None:
+    def head_office(value: str) -> bool | None:
         meta = Cnpj(value).validate().meta
-        return None if meta is None else meta.is_matriz
+        return None if meta is None else meta.is_head_office
 
-    assert matriz("84773274000103") is True
-    assert matriz("12ABC34501DE35") is False
-    assert matriz("10000765432131") is False
-    assert matriz("00000000000191") is True
+    assert head_office("84773274000103") is True
+    assert head_office("12ABC34501DE35") is False
+    assert head_office("10000765432131") is False
+    assert head_office("00000000000191") is True
 
 
 def test_is_alphanumeric_when_any_letter_is_present() -> None:
@@ -220,7 +220,7 @@ def test_answers_a_1_mb_input_in_linear_time() -> None:
 
 def test_module_functions() -> None:
     assert cnpj.validate("12.ABC.345/01DE-35") == ValidationResult(
-        True, None, "12ABC34501DE35", DocumentMeta(is_matriz=False, is_alphanumeric=True)
+        True, None, "12ABC34501DE35", DocumentMeta(is_head_office=False, is_alphanumeric=True)
     )
     assert cnpj.validate("11.111.111/1111-11").reason is ReasonCode.KNOWN_INVALID
     assert cnpj.is_valid("84.773.274/0001-03") is True

@@ -1,13 +1,34 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/renavam"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# @capibr/renavam
+<h1 align="center">@capibr/renavam</h1>
 
-Validação e geração de RENAVAM (Registro Nacional de Veículos Automotores) para
-TypeScript e JavaScript. Funciona offline: confere o tamanho (11 dígitos), as sequências
-reservadas (`11111111111`) e os dígito verificador (módulo 11). A mesma API existe em
-PHP, no pacote [`capibr/renavam`](https://github.com/capibr/br/tree/main/packages/php/renavam).
+<p align="center">
+  <strong>Validação e geração de RENAVAM para TypeScript e JavaScript.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em PHP, Python e Java.
+</p>
 
-**Documentação completa: [capibr.github.io/bibliotecas/renavam](https://capibr.github.io/bibliotecas/renavam)**
+<p align="center">
+  <a href="https://www.npmjs.com/package/@capibr/renavam"><img src="https://img.shields.io/npm/v/@capibr/renavam?style=flat-square&color=1F9D55&label=npm" alt="Versão no npm"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://nodejs.org"><img src="https://img.shields.io/node/v/@capibr/renavam?style=flat-square&color=15402A" alt="Node.js"></a>
+  <a href="https://github.com/capibr/br/blob/main/packages/js/renavam/LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/renavam"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#renavam">Testar no navegador</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/php/renavam">PHP</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/python/renavam">Python</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/java/renavam">Java</a>
+</p>
+
+<br>
+
+Confere o tamanho (11 dígitos), as sequências reservadas (`11111111111`) e o dígito verificador
+(módulo 11).
 
 ## Instalação
 
@@ -15,8 +36,9 @@ PHP, no pacote [`capibr/renavam`](https://github.com/capibr/br/tree/main/package
 npm install @capibr/renavam
 ```
 
-Node.js 22 ou mais recente. Pacote ESM com tipos incluídos; em CommonJS, `require('@capibr/renavam')`
-funciona a partir do Node.js 22.12. Sem dependências além de [`@capibr/core`](../core).
+Node.js 22 ou mais recente. Pacote ESM com tipos incluídos; em CommonJS,
+`require('@capibr/renavam')` funciona a partir do Node.js 22.12. Sem dependências além de
+[`@capibr/core`](https://github.com/capibr/br/tree/main/packages/js/core).
 
 ## Uso
 
@@ -64,7 +86,9 @@ de permissão vence tudo, inclusive o dígito verificador.
 | `generate(formatted?)` | `string`           | Um RENAVAM válido e aleatório, para dados de teste                                 |
 | `new Renavam(value)`   | `Renavam`          | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()` |
 
-Motivos de rejeição, na ordem em que são verificados (as listas vêm antes do cálculo):
+### Motivos de rejeição
+
+Na ordem em que são verificados (as listas vêm antes do cálculo):
 
 | `reason`          | Quando                                                   |
 | ----------------- | -------------------------------------------------------- |
@@ -84,4 +108,5 @@ de 10 ou 11 vira 0. Um RENAVAM do formato antigo, de 9 dígitos, entra com dois 
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/js/renavam/LICENSE) · Parte da
+[Capibr](https://github.com/capibr), ferramentas abertas para o que só existe no Brasil.

@@ -1,0 +1,173 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://github.com/capibr/spec/schema/ibge.schema.json",
+    "title": "Test cases for the IBGE package (states and municipalities of the DTB)",
+    "type": "object",
+    "required": [
+        "document",
+        "description",
+        "source",
+        "stateCount",
+        "municipalityCount",
+        "statesSha256",
+        "municipalitiesSha256",
+        "checkDigitExceptions",
+        "states",
+        "findState",
+        "findMunicipality",
+        "isValidMunicipalityCode",
+        "municipalities",
+        "searchMunicipalities"
+    ],
+    "additionalProperties": false,
+    "$defs": {
+        "input": { "type": ["string", "integer"] },
+        "ufInput": {
+            "type": ["string", "integer", "null"],
+            "description": "A UF by IBGE code or abbreviation; null is the same as leaving it out."
+        },
+        "state": {
+            "type": "object",
+            "required": ["code", "uf", "name", "region"],
+            "additionalProperties": false,
+            "properties": {
+                "code": { "type": "integer", "minimum": 11, "maximum": 53 },
+                "uf": { "type": "string", "pattern": "^[A-Z]{2}$" },
+                "name": { "type": "string", "minLength": 1 },
+                "region": { "enum": ["Norte", "Nordeste", "Sudeste", "Sul", "Centro-Oeste"] }
+            }
+        },
+        "municipality": {
+            "type": "object",
+            "required": [
+                "code",
+                "name",
+                "uf",
+                "intermediateRegionCode",
+                "intermediateRegionName",
+                "immediateRegionCode",
+                "immediateRegionName"
+            ],
+            "additionalProperties": false,
+            "properties": {
+                "code": { "type": "integer", "minimum": 1100000, "maximum": 5399999 },
+                "name": { "type": "string", "minLength": 1 },
+                "uf": { "type": "string", "pattern": "^[A-Z]{2}$" },
+                "intermediateRegionCode": { "type": "integer", "minimum": 1100, "maximum": 5399 },
+                "intermediateRegionName": { "type": "string", "minLength": 1 },
+                "immediateRegionCode": { "type": "integer", "minimum": 110000, "maximum": 539999 },
+                "immediateRegionName": { "type": "string", "minLength": 1 }
+            }
+        }
+    },
+    "properties": {
+        "$schema": { "type": "string" },
+        "document": { "const": "ibge" },
+        "description": { "type": "string", "minLength": 1 },
+        "source": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The official file and its reference date."
+        },
+        "stateCount": { "type": "integer", "description": "How many UFs states() returns." },
+        "municipalityCount": {
+            "type": "integer",
+            "description": "How many municipalities municipalities() returns."
+        },
+        "statesSha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "description": "SHA-256 of states() in order, one line per UF: code|uf|name|region, each line ending in a line feed (UTF-8)."
+        },
+        "municipalitiesSha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "description": "SHA-256 of municipalities() in order, one line per municipality: code|name|uf|intermediateRegionCode|intermediateRegionName|immediateRegionCode|immediateRegionName, each line ending in a line feed (UTF-8)."
+        },
+        "checkDigitExceptions": {
+            "type": "array",
+            "description": "The codes of the official table whose 7th digit is not the one the check digit rule gives, in order; isValidMunicipalityCode() accepts them because they are in the table.",
+            "items": { "type": "integer" }
+        },
+        "states": {
+            "type": "array",
+            "description": "What states() answers, in order.",
+            "items": { "$ref": "#/$defs/state" }
+        },
+        "findState": {
+            "type": "array",
+            "minItems": 10,
+            "description": "What findState() answers for each input; null when it names no UF.",
+            "items": {
+                "type": "object",
+                "required": ["input", "state"],
+                "additionalProperties": false,
+                "properties": {
+                    "input": { "$ref": "#/$defs/input" },
+                    "state": { "oneOf": [{ "$ref": "#/$defs/state" }, { "type": "null" }] }
+                }
+            }
+        },
+        "findMunicipality": {
+            "type": "array",
+            "minItems": 10,
+            "description": "What findMunicipality() answers for each input; null when the code is not in the table.",
+            "items": {
+                "type": "object",
+                "required": ["input", "municipality"],
+                "additionalProperties": false,
+                "properties": {
+                    "input": { "$ref": "#/$defs/input" },
+                    "municipality": {
+                        "oneOf": [{ "$ref": "#/$defs/municipality" }, { "type": "null" }]
+                    }
+                }
+            }
+        },
+        "isValidMunicipalityCode": {
+            "type": "array",
+            "minItems": 10,
+            "description": "What isValidMunicipalityCode() answers for each input.",
+            "items": {
+                "type": "object",
+                "required": ["input", "valid"],
+                "additionalProperties": false,
+                "properties": {
+                    "input": { "$ref": "#/$defs/input" },
+                    "valid": { "type": "boolean" }
+                }
+            }
+        },
+        "municipalities": {
+            "type": "array",
+            "minItems": 1,
+            "description": "What municipalities() answers: called with uf when the key is present, without an argument otherwise. first and last are the codes at the ends of the list, left out when it is empty.",
+            "items": {
+                "type": "object",
+                "required": ["count"],
+                "additionalProperties": false,
+                "properties": {
+                    "uf": { "$ref": "#/$defs/ufInput" },
+                    "count": { "type": "integer", "minimum": 0 },
+                    "first": { "type": "integer" },
+                    "last": { "type": "integer" }
+                }
+            }
+        },
+        "searchMunicipalities": {
+            "type": "array",
+            "minItems": 1,
+            "description": "What searchMunicipalities() answers, as the codes in order: called with uf when the key is present, with the name alone otherwise.",
+            "items": {
+                "type": "object",
+                "required": ["name", "codes"],
+                "additionalProperties": false,
+                "properties": {
+                    "name": { "type": "string" },
+                    "uf": { "$ref": "#/$defs/ufInput" },
+                    "codes": { "type": "array", "items": { "type": "integer" } }
+                }
+            }
+        }
+    }
+}

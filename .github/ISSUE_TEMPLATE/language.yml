@@ -1,0 +1,53 @@
+name: Nova linguagem
+description: Propor os pacotes em outra linguagem, além de TypeScript, PHP, Python e Java
+labels: [linguagem]
+body:
+    - type: markdown
+      attributes:
+          value: |
+              Toda linguagem nova segue as mesmas regras: a mesma API, os mesmos códigos de motivo
+              e os mesmos casos de `spec/`, com cobertura de 100% e testes de mutação. Comece pelo
+              `core` e pelo `cpf`; os outros documentos vêm depois.
+
+    - type: input
+      id: language
+      attributes:
+          label: Linguagem
+          placeholder: Go
+      validations:
+          required: true
+
+    - type: input
+      id: version
+      attributes:
+          label: Versão mínima
+          description: A menor versão da linguagem que os pacotes aceitariam, e por quê.
+          placeholder: Go 1.23
+      validations:
+          required: true
+
+    - type: textarea
+      id: tooling
+      attributes:
+          label: Ferramentas
+          description: Gerenciador e registro de pacotes, testes, cobertura, mutação, análise estática e formatação.
+          placeholder: |
+              Go modules, go test com cobertura, go-mutesting, staticcheck, gofmt
+      validations:
+          required: true
+
+    - type: textarea
+      id: api
+      attributes:
+          label: Como fica a API
+          description: Os nomes de `validate`, `isValid`, `format`, `strip` e `generate` no estilo da linguagem.
+          render: go
+      validations:
+          required: true
+
+    - type: checkboxes
+      id: contribute
+      attributes:
+          label: Contribuição
+          options:
+              - label: Posso abrir o pull request e ajudar a manter os pacotes dessa linguagem

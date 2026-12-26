@@ -1,15 +1,36 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/certidao"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# @capibr/certidao
+<h1 align="center">@capibr/certidao</h1>
 
-Validação e geração da matrícula das certidões do registro civil (nascimento, casamento e óbito)
-para TypeScript e JavaScript. A matrícula é o número nacional de 32 dígitos que o CNJ adotou no
-Provimento 63/2017 (hoje consolidado no Provimento 149/2023). Funciona offline: confere o tamanho
-e os dois dígitos verificadores, e informa o tipo de certidão pelo dígito do tipo de livro. Não
-consulta a CRC Nacional, então não diz se o registro existe. A mesma API existe em PHP, no pacote
-[`capibr/certidao`](https://github.com/capibr/br/tree/main/packages/php/certidao).
+<p align="center">
+  <strong>Validação e geração da matrícula das certidões de nascimento, casamento e óbito para TypeScript e JavaScript.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em PHP, Python e Java.
+</p>
 
-**Documentação completa: [capibr.github.io/bibliotecas/certidao](https://capibr.github.io/bibliotecas/certidao)**
+<p align="center">
+  <a href="https://www.npmjs.com/package/@capibr/certidao"><img src="https://img.shields.io/npm/v/@capibr/certidao?style=flat-square&color=1F9D55&label=npm" alt="Versão no npm"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://nodejs.org"><img src="https://img.shields.io/node/v/@capibr/certidao?style=flat-square&color=15402A" alt="Node.js"></a>
+  <a href="https://github.com/capibr/br/blob/main/packages/js/certidao/LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/certidao"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#certidao">Testar no navegador</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/php/certidao">PHP</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/python/certidao">Python</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/java/certidao">Java</a>
+</p>
+
+<br>
+
+A matrícula é o número nacional de 32 dígitos que o CNJ adotou no Provimento 63/2017 (hoje
+consolidado no Provimento 149/2023). Confere o tamanho e os dois dígitos verificadores, e informa o
+tipo de certidão pelo dígito do tipo de livro. Não consulta a CRC Nacional, então não diz se o
+registro existe.
 
 ## Instalação
 
@@ -19,7 +40,7 @@ npm install @capibr/certidao
 
 Node.js 22 ou mais recente. Pacote ESM com tipos incluídos; em CommonJS,
 `require('@capibr/certidao')` funciona a partir do Node.js 22.12. Sem dependências além de
-[`@capibr/core`](../core).
+[`@capibr/core`](https://github.com/capibr/br/tree/main/packages/js/core).
 
 ## Uso
 
@@ -59,6 +80,17 @@ try {
 As listas comparam só os dígitos. A lista de permissão vence tudo, inclusive o dígito
 verificador, e um valor aceito por ela não traz `meta`.
 
+## API
+
+| Função ou método      | Devolve            | O que faz                                                                          |
+| --------------------- | ------------------ | ---------------------------------------------------------------------------------- |
+| `isValid(value)`      | `boolean`          | `true` quando é uma matrícula válida, com ou sem separadores                       |
+| `validate(value)`     | `ValidationResult` | `{ valid, reason, normalized, meta }`, com o tipo de certidão em `meta.type`       |
+| `format(value)`       | `string`           | Só os dígitos (a matrícula não tem máscara)                                        |
+| `strip(value)`        | `string`           | Tira tudo o que não é dígito                                                       |
+| `generate()`          | `string`           | Uma matrícula válida e aleatória, para dados de teste                              |
+| `new Certidao(value)` | `Certidao`         | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()` |
+
 ## A matrícula
 
 São 32 dígitos, nesta ordem:
@@ -92,7 +124,9 @@ certidão impressa costuma separar os campos com espaços, mas o pacote não apl
 | 7      | E                  | `other`      |
 | outro  | (não identificado) | `null`       |
 
-Motivos de rejeição, na ordem em que são verificados (as listas vêm antes do cálculo):
+### Motivos de rejeição
+
+Na ordem em que são verificados (as listas vêm antes do cálculo):
 
 | `reason`          | Quando                                          |
 | ----------------- | ----------------------------------------------- |
@@ -104,22 +138,12 @@ Motivos de rejeição, na ordem em que são verificados (as listas vêm antes do
 Não existe sequência reservada: `00000000000000000000000000000000` passa, porque os dígitos
 verificadores de uma base de zeros são zero.
 
-`generate()` serve para dados de teste: um código de cartório aleatório, acervo `01`, serviço
-`55`, um ano de 1976 a 2025, um dos tipos de livro da tabela, livro, folha e termo aleatórios e
-os dois dígitos verificadores. A matrícula passa na validação, mas não aponta para um registro
-real.
-
-## API
-
-| Função ou método      | Devolve            | O que faz                                                                          |
-| --------------------- | ------------------ | ---------------------------------------------------------------------------------- |
-| `isValid(value)`      | `boolean`          | `true` quando é uma matrícula válida, com ou sem separadores                       |
-| `validate(value)`     | `ValidationResult` | `{ valid, reason, normalized, meta }`, com o tipo de certidão em `meta.type`       |
-| `format(value)`       | `string`           | Só os dígitos (a matrícula não tem máscara)                                        |
-| `strip(value)`        | `string`           | Tira tudo o que não é dígito                                                       |
-| `generate()`          | `string`           | Uma matrícula válida e aleatória, para dados de teste                              |
-| `new Certidao(value)` | `Certidao`         | Mesmo comportamento, com `allowList()`, `denyList()`, `validateOrFail()` e `raw()` |
+`generate()` serve para dados de teste: um código de cartório aleatório, acervo `01`, serviço `55`,
+um ano de 1976 até o ano corrente (pelo relógio, em UTC), um dos tipos de livro da tabela, livro,
+folha e termo aleatórios e os dois dígitos verificadores. A matrícula passa na validação, mas não
+aponta para um registro real.
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/js/certidao/LICENSE) · Parte da
+[Capibr](https://github.com/capibr), ferramentas abertas para o que só existe no Brasil.

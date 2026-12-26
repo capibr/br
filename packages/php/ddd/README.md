@@ -1,13 +1,35 @@
-<p align="center"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="72" alt="Capibr"></p>
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/ddd"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/logo.svg" width="96" alt="Capi, a capivara da Capibr"></a>
+</p>
 
-# capibr/ddd
+<h1 align="center">capibr/ddd</h1>
 
-Os códigos DDD (Códigos Nacionais) do Brasil para PHP, pela tabela da Anatel: os 67 códigos em
-vigor, o estado de cada um e municípios atendidos por ele. Funciona offline, com a tabela
-embutida no pacote. A mesma API existe em TypeScript, no pacote
-[`@capibr/ddd`](https://github.com/capibr/br/tree/main/packages/js/ddd).
+<p align="center">
+  <strong>Os códigos DDD da Anatel, com a UF e as principais cidades de cada um, para PHP.</strong><br>
+  Offline, sem dependências de terceiros e com a mesma API em TypeScript, Python e Java.
+</p>
 
-**Documentação completa: [capibr.github.io/bibliotecas/ddd](https://capibr.github.io/bibliotecas/ddd)**
+<p align="center">
+  <a href="https://packagist.org/packages/capibr/ddd"><img src="https://img.shields.io/packagist/v/capibr/ddd?style=flat-square&color=1F9D55&label=packagist" alt="Versão no Packagist"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
+  <a href="https://www.php.net"><img src="https://img.shields.io/packagist/dependency-v/capibr/ddd/php?style=flat-square&color=15402A&label=php" alt="PHP"></a>
+  <a href="https://github.com/capibr/br/blob/main/packages/php/ddd/LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://capibr.github.io/bibliotecas/ddd"><b>Documentação</b></a> ·
+  <a href="https://capibr.github.io/ferramentas/#ddd">Testar no navegador</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/js/ddd">TypeScript</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/python/ddd">Python</a> ·
+  <a href="https://github.com/capibr/br/tree/main/packages/java/ddd">Java</a>
+</p>
+
+<br>
+
+A tabela segue o plano de numeração da Anatel: os 67 códigos em vigor (os Códigos Nacionais) e, para
+cada um, a UF, as UFs que ele alcança e as principais cidades atendidas. A tabela vem embutida no
+pacote.
 
 ## Instalação
 
@@ -15,7 +37,8 @@ embutida no pacote. A mesma API existe em TypeScript, no pacote
 composer require capibr/ddd
 ```
 
-PHP 8.3 ou mais recente. Sem dependências além de [`capibr/core`](../core).
+PHP 8.3 ou mais recente. Sem dependências além de
+[`capibr/core`](https://github.com/capibr/br/tree/main/packages/php/core).
 
 ## Uso
 
@@ -47,8 +70,14 @@ count(Ddd::all()); // 67
 | `Ddd::all()`         | `list<DddInfo>` | Os 67 códigos em vigor, em ordem crescente                                          |
 
 `$ddd` pode ser inteiro (`11`) ou texto com dois dígitos, com espaços e parênteses em volta e
-um `0` de prefixo nacional na frente (`' (011) '`). `$uf` é a sigla do estado, em qualquer
-caixa.
+um `0` de prefixo nacional na frente (`' (011) '`). `$uf` é a sigla do estado, pela regra de
+UF abaixo; uma sigla que não é UF dá `[]`.
+
+A UF segue a regra de todos os pacotes Capibr (`Uf::normalize()` do `capibr/core`): das pontas saem
+só espaço, tabulação, quebra de linha, retorno de carro, NUL e tabulação vertical (o que o `trim()`
+do PHP tira), só as letras ASCII mudam de caixa e o resultado precisa ser uma das 27 UFs. Assim
+`' sp '` vale `'SP'`, mas `'S P'`, uma sigla com espaço sem quebra (U+00A0) e `'ＳＰ'` (letras de
+largura total) não valem.
 
 Em `DddInfo`:
 
@@ -77,9 +106,10 @@ Em `DddInfo`:
 
 A tabela foi lida em 23/12/2026. A Anatel republica o PGCN por despacho (o vigente é o
 Despacho Decisório nº 17/2025/PRRE/SPR); quando um código mudar, a tabela em
-`scripts/codigos-nacionais.json` é atualizada e `scripts/generate.php` gera de novo
+`scripts/national-codes.json` é atualizada e `scripts/generate.php` gera de novo
 `src/Codes.php`.
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](https://github.com/capibr/br/blob/main/packages/php/ddd/LICENSE) · Parte da
+[Capibr](https://github.com/capibr), ferramentas abertas para o que só existe no Brasil.

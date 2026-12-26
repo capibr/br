@@ -1,0 +1,98 @@
+{
+    "name": "@capibr/faker",
+    "version": "0.1.0",
+    "description": "Plugin do Faker (@faker-js/faker) com documentos brasileiros válidos (CPF, CNPJ, IE, CNH, RENAVAM, placa, PIS, CNS, título de eleitor, CEP, telefone, boleto, chave PIX, chave de NF-e, conta bancária) e pessoa, empresa e veículo coerentes, reproduzíveis com faker.seed().",
+    "license": "MIT",
+    "author": {
+        "name": "Felipe Sauer",
+        "url": "https://github.com/felipesauer"
+    },
+    "homepage": "https://capibr.github.io/bibliotecas/faker",
+    "bugs": {
+        "url": "https://github.com/capibr/br/issues"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/capibr/br.git",
+        "directory": "packages/js/faker"
+    },
+    "funding": {
+        "type": "github",
+        "url": "https://github.com/sponsors/felipesauer"
+    },
+    "type": "module",
+    "sideEffects": false,
+    "files": [
+        "dist"
+    ],
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
+        },
+        "./package.json": "./package.json"
+    },
+    "keywords": [
+        "capibr",
+        "faker",
+        "faker-js",
+        "plugin",
+        "dados de teste",
+        "test data",
+        "fake data",
+        "fixtures",
+        "cpf",
+        "cnpj",
+        "seed",
+        "brasil",
+        "brazil",
+        "typescript"
+    ],
+    "scripts": {
+        "build": "tsc",
+        "test": "vitest run",
+        "test:coverage": "vitest run --coverage",
+        "test:parity": "vitest run tests/parity.test.ts",
+        "test:mutation": "stryker run",
+        "typecheck": "tsc --noEmit",
+        "lint": "eslint src/ tests/"
+    },
+    "engines": {
+        "node": ">=22"
+    },
+    "publishConfig": {
+        "access": "public"
+    },
+    "dependencies": {
+        "@capibr/core": "^0.1.0",
+        "@capibr/boleto": "^0.1.0",
+        "@capibr/cep": "^0.1.0",
+        "@capibr/chave-nfe": "^0.1.0",
+        "@capibr/cnh": "^0.1.0",
+        "@capibr/cnpj": "^0.1.0",
+        "@capibr/cns": "^0.1.0",
+        "@capibr/bank-account": "^0.1.0",
+        "@capibr/cpf": "^0.1.0",
+        "@capibr/fake-data": "^0.1.0",
+        "@capibr/ie": "^0.1.0",
+        "@capibr/pis": "^0.1.0",
+        "@capibr/pix": "^0.1.0",
+        "@capibr/license-plate": "^0.1.0",
+        "@capibr/renavam": "^0.1.0",
+        "@capibr/phone": "^0.1.0",
+        "@capibr/titulo-eleitor": "^0.1.0"
+    },
+    "peerDependencies": {
+        "@faker-js/faker": "^10.0.0"
+    },
+    "devDependencies": {
+        "@faker-js/faker": "^10.6.0",
+        "@stryker-mutator/core": "^10.1.1",
+        "@stryker-mutator/vitest-runner": "^10.1.1",
+        "@vitest/coverage-v8": "^4.1.12",
+        "typescript": "^7.0.2",
+        "vitest": "^4.1.12"
+    }
+}

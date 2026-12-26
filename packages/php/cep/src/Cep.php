@@ -10,13 +10,13 @@ use Capibr\Core\Contracts\ValidationResult;
 use Capibr\Core\Support\Random;
 
 /**
- * Validates Brazilian CEP (Código de Endereçamento Postal) numbers.
+ * Valida números de CEP (Código de Endereçamento Postal).
  *
- * Format-only: a CEP is valid when exactly 8 digits remain once every other
- * character is removed. There is no check digit.
+ * Só formato: um CEP é válido quando restam exatamente 8 dígitos depois de removido
+ * todo outro caractere. Não há dígito verificador.
  *
- * Use it as an object (`(new Cep($value))->validate()`, with allow and deny lists)
- * or through the static shortcuts, which mirror the TypeScript helpers:
+ * Use como objeto (`(new Cep($value))->validate()`, com listas de permissão e de bloqueio)
+ * ou pelos atalhos estáticos, que espelham os auxiliares do TypeScript:
  *
  * | PHP                         | TypeScript        |
  * | --------------------------- | ----------------- |
@@ -30,35 +30,35 @@ use Capibr\Core\Support\Random;
  */
 final class Cep extends AbstractValidatableDocument
 {
-    /** Validates $value and returns the rich result (valid, reason, normalized, meta). */
+    /** Valida $value e devolve o resultado completo (valid, reason, normalized, meta). */
     public static function validateValue(string $value): ValidationResult
     {
         return (new self($value))->validate();
     }
 
-    /** True when $value is a valid CEP, masked or not. */
+    /** True quando $value é um CEP válido, com ou sem máscara. */
     public static function isValidValue(string $value): bool
     {
         return (new self($value))->isValid();
     }
 
-    /** Applies the mask 00000-000 (best-effort: a value that does not fit is returned stripped). */
+    /** Aplica a máscara 00000-000 (melhor esforço: um valor que não cabe nela volta limpo). */
     public static function formatValue(string $value): string
     {
         return (new self($value))->format();
     }
 
-    /** Removes every character that is not a digit. */
+    /** Remove todo caractere que não é dígito. */
     public static function stripValue(string $value): string
     {
         return (new self($value))->strip();
     }
 
     /**
-     * Generates a valid CEP (8 random digits; format-only, no check digit).
+     * Gera um CEP válido (8 dígitos sorteados; só formato, sem dígito verificador).
      *
-     * @param bool $formatted When true, returns the masked form (00000-000).
-     * @return string A number that always passes {@see validate()}.
+     * @param bool $formatted Quando true, devolve a forma com máscara (00000-000).
+     * @return string Um número que sempre passa em {@see validate()}.
      */
     public static function generate(bool $formatted = false): string
     {
@@ -76,13 +76,12 @@ final class Cep extends AbstractValidatableDocument
     {
         $digits = $this->sanitize($this->raw());
 
-        // CEP (postal code) must have exactly 8 digits.
-        // This is a format check only: range and locality rules belong to the consuming
-        // application, since Correios (ECT) may assign new ranges after this release.
+        // Verificação só de formato: faixas e localidades ficam com a aplicação que usa o pacote,
+        // já que os Correios (ECT) podem atribuir faixas novas depois desta versão.
         return strlen($digits) === 8 ? null : ReasonCode::WrongLength;
     }
 
-    /** Canonical CEP mask: 00000-000. */
+    /** Máscara canônica do CEP: 00000-000. */
     protected function mask(string $stripped): string
     {
         return preg_replace('/^(\d{5})(\d{3})$/', '$1-$2', $stripped) ?? $stripped;
