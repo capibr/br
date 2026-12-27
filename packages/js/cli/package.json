@@ -99,11 +99,11 @@
         "@capibr/fake-data": "^0.1.2"
     },
     "devDependencies": {
-        "@stryker-mutator/core": "^10.1.1",
-        "@stryker-mutator/vitest-runner": "^10.1.1",
+        "@stryker-mutator/core": "^10.2.0",
+        "@stryker-mutator/vitest-runner": "^10.2.0",
         "@types/node": "^22.20.8",
         "@vitest/coverage-v8": "^4.1.12",
-        "typescript": "^7.0.2",
+        "typescript": "^7.1.2",
         "vitest": "^4.1.12"
     }
 }
