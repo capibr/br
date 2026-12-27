@@ -65,10 +65,10 @@
         "provenance": true
     },
     "devDependencies": {
-        "@stryker-mutator/core": "^10.1.1",
-        "@stryker-mutator/vitest-runner": "^10.1.1",
+        "@stryker-mutator/core": "^10.2.0",
+        "@stryker-mutator/vitest-runner": "^10.2.0",
         "@vitest/coverage-v8": "^4.1.12",
-        "typescript": "^7.0.2",
+        "typescript": "^7.1.2",
         "vitest": "^4.1.12"
     }
 }
