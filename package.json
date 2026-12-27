@@ -48,13 +48,15 @@
         "format:check": "prettier --check . --ignore-path .gitignore --ignore-path .prettierignore"
     },
     "devDependencies": {
-        "@commitlint/cli": "^21.2",
+        "@commitlint/cli": "^21.3",
         "@commitlint/config-conventional": "^21.0",
         "@eslint/js": "^10.0.1",
-        "eslint": "^10.15.0",
-        "lint-staged": "^17.6",
+        "@vitest/coverage-v8": "^4.1.12",
+        "eslint": "^10.17.0",
+        "lint-staged": "^17.7",
         "prettier": "^3.10",
-        "typescript-eslint": "^8.73.0"
+        "typescript-eslint": "^8.77.0",
+        "vitest": "^4.1.12"
     },
     "engines": {
         "node": ">=22"
