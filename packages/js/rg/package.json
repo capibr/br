@@ -1,6 +1,6 @@
 {
     "name": "@capibr/rg",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "description": "Validação, formatação e geração de RG (carteira de identidade) e da Carteira de Identidade Nacional (CIN), que usa o número do CPF.",
     "license": "MIT",
     "author": {
@@ -67,8 +67,8 @@
         "provenance": true
     },
     "dependencies": {
-        "@capibr/core": "^0.1.1",
-        "@capibr/cpf": "^0.1.1"
+        "@capibr/core": "^0.1.2",
+        "@capibr/cpf": "^0.1.2"
     },
     "devDependencies": {
         "@stryker-mutator/core": "^10.1.1",

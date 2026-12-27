@@ -1,6 +1,6 @@
 {
     "name": "@capibr/faker",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "description": "Plugin do Faker (@faker-js/faker) com documentos brasileiros válidos (CPF, CNPJ, IE, CNH, RENAVAM, placa, PIS, CNS, título de eleitor, CEP, telefone, boleto, chave PIX, chave de NF-e, conta bancária) e pessoa, empresa e veículo coerentes, reproduzíveis com faker.seed().",
     "license": "MIT",
     "author": {
@@ -67,23 +67,23 @@
         "provenance": true
     },
     "dependencies": {
-        "@capibr/core": "^0.1.1",
-        "@capibr/boleto": "^0.1.1",
-        "@capibr/cep": "^0.1.1",
-        "@capibr/chave-nfe": "^0.1.1",
-        "@capibr/cnh": "^0.1.1",
-        "@capibr/cnpj": "^0.1.1",
-        "@capibr/cns": "^0.1.1",
-        "@capibr/bank-account": "^0.1.1",
-        "@capibr/cpf": "^0.1.1",
-        "@capibr/fake-data": "^0.1.1",
-        "@capibr/ie": "^0.1.1",
-        "@capibr/pis": "^0.1.1",
-        "@capibr/pix": "^0.1.1",
-        "@capibr/license-plate": "^0.1.1",
-        "@capibr/renavam": "^0.1.1",
-        "@capibr/phone": "^0.1.1",
-        "@capibr/titulo-eleitor": "^0.1.1"
+        "@capibr/core": "^0.1.2",
+        "@capibr/boleto": "^0.1.2",
+        "@capibr/cep": "^0.1.2",
+        "@capibr/chave-nfe": "^0.1.2",
+        "@capibr/cnh": "^0.1.2",
+        "@capibr/cnpj": "^0.1.2",
+        "@capibr/cns": "^0.1.2",
+        "@capibr/bank-account": "^0.1.2",
+        "@capibr/cpf": "^0.1.2",
+        "@capibr/fake-data": "^0.1.2",
+        "@capibr/ie": "^0.1.2",
+        "@capibr/pis": "^0.1.2",
+        "@capibr/pix": "^0.1.2",
+        "@capibr/license-plate": "^0.1.2",
+        "@capibr/renavam": "^0.1.2",
+        "@capibr/phone": "^0.1.2",
+        "@capibr/titulo-eleitor": "^0.1.2"
     },
     "peerDependencies": {
         "@faker-js/faker": "^10.0.0"

@@ -1,6 +1,6 @@
 {
     "name": "@capibr/ibge",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "description": "Estados e municípios do Brasil pela Divisão Territorial Brasileira (DTB) do IBGE: códigos IBGE, siglas, nomes, regiões geográficas e o dígito verificador do código de município.",
     "license": "MIT",
     "author": {
@@ -70,7 +70,7 @@
         "provenance": true
     },
     "dependencies": {
-        "@capibr/core": "^0.1.1"
+        "@capibr/core": "^0.1.2"
     },
     "devDependencies": {
         "@stryker-mutator/core": "^10.1.1",

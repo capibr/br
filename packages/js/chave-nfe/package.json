@@ -1,6 +1,6 @@
 {
     "name": "@capibr/chave-nfe",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "description": "Validação, formatação, leitura e geração da chave de acesso de 44 posições da NF-e, NFC-e, CT-e, MDF-e e outros documentos fiscais eletrônicos.",
     "license": "MIT",
     "author": {
@@ -74,9 +74,9 @@
         "provenance": true
     },
     "dependencies": {
-        "@capibr/core": "^0.1.1",
-        "@capibr/cnpj": "^0.1.1",
-        "@capibr/cpf": "^0.1.1"
+        "@capibr/core": "^0.1.2",
+        "@capibr/cnpj": "^0.1.2",
+        "@capibr/cpf": "^0.1.2"
     },
     "devDependencies": {
         "@stryker-mutator/core": "^10.1.1",
