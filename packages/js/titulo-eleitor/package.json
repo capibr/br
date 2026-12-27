@@ -1,6 +1,6 @@
 {
     "name": "@capibr/titulo-eleitor",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "description": "Validação e geração de título de eleitor (número de inscrição eleitoral).",
     "license": "MIT",
     "author": {
@@ -70,7 +70,7 @@
         "provenance": true
     },
     "dependencies": {
-        "@capibr/core": "^0.1.1"
+        "@capibr/core": "^0.1.2"
     },
     "devDependencies": {
         "@stryker-mutator/core": "^10.1.1",

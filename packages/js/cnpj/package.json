@@ -1,6 +1,6 @@
 {
     "name": "@capibr/cnpj",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "description": "Validação, formatação e geração de CNPJ (Cadastro Nacional da Pessoa Jurídica), numérico e alfanumérico.",
     "license": "MIT",
     "author": {
@@ -70,7 +70,7 @@
         "provenance": true
     },
     "dependencies": {
-        "@capibr/core": "^0.1.1"
+        "@capibr/core": "^0.1.2"
     },
     "devDependencies": {
         "@stryker-mutator/core": "^10.1.1",
