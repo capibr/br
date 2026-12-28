@@ -1,4 +1,8 @@
 <p align="center">
+  <b>Português</b> · <a href="README.en.md">English</a>
+</p>
+
+<p align="center">
   <a href="https://capibr.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/wordmark-dark.svg"><img src="https://raw.githubusercontent.com/capibr/.github/main/assets/brand/wordmark.svg" width="380" alt="Capibr"></picture></a>
 </p>
 
