@@ -3,6 +3,20 @@
 Obrigado pelo interesse. Este guia cobre o ambiente, as regras do repositório, o passo a passo
 para um documento novo e como as versões são publicadas.
 
+## Sua primeira contribuição
+
+Não precisa ler este guia inteiro para começar.
+
+1. Escolha uma issue com o rótulo
+   [good first issue](https://github.com/capibr/br/labels/good%20first%20issue) e comente que vai
+   pegar. As de [help wanted](https://github.com/capibr/br/labels/help%20wanted) são maiores.
+2. Faça o fork, crie um branch e mexa só no que a issue pede. Um exemplo ou um README não exige
+   montar o ambiente das quatro linguagens.
+3. Abra o pull request com um título no formato `docs(php): ...` ou `feat(cpf): ...`. O CI confere
+   o resto, e a gente ajuda se algo quebrar.
+
+Dúvida? Pergunte na própria issue.
+
 ## Antes de começar
 
 - **Bugs**: abra uma [issue de bug](https://github.com/capibr/br/issues/new/choose) com a
