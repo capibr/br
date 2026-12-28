@@ -248,8 +248,8 @@ testes de paridade são o [`parity.test.ts`](packages/js/cpf/tests/parity.test.t
 
 Correções, documentos novos e outras linguagens são bem-vindos. Para a primeira contribuição, as
 issues marcadas como [good first issue](https://github.com/capibr/br/labels/good%20first%20issue)
-são um bom começo. Para o resto, comece pelo [CONTRIBUTING.md](CONTRIBUTING.md), que traz o ambiente, os comandos e o passo a passo para um
-documento novo; quem trabalha com um agente de IA encontra as regras no [AGENTS.md](AGENTS.md).
+são um bom começo. Para o resto, comece pelo [CONTRIBUTING.md](CONTRIBUTING.md), que traz o
+ambiente, os comandos e o passo a passo para um documento novo; quem trabalha com um agente de IA encontra as regras no [AGENTS.md](AGENTS.md).
 Participar implica seguir o [Código de Conduta](CODE_OF_CONDUCT.md), e falhas de segurança vão
 por um canal privado: veja o [SECURITY.md](SECURITY.md).
 
