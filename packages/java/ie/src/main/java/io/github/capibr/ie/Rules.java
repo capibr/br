@@ -243,7 +243,8 @@ final class Rules {
 
     /**
      * RO: 14 dígitos ou os antigos 9, com um dígito verificador de 11 menos o resto por 11, e um
-     * resultado 10 ou 11 descarta a dezena; nos 9 dígitos, o verificador cobre só do 4º ao 8º dígito.
+     * resultado 10 ou 11 descarta a dezena; nos 9 dígitos, o verificador cobre só do 4º ao 8º
+     * dígito.
      */
     static boolean ro(String digits, String raw) {
         if (digits.length() == 14) {
