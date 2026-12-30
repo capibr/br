@@ -33,6 +33,10 @@ updates:
           - dependency-name: '@vitest/*'
             update-types: ['version-update:semver-major']
           - dependency-name: '@capibr/*'
+          # Os tipos do Node seguem a menor versão suportada (engines: node >= 22), para o
+          # TypeScript não aceitar uma API que só existe num Node mais novo.
+          - dependency-name: '@types/node'
+            update-types: ['version-update:semver-major']
 
     # Cada pacote PHP tem o próprio composer.json.
     - package-ecosystem: composer
