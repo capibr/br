@@ -242,12 +242,12 @@ final class Rules {
     }
 
     /**
-     * RO: 14 dígitos com um dígito verificador de módulo 11, ou os antigos 9 dígitos, em que o
-     * dígito verificador cobre só do 4º ao 8º dígito e um resultado 10 ou 11 descarta a dezena.
+     * RO: 14 dígitos ou os antigos 9, com um dígito verificador de 11 menos o resto por 11, e um
+     * resultado 10 ou 11 descarta a dezena; nos 9 dígitos, o verificador cobre só do 4º ao 8º dígito.
      */
     static boolean ro(String digits, String raw) {
         if (digits.length() == 14) {
-            return lastMod11(digits, cyclic(13, 9));
+            return endsWith(digits, mod11DropTen(weightedSum(digits, cyclic(13, 9))));
         }
         return endsWith(digits, mod11DropTen(weightedSum(digits.substring(3), descending(5))));
     }

@@ -175,13 +175,13 @@ def pr(digits: str, *_: str) -> bool:
 
 
 def ro(digits: str, *_: str) -> bool:
-    """RO: 14 dígitos com um DV de módulo 11, ou o antigo de 9 dígitos.
+    """RO: 14 dígitos ou os antigos 9, com DV de 11 menos o resto por 11.
 
-    No formato antigo o DV cobre só os dígitos 4 a 8, e um resultado 10 ou 11 descarta
-    a dezena.
+    Um resultado 10 ou 11 descarta a dezena (Sintegra). No formato antigo o DV cobre só
+    os dígitos 4 a 8.
     """
     if len(digits) == 14:
-        return last_mod11(digits, cyclic(13, 9))
+        return ends_with(digits, mod11_drop_ten(weighted_sum(digits, cyclic(13, 9))))
     return ends_with(digits, mod11_drop_ten(weighted_sum(digits[3:], descending(5))))
 
 
