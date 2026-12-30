@@ -50,13 +50,13 @@ Capibr puts those rules in one place, with an official source for each one.
 
 ## Installation
 
-| Language                | Requires     | Command                                          |
-| ----------------------- | ------------ | ------------------------------------------------ |
-| TypeScript / JavaScript | Node.js 22+  | `npm install @capibr/cpf`                        |
-| PHP                     | PHP 8.3+     | `composer require capibr/cpf`                    |
-| Python                  | Python 3.10+ | `pip install capibr-cpf`                         |
-| Java                    | Java 17+     | `io.github.capibr:capibr-cpf` on Maven Central   |
-| Command line            | Node.js 22+  | `npm install --global @capibr/cli`               |
+| Language                | Requires     | Command                                        |
+| ----------------------- | ------------ | ---------------------------------------------- |
+| TypeScript / JavaScript | Node.js 22+  | `npm install @capibr/cpf`                      |
+| PHP                     | PHP 8.3+     | `composer require capibr/cpf`                  |
+| Python                  | Python 3.10+ | `pip install capibr-cpf`                       |
+| Java                    | Java 17+     | `io.github.capibr:capibr-cpf` on Maven Central |
+| Command line            | Node.js 22+  | `npm install --global @capibr/cli`             |
 
 Replace `cpf` with the package you need. Each package uses the same name on every registry:
 `@capibr/<name>` on npm, `capibr/<name>` on Packagist, `capibr-<name>` on PyPI, and
@@ -142,39 +142,39 @@ cat cnpjs.txt | capibr validar cnpj # one CNPJ per line, exit code 1 if any is i
 
 ## Packages
 
-| Package                                                                   | What it does                                                        | Languages                                                                                                                                                       |
-| ------------------------------------------------------------------------- | ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [CPF](https://capibr.github.io/bibliotecas/cpf)                           | Validates, formats, and generates CPF, and returns the tax region   | [TS](packages/js/cpf) · [PHP](packages/php/cpf) · [Python](packages/python/cpf) · [Java](packages/java/cpf)                                                     |
-| [CNPJ](https://capibr.github.io/bibliotecas/cnpj)                         | Validates, formats, and generates numeric and alphanumeric CNPJ     | [TS](packages/js/cnpj) · [PHP](packages/php/cnpj) · [Python](packages/python/cnpj) · [Java](packages/java/cnpj)                                                 |
-| [IE](https://capibr.github.io/bibliotecas/ie)                             | Validates and generates State Registration (IE) for all 27 states   | [TS](packages/js/ie) · [PHP](packages/php/ie) · [Python](packages/python/ie) · [Java](packages/java/ie)                                                         |
-| [RG and CIN](https://capibr.github.io/bibliotecas/rg)                     | Validates, formats, and generates RG by format and CIN by CPF       | [TS](packages/js/rg) · [PHP](packages/php/rg) · [Python](packages/python/rg) · [Java](packages/java/rg)                                                         |
-| [Voter ID](https://capibr.github.io/bibliotecas/titulo-eleitor)           | Validates and generates Brazilian voter ID (Título de eleitor)      | [TS](packages/js/titulo-eleitor) · [PHP](packages/php/titulo-eleitor) · [Python](packages/python/titulo-eleitor) · [Java](packages/java/titulo-eleitor)         |
-| [Certificate](https://capibr.github.io/bibliotecas/certidao)              | Birth, marriage, and death certificate registration numbers         | [TS](packages/js/certidao) · [PHP](packages/php/certidao) · [Python](packages/python/certidao) · [Java](packages/java/certidao)                                 |
-| [CNH](https://capibr.github.io/bibliotecas/cnh)                           | Validates and generates driver's license (CNH) registration numbers | [TS](packages/js/cnh) · [PHP](packages/php/cnh) · [Python](packages/python/cnh) · [Java](packages/java/cnh)                                                     |
-| [RENAVAM](https://capibr.github.io/bibliotecas/renavam)                   | Validates and generates RENAVAM vehicle numbers                     | [TS](packages/js/renavam) · [PHP](packages/php/renavam) · [Python](packages/python/renavam) · [Java](packages/java/renavam)                                     |
-| [License plate](https://capibr.github.io/bibliotecas/license-plate)       | Validates, formats, and generates Mercosul and legacy plates        | [TS](packages/js/license-plate) · [PHP](packages/php/license-plate) · [Python](packages/python/license-plate) · [Java](packages/java/license-plate)             |
-| [PIS/PASEP](https://capibr.github.io/bibliotecas/pis)                     | Validates, formats, and generates PIS/PASEP (also NIT and NIS)      | [TS](packages/js/pis) · [PHP](packages/php/pis) · [Python](packages/python/pis) · [Java](packages/java/pis)                                                     |
-| [CNS](https://capibr.github.io/bibliotecas/cns)                           | Validates, formats, and generates SUS health cards (final & temp)   | [TS](packages/js/cns) · [PHP](packages/php/cns) · [Python](packages/python/cns) · [Java](packages/java/cns)                                                     |
-| [PIX key](https://capibr.github.io/bibliotecas/pix)                       | Validates and generates PIX keys (CPF, CNPJ, email, phone, random)  | [TS](packages/js/pix) · [PHP](packages/php/pix) · [Python](packages/python/pix) · [Java](packages/java/pix)                                                     |
-| [Pix copy and paste](https://capibr.github.io/bibliotecas/pix-copia-e-cola) | Parses, validates, and builds BR Code (key, amount, txid, CRC16)  | [TS](packages/js/pix-copia-e-cola) · [PHP](packages/php/pix-copia-e-cola) · [Python](packages/python/pix-copia-e-cola) · [Java](packages/java/pix-copia-e-cola) |
-| [Boleto](https://capibr.github.io/bibliotecas/boleto)                     | Digitable line and barcode, with due date and amount                | [TS](packages/js/boleto) · [PHP](packages/php/boleto) · [Python](packages/python/boleto) · [Java](packages/java/boleto)                                         |
-| [Bank account](https://capibr.github.io/bibliotecas/bank-account)         | Branch and account check digits (BB, Santander, Bradesco, Itaú)     | [TS](packages/js/bank-account) · [PHP](packages/php/bank-account) · [Python](packages/python/bank-account) · [Java](packages/java/bank-account)                 |
-| [Payment card](https://capibr.github.io/bibliotecas/payment-card)         | Card number (Luhn) and card brand                                   | [TS](packages/js/payment-card) · [PHP](packages/php/payment-card) · [Python](packages/python/payment-card) · [Java](packages/java/payment-card)                 |
-| [Banks](https://capibr.github.io/bibliotecas/banks)                       | STR participants: lookup by COMPE code and ISPB                     | [TS](packages/js/banks) · [PHP](packages/php/banks) · [Python](packages/python/banks) · [Java](packages/java/banks)                                             |
-| [NF-e key](https://capibr.github.io/bibliotecas/chave-nfe)                | 44-digit access key for NF-e, NFC-e, CT-e, and more                 | [TS](packages/js/chave-nfe) · [PHP](packages/php/chave-nfe) · [Python](packages/python/chave-nfe) · [Java](packages/java/chave-nfe)                             |
-| [NCM](https://capibr.github.io/bibliotecas/ncm)                           | Current NCM table: hierarchy, search, and validity dates            | [TS](packages/js/ncm) · [PHP](packages/php/ncm) · [Python](packages/python/ncm) · [Java](packages/java/ncm)                                                     |
-| [CFOP](https://capibr.github.io/bibliotecas/cfop)                         | NF-e CFOP table: lookup, validity, and accent-insensitive search    | [TS](packages/js/cfop) · [PHP](packages/php/cfop) · [Python](packages/python/cfop) · [Java](packages/java/cfop)                                                 |
-| [CEP](https://capibr.github.io/bibliotecas/cep)                           | Validates, formats, and generates CEP postal codes (format only)    | [TS](packages/js/cep) · [PHP](packages/php/cep) · [Python](packages/python/cep) · [Java](packages/java/cep)                                                     |
-| [Phone](https://capibr.github.io/bibliotecas/phone)                       | Landline, mobile, 0800, and public utility numbers (Anatel rules)   | [TS](packages/js/phone) · [PHP](packages/php/phone) · [Python](packages/python/phone) · [Java](packages/java/phone)                                             |
-| [DDD](https://capibr.github.io/bibliotecas/ddd)                           | Anatel area codes (DDD), with state and main cities                 | [TS](packages/js/ddd) · [PHP](packages/php/ddd) · [Python](packages/python/ddd) · [Java](packages/java/ddd)                                                     |
-| [IBGE](https://capibr.github.io/bibliotecas/ibge)                         | DTB states and municipalities: codes, names, regions, and search    | [TS](packages/js/ibge) · [PHP](packages/php/ibge) · [Python](packages/python/ibge) · [Java](packages/java/ibge)                                                 |
-| [Holidays](https://capibr.github.io/bibliotecas/holidays)                 | National, state, and optional holidays from 1950 onward             | [TS](packages/js/holidays) · [PHP](packages/php/holidays) · [Python](packages/python/holidays) · [Java](packages/java/holidays)                                 |
-| [Business days](https://capibr.github.io/bibliotecas/business-days)       | Checks, adds, and counts business days using holidays               | [TS](packages/js/business-days) · [PHP](packages/php/business-days) · [Python](packages/python/business-days) · [Java](packages/java/business-days)             |
-| [Number to words](https://capibr.github.io/bibliotecas/number-to-words)   | Numbers, BRL currency amounts, and ordinals in Portuguese words     | [TS](packages/js/number-to-words) · [PHP](packages/php/number-to-words) · [Python](packages/python/number-to-words) · [Java](packages/java/number-to-words)     |
-| [Fake data](https://capibr.github.io/bibliotecas/fake-data)               | Consistent seeded person, company, vehicle, and card test data      | [TS](packages/js/fake-data) · [PHP](packages/php/fake-data) · [Python](packages/python/fake-data) · [Java](packages/java/fake-data)                             |
-| [Faker](https://capibr.github.io/bibliotecas/faker)                       | Faker plugin (JS and PHP) with Brazilian documents                  | [TS](packages/js/faker) · [PHP](packages/php/faker-provider)                                                                                                    |
-| [CLI](https://capibr.github.io/bibliotecas/cli)                           | The `capibr` command-line tool                                      | [TS](packages/js/cli)                                                                                                                                           |
-| [core](https://capibr.github.io/bibliotecas/core)                         | Shared base: reason codes, validation result, and base class        | [TS](packages/js/core) · [PHP](packages/php/core) · [Python](packages/python/core) · [Java](packages/java/core)                                                 |
+| Package                                                                     | What it does                                                        | Languages                                                                                                                                                       |
+| --------------------------------------------------------------------------- | ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [CPF](https://capibr.github.io/bibliotecas/cpf)                             | Validates, formats, and generates CPF, and returns the tax region   | [TS](packages/js/cpf) · [PHP](packages/php/cpf) · [Python](packages/python/cpf) · [Java](packages/java/cpf)                                                     |
+| [CNPJ](https://capibr.github.io/bibliotecas/cnpj)                           | Validates, formats, and generates numeric and alphanumeric CNPJ     | [TS](packages/js/cnpj) · [PHP](packages/php/cnpj) · [Python](packages/python/cnpj) · [Java](packages/java/cnpj)                                                 |
+| [IE](https://capibr.github.io/bibliotecas/ie)                               | Validates and generates State Registration (IE) for all 27 states   | [TS](packages/js/ie) · [PHP](packages/php/ie) · [Python](packages/python/ie) · [Java](packages/java/ie)                                                         |
+| [RG and CIN](https://capibr.github.io/bibliotecas/rg)                       | Validates, formats, and generates RG by format and CIN by CPF       | [TS](packages/js/rg) · [PHP](packages/php/rg) · [Python](packages/python/rg) · [Java](packages/java/rg)                                                         |
+| [Voter ID](https://capibr.github.io/bibliotecas/titulo-eleitor)             | Validates and generates Brazilian voter ID (Título de eleitor)      | [TS](packages/js/titulo-eleitor) · [PHP](packages/php/titulo-eleitor) · [Python](packages/python/titulo-eleitor) · [Java](packages/java/titulo-eleitor)         |
+| [Certificate](https://capibr.github.io/bibliotecas/certidao)                | Birth, marriage, and death certificate registration numbers         | [TS](packages/js/certidao) · [PHP](packages/php/certidao) · [Python](packages/python/certidao) · [Java](packages/java/certidao)                                 |
+| [CNH](https://capibr.github.io/bibliotecas/cnh)                             | Validates and generates driver's license (CNH) registration numbers | [TS](packages/js/cnh) · [PHP](packages/php/cnh) · [Python](packages/python/cnh) · [Java](packages/java/cnh)                                                     |
+| [RENAVAM](https://capibr.github.io/bibliotecas/renavam)                     | Validates and generates RENAVAM vehicle numbers                     | [TS](packages/js/renavam) · [PHP](packages/php/renavam) · [Python](packages/python/renavam) · [Java](packages/java/renavam)                                     |
+| [License plate](https://capibr.github.io/bibliotecas/license-plate)         | Validates, formats, and generates Mercosul and legacy plates        | [TS](packages/js/license-plate) · [PHP](packages/php/license-plate) · [Python](packages/python/license-plate) · [Java](packages/java/license-plate)             |
+| [PIS/PASEP](https://capibr.github.io/bibliotecas/pis)                       | Validates, formats, and generates PIS/PASEP (also NIT and NIS)      | [TS](packages/js/pis) · [PHP](packages/php/pis) · [Python](packages/python/pis) · [Java](packages/java/pis)                                                     |
+| [CNS](https://capibr.github.io/bibliotecas/cns)                             | Validates, formats, and generates SUS health cards (final & temp)   | [TS](packages/js/cns) · [PHP](packages/php/cns) · [Python](packages/python/cns) · [Java](packages/java/cns)                                                     |
+| [PIX key](https://capibr.github.io/bibliotecas/pix)                         | Validates and generates PIX keys (CPF, CNPJ, email, phone, random)  | [TS](packages/js/pix) · [PHP](packages/php/pix) · [Python](packages/python/pix) · [Java](packages/java/pix)                                                     |
+| [Pix copy and paste](https://capibr.github.io/bibliotecas/pix-copia-e-cola) | Parses, validates, and builds BR Code (key, amount, txid, CRC16)    | [TS](packages/js/pix-copia-e-cola) · [PHP](packages/php/pix-copia-e-cola) · [Python](packages/python/pix-copia-e-cola) · [Java](packages/java/pix-copia-e-cola) |
+| [Boleto](https://capibr.github.io/bibliotecas/boleto)                       | Digitable line and barcode, with due date and amount                | [TS](packages/js/boleto) · [PHP](packages/php/boleto) · [Python](packages/python/boleto) · [Java](packages/java/boleto)                                         |
+| [Bank account](https://capibr.github.io/bibliotecas/bank-account)           | Branch and account check digits (BB, Santander, Bradesco, Itaú)     | [TS](packages/js/bank-account) · [PHP](packages/php/bank-account) · [Python](packages/python/bank-account) · [Java](packages/java/bank-account)                 |
+| [Payment card](https://capibr.github.io/bibliotecas/payment-card)           | Card number (Luhn) and card brand                                   | [TS](packages/js/payment-card) · [PHP](packages/php/payment-card) · [Python](packages/python/payment-card) · [Java](packages/java/payment-card)                 |
+| [Banks](https://capibr.github.io/bibliotecas/banks)                         | STR participants: lookup by COMPE code and ISPB                     | [TS](packages/js/banks) · [PHP](packages/php/banks) · [Python](packages/python/banks) · [Java](packages/java/banks)                                             |
+| [NF-e key](https://capibr.github.io/bibliotecas/chave-nfe)                  | 44-digit access key for NF-e, NFC-e, CT-e, and more                 | [TS](packages/js/chave-nfe) · [PHP](packages/php/chave-nfe) · [Python](packages/python/chave-nfe) · [Java](packages/java/chave-nfe)                             |
+| [NCM](https://capibr.github.io/bibliotecas/ncm)                             | Current NCM table: hierarchy, search, and validity dates            | [TS](packages/js/ncm) · [PHP](packages/php/ncm) · [Python](packages/python/ncm) · [Java](packages/java/ncm)                                                     |
+| [CFOP](https://capibr.github.io/bibliotecas/cfop)                           | NF-e CFOP table: lookup, validity, and accent-insensitive search    | [TS](packages/js/cfop) · [PHP](packages/php/cfop) · [Python](packages/python/cfop) · [Java](packages/java/cfop)                                                 |
+| [CEP](https://capibr.github.io/bibliotecas/cep)                             | Validates, formats, and generates CEP postal codes (format only)    | [TS](packages/js/cep) · [PHP](packages/php/cep) · [Python](packages/python/cep) · [Java](packages/java/cep)                                                     |
+| [Phone](https://capibr.github.io/bibliotecas/phone)                         | Landline, mobile, 0800, and public utility numbers (Anatel rules)   | [TS](packages/js/phone) · [PHP](packages/php/phone) · [Python](packages/python/phone) · [Java](packages/java/phone)                                             |
+| [DDD](https://capibr.github.io/bibliotecas/ddd)                             | Anatel area codes (DDD), with state and main cities                 | [TS](packages/js/ddd) · [PHP](packages/php/ddd) · [Python](packages/python/ddd) · [Java](packages/java/ddd)                                                     |
+| [IBGE](https://capibr.github.io/bibliotecas/ibge)                           | DTB states and municipalities: codes, names, regions, and search    | [TS](packages/js/ibge) · [PHP](packages/php/ibge) · [Python](packages/python/ibge) · [Java](packages/java/ibge)                                                 |
+| [Holidays](https://capibr.github.io/bibliotecas/holidays)                   | National, state, and optional holidays from 1950 onward             | [TS](packages/js/holidays) · [PHP](packages/php/holidays) · [Python](packages/python/holidays) · [Java](packages/java/holidays)                                 |
+| [Business days](https://capibr.github.io/bibliotecas/business-days)         | Checks, adds, and counts business days using holidays               | [TS](packages/js/business-days) · [PHP](packages/php/business-days) · [Python](packages/python/business-days) · [Java](packages/java/business-days)             |
+| [Number to words](https://capibr.github.io/bibliotecas/number-to-words)     | Numbers, BRL currency amounts, and ordinals in Portuguese words     | [TS](packages/js/number-to-words) · [PHP](packages/php/number-to-words) · [Python](packages/python/number-to-words) · [Java](packages/java/number-to-words)     |
+| [Fake data](https://capibr.github.io/bibliotecas/fake-data)                 | Consistent seeded person, company, vehicle, and card test data      | [TS](packages/js/fake-data) · [PHP](packages/php/fake-data) · [Python](packages/python/fake-data) · [Java](packages/java/fake-data)                             |
+| [Faker](https://capibr.github.io/bibliotecas/faker)                         | Faker plugin (JS and PHP) with Brazilian documents                  | [TS](packages/js/faker) · [PHP](packages/php/faker-provider)                                                                                                    |
+| [CLI](https://capibr.github.io/bibliotecas/cli)                             | The `capibr` command-line tool                                      | [TS](packages/js/cli)                                                                                                                                           |
+| [core](https://capibr.github.io/bibliotecas/core)                           | Shared base: reason codes, validation result, and base class        | [TS](packages/js/core) · [PHP](packages/php/core) · [Python](packages/python/core) · [Java](packages/java/core)                                                 |
 
 Packages are in the `0.x` series: the API may still change before version `1.0`.
 
@@ -183,12 +183,12 @@ Packages are in the `0.x` series: the API may still change before version `1.0`.
 `validate()` returns the same shape in every language (in Python, `result.to_dict()` produces the
 exact TypeScript keys; in Java, `result.toMap()`):
 
-| Field        | Meaning                                                                             |
-| ------------ | ----------------------------------------------------------------------------------- |
-| `valid`      | `true` or `false`                                                                   |
-| `reason`     | Why it is invalid as a stable code; `null` when valid                               |
-| `normalized` | The input without formatting (`52998224725`)                                        |
-| `meta`       | Extra data derived from the number (CPF tax region, card brand), or `null`          |
+| Field        | Meaning                                                                    |
+| ------------ | -------------------------------------------------------------------------- |
+| `valid`      | `true` or `false`                                                          |
+| `reason`     | Why it is invalid as a stable code; `null` when valid                      |
+| `normalized` | The input without formatting (`52998224725`)                               |
+| `meta`       | Extra data derived from the number (CPF tax region, card brand), or `null` |
 
 `holidays`, `business-days`, `number-to-words`, `ddd`, `banks`, `ibge`, `ncm`, `cfop`, `fake-data`,
 and `faker` do not validate a document, so they do not have `validate()`: each has its own API,
@@ -199,14 +199,14 @@ described in its package README.
 
 <br>
 
-| Code              | When                                                                          |
-| ----------------- | ----------------------------------------------------------------------------- |
-| `invalid_format`  | Wrong characters or format (including non-string input such as `null`)        |
-| `wrong_length`    | Right character type, wrong length                                            |
-| `bad_check_digit` | Check digits do not match                                                     |
-| `unknown_uf`      | The indicated state (UF) does not exist                                       |
-| `known_invalid`   | Reserved sequence that is never issued (`111.111.111-11`)                     |
-| `denied`          | The value is in a denylist you provided                                       |
+| Code              | When                                                                   |
+| ----------------- | ---------------------------------------------------------------------- |
+| `invalid_format`  | Wrong characters or format (including non-string input such as `null`) |
+| `wrong_length`    | Right character type, wrong length                                     |
+| `bad_check_digit` | Check digits do not match                                              |
+| `unknown_uf`      | The indicated state (UF) does not exist                                |
+| `known_invalid`   | Reserved sequence that is never issued (`111.111.111-11`)              |
+| `denied`          | The value is in a denylist you provided                                |
 
 When more than one reason would apply, the answer is the same across all languages: the lists you
 pass are checked first (a value on the allowlist is always valid, and one on the denylist is always
