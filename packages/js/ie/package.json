@@ -1,6 +1,6 @@
 {
     "name": "@capibr/ie",
-    "version": "0.1.2",
+    "version": "0.1.3",
     "description": "Validação e geração de Inscrição Estadual (IE) dos 27 estados brasileiros.",
     "license": "MIT",
     "author": {

@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.1.3](https://github.com/capibr/br/compare/fake-data-v0.1.2...fake-data-v0.1.3) (2026-12-30)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @capibr/ie bumped from ^0.1.2 to ^0.1.3
+
 ## [0.1.2](https://github.com/capibr/br/compare/fake-data-v0.1.1...fake-data-v0.1.2) (2026-12-27)
 
 

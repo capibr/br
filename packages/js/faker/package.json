@@ -1,6 +1,6 @@
 {
     "name": "@capibr/faker",
-    "version": "0.1.2",
+    "version": "0.1.3",
     "description": "Plugin do Faker (@faker-js/faker) com documentos brasileiros válidos (CPF, CNPJ, IE, CNH, RENAVAM, placa, PIS, CNS, título de eleitor, CEP, telefone, boleto, chave PIX, chave de NF-e, conta bancária) e pessoa, empresa e veículo coerentes, reproduzíveis com faker.seed().",
     "license": "MIT",
     "author": {
@@ -76,8 +76,8 @@
         "@capibr/cns": "^0.1.2",
         "@capibr/bank-account": "^0.1.2",
         "@capibr/cpf": "^0.1.2",
-        "@capibr/fake-data": "^0.1.2",
-        "@capibr/ie": "^0.1.2",
+        "@capibr/fake-data": "^0.1.3",
+        "@capibr/ie": "^0.1.3",
         "@capibr/pis": "^0.1.2",
         "@capibr/pix": "^0.1.2",
         "@capibr/license-plate": "^0.1.2",
