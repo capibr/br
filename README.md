@@ -16,6 +16,9 @@
   <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
   <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/muta%C3%A7%C3%A3o-100%25-1F9D55?style=flat-square" alt="Mutação 100%"></a>
   <a href="https://www.npmjs.com/org/capibr"><img src="https://img.shields.io/badge/npm-%40capibr-CB3837?style=flat-square&logo=npm" alt="npm @capibr"></a>
+  <a href="https://packagist.org/packages/capibr/"><img src="https://img.shields.io/badge/packagist-capibr-F28D1A?style=flat-square&logo=packagist&logoColor=white" alt="Packagist capibr"></a>
+  <a href="https://pypi.org/search/?q=capibr"><img src="https://img.shields.io/badge/pypi-capibr--*-3775A9?style=flat-square&logo=pypi&logoColor=white" alt="PyPI capibr-*"></a>
+  <a href="https://central.sonatype.com/namespace/io.github.capibr"><img src="https://img.shields.io/badge/maven%20central-io.github.capibr-C71A36?style=flat-square&logo=apachemaven" alt="Maven Central io.github.capibr"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
 </p>
 

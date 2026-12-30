@@ -12,6 +12,7 @@
 <p align="center">
   <a href="https://www.npmjs.com/package/@capibr/cli"><img src="https://img.shields.io/npm/v/@capibr/cli?style=flat-square&color=1F9D55&label=npm" alt="Versão no npm"></a>
   <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/capibr/br/ci.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/capibr/br/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/cobertura-100%25-1F9D55?style=flat-square" alt="Cobertura 100%"></a>
   <a href="https://nodejs.org"><img src="https://img.shields.io/node/v/@capibr/cli?style=flat-square&color=15402A" alt="Node.js"></a>
   <a href="https://github.com/capibr/br/blob/main/packages/js/cli/LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-0E2A1B?style=flat-square" alt="Licença MIT"></a>
 </p>
