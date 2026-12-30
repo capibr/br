@@ -1,6 +1,6 @@
 {
     "name": "@capibr/cli",
-    "version": "0.1.2",
+    "version": "0.1.3",
     "description": "Linha de comando dos pacotes Capibr: valida, formata, limpa e gera documentos brasileiros, lê boletos, Pix copia e cola e chaves de NF-e, lista feriados, conta dias úteis e escreve números por extenso.",
     "license": "MIT",
     "author": {
@@ -76,7 +76,7 @@
         "@capibr/cpf": "^0.1.2",
         "@capibr/cnpj": "^0.1.2",
         "@capibr/pix": "^0.1.2",
-        "@capibr/ie": "^0.1.2",
+        "@capibr/ie": "^0.1.3",
         "@capibr/cnh": "^0.1.2",
         "@capibr/renavam": "^0.1.2",
         "@capibr/license-plate": "^0.1.2",
@@ -96,7 +96,7 @@
         "@capibr/phone": "^0.1.2",
         "@capibr/rg": "^0.1.2",
         "@capibr/bank-account": "^0.1.2",
-        "@capibr/fake-data": "^0.1.2"
+        "@capibr/fake-data": "^0.1.3"
     },
     "devDependencies": {
         "@stryker-mutator/core": "^10.2.0",
